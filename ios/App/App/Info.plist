@@ -39,10 +39,6 @@
             <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
             <key>UISceneStoryboardFile</key>
             <string>Main</string>
-            <key>NSLocationWhenInUseUsageDescription</key>
-    <string>YUKU menggunakan lokasi Anda untuk menemukan Talent terdekat dan mengatur titik layanan.</string>
-    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>YUKU menggunakan lokasi Anda saat aplikasi digunakan untuk menemukan Talent terdekat dan mengatur titik layanan.</string>
 </dict>
       </array>
     </dict>
@@ -76,5 +72,10 @@
   <string>YUKU mengakses galeri agar Anda dapat memilih foto dan video untuk profil atau aktivitas.</string>
   <key>NSPhotoLibraryAddUsageDescription</key>
   <string>YUKU dapat menyimpan media yang Anda pilih ke galeri perangkat.</string>
+</dict>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>YUKU menggunakan lokasi Anda untuk menemukan Talent terdekat dan mengatur titik layanan.</string>
+  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+  <string>YUKU menggunakan lokasi Anda saat aplikasi digunakan untuk menemukan Talent terdekat dan mengatur titik layanan.</string>
 </dict>
 </plist>

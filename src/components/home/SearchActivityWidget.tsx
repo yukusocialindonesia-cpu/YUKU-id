@@ -133,7 +133,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-11 md:min-h-12 py-2 md:py-3 px-5 bg-gradient-to-r from-[#6C1DC9] via-[#6C1DC9] to-[#6C1DC9] hover:from-[#28103F] hover:to-[#28103F] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full min-h-11 md:min-h-12 py-2 md:py-3 px-5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Search className="w-4 h-4" />
             <span>Cari Talent</span>

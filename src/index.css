@@ -177,3 +177,56 @@ body {
     scroll-behavior: auto;
   }
 }
+
+
+/* Responsive guardrails: prevent intrinsic media and form controls from
+   expanding narrow phone layouts. Page-specific grids remain in control. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .yuku-home-feed {
+    overflow-x: clip;
+  }
+
+  .yuku-home-feed :where(h1, h2, h3, p, a, button, span) {
+    overflow-wrap: anywhere;
+  }
+}

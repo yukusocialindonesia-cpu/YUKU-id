@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         className="fixed inset-x-0 top-0 xl:sticky xl:inset-x-auto xl:top-3 z-40 w-full xl:w-[calc(100%-2rem)] bg-white xl:bg-white/75 backdrop-blur-none xl:backdrop-blur-2xl border-b xl:border border-white/80 xl:border-[#EEE5FF] shadow-[0_8px_28px_-18px_rgba(108,29,201,0.10)] xl:shadow-[0_16px_42px_-20px_rgba(108,29,201,0.10)] xl:rounded-2xl xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:mx-auto"
         aria-busy="true"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
             <div className="shrink-0 flex items-center">
               <BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[431px]:[&>img]:h-10 lg:[&>img]:h-11 xl:[&>img]:h-12" onClick={() => onNavigate('/')} />
@@ -375,10 +375,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {isMobileMenuOpen && (
         <div
           id="yuku-mobile-navigation"
-          className="xl:hidden border-t border-[#EEE5FF] bg-white/95 px-3.5 pt-3.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(108,29,201,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
+          className="xl:hidden border-t border-[#EEE5FF] bg-white/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(108,29,201,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {currentUser && (
-            <div className="mb-3.5 flex items-center justify-between gap-3 rounded-2xl border border-[#E5D9F5] bg-gradient-to-br from-[#F6F1FF] to-white p-3.5 shadow-[0_10px_25px_-18px_rgba(108,29,201,0.14)]">
+            <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E5D9F5] bg-gradient-to-br from-[#F6F1FF] to-white p-3 shadow-[0_10px_25px_-18px_rgba(108,29,201,0.14)]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#6C1DC9] text-white flex items-center justify-center text-xs font-bold">
                   {displayName.charAt(0).toUpperCase()}
@@ -393,13 +393,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             </div>
           )}
 
-          <div className="flex flex-col space-y-1 mb-4">
+          <div className="flex flex-col gap-1 mb-3">
             {currentUser && (
               <>
                 {userRole === 'admin' && (
                   <button
                     onClick={() => handleLinkClick('/admin')}
-                    className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/admin'
                         ? 'bg-amber-500 text-slate-950'
                         : 'bg-amber-50 text-amber-950 hover:bg-amber-100'
@@ -513,7 +513,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <button
                 key={link.href}
                 onClick={() => handleLinkClick(link.href)}
-                className={`text-left px-3 py-3 rounded-lg text-sm font-semibold transition-colors ${
+                className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
                     ? 'bg-purple-50 text-[#53169D] font-bold'
                     : 'text-slate-700 hover:bg-slate-50'
@@ -524,7 +524,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             ))}
             <button
               onClick={() => handleLinkClick('/bantuan')}
-              className="text-left px-3 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               Pusat Bantuan
             </button>
@@ -534,7 +534,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             {currentUser ? (
               <button
                 onClick={handleLogout}
-                className="w-full py-3 text-center text-sm font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors flex items-center justify-center gap-2"
+                className="w-full min-h-12 py-3 text-center text-sm font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Keluar dari Akun</span>
@@ -543,13 +543,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <>
                 <button
                   onClick={() => handleLinkClick('/login')}
-                  className="w-full py-3 text-center text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
                 >
                   Masuk ke Akun
                 </button>
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="w-full py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-[#53169D] to-[#6C1DC9] rounded-lg shadow-xs"
+                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-[#53169D] to-[#6C1DC9] rounded-xl shadow-xs"
                 >
                   Daftar Akun Customer
                 </button>

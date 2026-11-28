@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import { getDeviceLocation } from '../utils/deviceLocation';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
 import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
@@ -1023,39 +1024,31 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const handleSaveServiceLocation = async () => {
     if (!currentUser) return;
-    if (!window.isSecureContext || !navigator.geolocation) {
-      setLocationStatusMessage('GPS memerlukan browser yang mendukung lokasi dan koneksi aman (HTTPS).');
-      return;
-    }
     setIsSavingLocation(true);
     setLocationStatusMessage('Meminta izin lokasi perangkat...');
-    navigator.geolocation.getCurrentPosition(async (position) => {
-      try {
-        const { error } = await supabase.rpc('save_talent_service_location', {
-          p_latitude: position.coords.latitude,
-          p_longitude: position.coords.longitude,
-          p_radius_km: Number(locationRadius),
-          p_location_label: locationLabel.trim() || null,
-          p_is_active: true,
-        });
-        if (error) throw error;
-        setServiceLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          radius_km: Number(locationRadius),
-          location_label: locationLabel.trim() || null,
-          is_active: true,
-        });
-        setLocationStatusMessage('Titik layanan tersimpan dan GPS aktif.');
-      } catch (err: any) {
-        setLocationStatusMessage(err?.message || 'Gagal menyimpan titik layanan.');
-      } finally {
-        setIsSavingLocation(false);
-      }
-    }, (error) => {
-      setLocationStatusMessage(error.code === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi untuk melanjutkan.' : 'Lokasi tidak berhasil didapatkan. Coba lagi.');
+    try {
+      const position = await getDeviceLocation();
+      const { error } = await supabase.rpc('save_talent_service_location', {
+        p_latitude: position.latitude,
+        p_longitude: position.longitude,
+        p_radius_km: Number(locationRadius),
+        p_location_label: locationLabel.trim() || null,
+        p_is_active: true,
+      });
+      if (error) throw error;
+      setServiceLocation({
+        latitude: position.latitude,
+        longitude: position.longitude,
+        radius_km: Number(locationRadius),
+        location_label: locationLabel.trim() || null,
+        is_active: true,
+      });
+      setLocationStatusMessage('Titik layanan tersimpan dan GPS aktif.');
+    } catch (err: any) {
+      setLocationStatusMessage(err?.message || 'Lokasi tidak berhasil didapatkan. Periksa izin lokasi perangkat lalu coba lagi.');
+    } finally {
       setIsSavingLocation(false);
-    }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 12000 });
+    }
   };
 
   const handleToggleServiceLocation = async () => {

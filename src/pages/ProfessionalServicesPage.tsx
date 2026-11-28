@@ -178,7 +178,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </label>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#24105F] text-white' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6C1DC9] text-white' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua layanan' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}

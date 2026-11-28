@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 
 const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const version = process.env.YUKU_OTA_VERSION;
+const version = process.env.YUKU_OTA_VERSION?.trim();
 if (!projectUrl || !serviceKey || !version) {
   throw new Error("Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and YUKU_OTA_VERSION before publishing.");
 }

@@ -55,7 +55,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
 
   if (errorMsg) {
     return (
-      <div className="bg-rose-50 border border-rose-200 p-3 rounded-2xl max-w-4xl mx-auto text-xs text-rose-900 flex items-center justify-between gap-3">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
         <div className="flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{errorMsg}</span>
@@ -75,14 +75,14 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-gradient-to-br from-white via-white to-white p-2 md:p-4 rounded-[22px] shadow-[0_12px_30px_rgba(76,29,149,0.10)] border border-[#6C1DC9]/15 max-w-4xl mx-auto"
+      className="mx-auto max-w-4xl rounded-[18px] border border-[#6C1DC9]/12 bg-white p-2 shadow-[0_8px_22px_rgba(61,17,116,0.08)] sm:rounded-[22px] sm:p-3 md:p-4"
     >
-      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-12 gap-2 md:gap-3 items-center">
+      <div className="grid grid-cols-2 items-center gap-2 sm:gap-2.5 md:grid-cols-12 md:gap-3">
         {/* Aktivitas Selector */}
-        <div className="min-w-0 md:col-span-5 flex items-center gap-3 px-3 md:px-3 py-2.5 md:py-3 min-h-[56px] bg-white hover:bg-[#6C1DC9]/5 rounded-xl border border-[#6C1DC9]/15 shadow-sm transition-colors">
+        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-5 md:min-h-[60px] md:bg-white md:py-3">
           <Coffee className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
-            <label htmlFor="search-activity" className="block text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <label htmlFor="search-activity" className="block text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500 sm:text-[10px] md:text-xs">
               <span className="md:hidden">Aktivitas</span>
               <span className="hidden md:inline">Pilihan Aktivitas</span>
             </label>
@@ -91,7 +91,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
               value={selectedActivity}
               disabled={loading}
               onChange={(e) => setSelectedActivity(e.target.value)}
-              className="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer disabled:opacity-50"
+              className="w-full min-w-0 cursor-pointer bg-transparent text-[11px] font-bold text-[#3D1174] focus:outline-none disabled:opacity-50 sm:text-xs md:text-sm"
             >
               <option value="all">
                 {loading ? 'Memuat Kategori...' : 'Semua Aktivitas'}
@@ -106,7 +106,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         </div>
 
         {/* Kota Selector */}
-        <div className="min-w-0 md:col-span-4 flex items-center gap-3 px-3 md:px-3 py-2.5 md:py-3 min-h-[56px] bg-white hover:bg-[#F6F1FF]/50 rounded-xl border border-[#6C1DC9]/15 shadow-sm transition-colors">
+        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-4 md:min-h-[60px] md:bg-white md:py-3">
           <MapPin className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
             <label htmlFor="search-city" className="block text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">
@@ -117,7 +117,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
               id="search-city"
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer"
+              className="w-full min-w-0 cursor-pointer bg-transparent text-[11px] font-bold text-[#3D1174] focus:outline-none sm:text-xs md:text-sm"
             >
               {availableCities.map((city) => (
                 <option key={city} value={city}>
@@ -129,11 +129,11 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         </div>
 
         {/* Submit Button */}
-        <div className="col-span-1 min-[360px]:col-span-2 md:col-span-3">
+        <div className="col-span-2 md:col-span-3">
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-11 md:min-h-12 py-2 md:py-3 px-5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition-all hover:from-[#3D1174] hover:to-[#53169D] hover:shadow-md disabled:opacity-50 sm:min-h-11 sm:text-sm md:min-h-12 md:py-3"
           >
             <Search className="w-4 h-4" />
             <span>Cari Talent</span>

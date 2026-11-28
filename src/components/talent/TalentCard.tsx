@@ -99,7 +99,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {talent.serviceMode && (
-            <span className="absolute right-2 top-2 max-w-[58%] truncate rounded-full border border-white/30 bg-[#260D3D]/65 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
+            <span className="absolute right-2 top-9 max-w-[58%] truncate rounded-full border border-white/30 bg-[#260D3D]/65 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
               {talent.serviceMode}
             </span>
           )}

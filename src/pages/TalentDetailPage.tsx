@@ -583,7 +583,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 };
                 return (
                   <>
-                    <div className="relative mx-0 sm:mx-0 rounded-2xl sm:rounded-3xl overflow-hidden w-full aspect-[4/4.4] max-h-[52vh] sm:max-h-none bg-[#6C1DC9] shadow-md">
+                    <div className="relative mx-0 sm:mx-0 rounded-[26px] sm:rounded-[30px] overflow-hidden w-full aspect-[4/4.4] max-h-[52vh] sm:max-h-none bg-[#6C1DC9] shadow-[0_18px_42px_rgba(61,17,116,0.18)] ring-1 ring-white/70">
                       {heroUrl && !avatarFailed ? (
                         <PhotoLightbox
                           src={heroUrl}
@@ -598,7 +598,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           <span className="text-7xl font-black text-white/95">{avatarInitials(talent.name)}</span>
                         </div>
                       )}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#24133D]/65 via-[#24133D]/15 to-transparent" />
                       <button
                         type="button"
                         onClick={() => onNavigate('/talent')}
@@ -617,10 +617,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </button>
                     </div>
 
-                    <div className="relative -mt-6 mx-2 rounded-2xl border border-[#E9E2EF] bg-white px-4 pt-4 pb-4 shadow-[0_8px_24px_rgba(50,19,79,0.08)] space-y-3">
+                    <div className="relative -mt-6 mx-2 rounded-[24px] border border-[#E8DDF8] bg-white px-4 pt-4 pb-4 shadow-[0_14px_34px_rgba(61,17,116,0.12)] ring-1 ring-white/80 space-y-3">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <h1 className="text-xl font-extrabold text-[#241333] inline-flex items-center gap-1.5">
+                        <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">
                           {talent.name}
                           {talent.isVerified === true && <VerifiedBadge />}
                         </h1>
@@ -673,7 +673,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </div>
 
                       {talent.headline && (
-                        <p className="border-l-4 border-purple-300 bg-purple-50/70 rounded-r-xl px-3 py-2 text-sm text-slate-800">
+                        <p className="border-l-4 border-[#8B5CF6] bg-[#F6F1FF] rounded-r-xl px-3 py-2 text-sm text-[#3D1174]">
                           {talent.headline}
                         </p>
                       )}
@@ -737,10 +737,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               })()}
             </div>
             {/* Header Card (desktop) */}
-            <div className="hidden lg:block bg-white/85 rounded-[28px] border border-white/90 p-4 sm:p-6 md:p-8 shadow-[0_18px_44px_rgba(76,29,149,0.09),0_3px_12px_rgba(76,29,149,0.04)] ring-1 ring-purple-100/70 backdrop-blur-xl">
+            <div className="hidden lg:block bg-white rounded-[30px] border border-[#E8DDF8] p-4 sm:p-6 md:p-8 shadow-[0_20px_48px_rgba(61,17,116,0.10)] ring-1 ring-white/80 backdrop-blur-xl">
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                 {/* Avatar */}
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[24px] overflow-hidden bg-slate-100 shrink-0 border-2 border-white shadow-[0_12px_28px_rgba(76,29,149,0.18)] ring-1 ring-purple-200/80 relative flex items-center justify-center">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[26px] overflow-hidden bg-[#F6F1FF] shrink-0 border-2 border-white shadow-[0_14px_32px_rgba(61,17,116,0.18)] ring-1 ring-[#DCC9F5] relative flex items-center justify-center">
                   {talent.avatarUrl && !avatarFailed && !talent.avatarUrl.includes('photo-1534528741775-53994a69daeb') ? (
                     <PhotoLightbox
                       src={talent.avatarUrl}

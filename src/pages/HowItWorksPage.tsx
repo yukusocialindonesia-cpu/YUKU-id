@@ -57,7 +57,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
   ];
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-100 via-[#FAF8FC] to-fuchsia-50 py-12">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-12 max-w-3xl rounded-[2rem] border border-white/80 bg-white/65 p-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-9">
@@ -167,7 +167,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Action Banner */}
-        <div className="rounded-[2rem] border border-white/20 bg-gradient-to-br from-[#251044] via-purple-800 to-fuchsia-700 p-8 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:p-12">
+        <div className="rounded-[2rem] border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-8 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:p-12">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
             Siap Memulai Pengalaman Sosial yang Menyenangkan?
           </h2>

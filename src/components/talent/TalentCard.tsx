@@ -18,10 +18,10 @@ interface TalentCardProps {
 const PLACEHOLDER_PHOTO_MARKER = 'photo-1534528741775-53994a69daeb';
 
 const GRADIENTS = [
-  'from-purple-700 via-purple-600 to-sky-500',
-  'from-purple-800 via-purple-600 to-sky-500',
-  'from-purple-700 via-sky-600 to-cyan-500',
-  'from-purple-900 via-purple-700 to-sky-500',
+  'from-[#3D1174] via-[#6C1DC9] to-[#A77BFF]',
+  'from-[#53169D] via-[#7C3AED] to-[#C5A8FF]',
+  'from-[#3D1174] via-[#8B5CF6] to-[#6C1DC9]',
+  'from-[#260D3D] via-[#53169D] to-[#8B5CF6]',
 ];
 
 function pickGradient(seed: string): string {
@@ -76,7 +76,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         aria-label={`Lihat profil ${talent.name}`}
         className="group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-purple-100/80 cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFF6FF]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
           {hasRealPhoto ? (
             <img
               src={talent.avatarUrl}
@@ -92,7 +92,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="text-4xl font-black text-white">{initialsOf(talent.name)}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#102B5C]/90 via-[#102B5C]/10 to-black/5" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#260D3D]/90 via-[#260D3D]/12 to-black/5" />
           {isNew && (
             <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#6C1DC9] shadow-sm">
               BARU

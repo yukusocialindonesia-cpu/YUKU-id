@@ -198,7 +198,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const visiblePosts = posts.filter((post) => activeTopic === 'Semua' || post.topic === activeTopic);
 
   return (
-    <div className="min-h-screen bg-[#F8F7FA] pb-5">
+    <div className="min-h-screen bg-[#F6F1FF] pb-24">
       <div className="mx-auto w-full max-w-3xl px-3 py-3 sm:px-5 sm:py-5">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <main className="min-w-0">
@@ -215,12 +215,12 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 </div>
               </div>
               {isAuthLoading ? (
-                <div className="mt-4 rounded-xl bg-[#F8F7FA] p-4 text-xs text-slate-500">Memeriksa akun...</div>
+                <div className="mt-4 rounded-xl bg-[#F6F1FF] p-4 text-xs text-slate-500">Memeriksa akun...</div>
               ) : isAuthenticated ? (
                 <>
                   <textarea value={draft} onChange={(event) => setDraft(event.target.value)}
                     placeholder="Apa yang sedang kamu pikirkan?" rows={2} maxLength={1200}
-                    className="mt-3 w-full resize-none rounded-xl border border-[#E7E1EA] bg-[#F8F7FA] p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#32134F] focus:ring-2 focus:ring-[#32134F]/10" />
+                    className="mt-3 w-full resize-none rounded-xl border border-[#E7E1EA] bg-[#F6F1FF] p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#32134F] focus:ring-2 focus:ring-[#32134F]/10" />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="text-[11px] font-bold text-slate-500" htmlFor="community-topic">Topik</label>

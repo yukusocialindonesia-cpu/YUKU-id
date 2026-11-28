@@ -331,18 +331,18 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   };
 
   if (!user) return (
-    <main className="min-h-[70vh] bg-[#F8F7FC] px-4 py-10">
+    <main className="min-h-[70vh] bg-[#F6F1FF] px-4 py-10">
       <section className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-6 text-center">
         <ShieldCheck className="mx-auto h-9 w-9 text-violet-700"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Masuk untuk mendaftar</h1>
         <p className="mt-2 text-sm text-slate-500">Pengajuan jasa profesional hanya tersedia untuk pengguna yang sudah masuk ke YUKU.</p>
-        <button onClick={() => onNavigate('/login')} className="mt-5 rounded-xl bg-[#24105F] px-5 py-3 text-xs font-bold text-white">Masuk ke akun</button>
+        <button onClick={() => onNavigate('/login')} className="mt-5 rounded-xl bg-[#6C1DC9] px-5 py-3 text-xs font-bold text-white">Masuk ke akun</button>
       </section>
     </main>
   );
 
   return (
-    <main className="min-h-screen bg-[#F8F7FC] pb-12">
+    <main className="min-h-screen bg-[#F6F1FF] pb-12">
       <header className="bg-gradient-to-br from-[#24105F] to-[#5416B8] px-4 py-6 text-white">
         <div className="mx-auto max-w-3xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali</button>
@@ -387,7 +387,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
           <label className="block rounded-xl border border-dashed border-violet-300 bg-violet-50/50 p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><Upload className="h-4 w-4 text-violet-700"/> Sertifikat, izin, SIM, atau bukti kompetensi {requiresCredential ? '(wajib)' : '(jika ada)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setCredentialFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{credentialFile ? <span className="mt-2 block text-[10px] text-emerald-700">{credentialFile.name}</span> : existingCredentialPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <label className="block rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><FileCheck2 className="h-4 w-4 text-violet-700"/> Portofolio, bukti pengalaman, atau dokumen referensi {requiresSupportingEvidence ? '(wajib untuk verifikasi referensi)' : '(opsional)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setSupportingFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{supportingFile ? <span className="mt-2 block text-[10px] text-emerald-700">{supportingFile.name}</span> : existingSupportingPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <div className="rounded-xl bg-amber-50 p-3 text-[10px] leading-relaxed text-amber-900"><strong>Catatan:</strong> Unggah hanya dokumen milik Anda dan tutupi nomor/data yang tidak diperlukan bila memungkinkan. Untuk profesi berizin, dokumen harus masih berlaku dan sesuai ruang lingkup layanan. Persetujuan YUKU bukan pengganti izin resmi, dan pengajuan yang disetujui belum otomatis membuka pemesanan.</div>
-          <button disabled={submitting || loading} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#24105F] text-xs font-extrabold text-white disabled:opacity-50">{submitting ? <><Loader2 className="h-4 w-4 animate-spin"/> Mengirim pengajuan...</> : editingApplicationId ? 'Kirim ulang setelah perbaikan' : 'Kirim pengajuan untuk diperiksa'}</button>
+          <button disabled={submitting || loading} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6C1DC9] text-xs font-extrabold text-white disabled:opacity-50">{submitting ? <><Loader2 className="h-4 w-4 animate-spin"/> Mengirim pengajuan...</> : editingApplicationId ? 'Kirim ulang setelah perbaikan' : 'Kirim pengajuan untuk diperiksa'}</button>
         </form>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">

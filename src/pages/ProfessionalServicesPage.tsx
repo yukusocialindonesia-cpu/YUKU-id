@@ -142,8 +142,8 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8F7FC] pb-10">
-      <div className="bg-gradient-to-br from-[#24105F] to-[#5416B8] px-4 pb-7 pt-5 text-white sm:pb-10 sm:pt-8">
+    <div className="min-h-screen bg-[#F6F1FF] pb-24">
+      <div className="bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-4 pb-7 pt-5 text-white sm:pb-10 sm:pt-8">
         <div className="mx-auto max-w-6xl">
           <button onClick={() => onNavigate('/talent')} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-violet-100 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Kembali ke Jelajah
@@ -178,7 +178,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </label>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#24105F] text-white' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6C1DC9] text-white' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua layanan' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}

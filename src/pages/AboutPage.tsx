@@ -10,7 +10,7 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="relative isolate overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-100/80 via-[#FAF8FC] to-fuchsia-50/70">
+    <div className="relative isolate overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 rounded-[2rem] border border-white/80 bg-white px-5 py-9 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-12">
@@ -104,7 +104,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => onNavigate('/talent')}
-              className="px-6 py-3.5 bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
+              className="px-6 py-3.5 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
             >
               Jelajahi Talent
             </button>

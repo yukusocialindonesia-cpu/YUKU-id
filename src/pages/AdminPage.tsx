@@ -252,7 +252,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [holdBookingOnDispute, setHoldBookingOnDispute] = useState(false);
   const [isSubmittingAction, setIsSubmittingAction] = useState(false);
 
-  const isAdminAuthorized = role === 'admin' && adminAccess !== null;
+  const isAdminAuthorized = role === 'admin' && adminAccess !== null && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0);
   const isSuperAdmin = adminAccess?.isSuperAdmin === true;
   const canAccess = (permission: 'talent' | 'booking' | 'finance' | 'support') =>
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
@@ -1157,7 +1157,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <div>
             <h1 className="text-xl font-bold text-slate-900">Akses Terbatas: Tim Admin YUKU</h1>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Halaman ini dikhususkan bagi tim kurasi dan administrasi platform YUKU. Silakan masuk menggunakan akun resmi (misal: <strong>yukusocial@gmail.com</strong>) yang memiliki peran <em>admin</em>.
+              Halaman ini hanya tersedia untuk akun Admin yang memiliki izin operasional aktif atau Super Admin. Jika Anda bagian dari tim YUKU, hubungi Super Admin untuk pengaturan akses.
             </p>
           </div>
 

@@ -515,9 +515,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </button>
         </section>
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-4 bg-[#F8F3FF]/95 px-4 pb-1 pt-0 backdrop-blur-sm sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF]/95 px-3 pb-2 pt-1 backdrop-blur-md sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white/90 p-1 sm:p-5 rounded-xl sm:rounded-[26px] border border-white/90 shadow-[0_8px_24px_rgba(76,29,149,0.07)] ring-1 ring-purple-100/70 mb-1 sm:mb-8 space-y-1 sm:space-y-4 backdrop-blur-none sm:backdrop-blur-xl">
+        <div className="relative bg-white/95 p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4 backdrop-blur-md sm:backdrop-blur-xl">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
@@ -596,7 +596,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity('all')}
                 className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedActivity === 'all'
-                    ? 'bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
+                    ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
                     : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
                 }`}
               >
@@ -609,7 +609,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   onClick={() => setSelectedActivity(cat.id)}
                   className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedActivity === cat.id
-                      ? 'bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
+                      ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
                       : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
                   }`}
                 >
@@ -723,7 +723,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Results Grid */}
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-80 rounded-[28px] border border-white bg-white/70 shadow-[0_12px_34px_rgba(76,29,149,0.07)] animate-pulse" />
             ))}

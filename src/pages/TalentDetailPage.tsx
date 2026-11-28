@@ -1335,7 +1335,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   <button
                     type="button"
                     onClick={handleCloseModal}
-                    className="px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer"
+                    className="min-h-11 rounded-xl px-4 py-2 text-slate-600 font-semibold transition-colors hover:bg-slate-100 cursor-pointer"
                   >
                     Batal
                   </button>
@@ -1345,7 +1345,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       handleCloseModal();
                       onNavigate('/login');
                     }}
-                    className="px-5 py-2 bg-[#6C1DC9] text-white font-bold rounded-lg hover:bg-[#53169D] cursor-pointer shadow-xs"
+                    className="min-h-11 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-5 py-2 font-bold text-white shadow-sm transition hover:from-[#3D1174] hover:to-[#53169D] cursor-pointer"
                   >
                     Masuk Sekarang
                   </button>
@@ -1371,7 +1371,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="max-h-[min(72dvh,680px)] space-y-4 overflow-y-auto overscroll-contain px-0.5 pb-1 text-xs sm:max-h-[min(78dvh,760px)] sm:space-y-5">
+              <form onSubmit={handleBookingSubmit} className="max-h-[min(72dvh,680px)] space-y-3.5 overflow-y-auto overscroll-contain px-0.5 pb-2 text-xs sm:max-h-[min(78dvh,760px)] sm:space-y-5">
                 {bookingError && (
                   <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-2.5">
                     <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
@@ -1414,7 +1414,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={selectedActivity}
                       onChange={(e) => setSelectedActivity(e.target.value)}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {talent.activities.length > 0 ? (
                         talent.activities.map((actId) => {
@@ -1548,7 +1548,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Perkiraan Total Biaya
                     </label>
-                    <div className="flex min-h-12 items-center rounded-xl border border-[#DCC9F5] bg-[#F6F1FF] p-3 text-sm font-black text-[#53169D] sm:min-h-11 sm:p-2.5">
+                    <div className="flex min-h-12 items-center rounded-xl border border-[#DCC9F5] bg-gradient-to-r from-[#F6F1FF] to-white p-3 text-sm font-black text-[#53169D] shadow-inner sm:min-h-11 sm:p-2.5">
                       {formatRupiah((selectedHourlyRate || 0) * durationHours)}
                     </div>
                   </div>
@@ -1590,7 +1590,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+                <div className="sticky bottom-0 -mx-0.5 flex flex-col-reverse gap-2 border-t border-[#EEE5FF] bg-white/95 px-0.5 pt-3 pb-1 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-end sm:border-0 sm:bg-transparent sm:pt-3 sm:pb-0">
                   <button
                     type="button"
                     onClick={handleCloseModal}

@@ -1754,7 +1754,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="relative isolate min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.22),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] py-3 sm:py-8">
+    <div className="relative isolate min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:py-8">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
       <div className="mx-auto w-full max-w-7xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-8">
@@ -1790,9 +1790,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {/* Talent Profile Header Card */}
-        <div className="relative flex min-w-0 flex-col items-start justify-between gap-3.5 rounded-[24px] border border-white/90 bg-white/90 p-3.5 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
+        <div className="relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-purple-50 border-2 border-purple-200 shrink-0 relative flex items-center justify-center">
+            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F6F1FF] shadow-[0_6px_18px_rgba(76,29,149,0.12)] sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
                 <img
                   src={profile.avatar_url}
@@ -1876,7 +1876,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* 4 Financial & Operational Metric Cards */}
         <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#281052] via-purple-950 to-[#16052e] p-4 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.48)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
+          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
               <DollarSign className="w-4 h-4 text-amber-400" />
@@ -1890,7 +1890,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               onClick={() => setIsPayoutModalOpen(true)}
               disabled={availableBalance < 100000}
-              className="mt-4 w-full py-3 bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-black text-xs rounded-2xl shadow-lg shadow-amber-950/20 ring-1 ring-white/30 cursor-pointer transition-all hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:translate-y-0 flex items-center justify-center gap-1.5"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F6F1FF] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
             >
               <CreditCard className="w-3.5 h-3.5" />
               <span>Tarik Saldo (Min. Rp100k)</span>
@@ -1898,7 +1898,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
-          <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
               <TrendingUp className="w-4 h-4 text-emerald-600" />
@@ -1920,7 +1920,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 3: Pesanan Menunggu Konfirmasi */}
-          <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Perlu Tanggapan</span>
               <Clock className="w-4 h-4 text-amber-600" />
@@ -1944,7 +1944,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 4: Jadwal Aktif Mendatang */}
-          <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Jadwal Terkonfirmasi</span>
               <Calendar className="w-4 h-4 text-[#6C1DC9]" />
@@ -1974,8 +1974,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('bookings')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'bookings'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -1985,8 +1985,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('availability')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'availability'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -1994,14 +1994,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('services')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'services' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
+            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'services' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
           >
             <Settings className="w-3.5 h-3.5" />
             <span>Layanan Saya ({talentServices.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('location')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'location' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
+            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'location' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
           >
             <MapPin className="w-3.5 h-3.5" />
             <span>Lokasi & GPS</span>
@@ -2010,8 +2010,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('media')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'media'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -2021,8 +2021,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('referral')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'referral'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <Gift className="w-3.5 h-3.5" />
@@ -2032,8 +2032,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('payouts')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'payouts'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
@@ -2043,8 +2043,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             onClick={() => setActiveTab('safety')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
               activeTab === 'safety'
-                ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
-                : 'hover:bg-slate-100 text-slate-700'
+                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
+                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -3290,7 +3290,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               {/* 3 Referral Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+                <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-slate-500 uppercase">Talent Terundang</span>
                     <Users className="w-4 h-4 text-[#6C1DC9]" />
@@ -3303,7 +3303,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   </p>
                 </div>
 
-                <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+                <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-slate-500 uppercase">Bonus Dikreditkan</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -3316,7 +3316,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   </p>
                 </div>
 
-                <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+                <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-slate-500 uppercase">Bonus Tertunda</span>
                     <Clock className="w-4 h-4 text-amber-600" />
@@ -3331,7 +3331,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
 
               {/* Optional: Bind Referrer Code if not yet linked */}
-              <div className="min-w-0 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+              <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
                 {myReferrer ? (
                   <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2 text-slate-700">

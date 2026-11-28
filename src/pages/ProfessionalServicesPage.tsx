@@ -150,7 +150,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </button>
           <nav aria-label="Pilih katalog YUKU" className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-black/10 p-1">
             <button type="button" onClick={() => onNavigate('/talent')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-white/90 hover:bg-white/15 sm:text-xs">Teman Aktivitas</button>
-            <button type="button" aria-current="page" className="min-h-10 rounded-lg bg-white px-2 text-[10px] font-extrabold text-[#32105f] shadow-sm sm:text-xs">Jasa Profesional</button>
+            <button type="button" aria-current="page" className="min-h-10 rounded-lg bg-white px-2 text-[10px] font-extrabold text-[#3D1174] shadow-sm sm:text-xs">Jasa Profesional</button>
             <button type="button" onClick={() => onNavigate('/merchant-partner')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-white/90 hover:bg-white/15 sm:text-xs">Merchant</button>
           </nav>
           <div className="flex items-start gap-3">
@@ -287,7 +287,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                   {item.provider.avatar_url ? (
                     <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-cover" />
                   ) : (
-                    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#32105f] to-[#7c3aed] text-lg font-black text-white">
+                    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3D1174] to-[#7c3aed] text-lg font-black text-white">
                       {item.provider.display_name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'Y'}
                     </span>
                   )}

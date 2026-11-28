@@ -123,8 +123,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   onClick={() => handleLinkClick(link.href)}
                   className={`whitespace-nowrap transition-colors relative py-1 cursor-pointer ${
                     isActive
-                      ? 'text-purple-800 font-bold'
-                      : 'hover:text-purple-600 text-slate-600'
+                      ? 'text-[#53169D] font-bold'
+                      : 'hover:text-[#6C1DC9] text-slate-600'
                   }`}
                 >
                   {link.label}
@@ -193,8 +193,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/dashboard-talent')}
                     className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/dashboard-talent'
-                        ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                        : 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100'
+                        ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
+                        : 'bg-[#F6F1FF] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
                     }`}
                     title="Buka Dashboard Talent"
                   >
@@ -207,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
                     currentPath === '/merchant-center'
-                      ? 'bg-fuchsia-700 text-white border-fuchsia-700 shadow-xs'
+                      ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                       : 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200 hover:bg-fuchsia-100'
                   }`}
                   title="Kelola atau daftarkan bisnis Merchant Partner"
@@ -221,12 +221,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                     className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/daftar-jasa-profesional'
-                        ? 'bg-fuchsia-700 text-white border-fuchsia-700 shadow-xs'
+                        ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                         : 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200 hover:bg-fuchsia-100'
                     }`}
                     title="Lihat status dan riwayat pengajuan jasa profesional"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5 text-fuchsia-700" />
+                    <ShoppingBag className="w-3.5 h-3.5 text-[#6C1DC9]" />
                     <span>Pengajuan Profesional</span>
                   </button>
                 )}
@@ -237,7 +237,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       onClick={() => handleLinkClick('/riwayat-booking')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/riwayat-booking'
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                          ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Lihat riwayat booking dan status pesanan customer"
@@ -250,7 +250,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       onClick={() => handleLinkClick('/verifikasi-ktp')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/verifikasi-ktp'
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                          ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Ajukan atau periksa status verifikasi e-KTP customer"
@@ -299,7 +299,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             role="menuitem"
                             onClick={() => handleLinkClick('/profil-saya')}
                             className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-                              currentPath === '/profil-saya' ? 'bg-purple-50 text-purple-800 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                              currentPath === '/profil-saya' ? 'bg-purple-50 text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
                             <User className="w-3.5 h-3.5 text-purple-600" />
@@ -312,7 +312,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/ganti-sandi')}
                           className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                             currentPath === '/ganti-sandi'
-                              ? 'bg-purple-50 text-purple-800 font-bold'
+                              ? 'bg-purple-50 text-[#53169D] font-bold'
                               : 'text-slate-700 hover:bg-slate-50'
                           }`}
                         >
@@ -479,7 +479,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     currentPath === '/merchant-center' ? 'bg-fuchsia-100 text-fuchsia-900' : 'hover:bg-slate-50 text-slate-700'
                   }`}
                 >
-                  <Store className="w-4 h-4 text-fuchsia-700" />
+                  <Store className="w-4 h-4 text-[#6C1DC9]" />
                   <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                 </button>
 
@@ -490,7 +490,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       currentPath === '/daftar-jasa-profesional' ? 'bg-fuchsia-100 text-fuchsia-900' : 'hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <ShoppingBag className="w-4 h-4 text-fuchsia-700" />
+                    <ShoppingBag className="w-4 h-4 text-[#6C1DC9]" />
                     <span>Pengajuan Profesional</span>
                   </button>
                 )}
@@ -515,7 +515,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 onClick={() => handleLinkClick(link.href)}
                 className={`text-left px-3 py-3 rounded-lg text-sm font-semibold transition-colors ${
                   currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                    ? 'bg-purple-50 text-purple-800 font-bold'
+                    ? 'bg-purple-50 text-[#53169D] font-bold'
                     : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >

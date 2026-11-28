@@ -4,8 +4,6 @@
  */
 
 import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
-import { Capacitor } from '@capacitor/core';
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { MainLayout } from './layouts/MainLayout';
 
 // Load secondary routes only when a visitor opens them. Keep the homepage eager
@@ -43,13 +41,6 @@ import { AppRoute } from './types/navigation';
 import { supabase } from './lib/supabase';
 
 export default function App() {
-  useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
-    void CapacitorUpdater.notifyAppReady().catch((error) => {
-      console.error('YUKU: gagal menandai aplikasi siap untuk live update.', error);
-    });
-  }, []);
-
   const [currentPath, setCurrentPath] = useState<AppRoute>(() => {
     const pathname = window.location.pathname;
     const inviteParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));

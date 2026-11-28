@@ -471,14 +471,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-7 sm:py-12">
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-14 max-w-3xl rounded-[2rem] border border-white/80 bg-white/65 px-5 py-8 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-10">
+        <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
           <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-2 block">
             Peluang Karir & Penghasilan Fleksibel
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
+          <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
             Daftar Menjadi Talent YUKU
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -487,8 +487,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         </div>
 
         {/* Business Rules Spec Box (Transparent earnings) */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-14">
-          <div className="rounded-[1.5rem] border border-white/90 bg-white/85 p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 mb-7">
+          <div className="rounded-2xl border border-violet-100/80 bg-white p-3.5 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Sistem Penghasilan
             </span>
@@ -532,10 +532,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         </div>
 
         {/* Main 2-Column: Information vs Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-7 items-start">
           {/* Left Column: Requirements & Safety */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-[1.75rem] border border-white/90 bg-white/85 p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl">
+            <div className="rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm sm:p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl">
               <h2 className="text-lg font-bold text-slate-900 mb-4">
                 Syarat Menjadi Talent
               </h2>
@@ -970,7 +970,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-4 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
+                    className="w-full min-h-12 px-4 py-3 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>

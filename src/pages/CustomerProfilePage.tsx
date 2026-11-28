@@ -284,7 +284,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
   return (
     <>
     {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-3 py-4 sm:px-4 sm:py-12">
+    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-3 py-4 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-xs font-bold text-purple-800">
@@ -295,8 +295,8 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-[24px] sm:rounded-[30px] border border-white shadow-[0_24px_60px_-28px_rgba(76,29,149,0.3)] ring-1 ring-purple-100/80 overflow-hidden">
-          <div className="p-4 sm:p-8 border-b border-[#E5D9F5] bg-gradient-to-br from-white via-[#F6F1FF] to-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
+        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-[28px] border border-violet-100 bg-white shadow-[0_16px_42px_-26px_rgba(76,29,149,0.28)] ring-1 ring-purple-100/80 overflow-hidden">
+          <div className="p-4 sm:p-7 border-b border-[#E5D9F5] bg-gradient-to-br from-white via-[#F6F1FF] to-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
             <div className="relative shrink-0">
               <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
@@ -317,7 +317,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-8">
+          <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-7">
             {errorMessage && (
               <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -361,7 +361,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <p className="text-right text-xs text-slate-400 mt-1">{bio.length}/500</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 sm:gap-4">
               <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-purple-50/70 border border-purple-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Mail className="inline w-3.5 h-3.5 mr-1" />Email Akun</p>
                 <p className="text-sm text-slate-700 break-all">{user.email || 'Tidak tersedia'}</p>

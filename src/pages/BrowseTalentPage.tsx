@@ -395,10 +395,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="min-h-screen bg-[#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.12),_transparent_34%),#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[24px] sm:rounded-[26px] border-x-0 border-b border-purple-900/10 sm:border bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-4 pb-4 pt-4 text-white shadow-[0_14px_34px_rgba(58,19,87,0.18)] sm:px-7 sm:py-6">
+        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-x-0 border-b border-white/15 sm:border bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pb-5 pt-5 text-white shadow-[0_18px_40px_rgba(58,19,87,0.22)] ring-1 ring-white/10 sm:px-7 sm:py-7">
           <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-300/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
           <div className="relative">

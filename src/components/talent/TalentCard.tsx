@@ -98,15 +98,12 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               BARU
             </span>
           )}
-          {talent.serviceMode && (
-            <span className="absolute right-2 top-9 max-w-[58%] truncate rounded-full border border-white/30 bg-[#260D3D]/65 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              {talent.serviceMode}
-            </span>
-          )}
-          {availableToday && (
-            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/35 bg-[#6C1DC9]/80 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-              SIAP
+          {(talent.serviceMode || availableToday) && (
+            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
+              {availableToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" />}
+              <span className="truncate">
+                {availableToday && talent.serviceMode ? `SIAP · ${talent.serviceMode}` : availableToday ? 'SIAP' : talent.serviceMode}
+              </span>
             </span>
           )}
           <div className="absolute inset-x-2 bottom-2.5 text-white">

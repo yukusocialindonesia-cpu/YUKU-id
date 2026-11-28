@@ -475,7 +475,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-14 max-w-3xl rounded-[2rem] border border-white/80 bg-white/65 px-5 py-8 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-10">
-          <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-2 block">
+          <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-2 block">
             Peluang Karir & Penghasilan Fleksibel
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
@@ -492,7 +492,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Sistem Penghasilan
             </span>
-            <div className="text-xl font-black text-purple-700">Adil & Transparan</div>
+            <div className="text-xl font-black text-[#6C1DC9]">Adil & Transparan</div>
             <p className="text-xs text-slate-600 mt-1">
               Talent menikmati kompensasi langsung yang layak dari setiap sesi aktivitas sosial berbayar.
             </p>
@@ -580,7 +580,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           <div className="lg:col-span-7">
             <div className="rounded-[1.75rem] border border-white/90 bg-white/90 p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:p-8">
               <div className="mb-6">
-                <span className="text-xs font-semibold text-purple-700 block mb-0.5">
+                <span className="text-xs font-semibold text-[#6C1DC9] block mb-0.5">
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -601,12 +601,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               {currentSessionUser && (
                 <div className="mb-5 p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-purple-700" />
+                    <User className="w-4 h-4 text-[#6C1DC9]" />
                     <span>
                       Terhubung dengan akun: <strong>{currentSessionUser.email}</strong>
                     </span>
                   </div>
-                  <span className="text-[10px] bg-purple-200 text-purple-800 font-bold px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] bg-purple-200 text-[#53169D] font-bold px-2 py-0.5 rounded-full">
                     Sesi Aktif
                   </span>
                 </div>
@@ -809,7 +809,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             setKtpFile(e.target.files[0]);
                           }
                         }}
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-purple-800 hover:file:bg-purple-200 cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F6F1FF] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
                       />
                       <span className="text-[10px] text-slate-400 mt-1 block">
                         *Tersimpan di bucket storage privat terisolasi (hanya diverifikasi oleh Admin YUKU).
@@ -1021,10 +1021,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   ) : (
                     <div className="p-4 bg-purple-50 border border-purple-200 text-purple-900 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
                       <div className="font-bold flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-purple-700" />
+                        <ShieldCheck className="w-4 h-4 text-[#6C1DC9]" />
                         <span>Tahap Kurasi & Verifikasi Identitas</span>
                       </div>
-                      <p className="text-[11px] text-purple-800 leading-relaxed">
+                      <p className="text-[11px] text-[#53169D] leading-relaxed">
                         Profil Anda saat ini berstatus <span className="font-semibold underline">pending_verification</span> demi menjamin keamanan pengguna YUKU. Tim YUKU akan meninjau kelengkapan identitas resmi sebelum profil Anda tayang di katalog publik.
                       </p>
                     </div>
@@ -1046,7 +1046,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
                       onClick={() => onNavigate('/talent')}
-                      className="px-5 py-2.5 bg-purple-700 text-white text-xs font-bold rounded-lg hover:bg-purple-800 cursor-pointer"
+                      className="px-5 py-2.5 bg-[#6C1DC9] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
                     >
                       Lihat Katalog Talent
                     </button>

@@ -9,7 +9,7 @@ create table if not exists public.yuku_ota_releases (
   active boolean not null default true,
   created_at timestamptz not null default now(),
   constraint yuku_ota_releases_app_version_unique unique (app_id, version),
-  constraint yuku_ota_releases_version_semver check (version ~ '^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$'),
+  constraint yuku_ota_releases_version_semver check (version ~ '^[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$'),
   constraint yuku_ota_releases_checksum_sha256 check (checksum ~ '^[a-fA-F0-9]{64}$')
 );
 

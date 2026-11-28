@@ -89,16 +89,16 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         {/* Section Header */}
         <div className="flex items-end justify-between mb-1.5 md:mb-7 gap-2 md:gap-4">
           <div>
-            <span className="text-[10.5px] sm:text-xs font-bold text-[#6C1DC9]/65 tracking-wider uppercase mb-0.5 sm:mb-1 block">
+            <span className="text-[9px] sm:text-xs font-extrabold text-[#8B5CF6] tracking-[0.16em] uppercase mb-1 block">
               TEMAN AKTIVITAS PILIHAN
             </span>
-            <h2 className="text-[18px] sm:text-3xl font-extrabold text-[#6C1DC9] tracking-[-0.03em]">
+            <h2 className="text-[19px] sm:text-3xl font-extrabold text-[#3D1174] tracking-[-0.04em]">
               Talent Pilihan
             </h2>
           </div>
           <button
             onClick={onViewAllClick}
-            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-[#6C1DC9] hover:text-[#3478D4] transition-colors cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs md:text-sm font-extrabold text-[#6C1DC9] hover:text-[#53169D] transition-colors cursor-pointer"
           >
             <span className="md:hidden">Lihat Semua</span>
             <span className="hidden md:inline">Lihat Semua</span>

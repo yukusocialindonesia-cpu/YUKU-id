@@ -7,11 +7,6 @@ import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
 import { ProfessionalServicesSection } from '../components/home/ProfessionalServicesSection';
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
-import { HowItWorksSection } from '../components/home/HowItWorksSection';
-import { SafetySection } from '../components/home/SafetySection';
-import { TalentCtaSection } from '../components/home/TalentCtaSection';
-import { HomeFaqSection } from '../components/home/HomeFaqSection';
-import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
 import { PromotionRow } from '../types/database';
@@ -182,14 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </motion.div>
 
       <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
-
-      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-white">
-        <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
-        <SafetySection />
-      </motion.div>
-
-      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
+      <motion.div key={`promos-${refreshKey}`} {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -197,15 +185,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`cta-${refreshKey}`} {...reveal(0.18)} className="block">
-        <TalentCtaSection
-          onExploreClick={() => onNavigate('/talent')}
-          onRegisterCustomerClick={() => onNavigate('/register')}
-          onRegisterClick={() => onNavigate('/daftar-talent')}
-          onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
-        />
-      </motion.div>
-      <motion.div key={`faq-${refreshKey}`} {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
     </div>
   );
 };

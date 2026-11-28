@@ -493,7 +493,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (loading) {
     return (
-      <div className="py-16 bg-[#FAF8FC]">
+      <div className="py-8 bg-[#F6F1FF] sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="h-8 w-40 bg-slate-200 animate-pulse rounded-lg" />
           <div className="h-64 bg-slate-200 animate-pulse rounded-2xl" />

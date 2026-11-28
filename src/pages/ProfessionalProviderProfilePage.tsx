@@ -83,21 +83,21 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     return () => { mounted = false; };
   }, [providerId]);
 
-  if (loading) return <div className="min-h-[60vh] bg-[#F8F7FC] p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-8 w-32 rounded bg-slate-200"/><div className="h-52 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
+  if (loading) return <div className="min-h-[60vh] bg-[#F6F1FF] p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-8 w-32 rounded bg-slate-200"/><div className="h-52 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
 
   if (error || !profile) return (
-    <div className="min-h-[65vh] bg-[#F8F7FC] px-4 py-8">
+    <div className="min-h-[65vh] bg-[#F6F1FF] px-4 py-8">
       <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-6 text-center">
         <AlertCircle className="mx-auto h-8 w-8 text-amber-500"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Profil belum tersedia</h1>
         <p className="mt-2 text-sm text-slate-500">{error}</p>
-        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#24105F] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Jelajahi Jasa</button>
+        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Jelajahi Jasa</button>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F7FC] pb-12">
+    <div className="min-h-screen bg-[#F6F1FF] pb-12">
       <div className="bg-gradient-to-br from-[#24105F] to-[#5416B8] px-4 pb-16 pt-5 text-white">
         <div className="mx-auto max-w-4xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke jasa profesional</button>

@@ -669,10 +669,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.18),_transparent_44%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] py-3 sm:py-8">
-      <div className="mx-auto w-full max-w-6xl space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.18),_transparent_44%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] py-2.5 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col gap-3 rounded-[22px] border border-white bg-white/90 p-3.5 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-6">
+        <div className="flex flex-col gap-2.5 rounded-[20px] border border-white bg-white/95 p-3 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-6">
           <div>
             <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
               Manajemen Reservasi & Transaksi

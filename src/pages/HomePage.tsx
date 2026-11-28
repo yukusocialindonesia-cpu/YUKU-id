@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Users, BriefcaseBusiness, Search, Sparkles } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
@@ -32,6 +32,35 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const pullDistance = useRef(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    if (window.scrollY > 0 || refreshing) {
+      touchStartY.current = null;
+      return;
+    }
+    touchStartY.current = event.touches[0]?.clientY ?? null;
+    pullDistance.current = 0;
+  }, [refreshing]);
+
+  const handleTouchMove = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartY.current === null || window.scrollY > 0 || refreshing) return;
+    const distance = (event.touches[0]?.clientY ?? touchStartY.current) - touchStartY.current;
+    pullDistance.current = Math.max(0, Math.min(distance, 130));
+  }, [refreshing]);
+
+  const handleTouchEnd = useCallback(() => {
+    const shouldRefresh = touchStartY.current !== null && pullDistance.current >= 85 && window.scrollY <= 0 && !refreshing;
+    touchStartY.current = null;
+    pullDistance.current = 0;
+    if (!shouldRefresh) return;
+    setRefreshing(true);
+    setRefreshKey((key) => key + 1);
+    window.setTimeout(() => setRefreshing(false), 900);
+  }, [refreshing]);
 
   useEffect(() => {
     const target = promoSectionRef.current;
@@ -89,7 +118,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]">
-      <motion.section {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
@@ -128,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </motion.section>
 
-      <motion.div {...reveal(0.04)} className="yuku-home-hero hidden md:block">
+      <motion.div key={`hero-${refreshKey}`} {...reveal(0.04)} className="yuku-home-hero hidden md:block">
         <HeroSection
           onExploreClick={() => onNavigate('/talent')}
           onSearch={handleSearch}
@@ -137,30 +166,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div {...reveal(0.06)} className="yuku-home-section bg-white">
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-white">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
-      <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
+      <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
 
-      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+      <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
+      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div {...reveal(0.14)} className="yuku-home-section bg-white">
+      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-white">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>
 
-      <motion.div {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
+      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -168,7 +197,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div {...reveal(0.18)} className="block">
+      <motion.div key={`cta-${refreshKey}`} {...reveal(0.18)} className="block">
         <TalentCtaSection
           onExploreClick={() => onNavigate('/talent')}
           onRegisterCustomerClick={() => onNavigate('/register')}
@@ -176,7 +205,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
         />
       </motion.div>
-      <motion.div {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
+      <motion.div key={`faq-${refreshKey}`} {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
     </div>
   );
 };

@@ -1365,7 +1365,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-lg hover:bg-slate-300"
+                  className="min-h-11 rounded-xl bg-slate-100 px-4 py-2 font-bold text-slate-700 transition hover:bg-slate-200"
                 >
                   Tutup
                 </button>
@@ -1373,7 +1373,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             ) : (
               <form onSubmit={handleBookingSubmit} className="max-h-[min(72dvh,680px)] space-y-3.5 overflow-y-auto overscroll-contain px-0.5 pb-2 text-xs sm:max-h-[min(78dvh,760px)] sm:space-y-5">
                 {bookingError && (
-                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-2.5">
+                  <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-rose-900 shadow-sm">
                     <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                     <div className="space-y-2">
                       <p className="leading-relaxed font-medium">{bookingError}</p>
@@ -1393,14 +1393,14 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="rounded-xl border border-[#E5D9F5] bg-[#F6F1FF] p-3.5 leading-relaxed text-[#53169D]">
+                <div className="rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-[#F6F1FF] to-white p-4 leading-relaxed text-[#53169D] shadow-sm">
                   <strong>Ketentuan Layanan YUKU:</strong>{' '}
                   {bookingMode === 'offline'
                     ? 'Pertemuan tatap muka wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
                     : 'Untuk sesi online, tentukan platform atau kanal komunikasi yang akan digunakan. Jangan membagikan data pribadi atau informasi sensitif.'}
                 </div>
                 {!isPaymentCheckoutEnabled && (
-                  <div className="p-3 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 leading-relaxed">
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 leading-relaxed text-amber-900">
                     Pemesanan berbayar sedang dipersiapkan dan belum dapat digunakan. Anda masih dapat melihat detail layanan, tetapi belum bisa mengirim booking.
                   </div>
                 )}
@@ -1442,7 +1442,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={bookingMode}
                       onChange={(e) => setBookingMode(e.target.value as 'offline' | 'online')}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-white p-3 text-base outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {talent.serviceMode !== 'Online Only' && (
                         <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>
@@ -1595,14 +1595,14 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     type="button"
                     onClick={handleCloseModal}
                     disabled={isSubmittingBooking}
-                    className="w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer"
+                    className="min-h-11 w-full rounded-xl px-4 py-2 font-semibold text-slate-600 transition-colors hover:bg-slate-100 cursor-pointer sm:w-auto"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmittingBooking || !isPaymentCheckoutEnabled}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-[#6C1DC9] text-white font-bold rounded-lg hover:bg-[#53169D] shadow-xs cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-5 py-2.5 font-bold text-white shadow-md shadow-purple-200 transition hover:brightness-110 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     {isSubmittingBooking ? (
                       <>
@@ -1626,7 +1626,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               Permintaan Booking Berhasil Dibuat
             </h4>
             
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left space-y-2 max-w-md mx-auto">
+            <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-[#F6F1FF] to-white p-4 text-left shadow-sm">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-500">Kode Booking Resmi:</span>
                 <span className="font-mono font-bold text-purple-900 bg-[#F6F1FF] px-2 py-0.5 rounded">
@@ -1664,7 +1664,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   handleCloseModal();
                   onNavigate('/riwayat-booking');
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#6C1DC9] text-white font-bold rounded-lg hover:bg-[#53169D] cursor-pointer text-xs flex items-center justify-center gap-1.5 shadow-xs"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-200 transition hover:brightness-110 cursor-pointer sm:w-auto"
               >
                 <span>Bayar Sekarang</span>
                 <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
@@ -1672,7 +1672,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-lg hover:bg-slate-200 cursor-pointer text-xs"
+                className="min-h-12 w-full rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 cursor-pointer sm:w-auto"
               >
                 Tutup
               </button>

@@ -7,6 +7,9 @@ on:
         description: "OTA bundle version (for example 1.0.1)"
         required: true
         type: string
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -23,7 +26,7 @@ jobs:
     env:
       SUPABASE_URL: https://sbqvltqzzcsqzijgumld.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      YUKU_OTA_VERSION: ${{ inputs.version }}
+      YUKU_OTA_VERSION: ${{ inputs.version || format('1.0.{0}', github.run_number + 1) }}
     steps:
       - uses: actions/checkout@v4
         name: Checkout

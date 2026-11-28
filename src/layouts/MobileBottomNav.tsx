@@ -30,26 +30,27 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const ordersRoute: AppRoute | null =
     role === 'admin' ? '/admin' : customerAvailable ? '/riwayat-booking' : talentWorkspaceAvailable ? '/dashboard-talent' : null;
 
+  const profileRoute: AppRoute | null = !loggedIn
+    ? '/login'
+    : role === 'admin'
+      ? '/admin'
+      : customerAvailable
+        ? '/profil-saya'
+        : talentWorkspaceAvailable
+          ? '/dashboard-talent'
+          : accessSnapshot?.capabilities.professionalProvider
+            ? '/daftar-jasa-profesional'
+            : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')
+              ? '/merchant-center'
+              : null;
+
   const openProfile = () => {
-    if (!loggedIn) {
-      onNavigate('/login');
+    if (profileRoute) {
+      onNavigate(profileRoute);
       return;
     }
-    if (role === 'admin') {
-      onNavigate('/admin');
-    } else if (customerAvailable) {
-      // Akses Customer tetap tersedia pada akun multi-profil, termasuk Talent.
-      onNavigate('/profil-saya');
-    } else if (talentWorkspaceAvailable) {
-      onNavigate('/dashboard-talent');
-    } else if (accessSnapshot?.capabilities.professionalProvider) {
-      onNavigate('/daftar-jasa-profesional');
-    } else if (accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')) {
-      onNavigate('/merchant-center');
-    } else {
-      // Sesi aktif tetapi belum memiliki workspace yang dapat dibuka.
-      window.dispatchEvent(new CustomEvent('yuku:open-menu'));
-    }
+    // Sesi aktif tetapi belum memiliki workspace yang dapat dibuka.
+    window.dispatchEvent(new CustomEvent('yuku:open-menu'));
   };
 
   const items: NavEntry[] = [
@@ -70,7 +71,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
         }
       },
     },
-    { label: 'Profil', route: null, icon: <User className={icon} strokeWidth={2.1} />, onPress: openProfile },
+    { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2.1} />, onPress: openProfile },
   ];
 
   const navShell =

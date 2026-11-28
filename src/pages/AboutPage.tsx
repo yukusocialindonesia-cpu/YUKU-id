@@ -10,15 +10,15 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="relative isolate overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative isolate overflow-hidden py-7 sm:py-12 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 rounded-[2rem] border border-white/80 bg-white px-5 py-9 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-12">
+        <div className="text-center mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 text-purple-800 text-xs font-bold rounded-full mb-5 shadow-sm ring-1 ring-purple-100">
             <Sparkles className="w-3.5 h-3.5 text-purple-700" />
             <span>Kisah & Visi Kami</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
+          <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
             Tentang YUKU
           </h1>
           <p className="text-base sm:text-lg text-purple-900/80 font-bold mb-4">
@@ -30,8 +30,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Brand Story & Philosophy */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-16">
-          <div className="lg:col-span-6 space-y-4 rounded-[1.75rem] border border-white/90 bg-white p-6 shadow-[0_20px_55px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:p-8 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-6 items-stretch mb-8 sm:mb-12">
+          <div className="lg:col-span-6 space-y-4 rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm shadow-[0_20px_55px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:p-7 text-sm sm:text-base text-slate-700 leading-relaxed">
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
               Menghadirkan Solusi Kesepian Modern di Tengah Hiruk-Pikuk Kota
             </h2>
@@ -46,7 +46,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-gradient-to-br from-[#1E0938] via-[#321052] to-[#6421A0] rounded-[2rem] p-8 sm:p-10 text-white shadow-[0_28px_65px_-24px_rgba(30,9,56,0.55)] ring-1 ring-white/15 relative overflow-hidden">
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#1E0938] via-[#321052] to-[#6421A0] rounded-2xl p-5 sm:rounded-[2rem] sm:p-9 text-white shadow-[0_28px_65px_-24px_rgba(30,9,56,0.55)] ring-1 ring-white/15 relative overflow-hidden">
             <div className="relative z-10 space-y-6">
               <BrandLogo size="lg" showTagline={true} inverted={true} />
               <div className="space-y-3 pt-4 border-t border-purple-300/30 text-sm text-purple-100 leading-relaxed">
@@ -75,11 +75,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {CORE_VALUES.map((val) => (
               <div
                 key={val.title}
-                className="bg-white p-6 rounded-[1.5rem] border border-white shadow-[0_18px_45px_-32px_rgba(76,29,149,0.35)] ring-1 ring-purple-100/70 backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(76,29,149,0.38)]"
+                className="bg-white p-4 sm:p-5 rounded-2xl border border-white shadow-[0_18px_45px_-32px_rgba(76,29,149,0.35)] ring-1 ring-purple-100/70 backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(76,29,149,0.38)]"
               >
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Call to action */}
-        <div className="bg-white rounded-[2rem] border border-white p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-[0_28px_70px_-38px_rgba(76,29,149,0.38)] ring-1 ring-purple-100 backdrop-blur-2xl">
+        <div className="bg-white rounded-2xl border border-violet-100/80 p-5 sm:rounded-[2rem] sm:p-10 text-center max-w-4xl mx-auto shadow-[0_28px_70px_-38px_rgba(76,29,149,0.38)] ring-1 ring-purple-100 backdrop-blur-2xl">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
             Ingin Mengalami Momen Nyata Bersama Teman Baru?
           </h2>
@@ -104,13 +104,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => onNavigate('/talent')}
-              className="px-6 py-3.5 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
             >
               Jelajahi Talent
             </button>
             <button
               onClick={() => onNavigate('/register')}
-              className="px-6 py-3.5 bg-white/90 hover:bg-purple-50 text-slate-800 font-bold text-xs sm:text-sm rounded-2xl border border-purple-100 shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-white/90 hover:bg-purple-50 text-slate-800 font-bold text-xs sm:text-sm rounded-2xl border border-purple-100 shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               Daftar Akun Customer
             </button>

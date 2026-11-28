@@ -58,7 +58,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-purple-100/80 backdrop-blur-2xl sm:p-8 space-y-6">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
@@ -77,7 +77,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             onClick={() => setRole('customer')}
             className={`min-h-11 py-2 rounded-lg transition-all cursor-pointer ${
               role === 'customer'
-                ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100'
+                ? 'bg-white text-[#53169D] shadow-md ring-1 ring-[#DDCCFF]'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -91,7 +91,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             }}
             className={`py-2 rounded-lg transition-all cursor-pointer ${
               role === 'talent'
-                ? 'bg-white text-purple-900 shadow-xs'
+                ? 'bg-white text-[#53169D] shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -120,7 +120,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="Nama Lengkap"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100/80 text-xs transition-all"
+                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-[#6C1DC9] focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 text-xs"
+                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="08123456789"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 text-xs"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
                 />
               </div>
             </div>
@@ -172,7 +172,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="Minimal 8 karakter"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 text-xs"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   required
                   checked={agreeAge}
                   onChange={(e) => setAgreeAge(e.target.checked)}
-                  className="accent-purple-700 rounded mt-0.5"
+                  className="accent-[#6C1DC9] rounded mt-0.5"
                 />
                 <span>
                   Saya menyatakan telah <strong>berusia minimal 18 tahun</strong> dan bersedia
@@ -199,7 +199,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   required
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="accent-purple-700 rounded mt-0.5"
+                  className="accent-[#6C1DC9] rounded mt-0.5"
                 />
                 <span>
                   Saya memahami YUKU <strong>bukan platform kencan/seksual</strong> dan menyetujui
@@ -211,7 +211,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-gradient-to-r from-purple-700 via-purple-700 to-fuchsia-700 hover:from-purple-800 hover:to-fuchsia-800 text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
+              className="w-full py-3.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
               <span>{loading ? 'Memproses...' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -232,7 +232,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <ResendConfirmation email={email} startCooldown />
             <button
               onClick={() => onNavigate('/login')}
-              className="px-5 py-2.5 bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-lg transition-all"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white text-xs font-semibold rounded-xl shadow-md shadow-[#53169D]/15 hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
               Masuk ke Halaman Login
             </button>
@@ -244,7 +244,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           Sudah memiliki akun?{' '}
           <button
             onClick={() => onNavigate('/login')}
-            className="text-purple-700 font-bold hover:text-fuchsia-700 hover:underline transition-colors"
+            className="text-[#6C1DC9] font-bold hover:text-[#53169D] hover:underline transition-colors"
           >
             Masuk di Sini
           </button>

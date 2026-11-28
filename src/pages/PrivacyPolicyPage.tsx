@@ -7,7 +7,7 @@ export const PrivacyPolicyPage: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 rounded-[2rem] border border-white/80 bg-white/70 p-6 shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-8">
-          <div className="flex items-center gap-2 text-xs font-bold text-purple-700 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#6C1DC9] uppercase tracking-wider mb-2">
             <Lock className="w-4 h-4" />
             <span>Kerahasiaan & Perlindungan Data Pribadi</span>
           </div>
@@ -76,7 +76,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               5. Hak Pengguna & Pengajuan Informasi
             </h2>
             <p>
-              Anda memiliki hak untuk memperbarui informasi profil Anda, meminta salinan data pribadi, atau mengajukan permohonan penutupan akun dengan menghubungi Pusat Bantuan YUKU melalui <a href="mailto:yukufriends@gmail.com" className="text-purple-700 underline font-semibold">yukufriends@gmail.com</a>.
+              Anda memiliki hak untuk memperbarui informasi profil Anda, meminta salinan data pribadi, atau mengajukan permohonan penutupan akun dengan menghubungi Pusat Bantuan YUKU melalui <a href="mailto:yukufriends@gmail.com" className="text-[#6C1DC9] underline font-semibold">yukufriends@gmail.com</a>.
             </p>
           </section>
         </div>

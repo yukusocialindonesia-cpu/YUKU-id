@@ -24,7 +24,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
     <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-white/80 bg-white/65 px-6 py-8 text-center shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10">
-          <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-1 block">
+          <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-1 block">
             Dukungan Pengguna
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#1E0938] tracking-tight mb-2">
@@ -39,7 +39,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="flex flex-col justify-between rounded-3xl border border-white/80 bg-white/75 p-6 shadow-[0_18px_45px_-28px_rgba(76,29,149,0.4)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_-28px_rgba(76,29,149,0.45)]">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#EEE5FF] text-[#6C1DC9] flex items-center justify-center mb-3">
                 <Mail className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Email Resmi</h3>
@@ -51,7 +51,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               href="https://mail.google.com/mail/?view=cm&fs=1&to=yukufriends@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-purple-700 hover:text-purple-900"
+              className="text-xs font-bold text-[#6C1DC9] hover:text-purple-900"
             >
               yukufriends@gmail.com
             </a>
@@ -102,28 +102,28 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                   className="flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-white/55 p-3 transition-all hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white hover:shadow-md"
                 >
                   <span>Cara membatalkan booking & refund</span>
-                  <span className="text-purple-600 font-bold">Lihat &rarr;</span>
+                  <span className="text-[#53169D] font-bold">Lihat &rarr;</span>
                 </li>
                 <li
                   onClick={() => onNavigate('/cara-kerja')}
                   className="flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-white/55 p-3 transition-all hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white hover:shadow-md"
                 >
                   <span>Pedoman pertemuan di tempat umum</span>
-                  <span className="text-purple-600 font-bold">Lihat &rarr;</span>
+                  <span className="text-[#53169D] font-bold">Lihat &rarr;</span>
                 </li>
                 <li
                   onClick={() => onNavigate('/daftar-talent')}
                   className="flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-white/55 p-3 transition-all hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white hover:shadow-md"
                 >
                   <span>Penghasilan talent & pencairan saldo</span>
-                  <span className="text-purple-600 font-bold">Lihat &rarr;</span>
+                  <span className="text-[#53169D] font-bold">Lihat &rarr;</span>
                 </li>
                 <li
                   onClick={() => onNavigate('/syarat-ketentuan')}
                   className="flex cursor-pointer items-center justify-between rounded-xl border border-transparent bg-white/55 p-3 transition-all hover:-translate-y-0.5 hover:border-violet-200 hover:bg-white hover:shadow-md"
                 >
                   <span>Syarat verifikasi KTP 18+ tahun</span>
-                  <span className="text-purple-600 font-bold">Lihat &rarr;</span>
+                  <span className="text-[#53169D] font-bold">Lihat &rarr;</span>
                 </li>
               </ul>
             </div>

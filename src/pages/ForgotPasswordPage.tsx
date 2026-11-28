@@ -103,7 +103,7 @@ export const ForgotPasswordPage: React.FC<ForgotPasswordPageProps> = ({ onNaviga
           <button
             type="button"
             onClick={() => onNavigate('/login')}
-            className="inline-flex items-center gap-1.5 text-purple-700 font-bold hover:text-fuchsia-700 hover:underline transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-purple-700 font-bold hover:text-[#6C1DC9] hover:underline transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Halaman Masuk</span>

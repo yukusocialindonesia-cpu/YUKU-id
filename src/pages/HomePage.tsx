@@ -88,9 +88,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="yuku-home-feed relative isolate flex min-h-screen flex-col overflow-hidden bg-[#F6F1FF] text-[#6C1DC9]">
-      <motion.section {...reveal(0)} className="px-4 pt-3 pb-3 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-4 text-white shadow-[0_18px_38px_rgba(61,17,116,0.22)]">
+    <div className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]">
+      <motion.section {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
+        <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">
@@ -101,27 +101,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="mt-1 truncate text-[10px] font-medium text-white/70">Teman, aktivitas & layanan</p>
               </div>
             </div>
-            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/12 text-white transition active:scale-95">
-              <Search className="h-[18px] w-[18px]" strokeWidth={2.2} />
+            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
+              <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative mt-5">
+          <div className="relative mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-3 max-w-[290px] text-[25px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[290px] text-[11px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
+            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative mt-5 grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[62px] items-center gap-2.5 rounded-2xl border border-white/15 bg-white/12 px-3 text-left backdrop-blur-sm transition active:scale-[0.98]">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
+          <div className="relative mt-3.5 grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[62px] items-center gap-2.5 rounded-2xl border border-white/15 bg-white/12 px-3 text-left backdrop-blur-sm transition active:scale-[0.98]">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
             </button>
           </div>
@@ -141,7 +141,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div {...reveal(0.06)} className="hidden sm:block yuku-home-section bg-white">
+      <motion.div {...reveal(0.06)} className="yuku-home-section bg-white">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
@@ -153,14 +153,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </motion.div>
 
       <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div {...reveal(0.12)} className="hidden sm:block yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+      <motion.div {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div {...reveal(0.14)} className="hidden sm:block yuku-home-section bg-white">
+      <motion.div {...reveal(0.14)} className="yuku-home-section bg-white">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>
 
-      <motion.div {...reveal(0.16)} ref={promoSectionRef} className="hidden sm:block yuku-home-section bg-[#F6F1FF]">
+      <motion.div {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div {...reveal(0.18)} className="hidden sm:block">
+      <motion.div {...reveal(0.18)} className="block">
         <TalentCtaSection
           onExploreClick={() => onNavigate('/talent')}
           onRegisterCustomerClick={() => onNavigate('/register')}
@@ -176,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
         />
       </motion.div>
-      <motion.div {...reveal(0.2)} className="hidden sm:block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
+      <motion.div {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
     </div>
   );
 };

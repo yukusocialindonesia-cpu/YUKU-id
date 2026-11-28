@@ -31,7 +31,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
     <div className="relative isolate overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-5 py-8 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9">
-          <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-1 block">
+          <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
             Pusat Informasi & Tanya Jawab
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#1E0938] tracking-tight mb-3">
@@ -62,7 +62,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-gradient-to-r from-purple-800 to-fuchsia-700 text-white shadow-md shadow-purple-900/15 ring-1 ring-white/20'
+                  ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-900/15 ring-1 ring-white/20'
                   : 'bg-white/75 text-slate-600 border border-white shadow-sm hover:bg-white hover:-translate-y-0.5 hover:shadow-md'
               }`}
             >
@@ -81,12 +81,12 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-purple-700 transition-colors cursor-pointer"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-[#53169D] transition-colors cursor-pointer"
                 >
                   <span className="text-xs sm:text-sm">{item.q}</span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                      openIndex === idx ? 'rotate-180 text-purple-700' : ''
+                      openIndex === idx ? 'rotate-180 text-[#53169D]' : ''
                     }`}
                   />
                 </button>

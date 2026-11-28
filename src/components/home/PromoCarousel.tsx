@@ -73,21 +73,21 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   };
 
   return (
-    <section aria-label="Ruang Promosi YUKU" className="relative py-2.5 sm:py-10 bg-gradient-to-b from-white via-[#F8FAFF] to-[#F6F1FF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section aria-label="Ruang Promosi YUKU" className="relative bg-gradient-to-b from-white via-[#F8FAFF] to-[#F6F1FF] py-4 sm:py-10">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="w-full aspect-[16/9] md:max-w-[1000px] md:mx-auto rounded-[22px] sm:rounded-3xl bg-gradient-to-br from-purple-50 to-slate-100 animate-pulse border border-purple-100/80" />
+          <div className="aspect-[16/9] w-full animate-pulse rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-br from-[#F6F1FF] to-slate-100 sm:rounded-3xl md:mx-auto md:max-w-[1000px]" />
         ) : totalSlides === 0 ? (
-          <div className="w-full min-h-[112px] sm:aspect-[21/6] rounded-2xl border border-slate-200 bg-gradient-to-r from-[#F6F1FF] via-purple-50/60 to-slate-50 px-3.5 py-4 sm:px-6 sm:py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-start gap-3 sm:gap-4 max-w-2xl">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#3D1174] text-white flex items-center justify-center shrink-0">
+          <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
+            <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#53169D] to-[#8B5CF6] text-white sm:h-11 sm:w-11">
                 <Megaphone className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-bold text-[#3D1174]">
+                <h3 className="text-[12px] font-extrabold text-[#3D1174] sm:text-base">
                   Etalase Poster Promosi Resmi
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-[10px] leading-relaxed text-slate-600 sm:text-sm">
                   Belum ada poster promosi aktif saat ini. Penawaran spesial, kampanye komunitas, dan pengumuman resmi YUKU akan tampil berjalan otomatis di sini.
                 </p>
               </div>
@@ -96,16 +96,20 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/talent')}
-              className="w-full sm:w-auto px-4 py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+              className="min-h-9 w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 py-2 text-[10px] font-extrabold text-white transition-colors hover:from-[#3D1174] hover:to-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] sm:min-h-11 sm:w-auto sm:text-xs"
             >
               Jelajahi Talent
             </button>
           </div>
         ) : (
           <div
-            className="relative md:max-w-[1000px] md:mx-auto"
+            className="relative md:mx-auto md:max-w-[1000px]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsPaused(false);
+            }}
             onTouchStart={(e) => {
               setTouchStartX(e.touches[0]?.clientX ?? null);
               setIsPaused(true);
@@ -126,7 +130,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
           >
             {/* Kotak mengikuti rasio asli poster yang sedang tampil (dibatasi 3:2 sampai 3:1), jadi poster tidak terpotong. */}
             <div
-              className="w-full rounded-[22px] sm:rounded-[28px] overflow-hidden border border-white/90 bg-slate-900 relative shadow-[0_12px_32px_rgba(108,29,201,0.10)] sm:shadow-[0_20px_48px_rgba(108,29,201,0.14)] ring-1 ring-purple-100/80 touch-pan-y"
+              className="relative w-full touch-pan-y overflow-hidden rounded-[18px] border border-white/90 bg-slate-900 shadow-[0_10px_26px_rgba(108,29,201,0.10)] ring-1 ring-[#6C1DC9]/10 sm:rounded-[28px] sm:shadow-[0_20px_48px_rgba(108,29,201,0.14)]"
               style={{ aspectRatio: String(frameRatio) }}
             >
               {promotions.map((promo, index) => {
@@ -224,7 +228,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                           aria-selected={isCurrent}
                           aria-label={`Tampilkan poster ${index + 1}: ${promo.title}`}
                           onClick={() => setActiveIndex(index)}
-                          className="min-w-[28px] min-h-[40px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] rounded-lg"
+                          className="flex min-h-9 min-w-7 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
                         >
                           <span
                             className={`block h-2 rounded-full transition-all duration-200 ${

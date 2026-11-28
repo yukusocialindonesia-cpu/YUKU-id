@@ -9,7 +9,7 @@ export const TermsPage: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 rounded-[2rem] border border-white/80 bg-white/70 p-6 shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-8">
-          <div className="flex items-center gap-2 text-xs font-bold text-purple-700 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#6C1DC9] uppercase tracking-wider mb-2">
             <FileText className="w-4 h-4" />
             <span>Dokumen Ketentuan Layanan</span>
           </div>
@@ -27,7 +27,7 @@ export const TermsPage: React.FC = () => {
             <ShieldCheck className="w-5 h-5 shrink-0" />
             <span>Prinsip Fundamental Platform YUKU</span>
           </div>
-          <p className="text-purple-200/90">
+          <p className="text-violet-100/90">
             YUKU adalah platform Social Experience & Paid Companionship Marketplace. YUKU secara tegas <strong>BUKAN aplikasi kencan (dating app)</strong> dan <strong>BUKAN penyedia layanan seksual dalam bentuk apa pun</strong>. Seluruh pengguna wajib berusia minimal <strong>18 tahun</strong>.
           </p>
         </div>

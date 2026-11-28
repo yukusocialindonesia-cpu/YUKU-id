@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, Flame, ChevronDown, Activity, CalendarDays, Music2, Heart, Utensils, Dumbbell, Gamepad2, Sparkles, Star } from 'lucide-react';
+import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Activity, CalendarDays, Music2, Heart, Utensils, Dumbbell, Gamepad2, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
@@ -390,15 +390,19 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedCity('Semua Kota');
     setSelectedGender('Semua');
     setSelectedMode('all');
+    setSortBy('popular');
+    setCustomerLocation(null);
+    setNearestTalentDistances(null);
+    setGpsMessage(null);
   };
 
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="min-h-screen bg-[#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.12),_transparent_34%),#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[24px] sm:rounded-[26px] border-x-0 border-b border-purple-900/10 sm:border bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-4 pb-4 pt-4 text-white shadow-[0_14px_34px_rgba(58,19,87,0.18)] sm:px-7 sm:py-6">
+        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-x-0 border-b border-white/15 sm:border bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pb-5 pt-5 text-white shadow-[0_18px_40px_rgba(58,19,87,0.22)] ring-1 ring-white/10 sm:px-7 sm:py-7">
           <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-300/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
           <div className="relative">
@@ -486,9 +490,38 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </section>
         )}
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-4 bg-[#F8F3FF]/95 px-4 pb-1 pt-0 backdrop-blur-sm sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
+        {/* Jalur discovery: rekomendasi, layanan online, dan talent terdekat. */}
+        <section aria-label="Jelajah cepat" className="mb-3 grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            aria-pressed={selectedMode === 'all' && sortBy === 'popular'}
+            onClick={() => { setSelectedMode('all'); setSortBy('popular'); setCustomerLocation(null); setNearestTalentDistances(null); setGpsMessage(null); }}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'all' && sortBy === 'popular' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><Star className="h-3.5 w-3.5" />Rekomendasi</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedMode === 'online'}
+            onClick={() => setSelectedMode('online')}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'online' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><Activity className="h-3.5 w-3.5" />Layanan Online</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={Boolean(customerLocation)}
+            onClick={() => { setSelectedMode('all'); handleUseMyLocation(); }}
+            disabled={gpsLoading}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all disabled:opacity-60 sm:text-xs ${customerLocation ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><MapPin className="h-3.5 w-3.5" />{gpsLoading ? 'Mencari...' : 'Terdekat'}</span>
+          </button>
+        </section>
+
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF]/95 px-3 pb-2 pt-1 backdrop-blur-md sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white/90 p-1 sm:p-5 rounded-xl sm:rounded-[26px] border border-white/90 shadow-[0_8px_24px_rgba(76,29,149,0.07)] ring-1 ring-purple-100/70 mb-1 sm:mb-8 space-y-1 sm:space-y-4 backdrop-blur-none sm:backdrop-blur-xl">
+        <div className="relative bg-white/95 p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4 backdrop-blur-md sm:backdrop-blur-xl">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
@@ -565,9 +598,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
+                aria-pressed={selectedActivity === 'all'}
                 className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedActivity === 'all'
-                    ? 'bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
+                    ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
                     : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
                 }`}
               >
@@ -578,9 +612,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedActivity(cat.id)}
+                  aria-pressed={selectedActivity === cat.id}
                   className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedActivity === cat.id
-                      ? 'bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
+                      ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
                       : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
                   }`}
                 >
@@ -601,6 +636,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     key={gender}
                     type="button"
                     onClick={() => setSelectedGender(gender)}
+                    aria-pressed={selectedGender === gender}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedGender === gender
                         ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
@@ -626,6 +662,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     key={mode.id}
                     type="button"
                     onClick={() => setSelectedMode(mode.id)}
+                    aria-pressed={selectedMode === mode.id}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedMode === mode.id
                         ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
@@ -659,7 +696,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-colors ${selectedActivity === 'all' ? 'bg-purple-700 text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700'}`}
+              className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -669,7 +706,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
-                className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-colors ${selectedActivity === cat.id ? 'bg-purple-700 text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700'}`}
+                className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
               </button>
@@ -679,11 +716,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="sm:hidden mb-2 flex items-center justify-between">
-          <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#32134F]"><Flame className="h-4 w-4 fill-orange-500 text-orange-500" />Jelajahi Talent</h2>
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
-            <Flame className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-9 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-2 pr-6 text-[10px] font-semibold text-purple-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
+            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-3 pr-7 text-[11px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>
@@ -696,7 +733,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-80 rounded-[28px] border border-white bg-white/70 shadow-[0_12px_34px_rgba(76,29,149,0.07)] animate-pulse" />
+              <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(108,29,201,0.08)] animate-pulse" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -715,7 +752,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className="space-y-2 pb-3 sm:pb-0">
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-5 lg:grid-cols-3">
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

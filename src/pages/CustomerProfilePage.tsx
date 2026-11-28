@@ -8,6 +8,8 @@ import {
   Mail,
   Phone,
   Save,
+  KeyRound,
+  ChevronRight,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -272,7 +274,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <p>{errorMessage}</p>
           </div>
         )}
-        <button type="button" onClick={() => onNavigate('/')} className="mt-4 text-sm font-bold text-purple-700">
+        <button type="button" onClick={() => onNavigate('/')} className="mt-4 text-sm font-bold text-[#53169D]">
           Kembali ke Beranda
         </button>
       </div>
@@ -284,9 +286,9 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
   return (
     <>
     {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-4 py-6 sm:py-12">
-      <div className="max-w-3xl mx-auto">
-        <div className="mb-6">
+    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-3 py-4 sm:px-4 sm:py-10">
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-xs font-bold text-purple-800">
             <UserRound className="w-3.5 h-3.5" />
             Akun Customer
@@ -295,17 +297,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-[24px] sm:rounded-[30px] border border-white shadow-[0_24px_60px_-28px_rgba(76,29,149,0.3)] ring-1 ring-violet-100/80 overflow-hidden">
-          <div className="p-5 sm:p-8 border-b border-violet-100/80 bg-gradient-to-br from-white via-violet-50/70 to-purple-50/60 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-[28px] border border-violet-100 bg-white shadow-[0_16px_42px_-26px_rgba(76,29,149,0.28)] ring-1 ring-purple-100/80 overflow-hidden">
+          <div className="p-4 sm:p-7 border-b border-[#E5D9F5] bg-gradient-to-br from-white via-[#F6F1FF] to-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
             <div className="relative shrink-0">
-              <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-violet-200 overflow-hidden flex items-center justify-center">
+              <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
                   <PhotoLightbox src={currentAvatar} alt="Foto profil Customer" className="h-full w-full" imageClassName="h-full w-full object-cover" />
                 ) : (
                   <UserRound className="w-10 h-10 text-purple-500" />
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 w-11 h-11 rounded-full bg-purple-700 text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800" title="Ubah foto profil">
+              <label className="absolute bottom-0 right-0 w-11 h-11 rounded-full bg-[#53169D] text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800" title="Ubah foto profil">
                 <Camera className="w-4 h-4" />
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatarChange} className="sr-only" />
               </label>
@@ -313,11 +315,11 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <div className="text-center sm:text-left min-w-0">
               <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Customer YUKU'}</h2>
               <p className="text-xs text-slate-500 mt-1">Foto JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
-              {avatarFile && <p className="text-xs text-purple-700 mt-2 break-all">Foto baru: {avatarFile.name}</p>}
+              {avatarFile && <p className="text-xs text-[#53169D] mt-2 break-all">Foto baru: {avatarFile.name}</p>}
             </div>
           </div>
 
-          <div className="p-5 sm:p-8 space-y-5">
+          <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-7">
             {errorMessage && (
               <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -333,21 +335,21 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
             <div>
               <label htmlFor="customer-display-name" className="block text-sm font-bold text-slate-700 mb-1.5">Nama Tampilan</label>
-              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100" placeholder="Nama yang ingin ditampilkan" />
+              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Nama yang ingin ditampilkan" />
             </div>
 
             <div>
               <label htmlFor="customer-city" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <MapPin className="inline w-4 h-4 mr-1 text-slate-400" />Kota
               </label>
-              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100" placeholder="Contoh: Bogor" />
+              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Contoh: Bogor" />
             </div>
 
             <div>
               <label htmlFor="customer-gender" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <VenusAndMars className="inline w-4 h-4 mr-1 text-slate-400" />Jenis Kelamin
               </label>
-              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100">
+              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm">
                 <option value="">Belum dipilih</option>
                 {GENDER_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
@@ -361,21 +363,37 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <p className="text-right text-xs text-slate-400 mt-1">{bio.length}/500</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-violet-50/70 border border-violet-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
+            <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 sm:gap-4">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-purple-50/70 border border-purple-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Mail className="inline w-3.5 h-3.5 mr-1" />Email Akun</p>
                 <p className="text-sm text-slate-700 break-all">{user.email || 'Tidak tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Hubungi bantuan YUKU untuk mengubah email.</p>
               </div>
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-violet-50/70 border border-violet-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-purple-50/70 border border-purple-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Phone className="inline w-3.5 h-3.5 mr-1" />Nomor WhatsApp</p>
                 <p className="text-sm text-slate-700 break-words">{phoneNumber || 'Belum tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Informasi kontak tidak diubah dari halaman ini.</p>
               </div>
             </div>
 
+            <div className="rounded-2xl border border-[#E5D9F5] bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEE5FF]/70 p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6C1DC9] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
+                  <KeyRound className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-extrabold text-[#1E0938]">Keamanan Akun</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Perbarui kata sandi untuk menjaga akun tetap aman.</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6C1DC9] hover:text-white">
+                Ganti Sandi
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+
             <div className="pt-2">
-              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-700 via-purple-700 to-violet-700 text-white text-sm font-bold shadow-[0_12px_26px_-10px_rgba(126,34,206,0.6)] ring-1 ring-white/30 transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-10px_rgba(126,34,206,0.65)] hover:from-purple-800 disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
+              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-12 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] text-white text-sm font-bold shadow-[0_12px_26px_-10px_rgba(108,29,201,0.45)] ring-1 ring-white/30 transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>

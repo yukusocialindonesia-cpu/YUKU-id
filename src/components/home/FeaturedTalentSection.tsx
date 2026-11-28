@@ -80,25 +80,25 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
     void loadFeaturedTalents();
   }, []);
 
-  // Beranda menampilkan maksimal enam Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
+  // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);
 
   return (
-    <section className="relative py-2.5 md:py-12 bg-transparent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative bg-transparent py-3 md:py-12">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-end justify-between mb-1.5 md:mb-7 gap-2 md:gap-4">
+        <div className="mb-2 flex items-center justify-between gap-2 md:mb-7 md:items-end md:gap-4">
           <div>
             <span className="text-[9px] sm:text-xs font-extrabold text-[#8B5CF6] tracking-[0.16em] uppercase mb-1 block">
               TEMAN AKTIVITAS PILIHAN
             </span>
-            <h2 className="text-[19px] sm:text-3xl font-extrabold text-[#3D1174] tracking-[-0.04em]">
+            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-3xl">
               Talent Pilihan
             </h2>
           </div>
           <button
             onClick={onViewAllClick}
-            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-xs md:text-sm font-extrabold text-[#6C1DC9] hover:text-[#53169D] transition-colors cursor-pointer"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#6C1DC9]/[0.07] px-3 text-[10px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/[0.12] hover:text-[#53169D] md:text-sm"
           >
             <span className="md:hidden">Lihat Semua</span>
             <span className="hidden md:inline">Lihat Semua</span>
@@ -107,7 +107,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         </div>
 
         {!loading && !errorMsg && talents.length > 0 && (
-          <div className="mb-1.5 md:mb-6 hidden sm:block">
+          <div className="mb-2.5 block md:mb-6">
             <TalentQuickFilter value={quickFilter} onChange={setQuickFilter} showToday={todayReady} />
           </div>
         )}
@@ -168,12 +168,12 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </button>
           <div
             ref={scrollRef}
-            className="flex gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-4 sm:pb-5 pt-0 -mx-4 px-4 sm:mx-0 sm:gap-4 sm:px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-3 pb-3 pt-0 -mx-3 sm:mx-0 sm:gap-4 sm:px-1 sm:pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {visibleTalents.map((talent, i) => (
               <motion.div
                 key={talent.id}
-                className="snap-start shrink-0 flex [&>article]:w-full w-[42vw] max-w-[160px] min-w-[136px] sm:w-[244px] sm:max-w-none sm:min-w-0 lg:w-[calc((100%-3rem)/4)] rounded-[16px] sm:rounded-[28px] p-0.5"
+                className="flex w-[44vw] min-w-[140px] max-w-[168px] shrink-0 snap-start rounded-[17px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}

@@ -296,7 +296,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         </div>
 
         <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-[24px] sm:rounded-[30px] border border-white shadow-[0_24px_60px_-28px_rgba(76,29,149,0.3)] ring-1 ring-purple-100/80 overflow-hidden">
-          <div className="p-5 sm:p-8 border-b border-purple-100/80 bg-gradient-to-br from-white via-purple-50/70 to-purple-50/60 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+          <div className="p-4 sm:p-8 border-b border-[#E5D9F5] bg-gradient-to-br from-white via-[#F6F1FF] to-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
             <div className="relative shrink-0">
               <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
@@ -317,7 +317,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="p-5 sm:p-8 space-y-5">
+          <div className="p-4 sm:p-8 space-y-4 sm:space-y-5">
             {errorMessage && (
               <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -375,7 +375,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
 
             <div className="pt-2">
-              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-700 via-purple-700 to-purple-700 text-white text-sm font-bold shadow-[0_12px_26px_-10px_rgba(126,34,206,0.6)] ring-1 ring-white/30 transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-10px_rgba(126,34,206,0.65)] hover:from-[#3D1174] disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
+              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-12 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] text-white text-sm font-bold shadow-[0_12px_26px_-10px_rgba(108,29,201,0.45)] ring-1 ring-white/30 transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>

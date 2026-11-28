@@ -121,6 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 <button
                   key={link.href}
                   onClick={() => handleLinkClick(link.href)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`whitespace-nowrap transition-colors relative py-1 cursor-pointer ${
                     isActive
                       ? 'text-[#53169D] font-bold'
@@ -393,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             </div>
           )}
 
-          <div className="flex flex-col gap-1 mb-3">
+          <nav aria-label="Navigasi utama YUKU" className="flex flex-col gap-1 mb-3">
             {currentUser && (
               <>
                 {userRole === 'admin' && (
@@ -513,6 +514,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <button
                 key={link.href}
                 onClick={() => handleLinkClick(link.href)}
+                aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}
                 className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
                     ? 'bg-purple-50 text-[#53169D] font-bold'
@@ -528,7 +530,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             >
               Pusat Bantuan
             </button>
-          </div>
+          </nav>
 
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
             {currentUser ? (

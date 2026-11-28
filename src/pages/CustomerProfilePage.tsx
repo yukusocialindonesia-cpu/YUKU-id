@@ -272,7 +272,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <p>{errorMessage}</p>
           </div>
         )}
-        <button type="button" onClick={() => onNavigate('/')} className="mt-4 text-sm font-bold text-purple-700">
+        <button type="button" onClick={() => onNavigate('/')} className="mt-4 text-sm font-bold text-[#53169D]">
           Kembali ke Beranda
         </button>
       </div>
@@ -305,7 +305,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                   <UserRound className="w-10 h-10 text-purple-500" />
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 w-11 h-11 rounded-full bg-purple-700 text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800" title="Ubah foto profil">
+              <label className="absolute bottom-0 right-0 w-11 h-11 rounded-full bg-[#53169D] text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800" title="Ubah foto profil">
                 <Camera className="w-4 h-4" />
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatarChange} className="sr-only" />
               </label>
@@ -313,7 +313,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <div className="text-center sm:text-left min-w-0">
               <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Customer YUKU'}</h2>
               <p className="text-xs text-slate-500 mt-1">Foto JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
-              {avatarFile && <p className="text-xs text-purple-700 mt-2 break-all">Foto baru: {avatarFile.name}</p>}
+              {avatarFile && <p className="text-xs text-[#53169D] mt-2 break-all">Foto baru: {avatarFile.name}</p>}
             </div>
           </div>
 

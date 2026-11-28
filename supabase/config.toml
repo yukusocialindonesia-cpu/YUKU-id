@@ -6,3 +6,6 @@ verify_jwt = false
 [functions.account-management]
 verify_jwt = true
 
+
+[functions.yuku-ota-check]
+verify_jwt = false

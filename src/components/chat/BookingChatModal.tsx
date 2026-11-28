@@ -373,7 +373,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         className="flex h-[100dvh] w-full flex-col overflow-hidden border border-white/80 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)] shadow-[0_28px_90px_rgba(30,9,56,0.28)] sm:h-[680px] sm:max-h-[90dvh] sm:max-w-xl sm:rounded-[1.8rem] sm:ring-1 sm:ring-white/50"
       >
         {/* Top Chat Header */}
-        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#210B3C] via-purple-900 to-[#42105F] px-4 py-4 text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)]">
+        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-4 py-4 text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)]">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/15 shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
               {partnerAvatar ? (
@@ -425,13 +425,13 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Booking Context Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-purple-100/70 bg-white/80 px-4 py-3 text-[11px] text-slate-700 backdrop-blur-xl">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6C1DC9]/15/70 bg-white/80 px-4 py-3 text-[11px] text-slate-700 backdrop-blur-xl">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
-            <span className="font-mono font-extrabold text-purple-900 bg-white border border-purple-200 px-2 py-0.5 rounded">
+            <span className="font-mono font-extrabold text-[#3D1174] bg-white border border-purple-200 px-2 py-0.5 rounded">
               {booking.booking_code}
             </span>
             <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-              <Calendar className="w-3.5 h-3.5 text-purple-700 shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-[#6C1DC9] shrink-0" />
               <span>{scheduleText} ({booking.duration_hours}j)</span>
             </span>
             <span className="inline-flex items-center gap-1 text-slate-600 truncate max-w-[240px]">
@@ -465,12 +465,12 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
             </div>
           ) : isLoadingMessages ? (
             <div className="h-full flex flex-col items-center justify-center text-xs text-slate-500 gap-2 py-12">
-              <Loader2 className="w-6 h-6 animate-spin text-purple-700" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#6C1DC9]" />
               <span>Memuat percakapan...</span>
             </div>
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-4 py-8 space-y-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-purple-700 shadow-[0_12px_28px_rgba(76,29,149,0.12)] ring-1 ring-purple-100">
+              <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-[#6C1DC9] shadow-[0_12px_28px_rgba(76,29,149,0.12)] ring-1 ring-purple-100">
                 <MessageSquare className="w-6 h-6" />
               </div>
               <div className="space-y-1 max-w-xs">
@@ -487,7 +487,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => setDraft(prompt)}
-                    className="px-3 py-1.5 bg-white hover:bg-purple-50 text-purple-900 border border-purple-200 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-white hover:bg-[#F6F1FF] text-[#3D1174] border border-purple-200 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -511,7 +511,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                     className={`max-w-[82%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs shadow-2xs space-y-1 ${
                       isMine
                         ? 'bg-gradient-to-br from-purple-700 via-purple-700 to-fuchsia-700 text-white rounded-br-sm shadow-[0_8px_22px_rgba(109,40,217,0.18)]'
-                        : 'bg-white/95 text-slate-800 border border-purple-100/90 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
+                        : 'bg-white/95 text-slate-800 border border-[#6C1DC9]/15/90 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
                     }`}
                   >
                     <p className="whitespace-pre-wrap break-words leading-relaxed">
@@ -562,7 +562,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         {/* Message Input Bar */}
         <form
           onSubmit={handleSendMessage}
-          className="flex shrink-0 items-end gap-2 border-t border-purple-100/80 bg-white/95 p-3 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl"
+          className="flex shrink-0 items-end gap-2 border-t border-[#6C1DC9]/15 bg-white/95 p-3 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl"
         >
           <textarea
             rows={1}
@@ -580,7 +580,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               }
             }}
             placeholder={`Tulis pesan ke ${partnerName}...`}
-            className="max-h-28 flex-1 resize-none rounded-2xl border border-purple-100 bg-[#FAF8FC] px-3.5 py-3 text-xs shadow-inner shadow-purple-950/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-300 sm:text-sm disabled:opacity-50"
+            className="max-h-28 flex-1 resize-none rounded-2xl border border-[#6C1DC9]/15 bg-[#FAF8FC] px-3.5 py-3 text-xs shadow-inner shadow-purple-950/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-300 sm:text-sm disabled:opacity-50"
           />
           <button
             type="submit"

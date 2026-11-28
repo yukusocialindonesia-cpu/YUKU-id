@@ -1,0 +1,100 @@
+import { createHash } from "node:crypto";
+import { readFile, stat } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { resolve } from "node:path";
+
+const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const version = process.env.YUKU_OTA_VERSION;
+if (!projectUrl || !serviceKey || !version) {
+  throw new Error("Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and YUKU_OTA_VERSION before publishing.");
+}
+if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
+  throw new Error("YUKU_OTA_VERSION must use semantic versioning, e.g. 2.0.1.");
+}
+
+const zipName = `yuku-ota-${version}.zip`;
+const zipPath = resolve(zipName);
+const cli = spawn("npx", [
+  "--yes", "@capgo/cli@latest", "bundle", "zip", "yuku.app",
+  "--path", "./dist", "--bundle", version, "--name", zipName, "--json",
+], { stdio: ["ignore", "pipe", "inherit"] });
+
+let stdout = "";
+cli.stdout.setEncoding("utf8");
+cli.stdout.on("data", (chunk) => { stdout += chunk; });
+const exitCode = await new Promise((resolveExit, reject) => {
+  cli.once("error", reject);
+  cli.once("close", resolveExit);
+});
+if (exitCode !== 0) throw new Error(`Capgo CLI bundle zip failed with exit code ${exitCode}.`);
+
+let checksum = "";
+const jsonMatch = stdout.match(/\{[\s\S]*\}/);
+if (jsonMatch) {
+  try {
+    const metadata = JSON.parse(jsonMatch[0]);
+    checksum = String(metadata.checksum ?? "");
+  } catch {
+    // The archive is still independently hashed below.
+  }
+}
+const archive = await readFile(zipPath);
+await stat(zipPath);
+const archiveSha256 = createHash("sha256").update(archive).digest("hex");
+if (checksum && !/^[a-fA-F0-9]{64}$/.test(checksum)) {
+  throw new Error("Capgo CLI returned an invalid SHA-256 checksum.");
+}
+const finalChecksum = checksum || archiveSha256;
+const bundlePath = `releases/${version}/${zipName}`;
+const headers = {
+  apikey: serviceKey,
+  Authorization: `Bearer ${serviceKey}`,
+};
+
+const upload = await fetch(`${projectUrl}/storage/v1/object/yuku-ota/${bundlePath}`, {
+  method: "POST",
+  headers: {
+    ...headers,
+    "Content-Type": "application/zip",
+    "x-upsert": "false",
+    "cache-control": "31536000",
+  },
+  body: archive,
+});
+if (!upload.ok) {
+  throw new Error(`OTA archive upload failed (${upload.status}): ${await upload.text()}`);
+}
+
+const release = await fetch(`${projectUrl}/rest/v1/yuku_ota_releases`, {
+  method: "POST",
+  headers: {
+    ...headers,
+    "Content-Type": "application/json",
+    Prefer: "return=minimal",
+  },
+  body: JSON.stringify({
+    app_id: "yuku.app",
+    version,
+    bundle_path: bundlePath,
+    checksum: finalChecksum,
+    active: true,
+  }),
+});
+if (!release.ok) {
+  throw new Error(`OTA release registration failed (${release.status}): ${await release.text()}`);
+}
+
+const retire = await fetch(
+  `${projectUrl}/rest/v1/yuku_ota_releases?app_id=eq.yuku.app&active=eq.true&version=neq.${encodeURIComponent(version)}`,
+  {
+    method: "PATCH",
+    headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ active: false }),
+  },
+);
+if (!retire.ok) {
+  console.warn(`Warning: older releases could not be marked inactive: ${await retire.text()}`);
+}
+
+console.log(`YUKU OTA ${version} published. SHA-256: ${finalChecksum}`);

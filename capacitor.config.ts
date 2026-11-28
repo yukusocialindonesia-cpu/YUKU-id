@@ -13,6 +13,7 @@ const config: CapacitorConfig = {
   plugins: {
     CapacitorUpdater: {
       autoUpdate: true,
+      updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
       autoDeletePrevious: true,
       periodCheckDelay: 10 * 60 * 1000,
     },

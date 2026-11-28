@@ -583,7 +583,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 };
                 return (
                   <>
-                    <div className="relative mx-0 sm:mx-0 rounded-[26px] sm:rounded-[30px] overflow-hidden w-full aspect-[4/4.4] max-h-[52vh] sm:max-h-none bg-[#6C1DC9] shadow-[0_18px_42px_rgba(61,17,116,0.18)] ring-1 ring-white/70">
+                    <div className="relative mx-0 sm:mx-0 rounded-[24px] sm:rounded-[30px] overflow-hidden w-full aspect-[4/3.8] max-h-[44vh] sm:aspect-[4/4.4] sm:max-h-none bg-[#6C1DC9] shadow-[0_18px_42px_rgba(61,17,116,0.18)] ring-1 ring-white/70">
                       {heroUrl && !avatarFailed ? (
                         <PhotoLightbox
                           src={heroUrl}

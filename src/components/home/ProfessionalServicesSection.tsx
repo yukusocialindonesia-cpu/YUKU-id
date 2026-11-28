@@ -63,34 +63,34 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   if (!loaded || categories.length === 0) return null;
 
   return (
-    <section className="bg-white py-7 sm:py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-end justify-between gap-3">
+    <section className="border-y border-[#6C1DC9]/[0.06] bg-white py-5 sm:border-0 sm:py-10">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4 sm:items-end sm:gap-3">
           <div>
-            <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6C1DC9]">LAYANAN PROFESIONAL</span>
-            <h2 className="text-xl font-extrabold tracking-tight text-[#6C1DC9] sm:text-2xl">Jasa Profesional</h2>
-            <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
+            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#8B5CF6] sm:text-[10px]">LAYANAN PROFESIONAL</span>
+            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">Jasa Profesional</h2>
+            <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[10px] font-bold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
+          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[10px] font-extrabold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {categories.map((category) => {
             const Icon = iconMap[category.icon_name] || BriefcaseBusiness;
             const expanded = expandedId === category.id;
             return (
-              <article key={category.id} className={`overflow-hidden rounded-2xl border bg-white transition-colors ${expanded ? 'border-[#6C1DC9]/35 shadow-md shadow-[#6C1DC9]/[0.06]' : 'border-slate-200'}`}>
+              <article key={category.id} className={`overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#6C1DC9]/35 shadow-md shadow-[#6C1DC9]/[0.06]' : 'border-[#6C1DC9]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex min-h-[112px] w-full flex-col items-start justify-between gap-3 p-3 text-left sm:min-h-[124px] sm:p-4"
+                  className="flex min-h-[98px] w-full flex-col items-start justify-between gap-2.5 p-2.5 text-left sm:min-h-[124px] sm:gap-3 sm:p-4"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F6F1FF] text-[#6C1DC9]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_4px_10px_rgba(108,29,201,0.16)] sm:h-9 sm:w-9 sm:rounded-xl">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
-                    <span className="text-[12px] font-bold leading-snug text-[#6C1DC9] sm:text-sm">{category.title}</span>
+                    <span className="text-[11px] font-extrabold leading-snug text-[#3D1174] sm:text-sm">{category.title}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </span>
                 </button>

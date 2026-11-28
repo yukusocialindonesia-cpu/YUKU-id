@@ -60,11 +60,11 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
     <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-12 max-w-3xl rounded-[2rem] border border-white/80 bg-white/65 p-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-9">
+        <div className="mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 p-4 shadow-sm text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-8">
           <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-2 block">
             Panduan Lengkap
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
+          <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
             Cara Kerja YUKU
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -72,12 +72,12 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           </p>
 
           {/* Role Toggle */}
-          <div className="mt-8 inline-flex max-w-full flex-wrap justify-center gap-1 rounded-2xl border border-white/80 bg-white/70 p-1.5 shadow-inner shadow-violet-900/5 backdrop-blur-xl">
+          <div className="mt-5 grid w-full max-w-lg grid-cols-2 gap-1 rounded-2xl border border-white/80 bg-white/70 p-1.5 shadow-inner shadow-violet-900/5 backdrop-blur-xl">
             <button
               onClick={() => setActiveRole('customer')}
-              className={`px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeRole === 'customer'
-                  ? 'bg-purple-800 text-white shadow-xs'
+                  ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-900/15'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
@@ -97,14 +97,14 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 mb-8 sm:mb-12">
           {(activeRole === 'customer' ? customerSteps : talentSteps).map((step) => (
             <div
               key={step.num}
-              className="flex flex-col justify-between rounded-[1.5rem] border border-white/90 bg-white/85 p-6 shadow-[0_20px_48px_-32px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_55px_-30px_rgba(76,29,149,0.42)]"
+              className="flex flex-col justify-between rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm sm:p-5 shadow-[0_20px_48px_-32px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_55px_-30px_rgba(76,29,149,0.42)]"
             >
               <div>
-                <span className="text-3xl font-black text-purple-700 block mb-3 font-mono">
+                <span className="text-2xl font-black text-[#6C1DC9] block mb-3 font-mono">
                   {step.num}
                 </span>
                 <h3 className="font-bold text-base text-slate-900 mb-2">
@@ -119,7 +119,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Ethical Boundaries & Safety Protocol */}
-        <div className="mb-16 rounded-[2rem] border border-white/90 bg-white/80 p-6 shadow-[0_28px_70px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10">
+        <div className="mb-8 sm:mb-12 rounded-2xl border border-white/90 bg-white/90 p-4 shadow-sm shadow-[0_28px_70px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-8">
           <div className="max-w-3xl mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-50 text-red-700 text-xs font-bold rounded-full mb-3 border border-red-200">
               <Ban className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
             <div className="space-y-2 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/80 p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
@@ -167,7 +167,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Action Banner */}
-        <div className="rounded-[2rem] border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-8 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:p-12">
+        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-5 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
             Siap Memulai Pengalaman Sosial yang Menyenangkan?
           </h2>
@@ -177,13 +177,13 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('/talent')}
-              className="px-6 py-3 bg-white text-purple-900 font-bold text-xs sm:text-sm rounded-xl shadow-md hover:bg-purple-50 transition-colors cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-white text-purple-900 font-bold text-xs sm:text-sm rounded-xl shadow-md hover:bg-purple-50 transition-colors cursor-pointer"
             >
               Jelajahi Talent
             </button>
             <button
               onClick={() => onNavigate('/register')}
-              className="px-6 py-3 bg-purple-950/60 hover:bg-purple-950 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition-colors cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-purple-950/60 hover:bg-purple-950 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition-colors cursor-pointer"
             >
               Daftar Akun Customer
             </button>

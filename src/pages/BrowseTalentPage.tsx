@@ -395,7 +395,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="min-h-screen bg-[#f7f4fa] pb-24 pt-0 sm:py-8 sm:pb-10">
+    <div className="min-h-screen bg-[#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
         <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[24px] sm:rounded-[26px] border-x-0 border-b border-purple-900/10 sm:border bg-gradient-to-br from-[#32104f] via-[#4b1674] to-[#762b8f] px-4 pb-4 pt-4 text-white shadow-[0_14px_34px_rgba(58,19,87,0.18)] sm:px-7 sm:py-6">

@@ -818,7 +818,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             {filteredBookings.map((item) => (
               <div
                 key={item.id}
-                className="relative min-w-0 space-y-3 rounded-[22px] border border-white bg-white/95 p-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.28)] ring-1 ring-[#8B5CF6]/10 transition-shadow duration-200 sm:space-y-4 sm:rounded-2xl sm:p-6"
+                className="relative min-w-0 space-y-3 rounded-[20px] border border-white bg-white/95 p-3 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.28)] ring-1 ring-[#8B5CF6]/10 transition-shadow duration-200 sm:space-y-4 sm:rounded-2xl sm:p-6"
               >
                 {/* Top Row: Code, Date created, Status */}
                 <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 border-b border-slate-100 pb-3">

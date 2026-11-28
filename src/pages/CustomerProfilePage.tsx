@@ -284,9 +284,9 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
   return (
     <>
     {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-4 py-6 sm:py-12">
-      <div className="max-w-3xl mx-auto">
-        <div className="mb-6">
+    <div className="min-h-[65vh] bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] px-3 py-4 sm:px-4 sm:py-12">
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-xs font-bold text-purple-800">
             <UserRound className="w-3.5 h-3.5" />
             Akun Customer
@@ -317,7 +317,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="p-4 sm:p-8 space-y-4 sm:space-y-5">
+          <div className="space-y-4 p-3.5 sm:space-y-5 sm:p-8">
             {errorMessage && (
               <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -333,21 +333,21 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
             <div>
               <label htmlFor="customer-display-name" className="block text-sm font-bold text-slate-700 mb-1.5">Nama Tampilan</label>
-              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100" placeholder="Nama yang ingin ditampilkan" />
+              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Nama yang ingin ditampilkan" />
             </div>
 
             <div>
               <label htmlFor="customer-city" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <MapPin className="inline w-4 h-4 mr-1 text-slate-400" />Kota
               </label>
-              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100" placeholder="Contoh: Bogor" />
+              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Contoh: Bogor" />
             </div>
 
             <div>
               <label htmlFor="customer-gender" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <VenusAndMars className="inline w-4 h-4 mr-1 text-slate-400" />Jenis Kelamin
               </label>
-              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100">
+              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm">
                 <option value="">Belum dipilih</option>
                 {GENDER_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>

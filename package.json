@@ -14,7 +14,8 @@
     "mobile:ios": "npm run build && cap sync ios",
     "mobile:open-android": "cap open android",
     "mobile:open-ios": "cap open ios",
-    "mobile:doctor": "cap doctor"
+    "mobile:doctor": "cap doctor",
+    "mobile:capgo:upload": "npm run build && npx @capgo/cli@latest bundle upload yuku.app --channel=production"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",

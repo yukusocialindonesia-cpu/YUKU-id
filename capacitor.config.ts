@@ -12,10 +12,11 @@ const config: CapacitorConfig = {
   ios: { contentInset: 'automatic' },
   plugins: {
     CapacitorUpdater: {
-      autoUpdate: true,
+      autoUpdate: 'atBackground',
       updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
       autoDeletePrevious: true,
-      periodCheckDelay: 10 * 60 * 1000,
+      // Capgo expects seconds; 600 is the supported 10-minute minimum.
+      periodCheckDelay: 600,
     },
     SplashScreen: {
       launchShowDuration: 0,

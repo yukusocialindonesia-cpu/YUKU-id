@@ -141,7 +141,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div {...reveal(0.06)} className="hidden sm:block yuku-home-section bg-white">
+      <motion.div {...reveal(0.06)} className="yuku-home-section bg-white">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
@@ -153,14 +153,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </motion.div>
 
       <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div {...reveal(0.12)} className="hidden sm:block yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+      <motion.div {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
       <motion.div {...reveal(0.14)} className="hidden sm:block yuku-home-section bg-white">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>
 
-      <motion.div {...reveal(0.16)} ref={promoSectionRef} className="hidden sm:block yuku-home-section bg-[#F6F1FF]">
+      <motion.div {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div {...reveal(0.18)} className="hidden sm:block">
+      <motion.div {...reveal(0.18)} className="block">
         <TalentCtaSection
           onExploreClick={() => onNavigate('/talent')}
           onRegisterCustomerClick={() => onNavigate('/register')}

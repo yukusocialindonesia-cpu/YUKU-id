@@ -88,9 +88,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="yuku-home-feed relative isolate flex min-h-screen flex-col overflow-hidden bg-[#F6F1FF] text-[#6C1DC9]">
+    <div className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]">
       <motion.section {...reveal(0)} className="px-4 pt-3 pb-3 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-4 text-white shadow-[0_18px_38px_rgba(61,17,116,0.22)]">
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-4 text-white shadow-[0_18px_38px_rgba(61,17,116,0.24)] ring-1 ring-white/15">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">

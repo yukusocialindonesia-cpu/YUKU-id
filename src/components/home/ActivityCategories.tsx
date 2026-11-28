@@ -49,7 +49,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     }
   };
 
-  const railClass = 'flex gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0';
+  const railClass = 'flex gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
   return (
     <section className="relative bg-transparent py-3 sm:py-7">
@@ -59,7 +59,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#8B5CF6]">
               TEMAN AKTIVITAS
             </span>
-            <h2 className="text-[17px] font-extrabold tracking-[-0.035em] text-[#3D1174] sm:text-2xl">
+            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">
               Pilihan Aktivitas
             </h2>
             <p className="mt-1 text-[11px] text-slate-500 sm:text-sm">
@@ -103,7 +103,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[76px] w-[88px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[20px] border border-[#6C1DC9]/10 bg-white px-2 py-2 text-center text-[#6C1DC9] shadow-[0_6px_16px_rgba(61,17,116,0.055)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/30 hover:shadow-[0_10px_22px_rgba(108,29,201,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[88px] sm:w-[104px] sm:gap-2 sm:rounded-2xl sm:py-3"
+                className="group flex min-h-[78px] w-[88px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[18px] border border-[#6C1DC9]/10 bg-white px-2 py-2 text-center text-[#6C1DC9] shadow-[0_7px_18px_rgba(61,17,116,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/30 hover:shadow-[0_10px_22px_rgba(108,29,201,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[88px] sm:w-[104px] sm:gap-2 sm:rounded-2xl sm:py-3"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_5px_12px_rgba(108,29,201,0.2)] sm:h-9 sm:w-9">
                   {getIcon(cat.iconName)}

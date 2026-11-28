@@ -243,7 +243,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       case 'payout_status':
         return <Wallet className="w-4 h-4 text-amber-600" />;
       case 'referral_bonus':
-        return <Gift className="w-4 h-4 text-fuchsia-600" />;
+        return <Gift className="w-4 h-4 text-[#8B5CF6]" />;
       case 'system_alert':
       default:
         return <ShieldAlert className="w-4 h-4 text-rose-600" />;
@@ -290,7 +290,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-purple-100 text-[#3D1174] text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#EEE5FF] text-[#3D1174] text-[10px] font-bold">
                   {unreadCount} baru
                 </span>
               )}
@@ -331,7 +331,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
           <PushNotificationToggle />
 
-          <div className="max-h-96 divide-y divide-purple-50/90 overflow-y-auto bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)]">
+          <div className="max-h-96 divide-y divide-[#EEE5FF] overflow-y-auto bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)]">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6C1DC9]" />
@@ -354,7 +354,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   className={`flex w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left transition-all duration-200 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F6F1FF]/70'
-                      : 'bg-purple-50/80 shadow-[inset_3px_0_0_rgba(147,51,234,0.75)] hover:bg-purple-100/70'
+                      : 'bg-[#F6F1FF] shadow-[inset_3px_0_0_rgba(147,51,234,0.75)] hover:bg-[#EEE5FF]/70'
                   }`}
                 >
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#6C1DC9]/15 bg-white shadow-[0_6px_16px_rgba(76,29,149,0.09)]">

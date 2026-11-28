@@ -1744,7 +1744,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <button
             onClick={() => onNavigate('/daftar-talent')}
-            className="w-full py-3.5 bg-gradient-to-r from-purple-700 via-fuchsia-700 to-amber-600 hover:from-purple-800 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+            className="w-full py-3.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
           >
             Ajukan Profil Talent Saya Sekarang
           </button>
@@ -3516,7 +3516,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="bg-white/90 backdrop-blur-xl rounded-[28px] border border-white overflow-hidden shadow-[0_20px_48px_-24px_rgba(76,29,149,0.32)] ring-1 ring-violet-100/80">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gradient-to-r from-violet-50 via-white to-indigo-50 border-b border-violet-100 text-slate-600 font-bold">
+                    <thead className="bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] border-b border-[#E5D9F5] text-slate-600 font-bold">
                       <tr>
                         <th className="p-3.5">Nomor Payout</th>
                         <th className="p-3.5">Tanggal Pengajuan</th>

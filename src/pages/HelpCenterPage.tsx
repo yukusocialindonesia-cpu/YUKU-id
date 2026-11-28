@@ -21,7 +21,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-100 via-[#FAF8FC] to-fuchsia-50 py-12">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-white/80 bg-white/65 px-6 py-8 text-center shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10">
           <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-1 block">
@@ -202,7 +202,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-fuchsia-600 py-3 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] py-3 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     <Send className="w-4 h-4" />
                     <span>Kirim Pesan Bantuan</span>
@@ -221,7 +221,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="rounded-xl bg-gradient-to-r from-violet-700 to-fuchsia-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
+                    className="rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
                   >
                     Kirim Pesan Lain
                   </button>

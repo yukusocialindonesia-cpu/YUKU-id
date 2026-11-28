@@ -1,9 +1,10 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 buildscript {
-    
     repositories {
         google()
+        // Use Google's mirror to avoid shared-runner Maven Central 429 rate limits.
+        maven { url "https://maven-central-eu.storage-download.googleapis.com/maven2/" }
         mavenCentral()
     }
     dependencies {
@@ -20,6 +21,8 @@ apply from: "variables.gradle"
 allprojects {
     repositories {
         google()
+        // Use Google's mirror to avoid shared-runner Maven Central 429 rate limits.
+        maven { url "https://maven-central-eu.storage-download.googleapis.com/maven2/" }
         mavenCentral()
     }
 }

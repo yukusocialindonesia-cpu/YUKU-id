@@ -1754,7 +1754,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="relative isolate min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:py-8">
+    <div className="relative isolate min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_top,_rgba(197,168,255,0.24),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
       <div className="mx-auto w-full max-w-7xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-8">
@@ -2058,7 +2058,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <h3 className="text-base font-bold text-slate-900">Lokasi Layanan & GPS</h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Customer hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
               <label className="text-xs font-semibold text-slate-700">
                 Nama titik layanan (opsional)
                 <input value={locationLabel} onChange={(e) => setLocationLabel(e.target.value)} maxLength={100} placeholder="Contoh: Area Botani Square" className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-normal" />
@@ -2388,7 +2388,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* TAB 2: AVAILABILITY SCHEDULE MANAGEMENT */}
         {activeTab === 'availability' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-12 lg:gap-6">
             {/* Form Add Schedule */}
             <div className="lg:col-span-5 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 space-y-4">
               <div>
@@ -3089,7 +3089,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     Belum ada foto tambahan. Unggah foto gaya kasual, hobi, atau aktivitas agar profil Anda tampil lebih hidup.
                   </p>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
                     {photoItems.map((photo) => (
                       <div
                         key={photo.id}

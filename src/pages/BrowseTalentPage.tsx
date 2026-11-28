@@ -390,6 +390,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedCity('Semua Kota');
     setSelectedGender('Semua');
     setSelectedMode('all');
+    setSortBy('popular');
+    setCustomerLocation(null);
+    setNearestTalentDistances(null);
+    setGpsMessage(null);
   };
 
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
@@ -491,7 +495,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <button
             type="button"
             aria-pressed={selectedMode === 'all' && sortBy === 'popular'}
-            onClick={() => { setSelectedMode('all'); setSortBy('popular'); }}
+            onClick={() => { setSelectedMode('all'); setSortBy('popular'); setCustomerLocation(null); setNearestTalentDistances(null); setGpsMessage(null); }}
             className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'all' && sortBy === 'popular' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
           >
             <span className="inline-flex items-center justify-center gap-1.5"><Star className="h-3.5 w-3.5" />Rekomendasi</span>

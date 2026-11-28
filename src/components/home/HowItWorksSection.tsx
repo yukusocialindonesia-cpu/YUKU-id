@@ -17,36 +17,36 @@ interface HowItWorksSectionProps {
 
 export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMoreClick }) => {
   return (
-    <section className="py-4 md:py-16 bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10">
+    <section className="bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FF] py-5 md:py-16">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Cara Kerja */}
           <div className="lg:col-span-8">
-            <span className="text-[11px] font-bold text-purple-700 tracking-wider uppercase block">
+            <span className="block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9] sm:text-[11px]">
               Alur Mudah & Transparan
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E0938] tracking-tight mb-3 sm:mb-5">
+            <h2 className="mb-2 text-[19px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:mb-5 sm:text-2xl">
               Cara Kerja YUKU
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
               {HOW_IT_WORKS_STEPS.map((item, index) => {
                 const Icon = STEP_ICONS[index % STEP_ICONS.length];
                 return (
                   <div
                     key={item.step}
-                    className="flex flex-col items-center text-center bg-gradient-to-b from-white to-purple-50/60 backdrop-blur-xl border border-purple-100/80 rounded-[20px] sm:rounded-[22px] p-3 sm:p-4 shadow-[0_7px_18px_rgba(76,29,149,0.06)] ring-1 ring-white/90 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgba(76,29,149,0.12)] transition-all duration-300"
+                    className="flex flex-col items-center rounded-[17px] border border-[#6C1DC9]/10 bg-white p-2.5 text-center shadow-[0_5px_14px_rgba(61,17,116,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(76,29,149,0.10)] sm:rounded-[22px] sm:p-4"
                   >
-                    <div className="relative mb-2">
-                      <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-[15px] sm:rounded-2xl bg-gradient-to-br from-purple-700 to-fuchsia-600 text-white flex items-center justify-center shadow-[0_5px_12px_rgba(126,34,206,0.22)] ring-2 ring-white">
+                    <div className="relative mb-1.5 sm:mb-2">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#53169D] to-[#8B5CF6] text-white shadow-[0_5px_12px_rgba(126,34,206,0.22)] ring-2 ring-white sm:h-12 sm:w-12 sm:rounded-2xl">
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                       </span>
-                      <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black flex items-center justify-center ring-2 ring-white">
+                      <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B5CF6] text-[9px] font-black text-white ring-2 ring-white sm:h-5 sm:w-5 sm:text-[11px]">
                         {index + 1}
                       </span>
                     </div>
-                    <h3 className="text-[14px] font-bold text-[#1E0938] mb-1 leading-tight tracking-tight">{item.title}</h3>
-                    <p className="text-[13px] text-slate-600 leading-snug line-clamp-4">{item.description}</p>
+                    <h3 className="mb-1 text-[11px] font-extrabold leading-tight tracking-tight text-[#3D1174] sm:text-sm">{item.title}</h3>
+                    <p className="line-clamp-4 text-[10px] leading-snug text-slate-600 sm:text-[13px]">{item.description}</p>
                   </div>
                 );
               })}
@@ -54,7 +54,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
 
             {/* Simbol alur berupa ikon di bawah kartu langkah */}
             <div
-              className="mt-3 flex items-center justify-center gap-2 sm:gap-3"
+              className="mt-2 flex items-center justify-center gap-1.5 sm:mt-3 sm:gap-3"
               aria-label="Alur proses YUKU: cari talent, pilih jadwal, konfirmasi aktivitas, dan beri ulasan"
             >
               {HOW_IT_WORKS_STEPS.map((item, index) => {
@@ -62,7 +62,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                 return (
                   <React.Fragment key={item.step}>
                     <span
-                      className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-purple-200 bg-white text-purple-700 shadow-sm"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#6C1DC9]/15 bg-white text-[#6C1DC9] shadow-sm sm:h-10 sm:w-10"
                       title={item.title}
                     >
                       <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
@@ -77,7 +77,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
 
             <button
               onClick={onLearnMoreClick}
-              className="mt-3 sm:mt-5 min-h-11 inline-flex items-center gap-2 text-sm font-bold text-purple-700 hover:text-purple-900 transition-colors cursor-pointer"
+              className="mt-2 inline-flex min-h-10 items-center gap-2 text-[11px] font-extrabold text-[#6C1DC9] transition-colors hover:text-[#3D1174] sm:mt-5 sm:min-h-11 sm:text-sm"
             >
               <span>Pelajari Pedoman Etika & Panduan Lengkap</span>
               <ArrowRight className="w-4 h-4" />

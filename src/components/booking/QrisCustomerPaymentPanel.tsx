@@ -301,7 +301,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
 
   if (submission?.status === 'pending_review') {
     return (
-      <div className="mt-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 text-emerald-950">
+      <div className="mt-3 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-4 text-emerald-950 shadow-sm">
         <div className="flex items-center gap-2 text-sm font-extrabold">
           <CheckCircle2 className="h-5 w-5 text-emerald-600" />
           Bukti pembayaran sudah terkirim
@@ -347,7 +347,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
           )}
         </div>
       )}
-    <div className="mt-4 space-y-4 rounded-[1.5rem] border border-white/80 bg-white/85 p-4 shadow-[0_18px_45px_-24px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/80 backdrop-blur-xl sm:p-5">
+    <div className="mt-4 space-y-4 rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-white to-[#FBF8FF] p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-5">
       {left !== null && (
         <div className={`rounded-xl px-3 py-2 text-center text-xs font-bold ${
           left < 180
@@ -369,7 +369,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E5D9F5] bg-gradient-to-b from-white to-[#F6F1FF] p-3.5 shadow-inner sm:p-4">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E4D5F8] bg-gradient-to-b from-white to-[#F6F1FF] p-3.5 shadow-inner sm:p-4">
         <img
           src={imageUrl}
           alt="QRIS pembayaran YUKU"
@@ -432,7 +432,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
           value={reference}
           onChange={e => setReference(e.target.value)}
           maxLength={100}
-          className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-normal shadow-inner outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20"
+          className="mt-2 min-h-12 w-full rounded-xl border border-[#DCC9F5] bg-white px-3 py-2.5 font-normal shadow-inner outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20"
           placeholder="Nomor referensi dari aplikasi pembayaran"
         />
       </label>

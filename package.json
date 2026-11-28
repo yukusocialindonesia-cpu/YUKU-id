@@ -15,7 +15,7 @@
     "mobile:open-android": "cap open android",
     "mobile:open-ios": "cap open ios",
     "mobile:doctor": "cap doctor",
-    "mobile:capgo:upload": "npm run build && npx @capgo/cli@latest bundle upload yuku.app --channel=production --delta"
+    "mobile:ota:publish": "npm run build && node scripts/publish-ota.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",

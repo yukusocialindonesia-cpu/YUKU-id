@@ -669,10 +669,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="py-8 sm:py-10 bg-[#F8F8F7] min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+    <div className="min-h-screen bg-[#F6F1FF] py-4 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_6px_rgba(15,23,42,0.035)] p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-white bg-white/90 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 p-4 sm:p-6">
           <div>
             <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
               Manajemen Reservasi & Transaksi
@@ -688,7 +688,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           <button
             onClick={loadBookings}
             disabled={isLoading}
-            className="min-h-11 self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/90 border border-white rounded-xl text-xs font-bold text-slate-700 hover:bg-white shadow-[0_8px_22px_-12px_rgba(30,9,56,0.28)] ring-1 ring-slate-200/70 cursor-pointer disabled:opacity-50 transition-all"
+            className="min-h-11 w-full sm:w-auto self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F6F1FF] border border-[#E5D9F5] rounded-xl text-xs font-bold text-[#53169D] hover:bg-white shadow-sm cursor-pointer disabled:opacity-50 transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Muat Ulang Data</span>
@@ -696,13 +696,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         </div>
 
         {/* Role Selector Tabs (shown only if user also has bookings as Talent) */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
           {bookings.some((b) => b.talent_id === currentUser?.id) ? (
-            <div className="flex w-full flex-wrap items-center gap-2 p-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold sm:w-auto">
+            <div className="grid w-full grid-cols-2 gap-1.5 p-1.5 bg-white/90 border border-white ring-1 ring-[#8B5CF6]/15 rounded-xl text-[11px] sm:text-xs font-bold sm:w-auto">
               <button
                 type="button"
                 onClick={() => setRoleFilter('customer')}
-                className={`min-h-11 min-w-0 flex-1 whitespace-normal text-center px-4 py-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`min-h-11 min-w-0 whitespace-normal text-center px-2 sm:px-4 py-2.5 rounded-lg transition-all duration-300 cursor-pointer ${
                   roleFilter === 'customer'
                     ? 'bg-white text-purple-900 shadow-[0_6px_18px_-8px_rgba(76,29,149,0.35)] ring-1 ring-purple-100'
                     : 'text-slate-600 hover:text-slate-900'
@@ -713,7 +713,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               <button
                 type="button"
                 onClick={() => setRoleFilter('talent')}
-                className={`min-w-0 flex-1 whitespace-normal text-center px-4 py-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`min-h-11 min-w-0 whitespace-normal text-center px-2 sm:px-4 py-2.5 rounded-lg transition-all duration-300 cursor-pointer ${
                   roleFilter === 'talent'
                     ? 'bg-white text-purple-900 shadow-[0_6px_18px_-8px_rgba(76,29,149,0.35)] ring-1 ring-purple-100'
                     : 'text-slate-600 hover:text-slate-900'
@@ -729,12 +729,12 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           )}
 
           {/* Status Filter */}
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex w-full sm:w-auto items-center gap-2 text-xs">
             <span className="text-slate-500 font-medium hidden sm:inline">Filter Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all"
+              className="min-h-11 w-full sm:w-auto min-w-0 flex-1 sm:flex-none p-2.5 bg-white border border-[#E5D9F5] rounded-xl text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all"
             >
               <option value="all">Semua Status</option>
               <option value="pending_payment">Menunggu Pembayaran</option>
@@ -818,10 +818,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             {filteredBookings.map((item) => (
               <div
                 key={item.id}
-                className="relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_rgba(15,23,42,0.035)] hover:border-slate-300 hover:shadow-[0_4px_14px_rgba(15,23,42,0.055)] transition-shadow duration-200 p-4 sm:p-6 space-y-4"
+                className="relative min-w-0 bg-white/95 rounded-2xl border border-white ring-1 ring-[#8B5CF6]/10 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.28)] transition-shadow duration-200 p-3.5 sm:p-6 space-y-3.5 sm:space-y-4"
               >
                 {/* Top Row: Code, Date created, Status */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 border-b border-slate-100 pb-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-extrabold text-purple-900 bg-purple-50 border border-[#6C1DC9]/15 px-2.5 py-1 rounded-md shrink-0">
                       {item.booking_code}

@@ -627,7 +627,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (isCheckingAuth) {
     return (
-      <div className="py-24 bg-[#FAF8FC] min-h-[60vh] flex items-center justify-center">
+      <div className="py-24 bg-[#F6F1FF] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin text-purple-700" />
           <span>Memeriksa sesi pengguna...</span>

@@ -206,7 +206,11 @@ type BookingStatusFilter =
   | 'expired';
 
 export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavigate }) => {
-  const { user: currentUser, role, isAuthLoading: isCheckingAuth } = useAuth();
+  const { user: currentUser, role, accessSnapshot, isAuthLoading: isCheckingAuth } = useAuth();
+  const talentWorkspaceAvailable = accessSnapshot
+    ? accessSnapshot.capabilities.talent?.status === 'approved'
+    : role === 'talent';
+  const customerWorkspaceAvailable = accessSnapshot?.capabilities.customer.available ?? role === 'customer';
   const onNavigateRef = useRef(onNavigate);
   onNavigateRef.current = onNavigate;
 
@@ -669,22 +673,25 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const currentUserId = currentUser?.id ?? null;
 
-  // Pastikan akun yang masuk ke dashboard sesuai dengan role-nya.
+  // Akses dashboard mengikuti capability server, bukan hanya legacy single-role.
+  // Ini menjaga akun Customer + Talent tetap dapat memakai kedua workspace.
   useEffect(() => {
-    if (isCheckingAuth || !currentUserId) return;
-    if (role === 'customer') onNavigateRef.current('/profil-saya');
-    else if (role === 'admin') onNavigateRef.current('/admin');
-  }, [isCheckingAuth, currentUserId, role]);
+    if (isCheckingAuth || !currentUserId || talentWorkspaceAvailable) return;
+    if (role === 'admin') onNavigateRef.current('/admin');
+    else if (customerWorkspaceAvailable) onNavigateRef.current('/profil-saya');
+    else if (accessSnapshot?.capabilities.professionalProvider) onNavigateRef.current('/daftar-jasa-profesional');
+    else if (accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')) onNavigateRef.current('/merchant-center');
+  }, [isCheckingAuth, currentUserId, role, talentWorkspaceAvailable, customerWorkspaceAvailable, accessSnapshot]);
 
   useEffect(() => {
     if (isCheckingAuth) return;
-    if (currentUserId && role === 'talent') {
+    if (currentUserId && talentWorkspaceAvailable) {
       void loadDashboardData(currentUserId);
     } else {
       setIsLoadingProfile(false);
       setIsLoadingData(false);
     }
-  }, [isCheckingAuth, currentUserId, role, loadDashboardData]);
+  }, [isCheckingAuth, currentUserId, talentWorkspaceAvailable, loadDashboardData]);
 
   useEffect(() => {
     return () => {
@@ -1684,8 +1691,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     );
   }
 
-  // Akun dengan role selain Talent tidak boleh memuat dashboard Talent.
-  if (role !== 'talent') {
+  // Capability Talent yang disetujui memberi akses meski legacy role utama adalah Customer.
+  if (!talentWorkspaceAvailable) {
     return (
       <div className="py-20 bg-[#F6F1FF]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -1702,10 +1709,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <button
             type="button"
-            onClick={() => onNavigate(role === 'admin' ? '/admin' : role === 'customer' ? '/profil-saya' : '/')}
+            onClick={() => onNavigate(role === 'admin' ? '/admin' : customerWorkspaceAvailable ? '/profil-saya' : accessSnapshot?.capabilities.professionalProvider ? '/daftar-jasa-profesional' : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active') ? '/merchant-center' : '/')}
             className="w-full py-3 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer transition-colors"
           >
-            {role === 'admin' ? 'Buka Admin' : role === 'customer' ? 'Buka Profil Saya' : 'Kembali ke Beranda'}
+            {role === 'admin' ? 'Buka Admin' : customerWorkspaceAvailable ? 'Buka Profil Saya' : accessSnapshot?.capabilities.professionalProvider ? 'Buka Pengajuan Profesional' : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active') ? 'Buka Merchant Center' : 'Kembali ke Beranda'}
           </button>
         </div>
       </div>

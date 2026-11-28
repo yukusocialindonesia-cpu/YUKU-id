@@ -80,7 +80,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
     void loadFeaturedTalents();
   }, []);
 
-  // Beranda menampilkan maksimal enam Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
+  // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);
 
   return (
@@ -107,7 +107,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         </div>
 
         {!loading && !errorMsg && talents.length > 0 && (
-          <div className="mb-1.5 md:mb-6 hidden sm:block">
+          <div className="mb-2 md:mb-6 block">
             <TalentQuickFilter value={quickFilter} onChange={setQuickFilter} showToday={todayReady} />
           </div>
         )}

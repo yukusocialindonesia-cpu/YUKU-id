@@ -199,10 +199,10 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="min-h-screen bg-[#F6F1FF] pb-24">
-      <div className="mx-auto w-full max-w-3xl px-3 py-3 sm:px-5 sm:py-5">
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mx-auto min-h-screen w-full max-w-3xl bg-[#F6F1FF] px-3 py-3 sm:px-5 sm:py-5">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <main className="min-w-0">
-            <section className="rounded-2xl border border-[#E7E1EA] bg-white px-3 py-3 shadow-[0_4px_18px_rgba(50,19,79,0.045)] sm:px-5 sm:py-4 sm:shadow-sm">
+            <section className="rounded-2xl border border-white bg-white/95 px-3.5 py-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/10 sm:px-5 sm:py-4 sm:shadow-sm">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6C1DC9] text-xs font-black text-white">
                   {user?.email?.slice(0, 1).toUpperCase() || 'YK'}
@@ -316,7 +316,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   )}
                 </div>
               ) : visiblePosts.map((post) => (
-                <article key={post.id} className="rounded-2xl border border-[#E7E1EA] bg-white px-3.5 py-4 shadow-[0_4px_18px_rgba(50,19,79,0.035)] sm:p-5 sm:shadow-sm">
+                <article key={post.id} className="min-w-0 rounded-2xl border border-white bg-white/95 px-3.5 py-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.28)] ring-1 ring-[#8B5CF6]/10 sm:p-5 sm:shadow-sm">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6C1DC9] text-xs font-bold text-white">
                       {post.author_display_name.slice(0, 2).toUpperCase()}
@@ -328,7 +328,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                     <span className="shrink-0 rounded-full bg-[#F4F0F7] px-3 py-1.5 text-[10px] font-semibold text-[#6C1DC9]">{post.topic}</span>
                   </div>
                   <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{post.body}</p>
-                  <div className="mt-4 flex items-center gap-4 border-t border-[#E7E1EA] pt-3 sm:gap-5">
+                  <div className="mt-3 flex items-center gap-3 border-t border-[#E7E1EA] pt-2.5 sm:mt-4 sm:gap-5 sm:pt-3">
                     <button type="button" onClick={() => void handleLike(post)} disabled={busyLikeIds.includes(post.id)} aria-pressed={post.likedByMe}
                       className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6C1DC9]' : 'text-slate-500 hover:text-[#6C1DC9]'}`}>
                       <Heart className={`h-4 w-4 ${post.likedByMe ? 'fill-current' : ''}`} /> {post.likes_count} Suka
@@ -394,7 +394,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                         {post.comments.length === 0 && <p className="text-xs text-slate-400">Belum ada komentar. Jadilah yang pertama.</p>}
                       </div>
                       {isAuthenticated ? (
-                        <div className="mt-3 flex gap-2">
+                        <div className="mt-3 flex min-w-0 gap-2">
                           <input value={commentDrafts[post.id] || ''}
                             onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))}
                             onKeyDown={(event) => { if (event.key === 'Enter') void publishComment(post.id); }}

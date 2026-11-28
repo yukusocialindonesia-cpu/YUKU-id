@@ -486,6 +486,35 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </section>
         )}
 
+        {/* Jalur discovery: rekomendasi, layanan online, dan talent terdekat. */}
+        <section aria-label="Jelajah cepat" className="mb-3 grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            aria-pressed={selectedMode === 'all' && sortBy === 'popular'}
+            onClick={() => { setSelectedMode('all'); setSortBy('popular'); }}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'all' && sortBy === 'popular' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><Star className="h-3.5 w-3.5" />Rekomendasi</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={selectedMode === 'online'}
+            onClick={() => setSelectedMode('online')}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'online' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><Activity className="h-3.5 w-3.5" />Layanan Online</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={Boolean(customerLocation)}
+            onClick={() => { setSelectedMode('all'); handleUseMyLocation(); }}
+            disabled={gpsLoading}
+            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all disabled:opacity-60 sm:text-xs ${customerLocation ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
+          >
+            <span className="inline-flex items-center justify-center gap-1.5"><MapPin className="h-3.5 w-3.5" />{gpsLoading ? 'Mencari...' : 'Terdekat'}</span>
+          </button>
+        </section>
+
         <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-4 bg-[#F8F3FF]/95 px-4 pb-1 pt-0 backdrop-blur-sm sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
         {/* Filter Bar Controls */}
         <div className="relative bg-white/90 p-1 sm:p-5 rounded-xl sm:rounded-[26px] border border-white/90 shadow-[0_8px_24px_rgba(76,29,149,0.07)] ring-1 ring-purple-100/70 mb-1 sm:mb-8 space-y-1 sm:space-y-4 backdrop-blur-none sm:backdrop-blur-xl">
@@ -679,8 +708,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="sm:hidden mb-2 flex items-center justify-between">
-          <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#32134F]"><Flame className="h-4 w-4 fill-orange-500 text-orange-500" />Jelajahi Talent</h2>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Flame className="h-4 w-4 fill-orange-500 text-orange-500" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Flame className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
             <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-9 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-2 pr-6 text-[10px] font-semibold text-purple-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-200">

@@ -155,7 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
       <motion.div {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div {...reveal(0.14)} className="hidden sm:block yuku-home-section bg-white">
+      <motion.div {...reveal(0.14)} className="yuku-home-section bg-white">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>
@@ -176,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
         />
       </motion.div>
-      <motion.div {...reveal(0.2)} className="hidden sm:block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
+      <motion.div {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
     </div>
   );
 };

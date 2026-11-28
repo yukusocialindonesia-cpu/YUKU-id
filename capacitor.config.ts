@@ -11,6 +11,12 @@ const config: CapacitorConfig = {
   },
   ios: { contentInset: 'automatic' },
   plugins: {
+    CapacitorUpdater: {
+      autoUpdate: true,
+      updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
+      autoDeletePrevious: true,
+      periodCheckDelay: 10 * 60 * 1000,
+    },
     SplashScreen: {
       launchShowDuration: 0,
       backgroundColor: '#FAF8FC',

@@ -77,7 +77,7 @@ const release = await fetch(`${projectUrl}/rest/v1/yuku_ota_releases`, {
     app_id: "yuku.app",
     version,
     bundle_path: bundlePath,
-    checksum: finalChecksum,
+    checksum,
     active: true,
   }),
 });
@@ -97,4 +97,4 @@ if (!retire.ok) {
   console.warn(`Warning: older releases could not be marked inactive: ${await retire.text()}`);
 }
 
-console.log(`YUKU OTA ${version} published. SHA-256: ${finalChecksum}`);
+console.log(`YUKU OTA ${version} published. SHA-256: ${checksum}`);

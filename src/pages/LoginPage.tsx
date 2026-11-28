@@ -103,7 +103,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-purple-100/80 backdrop-blur-2xl sm:p-8 space-y-6">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
@@ -145,7 +145,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 placeholder="nama@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100/80 text-xs transition-all"
+                className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
               />
             </div>
           </div>
@@ -169,7 +169,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('/lupa-sandi')}
-                className="min-h-11 inline-flex items-center text-[11px] font-bold text-purple-700 hover:text-fuchsia-700 hover:underline transition-colors cursor-pointer"
+                className="min-h-11 inline-flex items-center text-[11px] font-bold text-[#6C1DC9] hover:text-fuchsia-700 hover:underline transition-colors cursor-pointer"
               >
                 Lupa kata sandi?
               </button>
@@ -199,7 +199,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           Belum punya akun YUKU?{' '}
           <button
             onClick={() => onNavigate('/register')}
-            className="text-purple-700 font-bold hover:text-fuchsia-700 hover:underline transition-colors"
+            className="text-[#6C1DC9] font-bold hover:text-fuchsia-700 hover:underline transition-colors"
           >
             Daftar Sekarang
           </button>

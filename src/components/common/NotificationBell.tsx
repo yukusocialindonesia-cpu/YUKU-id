@@ -272,7 +272,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           setIsOpen(next);
           if (next) loadNotifications();
         }}
-        className="relative rounded-2xl border border-[#6C1DC9]/15 bg-white/85 p-2.5 text-slate-700 shadow-[0_8px_22px_rgba(76,29,149,0.09)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#8B5CF6]/40 hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer"
+        className="relative flex min-h-10 min-w-10 items-center justify-center rounded-2xl border border-[#DCC9F5] bg-white/90 p-2.5 text-slate-700 shadow-[0_8px_22px_rgba(76,29,149,0.09)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#8B5CF6]/40 hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer"
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
@@ -285,8 +285,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-3 w-[min(20rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[1.4rem] border border-white/90 bg-white/95 shadow-[0_24px_70px_rgba(36,12,64,0.2)] ring-1 ring-purple-100/80 backdrop-blur-2xl sm:w-96">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6C1DC9]/15 bg-[linear-gradient(135deg,rgba(250,245,255,0.98),rgba(255,255,255,0.96))] px-4 py-3.5">
+        <div className="absolute right-0 z-50 mt-2 max-h-[min(78dvh,38rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-white/90 bg-white/95 shadow-[0_24px_70px_rgba(36,12,64,0.2)] ring-1 ring-[#DCC9F5] backdrop-blur-2xl sm:mt-3 sm:w-96">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#6C1DC9]/15 bg-[linear-gradient(135deg,rgba(250,245,255,0.98),rgba(255,255,255,0.96))] px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>
               {unreadCount > 0 && (
@@ -331,7 +331,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
           <PushNotificationToggle />
 
-          <div className="max-h-96 divide-y divide-[#EEE5FF] overflow-y-auto bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)]">
+          <div className="max-h-[calc(min(78dvh,38rem)-7.5rem)] divide-y divide-[#EEE5FF] overflow-y-auto overscroll-contain bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)]">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6C1DC9]" />
@@ -351,13 +351,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNotificationClick(item)}
-                  className={`flex w-full cursor-pointer items-start gap-3 px-4 py-3.5 text-left transition-all duration-200 ${
+                  className={`flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-3 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F6F1FF]/70'
-                      : 'bg-[#F6F1FF] shadow-[inset_3px_0_0_rgba(147,51,234,0.75)] hover:bg-[#EEE5FF]/70'
+                      : 'bg-[#F6F1FF] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#EEE5FF]/70'
                   }`}
                 >
-                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#6C1DC9]/15 bg-white shadow-[0_6px_16px_rgba(76,29,149,0.09)]">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCC9F5] bg-white shadow-[0_6px_16px_rgba(76,29,149,0.09)] sm:h-10 sm:w-10 sm:rounded-2xl">
                     {renderIcon(item.type)}
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">

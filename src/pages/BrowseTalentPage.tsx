@@ -598,6 +598,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
+                aria-pressed={selectedActivity === 'all'}
                 className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedActivity === 'all'
                     ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
@@ -611,6 +612,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedActivity(cat.id)}
+                  aria-pressed={selectedActivity === cat.id}
                   className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedActivity === cat.id
                       ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
@@ -634,6 +636,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     key={gender}
                     type="button"
                     onClick={() => setSelectedGender(gender)}
+                    aria-pressed={selectedGender === gender}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedGender === gender
                         ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
@@ -659,6 +662,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     key={mode.id}
                     type="button"
                     onClick={() => setSelectedMode(mode.id)}
+                    aria-pressed={selectedMode === mode.id}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedMode === mode.id
                         ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'

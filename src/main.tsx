@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { AuthProvider } from './contexts/AuthContext';
@@ -20,14 +21,25 @@ if (!rootElement) {
   throw new Error('Root element #root tidak ditemukan');
 }
 
-if (Capacitor.isNativePlatform()) {
-  void CapacitorUpdater.notifyAppReady().catch((error) => {
-    console.error('YUKU: gagal menandai aplikasi siap untuk live update.', error);
-  });
+// Mark a native update as healthy only after React has mounted the app.
+// This lets the updater roll back a broken bundle instead of accepting it too early.
+function NativeUpdateReady() {
+  useEffect(() => {
+    if (Capacitor.isNativePlatform()) {
+      void CapacitorUpdater.notifyAppReady().catch((error) => {
+        console.error('YUKU: gagal menandai aplikasi siap untuk live update.', error);
+      });
+    }
+  }, []);
+
+  return null;
 }
 
 createRoot(rootElement).render(
-  <AuthProvider>
-    <App />
-  </AuthProvider>,
+  <>
+    <NativeUpdateReady />
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </>,
 );

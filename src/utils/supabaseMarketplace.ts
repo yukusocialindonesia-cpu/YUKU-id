@@ -3,6 +3,30 @@ import { TalentProfile, ActivityCategory, ActivityCategoryId } from '../types/ta
 import { PromotionRow, HeroSlideRow } from '../types/database';
 
 /**
+ * Adds safe, actionable diagnostics for browser-level Supabase fetch failures.
+ * Never includes API keys, auth headers, query parameters, or user data.
+ */
+function describeSupabaseNetworkFailure(operation: string, error: unknown): Error {
+  const original = error instanceof Error ? error : new Error(String(error));
+  const isBrowser = typeof window !== 'undefined';
+  const online = typeof navigator !== 'undefined' ? navigator.onLine : 'unknown';
+  const host = isBrowser ? window.location.host : 'non-browser';
+  const timestamp = new Date().toISOString();
+  const detail = {
+    operation,
+    name: original.name || 'Error',
+    message: original.message || String(error),
+    online,
+    appHost: host,
+    timestamp,
+  };
+  console.error('[YUKU][Supabase network diagnostic]', detail);
+  return new Error(
+    `${operation}: ${detail.message} (${original.name || 'UNKNOWN'}). Jaringan: ${online ? 'online' : online === false ? 'offline' : 'tidak diketahui'}; waktu: ${timestamp}. Coba lagi dan periksa koneksi aplikasi.`
+  );
+}
+
+/**
  * Safely map database row from talent_profiles table to TalentProfile frontend interface.
  * Strictly uses nullish checking (== null) to preserve numeric 0 and NULL values without inventing fake defaults.
  */
@@ -84,7 +108,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
             await new Promise((resolve) => window.setTimeout(resolve, 500));
             continue;
           }
-          throw fetchError;
+          throw describeSupabaseNetworkFailure('Gagal membaca kategori dari Supabase', fetchError);
         }
 
         return (data || []).map(mapSupabaseCategory);
@@ -95,7 +119,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
           await new Promise((resolve) => window.setTimeout(resolve, 500));
           continue;
         }
-        throw err;
+        throw describeSupabaseNetworkFailure('Gagal membaca kategori dari Supabase', err);
       }
     }
 

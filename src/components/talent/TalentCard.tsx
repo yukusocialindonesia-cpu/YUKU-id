@@ -74,7 +74,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-purple-100/80 cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+        className="group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
           {hasRealPhoto ? (
@@ -148,10 +148,10 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       role="button"
       tabIndex={0}
       aria-label={`Lihat profil ${talent.name}`}
-      className="group relative h-full min-w-0 bg-white/95 rounded-xl sm:rounded-[26px] overflow-hidden border border-white shadow-[0_8px_24px_rgba(108,29,201,0.09)] hover:shadow-[0_18px_38px_rgba(108,29,201,0.15)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-purple-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+      className="group relative h-full min-w-0 bg-white/95 rounded-xl sm:rounded-[26px] overflow-hidden border border-white shadow-[0_8px_24px_rgba(108,29,201,0.09)] hover:shadow-[0_18px_38px_rgba(108,29,201,0.15)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#DDCCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
     >
       {/* Media */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
         {hasRealPhoto ? (
           <img
             src={talent.avatarUrl}
@@ -201,26 +201,26 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       {(availableToday || hasVoice || hasVideo || hasPhoto) && (
         <div className="px-2.5 pt-1 sm:px-5 sm:pt-3 flex flex-wrap gap-1.5">
           {availableToday && (
-            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-purple-50 border border-purple-100 text-purple-800 text-[10.5px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F6F1FF] border border-[#DDCCFF] text-[#53169D] text-[10.5px] font-semibold">
               <span className="relative flex shrink-0 w-1.5 h-1.5">
-                <span className="absolute inset-0 rounded-full bg-purple-500 opacity-40 animate-ping motion-reduce:animate-none" />
-                <span className="relative w-1.5 h-1.5 rounded-full bg-purple-600" />
+                <span className="absolute inset-0 rounded-full bg-[#8B5CF6] opacity-40 animate-ping motion-reduce:animate-none" />
+                <span className="relative w-1.5 h-1.5 rounded-full bg-[#6C1DC9]" />
               </span>
               Tersedia hari ini
             </span>
           )}
           {hasVoice && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-800 bg-purple-50 border border-purple-100 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F6F1FF] border border-[#DDCCFF] px-2 py-0.5 rounded-full">
               <Mic className="w-3 h-3" /> Voice
             </span>
           )}
           {hasVideo && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-800 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#EEE5FF] border border-[#DDCCFF] px-2 py-0.5 rounded-full">
               <Video className="w-3 h-3" /> Video
             </span>
           )}
           {hasPhoto && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-800 bg-sky-50 border border-sky-100 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F6F1FF] border border-[#DDCCFF] px-2 py-0.5 rounded-full">
               <ImageIcon className="w-3 h-3" /> Foto
             </span>
           )}
@@ -230,7 +230,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       {/* Isi */}
       <div className="p-3.5 pt-3 max-sm:p-2.5 max-sm:pt-2 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
-          <h3 className="font-extrabold text-[#173B78] text-[14px] sm:text-lg leading-tight group-hover:text-purple-700 transition-colors break-words min-w-0">
+          <h3 className="font-extrabold text-[#3D1174] text-[14px] sm:text-lg leading-tight group-hover:text-[#6C1DC9] transition-colors break-words min-w-0">
             {talent.name}
             {talent.isVerified === true && <VerifiedBadge className="ml-1.5 -mt-0.5" />}
             {talent.age ? <span className="font-semibold text-slate-500">, {talent.age}</span> : null}
@@ -245,7 +245,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         </div>
 
         {talent.headline && (
-          <p className="mt-1.5 max-sm:mt-1 text-[13px] sm:text-sm font-medium text-purple-800 line-clamp-1">{talent.headline}</p>
+          <p className="mt-1.5 max-sm:mt-1 text-[13px] sm:text-sm font-medium text-[#53169D] line-clamp-1">{talent.headline}</p>
         )}
 
         {talent.bio && (
@@ -257,7 +257,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.interests.slice(0, 3).map((item) => (
               <span
                 key={item}
-                className="text-[11px] max-sm:text-[10.5px] font-medium text-purple-800 bg-purple-50 border border-purple-100 px-2 max-sm:px-1.5 py-0.5 rounded-full"
+                className="text-[11px] max-sm:text-[10.5px] font-medium text-[#53169D] bg-[#F6F1FF] border border-[#DDCCFF] px-2 max-sm:px-1.5 py-0.5 rounded-full"
               >
                 {item}
               </span>
@@ -269,7 +269,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           <div className="pt-3 max-sm:pt-1 border-t border-purple-100 flex items-center justify-between gap-3">
             {showPrice && <div>
               <span className="text-[11px] text-slate-400 block font-medium">Mulai dari</span>
-              <div className="text-sm sm:text-base font-black text-[#173B78] tabular-nums leading-tight">
+              <div className="text-sm sm:text-base font-black text-[#3D1174] tabular-nums leading-tight">
                 {displayedRate ? formatRupiah(displayedRate) : 'Hubungi Talent'}
                 {displayedRate ? (
                   <span className="block sm:inline text-[10px] sm:text-xs font-medium text-slate-500">{displayedRateLabel}</span>

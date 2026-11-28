@@ -96,17 +96,17 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
   };
 
   if (bookingStatus !== 'pending_payment' || (paymentRoute && paymentRoute !== 'manual_bank_transfer')) return null;
-  if (loading) return <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600">Memuat instruksi transfer bank...</div>;
+  if (loading) return <div className="mt-3 rounded-xl border border-[#E5D9F5] bg-white p-3 text-xs text-slate-600">Memuat instruksi transfer bank...</div>;
   if (error && !instructions) return <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="mr-1 inline h-4 w-4" />{error}</div>;
   if (submission?.status === 'pending_review') return <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900"><CheckCircle2 className="mr-1 inline h-4 w-4" />Bukti transfer sudah terkirim. Tunggu Admin memeriksa dana masuk; Anda tidak perlu mengirim ulang.</div>;
   if (submission?.status === 'approved') return <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"><CheckCircle2 className="mr-1 inline h-4 w-4" />Pembayaran telah diverifikasi.</div>;
 
-  return <section className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+  return <section className="mt-4 space-y-3 rounded-2xl border border-[#E5D9F5] bg-white p-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.3)] sm:p-4">
     {left !== null && <div className={`rounded-lg px-3 py-2 text-center text-xs font-bold ${left < 180 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}`}>{left > 0 ? `Selesaikan pembayaran dalam ${countdown}` : 'Waktu pembayaran habis. Buat booking baru.'}</div>}
     <div><h4 className="text-sm font-extrabold text-slate-900">Transfer Bank YUKU</h4><p className="mt-1 text-xs text-slate-500">Transfer tepat sesuai nominal booking ke rekening berikut.</p></div>
-    {instructions && <div className="space-y-2 rounded-xl bg-slate-50 p-4 text-xs">
+    {instructions && <div className="space-y-2 rounded-xl border border-[#EEE5FF] bg-[#F6F1FF] p-3.5 text-xs sm:p-4">
       <div><span className="text-slate-500">Bank</span><strong className="block text-sm text-slate-900">{instructions.bank_name}</strong></div>
-      <div className="flex items-center justify-between gap-2"><div><span className="text-slate-500">Nomor rekening</span><strong className="block select-all text-lg tracking-wide text-slate-900">{instructions.account_number}</strong></div><button type="button" onClick={() => navigator.clipboard?.writeText(instructions.account_number)} className="inline-flex items-center gap-1 rounded-lg border bg-white px-3 py-2 font-bold"><Copy className="h-3.5 w-3.5" /> Salin</button></div>
+      <div className="flex items-center justify-between gap-2"><div><span className="text-slate-500">Nomor rekening</span><strong className="block select-all text-lg tracking-wide text-slate-900">{instructions.account_number}</strong></div><button type="button" onClick={() => navigator.clipboard?.writeText(instructions.account_number)} className="inline-flex items-center gap-1 min-h-10 rounded-xl border border-[#DCC9F5] bg-white px-3 py-2 font-bold text-[#53169D] transition-colors hover:bg-[#F6F1FF]"><Copy className="h-3.5 w-3.5" /> Salin</button></div>
       <div><span className="text-slate-500">Atas nama</span><strong className="block text-sm text-slate-900">{instructions.account_holder}</strong></div>
       <div className="border-t border-slate-200 pt-2"><span className="text-slate-500">Total yang harus ditransfer</span><strong className="block text-2xl font-black text-purple-900">{formatRupiah(Number(instructions.gross_amount || amount))}</strong></div>
       {instructions.instructions && <p className="text-slate-600">{instructions.instructions}</p>}
@@ -117,9 +117,9 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="mt-2 block w-full text-xs" disabled={busy || (left !== null && left <= 0)} onChange={e => { const selected = e.target.files?.[0] || null; setError(''); if (selected && (!ALLOWED_TYPES.includes(selected.type) || selected.size > MAX_PROOF_BYTES)) { setFile(null); setError('Format file tidak didukung atau ukuran melebihi 5 MB.'); } else setFile(selected); e.target.value = ''; }} />
     </label>
     {file && <p className="text-xs text-emerald-700">File dipilih: {file.name}</p>}
-    <label className="block text-xs font-bold text-slate-700">Referensi transaksi (opsional)<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border border-slate-200 p-2 font-normal" /></label>
+    <label className="block text-xs font-bold text-slate-700">Referensi transaksi (opsional)<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 w-full min-h-11 rounded-xl border border-[#DCC9F5] p-2.5 font-normal outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20" /></label>
     {error && <p className="text-xs text-rose-700">{error}</p>}{success && <p className="text-xs text-emerald-700">{success}</p>}
-    <button type="button" onClick={submit} disabled={busy || !file || (left !== null && left <= 0)} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-purple-700 px-4 py-3 text-xs font-extrabold text-white disabled:opacity-50">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{busy ? 'Mengirim...' : 'Kirim Bukti Transfer'}</button>
+    <button type="button" onClick={submit} disabled={busy || !file || (left !== null && left <= 0)} className="inline-flex w-full items-center justify-center gap-2 min-h-12 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 py-3 text-xs font-extrabold text-white shadow-sm transition hover:from-[#3D1174] hover:to-[#53169D] disabled:opacity-50">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{busy ? 'Mengirim...' : 'Kirim Bukti Transfer'}</button>
     <p className="text-[10px] text-slate-500">Unggahan tidak otomatis mengesahkan pembayaran. Admin akan mencocokkan dana masuk sebelum booking masuk escrow.</p>
   </section>;
 };

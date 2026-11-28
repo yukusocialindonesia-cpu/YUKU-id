@@ -1969,10 +1969,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Tab Navigation */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 border border-white/90 bg-white/70 backdrop-blur-2xl rounded-[26px] p-2 shadow-[0_16px_36px_-22px_rgba(76,29,149,0.24)] ring-1 ring-purple-100/70 text-[11px] sm:text-xs font-bold text-slate-600 min-w-0">
+        <div className="flex flex-nowrap sm:flex-wrap sm:items-center gap-2 overflow-x-auto border border-white/90 bg-white/80 backdrop-blur-2xl rounded-2xl sm:rounded-[26px] p-2 shadow-[0_12px_28px_-20px_rgba(76,29,149,0.24)] ring-1 ring-purple-100/70 text-[11px] sm:text-xs font-bold text-slate-600 min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             onClick={() => setActiveTab('bookings')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'bookings'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -1983,7 +1983,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('availability')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'availability'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -1994,21 +1994,21 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('services')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${activeTab === 'services' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${activeTab === 'services' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
           >
             <Settings className="w-3.5 h-3.5" />
             <span>Layanan Saya ({talentServices.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('location')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${activeTab === 'location' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${activeTab === 'location' ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100' : 'hover:bg-slate-100 text-slate-700'}`}
           >
             <MapPin className="w-3.5 h-3.5" />
             <span>Lokasi & GPS</span>
           </button>
           <button
             onClick={() => setActiveTab('media')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'media'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -2019,7 +2019,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('referral')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'referral'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -2030,7 +2030,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('payouts')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'payouts'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -2041,7 +2041,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </button>
           <button
             onClick={() => setActiveTab('safety')}
-            className={`min-h-11 w-full sm:w-auto px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-1.5 text-center ${
+            className={`min-h-11 w-auto shrink-0 whitespace-nowrap px-3 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center ${
               activeTab === 'safety'
                 ? 'bg-white text-purple-900 shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-purple-100'
                 : 'hover:bg-slate-100 text-slate-700'
@@ -3498,7 +3498,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
                 disabled={availableBalance < 100000}
-                className="px-4 py-2.5 bg-gradient-to-r from-purple-700 via-fuchsia-700 to-amber-600 hover:from-purple-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
+                className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
               </button>

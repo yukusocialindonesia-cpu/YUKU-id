@@ -8,6 +8,8 @@ import {
   Mail,
   Phone,
   Save,
+  KeyRound,
+  ChevronRight,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -372,6 +374,22 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                 <p className="text-sm text-slate-700 break-words">{phoneNumber || 'Belum tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Informasi kontak tidak diubah dari halaman ini.</p>
               </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E5D9F5] bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEE5FF]/70 p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6C1DC9] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
+                  <KeyRound className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-extrabold text-[#1E0938]">Keamanan Akun</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Perbarui kata sandi untuk menjaga akun tetap aman.</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6C1DC9] hover:text-white">
+                Ganti Sandi
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
 
             <div className="pt-2">

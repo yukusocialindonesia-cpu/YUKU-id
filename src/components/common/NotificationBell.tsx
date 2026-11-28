@@ -272,7 +272,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           setIsOpen(next);
           if (next) loadNotifications();
         }}
-        className="relative flex min-h-10 min-w-10 items-center justify-center rounded-2xl border border-[#DCC9F5] bg-white/90 p-2.5 text-slate-700 shadow-[0_8px_22px_rgba(76,29,149,0.09)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#8B5CF6]/40 hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer"
+        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-2xl border border-[#DCC9F5] bg-white/95 p-2.5 text-slate-700 shadow-[0_8px_22px_rgba(76,29,149,0.09)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#8B5CF6]/40 hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer"
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
@@ -308,7 +308,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 }
                 if (next) void playNotificationSound('booking_update', true);
               }}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-[#53169D] cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-slate-600 transition-colors hover:bg-[#F6F1FF] hover:text-[#53169D] cursor-pointer"
               aria-label={soundEnabled ? 'Matikan suara notifikasi' : 'Aktifkan suara notifikasi'}
               title={soundEnabled ? 'Suara notifikasi aktif' : 'Suara notifikasi mati'}
             >
@@ -321,7 +321,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={isMarkingAll}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6C1DC9] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-[#6C1DC9] transition-colors hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Tandai semua dibaca</span>
@@ -351,7 +351,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNotificationClick(item)}
-                  className={`flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-3 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
+                  className={`flex min-h-[76px] w-full cursor-pointer items-start gap-2.5 px-3.5 py-3.5 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F6F1FF]/70'
                       : 'bg-[#F6F1FF] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#EEE5FF]/70'

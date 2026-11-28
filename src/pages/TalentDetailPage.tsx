@@ -880,7 +880,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
             {/* Galeri Foto & Video Card */}
             {(photoMedia.length > 0 || videoMedia.length > 0) ? (
-              <div className="rounded-2xl bg-white border border-slate-100 p-3 sm:rounded-[28px] sm:border-white/90 sm:p-6 md:p-8 sm:shadow-[0_16px_40px_rgba(76,29,149,0.08)] sm:ring-1 sm:ring-purple-100/70 space-y-4 sm:space-y-6">
+              <div className="rounded-2xl border border-[#E8DDF8] bg-white p-3 shadow-[0_10px_28px_rgba(61,17,116,0.06)] sm:rounded-[28px] sm:p-6 md:p-8 sm:shadow-[0_16px_40px_rgba(76,29,149,0.08)] sm:ring-1 sm:ring-purple-100/70 space-y-4 sm:space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="w-5 h-5 text-[#6C1DC9]" />
@@ -902,7 +902,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         key={photo.id}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F6F1FF] border border-[#E8DDF8] text-left cursor-pointer shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2"
                       >
                         <img
                           src={photo.media_url}
@@ -969,7 +969,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             )}
 
             {/* About & Bio Card */}
-            <div className="rounded-2xl bg-white border border-slate-100 p-4 sm:rounded-[24px] sm:p-6">
+            <div className="rounded-2xl border border-[#E8DDF8] bg-white p-4 shadow-[0_8px_24px_rgba(61,17,116,0.05)] sm:rounded-[24px] sm:p-6">
               <h2 className="flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 mb-2">
                 <UserIcon className="w-5 h-5 text-[#6C1DC9] lg:hidden" />
                 <span className="lg:hidden">Tentang Talent</span>
@@ -1079,7 +1079,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                               return (
                                 <div
                                   key={dayOpt.value}
-                                  className="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
+                                  className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#F6F1FF] to-white border border-[#E8DDF8] flex items-center justify-between gap-2"
                                 >
                                   <span className="font-bold text-slate-800">{dayOpt.label}</span>
                                   <span className="font-mono text-purple-900 font-semibold">
@@ -1164,11 +1164,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   {reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="p-4 rounded-xl bg-white border border-slate-200 space-y-2"
+                      className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-br from-white to-[#FBF9FF] border border-[#E8DDF8] shadow-[0_4px_14px_rgba(61,17,116,0.04)] space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-[#F6F1FF] text-[#6C1DC9] flex items-center justify-center text-xs font-bold">
+                          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6C1DC9] to-[#A77BFF] text-white flex items-center justify-center text-xs font-bold shadow-sm">
                             {rev.reviewerName.charAt(0).toUpperCase()}
                           </div>
                           <div>
@@ -1278,7 +1278,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="w-full min-h-12 py-3.5 px-4 bg-gradient-to-r from-[#6C1DC9] to-[#53169D] hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-12 py-3.5 px-4 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>

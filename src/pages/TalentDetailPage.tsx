@@ -1233,18 +1233,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
           {/* Right Column: Booking Widget Card */}
           <div className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="relative overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
-              <div className="border-b border-slate-100 pb-4">
-                <span className="text-xs text-slate-500 block font-medium">Tarif Layanan</span>
-                <div className="text-2xl font-black text-[#1E0938] tabular-nums mt-0.5">
+            <div className="relative overflow-hidden bg-white rounded-[24px] border border-[#E8DDF8] shadow-[0_18px_45px_rgba(61,17,116,0.10)] p-5 sm:p-6 space-y-5">
+              <div className="-mx-5 -mt-5 mb-1 rounded-t-[24px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 pb-5 pt-6 text-white sm:-mx-6 sm:-mt-6 sm:px-6">
+                <span className="block text-xs font-semibold text-violet-100">Tarif Layanan</span>
+                <div className="mt-1 text-2xl font-black tabular-nums text-white">
                   {selectedHourlyRate ? formatRupiah(selectedHourlyRate) : 'Disesuaikan'}
                   {selectedHourlyRate ? (
-                    <span className="text-xs font-normal text-slate-500">
+                    <span className="text-xs font-medium text-violet-100">
                       {' '}/ jam {bookingMode === 'online' ? 'online' : 'offline'}
                     </span>
                   ) : null}
                 </div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="mt-1 text-xs text-violet-100">
                   Tarif mengikuti aktivitas dan mode layanan yang dipilih.
                 </div>
               </div>
@@ -1278,7 +1278,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="w-full py-3.5 px-4 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-12 py-3.5 px-4 bg-gradient-to-r from-[#6C1DC9] to-[#53169D] hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
@@ -1293,7 +1293,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       </div>
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
-      <div className="lg:hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white border-t border-slate-200 px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+      <div className="lg:hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
         <div className="max-w-7xl mx-auto flex flex-col min-[360px]:flex-row min-[360px]:items-center justify-between gap-2 min-[360px]:gap-3">
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">

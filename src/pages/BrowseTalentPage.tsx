@@ -8,6 +8,7 @@ import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategorie
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
+import { getDeviceLocation } from '../utils/deviceLocation';
 
 const getCreatedAtTimestamp = (createdAt?: string) => {
   const timestamp = Date.parse(createdAt || '');
@@ -95,59 +96,34 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setCustomerLocation(null);
     setNearestTalentDistances(null);
 
-    if (!window.isSecureContext || !navigator.geolocation) {
-      setGpsLoading(false);
-      setGpsMessage('GPS memerlukan browser yang mendukung lokasi dan koneksi aman (HTTPS).');
-      return;
-    }
-
     setGpsLoading(true);
-    setGpsMessage(null);
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const nextLocation = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        };
+    setGpsMessage('Meminta izin lokasi perangkat...');
+    void (async () => {
+      try {
+        const nextLocation = await getDeviceLocation();
         setCustomerLocation(nextLocation);
         setNearestTalentDistances(null);
-        void (async () => {
-          try {
-            const { data, error } = await (await import('../lib/supabase')).supabase.rpc('find_nearest_talents', {
-              p_customer_latitude: nextLocation.latitude,
-              p_customer_longitude: nextLocation.longitude,
-              p_limit: 500,
-            });
-            if (error) throw error;
-            const distances = Object.fromEntries(
-              ((data || []) as Array<{ talent_id: string; distance_km: number }>).map((item) => [item.talent_id, Number(item.distance_km)])
-            );
-            setNearestTalentDistances(distances);
-
-            // The marketplace loader reacts to this distance map and fetches
-            // matching profiles by ID together with the current search query.
-            setGpsMessage(Object.keys(distances).length
-              ? 'Talent di sekitar Anda sudah diurutkan berdasarkan jarak perkiraan.'
-              : 'Belum ada Talent aktif dalam radius layanan. Anda tetap bisa mencari berdasarkan kota.');
-          } catch (error: any) {
-            setNearestTalentDistances(null);
-            setGpsMessage(error?.message || 'Pencarian jarak belum tersedia. Anda tetap bisa mencari berdasarkan kota.');
-          } finally {
-            setGpsLoading(false);
-          }
-        })();
-      },
-      (error) => {
-        const message = error.code === error.PERMISSION_DENIED
-          ? 'Izin lokasi ditolak. Kamu tetap bisa memilih kota secara manual.'
-          : error.code === error.POSITION_UNAVAILABLE
-            ? 'Lokasi belum dapat ditemukan. Coba lagi atau pilih kota secara manual.'
-            : 'Permintaan lokasi terlalu lama. Coba lagi.';
-        setGpsMessage(message);
+        const { data, error } = await (await import('../lib/supabase')).supabase.rpc('find_nearest_talents', {
+          p_customer_latitude: nextLocation.latitude,
+          p_customer_longitude: nextLocation.longitude,
+          p_limit: 500,
+        });
+        if (error) throw error;
+        const distances = Object.fromEntries(
+          ((data || []) as Array<{ talent_id: string; distance_km: number }>).map((item) => [item.talent_id, Number(item.distance_km)])
+        );
+        setNearestTalentDistances(distances);
+        setGpsMessage(Object.keys(distances).length
+          ? 'Talent di sekitar Anda sudah diurutkan berdasarkan jarak perkiraan.'
+          : 'Belum ada Talent aktif dalam radius layanan. Anda tetap bisa mencari berdasarkan kota.');
+      } catch (error: any) {
+        setCustomerLocation(null);
+        setNearestTalentDistances(null);
+        setGpsMessage(error?.message || 'Lokasi tidak berhasil didapatkan. Coba lagi atau pilih kota secara manual.');
+      } finally {
         setGpsLoading(false);
-      },
-      { enableHighAccuracy: false, maximumAge: 60000, timeout: 12000 }
-    );
+      }
+    })();
   };
 
   const TALENT_BATCH_SIZE = 100;

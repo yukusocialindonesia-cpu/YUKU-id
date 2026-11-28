@@ -545,7 +545,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   return (
     <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[radial-gradient(ellipse_at_top,_rgba(233,213,255,0.42),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F4FC_100%)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link */}
         <button
           onClick={() => onNavigate('/talent')}
@@ -557,7 +557,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Photos & Details */}
-          <div className="lg:col-span-8 space-y-3 sm:space-y-6">
+          <div className="min-w-0 lg:col-span-8 space-y-3 sm:space-y-6">
             {/* Mobile / tablet profile header (layout ala aplikasi) */}
             <div className="lg:hidden -mx-4 sm:mx-0">
               {(() => {
@@ -617,7 +617,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </button>
                     </div>
 
-                    <div className="relative -mt-6 mx-2 rounded-[24px] border border-[#E8DDF8] bg-white px-4 pt-4 pb-4 shadow-[0_14px_34px_rgba(61,17,116,0.12)] ring-1 ring-white/80 space-y-3">
+                    <div className="relative -mt-5 mx-2 rounded-[22px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-[0_14px_34px_rgba(61,17,116,0.12)] ring-1 ring-white/80 space-y-3 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">
@@ -1294,7 +1294,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
       <div className="lg:hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
-        <div className="max-w-7xl mx-auto flex flex-col min-[360px]:flex-row min-[360px]:items-center justify-between gap-2 min-[360px]:gap-3">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between min-[390px]:gap-3">
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">
               {selectedHourlyRate ? formatRupiah(selectedHourlyRate) : 'Disesuaikan'}
@@ -1304,7 +1304,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <button
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
-            className="min-h-11 w-full min-[360px]:w-auto px-4 min-[360px]:px-5 py-3.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] hover:brightness-110 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
@@ -1371,7 +1371,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="space-y-4 text-xs">
+              <form onSubmit={handleBookingSubmit} className="max-h-[min(72dvh,680px)] space-y-4 overflow-y-auto overscroll-contain px-0.5 pb-1 text-xs sm:max-h-[min(78dvh,760px)] sm:space-y-5">
                 {bookingError && (
                   <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-2.5">
                     <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
@@ -1393,7 +1393,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="p-3 rounded-lg bg-purple-50 text-purple-900 border border-purple-200 leading-relaxed">
+                <div className="rounded-xl border border-[#E5D9F5] bg-[#F6F1FF] p-3.5 leading-relaxed text-[#53169D]">
                   <strong>Ketentuan Layanan YUKU:</strong>{' '}
                   {bookingMode === 'offline'
                     ? 'Pertemuan tatap muka wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
@@ -1406,7 +1406,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 )}
 
                 {/* Activity & Booking Mode */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
                       Pilih Aktivitas *
@@ -1414,7 +1414,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={selectedActivity}
                       onChange={(e) => setSelectedActivity(e.target.value)}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {talent.activities.length > 0 ? (
                         talent.activities.map((actId) => {
@@ -1442,7 +1442,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={bookingMode}
                       onChange={(e) => setBookingMode(e.target.value as 'offline' | 'online')}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {talent.serviceMode !== 'Online Only' && (
                         <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>
@@ -1455,7 +1455,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </div>
 
                 {/* Date & Time Picker */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
                       Tanggal Pertemuan *
@@ -1466,7 +1466,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       min={tomorrowStr}
                       value={bookingDate}
                       onChange={(e) => setBookingDate(e.target.value)}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     />
                   </div>
 
@@ -1477,7 +1477,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={bookingTime}
                       onChange={(e) => setBookingTime(e.target.value)}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       <option value="09:00">09:00 Pagi</option>
                       <option value="10:00">10:00 Pagi</option>
@@ -1526,7 +1526,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 })()}
 
                 {/* Duration & Price Estimate */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
                       Durasi Pertemuan *
@@ -1534,7 +1534,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <select
                       value={durationHours}
                       onChange={(e) => setDurationHours(Number(e.target.value))}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       <option value={1}>1 Jam</option>
                       <option value={2}>2 Jam</option>
@@ -1548,7 +1548,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Perkiraan Total Biaya
                     </label>
-                    <div className="p-2.5 bg-purple-50 border border-purple-200 rounded-lg font-black text-purple-900 text-sm">
+                    <div className="flex min-h-12 items-center rounded-xl border border-[#DCC9F5] bg-[#F6F1FF] p-3 text-sm font-black text-[#53169D] sm:min-h-11 sm:p-2.5">
                       {formatRupiah((selectedHourlyRate || 0) * durationHours)}
                     </div>
                   </div>
@@ -1570,7 +1570,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       : 'Contoh: WhatsApp Video, Zoom, atau Google Meet'}
                     value={meetingLocation}
                     onChange={(e) => setMeetingLocation(e.target.value)}
-                    className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                    className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                   />
                 </div>
 
@@ -1585,7 +1585,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       placeholder="Contoh: Lobby utama, lantai dasar dekat pintu masuk"
                       value={meetingAddress}
                       onChange={(e) => setMeetingAddress(e.target.value)}
-                      className="w-full min-h-11 sm:min-h-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     />
                   </div>
                 )}

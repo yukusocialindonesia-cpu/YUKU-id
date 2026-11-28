@@ -198,7 +198,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const visiblePosts = posts.filter((post) => activeTopic === 'Semua' || post.topic === activeTopic);
 
   return (
-    <div className="min-h-screen bg-[#F8F7FA] pb-5">
+    <div className="min-h-screen bg-[#F6F1FF] pb-24">
       <div className="mx-auto w-full max-w-3xl px-3 py-3 sm:px-5 sm:py-5">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <main className="min-w-0">

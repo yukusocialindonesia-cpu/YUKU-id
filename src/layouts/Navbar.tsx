@@ -413,7 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {adminAccess?.isSuperAdmin && (
                   <button
                     onClick={() => handleLinkClick('/admin/merchant-partners')}
-                    className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/admin/merchant-partners' ? 'bg-amber-100 text-amber-950' : 'bg-amber-50 text-amber-900 hover:bg-amber-100'
                     }`}
                   >
@@ -425,7 +425,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {talentWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/dashboard-talent')}
-                    className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/dashboard-talent'
                         ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm'
                         : 'bg-purple-50 text-[#53169D] hover:bg-purple-100'
@@ -440,7 +440,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <>
                     <button
                       onClick={() => handleLinkClick('/profil-saya')}
-                      className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                      className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                         currentPath === '/profil-saya' ? 'bg-purple-100 text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
@@ -449,7 +449,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     </button>
                     <button
                       onClick={() => handleLinkClick('/riwayat-booking')}
-                      className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                      className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                         currentPath === '/riwayat-booking'
                           ? 'bg-purple-100 text-[#53169D]'
                           : 'hover:bg-slate-50 text-slate-700'
@@ -461,7 +461,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                     <button
                       onClick={() => handleLinkClick('/verifikasi-ktp')}
-                      className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                      className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                         currentPath === '/verifikasi-ktp'
                           ? 'bg-purple-100 text-[#53169D]'
                           : 'hover:bg-slate-50 text-slate-700'
@@ -475,7 +475,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
-                  className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                  className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                     currentPath === '/merchant-center' ? 'bg-[#EEE5FF] text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
                   }`}
                 >
@@ -486,7 +486,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {professionalWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
-                    className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/daftar-jasa-profesional' ? 'bg-[#EEE5FF] text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
                     }`}
                   >
@@ -497,7 +497,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                 <button
                   onClick={() => handleLinkClick('/ganti-sandi')}
-                  className={`text-left px-3 py-3 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
+                  className={`text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 ${
                     currentPath === '/ganti-sandi'
                       ? 'bg-purple-100 text-[#53169D]'
                       : 'hover:bg-slate-50 text-slate-700'

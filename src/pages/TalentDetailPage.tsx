@@ -59,11 +59,11 @@ interface PublicReviewItem {
 }
 
 const AVATAR_GRADIENTS = [
-  'from-purple-500 to-fuchsia-500',
-  'from-purple-600 to-violet-500',
-  'from-rose-500 to-orange-400',
-  'from-emerald-500 to-teal-500',
-  'from-violet-500 to-purple-700',
+  'from-[#6C1DC9] to-[#A77BFF]',
+  'from-[#53169D] to-[#8B5CF6]',
+  'from-[#3D1174] to-[#C5A8FF]',
+  'from-[#7C3AED] to-[#A77BFF]',
+  'from-[#53169D] to-[#6C1DC9]',
 ];
 function formatClock(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';

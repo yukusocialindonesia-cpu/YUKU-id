@@ -425,7 +425,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Booking Context Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6C1DC9]/15/70 bg-white/80 px-4 py-3 text-[11px] text-slate-700 backdrop-blur-xl">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6C1DC9]/15 bg-white/80 px-4 py-3 text-[11px] text-slate-700 backdrop-blur-xl">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="font-mono font-extrabold text-[#3D1174] bg-white border border-purple-200 px-2 py-0.5 rounded">
               {booking.booking_code}
@@ -450,7 +450,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Message List */}
-        <div className="flex-1 space-y-3 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_rgba(216,180,254,0.18),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F3FB_100%)] p-4">
+        <div className="flex-1 space-y-3 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_rgba(238,229,255,0.28),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F3FB_100%)] p-4">
           {migrationMissing ? (
             <div className="space-y-1.5 rounded-2xl border border-amber-200/90 bg-amber-50/95 p-4 text-xs text-amber-900 shadow-sm">
               <div className="font-bold flex items-center gap-1.5">
@@ -511,7 +511,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                     className={`max-w-[82%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs shadow-2xs space-y-1 ${
                       isMine
                         ? 'bg-gradient-to-br from-purple-700 via-purple-700 to-fuchsia-700 text-white rounded-br-sm shadow-[0_8px_22px_rgba(109,40,217,0.18)]'
-                        : 'bg-white/95 text-slate-800 border border-[#6C1DC9]/15/90 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
+                        : 'bg-white/95 text-slate-800 border border-[#6C1DC9]/15 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
                     }`}
                   >
                     <p className="whitespace-pre-wrap break-words leading-relaxed">

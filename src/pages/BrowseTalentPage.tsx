@@ -408,35 +408,35 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.12),_transparent_34%),#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-x-0 border-b border-white/15 sm:border bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pb-5 pt-5 text-white shadow-[0_18px_40px_rgba(58,19,87,0.22)] ring-1 ring-white/10 sm:px-7 sm:py-7">
+        <section className="relative mb-2 sm:mb-5 overflow-hidden rounded-b-[20px] sm:rounded-[28px] border-x-0 border-b border-white/15 sm:border bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pb-3 pt-3 text-white shadow-[0_12px_28px_rgba(58,19,87,0.18)] ring-1 ring-white/10 sm:px-7 sm:py-7">
           <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-300/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
           <div className="relative">
-            <div className="mb-2 flex items-center justify-between gap-3">
+            <div className="mb-1 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-purple-100">
                 <Sparkles className="h-3 w-3 text-[#C4A7FF]" /> YUKU DISCOVERY
               </span>
               <span className="text-[10px] font-semibold text-purple-100/90">Online & Offline</span>
             </div>
-            <h1 className="text-[22px] font-black leading-tight tracking-tight sm:text-4xl">
+            <h1 className="text-[19px] font-black leading-tight tracking-tight sm:text-4xl">
               {selectedMode === 'offline' ? 'Cari Teman Offline' : selectedMode === 'online' ? 'Cari Teman Online' : 'Cari Teman'}
             </h1>
-            <p className="mt-1.5 max-w-xl text-[11px] leading-relaxed text-purple-100 sm:mt-2 sm:text-sm">
+            <p className="mt-1.5 hidden max-w-xl text-[11px] leading-relaxed text-purple-100 sm:mt-2 sm:block sm:text-sm">
               Temukan Companion untuk menemani aktivitas online maupun offline.
             </p>
-            <nav aria-label="Pilih katalog YUKU" className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-black/10 p-1">
+            <nav aria-label="Pilih katalog YUKU" className="mt-2 grid grid-cols-3 gap-1 rounded-lg border border-white/15 bg-black/10 p-0.5 sm:mt-3 sm:gap-1.5 sm:rounded-xl sm:p-1">
               <button
                 type="button"
                 aria-current="page"
                 onClick={() => onNavigate('/talent')}
-                className="min-h-10 rounded-lg bg-white px-2 py-2 text-[10px] font-extrabold leading-tight text-violet-900 shadow-sm sm:text-xs"
+                className="min-h-9 rounded-md bg-white px-1.5 py-1.5 text-[9px] font-extrabold leading-tight text-violet-900 shadow-sm sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
               >
                 Teman Aktivitas
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/jasa-profesional')}
-                className="min-h-10 rounded-lg px-2 py-2 text-[10px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:text-xs"
+                className="min-h-9 rounded-md px-1.5 py-1.5 text-[9px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
               >
                 Jasa Profesional
               </button>
@@ -497,9 +497,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF] px-3 pb-2 pt-1 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF] px-3 pb-1 pt-0 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4">
+        <div className="relative bg-white p-1.5 sm:p-5 rounded-xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-1.5 sm:space-y-4">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
@@ -512,7 +512,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   aria-label="Cari talent berdasarkan nama atau minat"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-11 w-full min-w-0 rounded-l-full border-0 bg-transparent py-2 pl-9 pr-2 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-0 sm:h-12 sm:pl-11 sm:text-sm"
+                  className="h-10 sm:h-12 w-full min-w-0 rounded-l-full border-0 bg-transparent py-2 pl-9 pr-2 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-0 sm:h-12 sm:pl-11 sm:text-sm"
                 />
               </div>
               <div className="h-7 w-px shrink-0 bg-slate-200" />
@@ -532,7 +532,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-controls="jelajah-advanced-filters"
               aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
               title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-              className="relative col-span-2 md:hidden min-h-11 inline-flex items-center justify-center rounded-full border border-purple-200 bg-purple-50 px-1 text-purple-800 shadow-sm active:bg-purple-100"
+              className="relative col-span-2 md:hidden min-h-10 inline-flex items-center justify-center rounded-full border border-purple-200 bg-purple-50 px-1 text-purple-800 shadow-sm active:bg-purple-100"
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span className="sr-only">Filter tambahan</span>
@@ -674,7 +674,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-9 shrink-0 rounded-full px-3 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -694,11 +694,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="mb-2 flex items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-3 pr-7 text-[11px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-10 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-3 pr-7 text-[11px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>

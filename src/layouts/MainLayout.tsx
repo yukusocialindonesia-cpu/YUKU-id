@@ -38,9 +38,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         showBottomNav ? 'pb-[calc(104px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >
-      {/* Header fixed di HP; spacer menjaga konten tidak tertutup. Desktop tetap sticky. */}
-      <Navbar currentPath={currentPath} onNavigate={onNavigate} />
-      <div aria-hidden="true" className="h-[calc(3.5rem+env(safe-area-inset-top))] min-[376px]:h-[calc(3.5rem+env(safe-area-inset-top))] min-[431px]:h-[calc(3.75rem+env(safe-area-inset-top))] lg:h-[calc(4rem+env(safe-area-inset-top))] xl:hidden" />
+      {/* Header sticky tetap berada dalam alur layout agar scroll HP stabil tanpa spacer tambahan. */}
+      <Navbar currentPath={currentPath} onNavigate={onNavigate} /> 
 
       <main className="flex-1">{children}</main>
 

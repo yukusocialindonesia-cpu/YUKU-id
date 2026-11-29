@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, AlertCircle, RefreshCw, Users, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';
 import { TalentCard } from '../talent/TalentCard';
 import {
@@ -26,7 +25,6 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
-  const reduceMotion = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollByCards = (dir: 1 | -1) => {
     const el = scrollRef.current;
@@ -171,13 +169,9 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-3 pb-3 pt-0 -mx-3 sm:mx-0 sm:gap-4 sm:px-1 sm:pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {visibleTalents.map((talent, i) => (
-              <motion.div
+              <div
                 key={talent.id}
                 className="flex w-[44vw] min-w-[140px] max-w-[168px] shrink-0 snap-start rounded-[17px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: Math.min(i, 5) * 0.06, ease: 'easeOut' }}
               >
                 <TalentCard
                   talent={talent}
@@ -187,7 +181,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
                   showPrice={false}
                   compact={true}
                 />
-              </motion.div>
+              </div>
             ))}
           </div>
           </div>

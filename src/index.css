@@ -285,3 +285,13 @@ body:has(.yuku-home-feed) #root {
     font-size: 16px;
   }
 }
+
+
+/* Paragraphs are reading content, not micro-labels: keep them at body size. */
+p[class*="text-[9px]"],
+p[class*="text-[10px]"],
+p[class*="text-[10.5px]"],
+p[class*="text-[11px]"],
+p[class*="text-[11.5px]"] {
+  font-size: var(--yuku-font-body) !important;
+}

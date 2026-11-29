@@ -1,12 +1,17 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Search } from 'lucide-react';
+import { Users, BriefcaseBusiness, Search, Sparkles } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
 import { ProfessionalServicesSection } from '../components/home/ProfessionalServicesSection';
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
+import { HowItWorksSection } from '../components/home/HowItWorksSection';
+import { SafetySection } from '../components/home/SafetySection';
+import { TalentCtaSection } from '../components/home/TalentCtaSection';
+import { HomeFaqSection } from '../components/home/HomeFaqSection';
+import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
 import { PromotionRow } from '../types/database';
@@ -113,8 +118,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]">
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-2 pt-2 pb-1 min-[360px]:px-3 min-[390px]:pt-2.5 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[22px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3 min-[390px]:rounded-[24px] min-[390px]:p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
+        <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">
@@ -129,13 +134,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative mt-3 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[9px] font-bold tracking-[0.12em] text-white/70">TEMUKAN PENGALAMAN BARU</p>
-              <h1 className="mt-1 text-[16px] min-[360px]:text-[17px] min-[390px]:text-[18px] font-extrabold leading-tight tracking-[-0.04em]">Cari teman untuk setiap momen.</h1>
-            </div>
-            <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-[10px] font-extrabold text-[#53169D] shadow-sm active:scale-95">
-              Jelajah <Search className="h-3.5 w-3.5" />
+          <div className="relative mt-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
+              <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
+            </span>
+            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
+              Mulai Jelajah <Search className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="relative mt-3.5 grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
+              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
+            </button>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
+              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
             </button>
           </div>
         </div>
@@ -154,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section hidden md:block bg-white">
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-white">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
@@ -165,8 +181,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section hidden md:block"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div key={`promos-${refreshKey}`} {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section hidden md:block bg-[#F6F1FF]">
+      <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
+      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+
+      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-white">
+        <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
+        <SafetySection />
+      </motion.div>
+
+      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -174,6 +197,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
+      <motion.div key={`cta-${refreshKey}`} {...reveal(0.18)} className="block">
+        <TalentCtaSection
+          onExploreClick={() => onNavigate('/talent')}
+          onRegisterCustomerClick={() => onNavigate('/register')}
+          onRegisterClick={() => onNavigate('/daftar-talent')}
+          onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
+        />
+      </motion.div>
+      <motion.div key={`faq-${refreshKey}`} {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
     </div>
   );
 };

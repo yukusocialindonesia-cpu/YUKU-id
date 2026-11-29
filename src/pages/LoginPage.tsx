@@ -78,10 +78,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           // Draf rusak atau penyimpanan browser tidak tersedia: jangan gunakan draf.
         }
 
+        // Metadata user_role hanya dipakai sebagai petunjuk alur onboarding,
+        // BUKAN sebagai sumber otorisasi/penetapan role. Role tetap berasal dari public.users.
+        // Ini memulihkan alur Talent setelah konfirmasi email, termasuk saat link email
+        // dibuka di perangkat/browser berbeda sehingga localStorage draft tidak tersedia.
+        const requestedTalentOnboarding =
+          data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer';
+
         const targetRoute: AppRoute =
           userRow.role === 'admin'
             ? '/admin'
-            : hasTalentDraft && (userRow.role === 'customer' || userRow.role === 'talent')
+            : (hasTalentDraft || requestedTalentOnboarding) && (userRow.role === 'customer' || userRow.role === 'talent')
             ? '/daftar-talent'
             : userRow.role === 'talent'
             ? '/dashboard-talent'

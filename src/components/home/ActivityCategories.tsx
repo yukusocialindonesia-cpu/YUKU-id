@@ -91,17 +91,17 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3.5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-[0.22em] text-[#7A42B8]">
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#7A42B8]">
               TEMAN AKTIVITAS
             </span>
             <h2 className="text-[20px] font-black tracking-[-0.055em] text-[#28133D] sm:text-2xl">
               Pilihan Aktivitas
             </h2>
-            <p className="mt-1 text-[10px] leading-relaxed text-[#81758E] sm:text-sm">
+            <p className="mt-1 text-[13px] leading-relaxed text-[#81758E] sm:text-sm">
               Pilih aktivitas, temukan teman yang cocok.
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-[#6C1DC9]/10 bg-white/70 px-3 py-1.5 text-[9px] font-semibold text-[#6C1DC9] sm:text-xs">
+          <span className="shrink-0 rounded-full border border-[#6C1DC9]/10 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#6C1DC9] sm:text-xs">
             Geser
           </span>
         </div>
@@ -158,7 +158,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#3D1174] text-white shadow-[0_5px_12px_rgba(108,29,201,0.22)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
                       {getIcon(cat.iconName)}
                     </span>
-                    <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#38234B] sm:text-[11px]">
+                    <span className="line-clamp-2 text-[12px] font-bold leading-tight text-[#38234B] sm:text-[12px]">
                       {cat.title}
                     </span>
                   </button>

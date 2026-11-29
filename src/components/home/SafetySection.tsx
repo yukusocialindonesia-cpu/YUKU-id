@@ -9,7 +9,7 @@ export const SafetySection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 max-w-3xl md:mb-14">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[9px] font-bold text-violet-100 sm:text-xs md:mb-4">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-violet-100 sm:text-xs md:mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Protokol Keamanan & Integritas Komunitas</span>
           </div>
@@ -17,7 +17,7 @@ export const SafetySection: React.FC = () => {
             Keamanan, Privasi & Batasan Etika yang Tegas
           </h2>
           <p className="text-[11px] leading-relaxed text-violet-100/80 sm:text-base">
-            YUKU didesain sejak awal dengan perlindungan ganda. Kami menciptakan ruang aman di mana setiap orang dapat memperluas pergaulan sosial tanpa rasa khawatir.
+            YUKU didesain sejak awal dengan perlindungan ganda. YUKU menyediakan aturan komunitas, pembatasan akses, dan kanal pelaporan untuk membantu pengguna beraktivitas dengan lebih aman.
           </p>
         </div>
 
@@ -32,11 +32,11 @@ export const SafetySection: React.FC = () => {
               <h3 className="mb-1.5 text-[13px] font-extrabold leading-snug text-white md:mb-2 md:text-lg">
                 Bukan Layanan Kencan & Bukan Prostitusi
               </h3>
-              <p className="mb-2 text-[10px] leading-relaxed text-violet-100/80 md:mb-4 md:text-sm">
-                YUKU secara tegas melarang segala bentuk permintaan bernuansa asmara, rayuan sensual, atau layanan seksual. Pelanggaran terhadap aturan ini berakibat sanksi blokir permanen dan tindakan hukum.
+              <p className="mb-2 text-[12px] leading-relaxed text-violet-100/80 md:mb-4 md:text-sm">
+                YUKU secara tegas melarang segala bentuk permintaan bernuansa asmara, rayuan sensual, atau layanan seksual. Pelanggaran dapat dikenai pembatasan atau penutupan akun sesuai tingkat pelanggaran dan ketentuan yang berlaku.
               </p>
             </div>
-            <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5 text-[10px] font-bold text-violet-100 md:pt-3 md:text-xs">
+            <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5 text-[12px] font-bold text-violet-100 md:pt-3 md:text-xs">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>Zero-Tolerance Policy</span>
             </div>
@@ -52,7 +52,7 @@ export const SafetySection: React.FC = () => {
                 Verifikasi Usia Wajib 18+ (KTP)
               </h3>
               <p className="mb-2 text-[10px] leading-relaxed text-violet-100/80 md:mb-4 md:text-xs">
-                Baik Customer maupun Talent wajib melalui proses validasi identitas resmi. Kami menjamin tidak ada pengguna di bawah umur demi menjaga keamanan hukum dan etika sosial.
+                Baik Customer maupun Talent wajib melalui proses validasi identitas resmi. Pengguna wajib berusia minimal 18 tahun dan dapat diminta menyelesaikan pemeriksaan identitas sesuai tahap penggunaan layanan.
               </p>
             </div>
             <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5 text-[10px] font-bold text-violet-100 md:pt-3 md:text-xs">
@@ -76,11 +76,11 @@ export const SafetySection: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5 text-[10px] font-bold text-violet-100 md:pt-3 md:text-xs">
               <PhoneCall className="w-4 h-4 shrink-0" />
-              <span>Dukungan Laporan Insiden Cepat</span>
+              <span>Kanal Pelaporan Insiden</span>
             </div>
           </div>
         </div>
-        <p className="mt-1 text-center text-[10px] text-violet-200/80 md:hidden">
+        <p className="mt-1 text-center text-[12px] text-violet-200/80 md:hidden">
           Geser kartu ke samping untuk melihat semua aturan keamanan.
         </p>
       </div>

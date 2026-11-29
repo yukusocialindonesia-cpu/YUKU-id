@@ -75,7 +75,7 @@ export const ChangePasswordPage: React.FC<ChangePasswordPageProps> = ({ onNaviga
 
   if (isCheckingAuth) {
     return (
-      <div className="relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_rgba(237,233,254,0.85),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F5FB_100%)]">
+      <div className="relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_rgba(237,233,254,0.85),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)]">
         <div className="text-xs font-semibold text-slate-500">Memeriksa sesi akun...</div>
       </div>
     );

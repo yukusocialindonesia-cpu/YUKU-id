@@ -75,12 +75,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell =
-    'md:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+8px)] z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[480px] rounded-[22px] sm:rounded-[26px] border border-[#EEE7F7] bg-white px-1.5 sm:px-2 py-1 shadow-[0_12px_34px_rgba(61,17,116,0.16)]';
+    'md:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+8px)] z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[480px] rounded-[20px] border border-[#E9E1F2] bg-white px-1.5 py-1 shadow-[0_8px_24px_rgba(61,17,116,0.14)]';
 
   if (isAuthLoading) {
     return (
       <nav aria-hidden="true" className={navShell}>
-        <div className="grid min-h-[52px] grid-cols-5" />
+        <div className="grid min-h-[48px] grid-cols-5" />
       </nav>
     );
   }
@@ -100,22 +100,22 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 type="button"
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[52px] w-full flex-col items-center justify-center gap-1 rounded-[16px] sm:rounded-[18px] px-0.5 sm:px-1 py-1 text-[10px] sm:text-[11px] font-bold transition-all duration-200 active:scale-95 ${
+                className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[10px] font-semibold transition-colors duration-200 active:scale-95 ${
                   active
-                    ? 'bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_5px_14px_rgba(108,29,201,0.24)]'
-                    : 'text-[#8A93A6] hover:bg-[#F6F1FF] hover:text-[#6C1DC9]'
+                    ? 'bg-transparent text-[#6C1DC9]'
+                    : 'text-[#9298A7] hover:bg-[#F8F5FC] hover:text-[#6C1DC9]'
                 }`}
               >
-                <span className={`flex h-6 w-8 sm:h-7 sm:w-9 items-center justify-center rounded-xl transition-all duration-200 ${
+                <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-[#F6F1FF] text-[#6C1DC9]'
-                    : 'text-[#8A93A6] group-hover:text-[#6C1DC9]'
+                    ? 'bg-[#EEE5FF] text-[#6C1DC9]'
+                    : 'text-[#9298A7] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}
                 </span>
-                <span className="max-w-full truncate leading-none">{item.label}</span>
+                <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
                 {active && (
-                  <span className="absolute -bottom-0.5 left-1/2 h-1 w-5 -translate-x-1/2 rounded-full bg-[#6C1DC9]" />
+                  
                 )}
               </button>
             </li>

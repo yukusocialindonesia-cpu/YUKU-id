@@ -10,16 +10,16 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
     <section className="relative w-full overflow-hidden bg-[#F6F1FF] py-0 sm:bg-gradient-to-b sm:from-white sm:via-[#FCFAFF] sm:to-[#F8F5FF] sm:py-12">
       <div className="mx-auto w-full max-w-7xl px-0 sm:px-6 lg:px-8">
         {/* Tampilan ringkas khusus HP */}
-        <div className="sm:hidden rounded-none bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-3 py-3">
+        <div className="sm:hidden mx-3 rounded-[18px] border border-[#6C1DC9]/[0.08] bg-[#EEE5FF] px-3 py-3">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold tracking-tight text-white">Pilih cara menemani</h2>
-            <span className="text-[10px] font-medium text-white/80">Online atau langsung</span>
+            <h2 className="text-sm font-extrabold tracking-tight text-[#3D1174]">Pilih cara menemani</h2>
+            <span className="text-[10px] font-semibold text-[#6C1DC9]/75">Online atau langsung</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => onSelectMode('offline')}
-              className="group flex min-h-[46px] min-w-0 items-center gap-2 rounded-xl border border-white/25 bg-white px-3 py-2 text-left text-[#3D1174] shadow-sm transition hover:bg-[#F6F1FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group flex min-h-[46px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/10 bg-white px-3 py-2 text-left text-[#3D1174] shadow-[0_3px_10px_rgba(61,17,116,0.05)] transition hover:bg-[#FBF9FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEE5FF] text-[#6C1DC9]">
                 <MapPin className="h-3.5 w-3.5" />

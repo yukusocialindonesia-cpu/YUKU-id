@@ -1,7 +1,5 @@
 import React from 'react';
 import { ShieldCheck, Ban, FileText, CheckCircle2, AlertOctagon } from 'lucide-react';
-import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
-import { formatRupiah } from '../utils/formatters';
 
 export const TermsPage: React.FC = () => {
   return (

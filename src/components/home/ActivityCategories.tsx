@@ -56,17 +56,17 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9]">
+            <span className="mb-0.5 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9]">
               TEMAN AKTIVITAS
             </span>
             <h2 className="text-[17px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">
               Pilihan Aktivitas
             </h2>
-            <p className="mt-0.5 text-[10px] text-slate-500 sm:text-sm">
+            <p className="mt-0.5 text-[12px] text-slate-600 sm:text-sm">
               Pilih aktivitas, temukan teman yang cocok.
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-[#6C1DC9]/[0.07] px-2.5 py-1 text-[9px] font-bold text-[#6C1DC9] sm:text-xs">
+          <span className="shrink-0 rounded-full bg-[#6C1DC9]/[0.07] px-2.5 py-1 text-[11px] font-bold text-[#6C1DC9] sm:text-xs">
             Geser
           </span>
         </div>
@@ -78,7 +78,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#6C1DC9]/15 bg-white p-4 text-xs text-[#6C1DC9]">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#6C1DC9]/15 bg-white p-4 text-sm text-[#6C1DC9]">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMsg}</span>
@@ -93,7 +93,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             </button>
           </div>
         ) : categories.length === 0 ? (
-          <div className="rounded-2xl border border-[#6C1DC9]/10 bg-white px-4 py-5 text-center text-xs text-slate-600">
+          <div className="rounded-2xl border border-[#6C1DC9]/10 bg-white px-4 py-5 text-center text-sm text-slate-600">
             Kategori teman belum tersedia.
           </div>
         ) : (
@@ -108,7 +108,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_5px_12px_rgba(108,29,201,0.2)] sm:h-9 sm:w-9">
                   {getIcon(cat.iconName)}
                 </span>
-                <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#3D1174] sm:text-[11px]">
+                <span className="line-clamp-2 text-[12px] font-extrabold leading-tight text-[#3D1174] sm:text-[11px]">
                   {cat.title}
                 </span>
               </button>

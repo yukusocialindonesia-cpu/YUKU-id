@@ -245,3 +245,53 @@ body:has(.yuku-home-feed),
 body:has(.yuku-home-feed) #root {
   background-color: #FFFFFF;
 }
+
+
+/* YUKU typography system — shared minimums and semantic scale */
+:root {
+  --yuku-font-page-title: 24px;
+  --yuku-font-section-title: 18px;
+  --yuku-font-card-title: 16px;
+  --yuku-font-body: 14px;
+  --yuku-font-control: 14px;
+  --yuku-font-label: 12px;
+  --yuku-font-meta: 12px;
+}
+
+/* Prevent legacy 9–11px utilities from making essential mobile UI unreadable.
+   Keep the existing hierarchy; only raise undersized text to the 12px floor. */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[11.5px]"],
+[class*="sm:text-[9px]"],
+[class*="sm:text-[10px]"],
+[class*="sm:text-[11px]"],
+[class*="md:text-[9px]"],
+[class*="md:text-[10px]"],
+[class*="md:text-[11px]"],
+[class*="lg:text-[9px]"],
+[class*="lg:text-[10px]"],
+[class*="lg:text-[11px]"] {
+  font-size: var(--yuku-font-label) !important;
+}
+
+@media (max-width: 640px) {
+  /* Keep form text comfortably readable and prevent iOS input auto-zoom. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* Paragraphs are reading content, not micro-labels: keep them at body size. */
+p[class*="text-[9px]"],
+p[class*="text-[10px]"],
+p[class*="text-[10.5px]"],
+p[class*="text-[11px]"],
+p[class*="text-[11.5px]"] {
+  font-size: var(--yuku-font-body) !important;
+}

@@ -22,7 +22,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Cara Kerja */}
           <div className="lg:col-span-8">
-            <span className="block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9] sm:text-[11px]">
+            <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9] sm:text-[11px]">
               Alur Mudah & Transparan
             </span>
             <h2 className="mb-2 text-[19px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:mb-5 sm:text-2xl">
@@ -45,8 +45,8 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                         {index + 1}
                       </span>
                     </div>
-                    <h3 className="mb-1 text-[11px] font-extrabold leading-tight tracking-tight text-[#3D1174] sm:text-sm">{item.title}</h3>
-                    <p className="line-clamp-4 text-[10px] leading-snug text-slate-600 sm:text-[13px]">{item.description}</p>
+                    <h3 className="mb-1 text-[13px] font-extrabold leading-tight tracking-tight text-[#3D1174] sm:text-sm">{item.title}</h3>
+                    <p className="line-clamp-4 text-[12px] leading-relaxed text-slate-600 sm:text-[13px]">{item.description}</p>
                   </div>
                 );
               })}
@@ -77,7 +77,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
 
             <button
               onClick={onLearnMoreClick}
-              className="mt-2 inline-flex min-h-10 items-center gap-2 text-[11px] font-extrabold text-[#6C1DC9] transition-colors hover:text-[#3D1174] sm:mt-5 sm:min-h-11 sm:text-sm"
+              className="mt-2 inline-flex min-h-10 items-center gap-2 text-[12px] font-extrabold text-[#6C1DC9] transition-colors hover:text-[#3D1174] sm:mt-5 sm:min-h-11 sm:text-sm"
             >
               <span>Pelajari Pedoman Etika & Panduan Lengkap</span>
               <ArrowRight className="w-4 h-4" />

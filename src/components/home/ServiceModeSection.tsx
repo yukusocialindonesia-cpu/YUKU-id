@@ -10,7 +10,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
     <section className="relative overflow-hidden py-2 sm:py-12 bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Tampilan ringkas khusus HP */}
-        <div className="sm:hidden -mx-4 rounded-[18px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-3 py-2 shadow-[0_10px_26px_rgba(61,17,116,0.20)]">
+        <div className="sm:hidden rounded-[18px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-3 py-2 shadow-[0_10px_26px_rgba(61,17,116,0.20)]">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold tracking-tight text-white">Pilih cara menemani</h2>
             <span className="text-[10px] font-medium text-white/80">Online atau langsung</span>
@@ -30,9 +30,9 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
             <button
               type="button"
               onClick={() => onSelectMode('online')}
-              className="group flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-white/25 bg-white px-3 py-2 text-left text-[#3D1174] shadow-sm transition hover:bg-[#F6F1FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group flex min-h-[46px] min-w-0 items-center gap-2 rounded-xl border border-white/25 bg-white px-3 py-2 text-left text-[#3D1174] shadow-sm transition hover:bg-[#F6F1FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEE5FF] text-[#6C1DC9]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEE5FF] text-[#6C1DC9]">
                 <MessageCircle className="h-3.5 w-3.5" />
               </span>
               <span className="min-w-0 flex-1 text-[13px] font-extrabold">Online</span>

@@ -153,6 +153,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const getMarketplaceFilters = (): MarketplaceTalentFilters => ({
     activity: selectedActivity,
+    city: selectedCity,
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
     sortBy,

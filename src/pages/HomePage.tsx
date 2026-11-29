@@ -162,23 +162,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <Sparkles className="h-3 w-3" /> TEMAN AKTIVITAS • YUKU
             </span>
             <h1 className="mt-2.5 max-w-[300px] text-[26px] font-extrabold leading-[1.06] tracking-[-0.055em]">Temukan teman untuk menemani aktivitasmu.</h1>
-            <p className="mt-1.5 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Cari teman untuk makan, nongkrong, traveling, olahraga, dan kegiatan lainnya. Temukan juga jasa profesional serta komunitas.</p>
+            <p className="mt-1.5 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Temukan Paid Companion untuk makan, nongkrong, traveling, olahraga, gaming, dan pengalaman online maupun offline.</p>
             <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#E9D8A6] px-5 text-[11px] font-extrabold text-[#2D1746] shadow-[0_8px_24px_rgba(10,4,20,0.22)] transition active:scale-[0.97]">
               Cari Teman Aktivitas <Search className="h-3.5 w-3.5" />
-            </button>
-          </div>
-          <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
-              <Users className="h-[18px] w-[18px] text-[#E9D8A6]" />
-              <span className="text-[9px] font-extrabold leading-tight">Teman Aktivitas</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
-              <BriefcaseBusiness className="h-[18px] w-[18px] text-white" />
-              <span className="text-[9px] font-extrabold leading-tight">Jasa Profesional</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('/komunitas')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
-              <UsersRound className="h-[18px] w-[18px] text-white" />
-              <span className="text-[9px] font-extrabold leading-tight">Komunitas</span>
             </button>
           </div>
         </div>

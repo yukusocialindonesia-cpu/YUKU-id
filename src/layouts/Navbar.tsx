@@ -357,24 +357,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
             {/* Mobile Menu Button */}
             <div className="xl:hidden flex items-center gap-1.5">
-            {!currentUser && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => handleLinkClick('/login')}
-                  className="min-h-10 rounded-xl px-2.5 text-xs font-bold text-[#53169D] transition-colors hover:bg-[#F6F1FF]"
-                >
-                  Masuk
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLinkClick('/register')}
-                  className="min-h-10 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-3 text-xs font-bold text-white shadow-sm transition hover:shadow-md"
-                >
-                  Daftar
-                </button>
-              </>
-            )}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}

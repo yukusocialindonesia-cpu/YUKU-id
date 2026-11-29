@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   if (isAuthLoading) {
     return (
       <header
-        className="fixed inset-x-0 top-0 xl:sticky xl:inset-x-auto xl:top-3 z-40 w-full xl:w-[calc(100%-2rem)] bg-white xl:bg-white/75 backdrop-blur-none xl:backdrop-blur-2xl border-b xl:border border-white/80 xl:border-[#EEE5FF] shadow-[0_8px_28px_-18px_rgba(108,29,201,0.10)] xl:shadow-[0_16px_42px_-20px_rgba(108,29,201,0.10)] xl:rounded-2xl xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:mx-auto"
+        className="fixed inset-x-0 top-[env(safe-area-inset-top)] xl:sticky xl:inset-x-auto xl:top-3 z-40 w-full xl:w-[calc(100%-2rem)] bg-white xl:bg-white/75 backdrop-blur-none xl:backdrop-blur-2xl border-b xl:border border-white/80 xl:border-[#EEE5FF] shadow-[0_8px_28px_-18px_rgba(108,29,201,0.10)] xl:shadow-[0_16px_42px_-20px_rgba(108,29,201,0.10)] xl:rounded-2xl xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:mx-auto"
         aria-busy="true"
       >
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 w-full border-b border-[#EEE5FF] bg-white/95 shadow-[0_8px_28px_-18px_rgba(108,29,201,0.16)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border xl:shadow-[0_12px_36px_rgba(108,29,201,0.10)] xl:mx-auto">
+    <header className="fixed inset-x-0 top-[env(safe-area-inset-top)] z-40 w-full border-b border-[#EEE5FF] bg-white/95 shadow-[0_8px_28px_-18px_rgba(108,29,201,0.16)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border xl:shadow-[0_12px_36px_rgba(108,29,201,0.10)] xl:mx-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">

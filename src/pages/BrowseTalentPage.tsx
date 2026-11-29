@@ -47,7 +47,8 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
 interface BrowseTalentPageProps {
   initialActivity?: string;
   initialCity?: string;
-  initialMode?: string;\n  initialSearch?: string;
+  initialMode?: string;
+  initialSearch?: string;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -55,6 +56,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   initialActivity = 'all',
   initialCity = 'Semua Kota',
   initialMode = 'all',
+  initialSearch = '',
   onNavigate,
 }) => {
   const { user } = useAuth();

@@ -10,11 +10,6 @@ import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
 
-const getCreatedAtTimestamp = (createdAt?: string) => {
-  const timestamp = Date.parse(createdAt || '');
-  return Number.isNaN(timestamp) ? 0 : timestamp;
-};
-
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
 

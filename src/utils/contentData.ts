@@ -2,7 +2,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: '01',
     title: 'Pilih Aktivitas & Talent',
-    description: 'Jelajahi profil Talent berdasarkan aktivitas sosial yang kamu inginkan, lokasi kota, minat hobi, serta tarif per jam yang transparan.',
+    description: 'Jelajahi profil Talent berdasarkan aktivitas sosial yang kamu inginkan, lokasi kota, dan minat hobi. Periksa detail aktivitas serta tarif pada profil Talent sebelum mengajukan booking.',
   },
   {
     step: '02',

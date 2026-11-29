@@ -55,7 +55,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Talent & Penghasilan',
     q: 'Berapa batas minimum pencairan dana Talent?',
-    a: 'Batas minimum pencairan mengikuti nominal yang ditampilkan pada halaman saldo/pencairan YUKU dan ketentuan yang berlaku.',
+    a: 'Batas minimum pengajuan pencairan pendapatan Talent adalah Rp100.000. Saldo juga harus tersedia untuk dicairkan dan pengajuan tetap melalui pemeriksaan tim Finance YUKU.',
   },
   {
     category: 'Platform & Pemesanan',

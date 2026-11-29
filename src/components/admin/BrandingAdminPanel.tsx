@@ -13,8 +13,8 @@ interface SlotProps {
   currentUrl: string;
   isCustom: boolean;
   busy: boolean;
-  onSave: (file: File) => Promise<void>;
-  onReset: () => Promise<void>;
+  onSave: (file: File) => Promise<boolean>;
+  onReset: () => Promise<boolean>;
 }
 
 const Slot: React.FC<SlotProps> = ({ title, hint, currentUrl, isCustom, busy, onSave, onReset }) => {
@@ -52,8 +52,8 @@ const Slot: React.FC<SlotProps> = ({ title, hint, currentUrl, isCustom, busy, on
           disabled={busy || !file}
           onClick={async () => {
             if (!file) return;
-            await onSave(file);
-            setFile(null);
+            const saved = await onSave(file);
+            if (saved) setFile(null);
           }}
           className="inline-flex items-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
         >
@@ -107,7 +107,7 @@ export const BrandingAdminPanel: React.FC = () => {
     if (!data || data.length === 0) throw new Error('Tidak ada izin mengubah branding (khusus Admin).');
   };
 
-  const run = async (task: () => Promise<void>, okText: string) => {
+  const run = async (task: () => Promise<void>, okText: string): Promise<boolean> => {
     setBusy(true);
     setError('');
     setMessage('');
@@ -116,11 +116,16 @@ export const BrandingAdminPanel: React.FC = () => {
       await refreshBranding();
       await load();
       setMessage(okText);
+      return true;
     } catch (e: any) {
-      setError(e?.message || 'Gagal menyimpan branding.');
+      const detail = e?.message || 'Gagal menyimpan branding.';
+      setError(detail.includes('row-level security') || detail.includes('permission denied')
+        ? 'Akun ini belum memiliki izin Super Admin untuk mengganti logo. Masuk dengan akun Super Admin.'
+        : detail);
     } finally {
       setBusy(false);
     }
+    return false;
   };
 
   const handleSave = (kind: Kind) => (file: File) =>

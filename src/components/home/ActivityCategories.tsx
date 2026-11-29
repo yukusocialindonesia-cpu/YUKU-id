@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Coffee, ShoppingBag, Film, Sparkles, Users, MessageCircle, RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
@@ -11,6 +11,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const [categories, setCategories] = useState<ActivityCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const resumeTimer = useRef<number | null>(null);
+  const [interacting, setInteracting] = useState(false);
 
   const loadCategories = async () => {
     setLoading(true);
@@ -50,6 +53,38 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   };
 
   const railClass = 'flex gap-2.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1.5 pr-3 sm:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || loading || errorMsg || categories.length < 2 || interacting) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    let previous = 0;
+    const tick = (time: number) => {
+      if (document.visibilityState === 'visible') {
+        const elapsed = previous ? Math.min(time - previous, 32) : 0;
+        rail.scrollLeft += elapsed * 0.022;
+        const loopPoint = rail.scrollWidth / 2;
+        if (loopPoint > 0 && rail.scrollLeft >= loopPoint) rail.scrollLeft -= loopPoint;
+      }
+      previous = time;
+      frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [categories.length, errorMsg, interacting, loading]);
+
+  const pauseForInteraction = () => {
+    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
+    setInteracting(true);
+  };
+  const resumeAfterInteraction = () => {
+    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setInteracting(false), 1400);
+  };
+
+  useEffect(() => () => {
+    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
+  }, []);
 
   return (
     <section className="relative w-full bg-transparent py-3.5 sm:py-8">
@@ -97,21 +132,38 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             Kategori teman belum tersedia.
           </div>
         ) : (
-          <div className={railClass}>
-            {categories.map((cat) => (
-              <button
-                type="button"
-                key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[82px] w-[90px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#3D1174] shadow-[0_5px_18px_rgba(47,24,69,0.045)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_10px_24px_rgba(47,24,69,0.09)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#3D1174] text-white shadow-[0_5px_12px_rgba(108,29,201,0.22)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
-                  {getIcon(cat.iconName)}
-                </span>
-                <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#38234B] sm:text-[11px]">
-                  {cat.title}
-                </span>
-              </button>
+          <div
+            ref={railRef}
+            className={railClass}
+            onMouseEnter={pauseForInteraction}
+            onMouseLeave={resumeAfterInteraction}
+            onTouchStart={pauseForInteraction}
+            onTouchEnd={resumeAfterInteraction}
+            onTouchCancel={resumeAfterInteraction}
+            onFocus={pauseForInteraction}
+            onBlur={resumeAfterInteraction}
+            aria-label="Pilihan aktivitas, dapat digeser"
+          >
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 gap-2.5" aria-hidden={copy === 1}>
+                {categories.map((cat) => (
+                  <button
+                    type="button"
+                    key={`${copy}-${cat.id}`}
+                    tabIndex={copy === 1 ? -1 : 0}
+                    disabled={copy === 1}
+                    onClick={() => onSelectCategory(cat.id)}
+                    className="group flex min-h-[82px] w-[90px] shrink-0 flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#3D1174] shadow-[0_5px_18px_rgba(47,24,69,0.045)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_10px_24px_rgba(47,24,69,0.09)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#3D1174] text-white shadow-[0_5px_12px_rgba(108,29,201,0.22)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
+                      {getIcon(cat.iconName)}
+                    </span>
+                    <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#38234B] sm:text-[11px]">
+                      {cat.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
         )}

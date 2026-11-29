@@ -15,8 +15,8 @@ export const ValuePropsSection: React.FC = () => {
     },
     {
       icon: <Wallet className="w-6 h-6 text-amber-600" />,
-      title: 'Sistem Pembayaran Terlindungi',
-      desc: 'Dana customer diamankan oleh platform dan hanya dicairkan kepada Talent setelah aktivitas selesai terkonfirmasi.',
+      title: 'Informasi Pembayaran Transparan',
+      desc: 'Periksa metode pembayaran yang tersedia dan status transaksi di aplikasi. Booking hanya dianggap dibayar setelah pembayaran diverifikasi YUKU.',
     },
     {
       icon: <HeartHandshake className="w-6 h-6 text-rose-600" />,
@@ -46,7 +46,7 @@ export const ValuePropsSection: React.FC = () => {
             Keunggulan Platform YUKU
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
-            Membangun ekosistem companionship berbayar yang etis, saling menghargai, dan profesional di Indonesia.
+            Menghubungkan pengguna dengan teman aktivitas dan layanan profesional secara etis, saling menghargai, dan transparan.
           </p>
         </div>
 

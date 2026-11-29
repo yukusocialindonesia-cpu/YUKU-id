@@ -1,67 +1,67 @@
 @import "tailwindcss";
 
-/* YUKU Premium Purple — shared brand system for every route */
+/* YUKU Royal Purple — shared brand system for every route */
 @theme {
   --color-purple-50: #F6F1FF;
-  --color-purple-100: #EEE5FF;
-  --color-purple-200: #DDCCFF;
-  --color-purple-300: #C5A8FF;
-  --color-purple-400: #A77BFF;
-  --color-purple-500: #8B5CF6;
-  --color-purple-600: #7C3AED;
-  --color-purple-700: #6C1DC9;
-  --color-purple-800: #53169D;
-  --color-purple-900: #3D1174;
-  --color-purple-950: #260D3D;
+  --color-purple-100: #EDE4FF;
+  --color-purple-200: #DCCBFF;
+  --color-purple-300: #BFA3FF;
+  --color-purple-400: #9B70F5;
+  --color-purple-500: #7B45DB;
+  --color-purple-600: #5A20B8;
+  --color-purple-700: #330089;
+  --color-purple-800: #260066;
+  --color-purple-900: #1B004D;
+  --color-purple-950: #10002E;
 
   /* Legacy blue/indigo utilities now resolve to the approved purple brand palette */
   --color-blue-50: #F6F1FF;
-  --color-blue-100: #EEE5FF;
-  --color-blue-200: #DDCCFF;
-  --color-blue-300: #C5A8FF;
-  --color-blue-400: #A77BFF;
-  --color-blue-500: #8B5CF6;
-  --color-blue-600: #7C3AED;
-  --color-blue-700: #6C1DC9;
-  --color-blue-800: #53169D;
-  --color-blue-900: #3D1174;
-  --color-blue-950: #260D3D;
+  --color-blue-100: #EDE4FF;
+  --color-blue-200: #DCCBFF;
+  --color-blue-300: #BFA3FF;
+  --color-blue-400: #9B70F5;
+  --color-blue-500: #7B45DB;
+  --color-blue-600: #5A20B8;
+  --color-blue-700: #330089;
+  --color-blue-800: #260066;
+  --color-blue-900: #1B004D;
+  --color-blue-950: #10002E;
 
   --color-indigo-50: #F6F1FF;
-  --color-indigo-100: #EEE5FF;
-  --color-indigo-200: #DDCCFF;
-  --color-indigo-300: #C5A8FF;
-  --color-indigo-400: #A77BFF;
-  --color-indigo-500: #8B5CF6;
-  --color-indigo-600: #7C3AED;
-  --color-indigo-700: #6C1DC9;
-  --color-indigo-800: #53169D;
-  --color-indigo-900: #3D1174;
-  --color-indigo-950: #260D3D;
+  --color-indigo-100: #EDE4FF;
+  --color-indigo-200: #DCCBFF;
+  --color-indigo-300: #BFA3FF;
+  --color-indigo-400: #9B70F5;
+  --color-indigo-500: #7B45DB;
+  --color-indigo-600: #5A20B8;
+  --color-indigo-700: #330089;
+  --color-indigo-800: #260066;
+  --color-indigo-900: #1B004D;
+  --color-indigo-950: #10002E;
 
   --color-violet-50: #F6F1FF;
-  --color-violet-100: #EEE5FF;
-  --color-violet-200: #DDCCFF;
-  --color-violet-300: #C5A8FF;
-  --color-violet-400: #A77BFF;
-  --color-violet-500: #8B5CF6;
-  --color-violet-600: #7C3AED;
-  --color-violet-700: #6C1DC9;
-  --color-violet-800: #53169D;
-  --color-violet-900: #3D1174;
-  --color-violet-950: #260D3D;
+  --color-violet-100: #EDE4FF;
+  --color-violet-200: #DCCBFF;
+  --color-violet-300: #BFA3FF;
+  --color-violet-400: #9B70F5;
+  --color-violet-500: #7B45DB;
+  --color-violet-600: #5A20B8;
+  --color-violet-700: #330089;
+  --color-violet-800: #260066;
+  --color-violet-900: #1B004D;
+  --color-violet-950: #10002E;
 
   --color-fuchsia-50: #F6F1FF;
-  --color-fuchsia-100: #EEE5FF;
-  --color-fuchsia-200: #DDCCFF;
-  --color-fuchsia-300: #C5A8FF;
-  --color-fuchsia-400: #A77BFF;
-  --color-fuchsia-500: #8B5CF6;
-  --color-fuchsia-600: #7C3AED;
-  --color-fuchsia-700: #6C1DC9;
-  --color-fuchsia-800: #53169D;
-  --color-fuchsia-900: #3D1174;
-  --color-fuchsia-950: #260D3D;
+  --color-fuchsia-100: #EDE4FF;
+  --color-fuchsia-200: #DCCBFF;
+  --color-fuchsia-300: #BFA3FF;
+  --color-fuchsia-400: #9B70F5;
+  --color-fuchsia-500: #7B45DB;
+  --color-fuchsia-600: #5A20B8;
+  --color-fuchsia-700: #330089;
+  --color-fuchsia-800: #260066;
+  --color-fuchsia-900: #1B004D;
+  --color-fuchsia-950: #10002E;
 }
 
 @layer base {
@@ -79,11 +79,11 @@
 
 .bg-yuku-gradient,
 .bg-yuku-accent {
-  background: linear-gradient(135deg, #53169D 0%, #6C1DC9 55%, #8B5CF6 100%);
+  background: linear-gradient(135deg, #260066 0%, #330089 55%, #7B45DB 100%);
 }
 
 .text-yuku-gradient {
-  background: linear-gradient(135deg, #53169D 0%, #6C1DC9 55%, #8B5CF6 100%);
+  background: linear-gradient(135deg, #260066 0%, #330089 55%, #7B45DB 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -126,16 +126,16 @@ body {
 
 :root {
   color-scheme: light;
-  --yuku-primary: #6C1DC9;
-  --yuku-primary-dark: #3D1174;
-  --yuku-primary-royal: #8B5CF6;
+  --yuku-primary: #330089;
+  --yuku-primary-dark: #1B004D;
+  --yuku-primary-royal: #7B45DB;
   --yuku-background: #F6F1FF;
   --yuku-white: #FFFFFF;
   --yuku-surface: #FFFFFF;
   --yuku-muted: #8A93A6;
   --yuku-online: #22C55E;
-  --yuku-primary-soft: rgba(108, 29, 201, .08);
-  --yuku-primary-border: rgba(108, 29, 201, .16);
+  --yuku-primary-soft: rgba(51, 0, 137, .08);
+  --yuku-primary-border: rgba(51, 0, 137, .16);
 }
 
 .yuku-home-feed {
@@ -168,7 +168,7 @@ body {
   }
 
   .yuku-home-featured article {
-    box-shadow: 0 4px 14px rgba(108, 29, 201, .08);
+    box-shadow: 0 4px 14px rgba(51, 0, 137, .08);
   }
 }
 

@@ -29,15 +29,6 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
     [talentCities]
   );
 
-  // Cities that currently have active talents (highlighted dynamically at the top when no search query)
-  const activeTalentCities = useMemo(() => {
-    const items = groupedCities
-      .flatMap((g) => g.items)
-      .filter((item) => item.talentCount > 0)
-      .sort((a, b) => b.talentCount - a.talentCount || a.name.localeCompare(b.name, 'id'));
-    return items;
-  }, [groupedCities]);
-
   const filteredGroups = useMemo(() => {
     const q = citySearch.trim();
     if (!q) return groupedCities;
@@ -202,39 +193,6 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
               {selectedCity === 'Semua Kota' && <Check className="w-3.5 h-3.5 text-purple-700" />}
             </button>
 
-            {/* Quick Section: Cities with Active Talents */}
-            {!citySearch.trim() && activeTalentCities.length > 0 && (
-              <div className="pt-1 border-t border-slate-100">
-                <div className="px-3 py-1 text-[11px] font-bold text-purple-800">
-                  Kota dengan Talent Tersedia
-                </div>
-                <div className="space-y-0.5">
-                  {activeTalentCities.map((item) => {
-                    const isSelected = selectedCity.toLowerCase() === item.name.toLowerCase();
-                    return (
-                      <button
-                        key={`active-${item.name}`}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() => handleSelect(item.name)}
-                        className={`w-full min-h-11 px-3 py-2.5 sm:py-1.5 rounded-lg flex items-center justify-between cursor-pointer transition-colors ${
-                          isSelected
-                            ? 'bg-purple-50 text-purple-900 font-bold'
-                            : 'text-slate-700 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="truncate">{item.name}</span>
-                        <span className="text-[11px] font-mono tabular-nums text-purple-700 shrink-0">
-                          {item.talentCount} Talent
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
             {/* Grouped Indonesian Cities */}
             {filteredGroups.length === 0 ? (
               <div className="py-6 text-center text-slate-500">
@@ -263,14 +221,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
                           }`}
                         >
                           <span className="truncate">{item.name}</span>
-                          <span className="flex items-center gap-2 shrink-0">
-                            {item.talentCount > 0 && (
-                              <span className="text-[11px] font-mono tabular-nums text-slate-500">
-                                {item.talentCount}
-                              </span>
-                            )}
-                            {isSelected && <Check className="w-3.5 h-3.5 text-purple-700" />}
-                          </span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-purple-700" />}
                         </button>
                       );
                     })}

@@ -1,6 +1,7 @@
 import { supabase } from '../lib/supabase';
 import { TalentProfile, ActivityCategory, ActivityCategoryId } from '../types/talent';
 import { PromotionRow, HeroSlideRow } from '../types/database';
+import { getTalentCityFilterPatterns } from './cities';
 
 /**
  * Safely map database row from talent_profiles table to TalentProfile frontend interface.
@@ -117,21 +118,69 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
  * Fetch public talent profiles from Supabase talent_profiles table via SELECT.
  * Explicitly checks errors on both talent_profiles and talent_services queries to prevent masking failures.
  */
-async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = ''): Promise<TalentProfile[]> {
+export interface MarketplaceTalentFilters {
+  activity?: string;
+  city?: string;
+  gender?: 'Semua' | 'Pria' | 'Wanita';
+  mode?: 'all' | 'online' | 'offline';
+  sortBy?: 'popular' | 'rating' | 'newest';
+}
+
+async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
+  let activityTalentIds: string[] | null = null;
+  if (filters.activity && filters.activity !== 'all') {
+    const { data: matchingServices, error: serviceFilterError } = await supabase
+      .from('talent_services')
+      .select('talent_id')
+      .eq('activity_category_id', filters.activity)
+      .eq('approval_status', 'approved')
+      .eq('is_active', true);
+    if (serviceFilterError) {
+      throw new Error(`Gagal memfilter aktivitas Talent: ${serviceFilterError.message} (${serviceFilterError.code || 'UNKNOWN'})`);
+    }
+    activityTalentIds = [...new Set((matchingServices || []).map((row) => row.talent_id).filter(Boolean))];
+    if (activityTalentIds.length === 0) return [];
+  }
+
   let query = supabase
     .from('talent_profiles')
     .select(
       'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
-    // Prioritaskan status verifikasi, bukti ulasan, kualitas rating, dan pengalaman.
-    // Tanggal pendaftaran menjadi penentu terakhir agar urutan tetap konsisten.
-    .order('is_approved', { ascending: false })
-    .order('review_count', { ascending: false })
-    .order('rating_average', { ascending: false })
-    .order('completed_hours', { ascending: false })
-    .order('created_at', { ascending: false })
-    // Tie-breaker stabil agar pagination tidak mengulang/melewatkan baris dengan nilai urutan sama.
-    .order('id', { ascending: true });
+    .order('is_approved', { ascending: false });
+
+  if (filters.sortBy === 'newest') {
+    query = query
+      .order('created_at', { ascending: false, nullsFirst: false })
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('rating_average', { ascending: false, nullsFirst: false });
+  } else if (filters.sortBy === 'rating') {
+    query = query
+      .order('rating_average', { ascending: false, nullsFirst: false })
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('completed_hours', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false, nullsFirst: false });
+  } else {
+    query = query
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('rating_average', { ascending: false, nullsFirst: false })
+      .order('completed_hours', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false, nullsFirst: false });
+  }
+  query = query.order('id', { ascending: true });
+
+  if (filters.city && filters.city !== 'Semua Kota') {
+    const cityPatterns = getTalentCityFilterPatterns(filters.city)
+      .map((city) => city.replace(/[,"%()]/g, ' ').trim())
+      .filter(Boolean)
+      .map((city) => `city.ilike.%${city}%`);
+    if (cityPatterns.length === 1) query = query.ilike('city', `%${filters.city}%`);
+    else if (cityPatterns.length > 1) query = query.or(cityPatterns.join(','));
+  }
+  if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
+  if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
+  if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
+  if (activityTalentIds) query = query.in('id', activityTalentIds);
 
   // Search di server agar hasil tidak terbatas pada batch yang sudah dimuat browser.
   const normalizedSearch = searchTerm.trim();
@@ -198,8 +247,8 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = ''): Pr
  */
 const talentListRequests = new Map<string, Promise<TalentProfile[]>>();
 
-export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm = ''): Promise<TalentProfile[]> {
-  const requestKey = JSON.stringify([limit ?? null, offset, searchTerm.trim()]);
+export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
+  const requestKey = JSON.stringify([limit ?? null, offset, searchTerm.trim(), filters]);
   const existingRequest = talentListRequests.get(requestKey);
   if (existingRequest) return existingRequest;
 
@@ -207,7 +256,7 @@ export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm 
     let lastError: unknown;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        return await fetchTalentsOnce(limit, offset, searchTerm);
+        return await fetchTalentsOnce(limit, offset, searchTerm, filters);
       } catch (err: unknown) {
         lastError = err;
         const message = err instanceof Error ? err.message : String(err);

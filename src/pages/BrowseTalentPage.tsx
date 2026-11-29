@@ -5,14 +5,10 @@ import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
 import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
-
-const getCreatedAtTimestamp = (createdAt?: string) => {
-  const timestamp = Date.parse(createdAt || '');
-  return Number.isNaN(timestamp) ? 0 : timestamp;
-};
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -155,6 +151,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const TALENT_BATCH_SIZE = 100;
   const TALENT_DISPLAY_STEP = 12;
 
+  const getMarketplaceFilters = (): MarketplaceTalentFilters => ({
+    activity: selectedActivity,
+    city: selectedCity,
+    gender: selectedGender,
+    mode: selectedMode as 'all' | 'online' | 'offline',
+    sortBy,
+  });
+
   const loadMarketplaceData = async (searchTerm = searchQuery) => {
     const requestId = ++searchRequestRef.current;
     setLoading(true);
@@ -170,7 +174,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
-        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm),
+        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
@@ -213,7 +217,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances]);
+  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -225,7 +229,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     const requestedSearch = searchQuery;
     try {
       const offset = nextTalentOffsetRef.current;
-      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch);
+      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
       // Ignore a page response if the user has since started a new search.
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       if (nextBatch.length > 0) {
@@ -364,13 +368,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const displayTalents = useMemo(() => {
     const items = [...filteredTalents];
-    if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) return items;
-    return items.sort((a, b) => {
-      if (sortBy === 'newest') return getCreatedAtTimestamp(b.createdAt) - getCreatedAtTimestamp(a.createdAt);
-      if (sortBy === 'popular') return (b.reviewCount ?? 0) - (a.reviewCount ?? 0) || (b.rating ?? 0) - (a.rating ?? 0);
-      return (b.rating ?? 0) - (a.rating ?? 0) || (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
-    });
-  }, [filteredTalents, sortBy, customerLocation, nearestTalentDistances, selectedMode]);
+    // Supabase has already sorted the complete filtered result set before pagination.
+    // GPS mode is the only client-side override because distances come from its RPC.
+    if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) {
+      return items;
+    }
+    return items;
+  }, [filteredTalents, customerLocation, nearestTalentDistances, selectedMode]);
 
   const getActivityIcon = (category: ActivityCategory) => {
     const key = `${category.iconName} ${category.title}`.toLowerCase();
@@ -492,38 +496,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </section>
         )}
 
-        {/* Jalur discovery: rekomendasi, layanan online, dan talent terdekat. */}
-        <section aria-label="Jelajah cepat" className="mb-3 grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            aria-pressed={selectedMode === 'all' && sortBy === 'popular'}
-            onClick={() => { setSelectedMode('all'); setSortBy('popular'); setCustomerLocation(null); setNearestTalentDistances(null); setGpsMessage(null); }}
-            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'all' && sortBy === 'popular' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
-          >
-            <span className="inline-flex items-center justify-center gap-1.5"><Star className="h-3.5 w-3.5" />Rekomendasi</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={selectedMode === 'online'}
-            onClick={() => setSelectedMode('online')}
-            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all sm:text-xs ${selectedMode === 'online' ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
-          >
-            <span className="inline-flex items-center justify-center gap-1.5"><Activity className="h-3.5 w-3.5" />Layanan Online</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={Boolean(customerLocation)}
-            onClick={() => { setSelectedMode('all'); handleUseMyLocation(); }}
-            disabled={gpsLoading}
-            className={`min-h-11 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all disabled:opacity-60 sm:text-xs ${customerLocation ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border-purple-100 bg-white/90 text-[#53169D] hover:bg-purple-50'}`}
-          >
-            <span className="inline-flex items-center justify-center gap-1.5"><MapPin className="h-3.5 w-3.5" />{gpsLoading ? 'Mencari...' : 'Terdekat'}</span>
-          </button>
-        </section>
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF]/95 px-3 pb-2 pt-1 backdrop-blur-md sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF] px-3 pb-2 pt-1 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white/95 p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4 backdrop-blur-md sm:backdrop-blur-xl">
+        <div className="relative bg-white p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
@@ -678,7 +654,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
 
             <div className="text-slate-500 font-medium tabular-nums">
-              Menampilkan <strong>{filteredTalents.length}</strong> Talent
+              Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
           </div>
             <button

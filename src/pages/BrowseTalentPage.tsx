@@ -407,45 +407,20 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="min-h-screen bg-white pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#330089] via-[#53169D] to-[#6C1DC7] px-4 pb-4 pt-4 text-white shadow-[0_12px_28px_rgba(51,0,137,0.16)] sm:px-7 sm:py-7">
-          <div className="relative">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-purple-100">
-                <Sparkles className="h-3 w-3 text-[#C4A7FF]" /> YUKU DISCOVERY
-              </span>
-              <span className="text-[10px] font-semibold text-purple-100/90">Online & Offline</span>
+        {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
+        <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
+              <h1 className="text-[18px] font-extrabold leading-tight tracking-tight sm:text-3xl">
+                Temukan Teman Aktivitasmu
+              </h1>
+              <p className="mt-0.5 text-[10px] leading-snug text-purple-100 sm:mt-1 sm:text-sm">
+                Pilih teman yang cocok untuk menemani aktivitasmu.
+              </p>
             </div>
-            <h1 className="text-[22px] font-black leading-tight tracking-tight sm:text-4xl">
-              Temukan Teman Aktivitasmu
-            </h1>
-            <p className="mt-1.5 max-w-xl text-[11px] leading-relaxed text-purple-100 sm:mt-2 sm:text-sm">
-              Pilih teman yang cocok untuk menemani aktivitas dan menciptakan momen seru bersama.
-            </p>
-            <nav aria-label="Pilih katalog YUKU" className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-black/10 p-1">
-              <button
-                type="button"
-                aria-current="page"
-                onClick={() => onNavigate('/talent')}
-                className="min-h-10 rounded-lg bg-white px-2 py-2 text-[10px] font-extrabold leading-tight text-violet-900 shadow-sm sm:text-xs"
-              >
-                Teman Aktivitas
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/jasa-profesional')}
-                className="min-h-10 rounded-lg px-2 py-2 text-[10px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:text-xs"
-              >
-                Jasa Profesional
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/merchant-partner')}
-                className="min-h-10 rounded-lg px-2 py-2 text-[10px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:text-xs"
-              >
-                Merchant
-              </button>
-            </nav>
+            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[9px] font-semibold text-purple-100 sm:text-xs">
+              Online & Offline
+            </span>
           </div>
         </section>
 
@@ -497,7 +472,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none">
         {/* Filter Bar Controls */}
-        <div className="relative rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_5px_18px_rgba(35,16,64,0.06)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-2">
+        <div className="relative rounded-xl border border-slate-100 bg-white p-1.5 shadow-[0_4px_14px_rgba(35,16,64,0.05)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-1.5">
           {/* Row 1: Full-width search */}
           <div className="relative w-full rounded-xl border border-[#E8DDF8] bg-white">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
@@ -507,7 +482,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-11 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
 
@@ -671,7 +646,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -681,7 +656,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
-                className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
               </button>
@@ -690,7 +665,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </section>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="mb-2.5 mt-3 flex items-center justify-between gap-2">
+        <div className="mb-2 mt-2 flex items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />

@@ -239,3 +239,9 @@ body {
     overflow-wrap: anywhere;
   }
 }
+
+/* Keep the entire homepage canvas white, including the app shell beneath the feed. */
+body:has(.yuku-home-feed),
+body:has(.yuku-home-feed) #root {
+  background-color: #FFFFFF;
+}

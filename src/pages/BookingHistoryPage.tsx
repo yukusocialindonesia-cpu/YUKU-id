@@ -638,7 +638,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (!currentUser) {
     return (
-      <div className="py-16 bg-[#F8F8F7] min-h-[60vh]">
+      <div className="py-16 bg-[#F6F1FF] min-h-[60vh]">
         <div className="max-w-md mx-auto px-4 text-center bg-white p-8 rounded-3xl border border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] space-y-4">
           <div className="w-14 h-14 bg-purple-100 text-[#53169D] rounded-full flex items-center justify-center mx-auto">
             <ShoppingBag className="w-7 h-7" />

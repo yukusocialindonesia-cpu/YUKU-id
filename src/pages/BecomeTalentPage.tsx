@@ -367,10 +367,21 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         }
       }
 
-      // 2b. Pastikan peran akun menjadi talent (customer yang mendaftar jadi talent).
+      // 2b. Pastikan peran akun menjadi Talent.
+      // RPC bersifat idempoten. Jika respons jaringan/PostgREST melaporkan
+      // error setelah role sudah berubah (mis. percobaan sebelumnya), verifikasi
+      // role dari baris akun sendiri sebelum menghentikan onboarding.
       const { error: roleError } = await supabase.rpc('become_talent');
       if (roleError) {
-        throw new Error(`Gagal mengaktifkan peran Talent: ${roleError.message}`);
+        const { data: roleCheck, error: roleCheckError } = await supabase
+          .from('users')
+          .select('role')
+          .eq('id', activeUserId)
+          .maybeSingle();
+
+        if (roleCheckError || roleCheck?.role !== 'talent') {
+          throw new Error(`Gagal mengaktifkan peran Talent: ${roleError.message}`);
+        }
       }
 
       // 2c. Unggah foto profil ke bucket publik 'avatars' (folder = id pengguna, sesuai aturan RLS).

@@ -25,7 +25,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Umum',
     q: 'Apa itu YUKU?',
-    a: 'YUKU adalah platform sosial yang menghubungkan Customer dengan Talent untuk menemani aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, atau berbagi hobi. Aktivitas offline dilakukan di tempat publik dan mengikuti aturan keamanan YUKU.',
+    a: 'YUKU adalah platform sosial yang menggabungkan marketplace teman aktivitas berbayar, layanan profesional, dan komunitas. Customer dapat menemukan Talent untuk aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, atau berbagi hobi. Aktivitas offline dilakukan di tempat publik dan mengikuti aturan keamanan YUKU.',
   },
   {
     category: 'Umum',

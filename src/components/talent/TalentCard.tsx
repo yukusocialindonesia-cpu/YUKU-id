@@ -108,25 +108,25 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           )}
           <div className="absolute inset-x-2 bottom-2.5 text-white">
             <div className="flex items-center gap-1 min-w-0">
-              <h3 className="min-w-0 truncate text-[12px] min-[390px]:text-[13px] font-extrabold leading-tight drop-shadow">
+              <h3 className="min-w-0 truncate text-[14px] font-extrabold leading-tight drop-shadow">
                 {talent.name}{talent.age ? `, ${talent.age}` : ''}
               </h3>
               {talent.isVerified === true && <VerifiedBadge />}
             </div>
             {talent.headline && (
-              <p className="mt-1 line-clamp-1 text-[10px] font-medium leading-tight text-white/90 drop-shadow">
+              <p className="mt-1 line-clamp-1 text-[12px] font-medium leading-tight text-white/90 drop-shadow">
                 {talent.headline}
               </p>
             )}
             <div className="mt-1.5 flex items-center justify-between gap-1">
               {talent.city && (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[10px] font-medium text-white/85">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[12px] font-medium text-white/85">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>
               )}
               {(talent.reviewCount ?? 0) > 0 && talent.rating !== undefined && (
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold drop-shadow">
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-bold drop-shadow">
                   <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                   {talent.rating.toFixed(1)}
                 </span>

@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Building2, MapPin, MessageCircle, Store, UsersRound } from 'lucide-react';
 
 interface EcosystemSectionProps {
-  onCommunityClick: () => void;
+  onKomunitasClick: () => void;
   onMerchantClick: () => void;
 }
 
@@ -12,8 +12,8 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityC
     <div className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
     <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
       <div className="mb-3 max-w-xl sm:mb-5">
-        <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-fuchsia-300">Lebih dari sekadar layanan</span>
-        <h2 className="mt-1 text-[18px] font-extrabold tracking-[-0.04em] sm:text-2xl">Terhubung dengan ekosistem YUKU</h2>
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-fuchsia-300">KOMUNITAS & MITRA YUKU</span>
+        <h2 className="mt-1 text-[18px] font-extrabold tracking-[-0.04em] sm:text-2xl">Bangun koneksi di YUKU</h2>
         <p className="mt-1 text-[10px] leading-relaxed text-violet-100/80 sm:mt-1.5 sm:text-sm">Temukan komunitas, aktivitas, dan bisnis lokal dalam satu pengalaman.</p>
       </div>
 
@@ -26,7 +26,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityC
           <div className="mt-3 flex items-end justify-between gap-3 sm:mt-4">
             <div>
               <h3 className="text-base font-extrabold">Community</h3>
-              <p className="mt-1 max-w-xs text-[10px] leading-relaxed text-violet-100/75 sm:text-xs">Berbagi cerita, minat, dan aktivitas bersama pengguna YUKU.</p>
+              <p className="mt-1 max-w-xs text-[10px] leading-relaxed text-violet-100/75 sm:text-xs">Temukan orang dengan minat yang sama, berbagi cerita, dan tumbuh bersama.</p>
             </div>
             <button type="button" onClick={onCommunityClick} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-violet-950 transition group-hover:bg-fuchsia-200" aria-label="Buka Community"><ArrowUpRight className="h-4 w-4" /></button>
           </div>

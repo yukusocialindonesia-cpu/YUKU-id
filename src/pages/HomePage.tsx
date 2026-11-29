@@ -180,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]"
+      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-0 md:gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -192,9 +192,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="relative isolate overflow-hidden px-0 pt-0 pb-0 md:hidden">
+        <div className="relative isolate min-h-[330px] overflow-hidden bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pt-3.5 pb-9 text-white sm:min-h-[350px]">
           <MobileHeroBanner />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-b from-transparent via-[#F6F1FF]/75 to-[#F6F1FF] sm:h-36" />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative z-10 flex items-center justify-between gap-3">
@@ -248,11 +249,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories relative z-10 bg-[#F0E8FF]">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-white">
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-[#F0E8FF] sm:bg-white">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 

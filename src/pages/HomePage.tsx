@@ -14,13 +14,68 @@ import { HomeFaqSection } from '../components/home/HomeFaqSection';
 import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
-import { PromotionRow } from '../types/database';
-import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { HeroSlideRow, PromotionRow } from '../types/database';
+import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
+const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
+
+function readMobileHeroSlidesCache(): HeroSlideRow[] {
+  try {
+    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
+  try {
+    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
+    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+  } catch {
+    // Cache is optional; banner rendering must continue if storage is unavailable.
+  }
+}
+
+const MobileHeroBanner: React.FC = () => {
+  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+  const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const loadSlides = useCallback(async () => {
+    try {
+      const rows = await fetchHeroSlidesFromSupabase();
+      setSlides(rows);
+      setActive(0);
+      writeMobileHeroSlidesCache(rows);
+    } catch (error) {
+      console.warn('YUKU: banner mobile gagal dimuat; memakai cache.', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadSlides();
+    window.addEventListener('online', loadSlides);
+    return () => window.removeEventListener('online', loadSlides);
+  }, [loadSlides]);
+
+  useEffect(() => {
+    if (slides.length <= 1 || reduceMotion) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, reduceMotion]);
+
+  if (slides.length === 0) return null;
+  return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
+  </div>;
+};
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const reveal = (delay = 0) => reduceMotion ? {} : {
@@ -136,9 +191,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
+          <MobileHeroBanner />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
-          <div className="relative flex items-center justify-between gap-3">
+          <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
               <div className="min-w-0">
@@ -150,7 +206,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative mt-4">
+          <div className="relative z-10 mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
@@ -160,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative mt-3.5 grid grid-cols-2 gap-2">
+          <div className="relative z-10 mt-3.5 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>

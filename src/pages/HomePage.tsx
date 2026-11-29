@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw, UsersRound, CalendarDays } from 'lucide-react';
+import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -14,13 +14,68 @@ import { HomeFaqSection } from '../components/home/HomeFaqSection';
 import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
-import { PromotionRow } from '../types/database';
-import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { HeroSlideRow, PromotionRow } from '../types/database';
+import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
+const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
+
+function readMobileHeroSlidesCache(): HeroSlideRow[] {
+  try {
+    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
+  try {
+    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
+    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+  } catch {
+    // Cache is optional; banner rendering must continue if storage is unavailable.
+  }
+}
+
+const MobileHeroBanner: React.FC = () => {
+  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+  const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const loadSlides = useCallback(async () => {
+    try {
+      const rows = await fetchHeroSlidesFromSupabase();
+      setSlides(rows);
+      setActive(0);
+      writeMobileHeroSlidesCache(rows);
+    } catch (error) {
+      console.warn('YUKU: banner mobile gagal dimuat; memakai cache.', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadSlides();
+    window.addEventListener('online', loadSlides);
+    return () => window.removeEventListener('online', loadSlides);
+  }, [loadSlides]);
+
+  useEffect(() => {
+    if (slides.length <= 1 || reduceMotion) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, reduceMotion]);
+
+  if (slides.length === 0) return null;
+  return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
+  </div>;
+};
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const reveal = (delay = 0) => reduceMotion ? {} : {
@@ -32,14 +87,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
-  const activitySectionRef = useRef<HTMLDivElement | null>(null);
   const touchStartY = useRef<number | null>(null);
   const pullDistance = useRef(0);
   const [refreshing, setRefreshing] = useState(false);
   const [pullOffset, setPullOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [showQuickSearch, setShowQuickSearch] = useState(false);
-  const [quickSearch, setQuickSearch] = useState('');
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
     if (window.scrollY > 0 || refreshing) {
@@ -115,10 +167,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     onNavigate('/talent', { activity, city });
   };
 
-  const handleOpenActivities = () => {
-    activitySectionRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  };
-
   const handleSelectCategory = (categoryId: ActivityCategoryId) => {
     onNavigate('/talent', { activity: categoryId });
   };
@@ -129,7 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[#F6F1FF] text-[#6C1DC9]"
+      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -141,30 +189,41 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-0 pt-0 pb-1 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(167,123,255,0.38),transparent_42%),linear-gradient(145deg,#21102F_0%,#3D1174_48%,#53169D_100%)] px-5 pb-4 pt-3 text-white shadow-[0_18px_38px_rgba(38,13,61,0.18)]">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
+        <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
+          <MobileHeroBanner />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
-          <div className="relative z-10 flex items-center justify-end">
-            <button type="button" onClick={() => setShowQuickSearch((open) => !open)} aria-label="Buka pencarian YUKU" aria-expanded={showQuickSearch} className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-3 text-white/95 backdrop-blur-md transition active:scale-95">
+          <div className="relative z-10 flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
+              <div className="min-w-0">
+                <p className="text-[17px] font-black leading-none tracking-[-0.04em]">YUKU</p>
+                <p className="mt-1 truncate text-[10px] font-medium text-white/70">Teman, aktivitas & layanan</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          {showQuickSearch && (
-            <form className="relative z-20 mt-3 flex items-center gap-2 rounded-2xl border border-white/25 bg-white/95 p-2 shadow-xl" onSubmit={(event) => { event.preventDefault(); const query = quickSearch.trim(); if (query) onNavigate('/talent', { search: query }); else onNavigate('/talent'); }}>
-              <Search className="ml-1 h-4 w-4 shrink-0 text-[#6C1DC9]" />
-              <input autoFocus value={quickSearch} onChange={(event) => setQuickSearch(event.target.value)} placeholder="Nama teman, aktivitas, atau layanan..." aria-label="Cari nama teman atau aktivitas" className="min-w-0 flex-1 bg-transparent py-2 text-[11px] text-slate-800 outline-none placeholder:text-slate-400" />
-              <button type="submit" className="rounded-full bg-[#6C1DC9] px-3 py-2 text-[10px] font-bold text-white">Cari</button>
-            </form>
-          )}
-          <div className="relative z-10 mt-1.5">
+          <div className="relative z-10 mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
-              <Sparkles className="h-3 w-3" /> TEMAN AKTIVITAS • YUKU
+              <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[300px] text-[26px] font-extrabold leading-[1.06] tracking-[-0.055em]">Temukan teman untuk menemani aktivitasmu.</h1>
-            <p className="mt-1.5 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Temukan Paid Companion untuk makan, nongkrong, traveling, olahraga, gaming, dan pengalaman online maupun offline.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#E9D8A6] px-5 text-[11px] font-extrabold text-[#2D1746] shadow-[0_8px_24px_rgba(10,4,20,0.22)] transition active:scale-[0.97]">
-              Cari Teman Aktivitas <Search className="h-3.5 w-3.5" />
+            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
+              Mulai Jelajah <Search className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="relative z-10 mt-3.5 grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
+              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
+            </button>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
+              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
             </button>
           </div>
         </div>
@@ -179,8 +238,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div ref={activitySectionRef} key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories scroll-mt-4">
+      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
+      </motion.div>
+
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-white">
+        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
       <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
@@ -190,16 +253,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`services-${refreshKey}`} {...reveal(0.10)} className="yuku-home-section">
-        <ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} />
-      </motion.div>
-
+      <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
       <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section bg-transparent">
-        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
-      </motion.div>
-      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-transparent">
+      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-white">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>

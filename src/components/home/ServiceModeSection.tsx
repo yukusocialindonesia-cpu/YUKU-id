@@ -7,10 +7,10 @@ interface ServiceModeSectionProps {
 
 export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelectMode }) => {
   return (
-    <section className="relative overflow-hidden py-2 sm:py-12 bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FF]">
+    <section className="relative overflow-hidden bg-transparent py-3 sm:bg-gradient-to-b sm:from-white sm:via-[#FCFAFF] sm:to-[#F8F5FF] sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Tampilan ringkas khusus HP */}
-        <div className="sm:hidden rounded-[18px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-3 py-2 shadow-[0_10px_26px_rgba(61,17,116,0.20)]">
+        <div className="sm:hidden rounded-[18px] border border-white/20 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-3 py-2.5 shadow-[0_10px_26px_rgba(61,17,116,0.18)]">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold tracking-tight text-white">Pilih cara menemani</h2>
             <span className="text-[10px] font-medium text-white/80">Online atau langsung</span>

@@ -89,7 +89,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         {/* Section Header */}
         <div className="mb-2 flex items-center justify-between gap-2 md:mb-7 md:items-end md:gap-4">
           <div>
-            <span className="text-[9px] sm:text-xs font-extrabold text-[#8B5CF6] tracking-[0.16em] uppercase mb-1 block">
+            <span className="text-[11px] sm:text-xs font-extrabold text-[#8B5CF6] tracking-[0.16em] uppercase mb-1 block">
               TEMAN AKTIVITAS PILIHAN
             </span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-3xl">
@@ -98,7 +98,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </div>
           <button
             onClick={onViewAllClick}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#6C1DC9]/[0.07] px-3 text-[10px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/[0.12] hover:text-[#53169D] md:text-sm"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#6C1DC9]/[0.07] px-3 text-[12px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/[0.12] hover:text-[#53169D] md:text-sm"
           >
             <span className="md:hidden">Lihat Semua</span>
             <span className="hidden md:inline">Lihat Semua</span>

@@ -40,7 +40,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     >
       {/* Header fixed di HP; spacer menjaga konten tidak tertutup. Desktop tetap sticky. */}
       <Navbar currentPath={currentPath} onNavigate={onNavigate} />
-      <div aria-hidden="true" className="h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 xl:hidden" />
+      <div aria-hidden="true" className="h-[calc(3.5rem+env(safe-area-inset-top))] min-[376px]:h-[calc(3.5rem+env(safe-area-inset-top))] min-[431px]:h-[calc(3.75rem+env(safe-area-inset-top))] lg:h-[calc(4rem+env(safe-area-inset-top))] xl:hidden" />
 
       <main className="flex-1">{children}</main>
 

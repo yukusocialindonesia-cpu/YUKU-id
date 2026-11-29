@@ -62,6 +62,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const maxDobString = maxDobDate.toISOString().split('T')[0];
 
   const [ktpFile, setKtpFile] = useState<File | null>(null);
+  const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
 
@@ -301,7 +302,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
       const { data: existingIdentityForValidation, error: existingIdentityValidationError } = await supabase
         .from('user_identities')
-        .select('ktp_number,ktp_storage_path')
+        .select('ktp_number,ktp_storage_path,selfie_storage_path')
         .eq('id', activeUserId)
         .maybeSingle();
       if (existingIdentityValidationError) {
@@ -309,11 +310,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       }
       const hasExistingKtpNumber = typeof existingIdentityForValidation?.ktp_number === 'string' && existingIdentityForValidation.ktp_number.length === 16;
       const hasExistingKtpFile = typeof existingIdentityForValidation?.ktp_storage_path === 'string' && existingIdentityForValidation.ktp_storage_path.trim().length > 0;
-      if (!hasExistingKtpNumber && !/^\\d{16}$/.test(formData.ktpNumber.trim())) {
+      const hasExistingSelfie = typeof existingIdentityForValidation?.selfie_storage_path === 'string' && existingIdentityForValidation.selfie_storage_path.trim().length > 0;
+      if (!hasExistingKtpNumber && !/^\d{16}$/.test(formData.ktpNumber.trim())) {
         throw new Error('Masukkan NIK e-KTP yang valid (16 digit).');
       }
       if (!hasExistingKtpFile && !ktpFile) {
         throw new Error('Unggah foto e-KTP untuk verifikasi identitas.');
+      }
+      if (!hasExistingSelfie && !selfieFile) {
+        throw new Error('Unggah foto selfie wajah untuk verifikasi identitas.');
       }
 
       // 2. If not logged in, execute real signUp
@@ -479,6 +484,20 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         uploadedKtpPath = storagePath;
       }
 
+      // 6. Upload selfie biasa ke bucket privat untuk ditinjau Admin.
+      let uploadedSelfiePath: string | null = null;
+      if (selfieFile) {
+        const selfieExt = selfieFile.name.split('.').pop() || 'jpg';
+        const selfiePath = `${activeUserId}/selfie_${Date.now()}.${selfieExt}`;
+        const { data: selfieUploadData, error: selfieUploadError } = await supabase.storage
+          .from('ktp-documents')
+          .upload(selfiePath, selfieFile, { upsert: false });
+        if (selfieUploadError || !selfieUploadData) {
+          throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
+        }
+        uploadedSelfiePath = selfiePath;
+      }
+
       // 6. Save public.user_identities (trigger moves complete evidence to pending_review).
       const { data: existingIdentity, error: identityLookupError } = await supabase
         .from('user_identities')
@@ -501,6 +520,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       }
       if (uploadedKtpPath) {
         identityFields.ktp_storage_path = uploadedKtpPath;
+      }
+      if (uploadedSelfiePath) {
+        identityFields.selfie_storage_path = uploadedSelfiePath;
       }
 
       const { error: identityError } = existingIdentity
@@ -857,16 +879,17 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   </div>
 
-                  {/* NIK e-KTP, foto KTP, dan selfie verifikasi */}
+                  {/* NIK e-KTP, foto KTP, dan selfie biasa */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor Induk Kependudukan (NIK e-KTP)
                       </label>
                       <input
-                        type="text"
+                        type="password"
+                        inputMode="numeric"
                         maxLength={16}
-                        placeholder="16 digit NIK resmi (opsional saat daftar)"
+                        placeholder="16 digit NIK e-KTP"
                         value={formData.ktpNumber}
                         onChange={(e) => setFormData({ ...formData, ktpNumber: e.target.value.replace(/\D/g, '') })}
                         className="w-full p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
@@ -888,6 +911,20 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       />
                       <span className="text-[10px] text-slate-400 mt-1 block">
                         *Tersimpan di bucket storage privat terisolasi (hanya diverifikasi oleh Admin YUKU).
+                      </span>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Unggah Foto Selfie Wajah (Dokumen Privat)
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F6F1FF] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
+                      />
+                      <span className="text-[10px] text-slate-400 mt-1 block">
+                        *Selfie wajah biasa, tidak perlu memegang KTP. Hanya Admin berwenang yang dapat memeriksa.
                       </span>
                     </div>
                   </div>

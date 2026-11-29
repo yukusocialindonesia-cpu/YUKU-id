@@ -662,7 +662,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         </div>
-
+        </div>
 
         {/* Jenis aktivitas ditampilkan langsung di bawah pencarian pada mobile. */}
         <section aria-label="Pilih jenis aktivitas" className="sm:hidden mb-1 -mx-1">

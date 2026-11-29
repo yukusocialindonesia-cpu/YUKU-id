@@ -216,14 +216,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3.5 grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
-              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
+          <div className="relative z-10 mt-3.5 flex flex-col gap-2">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[60px] w-full items-center gap-3 rounded-[18px] border border-white/70 bg-white px-3.5 text-left text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.18)] transition active:scale-[0.98]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9]"><Users className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1"><span className="block text-[12px] font-black leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[10px] text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
+              <span aria-hidden="true" className="text-xl font-semibold text-[#6C1DC9]">›</span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
-              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[38px] w-full items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3.5 text-white/90 backdrop-blur-sm transition active:scale-[0.98]">
+              <BriefcaseBusiness className="h-3.5 w-3.5" /><span className="text-[10px] font-semibold">Butuh jasa profesional?</span><span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
             </button>
           </div>
         </div>

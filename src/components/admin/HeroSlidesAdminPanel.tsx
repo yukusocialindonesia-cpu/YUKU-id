@@ -114,7 +114,8 @@ export const HeroSlidesAdminPanel: React.FC = () => {
         const { data: auth } = await supabase.auth.getUser();
         desktop = await uploadTo('desktop', desktopFile);
         mobile = mobileFile ? await uploadTo('mobile', mobileFile) : null;
-        const nextOrder = slides.length ? Math.max(...slides.map((s) => s.sort_order)) + 1 : 0;
+        // Place every newly published banner at the top so it is visible immediately, including when auto-rotation is reduced/disabled.
+        const nextOrder = slides.length ? Math.min(...slides.map((s) => s.sort_order)) - 1 : 0;
         const { error: insErr } = await supabase.from('hero_slides').insert({
           title: title.trim() || 'Slide YUKU',
           image_url: desktop.url,

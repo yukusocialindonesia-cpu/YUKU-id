@@ -75,7 +75,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell =
-    'md:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+8px)] z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[480px] rounded-[22px] sm:rounded-[26px] border border-white/80 bg-white/95 px-1.5 sm:px-2 py-1 shadow-[0_12px_34px_rgba(61,17,116,0.16)] backdrop-blur-2xl';
+    'md:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+8px)] z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[480px] rounded-[22px] sm:rounded-[26px] border border-[#EEE7F7] bg-white px-1.5 sm:px-2 py-1 shadow-[0_12px_34px_rgba(61,17,116,0.16)]';
 
   if (isAuthLoading) {
     return (

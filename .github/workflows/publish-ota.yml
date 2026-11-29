@@ -27,6 +27,7 @@ jobs:
       SUPABASE_URL: https://sbqvltqzzcsqzijgumld.supabase.co
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_ENABLE_MULTI_PROFILE_ACCESS: ${{ secrets.VITE_ENABLE_MULTI_PROFILE_ACCESS || 'false' }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_number) }}
     steps:

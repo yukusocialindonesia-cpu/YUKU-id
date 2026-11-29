@@ -42,6 +42,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   const [providers, setProviders] = useState<ProviderItem[]>([]);
   const [providerCount, setProviderCount] = useState(0);
   const [loadingMoreProviders, setLoadingMoreProviders] = useState(false);
+  const [providerRelation, setProviderRelation] = useState<'professional' | 'talent'>('professional');
   const PROVIDER_PAGE_SIZE = 40;
   const [selectedGroup, setSelectedGroup] = useState('all');
   const [mode, setMode] = useState<'all' | 'online' | 'offline'>('all');
@@ -65,7 +66,10 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const liveGroups = !fetchError && data?.length ? data as ServiceGroup[] : PROFESSIONAL_SERVICES_CATALOG as ServiceGroup[];
     setGroups(liveGroups);
 
-    const { data: providerData, error: providerFetchError, count: providerTotal } = await supabase
+    let providerData: any[] | null = null;
+    let providerFetchError: any = null;
+    let providerTotal: number | null = null;
+    const professionalProviders = await supabase
       .from('professional_talent_services')
       .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
       .eq('approval_status', 'approved')
@@ -74,6 +78,40 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
       .range(0, PROVIDER_PAGE_SIZE - 1);
+
+    if (!professionalProviders.error) {
+      providerData = professionalProviders.data || [];
+      providerTotal = professionalProviders.count;
+      setProviderRelation('professional');
+    } else if (['PGRST200', 'PGRST201', 'PGRST205'].includes(professionalProviders.error.code || '')) {
+      // Production still uses the legacy Talent profile FK until the independent
+      // Professional Provider migration stack is reconciled and deployed.
+      const legacyProviders = await supabase
+        .from('professional_talent_services')
+        .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:talent_profiles!inner(id, display_name, avatar_url, city, headline, is_approved), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
+        .eq('approval_status', 'approved')
+        .eq('provider.is_approved', true)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(0, PROVIDER_PAGE_SIZE - 1);
+      providerFetchError = legacyProviders.error;
+      providerTotal = legacyProviders.count;
+      providerData = (legacyProviders.data || []).map((row: any) => {
+        const provider = Array.isArray(row.provider) ? row.provider[0] : row.provider;
+        return { ...row, provider: provider ? {
+          user_id: provider.id,
+          display_name: provider.display_name,
+          avatar_url: provider.avatar_url,
+          city: provider.city,
+          headline: provider.headline,
+          is_profile_complete: true,
+        } : null };
+      });
+      setProviderRelation('talent');
+    } else {
+      providerFetchError = professionalProviders.error;
+    }
 
     setProviderError(providerFetchError ? 'Daftar penyedia belum dapat dimuat. Coba lagi sebentar.' : '');
     setProviderCount(providerFetchError ? 0 : (providerTotal || 0));
@@ -92,15 +130,43 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     if (loadingMoreProviders || providers.length >= providerCount) return;
     setLoadingMoreProviders(true);
     const start = providers.length;
-    const { data, error: fetchError } = await supabase
-      .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete), subcategory:professional_service_subcategories!inner(id, title, category_id)')
-      .eq('approval_status', 'approved')
-      .eq('provider.is_profile_complete', true)
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .range(start, start + PROVIDER_PAGE_SIZE - 1);
+    let data: any[] | null = null;
+    let fetchError: any = null;
+    if (providerRelation === 'professional') {
+      const result = await supabase
+        .from('professional_talent_services')
+        .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete), subcategory:professional_service_subcategories!inner(id, title, category_id)')
+        .eq('approval_status', 'approved')
+        .eq('provider.is_profile_complete', true)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(start, start + PROVIDER_PAGE_SIZE - 1);
+      data = result.data;
+      fetchError = result.error;
+    } else {
+      const result = await supabase
+        .from('professional_talent_services')
+        .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:talent_profiles!inner(id, display_name, avatar_url, city, headline, is_approved), subcategory:professional_service_subcategories!inner(id, title, category_id)')
+        .eq('approval_status', 'approved')
+        .eq('provider.is_approved', true)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(start, start + PROVIDER_PAGE_SIZE - 1);
+      data = (result.data || []).map((row: any) => {
+        const provider = Array.isArray(row.provider) ? row.provider[0] : row.provider;
+        return { ...row, provider: provider ? {
+          user_id: provider.id,
+          display_name: provider.display_name,
+          avatar_url: provider.avatar_url,
+          city: provider.city,
+          headline: provider.headline,
+          is_profile_complete: true,
+        } : null };
+      });
+      fetchError = result.error;
+    }
     if (fetchError) {
       setProviderError('Halaman penyedia berikutnya gagal dimuat. Coba lagi.');
     } else {

@@ -92,3 +92,28 @@ WITH CHECK (
        OR (item->>'path') NOT LIKE (SELECT auth.uid())::text || '/%'
   )
 );
+
+
+-- Customers may comment, but only approved Talent may react with likes.
+DROP POLICY IF EXISTS community_likes_member_insert ON public.community_likes;
+CREATE POLICY community_likes_member_insert ON public.community_likes
+FOR INSERT TO authenticated
+WITH CHECK (
+  user_id = (SELECT auth.uid())
+  AND EXISTS (
+    SELECT 1
+    FROM public.users u
+    JOIN public.user_identities ui ON ui.id = u.id
+    JOIN public.talent_profiles tp ON tp.id = u.id
+    WHERE u.id = (SELECT auth.uid())
+      AND u.role = 'talent'::public.user_role_type
+      AND u.account_status = 'active'::public.account_status_type
+      AND u.is_verified_18 IS TRUE
+      AND ui.ktp_verification_status = 'verified'::public.ktp_status_type
+      AND tp.is_approved IS TRUE
+  )
+  AND EXISTS (
+    SELECT 1 FROM public.community_posts p
+    WHERE p.id = post_id AND p.status = 'published'
+  )
+);

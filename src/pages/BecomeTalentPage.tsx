@@ -106,9 +106,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   useEffect(() => {
     if (!currentSessionUser) return;
     try {
+      // Utamakan draf browser bila tersedia; jika pengguna pindah perangkat,
+      // pulihkan draf aman dari metadata akun yang dibuat saat sign-up.
       const raw = localStorage.getItem(TALENT_DRAFT_KEY);
-      if (!raw) return;
-      const draft = JSON.parse(raw) as Record<string, unknown>;
+      const metadataDraft = currentSessionUser.user_metadata?.talent_registration_draft;
+      const draft = (raw ? JSON.parse(raw) : metadataDraft) as Record<string, unknown> | null;
+      if (!draft || typeof draft !== 'object') return;
       const draftEmail = typeof draft.email === 'string' ? draft.email.trim().toLowerCase() : '';
       const accountEmail = (currentSessionUser.email || '').trim().toLowerCase();
       if (!draftEmail || !accountEmail || draftEmail !== accountEmail) {
@@ -256,6 +259,17 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           return;
         }
 
+        // Simpan hanya data awal non-rahasia agar dapat dipulihkan lintas perangkat.
+        // Kata sandi, tanggal lahir, NIK, berkas KTP, dan persetujuan tidak disimpan di metadata.
+        const {
+          password: _password,
+          ktpNumber: _ktpNumber,
+          dateOfBirth: _dateOfBirth,
+          agreeTerms: _agreeTerms,
+          agreeAge18: _agreeAge18,
+          ...safeTalentDraft
+        } = formData;
+
         const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: formData.email.trim(),
           password: formData.password,
@@ -263,7 +277,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             data: {
               full_name: formData.fullName.trim(),
               phone_number: formData.phone.trim(),
-              user_role: 'talent', // The Auth trigger creates a Customer; become_talent() runs after email confirmation/session
+              user_role: 'talent', // Niat onboarding saja; role database tetap Customer sampai RPC.
+              talent_registration_draft: safeTalentDraft,
             },
           },
         });
@@ -1014,7 +1029,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Konfirmasi Email Anda</span>
                       </div>
                       <p className="text-[11px] text-amber-800 leading-relaxed">
-                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Isian formulir Anda sudah tersimpan di perangkat ini; Anda hanya perlu memasukkan kembali kata sandi, nomor KTP, dan foto KTP.
+                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, lengkapi kembali tanggal lahir, persetujuan, foto profil, serta dokumen KTP sebelum mengirim profil Talent.
                       </p>
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>

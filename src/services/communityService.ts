@@ -24,7 +24,7 @@ export interface CommunityPost {
   comments: CommunityComment[];
 }
 
-type PostRow = Omit<CommunityPost, 'likedByMe' | 'comments'> & {
+type PostRow = Omit<CommunityPost, 'likedByMe' | 'comments' | 'media'> & {
   community_comments: CommunityComment[] | null;
   media?: CommunityMedia[] | null;
 };

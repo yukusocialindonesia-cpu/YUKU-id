@@ -1,6 +1,7 @@
 import { supabase } from '../lib/supabase';
 import { TalentProfile, ActivityCategory, ActivityCategoryId } from '../types/talent';
 import { PromotionRow, HeroSlideRow } from '../types/database';
+import { getTalentCityFilterPatterns } from './cities';
 
 /**
  * Safely map database row from talent_profiles table to TalentProfile frontend interface.
@@ -119,6 +120,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
  */
 export interface MarketplaceTalentFilters {
   activity?: string;
+  city?: string;
   gender?: 'Semua' | 'Pria' | 'Wanita';
   mode?: 'all' | 'online' | 'offline';
   sortBy?: 'popular' | 'rating' | 'newest';
@@ -167,6 +169,14 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   }
   query = query.order('id', { ascending: true });
 
+  if (filters.city && filters.city !== 'Semua Kota') {
+    const cityPatterns = getTalentCityFilterPatterns(filters.city)
+      .map((city) => city.replace(/[,"%()]/g, ' ').trim())
+      .filter(Boolean)
+      .map((city) => `city.ilike.%${city}%`);
+    if (cityPatterns.length === 1) query = query.ilike('city', `%${filters.city}%`);
+    else if (cityPatterns.length > 1) query = query.or(cityPatterns.join(','));
+  }
   if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);

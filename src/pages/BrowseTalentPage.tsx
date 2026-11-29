@@ -564,8 +564,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   aria-pressed={selectedActivity === cat.id}
                   className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedActivity === cat.id
-                      ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                      : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
+                      ? 'bg-[#6C1DC7] text-white'
+                      : 'bg-slate-50 text-slate-700 hover:bg-purple-50'
                   }`}
                 >
                   <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
@@ -646,7 +646,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-[#6C1DC7] text-white' : 'bg-slate-50 text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -656,7 +656,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
-                className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-[#6C1DC7] text-white' : 'bg-slate-50 text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
               </button>

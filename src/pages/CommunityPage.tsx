@@ -13,7 +13,6 @@ import {
   Flag,
   RefreshCw,
   ImagePlus,
-  Video,
   X,
 } from 'lucide-react';
 import { AppRoute } from '../types/navigation';

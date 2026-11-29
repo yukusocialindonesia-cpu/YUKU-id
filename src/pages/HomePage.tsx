@@ -43,9 +43,10 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
   }
 }
 
-const MobileHeroBanner: React.FC = () => {
+const MobileHeroBanner: React.FC<{ onNavigate: (path: AppRoute) => void }> = ({ onNavigate }) => {
   const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
   const [active, setActive] = useState(0);
+  const [brokenSlides, setBrokenSlides] = useState<Record<string, boolean>>({});
   const reduceMotion = useReducedMotion();
   const loadSlides = useCallback(async () => {
     try {
@@ -71,9 +72,21 @@ const MobileHeroBanner: React.FC = () => {
   }, [slides.length, reduceMotion]);
 
   if (slides.length === 0) return null;
+  const activeSlide = slides[active];
+  const bannerLink = activeSlide?.link_url?.trim() || '';
+  const internalLink = bannerLink.startsWith('/');
+  const externalLink = /^https?:\\/\\//i.test(bannerLink);
   return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
+    {slides.map((slide, index) => <React.Fragment key={slide.id}>
+      {brokenSlides[slide.id] ? (
+        <div style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
+      ) : (
+        <img src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
+      )}
+    </React.Fragment>)}
     <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
+    {internalLink && <button type="button" tabIndex={-1} aria-label={activeSlide?.title || 'Buka banner'} onClick={() => onNavigate(bannerLink as AppRoute)} className="pointer-events-auto absolute inset-0 z-[1] cursor-pointer" />}
+    {externalLink && <a href={bannerLink} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-label={activeSlide?.title || 'Buka banner'} className="pointer-events-auto absolute inset-0 z-[1]" />}
   </div>;
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
@@ -191,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_16px_34px_rgba(61,17,116,0.24)] ring-1 ring-white/15">
-          <MobileHeroBanner />
+          <MobileHeroBanner onNavigate={onNavigate} />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative z-10 flex items-center justify-between gap-3">

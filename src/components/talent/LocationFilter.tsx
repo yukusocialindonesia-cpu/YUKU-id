@@ -222,9 +222,6 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
                         >
                           <span className="truncate">{item.name}</span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-purple-700" />}
-                            )}
-                            {isSelected && <Check className="w-3.5 h-3.5 text-purple-700" />}
-                          </span>
                         </button>
                       );
                     })}

@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-[#EEE5FF] bg-white/95 shadow-[0_8px_28px_-18px_rgba(108,29,201,0.16)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border xl:shadow-[0_12px_36px_rgba(108,29,201,0.10)] xl:mx-auto">
+    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-slate-100 bg-white shadow-[0_4px_16px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border-slate-100 xl:shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)] xl:mx-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
@@ -141,9 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   }`}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] rounded-full" />
-                  )}
+
                 </button>
               );
             })}
@@ -380,12 +378,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-xl border border-[#EEE5FF] bg-white/75 text-slate-600 shadow-sm hover:bg-purple-50 hover:text-[#6C1DC9] transition-all"
+              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-xl border-0 bg-transparent text-[#6C1DC9] shadow-none hover:bg-[#F6F1FF] hover:text-[#53169D] transition-all"
               aria-label={isMobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="yuku-mobile-navigation"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-[#6C1DC9]" />}
             </button>
             </div>
           </div>
@@ -396,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {isMobileMenuOpen && (
         <div
           id="yuku-mobile-navigation"
-          className="xl:hidden border-t border-[#EEE5FF] bg-white/95 px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(108,29,201,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
+          className="xl:hidden border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(108,29,201,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {currentUser && (
             <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E5D9F5] bg-gradient-to-br from-[#F6F1FF] to-white p-3 shadow-[0_10px_25px_-18px_rgba(108,29,201,0.14)]">

@@ -32,6 +32,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
+  const activitySectionRef = useRef<HTMLDivElement | null>(null);
   const touchStartY = useRef<number | null>(null);
   const pullDistance = useRef(0);
   const [refreshing, setRefreshing] = useState(false);
@@ -114,6 +115,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     onNavigate('/talent', { activity, city });
   };
 
+  const handleOpenActivities = () => {
+    activitySectionRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   const handleSelectCategory = (categoryId: ActivityCategoryId) => {
     onNavigate('/talent', { activity: categoryId });
   };
@@ -175,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <UsersRound className="h-[18px] w-[18px] text-white" />
               <span className="text-[9px] font-extrabold leading-tight">Komunitas</span>
             </button>
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+            <button type="button" onClick={handleOpenActivities} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
               <CalendarDays className="h-[18px] w-[18px] text-[#E9D8A6]" />
               <span className="text-[9px] font-extrabold leading-tight">Aktivitas</span>
             </button>
@@ -192,7 +197,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+      <motion.div ref={activitySectionRef} key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories scroll-mt-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 

@@ -278,7 +278,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* HP: label kecil di atas judul (tidak menutupi foto) */}
           <p className="md:hidden flex items-center gap-1.5 mb-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#6C1DC9]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>Social Experience & Paid Companionship</span>
+            <span>TEMAN AKTIVITAS & PENGALAMAN SOSIAL</span>
           </p>
           <div className="hidden md:inline-flex max-w-full items-center gap-2 px-3 py-1 bg-white/90 border border-[#6C1DC9]/15 rounded-full text-[#3D1174] text-xs font-semibold mb-5">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#6C1DC9]" />
@@ -286,15 +286,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-white tracking-tight mb-1 md:mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
-            <span className="hero-slogan-enter">Real Friends.</span>{' '}
-            <br className="md:hidden" />
-            <span className="hero-slogan-enter hero-slogan-enter-delay text-white">
-              Real Moments.
-            </span>
+            <span className="hero-slogan-enter">Cari teman</span>{' '}
+            <span className="hero-slogan-enter hero-slogan-enter-delay text-white">untuk setiap momen.</span>
           </h1>
 
           <p className="max-w-2xl text-[14px] leading-relaxed sm:text-base md:text-lg md:leading-relaxed text-white/90">
-            Temukan teman terbaik untuk menemani setiap aktivitas dan momen berharga dalam hidupmu.
+            Temukan teman aktivitas dan layanan pilihan dalam satu tempat.
           </p>
         </div>
 

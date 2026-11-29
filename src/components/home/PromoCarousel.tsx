@@ -87,7 +87,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                 <h3 className="text-[12px] font-extrabold text-[#3D1174] sm:text-base">
                   Etalase Poster Promosi Resmi
                 </h3>
-                <p className="text-[10px] leading-relaxed text-slate-600 sm:text-sm">
+                <p className="text-[12px] leading-relaxed text-slate-700 sm:text-sm">
                   Belum ada poster promosi aktif saat ini. Penawaran spesial, kampanye komunitas, dan pengumuman resmi YUKU akan tampil berjalan otomatis di sini.
                 </p>
               </div>
@@ -96,7 +96,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/talent')}
-              className="min-h-9 w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 py-2 text-[10px] font-extrabold text-white transition-colors hover:from-[#3D1174] hover:to-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] sm:min-h-11 sm:w-auto sm:text-xs"
+              className="min-h-9 w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 py-2 text-[12px] font-extrabold text-white transition-colors hover:from-[#3D1174] hover:to-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] sm:min-h-11 sm:w-auto sm:text-xs"
             >
               Jelajahi Talent
             </button>

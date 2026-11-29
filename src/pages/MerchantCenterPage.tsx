@@ -632,7 +632,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   }
 
   return (
-    <main className="min-h-[70vh] bg-[radial-gradient(circle_at_top_left,_rgba(233,213,255,0.55),_transparent_35%),linear-gradient(180deg,#faf8ff_0%,#fff_55%)] px-4 py-7 sm:py-10">
+    <main className="min-h-[70vh] bg-[radial-gradient(circle_at_top_left,_rgba(233,213,255,0.55),_transparent_35%),linear-gradient(180deg,#F6F1FF_0%,#fff_55%)] px-4 py-7 sm:py-10">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button onClick={() => onNavigate('/')} className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 hover:text-purple-950"><ArrowLeft className="h-4 w-4" /> Kembali ke Beranda</button>{businesses.length > 0 && !showCreateBusinessForm && <button type="button" onClick={() => { setBusinessName(''); setDescription(''); setCategory(''); setPhone(''); setWebsite(''); setShowCreateBusinessForm(true); }} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4" /> Tambah Bisnis</button>}</div>
         <div className="mb-7 rounded-3xl bg-gradient-to-br from-[#261044] via-[#45206f] to-[#741c70] p-5 text-white shadow-xl sm:p-8">

@@ -405,10 +405,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="min-h-screen bg-[#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
+    <div className="min-h-screen bg-white pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#3D1174] px-4 pb-5 pt-5 text-white sm:px-7 sm:py-7">
+        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#330089] via-[#53169D] to-[#6C1DC7] px-4 pb-4 pt-4 text-white shadow-[0_12px_28px_rgba(51,0,137,0.16)] sm:px-7 sm:py-7">
           <div className="relative">
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-purple-100">
@@ -451,7 +451,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (
-          <section aria-label="Promosi YUKU" className="mb-3 sm:mb-7">
+          <section aria-label="Promosi YUKU" className="mb-3 sm:mb-6">
             {(() => {
               const promotion = promotions[activePromotionIndex] || promotions[0];
               const safeLink = promotion.link_url?.trim() || '';
@@ -495,9 +495,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF] px-3 pb-2 pt-1 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] backdrop-blur-md sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none sm:backdrop-blur-none">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white p-2 sm:p-5 rounded-2xl sm:rounded-[24px] border border-[#E8DDF8] shadow-sm mb-1 sm:mb-8 space-y-2 sm:space-y-4">
+        <div className="relative rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_5px_18px_rgba(35,16,64,0.06)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-2">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
@@ -551,7 +551,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
 
           <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} md:block space-y-1.5 sm:space-y-4`}>
-          <div className="rounded-xl border border-purple-100 bg-purple-50/70 p-2 sm:p-3">
+          <div className="rounded-xl border border-purple-100/80 bg-[#FAF8FF] p-2 sm:p-3">
             <button
               type="button"
               onClick={handleUseMyLocation}
@@ -692,7 +692,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="mb-2.5 mt-3 flex items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
@@ -728,7 +728,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className="space-y-2 pb-3 sm:pb-0">
-            <div className="grid grid-cols-2 gap-2 sm:gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-3">
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

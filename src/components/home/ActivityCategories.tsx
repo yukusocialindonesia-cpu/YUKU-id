@@ -52,7 +52,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const railClass = 'flex gap-2.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1.5 -mx-3 px-3 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
   return (
-    <section className="relative border-y border-[#6C1DC9]/[0.06] bg-white/65 py-3.5 sm:border-0 sm:bg-transparent sm:py-7">
+    <section className="relative border-0 bg-[#F0E8FF] py-3.5 sm:bg-transparent sm:py-7">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="min-w-0">

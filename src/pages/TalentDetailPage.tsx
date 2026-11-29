@@ -544,7 +544,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[radial-gradient(ellipse_at_top,_rgba(233,213,255,0.42),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F4FC_100%)]">
+    <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.14),_transparent_38%),linear-gradient(180deg,#F6F1FF_0%,#F6F1FF_100%)]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link */}
         <button

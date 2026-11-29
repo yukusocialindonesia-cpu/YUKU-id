@@ -7,11 +7,6 @@ import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
 import { ProfessionalServicesSection } from '../components/home/ProfessionalServicesSection';
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
-import { HowItWorksSection } from '../components/home/HowItWorksSection';
-import { SafetySection } from '../components/home/SafetySection';
-import { TalentCtaSection } from '../components/home/TalentCtaSection';
-import { HomeFaqSection } from '../components/home/HomeFaqSection';
-import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
 import { HeroSlideRow, PromotionRow } from '../types/database';
@@ -265,14 +260,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </motion.div>
 
       <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
-      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section">
-        <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
-        <SafetySection />
-      </motion.div>
-
-      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section">
+      <motion.div key={`promos-${refreshKey}`} {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
@@ -280,15 +269,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`cta-${refreshKey}`} {...reveal(0.18)} className="block">
-        <TalentCtaSection
-          onExploreClick={() => onNavigate('/talent')}
-          onRegisterCustomerClick={() => onNavigate('/register')}
-          onRegisterClick={() => onNavigate('/daftar-talent')}
-          onProfessionalRegisterClick={() => onNavigate('/daftar-jasa-profesional')}
-        />
-      </motion.div>
-      <motion.div key={`faq-${refreshKey}`} {...reveal(0.2)} className="block"><HomeFaqSection onViewAllFaqClick={() => onNavigate('/faq')} /></motion.div>
+      <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
+        <button type="button" onClick={() => onNavigate('/komunitas')} className="transition hover:text-[#6C1DC9]">Komunitas</button>
+        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6C1DC9]">Mitra</button>
+        <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6C1DC9]">Cara Kerja</button>
+        <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6C1DC9]">Bantuan</button>
+        <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6C1DC9]">Jadi Talent</button>
+      </motion.nav>
     </div>
   );
 };

@@ -6,8 +6,13 @@ ALTER TABLE public.community_posts
   DROP CONSTRAINT IF EXISTS community_posts_media_shape_check;
 ALTER TABLE public.community_posts
   ADD CONSTRAINT community_posts_media_shape_check CHECK (
-    jsonb_typeof(media) = 'array'
-    AND CASE WHEN jsonb_typeof(media) = 'array' THEN jsonb_array_length(media) <= 5 ELSE false END
+    CASE WHEN jsonb_typeof(media) = 'array' THEN
+      jsonb_array_length(media) <= 5
+      AND (
+        NOT (media @> '[{"type":"video"}]'::jsonb)
+        OR jsonb_array_length(media) = 1
+      )
+    ELSE false END
   );
 
 -- Allow media-only posts while retaining the existing text length limit.
@@ -16,7 +21,7 @@ ALTER TABLE public.community_posts
 ALTER TABLE public.community_posts
   ADD CONSTRAINT community_posts_body_check CHECK (
     char_length(btrim(body)) BETWEEN 1 AND 1200
-    OR (char_length(btrim(body)) = 0 AND jsonb_array_length(media) > 0)
+    OR (char_length(btrim(body)) = 0 AND CASE WHEN jsonb_typeof(media) = 'array' THEN jsonb_array_length(media) > 0 ELSE false END)
   );
 
 -- The bucket is public for reading published community media; writes and deletes
@@ -60,7 +65,9 @@ WITH CHECK (
   AND NOT EXISTS (
     SELECT 1
     FROM jsonb_array_elements(media) AS item
-    WHERE item->>'type' NOT IN ('image', 'video')
+    WHERE item->>'type' IS NULL
+       OR item->>'type' NOT IN ('image', 'video')
+       OR item->>'path' IS NULL
        OR (item->>'path') NOT LIKE (SELECT auth.uid())::text || '/%'
   )
 );

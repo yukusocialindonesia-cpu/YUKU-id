@@ -194,13 +194,13 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             <ImagePlus className="w-4 h-4 text-purple-700" /> Upload Banner Beranda
           </h3>
           <p className="text-xs text-slate-500">
-            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. Anda bisa unggah gambar desktop besar dan gambar mobile tersendiri; slide berganti otomatis. Taruh objek utama di sisi kanan gambar desktop karena sisi kiri tertutup teks dan kolom pencarian.
+            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. Unggah gambar desktop dan mobile secara terpisah agar hasilnya pas di tiap perangkat. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
           </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda desktop (wajib) — disarankan 1920×800 px
+            Gambar Beranda desktop (wajib) — 1920×800 px (rasio 12:5)
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -209,7 +209,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             />
           </label>
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda mobile (opsional) — disarankan 1200×750 px (16:10), wajah di tengah
+            Gambar Beranda mobile (opsional) — 1200×1000 px (rasio 6:5), objek utama di tengah
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -220,12 +220,18 @@ export const HeroSlidesAdminPanel: React.FC = () => {
         </div>
 
         {(desktopPreview || mobilePreview) && (
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {desktopPreview && (
-              <img src={desktopPreview} alt="Pratinjau desktop" className="h-24 rounded-lg border border-slate-200 object-cover" />
+              <div className="min-w-0 space-y-1">
+                <p className="text-[11px] font-semibold text-slate-600">Pratinjau desktop · 12:5</p>
+                <img src={desktopPreview} alt="Pratinjau banner desktop" className="w-full aspect-[12/5] rounded-lg border border-slate-200 object-cover bg-slate-100" />
+              </div>
             )}
             {mobilePreview && (
-              <img src={mobilePreview} alt="Pratinjau mobile" className="h-24 rounded-lg border border-slate-200 object-cover" />
+              <div className="min-w-0 space-y-1">
+                <p className="text-[11px] font-semibold text-slate-600">Pratinjau mobile · 6:5</p>
+                <img src={mobilePreview} alt="Pratinjau banner mobile" className="w-full aspect-[6/5] rounded-lg border border-slate-200 object-cover bg-slate-100" />
+              </div>
             )}
           </div>
         )}

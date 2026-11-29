@@ -37,7 +37,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
           <h1 className="text-3xl sm:text-4xl font-black text-[#1E0938] tracking-tight mb-3">
             Pertanyaan yang Sering Diajukan
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
             Temukan informasi jelas seputar konsep paid companionship, peluang karir talent, kebijakan anti-kencan, dan keamanan pengguna.
           </p>
         </div>
@@ -83,7 +83,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                   className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-[#53169D] transition-colors cursor-pointer"
                 >
-                  <span className="text-xs sm:text-sm">{item.q}</span>
+                  <span className="text-sm sm:text-base">{item.q}</span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
                       openIndex === idx ? 'rotate-180 text-[#53169D]' : ''
@@ -91,7 +91,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
                   />
                 </button>
                 {openIndex === idx && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
+                  <div className="px-4 sm:px-5 pb-5 pt-1 text-sm text-slate-700 leading-relaxed border-t border-slate-100">
                     {item.a}
                   </div>
                 )}
@@ -110,7 +110,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             <h3 className="font-bold text-sm text-purple-950">
               Masih Memiliki Pertanyaan Lain?
             </h3>
-            <p className="text-xs text-purple-800/80 mt-0.5">
+            <p className="text-sm text-purple-800/80 mt-0.5">
               Kunjungi Pusat Bantuan kami atau hubungi tim customer service YUKU.
             </p>
           </div>

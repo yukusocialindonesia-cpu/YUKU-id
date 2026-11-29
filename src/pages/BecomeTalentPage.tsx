@@ -203,7 +203,47 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     e.preventDefault();
     setSubmitError(null);
 
-    // 1. Validation
+    // Pengunjung membuat satu akun terlebih dahulu. Data profil dan identitas
+    // baru diminta setelah email terverifikasi dan pengguna login.
+    if (!currentSessionUser) {
+      if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
+        setSubmitError('Lengkapi nama, email, dan nomor WhatsApp untuk membuat akun.');
+        return;
+      }
+      if (!formData.password || formData.password.length < 8) {
+        setSubmitError('Kata sandi wajib diisi minimal 8 karakter untuk keamanan akun Anda.');
+        return;
+      }
+      setIsSubmitting(true);
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: formData.email.trim(),
+          password: formData.password,
+          options: { data: {
+            full_name: formData.fullName.trim(),
+            phone_number: formData.phone.trim(),
+            user_role: 'talent',
+            talent_registration_draft: {
+              fullName: formData.fullName.trim(),
+              email: formData.email.trim().toLowerCase(),
+              phone: formData.phone.trim(),
+              referralCode: formData.referralCode.trim().toUpperCase(),
+            },
+          } },
+        });
+        if (error) throw new Error(`Pendaftaran akun gagal: ${error.message}`);
+        if (!data.user) throw new Error('Gagal membuat akun. Silakan coba kembali.');
+        if (!data.session) setSuccessInfo({ talentId: data.user.id, emailNeedsConfirmation: true, email: formData.email.trim() });
+        // Jika konfirmasi email nonaktif, AuthContext memuat sesi dan tahap profil tampil.
+      } catch (err: any) {
+        setSubmitError(err?.message || 'Terjadi kesalahan saat membuat akun.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    // Validasi profil hanya setelah pengguna login.
     if (!formData.agreeAge18 || !formData.agreeTerms) {
       setSubmitError('Harap setujui pernyataan usia minimal 18 tahun dan kepatuhan norma komunitas YUKU.');
       return;
@@ -650,8 +690,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           required
                           placeholder="Contoh: Sarah Dian Pratami"
                           value={formData.fullName}
+                          disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -687,8 +728,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           required
                           placeholder="08123456789"
                           value={formData.phone}
+                          disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -714,6 +756,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     )}
 
                     {currentSessionUser && (
+                    <>
+                  {currentSessionUser && (
                       <div>
                         <label className="block font-bold text-slate-700 mb-1">
                           Kota Domisili Utama *
@@ -990,6 +1034,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </label>
                   </div>
 
+                    </>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -998,12 +1045,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Mendaftarkan Profil ke Supabase...</span>
+                        <span>{currentSessionUser ? 'Mengirim Pendaftaran Talent...' : 'Membuat Akun YUKU...'}</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Kirim Pendaftaran Talent Nyata</span>
+                        <span>{currentSessionUser ? 'Kirim Pendaftaran Talent' : 'Buat Akun & Lanjutkan'}</span>
                       </>
                     )}
                   </button>
@@ -1037,7 +1084,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Konfirmasi Email Anda</span>
                       </div>
                       <p className="text-[11px] text-amber-800 leading-relaxed">
-                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, lengkapi kembali tanggal lahir, persetujuan, foto profil, serta dokumen KTP sebelum mengirim profil Talent.
+                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, login dengan akun yang sama. Nama, email, dan WhatsApp tidak perlu diisi ulang. Anda akan melanjutkan ke data profil, tanggal lahir, persetujuan, foto profil, dan dokumen KTP.
                       </p>
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>

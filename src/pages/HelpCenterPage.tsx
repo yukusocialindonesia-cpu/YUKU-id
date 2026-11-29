@@ -17,7 +17,9 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const subject = encodeURIComponent(`[YUKU] ${ticketData.category}`);
+    const body = encodeURIComponent(`Nama: ${ticketData.name}\nEmail: ${ticketData.email}\nKategori: ${ticketData.category}\n\nPesan:\n${ticketData.message}`);
+    window.location.href = `mailto:yukufriends@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -31,7 +33,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
             Pusat Bantuan YUKU
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
-            Tim dukungan kami siap membantu menjawab pertanyaan, memandu verifikasi akun, dan menindaklanjuti laporan keamanan.
+            Hubungi tim YUKU melalui email resmi untuk pertanyaan akun, verifikasi, transaksi, atau laporan keamanan.
           </p>
         </div>
 
@@ -64,11 +66,11 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Tiket Bantuan Online</h3>
               <p className="text-xs text-slate-600 mb-3">
-                Sampaikan kendala jadwal, akun, atau verifikasi e-KTP melalui formulir di bawah ini.
+                Kirim pesan melalui email resmi YUKU. Formulir di bawah akan membuka aplikasi email pada perangkat Anda.
               </p>
             </div>
             <span className="text-xs font-bold text-emerald-700">
-              Respon via Email Terdaftar
+              Kirim melalui email Anda
             </span>
           </div>
 
@@ -83,7 +85,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               </p>
             </div>
             <span className="text-xs font-bold text-rose-700">
-              Prioritas Tindakan 24 Jam
+              Laporan ditinjau sesuai antrean
             </span>
           </div>
         </div>
@@ -136,11 +138,11 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                 Kirim Pesan ke Tim Bantuan
               </h2>
               <p className="text-xs text-slate-500 mb-6">
-                Silakan tuliskan kendalamu dan tim kami akan segera merespons.
+                Isi pesan berikut. Tombol kirim akan membuka aplikasi email agar Anda dapat mengirimkannya ke tim YUKU.
               </p>
 
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                <form onSubmit={handleSubmit} className="space-y-4 text-sm">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
                       Nama Lengkap *
@@ -151,7 +153,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                       placeholder="Nama Anda"
                       value={ticketData.name}
                       onChange={(e) => setTicketData({ ...ticketData, name: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-xs shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-sm shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
                     />
                   </div>
 
@@ -217,7 +219,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                     Pesan Bantuan Berhasil Terkirim
                   </h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Terima kasih telah menghubungi Tim Dukungan YUKU. Tim kami akan segera menanggapi pertanyaan Anda melalui email.
+                    Terima kasih telah menghubungi Tim Dukungan YUKU. Aplikasi email Anda akan terbuka dengan pesan yang sudah disiapkan. Periksa kembali isinya, lalu kirim email tersebut.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}

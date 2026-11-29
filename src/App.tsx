@@ -212,6 +212,8 @@ export default function App() {
       setInitialActivityFilter(activity);
       setInitialCityFilter(city);
       setInitialModeFilter(mode);
+      const search = params?.search?.trim() || '';
+      setInitialSearchFilter(search);
 
       const qs = new URLSearchParams();
       if (activity !== 'all') qs.set('activity', activity);

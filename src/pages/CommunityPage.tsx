@@ -12,10 +12,13 @@ import {
   Users,
   Flag,
   RefreshCw,
+  ImagePlus,
+  Video,
+  X,
 } from 'lucide-react';
 import { AppRoute } from '../types/navigation';
 import { useAuth } from '../contexts/AuthContext';
-import type { CommunityPost, CommunityTopic } from '../services/communityService';
+import type { CommunityPost, CommunityTopic, CommunityMedia } from '../services/communityService';
 import {
   createCommunityComment,
   createCommunityPost,
@@ -23,6 +26,8 @@ import {
   reportCommunityPost,
   reportCommunityComment,
   toggleCommunityLike,
+  uploadCommunityMedia,
+  removeCommunityMedia,
 } from '../services/communityService';
 
 type CommunityPageProps = {
@@ -48,6 +53,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const [activeTopic, setActiveTopic] = useState('Semua');
   const [draft, setDraft] = useState('');
   const [draftTopic, setDraftTopic] = useState<CommunityTopic>('Pertemanan');
+  const [selectedMedia, setSelectedMedia] = useState<Array<{ file: File; preview: string; type: 'image' | 'video' }>>([]);
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -93,17 +99,22 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const publishPost = async () => {
     if (!requireLogin() || !user) return;
     const body = draft.trim();
-    if (!body || body.length > 1200) return;
+    if ((!body && selectedMedia.length === 0) || body.length > 1200) return;
 
     setIsSubmitting(true);
     setNotice('');
+    let uploadedMedia: CommunityMedia[] = [];
     try {
-      await createCommunityPost(user.id, body, draftTopic);
+      if (selectedMedia.length) uploadedMedia = await uploadCommunityMedia(user.id, selectedMedia.map((item) => item.file));
+      await createCommunityPost(user.id, body, draftTopic, uploadedMedia);
       setDraft('');
+      selectedMedia.forEach((item) => URL.revokeObjectURL(item.preview));
+      setSelectedMedia([]);
       setActiveTopic('Semua');
       setNotice('Postingan berhasil dibagikan.');
       await refreshPosts();
     } catch (error) {
+      if (uploadedMedia.length) await removeCommunityMedia(uploadedMedia).catch(() => undefined);
       console.error('YUKU Community: gagal membuat postingan', error);
       const code = (error as { code?: string })?.code;
       setNotice(code === 'P0001'
@@ -221,6 +232,51 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   <textarea value={draft} onChange={(event) => setDraft(event.target.value)}
                     placeholder="Apa yang sedang kamu pikirkan?" rows={2} maxLength={1200}
                     className="mt-3 w-full resize-none rounded-xl border border-[#E7E1EA] bg-[#F6F1FF] p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#6C1DC9] focus:ring-2 focus:ring-[#6C1DC9]/10" />
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#E5DCEB] bg-white px-3 text-xs font-bold text-[#6C1DC9]">
+                      <ImagePlus className="h-4 w-4" /> Tambah foto/video
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple className="sr-only"
+                        onChange={(event) => {
+                          const incoming = Array.from(event.target.files || []);
+                          const isVideo = (file: File) => file.type.startsWith('video/');
+                          const valid = incoming.filter((file) => {
+                            const limit = isVideo(file) ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+                            return (file.type.startsWith('image/') || isVideo(file)) && file.size <= limit;
+                          });
+                          const combined = [...selectedMedia.map((item) => item.file), ...valid];
+                          const hasVideo = combined.some(isVideo);
+                          if ((hasVideo && combined.length > 1) || (!hasVideo && combined.length > 5)) {
+                            setNotice('Pilih maksimal 5 foto atau 1 video dalam satu postingan.');
+                          } else if (valid.length !== incoming.length) {
+                            setNotice('Format atau ukuran file tidak sesuai. Foto maks. 10 MB, video maks. 50 MB.');
+                          } else {
+                            setSelectedMedia((current) => [...current, ...valid].map((file) => ({
+                              file, preview: URL.createObjectURL(file), type: isVideo(file) ? 'video' : 'image',
+                            })));
+                            setNotice('');
+                          }
+                          event.target.value = '';
+                        }} />
+                    </label>
+                    <span className="text-[10px] text-slate-400">Maks. 5 foto (10 MB/foto) atau 1 video (50 MB)</span>
+                  </div>
+                  {selectedMedia.length > 0 && (
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {selectedMedia.map((item, index) => (
+                        <div key={item.preview} className="relative aspect-square overflow-hidden rounded-xl bg-slate-100">
+                          {item.type === 'video'
+                            ? <video src={item.preview} className="h-full w-full object-cover" muted playsInline />
+                            : <img src={item.preview} alt={`Pratinjau media ${index + 1}`} className="h-full w-full object-cover" />}
+                          <button type="button" aria-label="Hapus media" onClick={() => {
+                            URL.revokeObjectURL(item.preview);
+                            setSelectedMedia((current) => current.filter((_, i) => i !== index));
+                          }} className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-black/65 text-white">
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="text-[11px] font-bold text-slate-500" htmlFor="community-topic">Topik</label>
@@ -231,7 +287,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                       </select>
                     </div>
                     <button type="button" onClick={() => void publishPost()}
-                      disabled={!draft.trim() || isSubmitting}
+                      disabled={(!draft.trim() && selectedMedia.length === 0) || isSubmitting}
                       className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#6C1DC9] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#53169D] disabled:cursor-not-allowed disabled:opacity-40">
                       <Send className="h-3.5 w-3.5" /> {isSubmitting ? 'Mengirim...' : 'Bagikan'}
                     </button>
@@ -327,7 +383,18 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                     </div>
                     <span className="shrink-0 rounded-full bg-[#F4F0F7] px-3 py-1.5 text-[10px] font-semibold text-[#6C1DC9]">{post.topic}</span>
                   </div>
-                  <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{post.body}</p>
+                  {post.body && <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{post.body}</p>}
+                  {post.media.length > 0 && (
+                    <div className={`mt-3 grid gap-1.5 overflow-hidden rounded-xl ${post.media.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                      {post.media.map((media, index) => (
+                        <div key={media.path} className="overflow-hidden rounded-lg bg-slate-100">
+                          {media.type === 'video'
+                            ? <video src={media.url} controls playsInline preload="metadata" className="max-h-[420px] w-full object-contain" aria-label="Video komunitas" />
+                            : <img src={media.url} alt={`Foto postingan ${index + 1}`} loading="lazy" className="max-h-[420px] w-full object-cover" />}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-3 flex items-center gap-3 border-t border-[#E7E1EA] pt-2.5 sm:mt-4 sm:gap-5 sm:pt-3">
                     <button type="button" onClick={() => void handleLike(post)} disabled={busyLikeIds.includes(post.id)} aria-pressed={post.likedByMe}
                       className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6C1DC9]' : 'text-slate-500 hover:text-[#6C1DC9]'}`}>

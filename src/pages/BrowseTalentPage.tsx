@@ -48,6 +48,7 @@ interface BrowseTalentPageProps {
   initialActivity?: string;
   initialCity?: string;
   initialMode?: string;
+  initialSearch?: string;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -55,6 +56,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   initialActivity = 'all',
   initialCity = 'Semua Kota',
   initialMode = 'all',
+  initialSearch = '',
   onNavigate,
 }) => {
   const { user } = useAuth();
@@ -74,7 +76,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const activeSearchQueryRef = useRef(searchQuery);
 
   useEffect(() => {

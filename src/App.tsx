@@ -79,6 +79,7 @@ export default function App() {
   const [initialActivityFilter, setInitialActivityFilter] = useState<string>('all');
   const [initialCityFilter, setInitialCityFilter] = useState<string>('Semua Kota');
   const [initialModeFilter, setInitialModeFilter] = useState<string>('all');
+  const [initialSearchFilter, setInitialSearchFilter] = useState<string>('');
   const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(false);
 
   // Parse path and params from current location
@@ -90,6 +91,7 @@ export default function App() {
     const act = searchParams.get('activity') || 'all';
     const city = searchParams.get('city') || 'Semua Kota';
     const mode = searchParams.get('mode') || 'all';
+    setInitialSearchFilter(searchParams.get('search') || '');
     setInitialActivityFilter(act);
     setInitialCityFilter(city);
     setInitialModeFilter(mode === 'online' || mode === 'offline' ? mode : 'all');
@@ -210,11 +212,14 @@ export default function App() {
       setInitialActivityFilter(activity);
       setInitialCityFilter(city);
       setInitialModeFilter(mode);
+      const search = params?.search?.trim() || '';
+      setInitialSearchFilter(search);
 
       const qs = new URLSearchParams();
       if (activity !== 'all') qs.set('activity', activity);
       if (city !== 'Semua Kota') qs.set('city', city);
       if (mode !== 'all') qs.set('mode', mode);
+      if (params?.search?.trim()) qs.set('search', params.search.trim());
       const queryString = qs.toString();
       targetUrl = queryString ? `/talent?${queryString}` : '/talent';
     }
@@ -248,6 +253,7 @@ export default function App() {
             initialActivity={initialActivityFilter}
             initialCity={initialCityFilter}
             initialMode={initialModeFilter}
+            initialSearch={initialSearchFilter}
             onNavigate={handleNavigate}
           />
         );

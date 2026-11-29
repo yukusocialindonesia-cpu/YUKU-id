@@ -73,7 +73,8 @@ const MobileHeroBanner: React.FC = () => {
   if (slides.length === 0) return null;
   return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
     {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/82 via-[#330089]/58 to-[#330089]/30" />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#1B004D]/38 via-transparent to-[#1B004D]/12" />
   </div>;
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
@@ -92,6 +93,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [refreshing, setRefreshing] = useState(false);
   const [pullOffset, setPullOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [showQuickSearch, setShowQuickSearch] = useState(false);
+  const [quickSearch, setQuickSearch] = useState('');
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
     if (window.scrollY > 0 || refreshing) {
@@ -202,26 +205,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="mt-1 truncate text-[10px] font-medium text-white/70">Teman, aktivitas & layanan</p>
               </div>
             </div>
-            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
+            <button type="button" onClick={() => setShowQuickSearch((open) => !open)} aria-label="Buka pencarian YUKU" aria-expanded={showQuickSearch} className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
+          {showQuickSearch && (
+            <form className="relative z-20 mt-3 flex items-center gap-2 rounded-2xl border border-white/25 bg-white/95 p-2 shadow-xl" onSubmit={(event) => { event.preventDefault(); const query = quickSearch.trim(); if (query) onNavigate('/talent', { search: query }); else onNavigate('/talent'); }}>
+              <Search className="ml-1 h-4 w-4 shrink-0 text-[#6C1DC9]" />
+              <input autoFocus value={quickSearch} onChange={(event) => setQuickSearch(event.target.value)} placeholder="Nama teman, aktivitas, atau layanan..." aria-label="Cari nama teman atau aktivitas" className="min-w-0 flex-1 bg-transparent py-2 text-[11px] text-slate-800 outline-none placeholder:text-slate-400" />
+              <button type="submit" className="rounded-full bg-[#6C1DC9] px-3 py-2 text-[10px] font-bold text-white">Cari</button>
+            </form>
+          )}
           <div className="relative z-10 mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
+            <h1 className="mt-2.5 max-w-[290px] text-[24px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[290px] text-[11px] leading-relaxed text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.24)] ring-1 ring-white/60 transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
           <div className="relative z-10 mt-3.5 grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
             </button>

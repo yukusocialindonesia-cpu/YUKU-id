@@ -72,7 +72,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     phone: '',
     city: 'Jakarta',
     gender: 'Wanita' as 'Wanita' | 'Pria',
-    dateOfBirth: '2002-01-15',
+    dateOfBirth: '',
     ktpNumber: '',
     headline: 'Teman ramah, sopan, dan asik diajak mengobrol santai',
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600',
@@ -106,9 +106,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   useEffect(() => {
     if (!currentSessionUser) return;
     try {
+      // Utamakan draf browser bila tersedia; jika pengguna pindah perangkat,
+      // pulihkan draf aman dari metadata akun yang dibuat saat sign-up.
       const raw = localStorage.getItem(TALENT_DRAFT_KEY);
-      if (!raw) return;
-      const draft = JSON.parse(raw) as Record<string, unknown>;
+      const metadataDraft = currentSessionUser.user_metadata?.talent_registration_draft;
+      const draft = (raw ? JSON.parse(raw) : metadataDraft) as Record<string, unknown> | null;
+      if (!draft || typeof draft !== 'object') return;
       const draftEmail = typeof draft.email === 'string' ? draft.email.trim().toLowerCase() : '';
       const accountEmail = (currentSessionUser.email || '').trim().toLowerCase();
       if (!draftEmail || !accountEmail || draftEmail !== accountEmail) {
@@ -200,7 +203,47 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     e.preventDefault();
     setSubmitError(null);
 
-    // 1. Validation
+    // Pengunjung membuat satu akun terlebih dahulu. Data profil dan identitas
+    // baru diminta setelah email terverifikasi dan pengguna login.
+    if (!currentSessionUser) {
+      if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
+        setSubmitError('Lengkapi nama, email, dan nomor WhatsApp untuk membuat akun.');
+        return;
+      }
+      if (!formData.password || formData.password.length < 8) {
+        setSubmitError('Kata sandi wajib diisi minimal 8 karakter untuk keamanan akun Anda.');
+        return;
+      }
+      setIsSubmitting(true);
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: formData.email.trim(),
+          password: formData.password,
+          options: { data: {
+            full_name: formData.fullName.trim(),
+            phone_number: formData.phone.trim(),
+            user_role: 'talent',
+            talent_registration_draft: {
+              fullName: formData.fullName.trim(),
+              email: formData.email.trim().toLowerCase(),
+              phone: formData.phone.trim(),
+              referralCode: formData.referralCode.trim().toUpperCase(),
+            },
+          } },
+        });
+        if (error) throw new Error(`Pendaftaran akun gagal: ${error.message}`);
+        if (!data.user) throw new Error('Gagal membuat akun. Silakan coba kembali.');
+        if (!data.session) setSuccessInfo({ talentId: data.user.id, emailNeedsConfirmation: true, email: formData.email.trim() });
+        // Jika konfirmasi email nonaktif, AuthContext memuat sesi dan tahap profil tampil.
+      } catch (err: any) {
+        setSubmitError(err?.message || 'Terjadi kesalahan saat membuat akun.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    // Validasi profil hanya setelah pengguna login.
     if (!formData.agreeAge18 || !formData.agreeTerms) {
       setSubmitError('Harap setujui pernyataan usia minimal 18 tahun dan kepatuhan norma komunitas YUKU.');
       return;
@@ -231,7 +274,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     }
 
     // Check age on client
+    if (!formData.dateOfBirth) {
+      setSubmitError('Masukkan tanggal lahir sesuai KTP untuk verifikasi usia minimal 18 tahun.');
+      return;
+    }
     const birthDate = new Date(formData.dateOfBirth);
+    if (Number.isNaN(birthDate.getTime())) {
+      setSubmitError('Format tanggal lahir tidak valid. Silakan pilih tanggal lahir kembali.');
+      return;
+    }
     const today = new Date();
     let ageCalc = today.getFullYear() - birthDate.getFullYear();
     const m = today.getMonth() - birthDate.getMonth();
@@ -256,6 +307,17 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           return;
         }
 
+        // Simpan hanya data awal non-rahasia agar dapat dipulihkan lintas perangkat.
+        // Kata sandi, tanggal lahir, NIK, berkas KTP, dan persetujuan tidak disimpan di metadata.
+        const {
+          password: _password,
+          ktpNumber: _ktpNumber,
+          dateOfBirth: _dateOfBirth,
+          agreeTerms: _agreeTerms,
+          agreeAge18: _agreeAge18,
+          ...safeTalentDraft
+        } = formData;
+
         const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: formData.email.trim(),
           password: formData.password,
@@ -263,7 +325,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             data: {
               full_name: formData.fullName.trim(),
               phone_number: formData.phone.trim(),
-              user_role: 'talent', // The Auth trigger creates a Customer; become_talent() runs after email confirmation/session
+              user_role: 'talent', // Niat onboarding saja; role database tetap Customer sampai RPC.
+              talent_registration_draft: safeTalentDraft,
             },
           },
         });
@@ -627,8 +690,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           required
                           placeholder="Contoh: Sarah Dian Pratami"
                           value={formData.fullName}
+                          disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -664,8 +728,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           required
                           placeholder="08123456789"
                           value={formData.phone}
+                          disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -711,32 +776,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     )}
                   </div>
 
-                  {!currentSessionUser && (
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">
-                        Kota Domisili Utama *
-                      </label>
-                      <div className="relative">
-                        <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          list="indonesia-cities-list"
-                          required
-                          placeholder="Contoh: Jakarta Selatan, Bandung, Surabaya"
-                          value={formData.city}
-                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                        />
-                      </div>
-                    </div>
-                  )}
-
                   <datalist id="indonesia-cities-list">
                     {INDONESIA_CITIES.map((city) => (
                       <option key={city} value={city} />
                     ))}
                   </datalist>
 
+                  {currentSessionUser && (
+                    <>
                   {/* Gender, Tanggal Lahir (KTP 18+), Hourly Rate */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -967,6 +1014,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </label>
                   </div>
 
+                    </>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -975,12 +1025,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Mendaftarkan Profil ke Supabase...</span>
+                        <span>{currentSessionUser ? 'Mengirim Pendaftaran Talent...' : 'Membuat Akun YUKU...'}</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Kirim Pendaftaran Talent Nyata</span>
+                        <span>{currentSessionUser ? 'Kirim Pendaftaran Talent' : 'Buat Akun & Lanjutkan'}</span>
                       </>
                     )}
                   </button>
@@ -1014,7 +1064,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Konfirmasi Email Anda</span>
                       </div>
                       <p className="text-[11px] text-amber-800 leading-relaxed">
-                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Isian formulir Anda sudah tersimpan di perangkat ini; Anda hanya perlu memasukkan kembali kata sandi, nomor KTP, dan foto KTP.
+                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, login dengan akun yang sama. Nama, email, dan WhatsApp tidak perlu diisi ulang. Anda akan melanjutkan ke data profil, tanggal lahir, persetujuan, foto profil, dan dokumen KTP.
                       </p>
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>

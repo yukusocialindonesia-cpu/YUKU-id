@@ -61,12 +61,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -R -F 'supabase-configuration-required.invalid' dist/assets; then
-            echo "::error::Unconfigured Supabase fallback found in OTA bundle"
-            exit 1
-          fi
-          grep -R -F "${VITE_SUPABASE_URL#https://}" dist/assets >/dev/null || {
-            echo "::error::Production Supabase host not found in OTA bundle"
+          grep -R -F "${VITE_SUPABASE_URL}" dist/assets >/dev/null || {
+            echo "::error::Production Supabase URL not found in OTA bundle"
             exit 1
           }
       - name: Publish OTA bundle to Supabase

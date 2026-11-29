@@ -7,7 +7,7 @@ interface EcosystemSectionProps {
 }
 
 export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityClick, onMerchantClick }) => (
-  <section className="relative overflow-hidden bg-gradient-to-br from-[#260D3D] via-[#3D1174] to-[#53169D] py-5 text-white sm:py-10">
+  <section className="relative mx-3 my-3 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#3D1174] to-[#53169D] py-5 text-white shadow-[0_12px_32px_rgba(38,13,61,0.14)] sm:my-6 sm:rounded-[32px] sm:py-10">
     <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-fuchsia-600/20 blur-3xl" />
     <div className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
     <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">

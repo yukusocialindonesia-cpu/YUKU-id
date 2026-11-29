@@ -222,7 +222,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
             </button>

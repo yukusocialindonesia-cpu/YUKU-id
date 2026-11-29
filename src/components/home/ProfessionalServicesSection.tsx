@@ -60,8 +60,6 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
     return () => { active = false; };
   }, []);
 
-  if (!loaded || categories.length === 0) return null;
-
   return (
     <section className="bg-transparent py-5 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
@@ -74,6 +72,19 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
           <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[10px] font-extrabold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
         </div>
 
+        {!loaded ? (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Memuat kategori jasa profesional">
+            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#6C1DC9]/10 bg-white/80 sm:h-[124px]" />)}
+          </div>
+        ) : categories.length === 0 ? (
+          <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#6C1DC9]/15 bg-gradient-to-r from-white to-[#F1E8FF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#6C1DC9]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-md shadow-[#6C1DC9]/20"><BriefcaseBusiness className="h-5 w-5" /></span>
+              <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3D1174]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Temukan tenaga ahli dan penyedia jasa sesuai kebutuhanmu.</span></span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[#6C1DC9] transition-transform group-hover:translate-x-1" />
+          </button>
+        ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {categories.map((category) => {
             const Icon = iconMap[category.icon_name] || BriefcaseBusiness;
@@ -115,6 +126,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );

@@ -250,9 +250,9 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                           } else if (valid.length !== incoming.length) {
                             setNotice('Format atau ukuran file tidak sesuai. Foto maks. 10 MB, video maks. 50 MB.');
                           } else {
-                            setSelectedMedia((current) => [...current, ...valid].map((file) => ({
-                              file, preview: URL.createObjectURL(file), type: isVideo(file) ? 'video' : 'image',
-                            })));
+                            setSelectedMedia((current) => [...current, ...valid.map((file) => ({
+                              file, preview: URL.createObjectURL(file), type: isVideo(file) ? 'video' as const : 'image' as const,
+                            }))]);
                             setNotice('');
                           }
                           event.target.value = '';

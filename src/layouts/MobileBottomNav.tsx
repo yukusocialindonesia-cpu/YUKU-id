@@ -114,9 +114,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
-                {active && (
-                  
-                )}
               </button>
             </li>
           );

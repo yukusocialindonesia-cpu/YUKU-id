@@ -4,7 +4,7 @@ import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { CheckCircle2, Download, RefreshCw, X } from 'lucide-react';
 
 type Notice = {
-  kind: 'downloading' | 'ready' | 'failed';
+  kind: 'downloading' | 'ready' | 'failed' | 'native';
   version?: string;
 };
 

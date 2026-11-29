@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { AuthProvider } from './contexts/AuthContext';
+import { NativeUpdateNotice } from './components/NativeUpdateNotice';
 import './index.css';
 
 // Register the service worker on HTTPS so supported browsers can receive Web Push.
@@ -40,6 +41,7 @@ createRoot(rootElement).render(
     <NativeUpdateReady />
     <AuthProvider>
       <App />
+      <NativeUpdateNotice />
     </AuthProvider>
   </>,
 );

@@ -114,11 +114,11 @@ const normalizeAccessSnapshot = (value: unknown): AccountAccessSnapshot | null =
   };
 };
 
-const multiProfileSnapshotEnabled = import.meta.env.VITE_ENABLE_MULTI_PROFILE_ACCESS === 'true';
+const multiProfileSnapshotEnabled = import.meta.env.VITE_ENABLE_MULTI_PROFILE_ACCESS !== 'false';
 
 async function fetchAccessSnapshot(): Promise<AccountAccessSnapshot | null> {
-  // Production currently lacks the complete Provider/Merchant migration stack.
-  // Keep the legacy role flow stable and avoid repeated 404s until the RPC migration is approved.
+  // The Production Provider/Merchant schema and account snapshot RPC are now deployed.
+  // Legacy role navigation remains the fallback if a preview environment has not been migrated.
   if (!multiProfileSnapshotEnabled) return null;
   try {
     const { data, error } = await supabase.rpc('get_my_account_access_snapshot');

@@ -98,8 +98,8 @@ export const HeroSlidesAdminPanel: React.FC = () => {
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!desktopFile) {
-      setError('Pilih gambar slide (desktop) terlebih dahulu.');
+    if (!desktopFile && !mobileFile) {
+      setError('Pilih minimal satu gambar: desktop atau mobile.');
       return;
     }
     const trimmedLink = link.trim();
@@ -112,14 +112,16 @@ export const HeroSlidesAdminPanel: React.FC = () => {
       let mobile: Awaited<ReturnType<typeof uploadTo>> | null = null;
       try {
         const { data: auth } = await supabase.auth.getUser();
-        desktop = await uploadTo('desktop', desktopFile);
+        desktop = desktopFile ? await uploadTo('desktop', desktopFile) : null;
         mobile = mobileFile ? await uploadTo('mobile', mobileFile) : null;
+        const primaryImage = desktop || mobile;
+        if (!primaryImage) throw new Error('Pilih minimal satu gambar banner.');
         // Place every newly published banner at the top so it is visible immediately, including when auto-rotation is reduced/disabled.
         const nextOrder = slides.length ? Math.min(...slides.map((s) => s.sort_order)) - 1 : 0;
         const { error: insErr } = await supabase.from('hero_slides').insert({
           title: title.trim() || 'Slide YUKU',
-          image_url: desktop.url,
-          storage_path: desktop.path,
+          image_url: primaryImage.url,
+          storage_path: primaryImage.path,
           mobile_image_url: mobile?.url ?? null,
           mobile_storage_path: mobile?.path ?? null,
           link_url: trimmedLink || null,
@@ -194,13 +196,13 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             <ImagePlus className="w-4 h-4 text-purple-700" /> Upload Banner Beranda
           </h3>
           <p className="text-xs text-slate-500">
-            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. Unggah gambar desktop dan mobile secara terpisah agar hasilnya pas di tiap perangkat. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
+            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. Unggah gambar desktop dan/atau mobile. Minimal pilih satu gambar; jika hanya mengunggah mobile, gambar itu juga dipakai sebagai cadangan desktop. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
           </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda desktop (wajib) — 1920×800 px (rasio 12:5)
+            Gambar Beranda desktop (opsional) — 1920×800 px (rasio 12:5)
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -260,7 +262,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
 
         <button
           type="submit"
-          disabled={busy || !desktopFile}
+          disabled={busy || (!desktopFile && !mobileFile)}
           className="inline-flex items-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} Terbitkan Slide

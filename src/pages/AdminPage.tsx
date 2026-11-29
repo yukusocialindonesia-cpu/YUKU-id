@@ -2741,7 +2741,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       id: selectedKtpItem.id,
                       ktp_storage_path: null,
                       evidencePath: selectedKtpItem.selfie_storage_path,
-                      evidenceLabel: 'Selfie dengan KTP',
+                      evidenceLabel: 'Foto Selfie',
                       full_legal_name: selectedKtpItem.full_legal_name,
                       display_name: selectedKtpItem.display_name,
                     })}
@@ -2800,13 +2800,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <div className="w-full max-w-3xl max-h-[92vh] bg-white rounded-2xl overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between gap-3 p-3 sm:p-4 border-b border-slate-200">
               <div className="min-w-0">
-                <h3 className="font-black text-sm text-slate-900">Foto e-KTP Pengguna</h3>
+                <h3 className="font-black text-sm text-slate-900">Dokumen Identitas Pengguna</h3>
                 <p className="text-xs text-slate-500 truncate">{selectedCustomerKtpImage.name}</p>
               </div>
               <button type="button" onClick={() => setSelectedCustomerKtpImage(null)} className="min-h-11 shrink-0 px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
             </div>
             <div className="p-2 sm:p-4 overflow-auto flex items-center justify-center bg-slate-100">
-              <img src={selectedCustomerKtpImage.url} alt={`Foto e-KTP ${selectedCustomerKtpImage.name}`} className="max-w-full max-h-[76vh] object-contain rounded-lg" />
+              <img src={selectedCustomerKtpImage.url} alt={`Dokumen identitas ${selectedCustomerKtpImage.name}`} className="max-w-full max-h-[76vh] object-contain rounded-lg" />
             </div>
             <p className="px-3 py-2 text-[10px] text-slate-500 text-center">Dokumen rahasia. Tautan foto hanya berlaku sementara dan hanya dapat dibuat oleh Admin berwenang.</p>
           </div>

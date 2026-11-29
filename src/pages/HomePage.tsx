@@ -203,7 +203,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_16px_34px_rgba(61,17,116,0.24)] ring-1 ring-white/15">
+        <div className="relative isolate overflow-hidden rounded-[30px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-4 text-white shadow-[0_20px_46px_rgba(61,17,116,0.30)] ring-1 ring-white/20">
           <MobileHeroBanner onNavigate={onNavigate} />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
@@ -219,23 +219,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative z-10 mt-4">
+          <div className="relative z-10 mt-5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
+            <h1 className="mt-3 max-w-[300px] text-[27px] font-extrabold leading-[1.08] tracking-[-0.05em] drop-shadow-sm">Cari teman untuk setiap momen.</h1>
+            <p className="mt-2 max-w-[290px] text-[12px] leading-relaxed text-white/85">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-5 text-[11px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.24)] transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3.5 flex flex-col gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[60px] w-full items-center gap-3 rounded-[18px] border border-white/70 bg-white px-3.5 text-left text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.18)] transition active:scale-[0.98]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9]"><Users className="h-5 w-5" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-[12px] font-black leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[10px] text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
+          <div className="relative z-10 mt-5 flex flex-col gap-2.5">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[72px] w-full items-center gap-3.5 rounded-[22px] border border-white/80 bg-white px-4 text-left text-[#53169D] shadow-[0_12px_28px_rgba(24,8,48,0.24)] transition active:scale-[0.98]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#F0E5FF] to-[#E2D0FF] text-[#6C1DC9] shadow-inner"><Users className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1"><span className="block text-[14px] font-black leading-tight tracking-[-0.02em]">Teman Aktivitas</span><span className="mt-1 block text-[11px] leading-snug text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
               <span aria-hidden="true" className="text-xl font-semibold text-[#6C1DC9]">›</span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[38px] w-full items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3.5 text-white/90 backdrop-blur-sm transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[40px] w-full items-center justify-center gap-2 self-start rounded-full border border-white/25 bg-white/10 px-3.5 text-white/90 backdrop-blur-sm transition active:scale-[0.98]">
               <BriefcaseBusiness className="h-3.5 w-3.5" /><span className="text-[10px] font-semibold">Butuh jasa profesional?</span><span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
             </button>
           </div>

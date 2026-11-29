@@ -20,7 +20,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         </div>
 
         {/* Content */}
-        <div className="space-y-8 rounded-[2rem] border border-white/80 bg-white/80 p-6 text-xs leading-relaxed text-slate-700 shadow-[0_28px_75px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10 sm:text-sm">
+        <div className="space-y-8 rounded-[2rem] border border-white/80 bg-white/80 p-6 text-sm leading-relaxed text-slate-700 shadow-[0_28px_75px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10 sm:text-sm">
           <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-[#F6F1FF]/50 p-4 transition hover:border-violet-200 sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               1. Komitmen Privasi YUKU
@@ -55,7 +55,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               3. Penggunaan & Pembatasan Informasi
             </h2>
             <p>
-              Data pribadi dirancang semata-mata untuk memfasilitasi operasional layanan marketplace, pencocokan jadwal aktivitas sosial, pemrosesan transaksi yang aman, dan pencegahan tindakan kriminal atau pelanggaran etika.
+              Data pribadi digunakan untuk pembuatan dan pengelolaan akun, verifikasi identitas, penyediaan fitur marketplace, pengelolaan booking dan transaksi, dukungan pengguna, serta pencegahan penyalahgunaan sesuai kebutuhan layanan.
             </p>
             <p>
               <strong>YUKU tidak pernah menjual, menyewakan, atau memperdagangkan data pribadi pengguna kepada pihak ketiga untuk kepentingan periklanan.</strong>
@@ -67,7 +67,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               4. Komitmen Pengamanan Data
             </h2>
             <p>
-              YUKU menerapkan standar perlindungan data dan pembatasan akses sesuai UU Perlindungan Data Pribadi (UU PDP) Indonesia. Dokumen e-KTP dan swafoto disimpan di penyimpanan privat terisolasi dan hanya dapat ditinjau oleh tim admin yang berwenang untuk keperluan verifikasi.
+              YUKU menerapkan pembatasan akses pada dokumen identitas melalui penyimpanan privat dan kebijakan akses yang berlaku. Dokumen hanya dapat ditinjau oleh pihak yang memiliki kewenangan untuk proses verifikasi. Pengguna tetap disarankan tidak membagikan dokumen identitas melalui kanal publik.
             </p>
           </section>
 

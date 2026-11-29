@@ -62,6 +62,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const maxDobString = maxDobDate.toISOString().split('T')[0];
 
   const [ktpFile, setKtpFile] = useState<File | null>(null);
+  const [selfieFile, setSelfieFile] = useState<File | null>(null);
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
 
@@ -299,6 +300,29 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     try {
       let activeUserId = currentSessionUser?.id;
 
+      const { data: existingIdentityForValidation, error: existingIdentityValidationError } = await supabase
+        .from('user_identities')
+        .select('ktp_number,ktp_storage_path')
+        .eq('id', activeUserId)
+        .maybeSingle();
+      if (existingIdentityValidationError) {
+        throw new Error(`Gagal memeriksa dokumen identitas: ${existingIdentityValidationError.message}`);
+      }
+      const hasExistingKtpNumber = typeof existingIdentityForValidation?.ktp_number === 'string' && existingIdentityForValidation.ktp_number.length === 16;
+      const hasExistingKtpFile = typeof existingIdentityForValidation?.ktp_storage_path === 'string' && existingIdentityForValidation.ktp_storage_path.trim().length > 0;
+      if (!hasExistingKtpNumber && !/^\\d{16}$/.test(formData.ktpNumber.trim())) {
+        throw new Error('Masukkan NIK e-KTP yang valid (16 digit).');
+      }
+      if (!hasExistingKtpFile && !ktpFile) {
+        throw new Error('Unggah foto e-KTP untuk verifikasi identitas.');
+      }
+      if (!selfieFile) {
+        throw new Error('Unggah foto selfie sambil memegang e-KTP untuk verifikasi identitas.');
+      }
+      if (selfieFile.size > 10 * 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp'].includes(selfieFile.type)) {
+        throw new Error('Foto selfie harus JPG, PNG, atau WebP dengan ukuran maksimal 10 MB.');
+      }
+
       // 2. If not logged in, execute real signUp
       if (!activeUserId) {
         if (!formData.password || formData.password.length < 8) {
@@ -462,7 +486,17 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         uploadedKtpPath = storagePath;
       }
 
-      // 6. Save public.user_identities (select first: update without id if exists, insert with id if new; trigger manages ktp_verification_status)
+      // 5b. Upload selfie holding the KTP to the same private identity bucket.
+      const selfieExt = selfieFile.name.split('.').pop() || 'jpg';
+      const selfiePath = `${activeUserId}/selfie_${Date.now()}.${selfieExt}`;
+      const { data: selfieUpload, error: selfieUploadError } = await supabase.storage
+        .from('ktp-documents')
+        .upload(selfiePath, selfieFile, { upsert: false });
+      if (selfieUploadError || !selfieUpload) {
+        throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
+      }
+
+      // 6. Save public.user_identities (trigger moves complete evidence to pending_review).
       const { data: existingIdentity, error: identityLookupError } = await supabase
         .from('user_identities')
         .select('id')
@@ -485,6 +519,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       if (uploadedKtpPath) {
         identityFields.ktp_storage_path = uploadedKtpPath;
       }
+      identityFields.selfie_storage_path = selfiePath;
 
       const { error: identityError } = existingIdentity
         ? await supabase.from('user_identities').update(identityFields).eq('id', activeUserId)
@@ -840,8 +875,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   </div>
 
-                  {/* NIK e-KTP & Unggah Berkas KTP */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
+                  {/* NIK e-KTP, foto KTP, dan selfie verifikasi */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor Induk Kependudukan (NIK e-KTP)
@@ -872,6 +907,17 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       <span className="text-[10px] text-slate-400 mt-1 block">
                         *Tersimpan di bucket storage privat terisolasi (hanya diverifikasi oleh Admin YUKU).
                       </span>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Foto Selfie Memegang e-KTP *</label>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                        onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F6F1FF] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
+                      />
+                      <span className="text-[10px] text-slate-400 mt-1 block">*Foto privat, hanya untuk pencocokan identitas oleh Admin YUKU. Maksimal 10 MB.</span>
                     </div>
                   </div>
 

@@ -190,7 +190,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]"
+      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[#F6F1FF] text-[#6C1DC9]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -203,10 +203,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_16px_34px_rgba(61,17,116,0.24)] ring-1 ring-white/15">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-[#3D1174] p-3.5 text-white">
           <MobileHeroBanner onNavigate={onNavigate} />
-          <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
@@ -230,7 +228,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </button>
           </div>
           <div className="relative z-10 mt-3.5 flex flex-col gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[60px] w-full items-center gap-3 rounded-[18px] border border-white/70 bg-white px-3.5 text-left text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.18)] transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[60px] w-full items-center gap-3 rounded-[18px] bg-white px-3.5 text-left text-[#53169D] transition active:scale-[0.98]">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9]"><Users className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1"><span className="block text-[12px] font-black leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[10px] text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
               <span aria-hidden="true" className="text-xl font-semibold text-[#6C1DC9]">›</span>
@@ -255,7 +253,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-white">
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
@@ -269,12 +267,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
       <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
-      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-white">
+      <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />
       </motion.div>
 
-      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section bg-[#F6F1FF]">
+      <motion.div key={`promos-${refreshKey}`} {...reveal(0.16)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}

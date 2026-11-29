@@ -112,11 +112,11 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/icon-192.png');
+  background-image: none;
   background-repeat: no-repeat;
   background-position: right 8% center;
   background-size: clamp(220px, 34vw, 420px);
-  opacity: 0.025;
+  opacity: 0;
 }
 
 :where(#root) > * {
@@ -140,7 +140,7 @@ body {
 
 .yuku-home-feed {
   color: var(--yuku-primary-dark);
-  background: var(--yuku-background);
+  background: #F6F1FF;
 }
 
 .yuku-home-feed button:focus-visible,
@@ -153,7 +153,7 @@ body {
   #root::before {
     background-position: right 8px center;
     background-size: 230px;
-    opacity: 0.025;
+    opacity: 0;
   }
 
   .yuku-home-feed {

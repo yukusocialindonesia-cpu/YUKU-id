@@ -140,7 +140,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(167,123,255,0.38),transparent_42%),linear-gradient(145deg,#21102F_0%,#3D1174_48%,#53169D_100%)] px-5 pb-5 pt-4 text-white shadow-[0_18px_38px_rgba(38,13,61,0.18)]">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
-          <div className="relative z-10 flex items-center justify-between"><div className="flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[15px] font-black tracking-tight text-white">Y</span><span className="text-[12px] font-extrabold tracking-[0.22em] text-white">YUKU<span className="ml-1 text-[8px] font-semibold tracking-[0.18em] text-[#E9D8A6]">SOCIAL</span></span></div>
+          <div className="relative z-10 flex items-center justify-end">
             <button type="button" onClick={() => setShowQuickSearch((open) => !open)} aria-label="Buka pencarian YUKU" aria-expanded={showQuickSearch} className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-3 text-white/95 backdrop-blur-md transition active:scale-95">
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>

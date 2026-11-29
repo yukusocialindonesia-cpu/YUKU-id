@@ -200,7 +200,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} />
       </motion.div>
 
-      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
       <motion.div key={`featured-${refreshKey}`} {...reveal(0.10)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection

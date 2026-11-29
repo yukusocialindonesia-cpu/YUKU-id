@@ -21,22 +21,58 @@ interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
+const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
+
+function readMobileHeroSlidesCache(): HeroSlideRow[] {
+  try {
+    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
+  try {
+    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
+    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
+  } catch {
+    // Cache is optional; banner rendering must continue if storage is unavailable.
+  }
+}
+
 const MobileHeroBanner: React.FC = () => {
-  const [slides, setSlides] = useState<HeroSlideRow[]>([]);
+  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
   const [active, setActive] = useState(0);
-  useEffect(() => {
-    let mounted = true;
-    fetchHeroSlidesFromSupabase().then((rows) => { if (mounted) { setSlides(rows); setActive(0); } }).catch((error) => console.warn('YUKU: banner mobile gagal dimuat.', error));
-    return () => { mounted = false; };
+  const reduceMotion = useReducedMotion();
+  const loadSlides = useCallback(async () => {
+    try {
+      const rows = await fetchHeroSlidesFromSupabase();
+      setSlides(rows);
+      setActive(0);
+      writeMobileHeroSlidesCache(rows);
+    } catch (error) {
+      console.warn('YUKU: banner mobile gagal dimuat; memakai cache.', error);
+    }
   }, []);
+
   useEffect(() => {
-    if (slides.length <= 1) return;
+    void loadSlides();
+    window.addEventListener('online', loadSlides);
+    return () => window.removeEventListener('online', loadSlides);
+  }, [loadSlides]);
+
+  useEffect(() => {
+    if (slides.length <= 1 || reduceMotion) return;
     const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, reduceMotion]);
+
   if (slides.length === 0) return null;
   return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" />)}
+    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
     <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
   </div>;
 };

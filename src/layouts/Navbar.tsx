@@ -151,13 +151,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
           {/* Zone 3: Shared notification + responsive account actions */}
           <div className="flex items-center gap-2 xl:gap-3 shrink-0">
-            {currentUser ? (
+            {currentUser && (
               <NotificationBell
                 userId={currentUser.id}
                 userRole={userRole}
                 onNavigate={handleLinkClick}
               />
-)
+            )}
             <div className="hidden xl:flex items-center gap-3">
             {currentUser ? (
               <div className="flex items-center gap-2.5">

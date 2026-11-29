@@ -234,7 +234,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     }
 
     // Check age on client
+    if (!formData.dateOfBirth) {
+      setSubmitError('Masukkan tanggal lahir sesuai KTP untuk verifikasi usia minimal 18 tahun.');
+      return;
+    }
     const birthDate = new Date(formData.dateOfBirth);
+    if (Number.isNaN(birthDate.getTime())) {
+      setSubmitError('Format tanggal lahir tidak valid. Silakan pilih tanggal lahir kembali.');
+      return;
+    }
     const today = new Date();
     let ageCalc = today.getFullYear() - birthDate.getFullYear();
     const m = today.getMonth() - birthDate.getMonth();

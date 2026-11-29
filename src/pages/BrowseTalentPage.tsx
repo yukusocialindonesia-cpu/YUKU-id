@@ -417,10 +417,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <span className="text-[10px] font-semibold text-purple-100/90">Online & Offline</span>
             </div>
             <h1 className="text-[22px] font-black leading-tight tracking-tight sm:text-4xl">
-              {selectedMode === 'offline' ? 'Cari Teman Offline' : selectedMode === 'online' ? 'Cari Teman Online' : 'Cari Teman'}
+              Temukan Teman Aktivitasmu
             </h1>
             <p className="mt-1.5 max-w-xl text-[11px] leading-relaxed text-purple-100 sm:mt-2 sm:text-sm">
-              Temukan Companion untuk menemani aktivitas online maupun offline.
+              Pilih teman yang cocok untuk menemani aktivitas dan menciptakan momen seru bersama.
             </p>
             <nav aria-label="Pilih katalog YUKU" className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-black/10 p-1">
               <button

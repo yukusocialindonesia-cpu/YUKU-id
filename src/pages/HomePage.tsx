@@ -37,7 +37,7 @@ const MobileHeroBanner: React.FC = () => {
   if (slides.length === 0) return null;
   return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
     {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" />)}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/90 via-[#1B004D]/75 to-[#1B004D]/55" />
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
   </div>;
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {

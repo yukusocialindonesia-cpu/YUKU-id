@@ -194,7 +194,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <MobileHeroBanner />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
-          <div className="relative flex items-center justify-between gap-3">
+          <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
               <div className="min-w-0">
@@ -206,7 +206,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative mt-4">
+          <div className="relative z-10 mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>

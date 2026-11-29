@@ -79,6 +79,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [credentialFile, setCredentialFile] = useState<File | null>(null);
   const [supportingFile, setSupportingFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
+  const [providerSchemaReady, setProviderSchemaReady] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -162,8 +163,12 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     } else {
       setProfileName((user.user_metadata?.full_name || user.user_metadata?.name || '').toString());
     }
+    const providerSchemaMissing = professionalProfileError?.code === 'PGRST205'
+      || (professionalProfileError?.message || '').includes('professional_provider_profiles');
+    setProviderSchemaReady(!providerSchemaMissing);
     if (categoryError) setError('Daftar jenis jasa belum dapat dimuat. Coba muat ulang halaman atau hubungi admin YUKU.');
-    else if (professionalProfileError) setError('Profil profesional belum dapat dimuat. Periksa migrasi profil profesional lalu muat ulang halaman.');
+    else if (providerSchemaMissing) setError('Fondasi database penyedia profesional belum diaktifkan di Production. Pengajuan baru ditahan sementara agar tidak gagal saat menyimpan profil atau mengunggah dokumen.');
+    else if (professionalProfileError) setError('Profil profesional belum dapat dimuat. Periksa akses profil profesional lalu muat ulang halaman.');
     else if (applicationError) setError('Riwayat pengajuan belum dapat dimuat.');
     else if (historyError) setError('Riwayat perubahan status belum dapat dimuat. Coba muat ulang halaman.');
     setLoading(false);
@@ -329,6 +334,17 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setSubmitting(false);
     }
   };
+
+  if (user && !loading && !providerSchemaReady) return (
+    <main className="min-h-[70vh] bg-[#F6F1FF] px-3 py-7 sm:px-4 sm:py-10">
+      <section className="mx-auto max-w-lg rounded-3xl border border-amber-200 bg-white p-5 text-center shadow-sm sm:p-6">
+        <AlertCircle className="mx-auto h-9 w-9 text-amber-600"/>
+        <h1 className="mt-3 text-lg font-extrabold text-slate-900">Pendaftaran segera dibuka</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">Fondasi database penyedia Jasa Profesional belum aktif di Production. Untuk melindungi data profil dan dokumenmu, pengajuan sementara belum dapat dikirim.</p>
+        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#6C1DC9] px-5 py-3 text-xs font-bold text-white">Kembali ke Jasa Profesional</button>
+      </section>
+    </main>
+  );
 
   if (!user) return (
     <main className="min-h-[70vh] bg-[#F6F1FF] px-3 py-7 sm:px-4 sm:py-10">

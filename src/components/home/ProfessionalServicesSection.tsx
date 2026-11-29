@@ -63,7 +63,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   if (!loaded || categories.length === 0) return null;
 
   return (
-    <section className="bg-transparent py-5 sm:py-10">
+    <section className="border-y border-[#6C1DC9]/[0.06] bg-white py-5 sm:border-0 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4 sm:items-end sm:gap-3">
           <div>

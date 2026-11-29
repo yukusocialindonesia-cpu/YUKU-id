@@ -47,7 +47,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
 interface BrowseTalentPageProps {
   initialActivity?: string;
   initialCity?: string;
-  initialMode?: string;
+  initialMode?: string;\n  initialSearch?: string;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -74,7 +74,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const activeSearchQueryRef = useRef(searchQuery);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
+import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw, UsersRound, CalendarDays } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -162,14 +162,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-4 grid grid-cols-2 gap-2.5">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] items-center gap-2.5 rounded-[17px] border border-white/15 bg-white/[0.09] px-3 text-left backdrop-blur-md transition active:scale-[0.98]">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#E9D8A6] text-[#3D1174]"><Users className="h-[17px] w-[17px]" /></span>
-              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
+          <div className="relative z-10 mt-4 grid grid-cols-4 gap-1.5">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+              <Users className="h-[18px] w-[18px] text-[#E9D8A6]" />
+              <span className="text-[9px] font-extrabold leading-tight">Teman</span>
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><BriefcaseBusiness className="h-[17px] w-[17px]" /></span>
-              <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Jasa Profesional</span><span className="mt-1 block text-[9px] text-white/65">Temukan ahlinya</span></span>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+              <BriefcaseBusiness className="h-[18px] w-[18px] text-white" />
+              <span className="text-[9px] font-extrabold leading-tight">Jasa Ahli</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('/komunitas')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+              <UsersRound className="h-[18px] w-[18px] text-white" />
+              <span className="text-[9px] font-extrabold leading-tight">Komunitas</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('/aktivitas')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+              <CalendarDays className="h-[18px] w-[18px] text-[#E9D8A6]" />
+              <span className="text-[9px] font-extrabold leading-tight">Aktivitas</span>
             </button>
           </div>
         </div>

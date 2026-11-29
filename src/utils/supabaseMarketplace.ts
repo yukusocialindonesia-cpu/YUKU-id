@@ -145,13 +145,27 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     .select(
       'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
-    .order(
-      filters.sortBy === 'newest' ? 'created_at' : filters.sortBy === 'rating' ? 'rating_average' : 'review_count',
-      { ascending: false, nullsFirst: false }
-    )
-    .order(filters.sortBy === 'popular' ? 'rating_average' : 'review_count', { ascending: false, nullsFirst: false })
-    .order('is_approved', { ascending: false })
-    .order('id', { ascending: true });
+    .order('is_approved', { ascending: false });
+
+  if (filters.sortBy === 'newest') {
+    query = query
+      .order('created_at', { ascending: false, nullsFirst: false })
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('rating_average', { ascending: false, nullsFirst: false });
+  } else if (filters.sortBy === 'rating') {
+    query = query
+      .order('rating_average', { ascending: false, nullsFirst: false })
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('completed_hours', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false, nullsFirst: false });
+  } else {
+    query = query
+      .order('review_count', { ascending: false, nullsFirst: false })
+      .order('rating_average', { ascending: false, nullsFirst: false })
+      .order('completed_hours', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false, nullsFirst: false });
+  }
+  query = query.order('id', { ascending: true });
 
   if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);

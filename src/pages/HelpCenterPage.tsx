@@ -17,6 +17,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
     const subject = encodeURIComponent(`[YUKU] ${ticketData.category}`);
     const body = encodeURIComponent(`Nama: ${ticketData.name}\nEmail: ${ticketData.email}\nKategori: ${ticketData.category}\n\nPesan:\n${ticketData.message}`);
     window.location.href = `mailto:yukufriends@gmail.com?subject=${subject}&body=${body}`;
@@ -64,7 +65,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm mb-1">Tiket Bantuan Online</h3>
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Bantuan melalui Email</h3>
               <p className="text-xs text-slate-600 mb-3">
                 Kirim pesan melalui email resmi YUKU. Formulir di bawah akan membuka aplikasi email pada perangkat Anda.
               </p>
@@ -216,16 +217,16 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h3 className="font-bold text-slate-900 text-base">
-                    Pesan Bantuan Berhasil Terkirim
+                    Draf Email Bantuan Disiapkan
                   </h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Terima kasih telah menghubungi Tim Dukungan YUKU. Aplikasi email Anda akan terbuka dengan pesan yang sudah disiapkan. Periksa kembali isinya, lalu kirim email tersebut.
+                    Terima kasih telah menghubungi Tim Dukungan YUKU. Aplikasi email Anda akan terbuka dengan pesan yang sudah disiapkan. Pesan belum terkirim sampai Anda menekan tombol Kirim di aplikasi email.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
                     className="rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
                   >
-                    Kirim Pesan Lain
+                    Kembali ke Formulir
                   </button>
                 </div>
               )}

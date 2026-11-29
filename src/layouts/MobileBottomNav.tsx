@@ -58,7 +58,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     { label: 'Jelajah', route: '/talent', icon: <Search className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/talent') },
     { label: 'Komunitas', route: '/komunitas', icon: <Users className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/komunitas') },
     {
-      label: role === 'admin' ? 'Admin' : customerAvailable ? 'Pesanan' : talentWorkspaceAvailable ? 'Dashboard' : 'Menu',
+      label: 'Menu',
       route: ordersRoute,
       icon: <Bookmark className={icon} strokeWidth={2.1} />,
       onPress: () => {
@@ -86,7 +86,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   }
 
   return (
-    <nav aria-label="Menu utama HP" className={navShell}>
+    <nav aria-label="Navigasi utama YUKU" className={navShell}>
       <ul className="grid grid-cols-5 gap-0.5 sm:gap-1">
         {items.map((item) => {
           const active =

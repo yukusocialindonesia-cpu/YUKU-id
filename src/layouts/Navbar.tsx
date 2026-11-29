@@ -510,7 +510,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </>
             )}
 
-            {navLinks.map((link) => (
+            {navLinks.filter((link) => !['/', '/talent', '/komunitas'].includes(link.href)).map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleLinkClick(link.href)}

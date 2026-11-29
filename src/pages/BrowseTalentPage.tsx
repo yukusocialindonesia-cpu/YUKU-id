@@ -408,7 +408,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     <div className="min-h-screen bg-white pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
-        <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">
+        <section className="relative mb-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white sm:mb-4 sm:rounded-2xl sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="min-w-0">
               <h1 className="text-[18px] font-extrabold leading-tight tracking-tight sm:text-3xl">
@@ -432,8 +432,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               const safeLink = promotion.link_url?.trim() || '';
               const canNavigate = /^(https?:\/\/|\/(?!\/)|#)/i.test(safeLink);
               return (
-                <div className="relative w-full overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
-                  <div className="relative w-full bg-[#3D1174]">
+                <div className="relative w-full overflow-hidden rounded-xl bg-transparent sm:rounded-2xl">
+                  <div className="relative w-full bg-transparent">
                     <PromotionBannerVisual
                       key={promotion.id}
                       imageUrl={promotion.image_url}
@@ -470,9 +470,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none">
+        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-white px-3 pb-2 pt-1 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative rounded-xl border border-slate-100 bg-white p-1.5 shadow-[0_4px_14px_rgba(35,16,64,0.05)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-1.5">
+        <div className="relative bg-white p-0 sm:mb-6 sm:space-y-4 sm:bg-transparent mb-1 space-y-1.5">
           {/* Row 1: Full-width search */}
           <div className="relative w-full rounded-xl border border-[#E8DDF8] bg-white">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
@@ -503,7 +503,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-controls="jelajah-advanced-filters"
               aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
               title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-              className="relative col-span-4 md:hidden min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100"
+              className="relative col-span-4 md:hidden min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 active:bg-purple-100"
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span>Filter</span>
@@ -524,7 +524,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
 
           <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} md:block space-y-1.5 sm:space-y-4`}>
-          <div className="rounded-xl border border-purple-100/80 bg-[#FAF8FF] p-2 sm:p-3">
+          <div className="border-t border-slate-100 py-1 sm:py-2">
             <button
               type="button"
               onClick={handleUseMyLocation}
@@ -550,8 +550,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 aria-pressed={selectedActivity === 'all'}
                 className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedActivity === 'all'
-                    ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                    : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
+                    ? 'bg-[#6C1DC7] text-white'
+                    : 'bg-slate-50 text-slate-700 hover:bg-purple-50'
                 }`}
               >
                 Semua Aktivitas
@@ -579,7 +579,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {/* Gender Segmented */}
             <div className="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
               <span className="font-semibold text-slate-500">Gender:</span>
-              <div className="inline-flex p-1 bg-white/70 border border-purple-100/80 shadow-inner rounded-full">
+              <div className="inline-flex p-1 bg-slate-50 rounded-full">
                 {(['Semua', 'Wanita', 'Pria'] as GenderType[]).map((gender) => (
                   <button
                     key={gender}
@@ -588,7 +588,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     aria-pressed={selectedGender === gender}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedGender === gender
-                        ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
+                        ? 'bg-purple-100 text-purple-900 font-bold'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -669,7 +669,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <h2 className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-purple-100 bg-white py-1 pl-3 pr-7 text-[11px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-slate-200 bg-white py-1 pl-3 pr-7 text-[11px] font-semibold text-purple-700 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>
@@ -682,7 +682,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(108,29,201,0.08)] animate-pulse" />
+              <div key={i} className="aspect-[4/5] w-full rounded-xl bg-slate-100 animate-pulse" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -732,7 +732,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             )}
           </section>
         ) : (
-          <div className="text-center py-10 sm:py-16 bg-white/85 rounded-[28px] border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 p-5 sm:p-8 backdrop-blur-xl">
+          <div className="text-center py-10 sm:py-16 bg-white p-5 sm:p-8">
             <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
             <h3 className="font-bold text-slate-800 text-base mb-1">
               Tidak Ada Talent yang Sesuai Filter

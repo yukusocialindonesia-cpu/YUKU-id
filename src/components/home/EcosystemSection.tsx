@@ -14,7 +14,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityC
       <div className="mb-3 max-w-xl sm:mb-5">
         <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-fuchsia-300">Lebih dari sekadar layanan</span>
         <h2 className="mt-1 text-[18px] font-extrabold tracking-[-0.04em] sm:text-2xl">Terhubung dengan ekosistem YUKU</h2>
-        <p className="mt-1 text-[10px] leading-relaxed text-violet-100/80 sm:mt-1.5 sm:text-sm">Temukan komunitas, aktivitas, dan bisnis lokal dalam satu pengalaman.</p>
+        <p className="mt-1 text-[12px] leading-relaxed text-violet-100/80 sm:mt-1.5 sm:text-sm">Temukan komunitas, aktivitas, dan bisnis lokal dalam satu pengalaman.</p>
       </div>
 
       <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
@@ -26,7 +26,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityC
           <div className="mt-3 flex items-end justify-between gap-3 sm:mt-4">
             <div>
               <h3 className="text-base font-extrabold">Community</h3>
-              <p className="mt-1 max-w-xs text-[10px] leading-relaxed text-violet-100/75 sm:text-xs">Berbagi cerita, minat, dan aktivitas bersama pengguna YUKU.</p>
+              <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-violet-100/85 sm:text-xs">Berbagi cerita, minat, dan aktivitas bersama pengguna YUKU.</p>
             </div>
             <button type="button" onClick={onCommunityClick} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-violet-950 transition group-hover:bg-fuchsia-200" aria-label="Buka Community"><ArrowUpRight className="h-4 w-4" /></button>
           </div>
@@ -39,13 +39,13 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onCommunityC
           </div>
           <div className="mt-3 sm:mt-4">
             <h3 className="text-base font-extrabold">Merchant Partner</h3>
-            <p className="mt-1 max-w-md text-[10px] leading-relaxed text-violet-100/80 sm:text-xs">Ruang bagi bisnis, tempat aktivitas, dan merchant lokal untuk memperkenalkan usaha serta penawaran mereka kepada komunitas YUKU.</p>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[9px] font-semibold text-violet-100/75 sm:mt-3 sm:text-[10px]">
+            <p className="mt-1 max-w-md text-[12px] leading-relaxed text-violet-100/85 sm:text-xs">Ruang bagi bisnis, tempat aktivitas, dan merchant lokal untuk memperkenalkan usaha serta penawaran mereka kepada komunitas YUKU.</p>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-violet-100/85 sm:mt-3 sm:text-[10px]">
               <span className="inline-flex items-center gap-1"><Building2 className="h-3 w-3" /> Profil bisnis</span>
               <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> Lokasi</span>
               <span className="inline-flex items-center gap-1"><MessageCircle className="h-3 w-3" /> Promo & penawaran</span>
             </div>
-            <div className="mt-2 flex items-center justify-between gap-2 sm:mt-3 sm:gap-3"><p className="text-[9px] font-semibold text-violet-100 sm:text-[10px]">Bisnis terverifikasi tampil di sini</p><button type="button" onClick={onMerchantClick} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[10px] font-extrabold text-[#53169D] transition hover:bg-violet-100">Jelajahi <ArrowUpRight className="h-3 w-3" /></button></div>
+            <div className="mt-2 flex items-center justify-between gap-2 sm:mt-3 sm:gap-3"><p className="text-[11px] font-semibold text-violet-100 sm:text-xs">Bisnis terverifikasi tampil di sini</p><button type="button" onClick={onMerchantClick} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[12px] font-extrabold text-[#53169D] transition hover:bg-violet-100">Jelajahi <ArrowUpRight className="h-3 w-3" /></button></div>
           </div>
         </article>
       </div>

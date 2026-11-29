@@ -7,22 +7,25 @@ SECURITY DEFINER
 SET search_path TO ''
 AS $function$
 declare
-  v_has_customer_profile boolean;
+  v_is_customer boolean := false;
   v_can_review boolean :=
     session_user in ('postgres', 'supabase_admin')
     or coalesce(auth.jwt() ->> 'role', '') = 'service_role'
     or public.can_admin_access_ktp(new.id);
   v_has_required_evidence boolean;
 begin
-  select exists (
-    select 1 from public.customer_profiles cp where cp.id = new.id
-  ) into v_has_customer_profile;
+  -- A former Customer keeps their customer_profiles row after becoming Talent.
+  -- Apply selfie evidence only to accounts whose current role is Customer.
+  select (u.role = 'customer'::public.user_role_type)
+    into v_is_customer
+    from public.users u
+   where u.id = new.id;
 
   v_has_required_evidence :=
     new.ktp_number is not null
     and nullif(trim(coalesce(new.ktp_storage_path, '')), '') is not null
     and (
-      not v_has_customer_profile
+      not coalesce(v_is_customer, false)
       or nullif(trim(coalesce(new.selfie_storage_path, '')), '') is not null
     );
 
@@ -89,3 +92,16 @@ begin
   return new;
 end;
 $function$;
+
+
+-- Re-evaluate complete Talent applications that were left unsubmitted because
+-- their old customer_profiles row was mistaken for a current Customer role.
+update public.user_identities ui
+   set emergency_contact_phone = ui.emergency_contact_phone
+  from public.users u
+ where u.id = ui.id
+   and u.role = 'talent'::public.user_role_type
+   and u.account_status = 'pending_verification'
+   and ui.ktp_verification_status = 'unsubmitted'
+   and ui.ktp_number is not null
+   and nullif(trim(coalesce(ui.ktp_storage_path, '')), '') is not null;

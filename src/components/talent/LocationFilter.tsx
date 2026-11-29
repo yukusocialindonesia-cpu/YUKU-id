@@ -111,11 +111,11 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label="Filter lokasi kota"
-          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-xs sm:text-sm bg-white border rounded-xl text-left shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-white border rounded-xl text-left transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
             isOpen
-              ? 'border-purple-400 bg-white shadow-[0_12px_28px_-16px_rgba(124,58,237,0.55)]'
+              ? 'border-purple-400 bg-white'
               : selectedCity !== 'Semua Kota'
-              ? 'border-purple-300/80 bg-gradient-to-r from-violet-50/90 to-fuchsia-50/70 text-purple-950 font-semibold'
+              ? 'border-purple-300 bg-[#F6F1FF] text-purple-950 font-semibold'
               : 'border-slate-200 hover:bg-slate-100/70 text-slate-700'
           }`}
         >
@@ -149,10 +149,10 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           role="listbox"
           aria-label="Daftar kota di Indonesia"
           style={{ "--dropdown-top": `${dropdownTop}px` } as React.CSSProperties}
-          className="fixed top-[var(--dropdown-top)] z-[60] left-4 right-4 w-auto max-w-none bg-white rounded-2xl border border-slate-200 shadow-[0_18px_48px_-20px_rgba(15,23,42,0.35)] overflow-hidden sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[min(22rem,calc(100vw-2rem))] sm:max-w-[calc(100vw-2rem)] sm:rounded-3xl sm:bg-white sm:border-white/80 sm:shadow-[0_24px_60px_-24px_rgba(15,23,42,0.42)]"
+          className="fixed top-[var(--dropdown-top)] z-[60] left-4 right-4 w-auto max-w-none bg-white rounded-2xl border border-[#E8DDF8] shadow-[0_12px_32px_-18px_rgba(15,23,42,0.28)] overflow-hidden sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[min(22rem,calc(100vw-2rem))] sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl"
         >
           {/* City Search Bar */}
-          <div className="p-3 border-b border-slate-100 bg-violet-50">
+          <div className="p-3 border-b border-slate-100 bg-white">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -161,7 +161,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="Cari kota (misal: Jaksel, Bandung, Bali)..."
-                className="w-full min-h-11 sm:min-h-0 pl-8 pr-7 py-2.5 text-base sm:text-xs bg-white/90 border border-slate-200/80 rounded-xl shadow-inner focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                className="w-full min-h-11 sm:min-h-0 pl-8 pr-7 py-2.5 text-base sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
               />
               {citySearch && (
                 <button
@@ -176,7 +176,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
             </div>
           </div>
 
-          <div className="max-h-72 overflow-y-auto p-2 space-y-2 text-xs">
+          <div className="max-h-72 overflow-y-auto p-2 space-y-1 text-sm">
             {/* All Cities Option */}
             <button
               type="button"
@@ -201,7 +201,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
             ) : (
               filteredGroups.map((group) => (
                 <div key={group.region} className="pt-1 border-t border-slate-100">
-                  <div className="px-3 py-1 text-[11px] font-bold text-slate-500">
+                  <div className="px-3 py-1 text-xs font-bold text-slate-500">
                     {group.region}
                   </div>
                   <div className="space-y-0.5">

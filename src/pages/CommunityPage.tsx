@@ -400,10 +400,12 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                     </div>
                   )}
                   <div className="mt-3 flex items-center gap-3 border-t border-[#E7E1EA] pt-2.5 sm:mt-4 sm:gap-5 sm:pt-3">
-                    <button type="button" onClick={() => void handleLike(post)} disabled={busyLikeIds.includes(post.id)} aria-pressed={post.likedByMe}
-                      className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6C1DC9]' : 'text-slate-500 hover:text-[#6C1DC9]'}`}>
-                      <Heart className={`h-4 w-4 ${post.likedByMe ? 'fill-current' : ''}`} /> {post.likes_count} Suka
-                    </button>
+                    {role === 'talent' && (
+                      <button type="button" onClick={() => void handleLike(post)} disabled={busyLikeIds.includes(post.id)} aria-pressed={post.likedByMe}
+                        className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6C1DC9]' : 'text-slate-500 hover:text-[#6C1DC9]'}`}>
+                        <Heart className={`h-4 w-4 ${post.likedByMe ? 'fill-current' : ''}`} /> {post.likes_count} Suka
+                      </button>
+                    )}
                     <button type="button" onClick={() => setOpenComments((current) => current === post.id ? null : post.id)}
                       aria-expanded={openComments === post.id}
                       className="inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold text-slate-500 transition hover:text-[#6C1DC9]">

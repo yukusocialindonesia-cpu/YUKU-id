@@ -129,16 +129,30 @@ export interface MarketplaceTalentFilters {
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
   let activityTalentIds: string[] | null = null;
   if (filters.activity && filters.activity !== 'all') {
-    const { data: matchingServices, error: serviceFilterError } = await supabase
-      .from('talent_services')
-      .select('talent_id')
-      .eq('activity_category_id', filters.activity)
-      .eq('approval_status', 'approved')
-      .eq('is_active', true);
-    if (serviceFilterError) {
-      throw new Error(`Gagal memfilter aktivitas Talent: ${serviceFilterError.message} (${serviceFilterError.code || 'UNKNOWN'})`);
+    // Supabase may cap a response at 1,000 rows. Page through all matching
+    // services so activity discovery does not silently omit Talent at scale.
+    const matchingTalentIds = new Set<string>();
+    const servicePageSize = 1000;
+    let serviceOffset = 0;
+    while (true) {
+      const { data: matchingServices, error: serviceFilterError } = await supabase
+        .from('talent_services')
+        .select('talent_id')
+        .eq('activity_category_id', filters.activity)
+        .eq('approval_status', 'approved')
+        .eq('is_active', true)
+        .order('talent_id', { ascending: true })
+        .range(serviceOffset, serviceOffset + servicePageSize - 1);
+      if (serviceFilterError) {
+        throw new Error(`Gagal memfilter aktivitas Talent: ${serviceFilterError.message} (${serviceFilterError.code || 'UNKNOWN'})`);
+      }
+      (matchingServices || []).forEach((row) => {
+        if (row.talent_id) matchingTalentIds.add(row.talent_id);
+      });
+      if (!matchingServices || matchingServices.length < servicePageSize) break;
+      serviceOffset += servicePageSize;
     }
-    activityTalentIds = [...new Set((matchingServices || []).map((row) => row.talent_id).filter(Boolean))];
+    activityTalentIds = [...matchingTalentIds];
     if (activityTalentIds.length === 0) return [];
   }
 

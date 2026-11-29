@@ -131,7 +131,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
-          {refreshing ? 'Memuat ulang...' : pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh'}
+          {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">

@@ -21,6 +21,25 @@ interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
+const MobileHeroBanner: React.FC = () => {
+  const [slides, setSlides] = useState<Awaited<ReturnType<typeof fetchHeroSlidesFromSupabase>>>([]);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    let mounted = true;
+    fetchHeroSlidesFromSupabase().then((rows) => { if (mounted) { setSlides(rows); setActive(0); } }).catch((error) => console.warn('YUKU: banner mobile gagal dimuat.', error));
+    return () => { mounted = false; };
+  }, []);
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+  if (slides.length === 0) return null;
+  return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" />)}
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/90 via-[#1B004D]/75 to-[#1B004D]/55" />
+  </div>;
+};
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const reveal = (delay = 0) => reduceMotion ? {} : {
@@ -136,6 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
+          <MobileHeroBanner />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative flex items-center justify-between gap-3">

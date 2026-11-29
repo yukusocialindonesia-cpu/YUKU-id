@@ -149,6 +149,12 @@ const CITY_SEARCH_ALIASES: Record<string, string[]> = {
   'tangerang selatan': ['tangsel', 'bsd', 'bintaro'],
 };
 
+export function getTalentCityFilterPatterns(selectedCity: string): string[] {
+  const normalized = selectedCity.trim().toLowerCase();
+  if (!normalized || normalized === 'semua kota') return [];
+  return [selectedCity.trim(), ...(CITY_SEARCH_ALIASES[normalized] || [])];
+}
+
 export function doesTalentCityMatchFilter(talentCityRaw: string | undefined | null, selectedCity: string): boolean {
   if (!selectedCity || selectedCity === 'Semua Kota') return true;
   const talentCity = (talentCityRaw || '').trim().toLowerCase();

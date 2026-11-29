@@ -756,8 +756,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     )}
 
                     {currentSessionUser && (
-                    <>
-                  {currentSessionUser && (
                       <div>
                         <label className="block font-bold text-slate-700 mb-1">
                           Kota Domisili Utama *
@@ -778,32 +776,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     )}
                   </div>
 
-                  {!currentSessionUser && (
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">
-                        Kota Domisili Utama *
-                      </label>
-                      <div className="relative">
-                        <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          list="indonesia-cities-list"
-                          required
-                          placeholder="Contoh: Jakarta Selatan, Bandung, Surabaya"
-                          value={formData.city}
-                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                        />
-                      </div>
-                    </div>
-                  )}
-
                   <datalist id="indonesia-cities-list">
                     {INDONESIA_CITIES.map((city) => (
                       <option key={city} value={city} />
                     ))}
                   </datalist>
 
+                  {currentSessionUser && (
+                    <>
                   {/* Gender, Tanggal Lahir (KTP 18+), Hourly Rate */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>

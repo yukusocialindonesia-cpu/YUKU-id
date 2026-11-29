@@ -16,7 +16,7 @@ type NavEntry = {
 };
 
 /**
- * Navigasi floating khusus HP.
+ * Navigasi bawah yang menempel penuh pada tepi layar HP.
  * Tujuan menu mengikuti capability snapshot, dengan fallback ke role lama.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate }) => {
@@ -75,7 +75,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell =
-    'md:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+8px)] z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[480px] rounded-[20px] border border-[#E9E1F2] bg-white px-1.5 py-1 shadow-[0_8px_24px_rgba(61,17,116,0.14)]';
+    'md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9E1F2] bg-white px-3 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-4px_18px_rgba(61,17,116,0.10)]';
 
   if (isAuthLoading) {
     return (

@@ -15,7 +15,7 @@ export const TalentCtaSection: React.FC<TalentCtaSectionProps> = ({
   onProfessionalRegisterClick,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#3D1174] py-5 text-white md:py-20">
+    <section className="relative mx-3 my-3 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#3D1174] py-5 text-white shadow-[0_12px_32px_rgba(38,13,61,0.14)] md:mx-0 md:my-6 md:rounded-[32px] md:py-20">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Left Content: Customer-First */}

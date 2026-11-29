@@ -84,21 +84,21 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);
 
   return (
-    <section className="relative bg-transparent py-3 md:py-12">
+    <section className="relative bg-transparent py-4 md:py-12">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-2 flex items-center justify-between gap-2 md:mb-7 md:items-end md:gap-4">
+        <div className="mb-3 flex items-end justify-between gap-2 md:mb-7 md:gap-4">
           <div>
-            <span className="text-[9px] sm:text-xs font-extrabold text-[#8B5CF6] tracking-[0.16em] uppercase mb-1 block">
+            <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#8B6AAE] sm:text-xs">
               TEMAN AKTIVITAS PILIHAN
             </span>
-            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-3xl">
+            <h2 className="text-[20px] font-extrabold tracking-[-0.05em] text-[#28133D] sm:text-3xl">
               Talent Pilihan
             </h2>
           </div>
           <button
             onClick={onViewAllClick}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#6C1DC9]/[0.07] px-3 text-[10px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/[0.12] hover:text-[#53169D] md:text-sm"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#6C1DC9]/10 bg-white/75 px-3 text-[10px] font-bold text-[#6C1DC9] transition-colors hover:bg-white hover:text-[#53169D] md:text-sm"
           >
             <span className="md:hidden">Lihat Semua</span>
             <span className="hidden md:inline">Lihat Semua</span>

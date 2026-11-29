@@ -175,7 +175,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <UsersRound className="h-[18px] w-[18px] text-white" />
               <span className="text-[9px] font-extrabold leading-tight">Komunitas</span>
             </button>
-            <button type="button" onClick={() => onNavigate('/aktivitas')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
               <CalendarDays className="h-[18px] w-[18px] text-[#E9D8A6]" />
               <span className="text-[9px] font-extrabold leading-tight">Aktivitas</span>
             </button>

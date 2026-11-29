@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Search, Bookmark, User, Users } from 'lucide-react';
+import { Home, Search, MoreHorizontal, User, Users } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 
@@ -60,10 +60,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     {
       label: 'Menu',
       route: ordersRoute,
-      icon: <Bookmark className={icon} strokeWidth={2.1} />,
+      icon: <MoreHorizontal className={icon} strokeWidth={2.1} />,
       onPress: () => {
         if (!loggedIn) {
-          onNavigate('/login');
+          window.dispatchEvent(new CustomEvent('yuku:open-menu'));
         } else if (ordersRoute) {
           onNavigate(ordersRoute);
         } else {

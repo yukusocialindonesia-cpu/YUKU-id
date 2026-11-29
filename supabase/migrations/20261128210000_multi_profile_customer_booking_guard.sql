@@ -254,7 +254,6 @@ BEGIN
   )
   RETURNING *;
 END;
-$function$
-
+$function$;
 
 COMMIT;

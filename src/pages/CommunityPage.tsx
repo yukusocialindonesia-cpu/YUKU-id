@@ -48,7 +48,10 @@ const formatTime = (value: string) => {
 };
 
 export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
-  const { user, isAuthLoading, isAuthenticated } = useAuth();
+  const { user, role, accountStatus, accessSnapshot, isAuthLoading, isAuthenticated } = useAuth();
+  const canPublishCommunityPost = role === 'talent'
+    && accountStatus === 'active'
+    && accessSnapshot?.capabilities.talent?.status === 'approved';
   const [activeTopic, setActiveTopic] = useState('Semua');
   const [draft, setDraft] = useState('');
   const [draftTopic, setDraftTopic] = useState<CommunityTopic>('Pertemanan');
@@ -218,15 +221,15 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   {user?.email?.slice(0, 1).toUpperCase() || 'YK'}
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-sm font-bold text-[#241631]">Bagikan sesuatu ke YUKU</h2>
+                  <h2 className="text-sm font-bold text-[#241631]">Cerita dan aktivitas Talent YUKU</h2>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    {isAuthenticated ? 'Cerita, ide, atau rencana aktivitasmu.' : 'Masuk untuk mulai berbagi cerita dengan komunitas.'}
+                    {canPublishCommunityPost ? 'Bagikan aktivitas dan pengalamanmu kepada calon pelanggan.' : 'Postingan Komunitas dibagikan oleh Talent YUKU.'}
                   </p>
                 </div>
               </div>
               {isAuthLoading ? (
                 <div className="mt-4 rounded-xl bg-[#F6F1FF] p-4 text-xs text-slate-500">Memeriksa akun...</div>
-              ) : isAuthenticated ? (
+              ) : canPublishCommunityPost ? (
                 <>
                   <textarea value={draft} onChange={(event) => setDraft(event.target.value)}
                     placeholder="Apa yang sedang kamu pikirkan?" rows={2} maxLength={1200}
@@ -293,6 +296,8 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   </div>
                   <p className="mt-2 text-right text-[10px] text-slate-400">{draft.length}/1200 karakter</p>
                 </>
+              ) : isAuthenticated ? (
+                <div className="mt-4 rounded-xl border border-[#E9DDF7] bg-[#F6F1FF] px-4 py-3 text-xs leading-5 text-[#6F6478]">Customer dapat melihat postingan Talent dan ikut berkomentar. Fitur membuat postingan hanya tersedia untuk Talent terverifikasi.</div>
               ) : (
                 <button type="button" onClick={() => onNavigate('/login')}
                   className="mt-4 flex w-full items-center justify-between rounded-xl border border-[#E5DCEB] bg-[#F4F0F7] px-4 py-3 text-left text-xs font-bold text-[#6C1DC9] transition hover:bg-[#F4F0F7]">

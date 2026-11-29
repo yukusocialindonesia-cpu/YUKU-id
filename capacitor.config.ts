@@ -11,6 +11,11 @@ const config: CapacitorConfig = {
   },
   ios: { contentInset: 'automatic' },
   plugins: {
+    // Route fetch/XHR through Android/iOS native networking instead of WebView fetch.
+    // This addresses WebView-level `TypeError: Failed to fetch` in Supabase requests.
+    CapacitorHttp: {
+      enabled: true,
+    },
     CapacitorUpdater: {
       autoUpdate: 'atBackground',
       updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',

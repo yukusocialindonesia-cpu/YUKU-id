@@ -194,11 +194,20 @@ body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    overscroll-behavior-x: none;
+  }
+
+  html {
+    overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
     overflow-wrap: break-word;
+  }
+
+  #root {
+    overflow-x: clip;
   }
 
   img,

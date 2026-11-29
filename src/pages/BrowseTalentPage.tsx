@@ -498,29 +498,27 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] backdrop-blur-md sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none sm:backdrop-blur-none">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_5px_18px_rgba(35,16,64,0.06)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-2">
-          {/* Row 1: Search & City & Reset */}
-          <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
-            {/* Search and city selector share one pill, matching the mobile reference */}
-            <div className="col-span-10 md:col-span-9 flex min-w-0 items-center overflow-visible rounded-full border border-[#E8DDF8] bg-white">
-              <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
-                <input
-                  type="text"
-                  placeholder="Cari talent..."
-                  aria-label="Cari talent berdasarkan nama atau minat"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-11 w-full min-w-0 rounded-l-full border-0 bg-transparent py-2 pl-9 pr-2 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-0 sm:h-12 sm:pl-11 sm:text-sm"
-                />
-              </div>
-              <div className="h-7 w-px shrink-0 bg-slate-200" />
-              <div className="relative min-w-0 flex-1">
-                <LocationFilter
-                  selectedCity={selectedCity}
-                  talentCities={talentCities}
-                  onChangeCity={setSelectedCity}
-                />
-              </div>
+          {/* Row 1: Full-width search */}
+          <div className="relative w-full rounded-xl border border-[#E8DDF8] bg-white">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
+            <input
+              type="text"
+              placeholder="Cari nama Talent atau aktivitas..."
+              aria-label="Cari talent berdasarkan nama atau minat"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="h-11 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+            />
+          </div>
+
+          {/* Row 2: City and advanced filter are separate, full-size controls */}
+          <div className="grid grid-cols-12 gap-2 sm:gap-3">
+            <div className="col-span-8 min-w-0 md:col-span-9">
+              <LocationFilter
+                selectedCity={selectedCity}
+                talentCities={talentCities}
+                onChangeCity={setSelectedCity}
+              />
             </div>
 
             <button
@@ -530,10 +528,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-controls="jelajah-advanced-filters"
               aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
               title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-              className="relative col-span-2 md:hidden min-h-11 inline-flex items-center justify-center rounded-full border border-purple-200 bg-purple-50 px-1 text-purple-800 shadow-sm active:bg-purple-100"
+              className="relative col-span-4 md:hidden min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100"
             >
               <SlidersHorizontal className="h-4 w-4" />
-              <span className="sr-only">Filter tambahan</span>
+              <span>Filter</span>
               {hasAdvancedFilters && <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-fuchsia-600 ring-2 ring-purple-50" />}
             </button>
 

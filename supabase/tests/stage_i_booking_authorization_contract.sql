@@ -9,6 +9,9 @@ DECLARE
   v_messages_qual text;
   v_history_qual text;
   v_booking_definition text;
+  v_service_booking_definition text;
+  v_booking_oid oid;
+  v_service_booking_oid oid;
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_class c
@@ -89,6 +92,27 @@ BEGIN
   IF position('SECURITY DEFINER' IN v_booking_definition) = 0
      OR position('SET search_path TO' IN v_booking_definition) = 0 THEN
     RAISE EXCEPTION 'FAIL: booking RPC security execution settings changed unexpectedly';
+  END IF;
+
+  v_service_booking_definition := pg_get_functiondef(
+    'public.create_booking_for_service(uuid,public.booking_mode_type,timestamp with time zone,numeric,text,text)'::regprocedure
+  );
+  IF position('public.create_booking(' IN v_service_booking_definition) = 0 THEN
+    RAISE EXCEPTION 'FAIL: service booking RPC must delegate to the guarded create_booking RPC';
+  END IF;
+
+  v_booking_oid := to_regprocedure(
+    'public.create_booking(uuid,text,public.booking_mode_type,timestamp with time zone,numeric,text,text)'
+  );
+  v_service_booking_oid := to_regprocedure(
+    'public.create_booking_for_service(uuid,public.booking_mode_type,timestamp with time zone,numeric,text,text)'
+  );
+  IF v_booking_oid IS NULL OR v_service_booking_oid IS NULL
+     OR has_function_privilege('anon', v_booking_oid, 'EXECUTE')
+     OR has_function_privilege('anon', v_service_booking_oid, 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', v_booking_oid, 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', v_service_booking_oid, 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL: booking RPC execute grants must be authenticated-only';
   END IF;
 
   RAISE NOTICE 'PASS: booking customer/talent and multi-profile authorization contract';

@@ -1,3 +1,4 @@
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { createClient } from '@supabase/supabase-js';
 
 // Never connect to a baked-in project. Configure these values in the deployment
@@ -34,10 +35,76 @@ export const isSupabaseConfigured = Boolean(normalizedEnvUrl && rawEnvKey);
 const supabaseUrl = normalizedEnvUrl || 'https://supabase-configuration-required.invalid';
 const supabaseKey = rawEnvKey || 'configuration-required-placeholder-key';
 
+/**
+ * Android WebView requests have reached Supabase and received HTTP 200, while
+ * the WebView-side fetch still reported "Failed to fetch". For Supabase REST
+ * JSON endpoints, use Capacitor's native HTTP API explicitly and reconstruct a
+ * standard Fetch Response so supabase-js can reliably read the response body.
+ * Other requests keep the normal fetch path (including storage/media transfers).
+ */
+const supabaseFetch: typeof fetch = async (input, init) => {
+  if (!Capacitor.isNativePlatform()) {
+    return fetch(input, init);
+  }
+
+  const request = new Request(input, init);
+  const requestUrl = new URL(request.url);
+  const projectHost = new URL(supabaseUrl).host;
+  const isSupabaseRestRequest =
+    requestUrl.host === projectHost &&
+    (requestUrl.pathname === '/rest/v1' || requestUrl.pathname.startsWith('/rest/v1/'));
+
+  if (!isSupabaseRestRequest) {
+    return fetch(input, init);
+  }
+
+  if (request.signal.aborted) {
+    throw new DOMException('The request was aborted.', 'AbortError');
+  }
+
+  const headers: Record<string, string> = {};
+  request.headers.forEach((value, key) => {
+    headers[key] = value;
+  });
+
+  const method = request.method.toUpperCase();
+  const body = method === 'GET' || method === 'HEAD'
+    ? undefined
+    : await request.clone().text();
+
+  const nativeResponse = await CapacitorHttp.request({
+    url: request.url,
+    method,
+    headers,
+    data: body,
+    responseType: 'text',
+    connectTimeout: 20000,
+    readTimeout: 30000,
+  });
+
+  const responseHeaders = new Headers();
+  Object.entries(nativeResponse.headers ?? {}).forEach(([key, value]) => {
+    if (value != null) responseHeaders.set(key, String(value));
+  });
+
+  const noBody = [204, 205, 304].includes(nativeResponse.status);
+  const responseBody = typeof nativeResponse.data === 'string'
+    ? nativeResponse.data
+    : JSON.stringify(nativeResponse.data ?? null);
+
+  return new Response(noBody ? null : responseBody, {
+    status: nativeResponse.status,
+    headers: responseHeaders,
+  });
+};
+
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
+  },
+  global: {
+    fetch: supabaseFetch,
   },
 });
 

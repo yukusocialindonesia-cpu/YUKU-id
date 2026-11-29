@@ -59,12 +59,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    fetchHeroSlidesFromSupabase().then((rows) => {
-      if (!mounted) return;
-      setSlides(rows);
-      setSlidesLoaded(true);
-      writeCachedSlides(rows);
-    });
+    fetchHeroSlidesFromSupabase()
+      .then((rows) => {
+        if (!mounted) return;
+        setSlides(rows);
+        setSlidesLoaded(true);
+        writeCachedSlides(rows);
+      })
+      .catch((error) => {
+        // Keep the last known-good cached slides; never replace them with an empty
+        // result when the network or Supabase is temporarily unavailable.
+        console.warn('YUKU: gagal memuat slide Beranda; memakai cache/fallback.', error);
+        if (mounted) setSlidesLoaded(true);
+      });
     return () => {
       mounted = false;
     };

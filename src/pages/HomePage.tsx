@@ -216,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative mt-3.5 grid grid-cols-2 gap-2">
+          <div className="relative z-10 mt-3.5 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/15 bg-white/12 px-2.5 text-left backdrop-blur-sm transition active:scale-[0.98]">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>

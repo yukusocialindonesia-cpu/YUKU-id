@@ -82,7 +82,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-5 md:min-h-[60px] md:bg-white md:py-3">
           <Coffee className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
-            <label htmlFor="search-activity" className="block text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500 sm:text-[10px] md:text-xs">
+            <label htmlFor="search-activity" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 sm:text-[10px] md:text-xs">
               <span className="md:hidden">Aktivitas</span>
               <span className="hidden md:inline">Pilihan Aktivitas</span>
             </label>
@@ -91,7 +91,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
               value={selectedActivity}
               disabled={loading}
               onChange={(e) => setSelectedActivity(e.target.value)}
-              className="w-full min-w-0 cursor-pointer bg-transparent text-[11px] font-bold text-[#3D1174] focus:outline-none disabled:opacity-50 sm:text-xs md:text-sm"
+              className="w-full min-w-0 cursor-pointer bg-transparent text-[13px] font-bold text-[#3D1174] focus:outline-none disabled:opacity-50 sm:text-xs md:text-sm"
             >
               <option value="all">
                 {loading ? 'Memuat Kategori...' : 'Semua Aktivitas'}
@@ -109,7 +109,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-4 md:min-h-[60px] md:bg-white md:py-3">
           <MapPin className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
-            <label htmlFor="search-city" className="block text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <label htmlFor="search-city" className="block text-[12px] md:text-sm font-semibold text-slate-600 uppercase tracking-wider">
               <span className="md:hidden">Kota</span>
               <span className="hidden md:inline">Lokasi Kota</span>
             </label>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Users, BriefcaseBusiness, Search, Sparkles } from 'lucide-react';
+import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -35,6 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const touchStartY = useRef<number | null>(null);
   const pullDistance = useRef(0);
   const [refreshing, setRefreshing] = useState(false);
+  const [pullOffset, setPullOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
@@ -50,12 +51,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     if (touchStartY.current === null || window.scrollY > 0 || refreshing) return;
     const distance = (event.touches[0]?.clientY ?? touchStartY.current) - touchStartY.current;
     pullDistance.current = Math.max(0, Math.min(distance, 130));
+    setPullOffset(pullDistance.current);
   }, [refreshing]);
 
   const handleTouchEnd = useCallback(() => {
     const shouldRefresh = touchStartY.current !== null && pullDistance.current >= 85 && window.scrollY <= 0 && !refreshing;
     touchStartY.current = null;
     pullDistance.current = 0;
+    setPullOffset(0);
     if (!shouldRefresh) return;
     setRefreshing(true);
     setRefreshKey((key) => key + 1);
@@ -63,6 +66,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   }, [refreshing]);
 
   useEffect(() => {
+    setIsLoadingPromotions(true);
     const target = promoSectionRef.current;
     if (!target) return;
 
@@ -102,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       isMounted = false;
       observer?.disconnect();
     };
-  }, []);
+  }, [refreshKey]);
 
   const handleSearch = (activity: string, city: string) => {
     onNavigate('/talent', { activity, city });
@@ -117,7 +121,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]">
+    <div
+      className="yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.10),_transparent_38%),#F6F1FF] text-[#6C1DC9]"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
+    >
+      {(pullOffset > 0 || refreshing) && (
+        <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
+          <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
+          {refreshing ? 'Memuat ulang...' : pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh'}
+        </div>
+      )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[24px] bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_14px_30px_rgba(61,17,116,0.22)] ring-1 ring-white/15">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />

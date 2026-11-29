@@ -17,7 +17,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: '04',
     title: 'Konfirmasi & Selesai',
-    description: 'Setelah sesi berakhir, beri ulasan positif. Dana booking diteruskan ke Talent secara adil dan transparan.',
+    description: 'Setelah sesi berakhir, beri ulasan positif. Penyelesaian pembayaran dan pencairan pendapatan mengikuti status booking, verifikasi transaksi, serta ketentuan pencairan yang berlaku di YUKU.',
   },
 ];
 
@@ -25,7 +25,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Umum',
     q: 'Apa itu YUKU?',
-    a: 'YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan customer dengan Talent untuk menemani berbagai aktivitas sosial berbayar, baik secara tatap muka (offline) di tempat publik maupun daring (online).',
+    a: 'YUKU adalah platform sosial yang menghubungkan Customer dengan Talent untuk menemani aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, atau berbagi hobi. Aktivitas offline dilakukan di tempat publik dan mengikuti aturan keamanan YUKU.',
   },
   {
     category: 'Umum',
@@ -35,7 +35,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Keamanan',
     q: 'Berapa usia minimum pengguna YUKU?',
-    a: 'Semua pengguna—baik Customer maupun Talent—wajib berusia minimal 18 tahun dan menyelesaikan verifikasi identitas resmi (e-KTP dan swafoto) sebelum dapat mengajukan pemesanan atau menerima booking.',
+    a: 'Semua pengguna wajib berusia minimal 18 tahun. Customer perlu menyelesaikan verifikasi identitas sebelum mengajukan booking, sedangkan Talent harus memenuhi verifikasi identitas dan persyaratan layanan sebelum tampil atau menerima booking.',
   },
   {
     category: 'Keamanan',
@@ -45,7 +45,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Talent & Penghasilan',
     q: 'Bagaimana Talent menerima pendapatan?',
-    a: 'Talent menerima kompensasi transparan dari setiap sesi aktivitas sosial berbayar yang diselesaikan secara terverifikasi. Pembayaran dapat dicairkan langsung ke rekening bank lokal pilihan Talent.',
+    a: 'Pendapatan Talent dicatat setelah sesi dan pembayaran memenuhi ketentuan YUKU. Talent dapat mengajukan pencairan ke rekening bank terdaftar setelah saldo tersedia dan memenuhi batas minimum serta proses pemeriksaan.',
   },
   {
     category: 'Talent & Penghasilan',
@@ -55,11 +55,11 @@ export const FAQ_ITEMS = [
   {
     category: 'Talent & Penghasilan',
     q: 'Berapa batas minimum pencairan dana Talent?',
-    a: 'Rancangan batas minimum pencairan saldo pendapatan Talent adalah Rp 100.000 ke rekening bank lokal yang terdaftar atas nama Talent sendiri.',
+    a: 'Batas minimum pencairan mengikuti nominal yang ditampilkan pada halaman saldo/pencairan YUKU dan ketentuan yang berlaku.',
   },
   {
     category: 'Platform & Pemesanan',
     q: 'Bagaimana proses verifikasi dan pemesanan di YUKU?',
-    a: 'Pengguna dapat mendaftar akun, mengunggah dokumen verifikasi e-KTP, menelusuri profil Talent aktif sesuai kota dan aktivitas, serta mengajukan jadwal booking langsung melalui platform YUKU.',
+    a: 'Pengguna dapat membuat akun dan menelusuri profil Talent. Pengajuan booking hanya dapat dilakukan jika akun dan layanan memenuhi persyaratan verifikasi serta fitur pemesanan sedang tersedia.',
   },
 ];

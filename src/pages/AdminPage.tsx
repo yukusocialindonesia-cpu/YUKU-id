@@ -2731,7 +2731,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </button>
                 {!selectedKtpItem.selfie_storage_path && (
                   <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    Selfie dengan KTP belum tertaut. Persetujuan tidak tersedia sampai pengguna mengirim bukti lengkap.
+                    Selfie belum tertaut. Bukti selfie wajib untuk akun yang juga memiliki profil Customer; akun Talent saja dapat diverifikasi dengan foto KTP. Database akan memvalidasi persyaratan ini saat persetujuan.
                   </p>
                 )}
                 {selectedKtpItem.selfie_storage_path && (
@@ -2781,7 +2781,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   isSubmittingAction ||
                   selectedKtpItem.is_approved ||
                   !selectedKtpItem.ktp_storage_path ||
-                  !selectedKtpItem.selfie_storage_path ||
                   !selectedKtpItem.ktp_number ||
                   !/^\d{16}$/.test(selectedKtpItem.ktp_number)
                 }

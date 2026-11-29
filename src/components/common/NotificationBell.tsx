@@ -272,11 +272,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           setIsOpen(next);
           if (next) loadNotifications();
         }}
-        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-2xl border border-[#DCC9F5] bg-white/95 p-2.5 text-slate-700 shadow-[0_8px_22px_rgba(76,29,149,0.09)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#8B5CF6]/40 hover:bg-[#F6F1FF] hover:text-[#3D1174] cursor-pointer"
+        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-2xl border-0 bg-transparent p-2.5 text-[#6C1DC9] shadow-none transition hover:bg-[#F6F1FF] hover:text-[#53169D] cursor-pointer"
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
-        <Bell className="w-4 h-4" />
+        <Bell className="w-5 h-5 text-[#6C1DC9]" strokeWidth={2.1} />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs tabular-nums">
             {unreadCount > 9 ? '9+' : unreadCount}

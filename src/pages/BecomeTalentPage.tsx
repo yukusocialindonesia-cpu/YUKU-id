@@ -300,13 +300,23 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     try {
       let activeUserId = currentSessionUser?.id;
 
-      const { data: existingIdentityForValidation, error: existingIdentityValidationError } = await supabase
-        .from('user_identities')
-        .select('ktp_number,ktp_storage_path,selfie_storage_path')
-        .eq('id', activeUserId)
-        .maybeSingle();
-      if (existingIdentityValidationError) {
-        throw new Error(`Gagal memeriksa dokumen identitas: ${existingIdentityValidationError.message}`);
+      // Akun pengunjung belum memiliki user ID. Jangan menjalankan query
+      // identitas sampai akun Auth benar-benar dibuat.
+      let existingIdentityForValidation: {
+        ktp_number?: string | null;
+        ktp_storage_path?: string | null;
+        selfie_storage_path?: string | null;
+      } | null = null;
+      if (activeUserId) {
+        const { data, error } = await supabase
+          .from('user_identities')
+          .select('ktp_number,ktp_storage_path,selfie_storage_path')
+          .eq('id', activeUserId)
+          .maybeSingle();
+        if (error) {
+          throw new Error(`Gagal memeriksa dokumen identitas: ${error.message}`);
+        }
+        existingIdentityForValidation = data;
       }
       const hasExistingKtpNumber = typeof existingIdentityForValidation?.ktp_number === 'string' && existingIdentityForValidation.ktp_number.length === 16;
       const hasExistingKtpFile = typeof existingIdentityForValidation?.ktp_storage_path === 'string' && existingIdentityForValidation.ktp_storage_path.trim().length > 0;
@@ -319,6 +329,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       }
       if (!hasExistingSelfie && !selfieFile) {
         throw new Error('Unggah foto selfie wajah untuk verifikasi identitas.');
+      }
+      for (const [label, file] of [['foto e-KTP', ktpFile], ['foto selfie', selfieFile]] as const) {
+        if (!file) continue;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+          throw new Error(`Format ${label} harus JPG, PNG, atau WebP.`);
+        }
+        if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+          throw new Error(`Ukuran ${label} harus lebih dari 0 KB dan maksimal 5 MB.`);
+        }
       }
 
       // 2. If not logged in, execute real signUp

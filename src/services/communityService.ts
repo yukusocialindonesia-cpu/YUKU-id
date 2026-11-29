@@ -56,7 +56,7 @@ export async function loadCommunityPosts(currentUserId: string | null): Promise<
 
   return rows.map((post) => ({
     ...post,
-    media: post.media || [],
+    media: (post.media || []).map((item) => ({ ...item, url: supabase.storage.from('community-media').getPublicUrl(item.path).data.publicUrl })),
     likes_count: post.likes_count || 0,
     comments_count: post.comments_count || 0,
     likedByMe: likedPostIds.has(post.id),
@@ -64,7 +64,32 @@ export async function loadCommunityPosts(currentUserId: string | null): Promise<
   }));
 }
 
-export async function uploadCommunityMedia(userId: string, files: File[]): Promise<CommunityMedia[]> {\n  const uploaded: CommunityMedia[] = [];\n  try {\n    for (const file of files) {\n      const isVideo = file.type.startsWith('video/');\n      const extension = file.name.split('.').pop()?.toLowerCase() || (isVideo ? 'mp4' : 'jpg');\n      const path = `${userId}/${crypto.randomUUID()}.${extension}`;\n      const { error } = await supabase.storage.from('community-media').upload(path, file, { contentType: file.type, upsert: false });\n      if (error) throw error;\n      const { data } = supabase.storage.from('community-media').getPublicUrl(path);\n      uploaded.push({ type: isVideo ? 'video' : 'image', path, url: data.publicUrl, mimeType: file.type, size: file.size });\n    }\n    return uploaded;\n  } catch (error) {\n    await removeCommunityMedia(uploaded);\n    throw error;\n  }\n}\n\nexport async function removeCommunityMedia(media: CommunityMedia[]) {\n  if (!media.length) return;\n  const { error } = await supabase.storage.from('community-media').remove(media.map((item) => item.path));\n  if (error) throw error;\n}\n\nexport async function createCommunityPost(userId: string, body: string, topic: CommunityTopic, media: CommunityMedia[] = []) {
+export async function uploadCommunityMedia(userId: string, files: File[]): Promise<CommunityMedia[]> {
+  const uploaded: CommunityMedia[] = [];
+  try {
+    for (const file of files) {
+      const isVideo = file.type.startsWith('video/');
+      const extension = file.name.split('.').pop()?.toLowerCase() || (isVideo ? 'mp4' : 'jpg');
+      const path = `${userId}/${crypto.randomUUID()}.${extension}`;
+      const { error } = await supabase.storage.from('community-media').upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      const { data } = supabase.storage.from('community-media').getPublicUrl(path);
+      uploaded.push({ type: isVideo ? 'video' : 'image', path, url: data.publicUrl, mimeType: file.type, size: file.size });
+    }
+    return uploaded;
+  } catch (error) {
+    await removeCommunityMedia(uploaded);
+    throw error;
+  }
+}
+
+export async function removeCommunityMedia(media: CommunityMedia[]) {
+  if (!media.length) return;
+  const { error } = await supabase.storage.from('community-media').remove(media.map((item) => item.path));
+  if (error) throw error;
+}
+
+export async function createCommunityPost(userId: string, body: string, topic: CommunityTopic, media: CommunityMedia[] = []) {
   const { error } = await supabase.from('community_posts').insert({
     author_id: userId,
     body: body.trim(),

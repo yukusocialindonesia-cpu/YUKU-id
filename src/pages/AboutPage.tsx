@@ -25,7 +25,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Real Friends. Real Moments.
           </p>
           <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-            YUKU adalah platform sosial yang menghubungkan pengguna dengan Talent untuk menemani berbagai aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, dan berbagi hobi.
+            YUKU adalah platform sosial yang menggabungkan marketplace teman aktivitas berbayar, layanan profesional, dan komunitas. Pengguna dapat menemukan Talent untuk aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, dan berbagi hobi.
           </p>
         </div>
 

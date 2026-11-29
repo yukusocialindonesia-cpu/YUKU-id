@@ -167,22 +167,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Cari Teman Aktivitas <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-4 grid grid-cols-4 gap-1.5">
+          <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
             <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
               <Users className="h-[18px] w-[18px] text-[#E9D8A6]" />
               <span className="text-[9px] font-extrabold leading-tight">Teman Aktivitas</span>
             </button>
             <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
               <BriefcaseBusiness className="h-[18px] w-[18px] text-white" />
-              <span className="text-[9px] font-extrabold leading-tight">Jasa Ahli</span>
+              <span className="text-[9px] font-extrabold leading-tight">Jasa Profesional</span>
             </button>
             <button type="button" onClick={() => onNavigate('/komunitas')} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
               <UsersRound className="h-[18px] w-[18px] text-white" />
               <span className="text-[9px] font-extrabold leading-tight">Komunitas</span>
-            </button>
-            <button type="button" onClick={handleOpenActivities} className="flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/[0.10] px-1 py-2 text-center backdrop-blur-md transition active:scale-[0.97]">
-              <CalendarDays className="h-[18px] w-[18px] text-[#E9D8A6]" />
-              <span className="text-[9px] font-extrabold leading-tight">Aktivitas</span>
             </button>
           </div>
         </div>
@@ -201,18 +197,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`services-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section">
-        <ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} />
-      </motion.div>
-
-      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
-
-      <motion.div key={`featured-${refreshKey}`} {...reveal(0.10)} className="yuku-home-section yuku-home-featured">
+      <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
+
+      <motion.div key={`services-${refreshKey}`} {...reveal(0.10)} className="yuku-home-section">
+        <ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} />
+      </motion.div>
+
+      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
 
       <motion.div key={`mode-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section bg-transparent">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />

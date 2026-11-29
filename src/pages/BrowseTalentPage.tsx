@@ -429,14 +429,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 aria-current="page"
                 onClick={() => onNavigate('/talent')}
-                className="min-h-9 rounded-md bg-white px-1.5 py-1.5 text-[9px] font-extrabold leading-tight text-violet-900 shadow-sm sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
+                className="min-h-10 rounded-md bg-white px-1.5 py-1.5 text-[10px] font-extrabold leading-tight text-violet-900 shadow-sm sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
               >
                 Teman Aktivitas
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/jasa-profesional')}
-                className="min-h-9 rounded-md px-1.5 py-1.5 text-[9px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
+                className="min-h-10 rounded-md px-1.5 py-1.5 text-[10px] font-bold leading-tight text-white/90 transition hover:bg-white/15 sm:min-h-10 sm:rounded-lg sm:px-2 sm:py-2 sm:text-xs"
               >
                 Jasa Profesional
               </button>
@@ -674,7 +674,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-9 shrink-0 rounded-full px-3 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-10 shrink-0 rounded-full px-3 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -684,7 +684,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
-                className={`min-h-11 shrink-0 rounded-full px-4 text-[11px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`min-h-10 shrink-0 rounded-full px-3 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
               </button>

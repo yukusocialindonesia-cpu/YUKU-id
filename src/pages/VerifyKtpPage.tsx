@@ -579,7 +579,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Dokumen dilindungi RLS storage privat terenkripsi dan tidak pernah ditampilkan ke Talent maupun publik.</span>
+                    <span>Dokumen disimpan pada penyimpanan privat dengan pembatasan akses dan tidak ditampilkan di profil publik.</span>
                   </li>
                 </ul>
               </div>

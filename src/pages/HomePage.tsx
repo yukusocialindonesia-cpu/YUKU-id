@@ -200,18 +200,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} />
       </motion.div>
 
-      <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
+      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onKomunitasClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
+
+      <motion.div key={`featured-${refreshKey}`} {...reveal(0.10)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section bg-transparent">
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section bg-transparent">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
-      <motion.div key={`ecosystem-${refreshKey}`} {...reveal(0.12)} className="yuku-home-section"><EcosystemSection onCommunityClick={() => onNavigate('/komunitas')} onMerchantClick={() => onNavigate('/merchant-partner')} /></motion.div>
-
       <motion.div key={`safety-${refreshKey}`} {...reveal(0.14)} className="yuku-home-section bg-transparent">
         <HowItWorksSection onLearnMoreClick={() => onNavigate('/cara-kerja')} />
         <SafetySection />

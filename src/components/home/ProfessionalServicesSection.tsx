@@ -67,11 +67,11 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4 sm:items-end sm:gap-3">
           <div>
-            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#8B5CF6] sm:text-[10px]">LAYANAN PROFESIONAL</span>
+            <span className="mb-0.5 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8B5CF6] sm:text-[10px]">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">Jasa Profesional</h2>
-            <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
+            <p className="mt-0.5 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[10px] font-extrabold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
+          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[12px] font-extrabold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -96,17 +96,17 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                 </button>
                 {expanded && (
                   <div className="border-t border-[#6C1DC9]/10 bg-[#F6F1FF] px-3 py-3 sm:px-4">
-                    <p className="mb-2 text-[11px] leading-relaxed text-slate-600">{category.description}</p>
+                    <p className="mb-2 text-[13px] leading-relaxed text-slate-700">{category.description}</p>
                     <ul className="space-y-2">
                       {(category.professional_service_subcategories || []).map((service) => (
                         <li key={service.id} className="border-t border-[#6C1DC9]/10 pt-2 first:border-0 first:pt-0">
                           <p className="text-xs font-semibold text-[#6C1DC9]">{service.title}</p>
-                          <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">{service.description}</p>
-                          <p className="mt-1 text-[10px] font-medium text-[#6C1DC9]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
+                          <p className="mt-0.5 text-[12px] leading-relaxed text-slate-600">{service.description}</p>
+                          <p className="mt-1 text-[12px] font-medium text-[#6C1DC9]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-3 flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+                    <p className="mt-3 flex items-center gap-1 text-[12px] font-semibold text-slate-600">
                       Detail pemesanan segera tersedia <ArrowRight className="h-3 w-3" />
                     </p>
                   </div>

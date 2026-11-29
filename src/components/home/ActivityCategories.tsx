@@ -52,21 +52,21 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const railClass = 'flex gap-2.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1.5 pr-3 sm:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
   return (
-    <section className="relative w-full border-y border-[#6C1DC9]/[0.05] bg-[#F6F1FF] py-3 sm:border-0 sm:bg-transparent sm:py-7">
+    <section className="relative w-full bg-transparent py-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="mb-3.5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9]">
+            <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-[#8B6AAE]">
               TEMAN AKTIVITAS
             </span>
-            <h2 className="text-[17px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">
+            <h2 className="text-[19px] font-extrabold tracking-[-0.05em] text-[#28133D] sm:text-2xl">
               Pilihan Aktivitas
             </h2>
-            <p className="mt-0.5 text-[10px] text-slate-500 sm:text-sm">
+            <p className="mt-1 text-[10px] leading-relaxed text-[#81758E] sm:text-sm">
               Pilih aktivitas, temukan teman yang cocok.
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-[#6C1DC9]/[0.07] px-2.5 py-1 text-[9px] font-bold text-[#6C1DC9] sm:text-xs">
+          <span className="shrink-0 rounded-full border border-[#6C1DC9]/10 bg-white/70 px-3 py-1.5 text-[9px] font-semibold text-[#6C1DC9] sm:text-xs">
             Geser
           </span>
         </div>
@@ -103,12 +103,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[80px] w-[90px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[18px] border border-[#6C1DC9]/10 bg-white px-2 py-2 text-center text-[#6C1DC9] shadow-[0_6px_16px_rgba(61,17,116,0.06)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/30 hover:shadow-[0_10px_22px_rgba(108,29,201,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[88px] sm:w-[104px] sm:gap-2 sm:rounded-2xl sm:py-3"
+                className="group flex min-h-[82px] w-[90px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#3D1174] shadow-[0_5px_18px_rgba(47,24,69,0.045)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_10px_24px_rgba(47,24,69,0.09)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_5px_12px_rgba(108,29,201,0.2)] sm:h-9 sm:w-9">
+                <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-[#F0E8FA] text-[#6C1DC9] ring-1 ring-[#6C1DC9]/[0.06] sm:h-9 sm:w-9">
                   {getIcon(cat.iconName)}
                 </span>
-                <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#3D1174] sm:text-[11px]">
+                <span className="line-clamp-2 text-[10px] font-bold leading-tight text-[#38234B] sm:text-[11px]">
                   {cat.title}
                 </span>
               </button>

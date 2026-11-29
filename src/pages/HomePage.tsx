@@ -137,11 +137,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-0 pt-0 pb-1 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-none bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-3 py-3 text-white">
+        <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(167,123,255,0.38),transparent_42%),linear-gradient(145deg,#21102F_0%,#3D1174_48%,#53169D_100%)] px-5 pb-5 pt-4 text-white shadow-[0_18px_38px_rgba(38,13,61,0.18)]">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
-          <div className="relative z-10 flex justify-end">
-            <button type="button" onClick={() => setShowQuickSearch((open) => !open)} aria-label="Buka pencarian YUKU" aria-expanded={showQuickSearch} className="flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 text-white transition active:scale-95">
+          <div className="relative z-10 flex items-center justify-between"><div className="flex items-center gap-2"><span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[15px] font-black tracking-tight text-white">Y</span><span className="text-[12px] font-extrabold tracking-[0.22em] text-white">YUKU<span className="ml-1 text-[8px] font-semibold tracking-[0.18em] text-[#E9D8A6]">SOCIAL</span></span></div>
+            <button type="button" onClick={() => setShowQuickSearch((open) => !open)} aria-label="Buka pencarian YUKU" aria-expanded={showQuickSearch} className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.08] px-3 text-white/95 backdrop-blur-md transition active:scale-95">
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
@@ -156,15 +156,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[290px] text-[22px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-1.5 max-w-[290px] text-[11px] leading-relaxed text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.24)] ring-1 ring-white/60 transition active:scale-[0.97]">
+            <h1 className="mt-3 max-w-[300px] text-[27px] font-extrabold leading-[1.06] tracking-[-0.055em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-2 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#E9D8A6] px-5 text-[11px] font-extrabold text-[#2D1746] shadow-[0_8px_24px_rgba(10,4,20,0.22)] transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3 grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-white text-[#6C1DC9]"><Users className="h-[17px] w-[17px]" /></span>
+          <div className="relative z-10 mt-5 grid grid-cols-2 gap-2.5">
+            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] items-center gap-2.5 rounded-[17px] border border-white/15 bg-white/[0.09] px-3 text-left backdrop-blur-md transition active:scale-[0.98]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#E9D8A6] text-[#3D1174]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
             </button>
             <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[54px] items-center gap-2 rounded-[16px] border border-white/25 bg-white/18 px-2.5 text-left shadow-[0_6px_18px_rgba(24,8,48,0.12)] backdrop-blur-md transition active:scale-[0.98]">

@@ -413,7 +413,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="pointer-events-none absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
           <div className="relative">
             <div className="mb-1 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-purple-100">
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.07] px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.12em] text-purple-100/90">
                 <Sparkles className="h-3 w-3 text-[#C4A7FF]" /> YUKU DISCOVERY
               </span>
               <span className="text-[10px] font-semibold text-purple-100/90">Online & Offline</span>

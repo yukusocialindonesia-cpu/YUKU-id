@@ -35,7 +35,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
       loading="eager"
       decoding="async"
       onError={() => setImageFailed(true)}
-      className="block h-auto w-full"
+      className="block h-[104px] w-full object-contain sm:h-auto sm:max-h-48"
     />
   );
 };

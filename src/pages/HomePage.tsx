@@ -14,15 +14,15 @@ import { HomeFaqSection } from '../components/home/HomeFaqSection';
 import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
-import { PromotionRow } from '../types/database';
-import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { HeroSlideRow, PromotionRow } from '../types/database';
+import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
 const MobileHeroBanner: React.FC = () => {
-  const [slides, setSlides] = useState<Awaited<ReturnType<typeof fetchHeroSlidesFromSupabase>>>([]);
+  const [slides, setSlides] = useState<HeroSlideRow[]>([]);
   const [active, setActive] = useState(0);
   useEffect(() => {
     let mounted = true;

@@ -75,7 +75,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell =
-    'md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9E1F2] bg-white px-3 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-4px_18px_rgba(61,17,116,0.10)]';
+    'md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-slate-200 bg-white px-3 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-3px_12px_rgba(15,23,42,0.06)]';
 
   if (isAuthLoading) {
     return (
@@ -108,7 +108,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               >
                 <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-[#EEE5FF] text-[#6C1DC9]'
+                    ? 'bg-slate-100 text-[#53169D]'
                     : 'text-[#9298A7] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}

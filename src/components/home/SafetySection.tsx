@@ -57,7 +57,7 @@ export const SafetySection: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5 text-[10px] font-bold text-violet-100 md:pt-3 md:text-xs">
               <Lock className="w-4 h-4 shrink-0" />
-              <span>Data Identitas Terenkripsi</span>
+              <span>Dokumen Identitas Akses Terbatas</span>
             </div>
           </div>
 

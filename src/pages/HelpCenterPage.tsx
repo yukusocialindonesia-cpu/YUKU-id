@@ -199,7 +199,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                       placeholder="Jelaskan kendala Anda secara rinci..."
                       value={ticketData.message}
                       onChange={(e) => setTicketData({ ...ticketData, message: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-xs shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-sm shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
                     />
                   </div>
 
@@ -220,7 +220,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                     Draf Email Bantuan Disiapkan
                   </h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Terima kasih telah menghubungi Tim Dukungan YUKU. Aplikasi email Anda akan terbuka dengan pesan yang sudah disiapkan. Pesan belum terkirim sampai Anda menekan tombol Kirim di aplikasi email.
+                    Draf pesan bantuan sudah disiapkan. Aplikasi email Anda akan terbuka dengan isi pesan tersebut. Pesan belum terkirim sampai Anda menekan tombol Kirim di aplikasi email.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}

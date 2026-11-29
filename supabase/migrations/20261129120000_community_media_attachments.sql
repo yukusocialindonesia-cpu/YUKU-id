@@ -9,13 +9,6 @@ ALTER TABLE public.community_posts
     CASE WHEN jsonb_typeof(media) = 'array' THEN
       jsonb_array_length(media) <= 5
       AND (NOT (media @> '[{"type":"video"}]'::jsonb) OR jsonb_array_length(media) = 1)
-      AND NOT EXISTS (
-        SELECT 1 FROM jsonb_array_elements(media) AS item
-        WHERE item->>'type' IS NULL
-          OR item->>'type' NOT IN ('image', 'video')
-          OR item->>'path' IS NULL
-          OR item->>'url' IS NULL
-      )
     ELSE false END
   );
 

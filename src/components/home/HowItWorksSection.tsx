@@ -17,7 +17,7 @@ interface HowItWorksSectionProps {
 
 export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMoreClick }) => {
   return (
-    <section className="bg-gradient-to-b from-white via-[#FCFAFF] to-[#F8F5FF] py-5 md:py-16">
+    <section className="bg-transparent py-5 md:py-16">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Cara Kerja */}

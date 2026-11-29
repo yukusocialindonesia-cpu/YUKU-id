@@ -17,7 +17,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onViewAllFaqClic
     <section className="border-t border-[#6C1DC9]/[0.08] bg-gradient-to-b from-[#F8F5FF] via-white to-[#FCFAFF] py-5 md:py-20">
       <div className="mx-auto max-w-4xl px-3 sm:px-6 lg:px-8">
         <div className="text-center mb-4 md:mb-12">
-          <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9] sm:text-xs">
+          <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6C1DC9] sm:text-xs">
             Pertanyaan Umum
           </span>
           <h2 className="mb-1.5 text-[19px] font-extrabold leading-tight tracking-[-0.04em] text-[#3D1174] sm:text-3xl md:mb-3">

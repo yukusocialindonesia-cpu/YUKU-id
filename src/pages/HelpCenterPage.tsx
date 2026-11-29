@@ -167,7 +167,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                       placeholder="email@anda.com"
                       value={ticketData.email}
                       onChange={(e) => setTicketData({ ...ticketData, email: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-xs shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-sm shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
                     />
                   </div>
 
@@ -178,7 +178,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                     <select
                       value={ticketData.category}
                       onChange={(e) => setTicketData({ ...ticketData, category: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-xs shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                      className="w-full rounded-xl border border-slate-200/80 bg-white/75 p-3 text-sm shadow-inner outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
                     >
                       <option>Pertanyaan Umum</option>
                       <option>Kendala Pemesanan / Jadwal</option>
@@ -204,7 +204,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] py-3 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     <Send className="w-4 h-4" />
                     <span>Kirim Pesan Bantuan</span>

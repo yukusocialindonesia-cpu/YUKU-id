@@ -25,7 +25,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Real Friends. Real Moments.
           </p>
           <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-            YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan individu dengan pendamping aktivitas sosial (Talent) secara bermartabat, aman, dan menyenangkan.
+            YUKU adalah platform sosial yang menghubungkan pengguna dengan Talent untuk menemani berbagai aktivitas online maupun offline, seperti kulineran, menonton, menghadiri acara, dan berbagi hobi.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="space-y-3 pt-4 border-t border-purple-300/30 text-sm text-purple-100 leading-relaxed">
                 <div>
                   <strong className="text-white block font-semibold text-sm">Cakupan Wilayah:</strong>
-                  Seluruh Indonesia (kota-kota besar dan sekitarnya).
+                  Layanan tersedia mengikuti wilayah dan ketersediaan Talent yang tercantum di aplikasi.
                 </div>
                 <div>
                   <strong className="text-white block font-semibold text-sm">Target Pengguna:</strong>
@@ -60,7 +60,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </div>
                 <div>
                   <strong className="text-white block font-semibold text-sm">Prinsip Ruang:</strong>
-                  Hanya berlangsung di fasilitas umum atau komunikasi daring aman.
+                  Aktivitas offline wajib mengikuti aturan lokasi publik YUKU; aktivitas online dilakukan melalui kanal yang tersedia dan disepakati.
                 </div>
               </div>
             </div>
@@ -99,7 +99,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Ingin Mengalami Momen Nyata Bersama Teman Baru?
           </h2>
           <p className="text-sm sm:text-base text-slate-800 max-w-md mx-auto mb-6 leading-relaxed">
-            Jelajahi berbagai profil Talent terkurasi atau buat akun Customer untuk mulai memesan pendamping aktivitas.
+            Jelajahi profil Talent dan periksa ketersediaan layanan. Pengajuan booking mengikuti persyaratan akun, verifikasi, dan ketersediaan fitur.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button

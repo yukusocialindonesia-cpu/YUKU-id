@@ -59,6 +59,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'FAQ', href: '/faq' },
   ];
 
+  // Public visitor menu leads with YUKU's core products, then supporting information.
+  const visitorNavLinks: { label: string; href: AppRoute }[] = [
+    { label: 'Teman Aktivitas', href: '/talent' },
+    { label: 'Jasa Profesional', href: '/jasa-profesional' },
+    { label: 'Komunitas', href: '/komunitas' },
+    { label: 'Merchant Partner', href: '/merchant-partner' },
+    { label: 'Cara Kerja', href: '/cara-kerja' },
+    { label: 'Tentang YUKU', href: '/tentang' },
+    { label: 'Pusat Bantuan', href: '/bantuan' },
+    { label: 'FAQ', href: '/faq' },
+  ];
+
   const handleLinkClick = (href: AppRoute) => {
     setIsMobileMenuOpen(false);
     setIsAccountMenuOpen(false);
@@ -510,7 +522,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </>
             )}
 
-            {navLinks.filter((link) => !['/', '/talent', '/komunitas'].includes(link.href)).map((link) => (
+            {(currentUser
+              ? navLinks.filter((link) => !['/', '/talent', '/komunitas'].includes(link.href))
+              : visitorNavLinks
+            ).map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleLinkClick(link.href)}
@@ -524,12 +539,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {link.label}
               </button>
             ))}
-            <button
-              onClick={() => handleLinkClick('/bantuan')}
-              className="text-left min-h-11 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              Pusat Bantuan
-            </button>
           </nav>
 
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">

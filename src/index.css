@@ -194,11 +194,23 @@ body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    overscroll-behavior-x: none;
+  }
+
+  html {
+    overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
     overflow-wrap: break-word;
+    /* Lock the app canvas to the phone width. Keep vertical scrolling and
+       pinch zoom available, but prevent sideways page dragging. */
+    touch-action: pan-y pinch-zoom;
+  }
+
+  #root {
+    overflow-x: clip;
   }
 
   img,

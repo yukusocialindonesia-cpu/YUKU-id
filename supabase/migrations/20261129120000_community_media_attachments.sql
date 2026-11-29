@@ -7,18 +7,20 @@ ALTER TABLE public.community_posts
 ALTER TABLE public.community_posts
   ADD CONSTRAINT community_posts_media_shape_check CHECK (
     jsonb_typeof(media) = 'array'
-    AND jsonb_array_length(media) <= 5
-    AND (
-      jsonb_array_length(media) = 0
-      OR NOT EXISTS (
-        SELECT 1 FROM jsonb_array_elements(media) AS item
-        WHERE item->>'type' NOT IN ('image', 'video')
-          OR NULLIF(item->>'path', '') IS NULL
-          OR NULLIF(item->>'url', '') IS NULL
-      )
-    )
+    AND CASE WHEN jsonb_typeof(media) = 'array' THEN jsonb_array_length(media) <= 5 ELSE false END
   );
 
+-- Allow media-only posts while retaining the existing text length limit.
+ALTER TABLE public.community_posts
+  DROP CONSTRAINT IF EXISTS community_posts_body_check;
+ALTER TABLE public.community_posts
+  ADD CONSTRAINT community_posts_body_check CHECK (
+    char_length(btrim(body)) BETWEEN 1 AND 1200
+    OR (char_length(btrim(body)) = 0 AND jsonb_array_length(media) > 0)
+  );
+
+-- The bucket is public for reading published community media; writes and deletes
+-- are restricted to the authenticated owner's first path segment.
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
   'community-media',
@@ -46,4 +48,19 @@ FOR DELETE TO authenticated
 USING (
   bucket_id = 'community-media'
   AND (storage.foldername(name))[1] = (SELECT auth.uid())::text
+);
+
+-- Prevent authenticated members from attaching another member's storage path.
+DROP POLICY IF EXISTS community_posts_member_insert ON public.community_posts;
+CREATE POLICY community_posts_member_insert ON public.community_posts
+FOR INSERT TO authenticated
+WITH CHECK (
+  author_id = (SELECT auth.uid())
+  AND status = 'published'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM jsonb_array_elements(media) AS item
+    WHERE item->>'type' NOT IN ('image', 'video')
+       OR (item->>'path') NOT LIKE (SELECT auth.uid())::text || '/%'
+  )
 );

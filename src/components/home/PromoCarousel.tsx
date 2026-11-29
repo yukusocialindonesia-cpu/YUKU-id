@@ -73,7 +73,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   };
 
   return (
-    <section aria-label="Ruang Promosi YUKU" className="relative bg-gradient-to-b from-white via-[#F8FAFF] to-[#F6F1FF] py-4 sm:py-10">
+    <section aria-label="Ruang Promosi YUKU" className="relative bg-transparent py-4 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
           <div className="aspect-[16/9] w-full animate-pulse rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-br from-[#F6F1FF] to-slate-100 sm:rounded-3xl md:mx-auto md:max-w-[1000px]" />

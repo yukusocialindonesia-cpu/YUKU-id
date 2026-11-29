@@ -26,6 +26,8 @@ jobs:
     env:
       SUPABASE_URL: https://sbqvltqzzcsqzijgumld.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       YUKU_OTA_VERSION: ${{ inputs.version || format('1.0.{0}', github.run_number) }}
     steps:
       - uses: actions/checkout@v4
@@ -35,14 +37,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Validate publishing secret
+      - name: Validate OTA and Supabase configuration
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]]; then
-            echo "::error::Missing GitHub Actions secret: SUPABASE_SERVICE_ROLE_KEY"
-            exit 1
-          fi
+          for name in SUPABASE_SERVICE_ROLE_KEY VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
       - name: Install dependencies
         run: npm ci
       - name: Build web bundle

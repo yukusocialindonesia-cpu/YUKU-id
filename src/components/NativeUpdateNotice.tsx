@@ -32,6 +32,9 @@ export function NativeUpdateNotice() {
           CapacitorUpdater.addListener('updateFailed', () => {
             if (active) setNotice({ kind: 'failed' });
           }),
+          CapacitorUpdater.addListener('majorAvailable', (event) => {
+            if (active) setNotice({ kind: 'native', version: event.version });
+          }),
         ]);
 
         if (active) handles.push(...listeners);
@@ -65,8 +68,14 @@ export function NativeUpdateNotice() {
       message: 'YUKU tetap menggunakan versi yang sekarang. Coba lagi saat koneksi internet stabil.',
       Icon: RefreshCw,
     },
+    native: {
+      title: 'Pembaruan aplikasi diperlukan',
+      message: 'Versi ini memerlukan APK YUKU terbaru. Perbarui aplikasi melalui sumber instalasi resmi.',
+      Icon: RefreshCw,
+    },
   }[notice.kind];
 
+  if (!content) return null;
   const Icon = content.Icon;
 
   return (

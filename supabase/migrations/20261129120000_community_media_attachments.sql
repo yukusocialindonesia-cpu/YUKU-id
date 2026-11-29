@@ -8,9 +8,13 @@ ALTER TABLE public.community_posts
   ADD CONSTRAINT community_posts_media_shape_check CHECK (
     CASE WHEN jsonb_typeof(media) = 'array' THEN
       jsonb_array_length(media) <= 5
-      AND (
-        NOT (media @> '[{"type":"video"}]'::jsonb)
-        OR jsonb_array_length(media) = 1
+      AND (NOT (media @> '[{"type":"video"}]'::jsonb) OR jsonb_array_length(media) = 1)
+      AND NOT EXISTS (
+        SELECT 1 FROM jsonb_array_elements(media) AS item
+        WHERE item->>'type' IS NULL
+          OR item->>'type' NOT IN ('image', 'video')
+          OR item->>'path' IS NULL
+          OR item->>'url' IS NULL
       )
     ELSE false END
   );
@@ -45,6 +49,18 @@ FOR INSERT TO authenticated
 WITH CHECK (
   bucket_id = 'community-media'
   AND (storage.foldername(name))[1] = (SELECT auth.uid())::text
+  AND EXISTS (
+    SELECT 1
+    FROM public.users u
+    JOIN public.user_identities ui ON ui.id = u.id
+    JOIN public.talent_profiles tp ON tp.id = u.id
+    WHERE u.id = (SELECT auth.uid())
+      AND u.role = 'talent'::public.user_role_type
+      AND u.account_status = 'active'::public.account_status_type
+      AND u.is_verified_18 IS TRUE
+      AND ui.ktp_verification_status = 'verified'::public.ktp_status_type
+      AND tp.is_approved IS TRUE
+  )
 );
 
 DROP POLICY IF EXISTS community_media_owner_delete ON storage.objects;
@@ -62,6 +78,18 @@ FOR INSERT TO authenticated
 WITH CHECK (
   author_id = (SELECT auth.uid())
   AND status = 'published'
+  AND EXISTS (
+    SELECT 1
+    FROM public.users u
+    JOIN public.user_identities ui ON ui.id = u.id
+    JOIN public.talent_profiles tp ON tp.id = u.id
+    WHERE u.id = (SELECT auth.uid())
+      AND u.role = 'talent'::public.user_role_type
+      AND u.account_status = 'active'::public.account_status_type
+      AND u.is_verified_18 IS TRUE
+      AND ui.ktp_verification_status = 'verified'::public.ktp_status_type
+      AND tp.is_approved IS TRUE
+  )
   AND NOT EXISTS (
     SELECT 1
     FROM jsonb_array_elements(media) AS item

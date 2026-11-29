@@ -103,9 +103,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[82px] w-[90px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#3D1174] shadow-[0_5px_18px_rgba(47,24,69,0.045)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_10px_24px_rgba(47,24,69,0.09)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
+                className="group flex min-h-[88px] w-[94px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-[20px] border border-[#E9DDF8] bg-gradient-to-b from-white to-[#F8F3FF] px-2 py-2.5 text-center text-[#3D1174] shadow-[0_7px_20px_rgba(47,24,69,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_12px_26px_rgba(47,24,69,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[94px] sm:w-[108px] sm:gap-2 sm:rounded-[22px] sm:py-3"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#3D1174] text-white shadow-[0_5px_12px_rgba(108,29,201,0.22)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#7B35D2] via-[#6C1DC9] to-[#3D1174] text-white shadow-[0_7px_15px_rgba(108,29,201,0.28)] ring-1 ring-white/90 transition-transform group-hover:scale-110 sm:h-11 sm:w-11">
                   {getIcon(cat.iconName)}
                 </span>
                 <span className="line-clamp-2 text-[10px] font-extrabold leading-tight text-[#38234B] sm:text-[11px]">

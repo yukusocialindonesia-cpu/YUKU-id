@@ -22,7 +22,7 @@ export const TermsPage: React.FC = () => {
         </div>
 
         {/* Highlight Alert */}
-        <div className="mb-8 space-y-2 rounded-3xl border border-violet-800/70 bg-gradient-to-br from-[#251044] via-purple-950 to-[#4c1d75] p-5 text-xs leading-relaxed text-white shadow-[0_24px_55px_-25px_rgba(46,16,101,0.55)] sm:p-6">
+        <div className="mb-8 space-y-2 rounded-3xl border border-violet-800/70 bg-gradient-to-br from-[#251044] via-purple-950 to-[#4c1d75] p-5 text-sm leading-relaxed text-white shadow-[0_24px_55px_-25px_rgba(46,16,101,0.55)] sm:p-6">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
             <ShieldCheck className="w-5 h-5 shrink-0" />
             <span>Prinsip Fundamental Platform YUKU</span>
@@ -33,7 +33,7 @@ export const TermsPage: React.FC = () => {
         </div>
 
         {/* Terms Articles */}
-        <div className="space-y-8 rounded-[2rem] border border-white/80 bg-white/80 p-6 text-xs leading-relaxed text-slate-700 shadow-[0_28px_75px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10 sm:text-sm">
+        <div className="space-y-8 rounded-[2rem] border border-white/80 bg-white/80 p-6 text-sm leading-relaxed text-slate-700 shadow-[0_28px_75px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10 sm:text-sm">
           {/* Pasal 1 */}
           <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
@@ -43,7 +43,7 @@ export const TermsPage: React.FC = () => {
               1.1 <strong>YUKU</strong> adalah platform marketplace yang mempertemukan pengguna (Customer) dengan mitra penyedia jasa pertemanan sosial (Talent) untuk menemani aktivitas seperti ngopi, kulineran, jalan santai, menonton film, menghadiri acara sosial/formal, atau berdiskusi secara daring (online).
             </p>
             <p>
-              1.2 Pembayaran melalui platform dan sistem escrow dirancang untuk melindungi transaksi antara Customer dan Talent. Pemesanan yang diajukan menunggu penyelesaian pembayaran sebelum dikonfirmasi oleh Talent.
+              1.2 Fitur pembayaran dan pemesanan dapat digunakan sesuai ketersediaan yang ditampilkan di aplikasi. Untuk metode pembayaran manual, status transaksi harus diperiksa dan diverifikasi sebelum booking dianggap dibayar. Jangan menganggap dana telah diterima hanya karena bukti pembayaran diunggah.
             </p>
           </section>
 
@@ -56,7 +56,7 @@ export const TermsPage: React.FC = () => {
               2.1 Pengguna (baik Customer maupun Talent) wajib berusia <strong>minimal 18 (delapan belas) tahun</strong> pada saat pendaftaran akun.
             </p>
             <p>
-              2.2 YUKU mensyaratkan verifikasi identitas resmi (e-KTP dan swafoto) bagi Customer maupun Talent sebelum dapat mengajukan pemesanan atau tampil di katalog publik.
+              2.2 Customer wajib menyelesaikan verifikasi identitas sebelum mengajukan booking. Talent wajib menyelesaikan verifikasi identitas dan persyaratan layanan sebelum tampil di katalog atau menerima booking.
             </p>
           </section>
 
@@ -94,7 +94,7 @@ export const TermsPage: React.FC = () => {
               4.4 <strong>Ketentuan Komunitas:</strong> Apresiasi komunitas hanya berlaku untuk transaksi yang valid, selesai, dan pembayarannya terverifikasi. Apresiasi tidak berlaku untuk transaksi pembatalan, pengembalian dana (refund), maupun rujukan diri sendiri.
             </p>
             <p>
-              4.5 <strong>Batas Minimum Pencairan Dana:</strong> Penarikan saldo pendapatan Talent ke rekening bank lokal terdaftar memiliki nilai minimum <strong>{formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}</strong>.
+              4.5 <strong>Batas Minimum Pencairan Dana:</strong> Pengajuan pencairan mengikuti batas minimum yang ditampilkan pada halaman saldo/pencairan YUKU, ketersediaan saldo, dan pemeriksaan admin.
             </p>
           </section>
 
@@ -104,7 +104,7 @@ export const TermsPage: React.FC = () => {
               5. Pembatalan dan Pengembalian Dana
             </h2>
             <p>
-              5.1 Rancangan sistem mengizinkan pengembalian dana jika pembatalan dilakukan sesuai ketentuan sebelum waktu pertemuan. Transaksi yang dibatalkan atau direfund tidak menghasilkan komisi referral.
+              5.1 Pengembalian dana hanya diproses jika memenuhi kebijakan pembatalan dan hasil pemeriksaan YUKU. Status refund mengikuti proses verifikasi dan tidak dianggap selesai sebelum statusnya diperbarui di aplikasi.
             </p>
             <p>
               5.2 Talent berhak menolak atau menghentikan sesi sewaktu-waktu jika Customer melanggar batas kenyamanan atau etika ruang publik.
@@ -117,7 +117,7 @@ export const TermsPage: React.FC = () => {
               6. Ketersediaan Layanan & Pembaruan Sistem
             </h2>
             <p>
-              6.1 Pendaftaran akun, pengajuan verifikasi identitas e-KTP, penelusuran katalog Talent, dan pengajuan jadwal pemesanan beroperasi secara langsung pada sistem YUKU. Fitur integrasi kanal pembayaran otomatis terus dikembangkan mengikuti kesiapan mitra pembayaran resmi.
+              6.1 Fitur yang dapat digunakan mengikuti status dan ketersediaan yang ditampilkan di aplikasi. Metode pembayaran dan proses booking dapat berubah sesuai kesiapan operasional dan mitra pembayaran.
             </p>
           </section>
         </div>

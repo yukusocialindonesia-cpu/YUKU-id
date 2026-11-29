@@ -75,7 +75,7 @@ const MobileHeroBanner: React.FC<{ onNavigate: (path: AppRoute) => void }> = ({ 
   const activeSlide = slides[active];
   const bannerLink = activeSlide?.link_url?.trim() || '';
   const internalLink = bannerLink.startsWith('/');
-  const externalLink = /^https?:\\/\\//i.test(bannerLink);
+  const externalLink = bannerLink.startsWith('https://') || bannerLink.startsWith('http://');
   return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
     {slides.map((slide, index) => <React.Fragment key={slide.id}>
       {brokenSlides[slide.id] ? (

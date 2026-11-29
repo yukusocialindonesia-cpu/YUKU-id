@@ -23,7 +23,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onViewAllFaqClic
           <h2 className="mb-1.5 text-[19px] font-extrabold leading-tight tracking-[-0.04em] text-[#3D1174] sm:text-3xl md:mb-3">
             Sering Ditanyakan Seputar YUKU
           </h2>
-          <p className="mx-auto max-w-2xl text-[11px] leading-relaxed text-slate-600 sm:text-sm">
+          <p className="mx-auto max-w-2xl text-[13px] leading-relaxed text-slate-700 sm:text-sm">
             Jawaban transparan mengenai konsep pertemanan berbayar, keamanan, dan aturan platform.
           </p>
         </div>
@@ -49,7 +49,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onViewAllFaqClic
               </button>
 
               {openIndex === idx && (
-                <div className="border-t border-[#6C1DC9]/[0.08] bg-[#FEFDFF] px-3.5 py-3 text-[11px] leading-relaxed text-slate-600 sm:px-5 sm:py-4 sm:text-sm">
+                <div className="border-t border-[#6C1DC9]/[0.08] bg-[#FEFDFF] px-3.5 py-3 text-[13px] leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-sm">
                   {item.a}
                 </div>
               )}
@@ -60,7 +60,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onViewAllFaqClic
         <div className="mt-3 text-center sm:mt-8">
           <button
             onClick={onViewAllFaqClick}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#F6F1FF] px-4 text-[11px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/10 sm:min-h-11 sm:text-sm"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#F6F1FF] px-4 text-[12px] font-extrabold text-[#6C1DC9] transition-colors hover:bg-[#6C1DC9]/10 sm:min-h-11 sm:text-sm"
           >
             <span>Buka Pusat Bantuan & FAQ Lengkap</span>
             <ArrowRight className="w-4 h-4" />

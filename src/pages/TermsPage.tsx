@@ -1,5 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Ban, FileText, CheckCircle2, AlertOctagon } from 'lucide-react';
+import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
+import { formatRupiah } from '../utils/formatters';
 
 export const TermsPage: React.FC = () => {
   return (
@@ -92,7 +94,7 @@ export const TermsPage: React.FC = () => {
               4.4 <strong>Ketentuan Komunitas:</strong> Apresiasi komunitas hanya berlaku untuk transaksi yang valid, selesai, dan pembayarannya terverifikasi. Apresiasi tidak berlaku untuk transaksi pembatalan, pengembalian dana (refund), maupun rujukan diri sendiri.
             </p>
             <p>
-              4.5 <strong>Batas Minimum Pencairan Dana:</strong> Pengajuan pencairan mengikuti batas minimum yang ditampilkan pada halaman saldo/pencairan YUKU, ketersediaan saldo, dan pemeriksaan admin.
+              4.5 <strong>Batas Minimum Pencairan Dana:</strong> Pengajuan pencairan saldo Talent memiliki batas minimum <strong>{formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}</strong>, harus tersedia dalam saldo yang dapat dicairkan, dan tetap melalui pemeriksaan tim Finance YUKU.
             </p>
           </section>
 

@@ -20,13 +20,13 @@ export const TalentCtaSection: React.FC<TalentCtaSectionProps> = ({
         <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Left Content: Customer-First */}
           <div className="lg:col-span-7">
-            <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-violet-200 sm:text-xs">
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-violet-200 sm:text-xs">
               Mulai Pengalaman Sosial Baru
             </span>
             <h2 className="mb-1.5 max-w-xl text-[21px] font-extrabold leading-tight tracking-[-0.04em] text-white sm:text-4xl md:mb-4">
               Temukan Pengalaman & Layanan yang Kamu Butuhkan
             </h2>
-            <p className="mb-3 max-w-2xl text-[11px] leading-relaxed text-violet-100/85 sm:text-base md:mb-5">
+            <p className="mb-3 max-w-2xl text-[13px] leading-relaxed text-violet-100/85 sm:text-base md:mb-5">
               Temukan teman untuk aktivitas sosial atau layanan profesional. Cek profil, jadwal, dan detailnya sebelum memesan.
             </p>
 
@@ -35,10 +35,10 @@ export const TalentCtaSection: React.FC<TalentCtaSectionProps> = ({
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-200 sm:h-4 sm:w-4" />
                 <div>
-                  <strong className="block text-[10px] font-bold leading-tight text-white sm:text-sm">
+                  <strong className="block text-[12px] font-bold leading-tight text-white sm:text-sm">
                     Proses Verifikasi Penyedia
                   </strong>
-                  <span className="text-[9px] leading-snug text-violet-100/75 sm:text-xs">
+                  <span className="text-[12px] leading-relaxed text-violet-100/85 sm:text-xs">
                     Penyedia mengikuti proses verifikasi sesuai jenis layanan dan kebijakan YUKU.
                   </span>
                 </div>
@@ -136,13 +136,13 @@ export const TalentCtaSection: React.FC<TalentCtaSectionProps> = ({
               <div className="flex shrink-0 flex-col gap-1.5">
                 <button
                   onClick={onRegisterClick}
-                  className="min-h-9 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-[10px] font-bold text-white transition-colors hover:bg-white/20 sm:text-[11px]"
+                  className="min-h-9 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-[12px] font-bold text-white transition-colors hover:bg-white/20 sm:text-[11px]"
                 >
                   Daftar Talent
                 </button>
                 <button
                   onClick={onProfessionalRegisterClick}
-                  className="min-h-9 rounded-lg bg-white px-3 py-2 text-[10px] font-bold text-[#53169D] transition-colors hover:bg-violet-100 sm:text-[11px]"
+                  className="min-h-9 rounded-lg bg-white px-3 py-2 text-[12px] font-bold text-[#53169D] transition-colors hover:bg-violet-100 sm:text-[11px]"
                 >
                   Daftar Profesional
                 </button>

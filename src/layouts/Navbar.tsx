@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User, Sparkles, LogOut, ShoppingBag, ShieldCheck, KeyRound, ChevronDown, Bell, Store } from 'lucide-react';
+import { Menu, X, User, Sparkles, LogOut, ShoppingBag, ShieldCheck, KeyRound, ChevronDown, Store } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { NotificationBell } from '../components/common/NotificationBell';
 import { AppRoute } from '../types/navigation';
@@ -157,17 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 userRole={userRole}
                 onNavigate={handleLinkClick}
               />
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleLinkClick('/login')}
-                aria-label="Masuk untuk melihat notifikasi"
-                title="Masuk untuk melihat notifikasi"
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#DCC9F5] bg-white/90 text-slate-700 shadow-sm transition hover:border-[#8B5CF6]/50 hover:bg-[#F6F1FF] hover:text-[#53169D]"
-              >
-                <Bell className="h-4 w-4" />
-              </button>
-            )}
+)
             <div className="hidden xl:flex items-center gap-3">
             {currentUser ? (
               <div className="flex items-center gap-2.5">
@@ -368,7 +358,25 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="xl:hidden flex items-center gap-2">
+            <div className="xl:hidden flex items-center gap-1.5">
+            {!currentUser && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('/login')}
+                  className="min-h-10 rounded-xl px-2.5 text-xs font-bold text-[#53169D] transition-colors hover:bg-[#F6F1FF]"
+                >
+                  Masuk
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('/register')}
+                  className="min-h-10 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-3 text-xs font-bold text-white shadow-sm transition hover:shadow-md"
+                >
+                  Daftar
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}

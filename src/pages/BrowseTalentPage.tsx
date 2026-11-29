@@ -405,12 +405,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.12),_transparent_34%),#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
+    <div className="min-h-screen bg-[#F6F1FF] pb-24 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah: mobile-first discovery hero */}
-        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-[26px] sm:rounded-[28px] border border-white/15 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-4 pb-5 pt-5 text-white shadow-[0_18px_40px_rgba(58,19,87,0.22)] ring-1 ring-white/10 sm:px-7 sm:py-7">
-          <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-300/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
+        <section className="relative mb-3 sm:mb-5 overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#3D1174] px-4 pb-5 pt-5 text-white sm:px-7 sm:py-7">
           <div className="relative">
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-purple-100">
@@ -499,11 +497,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 bg-[#F6F1FF] px-3 pb-2 pt-1 sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative bg-white p-2 sm:p-5 rounded-2xl sm:rounded-[26px] border border-white shadow-[0_12px_30px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 mb-1 sm:mb-8 space-y-2 sm:space-y-4">
+        <div className="relative bg-white p-2 sm:p-5 rounded-2xl sm:rounded-[24px] border border-[#E8DDF8] shadow-sm mb-1 sm:mb-8 space-y-2 sm:space-y-4">
           {/* Row 1: Search & City & Reset */}
           <div className="grid grid-cols-12 md:grid-cols-12 gap-2 sm:gap-3">
             {/* Search and city selector share one pill, matching the mobile reference */}
-            <div className="col-span-10 md:col-span-9 flex min-w-0 items-center overflow-visible rounded-full border border-slate-200/80 bg-white shadow-sm">
+            <div className="col-span-10 md:col-span-9 flex min-w-0 items-center overflow-visible rounded-full border border-[#E8DDF8] bg-white">
               <div className="relative min-w-0 flex-1">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
                 <input

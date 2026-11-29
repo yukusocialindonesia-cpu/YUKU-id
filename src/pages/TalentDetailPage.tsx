@@ -507,7 +507,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     return (
       <div className="py-16 bg-[#F6F1FF]">
         <div className="max-w-xl mx-auto px-4 text-center">
-          <div className="p-6 rounded-3xl bg-white/85 border border-rose-200/80 text-rose-900 text-xs space-y-3 shadow-[0_20px_48px_-24px_rgba(159,18,57,0.28)] ring-1 ring-white/80 backdrop-blur-xl">
+          <div className="p-5 rounded-2xl bg-white border border-rose-200 text-rose-900 text-xs space-y-3 shadow-sm">
             <AlertCircle className="w-8 h-8 text-rose-600 mx-auto" />
             <p>{errorMsg}</p>
             <button
@@ -526,7 +526,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   if (!talent) {
     return (
       <div className="py-16 bg-[#F6F1FF]">
-        <div className="max-w-md mx-auto px-4 text-center bg-white/85 p-8 rounded-3xl border border-white shadow-[0_24px_56px_-28px_rgba(76,29,149,0.30)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-xl space-y-3">
+        <div className="max-w-md mx-auto px-4 text-center bg-white p-7 rounded-2xl border border-[#E8DDF8] shadow-sm space-y-3">
           <Users className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="font-bold text-slate-800 text-base">Talent Tidak Ditemukan</h3>
           <p className="text-xs text-slate-500">
@@ -544,7 +544,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.14),_transparent_38%),linear-gradient(180deg,#F6F1FF_0%,#F6F1FF_100%)]">
+    <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[#F6F1FF]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link */}
         <button
@@ -583,7 +583,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 };
                 return (
                   <>
-                    <div className="relative mx-0 sm:mx-0 rounded-[24px] sm:rounded-[30px] overflow-hidden w-full aspect-[4/3.8] max-h-[44vh] sm:aspect-[4/4.4] sm:max-h-none bg-[#6C1DC9] shadow-[0_18px_42px_rgba(61,17,116,0.18)] ring-1 ring-white/70">
+                    <div className="relative mx-0 sm:mx-0 rounded-[22px] sm:rounded-[28px] overflow-hidden w-full aspect-[4/3.8] max-h-[44vh] sm:aspect-[4/4.4] sm:max-h-none bg-[#6C1DC9]">
                       {heroUrl && !avatarFailed ? (
                         <PhotoLightbox
                           src={heroUrl}
@@ -617,7 +617,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </button>
                     </div>
 
-                    <div className="relative -mt-5 mx-2 rounded-[22px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-[0_14px_34px_rgba(61,17,116,0.12)] ring-1 ring-white/80 space-y-3 sm:px-5">
+                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-3 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">
@@ -737,7 +737,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               })()}
             </div>
             {/* Header Card (desktop) */}
-            <div className="hidden lg:block bg-white rounded-[30px] border border-[#E8DDF8] p-4 sm:p-6 md:p-8 shadow-[0_20px_48px_rgba(61,17,116,0.10)] ring-1 ring-white/80 backdrop-blur-xl">
+            <div className="hidden lg:block bg-white rounded-[26px] border border-[#E8DDF8] p-4 sm:p-6 md:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                 {/* Avatar */}
                 <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[26px] overflow-hidden bg-[#F6F1FF] shrink-0 border-2 border-white shadow-[0_14px_32px_rgba(61,17,116,0.18)] ring-1 ring-[#DCC9F5] relative flex items-center justify-center">
@@ -880,7 +880,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
             {/* Galeri Foto & Video Card */}
             {(photoMedia.length > 0 || videoMedia.length > 0) ? (
-              <div className="rounded-2xl border border-[#E8DDF8] bg-white p-3 shadow-[0_10px_28px_rgba(61,17,116,0.06)] sm:rounded-[28px] sm:p-6 md:p-8 sm:shadow-[0_16px_40px_rgba(76,29,149,0.08)] sm:ring-1 sm:ring-purple-100/70 space-y-4 sm:space-y-6">
+              <div className="rounded-2xl border border-[#E8DDF8] bg-white p-3 sm:rounded-[24px] sm:p-6 md:p-8 shadow-sm space-y-4 sm:space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="w-5 h-5 text-[#6C1DC9]" />

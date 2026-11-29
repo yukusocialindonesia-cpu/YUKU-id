@@ -2240,7 +2240,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                               id: c.id,
                               ktp_storage_path: null,
                               evidencePath: c.selfie_storage_path,
-                              evidenceLabel: 'Selfie dengan KTP',
+                              evidenceLabel: 'Foto Selfie',
                               full_legal_name: c.full_legal_name,
                             })}
                             disabled={loadingCustomerKtpId === c.id}
@@ -2252,7 +2252,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       </div>
                       {!c.selfie_storage_path && (
                         <div className="text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
-                          Selfie dengan KTP belum tertaut. Verifikasi belum dapat disetujui.
+                          Foto selfie belum tertaut. Verifikasi belum dapat disetujui.
                         </div>
                       )}
                       {c.ktp_rejection_reason && (
@@ -2731,7 +2731,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </button>
                 {!selectedKtpItem.selfie_storage_path && (
                   <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    Selfie belum tertaut. Bukti selfie wajib untuk akun yang juga memiliki profil Customer; akun Talent saja dapat diverifikasi dengan foto KTP. Database akan memvalidasi persyaratan ini saat persetujuan.
+                    Foto selfie wajib untuk semua akun Customer dan Talent. Pengajuan belum dapat disetujui sebelum selfie tersedia.
                   </p>
                 )}
                 {selectedKtpItem.selfie_storage_path && (
@@ -2748,7 +2748,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     disabled={loadingCustomerKtpId === selectedKtpItem.id}
                     className="min-h-11 w-full sm:w-auto px-4 py-2.5 rounded-lg bg-slate-800 text-white font-bold text-xs hover:bg-slate-900 disabled:opacity-50"
                   >
-                    Lihat Selfie dengan KTP
+                    Lihat Foto Selfie
                   </button>
                 )}
               </div>
@@ -2782,7 +2782,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   selectedKtpItem.is_approved ||
                   !selectedKtpItem.ktp_storage_path ||
                   !selectedKtpItem.ktp_number ||
-                  !/^\d{16}$/.test(selectedKtpItem.ktp_number)
+                  !/^\d{16}$/.test(selectedKtpItem.ktp_number) ||
+                  !selectedKtpItem.selfie_storage_path
                 }
                 className="min-h-11 px-5 py-2 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
               >

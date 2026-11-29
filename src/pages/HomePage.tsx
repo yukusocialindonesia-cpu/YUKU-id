@@ -14,69 +14,13 @@ import { HomeFaqSection } from '../components/home/HomeFaqSection';
 import { EcosystemSection } from '../components/home/EcosystemSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
-import { HeroSlideRow, PromotionRow } from '../types/database';
-import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { PromotionRow } from '../types/database';
+import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
-const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
-
-function readMobileHeroSlidesCache(): HeroSlideRow[] {
-  try {
-    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
-  try {
-    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
-    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-  } catch {
-    // Cache is optional; banner rendering must continue if storage is unavailable.
-  }
-}
-
-const MobileHeroBanner: React.FC = () => {
-  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
-  const [active, setActive] = useState(0);
-  const reduceMotion = useReducedMotion();
-  const loadSlides = useCallback(async () => {
-    try {
-      const rows = await fetchHeroSlidesFromSupabase();
-      setSlides(rows);
-      setActive(0);
-      writeMobileHeroSlidesCache(rows);
-    } catch (error) {
-      console.warn('YUKU: banner mobile gagal dimuat; memakai cache.', error);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadSlides();
-    window.addEventListener('online', loadSlides);
-    return () => window.removeEventListener('online', loadSlides);
-  }, [loadSlides]);
-
-  useEffect(() => {
-    if (slides.length <= 1 || reduceMotion) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [slides.length, reduceMotion]);
-
-  if (slides.length === 0) return null;
-  return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-    {slides.map((slide, index) => <img key={slide.id} src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />)}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/82 via-[#330089]/58 to-[#330089]/30" />
-    <div className="absolute inset-0 bg-gradient-to-t from-[#1B004D]/38 via-transparent to-[#1B004D]/12" />
-  </div>;
-};
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const reveal = (delay = 0) => reduceMotion ? {} : {
@@ -194,7 +138,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-0 pt-0 pb-1 md:hidden">
         <div className="relative isolate overflow-hidden rounded-none bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] px-3 py-3 text-white">
-          <MobileHeroBanner />
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative z-10 flex justify-end">

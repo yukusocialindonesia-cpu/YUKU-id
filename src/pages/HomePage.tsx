@@ -137,7 +137,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-0 pt-0 pb-1 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(167,123,255,0.38),transparent_42%),linear-gradient(145deg,#21102F_0%,#3D1174_48%,#53169D_100%)] px-5 pb-5 pt-4 text-white shadow-[0_18px_38px_rgba(38,13,61,0.18)]">
+        <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(167,123,255,0.38),transparent_42%),linear-gradient(145deg,#21102F_0%,#3D1174_48%,#53169D_100%)] px-5 pb-4 pt-3 text-white shadow-[0_18px_38px_rgba(38,13,61,0.18)]">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[22px] border-white/[0.07]" />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-[#8B5CF6]/30 blur-2xl" />
           <div className="relative z-10 flex items-center justify-end">
@@ -152,17 +152,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button type="submit" className="rounded-full bg-[#6C1DC9] px-3 py-2 text-[10px] font-bold text-white">Cari</button>
             </form>
           )}
-          <div className="relative z-10 mt-2">
+          <div className="relative z-10 mt-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-3 max-w-[300px] text-[27px] font-extrabold leading-[1.06] tracking-[-0.055em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#E9D8A6] px-5 text-[11px] font-extrabold text-[#2D1746] shadow-[0_8px_24px_rgba(10,4,20,0.22)] transition active:scale-[0.97]">
+            <h1 className="mt-2.5 max-w-[300px] text-[26px] font-extrabold leading-[1.06] tracking-[-0.055em]">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[285px] text-[12px] leading-[1.65] text-white/72">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#E9D8A6] px-5 text-[11px] font-extrabold text-[#2D1746] shadow-[0_8px_24px_rgba(10,4,20,0.22)] transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-5 grid grid-cols-2 gap-2.5">
+          <div className="relative z-10 mt-4 grid grid-cols-2 gap-2.5">
             <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[58px] items-center gap-2.5 rounded-[17px] border border-white/15 bg-white/[0.09] px-3 text-left backdrop-blur-md transition active:scale-[0.98]">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#E9D8A6] text-[#3D1174]"><Users className="h-[17px] w-[17px]" /></span>
               <span className="min-w-0"><span className="block text-[11px] font-extrabold leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[9px] text-white/65">Cari teman seru</span></span>
@@ -188,15 +188,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section bg-transparent">
-        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
-      </motion.div>
-
-      <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
+      <motion.div key={`featured-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
         />
+      </motion.div>
+
+      <motion.div key={`mode-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section bg-transparent">
+        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
       <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>

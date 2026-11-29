@@ -5,6 +5,7 @@ import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
 import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
@@ -155,6 +156,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const TALENT_BATCH_SIZE = 100;
   const TALENT_DISPLAY_STEP = 12;
 
+  const getMarketplaceFilters = (): MarketplaceTalentFilters => ({
+    activity: selectedActivity,
+    gender: selectedGender,
+    mode: selectedMode as 'all' | 'online' | 'offline',
+    sortBy,
+  });
+
   const loadMarketplaceData = async (searchTerm = searchQuery) => {
     const requestId = ++searchRequestRef.current;
     setLoading(true);
@@ -170,7 +178,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
-        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm),
+        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
@@ -213,7 +221,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances]);
+  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -225,7 +233,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     const requestedSearch = searchQuery;
     try {
       const offset = nextTalentOffsetRef.current;
-      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch);
+      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
       // Ignore a page response if the user has since started a new search.
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       if (nextBatch.length > 0) {
@@ -364,13 +372,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const displayTalents = useMemo(() => {
     const items = [...filteredTalents];
-    if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) return items;
-    return items.sort((a, b) => {
-      if (sortBy === 'newest') return getCreatedAtTimestamp(b.createdAt) - getCreatedAtTimestamp(a.createdAt);
-      if (sortBy === 'popular') return (b.reviewCount ?? 0) - (a.reviewCount ?? 0) || (b.rating ?? 0) - (a.rating ?? 0);
-      return (b.rating ?? 0) - (a.rating ?? 0) || (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
-    });
-  }, [filteredTalents, sortBy, customerLocation, nearestTalentDistances, selectedMode]);
+    // Supabase has already sorted the complete filtered result set before pagination.
+    // GPS mode is the only client-side override because distances come from its RPC.
+    if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) {
+      return items;
+    }
+    return items;
+  }, [filteredTalents, customerLocation, nearestTalentDistances, selectedMode]);
 
   const getActivityIcon = (category: ActivityCategory) => {
     const key = `${category.iconName} ${category.title}`.toLowerCase();
@@ -650,7 +658,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
 
             <div className="text-slate-500 font-medium tabular-nums">
-              Menampilkan <strong>{filteredTalents.length}</strong> Talent
+              Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
           </div>
             <button

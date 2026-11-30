@@ -62,7 +62,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
 
   return (
-    <section className="relative w-full bg-transparent py-4 sm:py-8">
+    <section className="relative w-full bg-transparent py-3 sm:py-8">
       <style>{`
         @keyframes yuku-activity-pulse {
           0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(102,30,200,.10); }

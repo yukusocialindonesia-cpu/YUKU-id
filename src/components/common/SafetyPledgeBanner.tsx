@@ -14,7 +14,7 @@ export const SafetyPledgeBanner: React.FC = () => {
               Komitmen Integritas & Keselamatan YUKU
             </h4>
             <p className="text-purple-200/80 text-xs">
-              Social Experience & Paid Companionship Marketplace pertama yang aman dan beradab di Indonesia.
+              YUKU menghubungkan teman aktivitas, komunitas, dan layanan profesional dalam ruang yang aman dan saling menghormati.
             </p>
           </div>
         </div>

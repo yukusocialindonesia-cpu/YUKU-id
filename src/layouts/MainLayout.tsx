@@ -44,7 +44,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     if (route.endsWith('/:id')) return currentPath.startsWith(route.slice(0, -4));
     return currentPath === route;
   });
-  const { user, role, accessSnapshot } = useAuth();
+  const { user } = useAuth();
 
   return (
     <div

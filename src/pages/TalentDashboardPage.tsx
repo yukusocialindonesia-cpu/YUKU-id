@@ -2504,6 +2504,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <input
                       id="avail-start"
                       type="time"
+                      step={900}
                       required
                       value={availabilityForm.startTime}
                       onChange={(e) =>
@@ -2519,6 +2520,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <input
                       id="avail-end"
                       type="time"
+                      step={900}
                       required
                       value={availabilityForm.endTime}
                       onChange={(e) =>

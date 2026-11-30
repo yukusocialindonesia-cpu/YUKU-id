@@ -202,7 +202,7 @@ ALTER TABLE public.talent_profiles
 
 ALTER TABLE public.talent_profiles
   ADD CONSTRAINT talent_profiles_minimum_booking_hours_check
-  CHECK (minimum_booking_hours BETWEEN 1 AND 5);
+  CHECK (minimum_booking_hours BETWEEN 1 AND 23);
 
 UPDATE public.talent_profiles
 SET online_chat_rate = hourly_rate

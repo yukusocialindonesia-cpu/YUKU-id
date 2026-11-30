@@ -818,3 +818,9 @@ body {
     font-size: 9.5px !important;
   }
 }
+
+/* Native Jelajah: clear the Android/iOS status bar just like the home logo.
+   Some Android WebViews report a zero safe-area inset, so keep a 24px fallback. */
+.native-app .yuku-app-explore {
+  padding-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 8px) !important;
+}

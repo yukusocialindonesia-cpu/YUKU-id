@@ -31,15 +31,15 @@ BEGIN
     RAISE EXCEPTION 'Kategori layanan tidak tersedia';
   END IF;
 
-  IF v_service_mode = 'Hanya Online' AND v_category_online IS DISTINCT FROM TRUE THEN
+  IF v_service_mode = 'Online Only' AND v_category_online IS DISTINCT FROM TRUE THEN
     RAISE EXCEPTION 'Kategori ini tidak mendukung layanan Online sesuai mode profil Talent';
-  ELSIF v_service_mode = 'Hanya Offline' AND v_category_offline IS DISTINCT FROM TRUE THEN
+  ELSIF v_service_mode = 'Offline Only' AND v_category_offline IS DISTINCT FROM TRUE THEN
     RAISE EXCEPTION 'Kategori ini tidak mendukung layanan Offline sesuai mode profil Talent';
   ELSIF v_service_mode = 'Offline & Online'
     AND v_category_online IS DISTINCT FROM TRUE
     AND v_category_offline IS DISTINCT FROM TRUE THEN
     RAISE EXCEPTION 'Kategori ini belum mendukung mode layanan Talent';
-  ELSIF v_service_mode NOT IN ('Hanya Online', 'Hanya Offline', 'Offline & Online') THEN
+  ELSIF v_service_mode NOT IN ('Online Only', 'Offline Only', 'Offline & Online') THEN
     RAISE EXCEPTION 'Mode layanan pada profil Talent tidak valid';
   END IF;
 

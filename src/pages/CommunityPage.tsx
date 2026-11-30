@@ -64,8 +64,8 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const [reportReasonsByComment, setReportReasonsByComment] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState('');
 
-  const refreshPosts = useCallback(async () => {
-    setIsLoading(true);
+  const refreshPosts = useCallback(async (options?: { silent?: boolean }) => {
+    if (!options?.silent) setIsLoading(true);
     setErrorMessage('');
     try {
       const rows = await loadCommunityPosts(user?.id || null);
@@ -102,7 +102,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
       setDraft('');
       setActiveTopic('Semua');
       setNotice('Postingan berhasil dibagikan.');
-      await refreshPosts();
+      await refreshPosts({ silent: true });
     } catch (error) {
       console.error('YUKU Community: gagal membuat postingan', error);
       const code = (error as { code?: string })?.code;
@@ -119,7 +119,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
     setBusyLikeIds((current) => [...current, post.id]);
     try {
       await toggleCommunityLike(post.id, user.id, post.likedByMe);
-      await refreshPosts();
+      await refreshPosts({ silent: true });
     } catch (error) {
       console.error('YUKU Community: gagal mengubah suka', error);
       const code = (error as { code?: string })?.code;
@@ -140,7 +140,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
     try {
       await createCommunityComment(postId, user.id, body);
       setCommentDrafts((current) => ({ ...current, [postId]: '' }));
-      await refreshPosts();
+      await refreshPosts({ silent: true });
       setOpenComments(postId);
     } catch (error) {
       console.error('YUKU Community: gagal mengirim komentar', error);

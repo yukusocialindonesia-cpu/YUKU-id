@@ -77,6 +77,37 @@ BEGIN
     RAISE EXCEPTION 'Legacy category-only booking must reject missing or ambiguous active approved services';
   END IF;
 
+  IF to_regprocedure('public.enforce_booking_talent_service_mode()') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.bookings'::regclass
+         AND tgname = 'trg_z_enforce_booking_talent_service_mode'
+         AND NOT tgisinternal
+     ) THEN
+    RAISE EXCEPTION 'Booking-time Talent service mode guard/trigger is missing';
+  END IF;
+
+  IF position('Online Only' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0
+     OR position('Offline Only' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0
+     OR position('Offline & Online' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Booking-time Talent mode guard does not cover all supported profile modes';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger assign_trigger
+    JOIN pg_trigger mode_trigger
+      ON mode_trigger.tgrelid = assign_trigger.tgrelid
+    WHERE assign_trigger.tgrelid = 'public.bookings'::regclass
+      AND assign_trigger.tgname = 'trg_assign_booking_service_snapshot'
+      AND mode_trigger.tgname = 'trg_z_enforce_booking_talent_service_mode'
+      AND assign_trigger.tgname < mode_trigger.tgname
+      AND NOT assign_trigger.tgisinternal
+      AND NOT mode_trigger.tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Talent mode guard must run after service identity assignment';
+  END IF;
+
   IF has_function_privilege('anon',
     'public.create_booking_for_service(uuid,public.booking_mode_type,timestamp with time zone,numeric,text,text)',
     'EXECUTE') THEN

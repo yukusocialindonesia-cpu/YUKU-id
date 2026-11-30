@@ -282,7 +282,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
           <div className="hidden md:inline-flex max-w-full items-center gap-2 px-3 py-1 bg-white/90 border border-[#6C1DC9]/15 rounded-full text-[#3D1174] text-xs font-semibold mb-5">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#6C1DC9]" />
-            <span className="truncate">Social Experience & Paid Companionship</span>
+            <span className="truncate">TEMAN AKTIVITAS & PENGALAMAN SOSIAL</span>
           </div>
 
           <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-white tracking-tight mb-1 md:mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">

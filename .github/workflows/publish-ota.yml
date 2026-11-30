@@ -18,6 +18,7 @@ on:
       - "package-lock.json"
       - "vite.config.ts"
       - "tsconfig*.json"
+      - ".github/workflows/publish-ota.yml"
 
 permissions:
   contents: read

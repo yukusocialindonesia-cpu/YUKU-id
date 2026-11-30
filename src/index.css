@@ -559,3 +559,29 @@ html, body {
 :where([class*="bg-orange-400/10"]) {
   background-color: rgba(102, 30, 200, .10) !important;
 }
+
+
+/* App-wide brand normalization for legacy utility classes across all routes. */
+:where([class*="bg-fuchsia-"], [class*="hover:bg-fuchsia-"], [class*="focus:bg-fuchsia-"], [class*="active:bg-fuchsia-"], [class*="group-hover:bg-fuchsia-"]) {
+  background-color: #661EC8 !important;
+  background-image: none !important;
+}
+:where([class*="text-fuchsia-"], [class*="text-pink-"], [class*="hover:text-fuchsia-"], [class*="hover:text-pink-"]) {
+  color: #661EC8 !important;
+}
+:where([class*="border-fuchsia-"], [class*="border-pink-"], [class*="hover:border-fuchsia-"], [class*="hover:border-pink-"]) {
+  border-color: rgba(102, 30, 200, .22) !important;
+}
+:where([class*="ring-fuchsia-"], [class*="ring-pink-"]) {
+  --tw-ring-color: rgba(102, 30, 200, .24) !important;
+}
+:where([class*="from-fuchsia-"], [class*="from-pink-"], [class*="via-fuchsia-"], [class*="via-pink-"], [class*="to-fuchsia-"], [class*="to-pink-"]) {
+  --tw-gradient-from: #661EC8 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(102 30 200 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #661EC8, var(--tw-gradient-to) !important;
+}
+/* Brand-only orange decoration is normalized; semantic warning colors are untouched. */
+:where([class*="bg-orange-400/10"], [class*="text-orange-500"][class*="uppercase"]) {
+  background-color: rgba(102, 30, 200, .10) !important;
+  color: #661EC8 !important;
+}

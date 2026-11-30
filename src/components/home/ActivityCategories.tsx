@@ -31,7 +31,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   const getIcon = (iconName: string, title: string) => {
     const key = `${iconName} ${title}`.toLowerCase();
-    const iconClass = "h-[18px] w-[18px] stroke-[2.1]";
+    const iconClass = "h-5 w-5 stroke-[2.25] drop-shadow-[0_1px_1px_rgba(35,10,65,0.28)] sm:h-6 sm:w-6";
     if (/food|makan|kuliner|coffee|cafe|resto|restaurant|utensil/.test(key)) return <Utensils className={iconClass} />;
     if (/shop|belanja|shopping/.test(key)) return <ShoppingBag className={iconClass} />;
     if (/film|movie|bioskop|nonton|cinema/.test(key)) return <Film className={iconClass} />;
@@ -114,7 +114,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E5D5F7] bg-white px-1.5 py-2 text-center text-[#3B1768] shadow-[0_4px_14px_rgba(83,22,157,0.10),0_1px_3px_rgba(40,19,61,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#661EC8]/35 hover:shadow-[0_10px_22px_rgba(83,22,157,0.16),0_3px_6px_rgba(40,19,61,0.06)] active:translate-y-0 active:scale-[0.97] active:shadow-[0_2px_6px_rgba(83,22,157,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.22)] ring-1 ring-[#661EC8]/15 transition-all duration-200 group-hover:brightness-110 sm:h-11 sm:w-11">
+                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#8B4BE2] via-[#7130C6] to-[#4B128F] text-white shadow-[0_5px_0_rgba(63,17,111,0.78),0_10px_16px_rgba(83,22,157,0.24),inset_0_1px_0_rgba(255,255,255,0.38)] ring-1 ring-white/70 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:brightness-110 group-hover:shadow-[0_6px_0_rgba(63,17,111,0.78),0_13px_19px_rgba(83,22,157,0.28),inset_0_1px_0_rgba(255,255,255,0.42)] sm:h-12 sm:w-12">
                   {getIcon(cat.iconName, cat.title)}
                 </span>
                 <span className="line-clamp-2 w-full break-words text-[9.5px] font-bold leading-tight text-[#3B1768] sm:text-xs">

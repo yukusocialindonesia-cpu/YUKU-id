@@ -39,27 +39,14 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
   }
 }
 
-const MobileHeroBanner: React.FC<{ onNavigate: (path: AppRoute) => void }> = ({ onNavigate }) => {
-  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: AppRoute) => void }> = ({ slides, onNavigate }) => {
   const [active, setActive] = useState(0);
   const [brokenSlides, setBrokenSlides] = useState<Record<string, boolean>>({});
   const reduceMotion = useReducedMotion();
-  const loadSlides = useCallback(async () => {
-    try {
-      const rows = await fetchHeroSlidesFromSupabase();
-      setSlides(rows);
-      setActive(0);
-      writeMobileHeroSlidesCache(rows);
-    } catch (error) {
-      console.warn('YUKU: banner mobile gagal dimuat; memakai cache.', error);
-    }
-  }, []);
 
   useEffect(() => {
-    void loadSlides();
-    window.addEventListener('online', loadSlides);
-    return () => window.removeEventListener('online', loadSlides);
-  }, [loadSlides]);
+    setActive(0);
+  }, [slides]);
 
   useEffect(() => {
     if (slides.length <= 1 || reduceMotion) return;
@@ -71,18 +58,18 @@ const MobileHeroBanner: React.FC<{ onNavigate: (path: AppRoute) => void }> = ({ 
   const activeSlide = slides[active];
   const bannerLink = activeSlide?.link_url?.trim() || '';
   const internalLink = bannerLink.startsWith('/');
-  const externalLink = bannerLink.startsWith('https://') || bannerLink.startsWith('http://');
-  return <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+  const externalLink = /^https?:\\/\\//i.test(bannerLink);
+  return <div className="pointer-events-none absolute inset-0 z-0" aria-label="Banner pilihan YUKU">
     {slides.map((slide, index) => <React.Fragment key={slide.id}>
       {brokenSlides[slide.id] ? (
-        <div style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
+        <div aria-hidden="true" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
       ) : (
-        <img src={slide.mobile_image_url || slide.image_url} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
+        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
       )}
     </React.Fragment>)}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
-    {internalLink && <button type="button" tabIndex={-1} aria-label={activeSlide?.title || 'Buka banner'} onClick={() => onNavigate(bannerLink as AppRoute)} className="pointer-events-auto absolute inset-0 z-[1] cursor-pointer" />}
-    {externalLink && <a href={bannerLink} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-label={activeSlide?.title || 'Buka banner'} className="pointer-events-auto absolute inset-0 z-[1]" />}
+    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
+    {internalLink && <button type="button" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} onClick={() => onNavigate(bannerLink as AppRoute)} className="pointer-events-auto absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}
+    {externalLink && <a href={bannerLink} target="_blank" rel="noopener noreferrer" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} className="pointer-events-auto absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}
   </div>;
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
@@ -93,6 +80,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     viewport: { once: true, amount: 0.12 },
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
+  const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+  const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
@@ -128,6 +117,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     setRefreshKey((key) => key + 1);
     window.setTimeout(() => setRefreshing(false), 900);
   }, [refreshing]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadHeroSlides = async () => {
+      try {
+        const rows = await fetchHeroSlidesFromSupabase();
+        if (!isMounted) return;
+        setHeroSlides(rows);
+        writeMobileHeroSlidesCache(rows);
+      } catch (error) {
+        // Keep the last known-good cache if Supabase is temporarily unavailable.
+        console.warn('YUKU: gagal memuat banner Beranda; memakai cache.', error);
+      } finally {
+        if (isMounted) setHeroSlidesLoaded(true);
+      }
+    };
+    void loadHeroSlides();
+    window.addEventListener('online', loadHeroSlides);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('online', loadHeroSlides);
+    };
+  }, []);
 
   useEffect(() => {
     setIsLoadingPromotions(true);
@@ -201,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-3.5 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
-          <MobileHeroBanner onNavigate={onNavigate} />
+          <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
@@ -238,6 +250,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onSearch={handleSearch}
           onRegisterCustomerClick={() => onNavigate('/register')}
           onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
+          slides={heroSlides}
+          slidesLoaded={heroSlidesLoaded}
         />
       </motion.div>
 

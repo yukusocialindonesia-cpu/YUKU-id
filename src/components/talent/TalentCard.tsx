@@ -97,11 +97,20 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               BARU
             </span>
           )}
-          {(talent.serviceMode || availableToday) && (
-            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              {availableToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" />}
+          {talent.serviceMode && (
+            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
               <span className="truncate">
-                {availableToday && talent.serviceMode ? `SIAP · ${talent.serviceMode}` : availableToday ? 'SIAP' : talent.serviceMode}
+                {priceMode === 'online'
+                  ? 'Online'
+                  : priceMode === 'offline'
+                    ? 'Offline'
+                    : talent.serviceMode === 'Offline & Online'
+                      ? 'Online & Offline'
+                      : talent.serviceMode === 'Hanya Online'
+                        ? 'Online'
+                        : talent.serviceMode === 'Hanya Offline'
+                          ? 'Offline'
+                          : talent.serviceMode}
               </span>
             </span>
           )}

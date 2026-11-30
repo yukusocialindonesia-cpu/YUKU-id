@@ -359,6 +359,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
+    if (durationHours < (talent.minimumBookingHours ?? 1)) {
+      setBookingError(`Minimal durasi pemesanan Talent ini ${talent.minimumBookingHours ?? 1} jam.`);
+      return;
+    }
+
     // 4. Meeting Location / Online Platform Guard
     if (!meetingLocation.trim()) {
       setBookingError(

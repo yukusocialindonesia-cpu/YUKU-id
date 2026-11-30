@@ -614,3 +614,114 @@ body {
   background: transparent !important;
   background-image: none !important;
 }
+
+ 
+/* =========================================================
+   NATIVE APP PRESENTATION — Android/iOS only
+   Website rendering stays unchanged; these rules activate
+   only when Capacitor marks the native WebView.
+   ========================================================= */
+.native-app,
+.native-app body {
+  min-height: 100%;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+.native-app body {
+  min-height: 100dvh;
+  background: #FBF8FF !important;
+  background-image: none !important;
+}
+.native-app #root {
+  min-height: 100dvh;
+}
+.native-app .yuku-app-shell {
+  min-height: 100dvh;
+}
+.native-app .yuku-app-header {
+  padding-top: env(safe-area-inset-top);
+  background: rgba(251, 248, 255, .98);
+  border-color: rgba(102, 30, 200, .12);
+  box-shadow: 0 3px 14px rgba(79, 22, 157, .045);
+}
+.native-app .yuku-app-header > div {
+  height: 56px;
+}
+.native-app .yuku-app-bottom-nav {
+  padding-bottom: max(9px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .97);
+  border-top-color: rgba(102, 30, 200, .13);
+  box-shadow: 0 -5px 22px rgba(79, 22, 157, .08);
+  backdrop-filter: blur(18px);
+}
+.native-app .yuku-app-bottom-nav button {
+  min-height: 50px;
+  border-radius: 14px;
+}
+.native-app .yuku-app-home {
+  min-height: calc(100dvh - 56px);
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  background: transparent;
+}
+.native-app .yuku-app-home > section:first-of-type {
+  padding-top: 10px;
+}
+.native-app .yuku-app-home .yuku-home-section {
+  margin-inline: 0;
+}
+.native-app .yuku-app-home .yuku-home-categories,
+.native-app .yuku-app-home .yuku-home-featured {
+  scroll-margin-top: 68px;
+}
+.native-app .yuku-app-explore {
+  min-height: calc(100dvh - 56px);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.native-app .yuku-app-explore > div {
+  padding-inline: 12px;
+}
+.native-app .yuku-app-explore > div > section:first-child {
+  border-radius: 20px;
+  margin-top: 8px;
+  box-shadow: 0 8px 22px rgba(61, 17, 116, .15);
+}
+.native-app .yuku-app-community {
+  min-height: calc(100dvh - 56px);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.native-app .yuku-app-community > div {
+  padding-top: 12px;
+}
+.native-app .yuku-app-community section {
+  border-color: rgba(102, 30, 200, .12);
+  box-shadow: 0 5px 18px rgba(61, 17, 116, .055);
+}
+.native-app .yuku-app-profile {
+  min-height: calc(100dvh - 56px);
+  padding-top: 16px;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+.native-app :where(button, a) {
+  touch-action: manipulation;
+}
+.native-app input,
+.native-app select,
+.native-app textarea {
+  font-size: 16px;
+}
+@media (max-width: 380px) {
+  .native-app .yuku-app-header > div {
+    height: 52px;
+  }
+  .native-app .yuku-app-home h1 {
+    font-size: 22px;
+  }
+  .native-app .yuku-app-bottom-nav {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-app * {
+    scroll-behavior: auto !important;
+  }
+}

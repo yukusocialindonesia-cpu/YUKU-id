@@ -65,24 +65,24 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4 sm:items-end sm:gap-3">
           <div>
-            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#8B5CF6] sm:text-[10px]">LAYANAN PROFESIONAL</span>
-            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3D1174] sm:text-2xl">Jasa Profesional</h2>
+            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8] sm:text-[10px]">LAYANAN PROFESIONAL</span>
+            <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3B1768] sm:text-2xl">Jasa Profesional</h2>
             <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F6F1FF] px-3 py-2 text-[10px] font-extrabold text-[#6C1DC9] transition hover:bg-[#6C1DC9]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
+          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F4EDFF] px-3 py-2 text-[10px] font-extrabold text-[#661EC8] transition hover:bg-[#661EC8]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
         </div>
 
         {!loaded ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Memuat kategori jasa profesional">
-            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#6C1DC9]/10 bg-white/80 sm:h-[124px]" />)}
+            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#661EC8]/10 bg-white/80 sm:h-[124px]" />)}
           </div>
         ) : categories.length === 0 ? (
-          <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#6C1DC9]/15 bg-gradient-to-r from-white to-[#F1E8FF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#6C1DC9]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
+          <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#661EC8]/15 bg-[#F4EDFF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
             <span className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-md shadow-[#6C1DC9]/20"><BriefcaseBusiness className="h-5 w-5" /></span>
-              <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3D1174]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Temukan tenaga ahli dan penyedia jasa sesuai kebutuhanmu.</span></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#661EC8] text-white shadow-md shadow-[#661EC8]/20"><BriefcaseBusiness className="h-5 w-5" /></span>
+              <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3B1768]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Temukan tenaga ahli dan penyedia jasa sesuai kebutuhanmu.</span></span>
             </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-[#6C1DC9] transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-5 w-5 shrink-0 text-[#661EC8] transition-transform group-hover:translate-x-1" />
           </button>
         ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -90,30 +90,30 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
             const Icon = iconMap[category.icon_name] || BriefcaseBusiness;
             const expanded = expandedId === category.id;
             return (
-              <article key={category.id} className={`overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#6C1DC9]/35 shadow-md shadow-[#6C1DC9]/[0.06]' : 'border-[#6C1DC9]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
+              <article key={category.id} className={`overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#661EC8]/35 shadow-md shadow-[#661EC8]/[0.06]' : 'border-[#661EC8]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
                   className="flex min-h-[98px] w-full flex-col items-start justify-between gap-2.5 p-2.5 text-left sm:min-h-[124px] sm:gap-3 sm:p-4"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#6C1DC9] to-[#8B5CF6] text-white shadow-[0_4px_10px_rgba(108,29,201,0.16)] sm:h-9 sm:w-9 sm:rounded-xl">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[#661EC8] text-white shadow-[0_4px_10px_rgba(108,29,201,0.16)] sm:h-9 sm:w-9 sm:rounded-xl">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold leading-snug text-[#3D1174] sm:text-sm">{category.title}</span>
+                    <span className="text-[11px] font-extrabold leading-snug text-[#3B1768] sm:text-sm">{category.title}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </span>
                 </button>
                 {expanded && (
-                  <div className="border-t border-[#6C1DC9]/10 bg-[#F6F1FF] px-3 py-3 sm:px-4">
+                  <div className="border-t border-[#661EC8]/10 bg-[#F4EDFF] px-3 py-3 sm:px-4">
                     <p className="mb-2 text-[11px] leading-relaxed text-slate-600">{category.description}</p>
                     <ul className="space-y-2">
                       {(category.professional_service_subcategories || []).map((service) => (
-                        <li key={service.id} className="border-t border-[#6C1DC9]/10 pt-2 first:border-0 first:pt-0">
-                          <p className="text-xs font-semibold text-[#6C1DC9]">{service.title}</p>
+                        <li key={service.id} className="border-t border-[#661EC8]/10 pt-2 first:border-0 first:pt-0">
+                          <p className="text-xs font-semibold text-[#661EC8]">{service.title}</p>
                           <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">{service.description}</p>
-                          <p className="mt-1 text-[10px] font-medium text-[#6C1DC9]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
+                          <p className="mt-1 text-[10px] font-medium text-[#661EC8]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
                         </li>
                       ))}
                     </ul>

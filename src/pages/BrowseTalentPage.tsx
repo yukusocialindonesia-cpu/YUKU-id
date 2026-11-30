@@ -541,39 +541,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </p>
             )}
           </div>
-          {/* Row 2: Activity Categories Buttons */}
-          <div className="hidden sm:block pt-2 sm:pt-4 border-t border-purple-100/80">
-            <div className="flex flex-nowrap overflow-x-auto pb-1.5 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedActivity('all')}
-                aria-pressed={selectedActivity === 'all'}
-                className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  selectedActivity === 'all'
-                    ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                    : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
-                }`}
-              >
-                Semua Aktivitas
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedActivity(cat.id)}
-                  aria-pressed={selectedActivity === cat.id}
-                  className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                    selectedActivity === cat.id
-                      ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                      : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
             {/* Gender Segmented */}
@@ -639,8 +606,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         </div>
 
-        {/* Jenis aktivitas ditampilkan langsung di bawah pencarian pada mobile. */}
-        <section aria-label="Pilih jenis aktivitas" className="sm:hidden mb-1 -mx-1">
+        {/* Kategori selalu terlihat di semua ukuran layar; cukup satu baris geser. */}
+        <section aria-label="Pilih jenis aktivitas" className="mb-2 -mx-1">
           <div className="flex items-center gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"

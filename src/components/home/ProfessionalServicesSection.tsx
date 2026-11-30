@@ -67,7 +67,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
           <div>
             <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#661EC8] sm:text-xs">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3B1768] sm:text-2xl">Jasa Profesional</h2>
-            <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
+            <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Jelajahi kategori layanan untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
           <button type="button" onClick={onViewAll} style={{ backgroundColor: "#F4EDFF", color: "#661EC8", border: "1px solid rgba(102,30,200,.18)" }} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm"><span className="!bg-transparent" style={{ color: "#661EC8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
         </div>
@@ -80,7 +80,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#661EC8]/15 bg-[#F4EDFF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
             <span className="flex min-w-0 items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#661EC8] text-white shadow-md shadow-[#661EC8]/20"><BriefcaseBusiness className="h-5 w-5" /></span>
-              <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3B1768]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Temukan tenaga ahli dan penyedia jasa sesuai kebutuhanmu.</span></span>
+              <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3B1768]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Lihat kategori layanan yang sedang disiapkan di YUKU.</span></span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 text-[#661EC8] transition-transform group-hover:translate-x-1" />
           </button>
@@ -118,7 +118,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                       ))}
                     </ul>
                     <p className="mt-3 flex items-center gap-1 text-[10px] font-semibold text-slate-500">
-                      Detail pemesanan segera tersedia <ArrowRight className="h-3 w-3" />
+                      Penyedia layanan akan tampil setelah tersedia dan lolos verifikasi <ArrowRight className="h-3 w-3" />
                     </p>
                   </div>
                 )}

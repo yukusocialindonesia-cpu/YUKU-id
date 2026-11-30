@@ -35,6 +35,12 @@ const HIDE_BOTTOM_NAV: string[] = [
  * <Navbar> adalah satu-satunya <header> di seluruh aplikasi.
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
+  // Use both Capacitor runtime detection and the early boot marker. This avoids
+  // rendering a website-style mobile header if the native bridge initializes late.
+  const isNativeApp = Capacitor.isNativePlatform()
+    || Capacitor.getPlatform() === 'android'
+    || Capacitor.getPlatform() === 'ios'
+    || (typeof document !== 'undefined' && document.documentElement.classList.contains('native-app'));
   const showBottomNav = !HIDE_BOTTOM_NAV.includes(currentPath);
   const { user, role, accessSnapshot } = useAuth();
   const mobileProfileRoute: AppRoute = role === 'admin' ? '/admin' : accessSnapshot?.capabilities.customer.available ? '/profil-saya' : role === 'talent' ? '/dashboard-talent' : '/login';
@@ -51,7 +57,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       </div>
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
-      {!Capacitor.isNativePlatform() && (
+      {!isNativeApp && (
         <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
           <div className="flex h-[54px] items-center justify-between">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />

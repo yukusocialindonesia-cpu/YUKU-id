@@ -62,7 +62,15 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
 
   return (
-    <section className="relative w-full bg-transparent py-4 sm:py-8">\n      <style>{`\n        @keyframes yuku-activity-pulse {\n          0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(102,30,200,.10); }\n          50% { transform: scale(1.055); box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 5px 14px rgba(102,30,200,.22), 0 0 0 4px rgba(174,130,239,.10); }\n        }\n        .activity-icon-pulse { animation: yuku-activity-pulse 2.8s ease-in-out infinite; will-change: transform; }\n        @media (prefers-reduced-motion: reduce) { .activity-icon-pulse { animation: none; } }\n      `}</style>
+    <section className="relative w-full bg-transparent py-4 sm:py-8">
+      <style>{`
+        @keyframes yuku-activity-pulse {
+          0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(102,30,200,.10); }
+          50% { transform: scale(1.045); box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 5px 12px rgba(102,30,200,.18), 0 0 0 3px rgba(174,130,239,.08); }
+        }
+        .activity-icon-pulse { animation: yuku-activity-pulse 3.2s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .activity-icon-pulse { animation: none; } }
+      `}</style>
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
           <div className="min-w-0">

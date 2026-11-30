@@ -104,7 +104,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory [-webkit-overflow-scrolling:touch] sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pb-0 sm:snap-none lg:grid-cols-6"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
             {categories.map((cat) => (

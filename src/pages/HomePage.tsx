@@ -270,11 +270,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
       <motion.div key={`promos-${refreshKey}`} {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
-        <PromoCarousel
-          promotions={promotions}
-          isLoading={isLoadingPromotions}
-          onNavigate={onNavigate}
-        />
+        {!isLoadingPromotions && promotions.length > 0 && (
+          <PromoCarousel
+            promotions={promotions}
+            isLoading={false}
+            onNavigate={onNavigate}
+          />
+        )}
       </motion.div>
 
       <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">

@@ -237,7 +237,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
     }
 
     if (!selfieFile) {
-      setErrorMessage('Harap unggah swafoto (selfie) sambil memegang e-KTP.');
+      setErrorMessage('Harap unggah foto selfie wajah Anda.');
       return;
     }
 
@@ -252,7 +252,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
     try {
       const timestamp = Date.now();
 
-      // 1. Upload Foto KTP & Swafoto KTP to private bucket ktp-documents with upsert: false
+      // 1. Upload Foto KTP & selfie biasa ke bucket privat ktp-documents.
       const ktpExt = ktpFile.name.split('.').pop() || 'jpg';
       const ktpStoragePath = `${currentUser.id}/ktp_${timestamp}.${ktpExt}`;
 
@@ -279,7 +279,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
 
       if (selfieUploadRes.error || !selfieUploadRes.data) {
         throw new Error(
-          `Gagal mengunggah swafoto dengan KTP: ${selfieUploadRes.error?.message || 'Upload gagal'}`
+          `Gagal mengunggah foto selfie: ${selfieUploadRes.error?.message || 'Upload gagal'}`
         );
       }
 
@@ -419,7 +419,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
             Verifikasi Identitas e-KTP Customer
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Verifikasi e-KTP hanya dilakukan satu kali. Dokumen Anda disimpan aman di penyimpanan privat terisolasi dan hanya ditinjau oleh Admin YUKU.
+            Verifikasi identitas hanya dilakukan satu kali. Dokumen Anda disimpan aman di penyimpanan privat terisolasi dan hanya ditinjau oleh Admin YUKU.
           </p>
         </div>
 
@@ -591,7 +591,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                 <h2 className="text-xl font-extrabold text-slate-900">
                   {ktpStatus === 'rejected'
                     ? 'Ajukan Ulang Verifikasi e-KTP'
-                    : 'Formulir Verifikasi e-KTP Customer'}
+                    : 'Formulir Verifikasi Identitas'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
                   Terhubung sebagai <strong>{currentUser.email}</strong>
@@ -659,7 +659,8 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                   <div className="relative">
                     <CreditCard className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
-                      type="text"
+                      type="password"
+                      inputMode="numeric"
                       required
                       minLength={16}
                       maxLength={16}
@@ -712,10 +713,10 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                   {/* Upload Swafoto dengan KTP */}
                   <div className="p-4 bg-purple-50/70 border border-purple-200 rounded-2xl space-y-2.5">
                     <label className="block font-bold text-slate-800">
-                      Unggah Swafoto Memegang e-KTP *
+                      Unggah Foto Selfie Wajah *
                     </label>
                     <p className="text-[11px] text-slate-500">
-                      Foto wajah Anda sambil memegang e-KTP di sebelah wajah tanpa menutupi NIK.
+                      Unggah foto wajah Anda sendiri dengan pencahayaan yang jelas. Tidak perlu memegang KTP.
                     </p>
                     <div className="flex items-center gap-2">
                       <Camera className="w-4 h-4 text-[#6C1DC9] shrink-0" />
@@ -726,7 +727,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         onChange={(e) =>
                           validateAndSelectImage(
                             e,
-                            'Swafoto KTP',
+                            'Foto selfie',
                             setSelfieFile,
                             setSelfiePreviewUrl
                           )
@@ -738,7 +739,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       <div className="space-y-1.5 pt-1">
                         <img
                           src={selfiePreviewUrl}
-                          alt="Pratinjau swafoto memegang e-KTP"
+                          alt="Pratinjau foto selfie"
                           className="w-full h-32 object-cover rounded-xl border border-purple-200 bg-white"
                         />
                         <p className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1 truncate">

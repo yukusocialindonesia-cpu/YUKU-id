@@ -612,3 +612,28 @@ html, body {
       linear-gradient(150deg, #f2eaff 0%, #f8f2ff 50%, #fff5fc 100%) !important;
   }
 }
+
+
+/* One shared YUKU wallpaper behind the app; white remains reserved for content surfaces. */
+html, body {
+  min-height: 100%;
+}
+body {
+  background-color: #f8f4ff !important;
+  background-image: url('/yuku-brand-background.svg') !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: 100% 100vh !important;
+  background-attachment: fixed !important;
+}
+#root {
+  background: transparent !important;
+}
+#root > div.min-h-screen {
+  background: transparent !important;
+}
+.yuku-brand-canvas,
+.yuku-explore-brand-bg {
+  background: transparent !important;
+  background-image: none !important;
+}

@@ -1,8 +1,12 @@
 import React from 'react';
+import { UserRound } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
 import { SafetyPledgeBanner } from '../components/common/SafetyPledgeBanner';
+import { BrandLogo } from '../components/common/BrandLogo';
+import { NotificationBell } from '../components/common/NotificationBell';
+import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 
 interface MainLayoutProps {
@@ -31,6 +35,8 @@ const HIDE_BOTTOM_NAV: string[] = [
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
   const showBottomNav = !HIDE_BOTTOM_NAV.includes(currentPath);
+  const { user, role, accessSnapshot } = useAuth();
+  const mobileProfileRoute: AppRoute = role === 'admin' ? '/admin' : accessSnapshot?.capabilities.customer.available ? '/profil-saya' : role === 'talent' ? '/dashboard-talent' : '/login';
 
   return (
     <div
@@ -38,14 +44,29 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >
-      {/* Header sticky tetap berada dalam alur layout agar scroll HP stabil tanpa spacer tambahan. */}
-      <Navbar currentPath={currentPath} onNavigate={onNavigate} /> 
+      {/* Header desktop */}
+      <div className="hidden md:block">
+        <Navbar currentPath={currentPath} onNavigate={onNavigate} />
+      </div>
+
+      {/* App bar khusus HP: ringkas, selalu mudah dijangkau, tanpa navbar website. */}
+      <header className="md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+        <div className="flex h-[54px] items-center justify-between">
+          <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />
+          <div className="flex items-center gap-2">
+            {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+            <button type="button" aria-label="Buka profil" onClick={() => onNavigate(mobileProfileRoute)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DFFF] bg-white text-[#661EC8] shadow-sm active:scale-95">
+              <UserRound className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </header> 
 
       <main className="flex-1">{children}</main>
 
       {currentPath !== '/' && <SafetyPledgeBanner />}
 
-      <div className={currentPath === '/' ? 'hidden md:block' : ''}><Footer onNavigate={onNavigate} /></div>
+      <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
 
       {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} />}
     </div>

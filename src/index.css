@@ -923,3 +923,145 @@ body {
 @media (min-width: 768px) {
   .native-app .yuku-native-home-brand img { height: 44px !important; }
 }
+
+
+
+/* =========================================================
+   MOBILE COMFORT PASS — small phones through large phones.
+   Keep content inside the visual viewport, preserve readable
+   controls, and reserve room for the fixed bottom navigation.
+   ========================================================= */
+:root {
+  --yuku-mobile-gutter: clamp(12px, 3.8vw, 18px);
+  --yuku-mobile-control-height: 44px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.yuku-app-shell,
+.yuku-app-shell > main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .yuku-app-shell > main {
+    min-height: 0;
+  }
+
+  .yuku-app-header {
+    padding-left: var(--yuku-mobile-gutter);
+    padding-right: var(--yuku-mobile-gutter);
+  }
+
+  .yuku-app-bottom-nav {
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  .yuku-app-bottom-nav ul {
+    gap: clamp(2px, 1vw, 5px);
+  }
+
+  .yuku-app-bottom-nav button {
+    min-width: 0;
+    min-height: 50px;
+    padding-left: 1px;
+    padding-right: 1px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent long labels, cards and form rows from widening the viewport. */
+  .yuku-app-shell > main :where(section, article, form, nav, aside) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .yuku-app-shell > main :where(img, video, iframe, canvas) {
+    max-width: 100%;
+  }
+
+  .yuku-app-shell > main :where(input, select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Comfortable touch targets for common form actions, without enlarging
+     compact icon-only controls or category chips. */
+  .yuku-app-shell > main :where(input:not([type="checkbox"]):not([type="radio"]), select) {
+    min-height: var(--yuku-mobile-control-height);
+  }
+
+  .yuku-app-shell > main :where(textarea) {
+    min-height: 88px;
+  }
+
+  .yuku-app-shell > main :where(button, a) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --yuku-mobile-gutter: 12px;
+  }
+
+  .yuku-app-header > div {
+    gap: 8px;
+  }
+
+  .yuku-app-bottom-nav button > span:last-child {
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tighten only page gutters; retain the card's internal breathing room. */
+  .yuku-app-community > div,
+  .yuku-app-explore > div {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .yuku-home-feed .yuku-home-categories > section {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 430px) {
+  :root {
+    --yuku-mobile-gutter: 14px;
+  }
+}
+
+@media (min-width: 431px) and (max-width: 767px) {
+  :root {
+    --yuku-mobile-gutter: 16px;
+  }
+
+  .yuku-app-bottom-nav ul {
+    max-width: 520px;
+  }
+}
+
+/* Landscape phones have little vertical room: keep sticky controls compact
+   and let the page, not the bottom bar, own vertical scrolling. */
+@media (max-width: 900px) and (orientation: landscape) {
+  .yuku-app-bottom-nav button {
+    min-height: 46px;
+  }
+
+  .yuku-app-shell > main {
+    min-height: 0;
+  }
+}
+
+@supports (height: 100dvh) {
+  .yuku-app-shell {
+    min-height: 100dvh;
+  }
+}

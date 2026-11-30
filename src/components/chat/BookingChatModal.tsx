@@ -434,7 +434,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               <Calendar className="w-3.5 h-3.5 text-[#6C1DC9] shrink-0" />
               <span>{scheduleText} ({booking.duration_hours}j)</span>
             </span>
-            <span className="inline-flex items-center gap-1 text-slate-600 truncate max-w-[240px]">
+            <span className="inline-flex min-w-0 max-w-full items-start gap-1 text-slate-600 sm:max-w-[240px]">
               <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span className="min-w-0 whitespace-normal break-words leading-relaxed">{booking.meeting_location_name}</span>
             </span>

@@ -231,7 +231,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [newServiceCategoryId, setNewServiceCategoryId] = useState('');
   const [newServiceTitle, setNewServiceTitle] = useState('');
   const [newServiceDescription, setNewServiceDescription] = useState('');
-  const [newServiceRate, setNewServiceRate] = useState('');
   const [requestedDisplayName, setRequestedDisplayName] = useState('');
   const [identityChangeRequests, setIdentityChangeRequests] = useState<any[]>([]);
   const [referrals, setReferrals] = useState<ReferralNetworkItem[]>([]);
@@ -313,7 +312,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Edit Profile Form State
   const [profileForm, setProfileForm] = useState({
     hourlyRate: '150000',
-    onlineChatRate: '75000',
+    minimumBookingHours: '1',
     headline: '',
     bio: '',
     city: 'Jakarta',
@@ -362,7 +361,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         setProfile(profData as TalentProfileData);
         setProfileForm({
           hourlyRate: String(profData.hourly_rate || 150000),
-          onlineChatRate: String(profData.online_chat_rate || 75000),
+          minimumBookingHours: String(profData.minimum_booking_hours ?? 1),
           headline: profData.headline || '',
           bio: profData.bio || '',
           city: profData.city || 'Jakarta',
@@ -975,31 +974,27 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser || !newServiceCategoryId) return;
     if (newServiceTitle.trim().length < 3 || newServiceTitle.trim().length > 80) { setErrorMessage('Nama layanan harus 3–80 karakter.'); return; }
     if (newServiceDescription.trim().length < 10 || newServiceDescription.trim().length > 500) { setErrorMessage('Deskripsi layanan harus 10–500 karakter.'); return; }
-    const rate = newServiceRate.trim() ? Number(newServiceRate) : null;
-    if (rate !== null && (!Number.isFinite(rate) || rate < 50000)) {
-      setErrorMessage('Tarif khusus minimal Rp50.000.'); return;
-    }
     setIsSubmittingAction(true); setErrorMessage(null);
     try {
       const { error } = await supabase.rpc('request_talent_service_custom', {
         p_activity_category_id: newServiceCategoryId,
         p_custom_title: newServiceTitle.trim(),
         p_custom_description: newServiceDescription.trim(),
-        p_custom_rate_override: rate,
+        p_custom_rate_override: null,
       });
       if (error) throw error;
       setSuccessMessage('Pengajuan layanan terkirim dan menunggu persetujuan Admin.');
-      setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription(''); setNewServiceRate('');
+      setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription('');
       await loadDashboardData(currentUser.id);
     } catch (err: any) { setErrorMessage(err?.message || 'Gagal mengajukan layanan.'); }
     finally { setIsSubmittingAction(false); }
   };
 
-  const handleUpdateTalentService = async (serviceId: string, active: boolean | null, rate: number | null = null) => {
+  const handleUpdateTalentService = async (serviceId: string, active: boolean | null) => {
     setIsSubmittingAction(true); setErrorMessage(null);
     try {
       const { error } = await supabase.rpc('update_own_talent_service', {
-        p_service_id: serviceId, p_is_active: active, p_custom_rate_override: rate,
+        p_service_id: serviceId, p_is_active: active, p_custom_rate_override: null,
       });
       if (error) throw error;
       setSuccessMessage('Pengaturan layanan berhasil disimpan.');
@@ -1080,10 +1075,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser) return;
 
     const rateNum = parseInt(profileForm.hourlyRate, 10);
-    const onlineNum = profileForm.onlineChatRate ? parseInt(profileForm.onlineChatRate, 10) : null;
+    const minimumHoursNum = parseInt(profileForm.minimumBookingHours, 10);
 
     if (isNaN(rateNum) || rateNum < 50000) {
       setErrorMessage('Tarif per jam minimal adalah Rp 50.000.');
+      return;
+    }
+    if (!Number.isInteger(minimumHoursNum) || minimumHoursNum < 1 || minimumHoursNum > 5) {
+      setErrorMessage('Minimal durasi pemesanan harus 1–5 jam.');
       return;
     }
 
@@ -1119,7 +1118,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .update({
           ...(newAvatarUrl ? { avatar_url: newAvatarUrl } : {}),
           hourly_rate: rateNum,
-          online_chat_rate: onlineNum,
+          online_chat_rate: rateNum,
+          minimum_booking_hours: minimumHoursNum,
           headline: profileForm.headline.trim(),
           bio: profileForm.bio.trim(),
           city: profileForm.city.trim(),
@@ -2687,21 +2687,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="talent-service-rate" className="block text-xs font-semibold text-slate-700">Tarif khusus <span className="font-normal text-slate-400">(opsional)</span></label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">Rp</span>
-                  <input
-                    id="talent-service-rate"
-                    type="number"
-                    min="50000"
-                    step="5000"
-                    value={newServiceRate}
-                    onChange={(e) => setNewServiceRate(e.target.value)}
-                    placeholder="Contoh: 150000"
-                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
-                  />
-                </div>
-                <p className="text-[11px] text-slate-500">Kosongkan jika ingin mengikuti tarif pada profil. Tarif khusus minimal Rp50.000.</p>
+                <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs text-purple-800">Semua layanan menggunakan satu tarif per jam yang kamu atur di profil. Biaya transportasi, tiket, dan makanan dibayar terpisah oleh Customer.</p>
               </div>
 
               <button
@@ -2746,7 +2732,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
                         {service.custom_title && <p className="mt-1 text-[11px] font-medium text-[#6C1DC9]">{category?.title || service.activity_category_id}</p>}
                         {service.custom_description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{service.custom_description}</p>}
-                        <p className="mt-1.5 text-xs text-slate-500">Tarif: <span className="font-semibold text-slate-700">{service.custom_rate_override ? formatRupiah(service.custom_rate_override) : 'Mengikuti tarif profil'}</span></p>
                       </div>
                       <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold leading-tight ${statusClass}`}>{statusLabel}</span>
                     </div>
@@ -2756,7 +2741,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       </div>
                     )}
                     {service.approval_status === 'approved' && (
-                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+                      <div className="mt-4 border-t border-slate-100 pt-3">
                         <button
                           type="button"
                           disabled={isSubmittingAction}
@@ -2764,17 +2749,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           className={`min-h-11 rounded-xl px-3 py-2 text-xs font-bold transition disabled:opacity-50 ${service.is_active ? 'bg-amber-50 text-amber-800 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
                         >
                           {service.is_active ? 'Nonaktifkan' : 'Aktifkan'}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isSubmittingAction}
-                          onClick={() => {
-                            const val = window.prompt('Masukkan tarif khusus baru (minimal 50000). Kosongkan untuk tidak mengubah tarif.', service.custom_rate_override ? String(service.custom_rate_override) : '');
-                            if (val !== null && val.trim()) handleUpdateTalentService(service.id, null, Number(val));
-                          }}
-                          className="min-h-11 rounded-xl bg-purple-50 px-3 py-2 text-xs font-bold text-[#53169D] transition hover:bg-[#F6F1FF] disabled:opacity-50"
-                        >
-                          Ubah tarif
                         </button>
                       </div>
                     )}
@@ -3777,7 +3751,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                Tarif Pertemuan Tatap Muka (Rp/Jam) *
+                Tarif per jam (berlaku untuk semua kategori) *
               </label>
               <input
                 type="number"
@@ -3791,17 +3765,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
-                Tarif Online Chat (Rp/Jam Opsional)
-              </label>
-              <input
-                type="number"
-                step="5000"
-                placeholder="75000"
-                value={profileForm.onlineChatRate}
-                onChange={(e) => setProfileForm({ ...profileForm, onlineChatRate: e.target.value })}
+              <label className="block font-bold text-slate-700 mb-1">Minimal durasi pemesanan *</label>
+              <select
+                required
+                value={profileForm.minimumBookingHours}
+                onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-              />
+              >
+                {[1, 2, 3, 4, 5].map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
+              </select>
+              <p className="mt-1 text-[10px] text-slate-500">Customer wajib memesan minimal sesuai pilihan ini.</p>
             </div>
           </div>
 

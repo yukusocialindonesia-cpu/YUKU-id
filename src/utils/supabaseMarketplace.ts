@@ -62,7 +62,7 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
 // This prevents parallel duplicate requests from showing conflicting UI states.
 async function keepServicesCompatibleWithTalentMode(
   talents: Array<{ id: string; service_mode?: string | null }>,
-  services: Array<{ talent_id: string; activity_category_id: string; approval_status: string; is_active: boolean }>
+  services: Array<{ id: string; talent_id: string; activity_category_id: string; approval_status: string; is_active: boolean; custom_title?: string | null; custom_description?: string | null }>
 ) {
   const categoryIds = [...new Set(services.map((service) => service.activity_category_id))];
   if (categoryIds.length === 0) return [];
@@ -408,7 +408,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   // Fetch services for this talent with explicit error checking
   const { data: servicesData, error: servicesError } = await supabase
     .from('talent_services')
-    .select('id, activity_category_id, custom_title, custom_description, approval_status, is_active')
+    .select('id, talent_id, activity_category_id, custom_title, custom_description, approval_status, is_active')
     .eq('talent_id', talentId);
 
   if (servicesError) {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import { UserRound } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -49,18 +50,20 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
 
-      {/* App bar khusus HP: ringkas, selalu mudah dijangkau, tanpa navbar website. */}
-      <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-        <div className="flex h-[54px] items-center justify-between">
-          <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />
-          <div className="flex items-center gap-2">
-            {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
-            <button type="button" aria-label="Buka profil" onClick={() => onNavigate(mobileProfileRoute)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DFFF] bg-white text-[#661EC8] shadow-sm active:scale-95">
-              <UserRound className="h-5 w-5" />
-            </button>
+      {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
+      {!Capacitor.isNativePlatform() && (
+        <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+          <div className="flex h-[54px] items-center justify-between">
+            <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />
+            <div className="flex items-center gap-2">
+              {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+              <button type="button" aria-label="Buka profil" onClick={() => onNavigate(mobileProfileRoute)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DFFF] bg-white text-[#661EC8] shadow-sm active:scale-95">
+                <UserRound className="h-5 w-5" />
+              </button>
+            </div>
           </div>
-        </div>
-      </header> 
+        </header>
+      )}
 
       <main className="flex-1">{children}</main>
 

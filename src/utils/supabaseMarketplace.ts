@@ -193,6 +193,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     .select(
       'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .order('is_approved', { ascending: false });
 
   if (filters.sortBy === 'newest') {
@@ -341,6 +342,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     .select(
       'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .in('id', uniqueIds);
 
   const normalizedSearch = searchTerm.trim();
@@ -396,6 +398,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
     .select(
       'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .eq('id', talentId)
     .maybeSingle();
 

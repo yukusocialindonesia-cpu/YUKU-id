@@ -166,6 +166,7 @@ export interface ActivityCategoryRow {
   icon_name: string;
   examples: string[];
   is_online_available: boolean;
+  is_offline_available: boolean;
   is_active: boolean;
   created_at: string;
 }

@@ -99,9 +99,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       >
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
-            <div className="shrink-0 flex items-center gap-3">
-              <BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[390px]:[&>img]:h-10 min-[431px]:[&>img]:h-[42px] md:[&>img]:h-11 xl:[&>img]:h-12" onClick={() => onNavigate('/')} /><span className="yuku-brand-slogan">{!currentUser && "Real Friends. Real Moments."}</span>
+            <div className="shrink-0 flex items-center">
+              <BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[390px]:[&>img]:h-10 min-[431px]:[&>img]:h-[42px] md:[&>img]:h-11 xl:[&>img]:h-12" onClick={() => onNavigate('/')} />
             </div>
+            {!currentUser && <span className="yuku-brand-slogan ml-auto">Real Friends. Real Moments.</span>}
           </div>
         </div>
       </header>
@@ -149,6 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
           {/* Zone 3: Shared notification + responsive account actions */}
           <div className="flex items-center gap-2 xl:gap-3 shrink-0">
+            {!currentUser && <span className="yuku-brand-slogan">Real Friends. Real Moments.</span>}
             {currentUser && (
               <NotificationBell
                 userId={currentUser.id}

@@ -103,9 +103,10 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
       is_online_available: form.is_online_available,
     };
 
-    let result;
+    let saveError: { message: string } | null = null;
     if (editingId) {
-      result = await supabase.from('activity_categories').update(payload).eq('id', editingId);
+      const { error: updateError } = await supabase.from('activity_categories').update(payload).eq('id', editingId);
+      saveError = updateError;
     } else {
       const baseId = slugify(title) || 'kategori-aktivitas';
       let id = baseId;
@@ -114,11 +115,12 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
         id = baseId + '-' + suffix;
         suffix += 1;
       }
-      result = await supabase.from('activity_categories').insert({ id, ...payload, is_active: true });
+      const { error: insertError } = await supabase.from('activity_categories').insert({ id, ...payload, is_active: true });
+      saveError = insertError;
     }
 
-    if (result.error) {
-      setError('Gagal menyimpan kategori: ' + result.error.message);
+    if (saveError) {
+      setError('Gagal menyimpan kategori: ' + saveError.message);
     } else {
       setSuccess(editingId ? 'Kategori berhasil diperbarui.' : 'Kategori baru berhasil ditambahkan.');
       resetForm();

@@ -2695,8 +2695,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <option value="">Pilih kategori layanan</option>
                   {serviceCategories.filter((c) => {
                     if (c.is_active === false) return false;
-                    if (profileForm.serviceMode === 'Online Only') return c.is_online_available === true;
-                    if (profileForm.serviceMode === 'Offline Only') return c.is_offline_available === true;
+                    if (profileForm.serviceMode === 'Hanya Online') return c.is_online_available === true;
+                    if (profileForm.serviceMode === 'Hanya Offline') return c.is_offline_available === true;
                     return c.is_online_available === true || c.is_offline_available === true;
                   }).map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>

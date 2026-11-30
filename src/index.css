@@ -79,7 +79,7 @@
 
 .bg-yuku-gradient,
 .bg-yuku-accent {
-  background: linear-gradient(135deg, #53169D 0%, #6C1DC9 55%, #8B5CF6 100%);
+  background: linear-gradient(135deg, #6C1DC9 0%, #8B5CF6 100%);
 }
 
 .text-yuku-gradient {

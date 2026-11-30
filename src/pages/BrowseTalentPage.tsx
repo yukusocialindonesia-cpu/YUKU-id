@@ -502,9 +502,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
 
-        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
+        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-2">
+        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-2">
           {/* Row 1: Full-width search */}
           <div className="relative w-full rounded-xl bg-[#F8F5FC]">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
@@ -610,10 +610,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         </div>
-        </div>
-
         {/* Kategori selalu terlihat di semua ukuran layar; cukup satu baris geser. */}
-        <section aria-label="Pilih jenis aktivitas" className="mb-2 -mx-1">
+        <section aria-label="Pilih jenis aktivitas" className="mt-2 border-t border-purple-100 pt-2">
           <div className="flex items-center gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
@@ -636,7 +634,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mb-2 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter mode layanan">
+        <div className="mt-2 flex items-center gap-2 overflow-x-auto border-t border-purple-100 px-1 pt-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter mode layanan">
           <span className="shrink-0 text-[10px] font-bold text-slate-500">Mode</span>
           {[
             { id: 'all', label: 'Semua' },
@@ -653,6 +651,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               {mode.label}
             </button>
           ))}
+        </div>
+
         </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}

@@ -474,7 +474,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           const rep = reportMap.get(b.id) ?? null;
           return {
             ...b,
-            customer_name: customerMap.get(b.customer_id) || 'Customer YUKU',
+            customer_name: customerMap.get(b.customer_id) || 'Member YUKU',
             activity_title: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Pendamping Aktivitas',
             report: rep
               ? {
@@ -887,7 +887,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       setSuccessMessage(
         completionResult.completed
           ? `Sesi selesai setelah dikonfirmasi kedua pihak. Penghasilan ${formatRupiah(booking.talent_gross_share)} akan tersedia sesuai proses pelepasan escrow jika tidak ada sengketa.`
-          : 'Konfirmasi penyelesaian Anda tercatat. Saldo akan diproses setelah Customer juga mengonfirmasi sesi.'
+          : 'Konfirmasi penyelesaian Anda tercatat. Saldo akan diproses setelah Member juga mengonfirmasi sesi.'
       );
       await loadDashboardData(currentUser.id);
     } catch (err: any) {
@@ -1741,13 +1741,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <div>
             <span className="text-xs font-bold text-[#6C1DC9] uppercase tracking-wider block mb-1">
-              Akun Customer Terdeteksi
+              Akun Member Terdeteksi
             </span>
             <h1 className="text-2xl font-black text-slate-900">
               Anda Belum Terdaftar Sebagai Talent
             </h1>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Halo, <strong>{currentUser.email}</strong>. Akun Anda saat ini terdaftar sebagai pengguna umum (Customer). Dapatkan penghasilan dari aktivitas sosial positif dengan mendaftarkan diri sebagai Talent YUKU.
+              Halo, <strong>{currentUser.email}</strong>. Akun Anda saat ini terdaftar sebagai Member. Dapatkan penghasilan dari aktivitas sosial positif dengan mendaftarkan diri sebagai Talent YUKU.
             </p>
           </div>
           <div className="p-4 bg-purple-50 rounded-xl text-left text-xs text-purple-900 border border-purple-100 space-y-1.5">
@@ -2075,7 +2075,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <section className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-6 shadow-sm space-y-4">
             <div>
               <h3 className="text-base font-bold text-slate-900">Lokasi Layanan & GPS</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Customer hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Member hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
               <label className="text-xs font-semibold text-slate-700">
@@ -2115,7 +2115,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 { label: 'Sedang Berlangsung', val: 'in_progress' },
                 { label: 'Selesai', val: 'completed' },
                 { label: 'Dalam Sengketa', val: 'disputed_hold' },
-                { label: 'Dibatalkan Customer', val: 'cancelled_by_customer' },
+                { label: 'Dibatalkan Member', val: 'cancelled_by_customer' },
                 { label: 'Dibatalkan Talent', val: 'cancelled_by_talent' },
                 { label: 'Refund', val: 'refunded' },
                 { label: 'Kedaluwarsa', val: 'expired' },
@@ -2215,7 +2215,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           ) : b.status === 'cancelled_by_customer' ? (
                             <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg flex items-center gap-1">
                               <XCircle className="w-3.5 h-3.5" />
-                              <span>Dibatalkan Customer</span>
+                              <span>Dibatalkan Member</span>
                             </span>
                           ) : b.status === 'cancelled_by_talent' ? (
                             <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg flex items-center gap-1">
@@ -2239,7 +2239,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       {/* Middle: Details Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
                         <div className="space-y-1">
-                          <span className="text-slate-400 font-semibold block text-[11px]">Customer:</span>
+                          <span className="text-slate-400 font-semibold block text-[11px]">Member:</span>
                           <div className="font-bold text-slate-900 flex items-center gap-1.5">
                             <User className="w-3.5 h-3.5 text-[#6C1DC9]" />
                             <span>{b.customer_name}</span>
@@ -2289,7 +2289,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F6F1FF] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
                               <MessageSquare className="w-3.5 h-3.5 text-[#6C1DC9]" />
-                              <span>Chat Customer</span>
+                              <span>Chat Member</span>
                             </button>
                           )}
 
@@ -2387,7 +2387,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             </button>
                           )}
                           {b.status === 'in_progress' && b.talent_completed_at && (
-                            <span className="text-xs font-semibold text-amber-700">Menunggu konfirmasi Customer</span>
+                            <span className="text-xs font-semibold text-amber-700">Menunggu konfirmasi Member</span>
                           )}
                         </div>
                       </div>
@@ -2713,7 +2713,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
 
               <div className="space-y-1.5">
-                <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs text-purple-800">Semua layanan menggunakan satu tarif per jam yang kamu atur di profil. Biaya transportasi, tiket, dan makanan dibayar terpisah oleh Customer.</p>
+                <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs text-purple-800">Semua layanan menggunakan satu tarif per jam yang kamu atur di profil. Biaya transportasi, tiket, dan makanan dibayar terpisah oleh Member.</p>
               </div>
 
               <button
@@ -3901,7 +3901,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono font-bold text-rose-900">{reportTarget.booking_code}</span>
                 <span className="text-[11px] font-semibold text-rose-700">
-                  Customer: {reportTarget.customer_name}
+                  Member: {reportTarget.customer_name}
                 </span>
               </div>
               <p className="text-[11px] text-rose-800 leading-relaxed">
@@ -4004,8 +4004,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               : null
           }
           currentUserId={currentUser.id}
-          partnerName={chatTargetBooking?.customer_name || 'Customer YUKU'}
-          partnerRoleLabel="Customer"
+          partnerName={chatTargetBooking?.customer_name || 'Member YUKU'}
+          partnerRoleLabel="Member"
         />
       )}
     </div>

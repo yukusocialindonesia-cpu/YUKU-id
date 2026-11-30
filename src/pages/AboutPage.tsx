@@ -22,7 +22,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Tentang YUKU
           </h1>
           <p className="text-base sm:text-lg text-purple-900/80 font-bold mb-4">
-            Real Friends. Real Moments.
+            Social Experience & Paid Companionship Marketplace pertama di Indonesia untuk teman aktivitas sosial dan mengobrol yang aman dan terpercaya.
           </p>
           <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
             YUKU adalah platform sosial yang menghubungkan pengguna dengan teman aktivitas (Talent), komunitas, dan penyedia layanan profesional. Nikmati pengalaman nyata secara online maupun offline dengan mengutamakan keamanan, kenyamanan, dan saling menghormati.

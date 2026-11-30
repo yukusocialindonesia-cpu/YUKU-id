@@ -532,7 +532,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span>Filter</span>
-              {hasAdvancedFilters && <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-fuchsia-600 ring-2 ring-purple-50" />}
+              {hasAdvancedFilters && <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#6C1DC9] ring-2 ring-purple-50" />}
             </button>
 
             {/* Reset Button */}

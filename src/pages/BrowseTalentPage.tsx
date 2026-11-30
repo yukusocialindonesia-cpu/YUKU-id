@@ -78,6 +78,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   useEffect(() => {
     activeSearchQueryRef.current = searchQuery;
   }, [searchQuery]);
+
+  // Keep the search box in sync when Jelajah is opened with a new search
+  // term from another page without remounting the route component.
+  useEffect(() => {
+    setSearchQuery(initialSearch);
+  }, [initialSearch]);
   const [selectedActivity, setSelectedActivity] = useState<string>(initialActivity);
   const [selectedCity, setSelectedCity] = useState<string>(initialCity);
   const [selectedGender, setSelectedGender] = useState<GenderType>('Semua');
@@ -425,6 +431,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setCustomerLocation(null);
     setNearestTalentDistances(null);
     setGpsMessage(null);
+    setShowMoreFilters(false);
   };
 
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.

@@ -567,8 +567,17 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   return (
     <div className="pt-0 sm:pt-8 pb-[160px] lg:pb-12 bg-[#F6F1FF]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        {/* Back Link */}
+        {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button
+          type="button"
+          onClick={() => onNavigate('/talent')}
+          className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-xs font-semibold text-[#6C1DC9] hover:bg-purple-100/70 lg:hidden"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Kembali ke Jelajah</span>
+        </button>
+        <button
+          type="button"
           onClick={() => onNavigate('/talent')}
           className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-[#6C1DC9] hover:text-purple-900 mb-6 cursor-pointer"
         >

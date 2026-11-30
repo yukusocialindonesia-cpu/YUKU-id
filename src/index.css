@@ -245,10 +245,10 @@ body {
   }
 }
 
-/* Keep the entire homepage canvas white, including the app shell beneath the feed. */
+/* Use a soft lavender canvas on the homepage; keep content cards white. */
 body:has(.yuku-home-feed),
 body:has(.yuku-home-feed) #root {
-  background-color: #FFFFFF;
+  background-color: #F6F1FF;
 }
 
 

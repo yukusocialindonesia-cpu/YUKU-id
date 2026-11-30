@@ -548,13 +548,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
-          <p className="mb-1 px-1 text-[9px] font-bold tracking-wide text-slate-500">Kategori</p>
+          <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
           <div className="grid grid-cols-4 gap-1 px-0.5 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-10 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[9px] font-semibold leading-none transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`flex min-h-11 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[10px] font-semibold leading-none transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <Star className="h-3 w-3 shrink-0 fill-current" />
               <span className="w-full text-center">Semua</span>
@@ -566,7 +566,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-10 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[9px] font-semibold leading-tight transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`flex min-h-11 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[10px] font-semibold leading-tight transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="shrink-0 [&>svg]:h-3 [&>svg]:w-3">{getActivityIcon(cat)}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
@@ -574,23 +574,25 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mt-1 flex items-center gap-1.5 overflow-x-auto border-t border-purple-100 px-1 pt-1.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-2 sm:gap-2 sm:pt-2" aria-label="Filter mode layanan">
-          <span className="shrink-0 text-[10px] font-bold text-slate-500">Mode</span>
-          {[
-            { id: 'all', label: 'Semua' },
-            { id: 'offline', label: 'Offline' },
-            { id: 'online', label: 'Online' },
-          ].map((mode) => (
-            <button
-              key={mode.id}
-              type="button"
-              onClick={() => setSelectedMode(mode.id)}
-              aria-pressed={selectedMode === mode.id}
-              className={`min-h-8 shrink-0 rounded-full px-2.5 text-[10px] sm:px-3 font-semibold transition-all ${selectedMode === mode.id ? 'bg-[#330089] text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
-            >
-              {mode.label}
-            </button>
-          ))}
+        <div className="mt-2 border-t border-purple-100 px-1 pt-2" aria-label="Filter mode layanan">
+          <p className="mb-1.5 text-[10px] font-bold text-slate-500">Mode layanan</p>
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#F7F3FC] p-1">
+            {[
+              { id: 'all', label: 'Semua' },
+              { id: 'offline', label: 'Offline' },
+              { id: 'online', label: 'Online' },
+            ].map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setSelectedMode(mode.id)}
+                aria-pressed={selectedMode === mode.id}
+                className={`min-h-9 rounded-lg px-2 text-[11px] font-bold transition-all ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
         </div>
         </div>
 

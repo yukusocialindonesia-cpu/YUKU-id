@@ -824,3 +824,21 @@ body {
 .native-app .yuku-app-explore {
   padding-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 8px) !important;
 }
+
+/* =========================================================
+   NATIVE APP — global status-bar safe area for every route.
+   Apply once at the shared content boundary so pages do not
+   need individual offsets and never stack the inset twice.
+   ========================================================= */
+.native-app .yuku-app-shell > main {
+  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+}
+
+/* The shared main boundary now owns the status-bar clearance. */
+.native-app .yuku-native-home-brand {
+  padding-top: 6px !important;
+  min-height: 54px !important;
+}
+.native-app .yuku-app-explore {
+  padding-top: 8px !important;
+}

@@ -59,7 +59,7 @@ BEGIN
   END IF;
 
   IF p_booking_mode IS NULL OR p_start_time IS NULL OR p_duration_hours IS NULL
-     OR p_duration_hours <= 0 OR p_duration_hours > 5 THEN
+     OR p_duration_hours <= 0 OR p_duration_hours > 23 THEN
     RAISE EXCEPTION 'Invalid booking schedule or duration';
   END IF;
 

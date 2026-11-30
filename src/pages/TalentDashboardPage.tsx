@@ -818,8 +818,20 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   // Action: Start Booking Session (confirmed_by_talent -> in_progress)
-  const handleStartBooking = async (bookingId: string) => {
+  const handleStartBooking = async (booking: TalentBookingItem) => {
     if (!currentUser) return;
+    const now = Date.now();
+    const startAt = new Date(booking.start_time).getTime();
+    const endAt = new Date(booking.end_time).getTime();
+    if (now < startAt - 15 * 60 * 1000) {
+      setErrorMessage('Sesi baru bisa dimulai maksimal 15 menit sebelum jadwal.');
+      return;
+    }
+    if (now >= endAt) {
+      setErrorMessage('Waktu booking sudah berakhir. Sesi tidak dapat dimulai.');
+      return;
+    }
+    const bookingId = booking.id;
     setIsSubmittingAction(true);
     setErrorMessage(null);
     setSuccessMessage(null);
@@ -2342,7 +2354,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 Batalkan Jadwal
                               </button>
                               <button
-                                onClick={() => handleStartBooking(b.id)}
+                                onClick={() => handleStartBooking(b)}
                                 disabled={isSubmittingAction}
                                 className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                               >

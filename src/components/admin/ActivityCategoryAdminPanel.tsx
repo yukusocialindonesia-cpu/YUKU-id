@@ -78,7 +78,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
     if (saving) return;
     const title = form.title.trim();
     const description = form.description.trim();
-    const examples = form.examples.split(',').map((item) => item.trim()).filter(Boolean).slice(0, 8);
+    const examples = form.examples.split(',').map((item) => item.trim()).filter(Boolean);
     if (title.length < 3 || title.length > 60) {
       setError('Nama kategori harus 3–60 karakter.');
       return;
@@ -177,8 +177,11 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
           </label>
           <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 sm:col-span-2">
             <input type="checkbox" checked={form.is_online_available} onChange={(e) => setForm({ ...form, is_online_available: e.target.checked })} />
-            Kategori ini dapat dilakukan secara online
+            Kategori khusus online
           </label>
+          <p className="text-[11px] text-slate-500 sm:col-span-2">
+            Jika dicentang, booking kategori ini hanya online. Jika tidak dicentang, booking hanya tatap muka (offline).
+          </p>
           <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6C1DC9] px-4 text-xs font-bold text-white disabled:opacity-50">
               {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}

@@ -394,7 +394,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       bookingTime,
       durationHours
     );
-    if (availCheck.hasSchedule && !availCheck.isAvailable) {
+    if (!availCheck.isAvailable) {
       setBookingError(
         availCheck.reason || 'Waktu yang dipilih berada di luar jadwal ketersediaan Talent.'
       );
@@ -1041,7 +1041,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
               {availabilitySlots.length === 0 ? (
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Jadwal fleksibel — Anda dapat memilih tanggal dan jam pertemuan secara langsung melalui tombol Ajukan Booking.
+                  Talent belum mengatur jadwal ketersediaan. Pemesanan belum dapat dilakukan sampai Talent membuka jadwal.
                 </p>
               ) : (
                 <div className="space-y-4 text-xs">
@@ -1479,7 +1479,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     bookingTime,
                     durationHours
                   );
-                  if (!availCheck.hasSchedule) return null;
                   return (
                     <div
                       className={`p-2.5 rounded-lg border text-[11px] flex items-center gap-2 ${
@@ -1496,7 +1495,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       <span>
                         {availCheck.isAvailable
                           ? 'Waktu pilihan Anda sesuai dengan jadwal ketersediaan Talent.'
-                          : availCheck.reason}
+                          : (availCheck.reason || 'Waktu ini belum tersedia untuk dipesan.')}
                       </span>
                     </div>
                   );

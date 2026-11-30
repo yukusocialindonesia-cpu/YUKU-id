@@ -430,7 +430,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+10rem)] pt-0 sm:py-8 sm:pb-10">
+    <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+10rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
         <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">

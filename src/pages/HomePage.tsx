@@ -197,44 +197,36 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-[#3D1174] p-3.5 text-white">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2 pb-1 md:hidden">
+        <div className="relative isolate overflow-hidden rounded-[24px] bg-[#3D1174] px-3.5 py-3 text-white">
           <MobileHeroBanner onNavigate={onNavigate} />
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 text-sm font-black">Y</div>
               <div className="min-w-0">
-                <p className="text-[17px] font-black leading-none tracking-[-0.04em]">YUKU</p>
-                <p className="mt-1 truncate text-[10px] font-medium text-white/70">Teman, aktivitas & layanan</p>
+                <p className="text-[15px] font-black leading-none tracking-[-0.04em]">YUKU</p>
+                <p className="mt-1 truncate text-[9px] font-medium text-white/70">Teman & aktivitas pilihan</p>
               </div>
             </div>
-            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
-              <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
+            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari aktivitas" className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 text-white active:scale-95">
+              <Search className="h-4 w-4" /><span className="text-[10px] font-bold">Cari</span>
             </button>
           </div>
-          <div className="relative z-10 mt-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
-              <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
-            </span>
-            <h1 className="mt-2.5 max-w-[290px] text-[23px] font-extrabold leading-[1.12] tracking-[-0.045em]">Cari teman untuk setiap momen.</h1>
-            <p className="mt-1.5 max-w-[290px] text-[10px] leading-relaxed text-white/75">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[10px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition active:scale-[0.97]">
-              Mulai Jelajah <Search className="h-3.5 w-3.5" />
+          <div className="relative z-10 mt-3 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h1 className="text-[19px] font-extrabold leading-tight tracking-[-0.04em]">Temukan teman untuk setiap momen.</h1>
+              <p className="mt-1 text-[10px] leading-snug text-white/75">Pilih aktivitas, temukan Talent, mulai pengalaman baru.</p>
+            </div>
+            <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 text-[10px] font-extrabold text-[#53169D] shadow-sm active:scale-[0.97]">
+              Jelajah <Search className="h-3 w-3" />
             </button>
           </div>
-          <div className="relative z-10 mt-3.5 flex flex-col gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[60px] w-full items-center gap-3 rounded-[18px] bg-white px-3.5 text-left text-[#53169D] transition active:scale-[0.98]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9]"><Users className="h-5 w-5" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-[12px] font-black leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[10px] text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
-              <span aria-hidden="true" className="text-xl font-semibold text-[#6C1DC9]">›</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-[38px] w-full items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3.5 text-white/90 backdrop-blur-sm transition active:scale-[0.98]">
-              <BriefcaseBusiness className="h-3.5 w-3.5" /><span className="text-[10px] font-semibold">Butuh jasa profesional?</span><span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
-            </button>
+          <div className="relative z-10 mt-3 flex gap-2 overflow-x-auto pb-0.5">
+            <button type="button" onClick={() => onNavigate('/talent')} className="shrink-0 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[9px] font-bold text-white">Teman Aktivitas</button>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="shrink-0 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[9px] font-semibold text-white/90">Jasa Profesional</button>
           </div>
         </div>
       </motion.section>
-
       <motion.div key={`hero-${refreshKey}`} {...reveal(0.04)} className="yuku-home-hero hidden md:block">
         <HeroSection
           onExploreClick={() => onNavigate('/talent')}

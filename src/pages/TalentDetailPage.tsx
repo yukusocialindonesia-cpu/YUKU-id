@@ -1255,12 +1255,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   {selectedHourlyRate ? formatRupiah(selectedHourlyRate) : 'Disesuaikan'}
                   {selectedHourlyRate ? (
                     <span className="text-xs font-medium text-violet-100">
-                      {' '}/ jam {bookingMode === 'online' ? 'online' : 'offline'}
+                      {' '}/ jam
                     </span>
                   ) : null}
                 </div>
                 <div className="mt-1 text-xs text-violet-100">
-                  Tarif mengikuti aktivitas dan mode layanan yang dipilih.
+                  Satu tarif per jam Talent berlaku untuk semua aktivitas, baik online maupun offline.
                 </div>
               </div>
 
@@ -1428,7 +1428,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     </label>
                     <select
                       value={selectedServiceId}
-                      onChange={(e) => setSelectedServiceId(e.target.value)}
+                      onChange={(e) => {
+                        const nextServiceId = e.target.value;
+                        setSelectedServiceId(nextServiceId);
+                        const nextOffer = talent.serviceOffers?.find((offer) => offer.id === nextServiceId);
+                        const nextCategory = categories.find((category) => category.id === nextOffer?.categoryId);
+                        setSelectedBookingMode(nextCategory?.isOnlineAvailable ? 'online' : 'offline');
+                      }}
                       className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {(talent.serviceOffers || []).map((offer) => {

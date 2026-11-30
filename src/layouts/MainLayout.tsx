@@ -63,7 +63,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[390px]:[&>img]:h-10 min-[431px]:[&>img]:h-[42px]" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
-              {!user ? <span className="yuku-brand-slogan">Real Friends. Real Moments.</span> : <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+              {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
             </div>
           </div>
         </header>

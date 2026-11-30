@@ -60,6 +60,36 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
  */
 // Share one in-flight category request across homepage/search/page components.
 // This prevents parallel duplicate requests from showing conflicting UI states.
+async function keepServicesCompatibleWithTalentMode(
+  talents: Array<{ id: string; service_mode?: string | null }>,
+  services: Array<{ talent_id: string; activity_category_id: string; approval_status: string; is_active: boolean }>
+) {
+  const categoryIds = [...new Set(services.map((service) => service.activity_category_id))];
+  if (categoryIds.length === 0) return [];
+  const { data: categoryRows, error } = await supabase
+    .from('activity_categories')
+    .select('id,is_online_available,is_active')
+    .in('id', categoryIds);
+  if (error) {
+    throw new Error(`Gagal memeriksa mode kategori layanan: ${error.message} (${error.code || 'UNKNOWN'})`);
+  }
+  const categoryMode = new Map((categoryRows || []).map((category) => [
+    category.id,
+    { online: Boolean(category.is_online_available), active: category.is_active === true },
+  ]));
+  const talentMode = new Map(talents.map((talent) => [talent.id, talent.service_mode || '']));
+  return services.filter((service) => {
+    if (service.approval_status !== 'approved' || service.is_active !== true) return false;
+    const category = categoryMode.get(service.activity_category_id);
+    if (!category?.active) return false;
+    const mode = talentMode.get(service.talent_id);
+    if (mode === 'Offline & Online') return true;
+    if (mode === 'Online Only') return category.online;
+    if (mode === 'Offline Only') return !category.online;
+    return false;
+  });
+}
+
 let categoriesRequest: Promise<ActivityCategory[]> | null = null;
 
 export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
@@ -233,24 +263,23 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     throw new Error(`Gagal membaca layanan Talent dari Supabase: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
+  const compatibleServices = await keepServicesCompatibleWithTalentMode(talentsData, servicesData || []);
   const servicesMap = new Map<string, string[]>();
   const offersMap = new Map<string, { id: string; categoryId: string; title: string; description: string }[]>();
-  if (servicesData) {
-    servicesData.filter((s) => s.approval_status === 'approved' && s.is_active).forEach((s) => {
-      const existing = servicesMap.get(s.talent_id) || [];
-      existing.push(s.activity_category_id);
-      servicesMap.set(s.talent_id, existing);
-      if (s.approval_status === 'approved' && s.is_active && s.custom_title) {
-        const offers = offersMap.get(s.talent_id) || [];
-        offers.push({ id: s.id, categoryId: s.activity_category_id, title: s.custom_title, description: s.custom_description || '' });
-        offersMap.set(s.talent_id, offers);
-      }
-    });
-  }
+  compatibleServices.forEach((service) => {
+    const existing = servicesMap.get(service.talent_id) || [];
+    existing.push(service.activity_category_id);
+    servicesMap.set(service.talent_id, existing);
+    if (service.custom_title) {
+      const offers = offersMap.get(service.talent_id) || [];
+      offers.push({ id: service.id, categoryId: service.activity_category_id, title: service.custom_title, description: service.custom_description || '' });
+      offersMap.set(service.talent_id, offers);
+    }
+  });
 
-  return talentsData.map((row) =>
-    mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || [])
-  );
+  return talentsData
+    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
 }
 
 
@@ -336,9 +365,10 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     throw new Error(`Gagal membaca layanan Talent terdekat: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
+  const compatibleServices = await keepServicesCompatibleWithTalentMode(talentsData, servicesData || []);
   const servicesMap = new Map<string, string[]>();
   const offersMap = new Map<string, { id: string; categoryId: string; title: string; description: string }[]>();
-  (servicesData || []).filter((service) => service.approval_status === 'approved' && service.is_active).forEach((service) => {
+  compatibleServices.forEach((service) => {
     const existing = servicesMap.get(service.talent_id) || [];
     existing.push(service.activity_category_id);
     servicesMap.set(service.talent_id, existing);
@@ -349,7 +379,9 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     }
   });
 
-  return talentsData.map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
+  return talentsData
+    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
 }
 
 /**
@@ -383,7 +415,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
     throw new Error(`Gagal membaca layanan Talent (${talentId}) dari Supabase: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
-  const approvedServices = (servicesData || []).filter((s) => s.approval_status === 'approved' && s.is_active);
+  const approvedServices = await keepServicesCompatibleWithTalentMode([data], servicesData || []);
   const categoryIds = approvedServices.map((s) => s.activity_category_id);
   const offers = approvedServices.filter((s) => s.custom_title).map((s) => ({
     id: s.id,

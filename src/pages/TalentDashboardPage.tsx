@@ -556,7 +556,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       const [{ data: serviceRows, error: serviceError }, { data: categoryRows }, { data: nameRequests }] = await Promise.all([
         supabase.from('talent_services').select('id,talent_id,activity_category_id,custom_title,custom_description,custom_rate_override,approval_status,is_active,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }),
-        supabase.from('activity_categories').select('id,title,is_active').eq('is_active', true).order('title'),
+        supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
       ]);
       if (serviceError) console.warn('Gagal membaca layanan Talent:', serviceError.message);

@@ -145,7 +145,7 @@ body {
 
 .yuku-home-feed {
   color: var(--yuku-primary-dark);
-  background: #FFFFFF;
+  background: transparent;
 }
 
 .yuku-home-feed button:focus-visible,
@@ -613,7 +613,7 @@ body::before {
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
-  opacity: .22;
+  opacity: .68;
 }
 #root {
   position: relative;

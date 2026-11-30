@@ -158,7 +158,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
         <div className="mb-3 flex items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-black text-slate-900">Kategori Teman Aktivitas</h3>
-            <p className="mt-1 text-xs text-slate-500">Kelola kategori yang dipilih Talent dan ditampilkan kepada Customer. Menonaktifkan kategori tidak menghapus layanan atau riwayat booking.</p>
+            <p className="mt-1 text-xs text-slate-500">Kelola kategori yang dipilih Talent dan ditampilkan kepada Member. Menonaktifkan kategori tidak menghapus layanan atau riwayat booking.</p>
           </div>
           <button type="button" onClick={() => void loadCategories()} disabled={loading} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-purple-200 px-3 text-xs font-bold text-purple-800 disabled:opacity-50">
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Muat ulang
@@ -190,7 +190,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
               <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_offline_available} onChange={(e) => setForm({ ...form, is_offline_available: e.target.checked })} /> Offline</label>
             </div>
             {!form.is_online_available && !form.is_offline_available && <p role="alert" className="text-[11px] text-rose-600">Pilih minimal satu mode layanan.</p>}
-            <p className="text-[11px] text-slate-500">Pilih Online, Offline, atau keduanya. Talent dan Customer hanya akan melihat mode yang tersedia.</p>
+            <p className="text-[11px] text-slate-500">Pilih Online, Offline, atau keduanya. Talent dan Member hanya akan melihat mode yang tersedia.</p>
           </fieldset>
           <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6C1DC9] px-4 text-xs font-bold text-white disabled:opacity-50">

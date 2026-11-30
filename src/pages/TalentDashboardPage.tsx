@@ -3035,7 +3035,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </div>
                 {voiceItems.length === 0 ? (
                   <p className="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
-                    Belum ada Voice Intro. Rekaman suara singkat membantu Customer mengenal karakter ramah Anda sebelum booking.
+                    Belum ada Voice Intro. Rekaman suara singkat membantu Member mengenal karakter ramah Anda sebelum booking.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3159,7 +3159,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </h4>
                 {videoItems.length === 0 ? (
                   <p className="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
-                    Belum ada video perkenalan. Video singkat membantu membangun kepercayaan Customer sebelum melakukan booking.
+                    Belum ada video perkenalan. Video singkat membantu membangun kepercayaan Member sebelum melakukan booking.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

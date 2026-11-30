@@ -1065,3 +1065,18 @@ html {
     min-height: 100dvh;
   }
 }
+
+
+/* Homepage mobile: MainLayout already reserves the fixed bottom-navigation
+   clearance on the app shell. Do not add a second page-level spacer. */
+@media (max-width: 640px) {
+  .yuku-home-feed {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Native home uses the same shared shell clearance; avoid stacking an extra
+   136px page spacer beneath the feed. */
+.native-app .yuku-app-home {
+  padding-bottom: 0 !important;
+}

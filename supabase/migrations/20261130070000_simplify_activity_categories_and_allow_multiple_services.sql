@@ -136,8 +136,8 @@ BEGIN
     RAISE EXCEPTION 'Deskripsi layanan harus 10–500 karakter';
   END IF;
 
-  IF p_custom_rate_override IS NOT NULL AND p_custom_rate_override < 50000 THEN
-    RAISE EXCEPTION 'Tarif khusus minimal Rp50.000';
+  IF p_custom_rate_override IS NOT NULL THEN
+    RAISE EXCEPTION 'Tarif layanan mengikuti satu tarif per jam pada profil Talent';
   END IF;
 
   IF NOT EXISTS (
@@ -160,7 +160,7 @@ BEGIN
     p_activity_category_id,
     trim(p_custom_title),
     trim(p_custom_description),
-    p_custom_rate_override,
+    NULL,
     'pending',
     TRUE
   )
@@ -188,5 +188,105 @@ BEGIN
   );
 
   RETURN v_id;
+END;
+$function$;
+
+
+-- One hourly rate per Talent applies to every activity category and service.
+-- Keep the legacy online rate column for older app versions, but synchronize it.
+ALTER TABLE public.talent_profiles
+  ADD COLUMN IF NOT EXISTS minimum_booking_hours INTEGER NOT NULL DEFAULT 1;
+
+ALTER TABLE public.talent_profiles
+  DROP CONSTRAINT IF EXISTS talent_profiles_minimum_booking_hours_check;
+
+ALTER TABLE public.talent_profiles
+  ADD CONSTRAINT talent_profiles_minimum_booking_hours_check
+  CHECK (minimum_booking_hours BETWEEN 1 AND 5);
+
+UPDATE public.talent_profiles
+SET online_chat_rate = hourly_rate
+WHERE online_chat_rate IS DISTINCT FROM hourly_rate;
+
+-- Existing service-level overrides are retired; historical bookings retain their snapshots.
+UPDATE public.talent_services
+SET custom_rate_override = NULL
+WHERE custom_rate_override IS NOT NULL;
+
+-- Enforce the Talent's chosen minimum on the database, not only in the booking form.
+CREATE OR REPLACE FUNCTION public.enforce_talent_minimum_booking_hours()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_minimum_hours INTEGER;
+BEGIN
+  SELECT tp.minimum_booking_hours
+  INTO v_minimum_hours
+  FROM public.talent_profiles tp
+  WHERE tp.id = NEW.talent_id;
+
+  IF FOUND AND NEW.duration_hours < COALESCE(v_minimum_hours, 1) THEN
+    RAISE EXCEPTION 'Minimal durasi pemesanan Talent ini adalah % jam', COALESCE(v_minimum_hours, 1);
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_enforce_talent_minimum_booking_hours ON public.bookings;
+CREATE TRIGGER trg_enforce_talent_minimum_booking_hours
+BEFORE INSERT OR UPDATE OF talent_id, duration_hours
+ON public.bookings
+FOR EACH ROW
+EXECUTE FUNCTION public.enforce_talent_minimum_booking_hours();
+
+-- Preserve the existing RPC contract for older clients, but disallow service-specific pricing.
+CREATE OR REPLACE FUNCTION public.update_own_talent_service(
+  p_service_id uuid,
+  p_is_active boolean DEFAULT NULL::boolean,
+  p_custom_rate_override bigint DEFAULT NULL::bigint
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_row public.talent_services%ROWTYPE;
+  v_change_type TEXT;
+BEGIN
+  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Authentication required'; END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.users u
+    WHERE u.id = auth.uid() AND u.role = 'talent'::public.user_role_type
+  ) THEN RAISE EXCEPTION 'Hanya akun Talent yang dapat mengubah layanan'; END IF;
+  IF p_custom_rate_override IS NOT NULL THEN
+    RAISE EXCEPTION 'Tarif layanan mengikuti satu tarif per jam pada profil Talent';
+  END IF;
+  IF p_is_active IS NULL THEN RAISE EXCEPTION 'Tidak ada perubahan layanan yang dikirim'; END IF;
+
+  SELECT * INTO v_row
+  FROM public.talent_services
+  WHERE id = p_service_id AND talent_id = auth.uid()
+  FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Layanan tidak ditemukan'; END IF;
+  IF v_row.approval_status <> 'approved' THEN
+    RAISE EXCEPTION 'Hanya layanan yang sudah disetujui Admin yang dapat diubah';
+  END IF;
+
+  v_change_type := CASE WHEN p_is_active THEN 'activated' ELSE 'deactivated' END;
+  UPDATE public.talent_services
+  SET is_active = p_is_active, updated_at = NOW()
+  WHERE id = p_service_id;
+
+  INSERT INTO public.talent_service_change_log(
+    talent_service_id, talent_id, changed_by, change_type, old_value, new_value
+  ) VALUES (
+    v_row.id, v_row.talent_id, auth.uid(), v_change_type,
+    jsonb_build_object('is_active', v_row.is_active),
+    jsonb_build_object('is_active', p_is_active)
+  );
 END;
 $function$;

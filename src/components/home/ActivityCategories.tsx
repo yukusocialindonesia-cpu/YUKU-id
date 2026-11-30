@@ -62,7 +62,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
 
   return (
-    <section className="relative w-full bg-transparent py-3 sm:py-8">
+    <section className="relative w-full bg-white py-3 sm:py-8">
       <style>{`
         @keyframes yuku-activity-pulse {
           0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(102,30,200,.10); }
@@ -74,10 +74,10 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
           <div className="min-w-0">
-            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8]">
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#7B3FE4]">
               TEMAN AKTIVITAS
             </span>
-            <h2 className="text-[20px] font-black tracking-[-0.055em] text-[#28133D] sm:text-2xl">
+            <h2 className="text-[20px] font-black tracking-[-0.055em] text-[#54218F] sm:text-2xl">
               Pilihan Aktivitas
             </h2>
             <p className="mt-1 text-[13px] leading-relaxed text-[#81758E] sm:text-sm">
@@ -93,7 +93,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#661EC8]/15 bg-white p-4 text-xs text-[#661EC8]">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#661EC8]/15 bg-white p-4 text-xs text-[#7B3FE4]">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMsg}</span>
@@ -121,12 +121,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E9DDF8] bg-white px-1.5 py-2 text-center text-[#4F169D] shadow-[0_3px_12px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_8px_18px_rgba(79,22,157,0.10)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
+                className="group flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E9DDF8] bg-white px-1.5 py-2 text-center text-[#54218F] shadow-[0_3px_12px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_8px_18px_rgba(79,22,157,0.10)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="activity-icon-pulse relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#F5ECFF] via-[#EDE0FF] to-[#E4D2FF] text-[#651BC4] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_8px_rgba(102,30,200,0.10)] ring-1 ring-[#DCC5FA]/70 transition-colors duration-200 group-hover:from-[#EEDFFF] group-hover:to-[#DCC4FF] sm:h-11 sm:w-11" style={{ animationDelay: `${(index % 6) * 180}ms` }}>
+                <span className="activity-icon-pulse relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-[#EDE3FF] text-[#7B3FE4] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_8px_rgba(102,30,200,0.10)] ring-1 ring-[#DCC5FA]/70 transition-colors duration-200 group-hover:bg-[#E4D8FA] sm:h-11 sm:w-11" style={{ animationDelay: `${(index % 6) * 180}ms` }}>
                   {getIcon(cat.iconName, cat.title)}
                 </span>
-                <span className="line-clamp-2 w-full break-words text-[9.5px] font-bold leading-tight text-[#38234B] sm:text-xs">
+                <span className="line-clamp-2 w-full break-words text-[9.5px] font-bold leading-tight text-[#54218F] sm:text-xs">
                   {cat.title}
                 </span>
               </button>

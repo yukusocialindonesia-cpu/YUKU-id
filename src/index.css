@@ -426,3 +426,139 @@ main { min-width: 0; }
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* =========================================================
+   YUKU LOGO-ALIGNED BRAND SYSTEM
+   Shared by public pages, customer/talent workspaces and admin.
+   Keep white surfaces; use the logo's violet-magenta-orange
+   gradient as an accent rather than painting whole pages.
+   ========================================================= */
+@theme {
+  --color-purple-50: #F8F3FF;
+  --color-purple-100: #F0E6FF;
+  --color-purple-200: #DFC9FF;
+  --color-purple-300: #C5A0FF;
+  --color-purple-400: #A978FF;
+  --color-purple-500: #8740F5;
+  --color-purple-600: #7024D5;
+  --color-purple-700: #661EC8;
+  --color-purple-800: #4F169D;
+  --color-purple-900: #38106F;
+  --color-purple-950: #281044;
+
+  --color-blue-50: #F8F3FF;
+  --color-blue-100: #F0E6FF;
+  --color-blue-200: #DFC9FF;
+  --color-blue-300: #C5A0FF;
+  --color-blue-400: #A978FF;
+  --color-blue-500: #8740F5;
+  --color-blue-600: #7024D5;
+  --color-blue-700: #661EC8;
+  --color-blue-800: #4F169D;
+  --color-blue-900: #38106F;
+  --color-blue-950: #281044;
+
+  --color-indigo-50: #F8F3FF;
+  --color-indigo-100: #F0E6FF;
+  --color-indigo-200: #DFC9FF;
+  --color-indigo-300: #C5A0FF;
+  --color-indigo-400: #A978FF;
+  --color-indigo-500: #8740F5;
+  --color-indigo-600: #7024D5;
+  --color-indigo-700: #661EC8;
+  --color-indigo-800: #4F169D;
+  --color-indigo-900: #38106F;
+  --color-indigo-950: #281044;
+
+  --color-violet-50: #F8F3FF;
+  --color-violet-100: #F0E6FF;
+  --color-violet-200: #DFC9FF;
+  --color-violet-300: #C5A0FF;
+  --color-violet-400: #A978FF;
+  --color-violet-500: #8740F5;
+  --color-violet-600: #7024D5;
+  --color-violet-700: #661EC8;
+  --color-violet-800: #4F169D;
+  --color-violet-900: #38106F;
+  --color-violet-950: #281044;
+
+  --color-fuchsia-50: #FFF0FA;
+  --color-fuchsia-100: #FFE0F4;
+  --color-fuchsia-200: #FFC2E8;
+  --color-fuchsia-300: #FF91D4;
+  --color-fuchsia-400: #FF58BE;
+  --color-fuchsia-500: #FA05A0;
+  --color-fuchsia-600: #E0008C;
+  --color-fuchsia-700: #B90073;
+  --color-fuchsia-800: #8F0059;
+  --color-fuchsia-900: #65003F;
+  --color-fuchsia-950: #42002A;
+}
+
+:root {
+  --yuku-primary: #661EC8;
+  --yuku-primary-royal: #6200F5;
+  --yuku-primary-dark: #3D1174;
+  --yuku-background: #FBF8FF;
+  --yuku-surface: #FFFFFF;
+  --yuku-white: #FFFFFF;
+  --yuku-text: #28133D;
+  --yuku-muted: #81758E;
+  --yuku-primary-soft: rgba(102, 30, 200, .08);
+  --yuku-primary-border: rgba(102, 30, 200, .15);
+
+  --yuku-brand-primary: #661EC8;
+  --yuku-brand-secondary: #6200F5;
+  --yuku-brand-deep: #3D1174;
+  --yuku-brand-magenta: #FA05A0;
+  --yuku-brand-orange: #FF8A00;
+  --yuku-canvas: #FBF8FF;
+  --yuku-panel: #FFFFFF;
+  --yuku-line: rgba(102, 30, 200, .14);
+  --yuku-card-shadow: 0 5px 18px rgba(61, 17, 116, .06);
+  --yuku-panel-shadow: 0 10px 28px rgba(61, 17, 116, .08);
+}
+
+html, body {
+  background-color: var(--yuku-canvas);
+  color: var(--yuku-text);
+}
+
+.bg-yuku-gradient,
+.bg-yuku-accent,
+.yuku-primary-action {
+  background-image: linear-gradient(115deg, #6200F5 0%, #FA05A0 58%, #FF8A00 100%);
+}
+
+.text-yuku-gradient {
+  background-image: linear-gradient(110deg, #661EC8 0%, #FA05A0 62%, #FF8A00 100%);
+}
+
+/* Keep legacy hard-coded brand utilities aligned with the current logo. */
+:where([class*="bg-[#6C1DC9]"]) { background-color: #661EC8 !important; }
+:where([class*="bg-[#53169D]"]) { background-color: #4F169D !important; }
+:where([class*="text-[#6C1DC9]"]) { color: #661EC8 !important; }
+:where([class*="text-[#53169D]"]) { color: #4F169D !important; }
+:where([class*="border-[#6C1DC9]"]) { border-color: rgba(102, 30, 200, .18) !important; }
+:where([class*="from-[#53169D]"][class*="to-[#6C1DC9]"]),
+:where([class*="from-[#53169D]"][class*="to-[#8B5CF6]"]) {
+  background-image: linear-gradient(115deg, #6200F5 0%, #FA05A0 68%, #FF8A00 100%) !important;
+}
+:where([class*="from-[#53169D]"][class*="via-[#6C1DC9]"][class*="to-[#8B5CF6]"]) {
+  background-image: linear-gradient(115deg, #6200F5 0%, #FA05A0 58%, #FF8A00 100%) !important;
+}
+
+/* Brand accents only: semantic success, warning, danger and payment states stay intact. */
+.yuku-surface,
+.yuku-panel-elevated {
+  border-color: var(--yuku-line);
+  background-color: #FFFFFF;
+}
+.yuku-page-canvas { background-color: var(--yuku-canvas); }
+:where(button, a, input, select, textarea):focus-visible {
+  outline-color: #6200F5;
+}
+@media (max-width: 640px) {
+  body { background-color: #FFFFFF; }
+}

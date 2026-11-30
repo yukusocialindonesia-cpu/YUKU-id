@@ -1,5 +1,5 @@
-import React from 'react';
-import { Home, Search, MoreHorizontal, User, Users } from 'lucide-react';
+import React, { useState } from 'react';
+import { Home, Search, MoreHorizontal, User, Users, X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 
@@ -20,7 +20,8 @@ type NavEntry = {
  * Tujuan menu mengikuti capability snapshot, dengan fallback ke role lama.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate }) => {
-  const { user, role, accessSnapshot, isAuthLoading } = useAuth();
+  const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
   const icon = 'w-5 h-5 sm:w-[21px] sm:h-[21px]';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
@@ -46,8 +47,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       onNavigate(profileRoute);
       return;
     }
-    // Sesi aktif tetapi belum memiliki workspace yang dapat dibuka.
-    window.dispatchEvent(new CustomEvent('yuku:open-menu'));
+    setIsMenuOpen(true);
   };
 
   const items: NavEntry[] = [
@@ -58,7 +58,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       label: 'Menu',
       route: null,
       icon: <MoreHorizontal className={icon} strokeWidth={2.1} />,
-      onPress: () => window.dispatchEvent(new CustomEvent('yuku:open-menu')),
+      onPress: () => setIsMenuOpen(true),
     },
     { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2.1} />, onPress: openProfile },
   ];
@@ -74,7 +74,76 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     );
   }
 
+  const go = (path: AppRoute) => {
+    setIsMenuOpen(false);
+    onNavigate(path);
+  };
+
+  const handleLogout = async () => {
+    await signOut();
+    setIsMenuOpen(false);
+    onNavigate('/');
+  };
+
+  const menuLinks: { label: string; path: AppRoute; icon: React.ReactNode }[] = [
+    ...(role === 'admin' ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: <ShieldCheck className="h-4 w-4" /> }] : []),
+    ...(accessSnapshot?.capabilities.talent?.status === 'approved' || (!accessSnapshot && role === 'talent')
+      ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: <Sparkles className="h-4 w-4" /> }] : []),
+    ...(customerAvailable ? [
+      { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: <ShoppingBag className="h-4 w-4" /> },
+      { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: <ShieldCheck className="h-4 w-4" /> },
+    ] : []),
+    ...(loggedIn ? [
+      { label: accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: <Store className="h-4 w-4" /> },
+      ...(accessSnapshot?.capabilities.professionalProvider ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: <ShoppingBag className="h-4 w-4" /> }] : []),
+      { label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: <KeyRound className="h-4 w-4" /> },
+    ] : []),
+    { label: 'Jasa Profesional', path: '/jasa-profesional', icon: <ShoppingBag className="h-4 w-4" /> },
+    { label: 'Merchant Partner', path: '/merchant-partner', icon: <Store className="h-4 w-4" /> },
+    { label: 'Cara Kerja', path: '/cara-kerja', icon: <CircleHelp className="h-4 w-4" /> },
+    { label: 'Pusat Bantuan', path: '/bantuan', icon: <CircleHelp className="h-4 w-4" /> },
+    { label: 'FAQ', path: '/faq', icon: <FileText className="h-4 w-4" /> },
+    { label: 'Tentang YUKU', path: '/tentang', icon: <Info className="h-4 w-4" /> },
+    { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan', icon: <FileText className="h-4 w-4" /> },
+    { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: <FileText className="h-4 w-4" /> },
+  ];
+
   return (
+    <>
+    {isMenuOpen && (
+      <div className="fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="Menu YUKU">
+        <button type="button" aria-label="Tutup menu" onClick={() => setIsMenuOpen(false)} className="absolute inset-0 h-full w-full bg-[#1B1028]/40" />
+        <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E9DFFF] bg-[#FBF8FF] shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
+          <div className="flex items-center justify-between border-b border-[#E9DFFF] px-4 py-3">
+            <div>
+              <p className="text-base font-extrabold text-[#35105F]">Menu YUKU</p>
+              <p className="text-xs text-[#81758E]">{user?.user_metadata?.full_name || user?.email || 'Jelajahi layanan YUKU'}</p>
+            </div>
+            <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6C1DC9] hover:bg-[#EEE5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"><X className="h-5 w-5" /></button>
+          </div>
+          <div className="overflow-y-auto overscroll-contain p-3">
+            <div className="grid grid-cols-2 gap-2">
+              {menuLinks.map((link) => (
+                <button key={link.path} type="button" onClick={() => go(link.path)} className="flex min-h-12 items-center gap-2 rounded-xl border border-[#E9DFFF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4B286D] transition-colors hover:bg-[#F1E9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]">
+                  <span className="text-[#6C1DC9]">{link.icon}</span><span>{link.label}</span>
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 border-t border-[#E9DFFF] pt-3">
+              {loggedIn ? (
+                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D]"><LogOut className="h-4 w-4" />Keluar dari Akun</button>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#DCCAF5] bg-white text-sm font-bold text-[#53169D]">Masuk</button>
+                  <button type="button" onClick={() => go('/register')} className="min-h-12 rounded-xl bg-[#6C1DC9] text-sm font-bold text-white">Daftar</button>
+                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#EEE5FF] text-sm font-semibold text-[#53169D]">Gabung sebagai Talent</button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
+    )}
     <nav aria-label="Navigasi utama YUKU" className={navShell}>
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {
@@ -110,5 +179,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
         })}
       </ul>
     </nav>
+    </>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Coffee, ShoppingBag, Film, Sparkles, Users, MessageCircle, RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
@@ -11,9 +11,6 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const [categories, setCategories] = useState<ActivityCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const resumeTimer = useRef<number | null>(null);
-  const [interacting, setInteracting] = useState(false);
 
   const loadCategories = async () => {
     setLoading(true);
@@ -52,44 +49,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     }
   };
 
-  const railClass = 'flex gap-2.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1.5 pr-3 sm:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail || loading || errorMsg || categories.length < 2 || interacting) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame = 0;
-    let previous = 0;
-    const tick = (time: number) => {
-      if (document.visibilityState === 'visible') {
-        const elapsed = previous ? Math.min(time - previous, 32) : 0;
-        rail.scrollLeft += elapsed * 0.022;
-        const loopPoint = rail.scrollWidth / 2;
-        if (loopPoint > 0 && rail.scrollLeft >= loopPoint) rail.scrollLeft -= loopPoint;
-      }
-      previous = time;
-      frame = window.requestAnimationFrame(tick);
-    };
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [categories.length, errorMsg, interacting, loading]);
 
-  const pauseForInteraction = () => {
-    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
-    setInteracting(true);
-  };
-  const resumeAfterInteraction = () => {
-    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => setInteracting(false), 1400);
-  };
-
-  useEffect(() => () => {
-    if (resumeTimer.current !== null) window.clearTimeout(resumeTimer.current);
-  }, []);
 
   return (
-    <section className="relative w-full bg-transparent py-5 sm:py-9">
+    <section className="relative w-full bg-transparent py-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-end justify-between gap-3 sm:mb-5">
+        <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
           <div className="min-w-0">
             <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8]">
               TEMAN AKTIVITAS
@@ -101,15 +66,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               Pilih aktivitas, temukan teman yang cocok.
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-[#661EC8]/15 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#661EC8] sm:text-xs">
-            Geser
-          </span>
         </div>
 
         {loading ? (
-          <div className={railClass} aria-label="Memuat kategori teman">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[92px] w-[96px] shrink-0 animate-pulse rounded-[18px] border border-[#661EC8]/15 bg-white sm:w-[104px]" />
+              <div key={i} className="h-[76px] animate-pulse rounded-2xl border border-[#661EC8]/10 bg-white sm:h-[88px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -133,37 +95,23 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            ref={railRef}
-            className={railClass}
-            onMouseEnter={pauseForInteraction}
-            onMouseLeave={resumeAfterInteraction}
-            onTouchStart={pauseForInteraction}
-            onTouchEnd={resumeAfterInteraction}
-            onTouchCancel={resumeAfterInteraction}
-            onFocus={pauseForInteraction}
-            onBlur={resumeAfterInteraction}
-            aria-label="Pilihan aktivitas, dapat digeser"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+            aria-label="Pilihan aktivitas"
           >
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex shrink-0 gap-2.5" aria-hidden={copy === 1}>
-                {categories.map((cat) => (
-                  <button
-                    type="button"
-                    key={`${copy}-${cat.id}`}
-                    tabIndex={copy === 1 ? -1 : 0}
-                    disabled={copy === 1}
-                    onClick={() => onSelectCategory(cat.id)}
-                    className="group flex h-[96px] w-[96px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[18px] border border-white bg-white/85 px-2 py-2 text-center text-[#4F169D] shadow-[0_5px_18px_rgba(79,22,157,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_10px_24px_rgba(79,22,157,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/30 motion-reduce:transform-none sm:h-[104px] sm:w-[112px] sm:gap-2 sm:rounded-[20px] sm:py-3"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.24)] ring-1 ring-white transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
-                      {getIcon(cat.iconName)}
-                    </span>
-                    <span className="line-clamp-2 text-[12px] font-extrabold leading-[1.2] text-[#38234B] sm:text-[13px]">
-                      {cat.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
+            {categories.map((cat) => (
+              <button
+                type="button"
+                key={cat.id}
+                onClick={() => onSelectCategory(cat.id)}
+                className="group flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-[#E9DDF8] bg-white px-2 py-2.5 text-center text-[#4F169D] shadow-[0_3px_12px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_8px_18px_rgba(79,22,157,0.10)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFE] text-[#661EC8] transition-colors group-hover:bg-[#E8D9FF] sm:h-9 sm:w-9">
+                  {getIcon(cat.iconName)}
+                </span>
+                <span className="line-clamp-2 w-full break-words text-[10px] font-bold leading-tight text-[#38234B] sm:text-xs">
+                  {cat.title}
+                </span>
+              </button>
             ))}
           </div>
         )}

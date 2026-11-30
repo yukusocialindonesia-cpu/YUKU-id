@@ -51,6 +51,7 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
     iconName: row.icon_name ?? '',
     examples: Array.isArray(row.examples) ? row.examples : [],
     isOnlineAvailable: Boolean(row.is_online_available),
+    isOfflineAvailable: Boolean(row.is_offline_available),
   };
 }
 
@@ -68,14 +69,14 @@ async function keepServicesCompatibleWithTalentMode(
   if (categoryIds.length === 0) return [];
   const { data: categoryRows, error } = await supabase
     .from('activity_categories')
-    .select('id,is_online_available,is_active')
+    .select('id,is_online_available,is_offline_available,is_active')
     .in('id', categoryIds);
   if (error) {
     throw new Error(`Gagal memeriksa mode kategori layanan: ${error.message} (${error.code || 'UNKNOWN'})`);
   }
   const categoryMode = new Map((categoryRows || []).map((category) => [
     category.id,
-    { online: Boolean(category.is_online_available), active: category.is_active === true },
+    { online: Boolean(category.is_online_available), offline: Boolean(category.is_offline_available), active: category.is_active === true },
   ]));
   const talentMode = new Map(talents.map((talent) => [talent.id, talent.service_mode || '']));
   return services.filter((service) => {
@@ -85,7 +86,7 @@ async function keepServicesCompatibleWithTalentMode(
     const mode = talentMode.get(service.talent_id);
     if (mode === 'Offline & Online') return true;
     if (mode === 'Online Only') return category.online;
-    if (mode === 'Offline Only') return !category.online;
+    if (mode === 'Offline Only') return category.offline;
     return false;
   });
 }
@@ -103,7 +104,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
       try {
         const { data, error } = await supabase
           .from('activity_categories')
-          .select('id, title, description, icon_name, examples, is_online_available, is_active')
+          .select('id, title, description, icon_name, examples, is_online_available, is_offline_available, is_active')
           .eq('is_active', true);
 
         if (error) {

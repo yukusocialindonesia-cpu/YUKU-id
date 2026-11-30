@@ -132,7 +132,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   // Real Booking Form States
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [durationHours, setDurationHours] = useState(2);
-  const [selectedActivity, setSelectedActivity] = useState<string>('');
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
   const [bookingMode, setBookingMode] = useState<'offline' | 'online'>('offline');

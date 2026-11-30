@@ -61,9 +61,9 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   }, []);
 
   return (
-    <section className="bg-transparent py-5 sm:py-10">
+    <section className="bg-transparent py-6 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4 sm:items-end sm:gap-3">
+        <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>
             <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8] sm:text-[10px]">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3B1768] sm:text-2xl">Jasa Profesional</h2>
@@ -95,13 +95,13 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex h-[100px] w-full flex-col items-start justify-between gap-2.5 p-2.5 text-left sm:h-[124px] sm:gap-3 sm:p-4"
+                  className="flex h-[112px] w-full flex-col items-start justify-between gap-3 p-3 text-left sm:h-[136px] sm:gap-3.5 sm:p-4"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[#661EC8] text-white shadow-[0_4px_10px_rgba(108,29,201,0.16)] sm:h-9 sm:w-9 sm:rounded-xl">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.22)] sm:h-11 sm:w-11 sm:rounded-[15px]">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold leading-snug text-[#3B1768] sm:text-sm">{category.title}</span>
+                    <span className="text-[12px] font-extrabold leading-snug text-[#3B1768] sm:text-sm">{category.title}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </span>
                 </button>

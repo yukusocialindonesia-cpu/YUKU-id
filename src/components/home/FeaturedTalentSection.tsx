@@ -173,7 +173,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             {visibleTalents.map((talent, i) => (
               <motion.div
                 key={talent.id}
-                className="flex w-[44vw] min-w-[140px] max-w-[168px] shrink-0 snap-start rounded-[17px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
+                className="flex w-[54vw] min-w-[164px] max-w-[204px] shrink-0 snap-start rounded-[18px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 5) * 0.06, ease: 'easeOut' }}

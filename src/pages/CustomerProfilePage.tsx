@@ -117,7 +117,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       if (error) {
         setErrorMessage('Profil belum bisa dimuat. Silakan coba lagi.');
       } else if (!data) {
-        setErrorMessage('Data profil Customer belum ditemukan. Silakan hubungi bantuan YUKU.');
+        setErrorMessage('Data profil Member belum ditemukan. Silakan hubungi bantuan YUKU.');
       } else {
         const loaded = data as CustomerProfile;
         setProfile(loaded);
@@ -291,7 +291,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         <div className="mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-xs font-bold text-purple-800">
             <UserRound className="w-3.5 h-3.5" />
-            Akun Customer
+            Akun Member
           </div>
           <h1 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-[#1E0938]">Profil Saya</h1>
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
@@ -302,7 +302,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <div className="relative shrink-0">
               <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
-                  <PhotoLightbox src={currentAvatar} alt="Foto profil Customer" className="h-full w-full" imageClassName="h-full w-full object-cover" />
+                  <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" />
                 ) : (
                   <UserRound className="w-10 h-10 text-purple-500" />
                 )}
@@ -313,7 +313,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               </label>
             </div>
             <div className="text-center sm:text-left min-w-0">
-              <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Customer YUKU'}</h2>
+              <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Member YUKU'}</h2>
               <p className="text-xs text-slate-500 mt-1">Foto JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
               {avatarFile && <p className="text-xs text-[#53169D] mt-2 break-all">Foto baru: {avatarFile.name}</p>}
             </div>

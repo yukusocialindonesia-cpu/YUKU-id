@@ -4,9 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "OTA bundle version (for example 1.0.1)"
-        required: true
+        description: "Optional OTA bundle version (for example 2.0.15). Leave blank to auto-generate."
+        required: false
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "tsconfig*.json"
 
 permissions:
   contents: read
@@ -35,7 +46,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Validate publishing secret
+      - name: Validate publishing secrets
         shell: bash
         run: |
           set -euo pipefail
@@ -51,11 +62,17 @@ jobs:
             echo "::error::Missing GitHub Actions secret: VITE_SUPABASE_PUBLISHABLE_KEY"
             exit 1
           fi
+          if [[ ! "${YUKU_OTA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid OTA version: ${YUKU_OTA_VERSION}"
+            exit 1
+          fi
       - name: Install dependencies
         run: npm ci
+      - name: TypeScript validation
+        run: npm run lint
       - name: Build web bundle with production Supabase config
         run: npm run build
-      - name: Verify Supabase config was embedded in bundle
+      - name: Verify production configuration is embedded
         shell: bash
         run: |
           set -euo pipefail
@@ -63,5 +80,6 @@ jobs:
             echo "::error::Production Supabase URL not found in OTA bundle"
             exit 1
           }
+          test -s dist/index.html
       - name: Publish OTA bundle to Supabase
         run: node scripts/publish-ota.mjs

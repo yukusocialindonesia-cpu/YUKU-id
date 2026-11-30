@@ -77,6 +77,7 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
+  const { user, role } = useAuth();
   const reveal = (delay = 0) => reduceMotion ? {} : {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
@@ -207,7 +208,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand hidden items-center justify-between px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
+      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1"><div className="flex min-w-0 items-center gap-2.5"><BrandLogo size="md" showTagline={false} onClick={() => onNavigate('/')} />{!user && <span className="yuku-brand-slogan">Real Friends. Real Moments.</span>}</div>{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />

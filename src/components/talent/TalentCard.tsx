@@ -43,7 +43,6 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
   const hasVoice = mediaTypes.includes('voice');
   const hasVideo = mediaTypes.includes('video');
   const hasPhoto = mediaTypes.includes('photo');
-  const isOnlineOnly = talent.serviceMode === 'Online Only';
   const displayedRate = talent.hourlyRate;
   const displayedRateLabel = ' / jam';
 

@@ -148,7 +148,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     );
   };
 
-  const TALENT_BATCH_SIZE = 100;
+  const TALENT_BATCH_SIZE = 24;
   const TALENT_DISPLAY_STEP = 12;
 
   const getMarketplaceFilters = (): MarketplaceTalentFilters => ({

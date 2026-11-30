@@ -420,7 +420,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   const offers = approvedServices.filter((s) => s.custom_title).map((s) => ({
     id: s.id,
     categoryId: s.activity_category_id,
-    title: s.custom_title,
+    title: s.custom_title || '',
     description: s.custom_description || '',
   }));
 

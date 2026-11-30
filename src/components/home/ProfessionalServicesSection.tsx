@@ -65,11 +65,11 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>
-            <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8] sm:text-[10px]">LAYANAN PROFESIONAL</span>
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#661EC8] sm:text-xs">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3B1768] sm:text-2xl">Jasa Profesional</h2>
-            <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
+            <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#F4EDFF", color: "#661EC8", border: "1px solid rgba(102,30,200,.18)" }} className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-full px-3 py-2 text-[10px] font-extrabold leading-none sm:text-[11px]"><span className="!bg-transparent" style={{ color: "#661EC8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
+          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#F4EDFF", color: "#661EC8", border: "1px solid rgba(102,30,200,.18)" }} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm"><span className="!bg-transparent" style={{ color: "#661EC8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
         </div>
 
         {!loaded ? (
@@ -95,13 +95,13 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex h-[112px] w-full flex-col items-start justify-between gap-3 p-3 text-left sm:h-[136px] sm:gap-3.5 sm:p-4"
+                  className="flex min-h-[112px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-colors active:bg-[#F8F3FF] sm:min-h-[136px] sm:gap-3.5 sm:p-4"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.22)] sm:h-11 sm:w-11 sm:rounded-[15px]">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
-                    <span className="text-[12px] font-extrabold leading-snug text-[#3B1768] sm:text-sm">{category.title}</span>
+                    <span className="min-w-0 text-[12px] font-extrabold leading-snug text-[#3B1768] sm:text-sm">{category.title}</span>
                     <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </span>
                 </button>

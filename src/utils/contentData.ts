@@ -25,7 +25,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Umum',
     q: 'Apa itu YUKU?',
-    a: 'YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan customer dengan Talent untuk menemani berbagai aktivitas sosial berbayar, baik secara tatap muka (offline) di tempat publik maupun daring (online).',
+    a: 'YUKU adalah platform sosial yang menghubungkan pengguna dengan teman aktivitas (Talent), komunitas, dan penyedia layanan profesional. Pengguna dapat menemukan pengalaman dan layanan untuk kebutuhan online maupun offline dengan mengutamakan keamanan dan kepercayaan.',
   },
   {
     category: 'Umum',

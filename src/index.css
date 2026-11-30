@@ -607,3 +607,27 @@ html, body {
       linear-gradient(145deg, #faf8ff 0%, #fffaff 52%, #fffaf5 100%);
   }
 }
+
+
+/* Shared pastel YUKU canvas for Home, Explore, Community and Profile. */
+.yuku-brand-canvas {
+  background-color: #fcfaff !important;
+  background-image:
+    radial-gradient(ellipse 48% 19% at -8% 0%, rgba(108, 29, 201, .22) 0%, rgba(167, 123, 255, .16) 58%, transparent 100%),
+    radial-gradient(ellipse 38% 24% at 108% 34%, rgba(222, 126, 255, .20) 0%, transparent 100%),
+    radial-gradient(ellipse 42% 22% at 104% 70%, rgba(255, 183, 190, .14) 0%, transparent 100%),
+    radial-gradient(ellipse 58% 16% at 42% 100%, rgba(176, 132, 255, .18) 0%, transparent 100%),
+    linear-gradient(145deg, #faf8ff 0%, #fffaff 58%, #fffafd 100%);
+  background-repeat: no-repeat;
+}
+.yuku-home-feed.yuku-brand-canvas { background-color: #fcfaff !important; }
+.yuku-explore-brand-bg { background-color: #fcfaff; }
+@media (min-width: 640px) {
+  .yuku-brand-canvas {
+    background-image:
+      radial-gradient(ellipse 42% 25% at -5% 0%, rgba(108, 29, 201, .18) 0%, rgba(167, 123, 255, .13) 58%, transparent 100%),
+      radial-gradient(ellipse 34% 28% at 105% 35%, rgba(222, 126, 255, .16) 0%, transparent 100%),
+      radial-gradient(ellipse 44% 24% at 102% 78%, rgba(255, 183, 190, .11) 0%, transparent 100%),
+      linear-gradient(145deg, #faf8ff 0%, #fffaff 60%, #fffafd 100%);
+  }
+}

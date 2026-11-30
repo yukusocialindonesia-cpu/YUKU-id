@@ -73,7 +73,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
           {hasRealPhoto ? (
@@ -114,7 +114,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               </span>
             </span>
           )}
-          <div className="absolute inset-x-2 bottom-2.5 text-white">
+          <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
             {activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
                 {activityLabels.slice(0, 2).map((label) => (

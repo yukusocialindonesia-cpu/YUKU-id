@@ -146,8 +146,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   // Only offer start times that fit the Talent's schedule for the selected date and duration.
   const availableBookingTimes = useMemo(
     () =>
-      Array.from({ length: 48 }, (_, index) => {
-        const minutes = index * 30;
+      Array.from({ length: 96 }, (_, index) => {
+        const minutes = index * 15;
         return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
       }).filter((time) =>
         checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours).isAvailable
@@ -250,7 +250,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       const mediaRows = (mediaRes.data || []) as any[];
       setTalent(talentData);
       setBookingMode(talentData?.serviceMode === 'Online Only' ? 'online' : 'offline');
-      setDurationHours(Math.max(1, Math.min(24, talentData?.minimumBookingHours ?? 1)));
+      setDurationHours(Math.max(1, Math.min(23, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
@@ -1531,7 +1531,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       onChange={(e) => setDurationHours(Number(e.target.value))}
                       className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {Array.from({ length: 25 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
+                      {Array.from({ length: 24 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
                         <option key={hours} value={hours}>{hours} Jam</option>
                       ))}
                     </select>

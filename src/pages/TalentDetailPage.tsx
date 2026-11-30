@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ArrowLeft,
   Star,
@@ -142,6 +142,24 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   const [bookingDate, setBookingDate] = useState(tomorrowStr);
   const [bookingTime, setBookingTime] = useState('14:00');
+
+  // Only offer start times that fit the Talent's schedule for the selected date and duration.
+  const availableBookingTimes = useMemo(
+    () =>
+      Array.from({ length: 48 }, (_, index) => {
+        const minutes = index * 30;
+        return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+      }).filter((time) =>
+        checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours).isAvailable
+      ),
+    [availabilitySlots, bookingDate, durationHours]
+  );
+
+  useEffect(() => {
+    if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
+      setBookingTime(availableBookingTimes[0]);
+    }
+  }, [availableBookingTimes, bookingTime]);
 
   // Submission & Result States
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
@@ -387,7 +405,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
-    // 5b. Check configured talent availability schedule
+    // 5b. Ensure the selected time is one of the schedule-valid choices.
+    if (!availableBookingTimes.includes(bookingTime)) {
+      setBookingError('Tidak ada jam yang tersedia untuk pilihan tanggal dan durasi ini. Silakan pilih tanggal atau durasi lain.');
+      return;
+    }
+
+    // 5c. Recheck configured talent availability schedule
     const availCheck = checkBookingAgainstAvailability(
       availabilitySlots,
       bookingDate,
@@ -1452,22 +1476,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       Jam Mulai Pertemuan *
                     </label>
                     <select
-                      value={bookingTime}
+                      value={availableBookingTimes.includes(bookingTime) ? bookingTime : ''}
                       onChange={(e) => setBookingTime(e.target.value)}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      disabled={availableBookingTimes.length === 0}
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs disabled:cursor-not-allowed disabled:bg-slate-100"
                     >
-                      <option value="09:00">09:00 Pagi</option>
-                      <option value="10:00">10:00 Pagi</option>
-                      <option value="11:00">11:00 Siang</option>
-                      <option value="12:00">12:00 Siang</option>
-                      <option value="13:00">13:00 Siang</option>
-                      <option value="14:00">14:00 Siang</option>
-                      <option value="15:00">15:00 Sore</option>
-                      <option value="16:00">16:00 Sore</option>
-                      <option value="17:00">17:00 Sore</option>
-                      <option value="18:00">18:00 Malam</option>
-                      <option value="19:00">19:00 Malam</option>
-                      <option value="20:00">20:00 Malam</option>
+                      {availableBookingTimes.length === 0 ? (
+                        <option value="">Tidak ada jam tersedia</option>
+                      ) : (
+                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} WIB</option>)
+                      )}
                     </select>
                   </div>
                 </div>

@@ -40,7 +40,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-transparent text-[#24133D] ${
+      className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24133D] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >
@@ -50,7 +50,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       </div>
 
       {/* App bar khusus HP: ringkas, selalu mudah dijangkau, tanpa navbar website. */}
-      <header className="md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
         <div className="flex h-[54px] items-center justify-between">
           <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />
           <div className="flex items-center gap-2">

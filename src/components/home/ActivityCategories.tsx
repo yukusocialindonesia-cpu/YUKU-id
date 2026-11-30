@@ -78,7 +78,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         </div>
 
         {loading ? (
-          <div className="grid grid-flow-col auto-cols-[76px] gap-2 overflow-hidden sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
+          <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory [-webkit-overflow-scrolling:touch] sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pb-0 sm:snap-none lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-[78px] animate-pulse rounded-2xl border border-[#6C1DCB]/10 bg-white sm:h-[88px]" />
             ))}
@@ -104,7 +104,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+            className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory [-webkit-overflow-scrolling:touch] sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:pb-0 sm:snap-none lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
             {categories.map((cat) => (

@@ -893,14 +893,14 @@ body {
 
 
 /* YUKU brand sizing: consistent responsive logo scale across phone, tablet and desktop. */
-.yuku-app-header:not(.native-app *) img {
+.yuku-app-header img {
   height: 36px !important;
   width: auto !important;
   max-height: 48px;
   object-fit: contain;
 }
 @media (min-width: 390px) {
-  .yuku-app-header:not(.native-app *) img { height: 40px !important; }
+  .yuku-app-header img { height: 40px !important; }
 }
 @media (min-width: 431px) {
   .yuku-app-header:not(.native-app *) img { height: 42px !important; }

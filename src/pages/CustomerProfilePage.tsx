@@ -79,6 +79,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       : role === 'customer';
     if (role === 'admin' || !customerAvailable) {
       setProfile(null);
+      setIsLoading(false);
       onNavigateRef.current(
         role === 'talent' ? '/dashboard-talent'
           : accessSnapshot?.capabilities.professionalProvider ? '/daftar-jasa-profesional'

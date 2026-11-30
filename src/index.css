@@ -842,3 +842,10 @@ body {
 .native-app .yuku-app-explore {
   padding-top: 8px !important;
 }
+
+
+/* Native Jelajah has no website header; keep the sticky filters directly below
+   the OS status-bar safe area instead of reserving the old 68–76px header gap. */
+.native-app .yuku-explore-filter-sticky {
+  top: max(env(safe-area-inset-top, 0px), 24px) !important;
+}

@@ -3905,7 +3905,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </span>
               </div>
               <p className="text-[11px] text-rose-800 leading-relaxed">
-                Keselamatan Talent adalah prioritas utama YUKU. Segera laporkan jika Customer melanggar batas etika atau meminta pertemuan di ruang tertutup.
+                Keselamatan Talent adalah prioritas utama YUKU. Segera laporkan jika Member melanggar batas etika atau meminta pertemuan di ruang tertutup.
               </p>
             </div>
 

@@ -75,7 +75,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell =
-    'md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#6C1DC9]/12 bg-white/96 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-8px_28px_rgba(61,17,116,0.10)] backdrop-blur-xl';
+    'md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF]/96 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-6px_22px_rgba(79,22,157,0.09)] backdrop-blur-md';
 
   if (isAuthLoading) {
     return (
@@ -102,13 +102,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-current={active ? 'page' : undefined}
                 className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[10px] font-semibold transition-colors duration-200 active:scale-95 ${
                   active
-                    ? 'bg-[#F6F1FF] text-[#6C1DC9]'
+                    ? 'bg-[#EEE5FF] text-[#4F169D]'
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
                 <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-gradient-to-br from-[#53169D] to-[#6C1DC9] text-white shadow-[0_4px_12px_rgba(108,29,201,0.28)]'
+                    ? 'bg-[#661EC8] text-white shadow-[0_3px_9px_rgba(79,22,157,0.20)]'
                     : 'text-[#9298A7] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}

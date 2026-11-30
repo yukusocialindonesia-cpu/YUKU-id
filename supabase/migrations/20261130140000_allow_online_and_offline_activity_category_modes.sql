@@ -53,3 +53,21 @@ BEFORE INSERT OR UPDATE OF activity_category_id, booking_mode
 ON public.bookings
 FOR EACH ROW
 EXECUTE FUNCTION public.enforce_activity_category_booking_mode();
+
+
+-- The Super Admin category manager creates categories and edits their metadata/status.
+-- Public and authenticated users keep the existing read-only policies.
+DROP POLICY IF EXISTS activity_categories_super_admin_insert ON public.activity_categories;
+CREATE POLICY activity_categories_super_admin_insert
+ON public.activity_categories
+FOR INSERT
+TO authenticated
+WITH CHECK (public.is_super_admin());
+
+DROP POLICY IF EXISTS activity_categories_super_admin_update ON public.activity_categories;
+CREATE POLICY activity_categories_super_admin_update
+ON public.activity_categories
+FOR UPDATE
+TO authenticated
+USING (public.is_super_admin())
+WITH CHECK (public.is_super_admin());

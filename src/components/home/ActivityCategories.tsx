@@ -91,7 +91,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3.5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#7A42B8]">
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#661EC8]">
               TEMAN AKTIVITAS
             </span>
             <h2 className="text-[20px] font-black tracking-[-0.055em] text-[#28133D] sm:text-2xl">
@@ -101,7 +101,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               Pilih aktivitas, temukan teman yang cocok.
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-[#6C1DC9]/10 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#6C1DC9] sm:text-xs">
+          <span className="shrink-0 rounded-full border border-[#661EC8]/15 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#661EC8] sm:text-xs">
             Geser
           </span>
         </div>
@@ -109,11 +109,11 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className={railClass} aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[78px] w-[90px] shrink-0 animate-pulse rounded-[18px] border border-[#6C1DC9]/10 bg-white sm:w-[104px]" />
+              <div key={i} className="h-[78px] w-[90px] shrink-0 animate-pulse rounded-[18px] border border-[#661EC8]/15 bg-white sm:w-[104px]" />
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#6C1DC9]/15 bg-white p-4 text-xs text-[#6C1DC9]">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#661EC8]/15 bg-white p-4 text-xs text-[#661EC8]">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMsg}</span>
@@ -121,14 +121,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             <button
               type="button"
               onClick={() => void loadCategories()}
-              className="flex shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-[#6C1DC9] px-3 py-1.5 font-bold text-white"
+              className="flex shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-[#661EC8] px-3 py-1.5 font-bold text-white"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Coba Lagi</span>
             </button>
           </div>
         ) : categories.length === 0 ? (
-          <div className="rounded-2xl border border-[#6C1DC9]/10 bg-white px-4 py-5 text-center text-xs text-slate-600">
+          <div className="rounded-2xl border border-[#661EC8]/15 bg-white px-4 py-5 text-center text-xs text-slate-600">
             Kategori teman belum tersedia.
           </div>
         ) : (
@@ -153,9 +153,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     tabIndex={copy === 1 ? -1 : 0}
                     disabled={copy === 1}
                     onClick={() => onSelectCategory(cat.id)}
-                    className="group flex min-h-[82px] w-[90px] shrink-0 flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#3D1174] shadow-[0_5px_18px_rgba(47,24,69,0.045)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#C5A8FF] hover:shadow-[0_10px_24px_rgba(47,24,69,0.09)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
+                    className="group flex min-h-[82px] w-[90px] shrink-0 flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#4F169D] shadow-[0_5px_18px_rgba(79,22,157,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_10px_24px_rgba(79,22,157,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DC9] to-[#3D1174] text-white shadow-[0_5px_12px_rgba(108,29,201,0.22)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#661EC8] text-white shadow-[0_5px_12px_rgba(102,30,200,0.20)] ring-1 ring-white sm:h-10 sm:w-10 group-hover:scale-105 transition-transform">
                       {getIcon(cat.iconName)}
                     </span>
                     <span className="line-clamp-2 text-[12px] font-bold leading-tight text-[#38234B] sm:text-[12px]">

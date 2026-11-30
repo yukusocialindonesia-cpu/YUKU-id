@@ -750,3 +750,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .native-app * { scroll-behavior: auto !important; }
 }
+
+
+/* Native app: remove the website-style top header entirely. Keep mobile web unchanged. */
+.native-app .yuku-app-header {
+  display: none !important;
+}
+.native-app .yuku-app-home,
+.native-app .yuku-app-explore,
+.native-app .yuku-app-community,
+.native-app .yuku-app-profile {
+  min-height: 100dvh !important;
+}
+.native-app .yuku-app-home > section:first-of-type {
+  padding-top: 14px !important;
+}

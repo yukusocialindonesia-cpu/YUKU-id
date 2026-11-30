@@ -135,14 +135,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         setPaused(false);
       }}
     >
-      {!reduceMotion && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 z-10 h-48 w-48 rounded-full bg-purple-400/15 blur-3xl md:h-72 md:w-72"
-          animate={{ x: [0, -14, 0], y: [0, 16, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      )}
       {/* Gambar slide (crossfade): banner rasio tetap di HP, lapisan penuh di layar lebar.
           Rasio 12:5 sama dengan gambar desktop 1920x800, jadi foto tampil utuh di HP. */}
       {/* HP: banner foto di atas (tanpa teks menimpa wajah). md ke atas: lapisan penuh seperti semula. */}

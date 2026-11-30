@@ -100,7 +100,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [reviews, setReviews] = useState<PublicReviewItem[]>([]);
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
-  const [serviceRateOverrides, setServiceRateOverrides] = useState<Record<string, number | null>>({});
   const [selectedServiceId, setSelectedServiceId] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
@@ -131,7 +130,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   // Real Booking Form States
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [durationHours, setDurationHours] = useState(2);
+  const [durationHours, setDurationHours] = useState(1);
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
   const [bookingMode, setBookingMode] = useState<'offline' | 'online'>('offline');
@@ -191,10 +190,9 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setReviews([]);
     setAvailabilitySlots([]);
     setMediaItems([]);
-    setServiceRateOverrides({});
     setSelectedServiceId('');
     try {
-      const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes, serviceRatesRes] = await Promise.all([
+      const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes] = await Promise.all([
         fetchTalentByIdFromSupabase(talentId),
         fetchCategoriesFromSupabase(),
         supabase
@@ -217,10 +215,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           .eq('moderation_status', 'approved')
           .order('sort_order', { ascending: true })
           .order('created_at', { ascending: false }),
-        supabase
-          .from('talent_services')
-          .select('id, activity_category_id, custom_rate_override, approval_status, is_active')
-          .eq('talent_id', talentId),
       ]);
 
       // Jangan tampilkan jadwal seolah-olah fleksibel jika pembacaan jadwal gagal.
@@ -236,16 +230,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         throw new Error(`Galeri Talent belum tersedia dengan aman. Pastikan migrasi moderasi media sudah diterapkan: ${mediaRes.error.message}`);
       }
       const mediaRows = (mediaRes.data || []) as any[];
-      if (serviceRatesRes.error) {
-        throw new Error(`Gagal membaca tarif layanan Talent: ${serviceRatesRes.error.message}`);
-      }
-
       setTalent(talentData);
       setBookingMode(talentData?.serviceMode === 'Online Only' ? 'online' : 'offline');
+      setDurationHours(Math.max(1, Math.min(5, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
-      const approvedServiceRows = (serviceRatesRes.data || []).filter((row) => row.approval_status === 'approved' && row.is_active);
-      setServiceRateOverrides(Object.fromEntries(approvedServiceRows.map((row) => [row.id, row.custom_rate_override == null ? null : Number(row.custom_rate_override)])));
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
       const mediaWithSignedUrls = await Promise.all(approvedMedia.map(async (item) => {
@@ -480,12 +469,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setBookingError(null);
   };
 
-  const selectedBaseHourlyRate = bookingMode === 'online'
-    ? (talent?.onlineChatRate ?? talent?.hourlyRate)
-    : talent?.hourlyRate;
-  const selectedHourlyRate = selectedServiceId && serviceRateOverrides[selectedServiceId] != null
-    ? serviceRateOverrides[selectedServiceId]
-    : selectedBaseHourlyRate;
+  const selectedHourlyRate = talent?.hourlyRate;
 
   if (loading) {
     return (
@@ -1519,16 +1503,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Durasi Pertemuan *
                     </label>
+                    <p className="mb-1 text-[11px] text-slate-500">Minimal {talent?.minimumBookingHours ?? 1} jam sesuai ketentuan Talent.</p>
                     <select
                       value={durationHours}
                       onChange={(e) => setDurationHours(Number(e.target.value))}
                       className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      <option value={1}>1 Jam</option>
-                      <option value={2}>2 Jam</option>
-                      <option value={3}>3 Jam</option>
-                      <option value={4}>4 Jam</option>
-                      <option value={5}>5 Jam</option>
+                      {Array.from({ length: 6 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
+                        <option key={hours} value={hours}>{hours} Jam</option>
+                      ))}
                     </select>
                   </div>
 

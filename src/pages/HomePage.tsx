@@ -45,7 +45,6 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
   const [active, setActive] = useState(0);
   const [brokenSlides, setBrokenSlides] = useState<Record<string, boolean>>({});
   const reduceMotion = useReducedMotion();
-  const { user, role } = useAuth();
 
   useEffect(() => {
     setActive(0);
@@ -77,6 +76,7 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
 };
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
+  const { user, role } = useAuth();
   const reveal = (delay = 0) => reduceMotion ? {} : {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },

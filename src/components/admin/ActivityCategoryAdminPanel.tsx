@@ -9,6 +9,7 @@ interface ActivityCategoryRow {
   icon_name: string;
   examples: string[];
   is_online_available: boolean;
+  is_offline_available: boolean;
   is_active: boolean;
 }
 
@@ -18,6 +19,7 @@ const emptyForm = {
   icon_name: 'Users',
   examples: '',
   is_online_available: false,
+  is_offline_available: true,
 };
 
 const slugify = (value: string) => value
@@ -42,7 +44,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
     setError(null);
     const { data, error: queryError } = await supabase
       .from('activity_categories')
-      .select('id,title,description,icon_name,examples,is_online_available,is_active')
+      .select('id,title,description,icon_name,examples,is_online_available,is_offline_available,is_active')
       .order('title', { ascending: true });
     if (queryError) {
       setError('Gagal memuat kategori: ' + queryError.message);
@@ -68,6 +70,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
       icon_name: category.icon_name || 'Users',
       examples: (category.examples || []).join(', '),
       is_online_available: category.is_online_available,
+      is_offline_available: category.is_offline_available,
     });
     setSuccess(null);
     setError(null);
@@ -87,6 +90,10 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
       setError('Deskripsi kategori harus 10–300 karakter.');
       return;
     }
+    if (!form.is_online_available && !form.is_offline_available) {
+      setError('Pilih minimal satu mode layanan: Online atau Offline.');
+      return;
+    }
     if (examples.length > 8) {
       setError('Maksimal 8 contoh aktivitas.');
       return;
@@ -101,6 +108,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
       icon_name: form.icon_name.trim() || 'Users',
       examples,
       is_online_available: form.is_online_available,
+      is_offline_available: form.is_offline_available,
     };
 
     let saveError: { message: string } | null = null;
@@ -175,13 +183,15 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
             Contoh aktivitas (pisahkan dengan koma)
             <input value={form.examples} onChange={(e) => setForm({ ...form, examples: e.target.value })} placeholder="City walk, wisata santai, rekreasi" className="min-h-11 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal outline-none focus:border-purple-500" />
           </label>
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 sm:col-span-2">
-            <input type="checkbox" checked={form.is_online_available} onChange={(e) => setForm({ ...form, is_online_available: e.target.checked })} />
-            Kategori khusus online
-          </label>
-          <p className="text-[11px] text-slate-500 sm:col-span-2">
-            Jika dicentang, booking kategori ini hanya online. Jika tidak dicentang, booking hanya tatap muka (offline).
-          </p>
+          <fieldset className="space-y-2 sm:col-span-2">
+            <legend className="text-xs font-semibold text-slate-700">Mode layanan yang tersedia</legend>
+            <div className="flex flex-wrap gap-4 text-xs text-slate-700">
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_online_available} onChange={(e) => setForm({ ...form, is_online_available: e.target.checked })} /> Online</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_offline_available} onChange={(e) => setForm({ ...form, is_offline_available: e.target.checked })} /> Offline</label>
+            </div>
+            {!form.is_online_available && !form.is_offline_available && <p role="alert" className="text-[11px] text-rose-600">Pilih minimal satu mode layanan.</p>}
+            <p className="text-[11px] text-slate-500">Pilih Online, Offline, atau keduanya. Talent dan Customer hanya akan melihat mode yang tersedia.</p>
+          </fieldset>
           <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6C1DC9] px-4 text-xs font-bold text-white disabled:opacity-50">
               {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -206,7 +216,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${category.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>{category.is_active ? 'Aktif' : 'Nonaktif'}</span>
               </div>
               <p className="mt-1 text-xs text-slate-600">{category.description}</p>
-              <p className="mt-1 text-[10px] text-slate-400">ID: {category.id} · {category.is_online_available ? 'Online tersedia' : 'Offline'}</p>
+              <p className="mt-1 text-[10px] text-slate-400">ID: {category.id} · {category.is_online_available && category.is_offline_available ? 'Online & Offline' : category.is_online_available ? 'Online' : category.is_offline_available ? 'Offline' : 'Tidak tersedia'}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               <button type="button" onClick={() => editCategory(category)} className="min-h-9 rounded-lg border border-purple-200 px-3 text-xs font-bold text-purple-800">Edit</button>

@@ -58,7 +58,7 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
   const activeSlide = slides[active];
   const bannerLink = activeSlide?.link_url?.trim() || '';
   const internalLink = bannerLink.startsWith('/');
-  const externalLink = /^https?:\\/\\//i.test(bannerLink);
+  const externalLink = /^https?:\/\//i.test(bannerLink);
   return <div className="pointer-events-none absolute inset-0 z-0" aria-label="Banner pilihan YUKU">
     {slides.map((slide, index) => <React.Fragment key={slide.id}>
       {brokenSlides[slide.id] ? (

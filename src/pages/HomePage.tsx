@@ -207,9 +207,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
               <p className="mt-1 text-[13px] font-semibold text-white">Mau melakukan apa hari ini?</p>
             </div>
-            <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
-              <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>
-            </button>
+
           </div>
           <div className="relative z-10 mt-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
@@ -269,7 +267,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </motion.div>
 
       <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
-        <button type="button" onClick={() => onNavigate('/komunitas')} className="transition hover:text-[#6C1DC9]">Komunitas</button>
         <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6C1DC9]">Mitra</button>
         <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6C1DC9]">Cara Kerja</button>
         <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6C1DC9]">Bantuan</button>

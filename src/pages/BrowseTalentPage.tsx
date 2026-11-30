@@ -548,16 +548,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
-          <p className="mb-1.5 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori aktivitas</p>
-          <div className="grid grid-cols-3 gap-1.5 px-0.5 sm:grid-cols-4 sm:gap-2 lg:grid-cols-5">
+          <p className="mb-1 px-1 text-[9px] font-bold tracking-wide text-slate-500">Kategori</p>
+          <div className="grid grid-cols-4 gap-1 px-0.5 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-9 w-full min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 text-[10px] font-semibold leading-tight transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`flex min-h-10 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[9px] font-semibold leading-none transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
-              <Star className="h-3.5 w-3.5 shrink-0 fill-current" />
-              <span className="truncate">Semua</span>
+              <Star className="h-3 w-3 shrink-0 fill-current" />
+              <span className="w-full text-center">Semua</span>
             </button>
             {categories.map((cat) => (
               <button
@@ -566,10 +566,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-9 w-full min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 text-[10px] font-semibold leading-tight transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`flex min-h-10 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[9px] font-semibold leading-tight transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
-                <span className="shrink-0">{getActivityIcon(cat)}</span>
-                <span className="truncate">{cat.title}</span>
+                <span className="shrink-0 [&>svg]:h-3 [&>svg]:w-3">{getActivityIcon(cat)}</span>
+                <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}
           </div>

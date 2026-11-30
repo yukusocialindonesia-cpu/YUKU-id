@@ -888,8 +888,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       setSuccessMessage(
         decision === 'verified'
-          ? `e-KTP customer "${item.full_legal_name}" berhasil diverifikasi (18+). Customer kini dapat membuat booking.`
-          : `Pengajuan e-KTP customer "${item.full_legal_name}" telah ditolak.`
+          ? `e-KTP Member "${item.full_legal_name}" berhasil diverifikasi (18+). Member kini dapat membuat booking.`
+          : `Pengajuan e-KTP Member "${item.full_legal_name}" telah ditolak.`
       );
       await loadAdminData();
     } catch (err: any) {
@@ -2097,7 +2097,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="rounded-lg bg-slate-50 p-2 min-w-0">
-                        <p className="text-[10px] text-slate-500">Customer</p>
+                        <p className="text-[10px] text-slate-500">Member</p>
                         <p className="font-semibold text-slate-800 break-words">{b.customer_name}</p>
                       </div>
                       <div className="rounded-lg bg-slate-50 p-2 min-w-0">

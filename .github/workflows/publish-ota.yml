@@ -7,9 +7,6 @@ on:
         description: "OTA bundle version (for example 1.0.1)"
         required: true
         type: string
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read

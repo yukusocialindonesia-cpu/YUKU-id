@@ -38,7 +38,11 @@ jobs:
         run: supabase db reset --local
 
       - name: Run Talent service and booking mode contract
-        run: psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_d_service_id_foundation.sql
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_d_service_id_foundation.sql
 
       - name: Run booking authorization policy contract
         shell: bash

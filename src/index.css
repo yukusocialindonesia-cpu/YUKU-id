@@ -790,14 +790,14 @@ body {
 /* Native app logo sizing: compact on phones, slightly larger on tablets. */
 .native-app .yuku-native-home-brand img {
   width: auto !important;
-  height: clamp(50px, 13vw, 56px) !important;
-  max-height: 56px !important;
+  height: clamp(48px, 12vw, 52px) !important;
+  max-height: 52px !important;
   object-fit: contain;
 }
 @media (min-width: 768px) {
   .native-app .yuku-native-home-brand img {
-    height: 56px !important;
-    max-height: 56px !important;
+    height: 52px !important;
+    max-height: 52px !important;
   }
 }
 /* Keep a reliable status-bar clearance even when the WebView reports zero inset. */

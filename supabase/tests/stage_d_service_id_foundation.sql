@@ -64,12 +64,17 @@ BEGIN
     RAISE EXCEPTION 'Service identity trigger must run before financial snapshot trigger';
   END IF;
 
-  IF NOT EXISTS (
+  IF EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.talent_services'::regclass
       AND conname = 'uq_talent_activity'
   ) THEN
-    RAISE EXCEPTION 'Do not enable multi-offer-per-category before end-to-end exact ID rollout';
+    RAISE EXCEPTION 'Multi-offer-per-category rollout expects the legacy one-service-per-category constraint to be removed';
+  END IF;
+
+  IF position('v_matching_service_count > 1' IN pg_get_functiondef('public.assign_booking_service_snapshot()'::regprocedure)) = 0
+     OR position('v_matching_service_count = 0' IN pg_get_functiondef('public.assign_booking_service_snapshot()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Legacy category-only booking must reject missing or ambiguous active approved services';
   END IF;
 
   IF has_function_privilege('anon',

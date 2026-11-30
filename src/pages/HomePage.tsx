@@ -185,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="yuku-home-feed yuku-brand-canvas relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-28 bg-[#F6F1FF] text-[#6C1DC9]"
+      className="yuku-app-home yuku-home-feed yuku-brand-canvas relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-28 bg-[#F6F1FF] text-[#6C1DC9]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}

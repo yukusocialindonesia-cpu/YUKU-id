@@ -69,7 +69,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#3B1768] sm:text-2xl">Jasa Profesional</h2>
             <p className="mt-0.5 max-w-xl text-[10px] leading-relaxed text-slate-500 sm:text-sm">Temukan tenaga ahli dan layanan terpercaya untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#F4EDFF] px-3 py-2 text-[10px] font-extrabold text-[#661EC8] transition hover:bg-[#661EC8]/10 sm:text-[11px]">Lihat semua <ArrowRight className="h-3 w-3" /></button>
+          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#F4EDFF", color: "#661EC8", border: "1px solid rgba(102,30,200,.18)" }} className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1 rounded-full px-3 py-2 text-[10px] font-extrabold leading-none sm:text-[11px]"><span className="!bg-transparent" style={{ color: "#661EC8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
         </div>
 
         {!loaded ? (

@@ -2403,7 +2403,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   Tambah Slot Ketersediaan
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Atur jam operasional rutin mingguan atau tanggal khusus agar Customer memesan di waktu yang Anda inginkan.
+                  Atur hari dan jam yang benar-benar tersedia. Customer hanya bisa memesan di dalam jadwal ini.
                 </p>
               </div>
 
@@ -2543,7 +2543,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     Daftar Jadwal Aktif Anda
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Jadwal ini tampil di halaman profil publik Anda dan memandu Customer saat memilih waktu booking.
+                    Customer hanya dapat memesan pada jam yang Anda tandai tersedia. Tanggal khusus akan mengesampingkan jadwal mingguan.
                   </p>
                 </div>
               </div>
@@ -2553,7 +2553,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <Clock className="w-8 h-8 text-slate-300 mx-auto" />
                   <p className="text-sm font-bold text-slate-700">Belum Ada Jadwal Terdaftar</p>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Saat ini profil Anda menggunakan mode fleksibel. Tambahkan slot jam rutin atau tanggal khusus di formulir sebelah kiri.
+                    Booking belum dibuka karena jadwal belum diatur. Tambahkan jadwal rutin mingguan atau tanggal khusus agar Customer dapat memesan.
                   </p>
                 </div>
               ) : (

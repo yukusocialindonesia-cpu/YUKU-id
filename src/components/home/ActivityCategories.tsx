@@ -109,7 +109,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className={railClass} aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[78px] w-[90px] shrink-0 animate-pulse rounded-[18px] border border-[#661EC8]/15 bg-white sm:w-[104px]" />
+              <div key={i} className="h-[92px] w-[96px] shrink-0 animate-pulse rounded-[18px] border border-[#661EC8]/15 bg-white sm:w-[104px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -153,12 +153,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     tabIndex={copy === 1 ? -1 : 0}
                     disabled={copy === 1}
                     onClick={() => onSelectCategory(cat.id)}
-                    className="group flex min-h-[82px] w-[90px] shrink-0 flex-col items-center justify-center gap-2 rounded-[17px] border border-white bg-white/85 px-2 py-2 text-center text-[#4F169D] shadow-[0_5px_18px_rgba(79,22,157,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_10px_24px_rgba(79,22,157,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/30 motion-reduce:transform-none sm:min-h-[90px] sm:w-[104px] sm:gap-2 sm:rounded-[20px] sm:py-3"
+                    className="group flex h-[96px] w-[96px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[18px] border border-white bg-white/85 px-2 py-2 text-center text-[#4F169D] shadow-[0_5px_18px_rgba(79,22,157,0.07)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_10px_24px_rgba(79,22,157,0.12)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/30 motion-reduce:transform-none sm:h-[104px] sm:w-[112px] sm:gap-2 sm:rounded-[20px] sm:py-3"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.24)] ring-1 ring-white transition-transform group-hover:scale-105 sm:h-12 sm:w-12">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.24)] ring-1 ring-white transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
                       {getIcon(cat.iconName)}
                     </span>
-                    <span className="line-clamp-2 text-[12px] font-extrabold leading-tight text-[#38234B] sm:text-[13px]">
+                    <span className="line-clamp-2 text-[12px] font-extrabold leading-[1.2] text-[#38234B] sm:text-[13px]">
                       {cat.title}
                     </span>
                   </button>

@@ -881,3 +881,186 @@ body {
     border-radius: 12px !important;
   }
 }
+
+
+/* =========================================================
+   YUKU APP UI REFRESH — visual direction approved 2026-11-30
+   Native mobile only: discovery-first, social cards, clean
+   white surfaces, one lavender canvas, brand purple actions.
+   Does not alter desktop web, routes, data, or Supabase.
+   ========================================================= */
+@media (max-width: 767px) {
+  .native-app {
+    --yuku-app-canvas: #F7F3FC;
+    --yuku-app-surface: #FFFFFF;
+    --yuku-app-line: #EDE5F7;
+    --yuku-app-ink: #25123B;
+    --yuku-app-muted: #82758F;
+  }
+  .native-app body,
+  .native-app #root,
+  .native-app .yuku-app-shell {
+    background: var(--yuku-app-canvas) !important;
+  }
+  .native-app .yuku-app-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid var(--yuku-app-line) !important;
+    box-shadow: 0 2px 12px rgba(48, 22, 76, .045) !important;
+  }
+  .native-app .yuku-app-header > div { height: 58px !important; }
+  .native-app .yuku-app-bottom-nav {
+    background: rgba(255,255,255,.98) !important;
+    border-top: 1px solid var(--yuku-app-line) !important;
+    box-shadow: 0 -4px 18px rgba(48,22,76,.065) !important;
+    backdrop-filter: none !important;
+  }
+  .native-app .yuku-app-bottom-nav button {
+    border-radius: 15px !important;
+    transition: background .18s ease, color .18s ease;
+  }
+  .native-app .yuku-app-bottom-nav button[aria-current="page"] {
+    background: #F0E7FC !important;
+    color: #661EC8 !important;
+  }
+
+  /* BERANDA */
+  .native-app .yuku-app-home {
+    background: var(--yuku-app-canvas) !important;
+    gap: 0 !important;
+    padding-bottom: calc(98px + env(safe-area-inset-bottom)) !important;
+  }
+  .native-app .yuku-app-home > section:first-of-type {
+    padding: 12px 12px 8px !important;
+  }
+  .native-app .yuku-app-home > section:first-of-type > div {
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 24px !important;
+    padding: 18px !important;
+    box-shadow: 0 8px 24px rgba(64, 24, 111, .13) !important;
+  }
+  .native-app .yuku-app-home > section:first-of-type h1 {
+    max-width: 290px;
+    font-size: clamp(23px, 6vw, 28px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+  }
+  .native-app .yuku-app-home > section:first-of-type p { line-height: 1.45 !important; }
+  .native-app .yuku-app-home .yuku-home-categories,
+  .native-app .yuku-app-home .yuku-home-featured,
+  .native-app .yuku-app-home .yuku-home-section {
+    margin: 0 !important;
+    scroll-margin-top: 72px;
+  }
+  .native-app .yuku-app-home .yuku-home-categories > section,
+  .native-app .yuku-app-home .yuku-home-featured > section {
+    padding-top: 14px !important;
+    padding-bottom: 12px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories h2,
+  .native-app .yuku-app-home .yuku-home-featured h2 {
+    color: var(--yuku-app-ink) !important;
+    font-size: 19px !important;
+    letter-spacing: -.035em !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button {
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(48,22,76,.045) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button > span:first-child {
+    background: #F0E7FC !important;
+    color: #661EC8 !important;
+    box-shadow: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured [class*="w-[44vw]"] {
+    width: 56vw !important;
+    min-width: 158px !important;
+    max-width: 190px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured article {
+    overflow: hidden;
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 19px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(48,22,76,.07) !important;
+  }
+
+  /* JELAJAH — discovery catalogue */
+  .native-app .yuku-app-explore {
+    background: var(--yuku-app-canvas) !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+  }
+  .native-app .yuku-app-explore > div { padding-inline: 12px !important; }
+  .native-app .yuku-app-explore > div > section:first-child {
+    margin-top: 10px !important;
+    border-radius: 22px !important;
+    padding: 15px !important;
+    background: #661EC8 !important;
+    box-shadow: 0 7px 18px rgba(102,30,200,.16) !important;
+  }
+  .native-app .yuku-app-explore article {
+    overflow: hidden;
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(48,22,76,.055) !important;
+  }
+  .native-app .yuku-app-explore [class*="backdrop-blur"] { backdrop-filter: none !important; }
+
+  /* KOMUNITAS — readable social feed */
+  .native-app .yuku-app-community {
+    background: var(--yuku-app-canvas) !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+  }
+  .native-app .yuku-app-community > div {
+    padding: 12px 12px 20px !important;
+  }
+  .native-app .yuku-app-community section {
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 13px rgba(48,22,76,.045) !important;
+    backdrop-filter: none !important;
+  }
+  .native-app .yuku-app-community article {
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 13px rgba(48,22,76,.045) !important;
+  }
+  .native-app .yuku-app-community input,
+  .native-app .yuku-app-community textarea,
+  .native-app .yuku-app-community select {
+    background: #FBF9FE !important;
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 13px !important;
+  }
+
+  /* PROFIL — simple account surface */
+  .native-app .yuku-app-profile {
+    background: var(--yuku-app-canvas) !important;
+    padding: 16px 12px calc(108px + env(safe-area-inset-bottom)) !important;
+  }
+  .native-app .yuku-app-profile form {
+    overflow: hidden;
+    border: 1px solid var(--yuku-app-line) !important;
+    border-radius: 22px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(48,22,76,.055) !important;
+    backdrop-filter: none !important;
+  }
+  .native-app .yuku-app-profile form > div:first-child {
+    background: #F1E9FC !important;
+    background-image: none !important;
+    border-bottom: 1px solid var(--yuku-app-line) !important;
+  }
+  .native-app .yuku-app-profile form input,
+  .native-app .yuku-app-profile form textarea,
+  .native-app .yuku-app-profile form select {
+    border-radius: 13px !important;
+    background: #FBF9FE !important;
+  }
+  .native-app :where(button, a) { touch-action: manipulation; }
+}

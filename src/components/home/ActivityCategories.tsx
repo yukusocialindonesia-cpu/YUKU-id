@@ -115,8 +115,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-[#E9DDF8] bg-white px-2 py-2.5 text-center text-[#4F169D] shadow-[0_3px_12px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A978FF] hover:shadow-[0_8px_18px_rgba(79,22,157,0.10)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFE] text-[#661EC8] transition-colors group-hover:bg-[#E8D9FF] sm:h-9 sm:w-9">
-                  {getIcon(cat.iconName)}
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] bg-gradient-to-br from-[#F5ECFF] via-[#EDE0FF] to-[#E4D2FF] text-[#651BC4] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_8px_rgba(102,30,200,0.10)] ring-1 ring-[#DCC5FA]/70 transition-all duration-200 group-hover:scale-105 group-hover:from-[#EEDFFF] group-hover:to-[#DCC4FF] sm:h-11 sm:w-11">
+                  {getIcon(cat.iconName, cat.title)}
                 </span>
                 <span className="line-clamp-2 w-full break-words text-[10px] font-bold leading-tight text-[#38234B] sm:text-xs">
                   {cat.title}

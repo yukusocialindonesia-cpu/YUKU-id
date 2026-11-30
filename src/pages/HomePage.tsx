@@ -201,12 +201,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-3.5 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
           <MobileHeroBanner onNavigate={onNavigate} />
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-white/20 bg-white/15 text-[15px] font-black tracking-tight shadow-inner">Y</div>
-              <div className="min-w-0">
-                <p className="text-[17px] font-black leading-none tracking-[-0.04em]">YUKU</p>
-                <p className="mt-1 truncate text-[10px] font-medium text-white/70">Teman, aktivitas & layanan</p>
-              </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
+              <p className="mt-1 text-[13px] font-semibold text-white">Mau melakukan apa hari ini?</p>
             </div>
             <button type="button" onClick={() => onNavigate('/talent')} aria-label="Cari di YUKU" className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 text-white transition active:scale-95">
               <Search className="h-4 w-4" strokeWidth={2.2} /><span className="text-[10px] font-bold">Cari</span>

@@ -441,7 +441,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-2">
+        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1.5 min-[401px]:space-y-2">
           {/* Row 1: Full-width search */}
           <div className="relative w-full rounded-xl bg-[#F8F5FC]">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
@@ -451,7 +451,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-10 max-[400px]:h-9 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
 
@@ -548,13 +548,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Kategori selalu terlihat di semua ukuran layar; cukup satu baris geser. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-2 border-t border-purple-100 pt-2">
-          <div className="flex items-center gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:pb-2">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-8 sm:min-h-9 shrink-0 rounded-full px-3 max-[400px]:px-2.5 sm:px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
             </button>
@@ -571,7 +571,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mt-2 flex items-center gap-2 overflow-x-auto border-t border-purple-100 px-1 pt-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter mode layanan">
+        <div className="mt-1 flex items-center gap-1.5 overflow-x-auto border-t border-purple-100 px-1 pt-1.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-2 sm:gap-2 sm:pt-2" aria-label="Filter mode layanan">
           <span className="shrink-0 text-[10px] font-bold text-slate-500">Mode</span>
           {[
             { id: 'all', label: 'Semua' },
@@ -583,7 +583,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedMode(mode.id)}
               aria-pressed={selectedMode === mode.id}
-              className={`min-h-8 shrink-0 rounded-full px-3 text-[10px] font-semibold transition-all ${selectedMode === mode.id ? 'bg-[#330089] text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`min-h-8 shrink-0 rounded-full px-2.5 text-[10px] sm:px-3 font-semibold transition-all ${selectedMode === mode.id ? 'bg-[#330089] text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               {mode.label}
             </button>

@@ -12,7 +12,7 @@ BEGIN
     RAISE EXCEPTION 'Expected five-hour booking limit was not found; inspect create_booking before applying this migration.';
   END IF;
 
-  v_definition := replace(v_definition, 'p_duration_hours > 5', 'p_duration_hours > 24');
+  v_definition := replace(v_definition, 'p_duration_hours > 5', 'p_duration_hours > 23');
   EXECUTE v_definition;
 END;
 $migration$;

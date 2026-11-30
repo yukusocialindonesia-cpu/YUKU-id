@@ -136,9 +136,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [meetingAddress, setMeetingAddress] = useState('');
   const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
   const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
-  const bookingMode: 'offline' | 'online' = selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable
+  const canBookOnline = Boolean(
+    selectedServiceCategory?.isOnlineAvailable && talent?.serviceMode !== 'Offline Only'
+  );
+  const canBookOffline = Boolean(
+    selectedServiceCategory?.isOfflineAvailable && talent?.serviceMode !== 'Online Only'
+  );
+  const bookingMode: 'offline' | 'online' = canBookOnline && canBookOffline
     ? selectedBookingMode
-    : selectedServiceCategory?.isOnlineAvailable
+    : canBookOnline
       ? 'online'
       : 'offline';
 
@@ -1433,7 +1439,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         setSelectedServiceId(nextServiceId);
                         const nextOffer = talent.serviceOffers?.find((offer) => offer.id === nextServiceId);
                         const nextCategory = categories.find((category) => category.id === nextOffer?.categoryId);
-                        setSelectedBookingMode(nextCategory?.isOnlineAvailable ? 'online' : 'offline');
+                        const nextCanBookOnline = Boolean(
+                          nextCategory?.isOnlineAvailable && talent.serviceMode !== 'Offline Only'
+                        );
+                        setSelectedBookingMode(nextCanBookOnline ? 'online' : 'offline');
                       }}
                       className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
@@ -1454,18 +1463,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     </label>
                     <select
                       value={bookingMode}
-                      disabled={!(selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable)}
+                      disabled={!(canBookOnline && canBookOffline)}
                       onChange={(event) => setSelectedBookingMode(event.target.value as 'offline' | 'online')}
                       aria-describedby="booking-mode-hint"
                       className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {selectedServiceCategory?.isOnlineAvailable && <option value="online">Online Companion / Video Chat</option>}
-                      {selectedServiceCategory?.isOfflineAvailable && <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>}
+                      {canBookOnline && <option value="online">Online Companion / Video Chat</option>}
+                      {canBookOffline && <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>}
                     </select>
                     <p id="booking-mode-hint" className="mt-1 text-[11px] text-slate-500">
-                      {selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable
+                      {canBookOnline && canBookOffline
                         ? 'Pilih Online atau Offline sesuai kebutuhan.'
-                        : 'Mode mengikuti ketersediaan kategori layanan ini.'}
+                        : 'Mode mengikuti ketersediaan kategori dan profil Talent ini.'}
                     </p>
                   </div>
                 </div>

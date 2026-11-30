@@ -7,4 +7,4 @@ Disallow: /verifikasi-ktp
 Disallow: /ganti-sandi
 Disallow: /reset-sandi
 
-Sitemap: https://yukupriends.my.id/sitemap.xml
+Sitemap: https://yuku-friends.yukusocial-indonesia.workers.dev/sitemap.xml

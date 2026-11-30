@@ -44,9 +44,8 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
   const hasVideo = mediaTypes.includes('video');
   const hasPhoto = mediaTypes.includes('photo');
   const isOnlineOnly = talent.serviceMode === 'Online Only';
-  const showOnlineRate = priceMode === 'online' || (priceMode === 'all' && isOnlineOnly);
-  const displayedRate = showOnlineRate ? talent.onlineChatRate : talent.hourlyRate;
-  const displayedRateLabel = showOnlineRate ? ' / jam online' : ' / jam offline';
+  const displayedRate = talent.hourlyRate;
+  const displayedRateLabel = ' / jam';
 
   const hasRealPhoto =
     Boolean(talent.avatarUrl) &&

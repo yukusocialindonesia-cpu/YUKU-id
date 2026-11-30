@@ -2667,11 +2667,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                 >
                   <option value="">Pilih kategori layanan</option>
-                  {serviceCategories.filter((c) => !talentServices.some((t) => t.activity_category_id === c.id && ['pending','approved'].includes(t.approval_status))).map((c) => (
+                  {serviceCategories.filter((c) => c.is_active !== false).map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-slate-500">Kategori yang sedang diajukan atau sudah disetujui tidak akan muncul lagi.</p>
+                <p className="text-[11px] text-slate-500">Kamu boleh membuat beberapa layanan dalam kategori yang sama. Pilih kategori yang paling sesuai.</p>
               </div>
 
               <div className="space-y-1.5">

@@ -208,6 +208,25 @@ UPDATE public.talent_profiles
 SET online_chat_rate = hourly_rate
 WHERE online_chat_rate IS DISTINCT FROM hourly_rate;
 
+-- Keep the legacy online-rate column synchronized so older booking code uses the same price.
+CREATE OR REPLACE FUNCTION public.sync_talent_single_hourly_rate()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+BEGIN
+  NEW.online_chat_rate := NEW.hourly_rate;
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_sync_talent_single_hourly_rate ON public.talent_profiles;
+CREATE TRIGGER trg_sync_talent_single_hourly_rate
+BEFORE INSERT OR UPDATE OF hourly_rate, online_chat_rate
+ON public.talent_profiles
+FOR EACH ROW
+EXECUTE FUNCTION public.sync_talent_single_hourly_rate();
+
 -- Existing service-level overrides are retired; historical bookings retain their snapshots.
 UPDATE public.talent_services
 SET custom_rate_override = NULL

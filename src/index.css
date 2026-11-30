@@ -778,3 +778,10 @@ body {
 .native-app .yuku-app-home > section:first-of-type {
   padding-top: 6px !important;
 }
+
+
+/* Native Android/iOS: keep the home logo below the operating-system status bar. */
+.native-app .yuku-native-home-brand {
+  padding-top: calc(env(safe-area-inset-top, 24px) + 8px) !important;
+  min-height: calc(env(safe-area-inset-top, 24px) + 60px) !important;
+}

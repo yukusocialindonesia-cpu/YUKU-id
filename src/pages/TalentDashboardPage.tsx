@@ -3612,13 +3612,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <strong>Hanya di Area Publik Terbuka:</strong> Pertemuan tatap muka wajib dilakukan di kafe, restoran, pusat perbelanjaan (mall), atau tempat terbuka umum yang ramai.
                 </li>
                 <li>
-                  <strong>Larangan Keras Tempat Tertutup:</strong> Tolak dan batalkan sesi jika customer meminta bertemu di kamar hotel, apartemen tertutup, atau tempat tinggal pribadi.
+                  <strong>Larangan Keras Tempat Tertutup:</strong> Tolak dan batalkan sesi jika Member meminta bertemu di kamar hotel, apartemen tertutup, atau tempat tinggal pribadi.
                 </li>
                 <li>
                   <strong>Bukan Layanan Kencan:</strong> YUKU secara tegas melarang segala bentuk permintaan bernuansa seksual atau sentuhan fisik tidak sopan.
                 </li>
                 <li>
-                  <strong>Hak Membatalkan Sesi:</strong> Anda memegang kendali penuh. Anda berhak meninggalkan lokasi dan membatalkan pesanan secara sepihak jika customer melanggar etika.
+                  <strong>Hak Membatalkan Sesi:</strong> Anda memegang kendali penuh. Anda berhak meninggalkan lokasi dan membatalkan pesanan secara sepihak jika Member melanggar etika.
                 </li>
               </ul>
             </div>
@@ -3800,7 +3800,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               >
                 {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
               </select>
-              <p className="mt-1 text-[10px] text-slate-500">Customer wajib memesan minimal sesuai pilihan ini.</p>
+              <p className="mt-1 text-[10px] text-slate-500">Member wajib memesan minimal sesuai pilihan ini.</p>
             </div>
           </div>
 
@@ -3893,7 +3893,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       <Modal
         isOpen={Boolean(reportTarget)}
         onClose={closeReportModal}
-        title="Laporkan Insiden Keamanan Customer"
+        title="Laporkan Insiden Keamanan Member"
       >
         {reportTarget && (
           <form onSubmit={handleSubmitReport} className="space-y-4 text-xs">

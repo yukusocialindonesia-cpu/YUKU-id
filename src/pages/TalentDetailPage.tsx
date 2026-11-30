@@ -101,7 +101,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
   const [serviceRateOverrides, setServiceRateOverrides] = useState<Record<string, number | null>>({});
-  const [serviceIdsByCategory, setServiceIdsByCategory] = useState<Record<string, string>>({});
+  const [selectedServiceId, setSelectedServiceId] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
@@ -184,7 +184,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     // A route change must never carry the previous provider's booking state
     // into the next profile while its data is loading.
     setTalent(null);
-    setSelectedActivity('');
+    setSelectedServiceId('');
     setBookingError(null);
     setCreatedBooking(null);
     setIsBookingModalOpen(false);
@@ -193,7 +193,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setAvailabilitySlots([]);
     setMediaItems([]);
     setServiceRateOverrides({});
-    setServiceIdsByCategory({});
+    setSelectedServiceId('');
     try {
       const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes, serviceRatesRes] = await Promise.all([
         fetchTalentByIdFromSupabase(talentId),
@@ -246,8 +246,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
       const approvedServiceRows = (serviceRatesRes.data || []).filter((row) => row.approval_status === 'approved' && row.is_active);
-      setServiceRateOverrides(Object.fromEntries(approvedServiceRows.map((row) => [row.activity_category_id, row.custom_rate_override == null ? null : Number(row.custom_rate_override)])));
-      setServiceIdsByCategory(Object.fromEntries(approvedServiceRows.map((row) => [row.activity_category_id, row.id])));
+      setServiceRateOverrides(Object.fromEntries(approvedServiceRows.map((row) => [row.id, row.custom_rate_override == null ? null : Number(row.custom_rate_override)])));
+      if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
       const mediaWithSignedUrls = await Promise.all(approvedMedia.map(async (item) => {
         if (!item.storage_path) return { ...item, media_url: '' };
@@ -261,8 +261,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         return { ...item, media_url: signedData.signedUrl };
       }));
       setMediaItems(mediaWithSignedUrls.filter((item) => Boolean(item.media_url)) as TalentMediaRow[]);
-      if (talentData && talentData.activities.length > 0) {
-        setSelectedActivity(talentData.activities[0]);
+      if (talentData?.serviceOffers?.length) {
+        setSelectedServiceId(talentData.serviceOffers[0].id);
       }
 
       const rawReviews = reviewsRes.data ?? [];
@@ -363,14 +363,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     }
 
     // 3. Activity Guard
-    const finalActivity = selectedActivity || (talent.activities.length > 0 ? talent.activities[0] : '');
-    if (!finalActivity) {
-      setBookingError('Pilih jenis aktivitas terlebih dahulu.');
-      return;
-    }
-    const finalServiceId = serviceIdsByCategory[finalActivity];
-    if (!finalServiceId) {
-      setBookingError('Layanan ini belum memiliki identitas layanan yang valid. Silakan pilih layanan lain atau hubungi Admin.');
+    const selectedOffer = talent.serviceOffers?.find((offer) => offer.id === selectedServiceId);
+    const finalActivity = selectedOffer?.categoryId || '';
+    const finalServiceId = selectedOffer?.id || '';
+    if (!finalActivity || !finalServiceId) {
+      setBookingError('Pilih layanan yang tersedia terlebih dahulu.');
       return;
     }
 
@@ -487,8 +484,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const selectedBaseHourlyRate = bookingMode === 'online'
     ? (talent?.onlineChatRate ?? talent?.hourlyRate)
     : talent?.hourlyRate;
-  const selectedHourlyRate = selectedActivity && serviceRateOverrides[selectedActivity] != null
-    ? serviceRateOverrides[selectedActivity]
+  const selectedHourlyRate = selectedServiceId && serviceRateOverrides[selectedServiceId] != null
+    ? serviceRateOverrides[selectedServiceId]
     : selectedBaseHourlyRate;
 
   if (loading) {
@@ -1032,7 +1029,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     {talent.serviceOffers.map((offer) => {
                       const category = categories.find((item) => item.id === offer.categoryId);
                       return (
-                        <div key={offer.categoryId} className="rounded-xl border border-purple-100 bg-white p-3">
+                        <div key={offer.id} className="rounded-xl border border-purple-100 bg-white p-3">
                           <div className="text-xs font-bold text-slate-900">{offer.title}</div>
                           <div className="mt-0.5 text-[10px] font-semibold text-[#6C1DC9]">{category?.title || 'Social Experience'}</div>
                           {offer.description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{offer.description}</p>}
@@ -1412,26 +1409,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       Pilih Aktivitas *
                     </label>
                     <select
-                      value={selectedActivity}
-                      onChange={(e) => setSelectedActivity(e.target.value)}
+                      value={selectedServiceId}
+                      onChange={(e) => setSelectedServiceId(e.target.value)}
                       className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {talent.activities.length > 0 ? (
-                        talent.activities.map((actId) => {
-                          const cat = categories.find((c) => c.id === actId);
-                          return (
-                            <option key={actId} value={actId}>
-                              {cat?.title || actId}
-                            </option>
-                          );
-                        })
-                      ) : (
-                        categories.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.title}
+                      {(talent.serviceOffers || []).map((offer) => {
+                        const cat = categories.find((c) => c.id === offer.categoryId);
+                        return (
+                          <option key={offer.id} value={offer.id}>
+                            {offer.title} — {cat?.title || offer.categoryId}
                           </option>
-                        ))
-                      )}
+                        );
+                      })}
                     </select>
                   </div>
 

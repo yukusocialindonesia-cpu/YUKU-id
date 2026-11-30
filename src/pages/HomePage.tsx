@@ -139,7 +139,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, []);
+  }, [refreshKey]);
 
   useEffect(() => {
     setIsLoadingPromotions(true);

@@ -439,69 +439,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+10rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
-        <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <div className="min-w-0">
-              <h1 className="text-[18px] font-extrabold leading-tight tracking-tight sm:text-3xl">
-                Temukan Teman Aktivitasmu
-              </h1>
-              <p className="mt-0.5 text-[10px] leading-snug text-purple-100 sm:mt-1 sm:text-sm">
-                Pilih teman yang cocok untuk menemani aktivitasmu.
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[9px] font-semibold text-purple-100 sm:text-xs">
-              Online & Offline
-            </span>
-          </div>
-        </section>
-
-        {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
-        {promotions.length > 0 && (
-          <section aria-label="Promosi YUKU" className="mb-3 sm:mb-6">
-            {(() => {
-              const promotion = promotions[activePromotionIndex] || promotions[0];
-              const safeLink = promotion.link_url?.trim() || '';
-              const canNavigate = /^(https?:\/\/|\/(?!\/)|#)/i.test(safeLink);
-              return (
-                <div className="relative w-full overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
-                  <div className="relative w-full bg-[#3D1174]">
-                    <PromotionBannerVisual
-                      key={promotion.id}
-                      imageUrl={promotion.image_url}
-                      title={promotion.title || 'Promosi YUKU'}
-                    />
-                    {canNavigate && (
-                      <a
-                        href={safeLink}
-                        aria-label={`Lihat promosi: ${promotion.title || 'YUKU'}`}
-                        className="absolute inset-0 z-[5] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-                      />
-                    )}
-                    {promotions.length > 1 && (
-                      <>
-                        <div className="absolute bottom-2 right-3 z-20 flex items-center gap-1.5 sm:bottom-3 sm:right-5">
-                          {promotions.map((item, index) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => setActivePromotionIndex(index)}
-                              aria-label={`Tampilkan promosi ${index + 1}`}
-                              aria-current={index === activePromotionIndex ? 'true' : undefined}
-                              className={`h-1.5 rounded-full transition-all ${index === activePromotionIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white'}`}
-                            />
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })()}
-          </section>
-        )}
-
-
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-2">
@@ -654,6 +591,69 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         </div>
+
+
+        {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
+        <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
+              <h1 className="text-[18px] font-extrabold leading-tight tracking-tight sm:text-3xl">
+                Temukan Teman Aktivitasmu
+              </h1>
+              <p className="mt-0.5 text-[10px] leading-snug text-purple-100 sm:mt-1 sm:text-sm">
+                Pilih teman yang cocok untuk menemani aktivitasmu.
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[9px] font-semibold text-purple-100 sm:text-xs">
+              Online & Offline
+            </span>
+          </div>
+        </section>
+
+        {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
+        {promotions.length > 0 && (
+          <section aria-label="Promosi YUKU" className="mb-3 sm:mb-6">
+            {(() => {
+              const promotion = promotions[activePromotionIndex] || promotions[0];
+              const safeLink = promotion.link_url?.trim() || '';
+              const canNavigate = /^(https?:\/\/|\/(?!\/)|#)/i.test(safeLink);
+              return (
+                <div className="relative w-full overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
+                  <div className="relative w-full bg-[#3D1174]">
+                    <PromotionBannerVisual
+                      key={promotion.id}
+                      imageUrl={promotion.image_url}
+                      title={promotion.title || 'Promosi YUKU'}
+                    />
+                    {canNavigate && (
+                      <a
+                        href={safeLink}
+                        aria-label={`Lihat promosi: ${promotion.title || 'YUKU'}`}
+                        className="absolute inset-0 z-[5] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                      />
+                    )}
+                    {promotions.length > 1 && (
+                      <>
+                        <div className="absolute bottom-2 right-3 z-20 flex items-center gap-1.5 sm:bottom-3 sm:right-5">
+                          {promotions.map((item, index) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => setActivePromotionIndex(index)}
+                              aria-label={`Tampilkan promosi ${index + 1}`}
+                              aria-current={index === activePromotionIndex ? 'true' : undefined}
+                              className={`h-1.5 rounded-full transition-all ${index === activePromotionIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white'}`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+          </section>
+        )}
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
         <div className="mb-2 mt-2 flex items-center justify-between gap-2">

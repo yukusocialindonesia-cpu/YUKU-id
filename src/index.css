@@ -890,3 +890,35 @@ body {
     padding-inline: 6px !important;
   }
 }
+
+
+/* YUKU brand sizing: consistent responsive logo scale across phone, tablet and desktop. */
+.yuku-app-header:not(.native-app *) img {
+  height: 36px !important;
+  width: auto !important;
+  max-height: 48px;
+  object-fit: contain;
+}
+@media (min-width: 390px) {
+  .yuku-app-header:not(.native-app *) img { height: 40px !important; }
+}
+@media (min-width: 431px) {
+  .yuku-app-header:not(.native-app *) img { height: 42px !important; }
+}
+
+/* Native home brand: compact on narrow phones, balanced on larger phones and tablets. */
+.native-app .yuku-native-home-brand img {
+  height: 36px !important;
+  max-height: 44px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+@media (min-width: 390px) {
+  .native-app .yuku-native-home-brand img { height: 40px !important; }
+}
+@media (min-width: 431px) {
+  .native-app .yuku-native-home-brand img { height: 42px !important; }
+}
+@media (min-width: 768px) {
+  .native-app .yuku-native-home-brand img { height: 44px !important; }
+}

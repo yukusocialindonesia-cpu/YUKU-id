@@ -1948,7 +1948,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
-              Permintaan reservasi customer menunggu persetujuan Anda.
+              Permintaan reservasi Member menunggu persetujuan Anda.
             </p>
             <button
               onClick={() => {
@@ -2146,7 +2146,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   Tidak Ada Pesanan Pada Kategori Ini
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar customer dapat menemukan Anda di katalog publik.
+                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.
                 </p>
               </div>
             ) : (
@@ -2320,7 +2320,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         <div className="flex items-center gap-2">
                           {b.status === 'pending_payment' && (
                             <span className="text-xs font-medium text-amber-700">
-                              Menunggu pembayaran customer
+                              Menunggu pembayaran Member
                             </span>
                           )}
 
@@ -2427,7 +2427,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   Tambah Slot Ketersediaan
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Atur hari dan jam yang benar-benar tersedia. Customer hanya bisa memesan di dalam jadwal ini.
+                  Atur hari dan jam yang benar-benar tersedia. Member hanya bisa memesan di dalam jadwal ini.
                 </p>
               </div>
 
@@ -2569,7 +2569,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     Daftar Jadwal Aktif Anda
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Customer hanya dapat memesan pada jam yang Anda tandai tersedia. Tanggal khusus akan mengesampingkan jadwal mingguan.
+                    Member hanya dapat memesan pada jam yang Anda tandai tersedia. Tanggal khusus akan mengesampingkan jadwal mingguan.
                   </p>
                 </div>
               </div>
@@ -2579,7 +2579,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <Clock className="w-8 h-8 text-slate-300 mx-auto" />
                   <p className="text-sm font-bold text-slate-700">Belum Ada Jadwal Terdaftar</p>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Booking belum dibuka karena jadwal belum diatur. Tambahkan jadwal rutin mingguan atau tanggal khusus agar Customer dapat memesan.
+                    Booking belum dibuka karena jadwal belum diatur. Tambahkan jadwal rutin mingguan atau tanggal khusus agar Member dapat memesan.
                   </p>
                 </div>
               ) : (
@@ -2652,7 +2652,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-slate-900">Kelola layanan kamu</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Pilih layanan yang ingin kamu tawarkan. Layanan baru akan diperiksa Admin sebelum bisa dilihat dan dipesan Customer.
+                    Pilih layanan yang ingin kamu tawarkan. Layanan baru akan diperiksa Admin sebelum bisa dilihat dan dipesan Member.
                   </p>
                 </div>
               </div>
@@ -2833,7 +2833,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       Tambah Foto, Video &amp; Voice Intro
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Tampilkan kepribadian, hobi, dan sapaan suara Anda agar profil lebih menarik saat dilihat Customer.
+                      Tampilkan kepribadian, hobi, dan sapaan suara Anda agar profil lebih menarik saat dilihat Member.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 sm:flex-nowrap">
@@ -3629,7 +3629,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <span>BANTUAN DARURAT & RESPONS CEPAT</span>
               </div>
               <p className="text-xs text-purple-200/90 leading-relaxed">
-                Jika Anda merasa tidak aman, terancam, atau mengalami kendala saat mendampingi customer di lapangan, gunakan jalur komunikasi resmi:
+                Jika Anda merasa tidak aman, terancam, atau mengalami kendala saat mendampingi Member di lapangan, gunakan jalur komunikasi resmi:
               </p>
               <div className="p-3 bg-purple-900/60 rounded-xl border border-purple-800 text-xs space-y-1">
                 <div className="font-bold text-amber-300">Tim Dukungan YUKU (24/7):</div>
@@ -3985,7 +3985,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
       </Modal>
 
-      {/* Real-Time Chat Modal with Customer */}
+      {/* Real-Time Chat Modal with Member */}
       {currentUser && (
         <BookingChatModal
           isOpen={Boolean(chatTargetBooking)}

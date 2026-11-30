@@ -259,7 +259,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {
     const tabs: AdminTab[] = [];
-    if (canAccess('talent')) tabs.push('talents', 'service_reviews', 'media_moderation');
+    if (canAccess('talent')) tabs.push('talents', 'media_moderation');
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
@@ -1297,18 +1297,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Kurasi Talent ({talents.length})</span>
+            <span>Pengajuan Talent</span>
           </button>
           )}
-          {canAccess('talent') && (
-          <button
-            onClick={() => setActiveTab('service_reviews')}
-            className={`h-[76px] w-full min-w-0 max-w-[88px] rounded-2xl border-0 bg-transparent px-1 py-1 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-7 [&>svg]:w-7 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'service_reviews' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
-          >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Review Layanan ({pendingTalentServices.length})</span>
-          </button>
-          )}
+          
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('media_moderation')}
@@ -1490,7 +1482,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <h2 className="text-base font-black text-slate-900 sm:text-lg">
                   {({
                     talents: 'Kurasi Talent',
-                    service_reviews: 'Review Layanan',
+                    service_reviews: 'Pengajuan Talent',
                     customer_ktp: 'Verifikasi KTP Customer',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',
@@ -1522,7 +1514,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
 
-        {activeTab === 'service_reviews' && (
+        {activeTab === 'talents' && (
           <div className="space-y-6">
             <section className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-black text-slate-900">Pengajuan layanan baru <span className="ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-black text-amber-800">{pendingTalentServices.length}</span></h3><p className="text-xs text-slate-500">Periksa detail layanan sebelum menyetujui. Layanan belum tampil di Jelajah sampai disetujui.</p></div><button type="button" onClick={() => loadAdminData()} disabled={isLoading} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 disabled:opacity-50"><RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />Muat ulang</button></div>{serviceQueueError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">Antrean layanan gagal dimuat: {serviceQueueError}. Tekan “Muat ulang” atau periksa izin Admin Talent.</div>}

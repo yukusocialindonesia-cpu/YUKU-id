@@ -589,35 +589,21 @@ html, body {
 
 /* Legacy per-page gradients removed: one shared wallpaper is rendered by body::before. */
 
-/* Single subtle YUKU wallpaper layer. Keep content surfaces clean and readable. */
+/* Lightweight shared YUKU canvas: CSS gradient only, no full-screen image layer. */
 html, body {
   min-height: 100%;
 }
 html {
-  background: #f8f5ff;
+  background: #FBF8FF;
 }
 body {
   position: relative;
-  isolation: isolate;
-  background: transparent !important;
-  background-image: none !important;
-  background-color: transparent !important;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: url('/yuku-brand-background.svg');
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: cover;
-  opacity: .68;
+  background: linear-gradient(180deg, #F4ECFF 0%, #FBF8FF 48%, #FFFFFF 100%) !important;
+  background-image: linear-gradient(180deg, #F4ECFF 0%, #FBF8FF 48%, #FFFFFF 100%) !important;
+  background-attachment: scroll;
 }
 #root {
   position: relative;
-  z-index: 1;
   background: transparent !important;
 }
 #root > div.min-h-screen {

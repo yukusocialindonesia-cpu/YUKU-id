@@ -3,6 +3,8 @@
 ALTER TABLE public.bookings
   DROP CONSTRAINT IF EXISTS bookings_talent_id_tstzrange_excl;
 
+DROP INDEX IF EXISTS public.bookings_talent_id_tstzrange_excl;
+
 ALTER TABLE public.bookings
   DROP CONSTRAINT IF EXISTS bookings_no_overlapping_active_talent;
 

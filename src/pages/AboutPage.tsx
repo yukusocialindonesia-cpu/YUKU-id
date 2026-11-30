@@ -10,7 +10,7 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
-    <div className="relative isolate overflow-hidden py-7 sm:py-12 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
+    <div className="yuku-page-canvas relative isolate overflow-hidden py-7 sm:py-12">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
         <div className="text-center mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">

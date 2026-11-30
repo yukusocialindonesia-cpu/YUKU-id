@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-slate-100 bg-white shadow-[0_4px_16px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border-slate-100 xl:shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)] xl:mx-auto">
+    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-[#6C1DC9]/10 bg-white shadow-[0_4px_18px_-12px_rgba(61,17,116,0.12)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border-[#6C1DC9]/10 xl:shadow-[0_8px_24px_-16px_rgba(61,17,116,0.12)] xl:mx-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </div>
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
-          <nav className="hidden xl:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <nav className="hidden xl:flex items-center gap-7 text-sm font-semibold text-[#81758E]">
             {navLinks.map((link) => {
               const isActive =
                 currentPath === link.href ||
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   className={`whitespace-nowrap transition-colors relative py-1 cursor-pointer ${
                     isActive
                       ? 'text-[#53169D] font-bold'
-                      : 'hover:text-[#6C1DC9] text-slate-600'
+                      : 'hover:text-[#8B5CF6] text-slate-600'
                   }`}
                 >
                   {link.label}

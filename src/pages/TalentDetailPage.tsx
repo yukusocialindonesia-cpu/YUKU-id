@@ -131,11 +131,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   // Real Booking Form States
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [durationHours, setDurationHours] = useState(1);
+  const [selectedBookingMode, setSelectedBookingMode] = useState<'offline' | 'online'>('online');
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
   const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
   const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
-  const bookingMode: 'offline' | 'online' = selectedServiceCategory?.isOnlineAvailable ? 'online' : 'offline';
+  const bookingMode: 'offline' | 'online' = selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable
+    ? selectedBookingMode
+    : selectedServiceCategory?.isOnlineAvailable
+      ? 'online'
+      : 'offline';
 
   // Tomorrow date string as minimum booking date
   const tomorrow = new Date();
@@ -1443,18 +1448,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     </label>
                     <select
                       value={bookingMode}
-                      disabled
+                      disabled={!(selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable)}
+                      onChange={(event) => setSelectedBookingMode(event.target.value as 'offline' | 'online')}
                       aria-describedby="booking-mode-hint"
                       className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {bookingMode === 'online' ? (
-                        <option value="online">Online Companion / Video Chat</option>
-                      ) : (
-                        <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>
-                      )}
+                      {selectedServiceCategory?.isOnlineAvailable && <option value="online">Online Companion / Video Chat</option>}
+                      {selectedServiceCategory?.isOfflineAvailable && <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>}
                     </select>
                     <p id="booking-mode-hint" className="mt-1 text-[11px] text-slate-500">
-                      Mode otomatis mengikuti kategori layanan yang dipilih.
+                      {selectedServiceCategory?.isOnlineAvailable && selectedServiceCategory?.isOfflineAvailable
+                        ? 'Pilih Online atau Offline sesuai kebutuhan.'
+                        : 'Mode mengikuti ketersediaan kategori layanan ini.'}
                     </p>
                   </div>
                 </div>

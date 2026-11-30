@@ -145,7 +145,8 @@ export interface TalentProfileRow {
   headline: string;
   bio: string;
   hourly_rate: number; // BIGINT (Integer Rupiah)
-  online_chat_rate: number | null; // BIGINT
+  online_chat_rate: number | null; // Legacy compatibility; mirrors hourly_rate
+  minimum_booking_hours: number; // INTEGER, 1-5 hours
   service_mode: ServiceMode;
   rating_average: number; // NUMERIC(3, 2)
   review_count: number;

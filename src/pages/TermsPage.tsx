@@ -28,7 +28,7 @@ export const TermsPage: React.FC = () => {
             <span>Prinsip Fundamental Platform YUKU</span>
           </div>
           <p className="text-violet-100/90">
-            YUKU adalah platform Social Experience & Paid Companionship Marketplace. YUKU secara tegas <strong>BUKAN aplikasi kencan (dating app)</strong> dan <strong>BUKAN penyedia layanan seksual dalam bentuk apa pun</strong>. Seluruh pengguna wajib berusia minimal <strong>18 tahun</strong>.
+            YUKU adalah platform sosial yang menghubungkan pengguna dengan teman aktivitas, komunitas, dan penyedia layanan profesional. YUKU secara tegas <strong>BUKAN aplikasi kencan (dating app)</strong> dan <strong>BUKAN penyedia layanan seksual dalam bentuk apa pun</strong>. Seluruh pengguna wajib berusia minimal <strong>18 tahun</strong>.
           </p>
         </div>
 

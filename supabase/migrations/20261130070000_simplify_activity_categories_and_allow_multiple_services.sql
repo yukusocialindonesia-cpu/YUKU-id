@@ -35,16 +35,14 @@ ON CONFLICT (id) DO UPDATE SET
   is_active = TRUE;
 
 -- Preserve the original category rows for past booking history.
--- Existing combined Jalan-Jalan & Belanja services are carried into Jalan-Jalan & Wisata;
+-- Existing combined Jalan-Jalan & Belanja services are carried into Belanja & Lifestyle,
 -- existing movie/concert services are grouped under Olahraga, Hobi & Hiburan.
 UPDATE public.talent_services
-SET activity_category_id = 'jalan-wisata',
-    updated_at = NOW()
+SET activity_category_id = 'belanja-lifestyle'
 WHERE activity_category_id = 'jalan-belanja';
 
 UPDATE public.talent_services
-SET activity_category_id = 'aktivitas-sosial',
-    updated_at = NOW()
+SET activity_category_id = 'aktivitas-sosial'
 WHERE activity_category_id = 'nonton-film';
 
 UPDATE public.activity_categories

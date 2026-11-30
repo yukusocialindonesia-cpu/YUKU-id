@@ -790,8 +790,8 @@ body {
 /* Native app logo sizing: compact on phones, slightly larger on tablets. */
 .native-app .yuku-native-home-brand img {
   width: auto !important;
-  height: clamp(32px, 9vw, 38px) !important;
-  max-height: 38px !important;
+  height: clamp(38px, 10vw, 44px) !important;
+  max-height: 44px !important;
   object-fit: contain;
 }
 @media (min-width: 768px) {

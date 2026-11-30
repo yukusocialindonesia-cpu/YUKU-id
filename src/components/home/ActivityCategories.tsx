@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Coffee, ShoppingBag, Film, Sparkles, Users, MessageCircle, RefreshCw, AlertCircle } from 'lucide-react';
+import { Coffee, ShoppingBag, Film, Sparkles, Users, MessageCircle, Utensils, Gamepad2, Music2, Dumbbell, MapPin, BookOpen, Camera, Heart, Plane, Palette, Footprints, Monitor, BriefcaseBusiness, Gift, PawPrint, Bike, PartyPopper, Headphones, MicVocal, RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
 
@@ -29,26 +29,36 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     void loadCategories();
   }, []);
 
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Coffee':
-      case 'utensils':
-        return <Coffee className="h-4 w-4" />;
-      case 'ShoppingBag':
-        return <ShoppingBag className="h-4 w-4" />;
-      case 'Film':
-        return <Film className="h-4 w-4" />;
-      case 'Sparkles':
-        return <Sparkles className="h-4 w-4" />;
-      case 'Users':
-        return <Users className="h-4 w-4" />;
-      case 'MessageCircle':
-        return <MessageCircle className="h-4 w-4" />;
-      default:
-        return <Coffee className="h-4 w-4" />;
-    }
+  const getIcon = (iconName: string, title: string) => {
+    const key = `${iconName} ${title}`.toLowerCase();
+    const iconClass = "h-[21px] w-[21px] stroke-[2.1]";
+    if (/food|makan|kuliner|coffee|cafe|resto|restaurant|utensil/.test(key)) return <Utensils className={iconClass} />;
+    if (/shop|belanja|shopping/.test(key)) return <ShoppingBag className={iconClass} />;
+    if (/film|movie|bioskop|nonton|cinema/.test(key)) return <Film className={iconClass} />;
+    if (/game|gaming|esport/.test(key)) return <Gamepad2 className={iconClass} />;
+    if (/music|musik|karaoke|konser/.test(key)) return <Music2 className={iconClass} />;
+    if (/sport|olahraga|fitness|gym|workout/.test(key)) return <Dumbbell className={iconClass} />;
+    if (/travel|jalan|wisata|liburan|trip/.test(key)) return <Plane className={iconClass} />;
+    if (/photo|foto|kamera|photography/.test(key)) return <Camera className={iconClass} />;
+    if (/book|buku|belajar|study|diskusi/.test(key)) return <BookOpen className={iconClass} />;
+    if (/chat|curhat|ngobrol|conversation/.test(key)) return <MessageCircle className={iconClass} />;
+    if (/friend|teman|komunitas|community|social/.test(key)) return <Users className={iconClass} />;
+    if (/date|romantic|love|pasangan/.test(key)) return <Heart className={iconClass} />;
+    if (/art|seni|craft|kreatif|design/.test(key)) return <Palette className={iconClass} />;
+    if (/walk|jalan kaki|hiking|outdoor/.test(key)) return <Footprints className={iconClass} />;
+    if (/online|virtual|stream|digital/.test(key)) return <Monitor className={iconClass} />;
+    if (/work|profesional|career|bisnis/.test(key)) return <BriefcaseBusiness className={iconClass} />;
+    if (/gift|hadiah|surprise/.test(key)) return <Gift className={iconClass} />;
+    if (/pet|hewan|anjing|kucing/.test(key)) return <PawPrint className={iconClass} />;
+    if (/bike|sepeda|cycling/.test(key)) return <Bike className={iconClass} />;
+    if (/party|pesta|event|acara/.test(key)) return <PartyPopper className={iconClass} />;
+    if (/sing|nyanyi|vocal|podcast/.test(key)) return <MicVocal className={iconClass} />;
+    if (/headphone|audio/.test(key)) return <Headphones className={iconClass} />;
+    if (/coffee|kopi/.test(key)) return <Coffee className={iconClass} />;
+    if (/sparkle|beauty|cantik|makeup|salon/.test(key)) return <Sparkles className={iconClass} />;
+    if (/location|map|lokasi/.test(key)) return <MapPin className={iconClass} />;
+    return <Sparkles className={iconClass} />;
   };
-
 
 
   return (

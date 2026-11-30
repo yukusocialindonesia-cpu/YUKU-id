@@ -210,6 +210,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);
   const [pendingTalentServices, setPendingTalentServices] = useState<any[]>([]);
+  const [serviceQueueError, setServiceQueueError] = useState<string | null>(null);
   const [approvedTalentServices, setApprovedTalentServices] = useState<any[]>([]);
   const [talentServiceHistory, setTalentServiceHistory] = useState<any[]>([]);
   const [pendingIdentityChanges, setPendingIdentityChanges] = useState<any[]>([]);
@@ -348,6 +349,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           supabase.from('talent_services').select('id,talent_id,activity_category_id,custom_title,custom_description,custom_rate_override,approval_status,is_active,updated_at').eq('approval_status', 'approved').order('updated_at', { ascending: false }).limit(100),
           supabase.from('talent_service_change_log').select('id,talent_id,change_type,old_value,new_value,created_at').order('created_at', { ascending: false }).limit(30),
         ]);
+        setServiceQueueError(serviceRequestError?.message || null);
         if (serviceRequestError) console.warn('Gagal membaca antrean layanan Talent:', serviceRequestError.message);
         if (identityRequestError) console.warn('Gagal membaca antrean perubahan identitas:', identityRequestError.message);
         setApprovedTalentServices(approvedServices || []);
@@ -1304,7 +1306,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             className={`h-[76px] w-full min-w-0 max-w-[88px] rounded-2xl border-0 bg-transparent px-1 py-1 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-7 [&>svg]:w-7 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'service_reviews' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Review Talent ({pendingTalentServices.length + pendingIdentityChanges.length})</span>
+            <span>Review Layanan ({pendingTalentServices.length})</span>
           </button>
           )}
           {canAccess('talent') && (
@@ -1488,7 +1490,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <h2 className="text-base font-black text-slate-900 sm:text-lg">
                   {({
                     talents: 'Kurasi Talent',
-                    service_reviews: 'Review Talent',
+                    service_reviews: 'Review Layanan',
                     customer_ktp: 'Verifikasi KTP Customer',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',
@@ -1523,7 +1525,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'service_reviews' && (
           <div className="space-y-6">
             <section className="space-y-3">
-              <div><h3 className="text-sm font-black text-slate-900">Pengajuan layanan baru</h3><p className="text-xs text-slate-500">Layanan baru belum tampil di katalog dan belum bisa dibooking sampai disetujui.</p></div>
+              <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-black text-slate-900">Pengajuan layanan baru <span className="ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-black text-amber-800">{pendingTalentServices.length}</span></h3><p className="text-xs text-slate-500">Periksa detail layanan sebelum menyetujui. Layanan belum tampil di Jelajah sampai disetujui.</p></div><button type="button" onClick={() => loadAdminData()} disabled={isLoading} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 disabled:opacity-50"><RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />Muat ulang</button></div>{serviceQueueError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">Antrean layanan gagal dimuat: {serviceQueueError}. Tekan “Muat ulang” atau periksa izin Admin Talent.</div>}
               {pendingTalentServices.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Tidak ada pengajuan layanan yang menunggu.</div> : pendingTalentServices.map((r) => <div key={r.id} className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><div className="font-bold text-sm text-slate-900">{r.custom_title || r.category_title}</div><div className="text-[11px] font-semibold text-purple-700">Kategori: {r.category_title}</div><div className="text-xs text-slate-600">{r.talent_name} · {r.talent_city}</div>{r.custom_description && <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-600">{r.custom_description}</p>}<div className="text-xs text-slate-500 mt-1">Tarif khusus: {r.custom_rate_override ? formatRupiah(r.custom_rate_override) : 'Mengikuti tarif profil'}</div><div className="text-[10px] text-slate-400">Diajukan: {new Date(r.created_at).toLocaleString('id-ID')}</div></div><div className="grid grid-cols-2 sm:flex gap-2"><button onClick={() => handleTalentServiceReview(r.id,'approved')} className="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">Setujui</button><button onClick={() => handleTalentServiceReview(r.id,'rejected')} className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800">Tolak</button></div></div>)}
             </section>
             <section className="space-y-3">

@@ -288,17 +288,39 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
 
+  // A category is discoverable only when both the category and Talent profile support the mode.
+  const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: 'online' | 'offline') => {
+    const category = categories.find((item) => item.id === categoryId);
+    if (!category) return false;
+    const profileAllowsMode = mode === 'online'
+      ? talent.serviceMode?.includes('Online')
+      : talent.serviceMode?.includes('Offline');
+    const categoryAllowsMode = mode === 'online'
+      ? category.isOnlineAvailable
+      : category.isOfflineAvailable;
+    return Boolean(profileAllowsMode && categoryAllowsMode);
+  };
+
+  const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
+    talent.activities.some((categoryId) =>
+      isCategoryModeAvailable(talent, categoryId, 'online') ||
+      isCategoryModeAvailable(talent, categoryId, 'offline')
+    );
+
   const filteredTalents = useMemo(() => {
     return talents.filter((talent) => {
       // Do not show the signed-in account's own profile in its discovery results.
       if (user?.id && talent.id === user.id) return false;
 
+      // A Talent appears only in categories that can actually be booked in at least one supported mode.
+      if (!hasAnyDiscoverableCategory(talent)) return false;
+
       // Activity filter
-      if (
-        selectedActivity !== 'all' &&
-        !talent.activities.includes(selectedActivity as any)
-      ) {
-        return false;
+      if (selectedActivity !== 'all') {
+        const requestedMode = selectedMode === 'all'
+          ? (isCategoryModeAvailable(talent, selectedActivity, 'online') || isCategoryModeAvailable(talent, selectedActivity, 'offline'))
+          : isCategoryModeAvailable(talent, selectedActivity, selectedMode);
+        if (!requestedMode) return false;
       }
 
       // City filter
@@ -311,11 +333,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         return false;
       }
 
-      // Mode filter
-      if (selectedMode !== 'all') {
-        if (selectedMode === 'online' && !talent.serviceMode?.includes('Online')) return false;
-        if (selectedMode === 'offline' && !talent.serviceMode?.includes('Offline')) return false;
-      }
+      // Mode filter checks each selected category, not only the Talent's global profile mode.
+      if (selectedMode !== 'all' && !talent.activities.some((categoryId) =>
+        isCategoryModeAvailable(talent, categoryId, selectedMode)
+      )) return false;
 
       // GPS is a meeting-distance filter only for offline-capable Talent.
       // If no nearby result exists, preserve the normal city-based discovery fallback.
@@ -667,7 +688,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   talent={talent}
                   showPrice={false}
                   compact
-                  activityLabels={categories.filter((category) => talent.activities.includes(category.id)).map((category) => category.title)}
+                  activityLabels={categories.filter((category) =>
+                    talent.activities.includes(category.id) &&
+                    (selectedMode === 'all'
+                      ? isCategoryModeAvailable(talent, category.id, 'online') || isCategoryModeAvailable(talent, category.id, 'offline')
+                      : isCategoryModeAvailable(talent, category.id, selectedMode))
+                  ).map((category) => category.title)}
                   priceMode={selectedMode === 'online' || selectedMode === 'offline' ? selectedMode : 'all'}
                   onSelect={(id) => onNavigate('/talent/:id', { id })}
                 />

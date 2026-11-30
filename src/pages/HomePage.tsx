@@ -9,6 +9,7 @@ import { ProfessionalServicesSection } from '../components/home/ProfessionalServ
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
+import { BrandLogo } from '../components/common/BrandLogo';
 import { HeroSlideRow, PromotionRow } from '../types/database';
 import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 
@@ -191,6 +192,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
+      <div className="yuku-native-home-brand hidden px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} onClick={() => onNavigate('/')} /></div>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />

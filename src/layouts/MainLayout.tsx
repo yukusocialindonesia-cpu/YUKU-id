@@ -1,6 +1,5 @@
 import React from 'react';
 import { Capacitor } from '@capacitor/core';
-import { UserRound } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -46,7 +45,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     return currentPath === route;
   });
   const { user, role, accessSnapshot } = useAuth();
-  const mobileProfileRoute: AppRoute = role === 'admin' ? '/admin' : accessSnapshot?.capabilities.customer.available ? '/profil-saya' : role === 'talent' ? '/dashboard-talent' : '/login';
 
   return (
     <div
@@ -66,9 +64,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-9" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
               {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
-              <button type="button" aria-label="Buka profil" onClick={() => onNavigate(mobileProfileRoute)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E9DFFF] bg-white text-[#661EC8] shadow-sm active:scale-95">
-                <UserRound className="h-5 w-5" />
-              </button>
             </div>
           </div>
         </header>

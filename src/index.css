@@ -849,3 +849,37 @@ body {
 .native-app .yuku-explore-filter-sticky {
   top: max(env(safe-area-inset-top, 0px), 24px) !important;
 }
+
+
+/* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */
+@media (max-width: 400px) {
+  .yuku-explore-filter-sticky > section[aria-label="Pilih jenis aktivitas"] button {
+    min-height: 32px !important;
+  }
+  .yuku-explore-filter-sticky > div[aria-label="Filter mode layanan"] button {
+    min-height: 32px !important;
+  }
+  .yuku-talent-card-compact {
+    border-radius: 14px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content {
+    left: 7px !important;
+    right: 7px !important;
+    bottom: 7px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content h3 {
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content p {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content > div:first-child {
+    margin-bottom: 4px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content > div:first-child span {
+    font-size: 8px !important;
+    padding-inline: 6px !important;
+  }
+}

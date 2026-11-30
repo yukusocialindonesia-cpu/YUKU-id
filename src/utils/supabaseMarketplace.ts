@@ -86,8 +86,8 @@ async function keepServicesCompatibleWithTalentMode(
     const mode = talentMode.get(service.talent_id);
     // A Talent offering both modes must still respect the category's own mode flags.
     if (mode === 'Offline & Online') return category.online || category.offline;
-    if (mode === 'Hanya Online') return category.online;
-    if (mode === 'Hanya Offline') return category.offline;
+    if (mode === 'Online Only') return category.online;
+    if (mode === 'Offline Only') return category.offline;
     return false;
   });
 }

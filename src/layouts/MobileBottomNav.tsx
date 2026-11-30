@@ -27,9 +27,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : role === 'talent';
-  const ordersRoute: AppRoute | null =
-    role === 'admin' ? '/admin' : customerAvailable ? '/riwayat-booking' : talentWorkspaceAvailable ? '/dashboard-talent' : null;
-
   const profileRoute: AppRoute | null = !loggedIn
     ? '/login'
     : role === 'admin'
@@ -59,23 +56,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     { label: 'Komunitas', route: '/komunitas', icon: <Users className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
-      route: ordersRoute,
+      route: null,
       icon: <MoreHorizontal className={icon} strokeWidth={2.1} />,
-      onPress: () => {
-        if (!loggedIn) {
-          window.dispatchEvent(new CustomEvent('yuku:open-menu'));
-        } else if (ordersRoute) {
-          onNavigate(ordersRoute);
-        } else {
-          window.dispatchEvent(new CustomEvent('yuku:open-menu'));
-        }
-      },
+      onPress: () => window.dispatchEvent(new CustomEvent('yuku:open-menu')),
     },
     { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2.1} />, onPress: openProfile },
   ];
 
   const navShell =
-    'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF]/96 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-6px_22px_rgba(79,22,157,0.09)] backdrop-blur-md';
+    'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {
     return (
@@ -87,7 +76,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
   return (
     <nav aria-label="Navigasi utama YUKU" className={navShell}>
-      <ul className="grid grid-cols-5 gap-0.5 sm:gap-1">
+      <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {
           const active =
             item.route !== null &&
@@ -98,9 +87,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             <li key={item.label} className="min-w-0">
               <button
                 type="button"
+                aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[10px] font-semibold transition-colors duration-200 active:scale-95 ${
+                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   active
                     ? 'bg-[#EEE5FF] text-[#4F169D]'
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'

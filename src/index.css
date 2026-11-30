@@ -1131,3 +1131,31 @@ html {
 .yuku-home-feed :where(.section-title, [data-yuku-label="true"]) {
   font-size: max(12px, 1em);
 }
+
+
+/* Visitor-facing handwritten brand slogan beside the YUKU wordmark. */
+.yuku-brand-slogan {
+  display: inline-block;
+  color: #661EC8;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(12px, 1.25vw, 17px);
+  font-weight: 600;
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+  position: relative;
+  padding-bottom: 3px;
+}
+.yuku-brand-slogan::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1px;
+  border-radius: 999px;
+  background: rgba(102, 30, 200, .42);
+}
+@media (max-width: 380px) {
+  .yuku-brand-slogan { font-size: 11px; letter-spacing: -0.04em; }
+}

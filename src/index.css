@@ -790,14 +790,14 @@ body {
 /* Native app logo sizing: compact on phones, slightly larger on tablets. */
 .native-app .yuku-native-home-brand img {
   width: auto !important;
-  height: clamp(38px, 10vw, 44px) !important;
-  max-height: 44px !important;
+  height: clamp(50px, 13vw, 56px) !important;
+  max-height: 56px !important;
   object-fit: contain;
 }
 @media (min-width: 768px) {
   .native-app .yuku-native-home-brand img {
-    height: 42px !important;
-    max-height: 42px !important;
+    height: 56px !important;
+    max-height: 56px !important;
   }
 }
 /* Keep a reliable status-bar clearance even when the WebView reports zero inset. */
@@ -837,7 +837,7 @@ body {
 /* The shared main boundary now owns the status-bar clearance. */
 .native-app .yuku-native-home-brand {
   padding-top: 6px !important;
-  min-height: 54px !important;
+  min-height: 68px !important;
 }
 .native-app .yuku-app-explore {
   padding-top: 8px !important;

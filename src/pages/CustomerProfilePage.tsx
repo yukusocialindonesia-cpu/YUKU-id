@@ -376,7 +376,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E5D9F5] bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEE5FF]/70 p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div className="rounded-2xl border border-[#E5D9F5] bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEE5FF]/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6C1DC9] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
                   <KeyRound className="h-4 w-4" />
@@ -386,7 +386,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                   <p className="text-xs text-slate-500 mt-0.5">Perbarui kata sandi untuk menjaga akun tetap aman.</p>
                 </div>
               </div>
-              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6C1DC9] hover:text-white">
+              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6C1DC9] hover:text-white">
                 Ganti Sandi
                 <ChevronRight className="h-4 w-4" />
               </button>

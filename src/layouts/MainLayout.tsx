@@ -41,7 +41,10 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     || Capacitor.getPlatform() === 'android'
     || Capacitor.getPlatform() === 'ios'
     || (typeof document !== 'undefined' && document.documentElement.classList.contains('native-app'));
-  const showBottomNav = !HIDE_BOTTOM_NAV.includes(currentPath);
+  const showBottomNav = !HIDE_BOTTOM_NAV.some((route) => {
+    if (route.endsWith('/:id')) return currentPath.startsWith(route.slice(0, -4));
+    return currentPath === route;
+  });
   const { user, role, accessSnapshot } = useAuth();
   const mobileProfileRoute: AppRoute = role === 'admin' ? '/admin' : accessSnapshot?.capabilities.customer.available ? '/profil-saya' : role === 'talent' ? '/dashboard-talent' : '/login';
 

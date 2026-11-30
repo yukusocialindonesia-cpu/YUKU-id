@@ -11,6 +11,7 @@ export interface ActivityCategory {
   iconName: string;
   examples: string[];
   isOnlineAvailable: boolean;
+  isOfflineAvailable: boolean;
 }
 
 export type GenderType = 'Pria' | 'Wanita' | 'Semua';
@@ -40,7 +41,9 @@ export interface TalentProfile {
   activities: ActivityCategoryId[];
   serviceOffers?: TalentServiceOffer[];
   hourlyRate?: number;
+  /** Legacy online field; mirrors hourlyRate for compatibility. */
   onlineChatRate?: number;
+  minimumBookingHours?: number;
   languages?: string[];
   interests?: string[];
   serviceMode?: 'Offline & Online' | 'Offline Only' | 'Online Only' | string;

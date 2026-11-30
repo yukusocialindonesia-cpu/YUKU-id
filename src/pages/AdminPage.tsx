@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   ShieldCheck,
+  Tag,
   CheckCircle2,
   XCircle,
   Clock,
@@ -46,6 +47,7 @@ import { HeroSlidesAdminPanel } from '../components/admin/HeroSlidesAdminPanel';
 import { AffiliateAdminPanel } from '../components/admin/AffiliateAdminPanel';
 import { AdminManagementPanel } from '../components/admin/AdminManagementPanel';
 import { AccountManagementPanel } from '../components/admin/AccountManagementPanel';
+import { ActivityCategoryAdminPanel } from '../components/admin/ActivityCategoryAdminPanel';
 import { CommunityModerationPanel } from '../components/admin/CommunityModerationPanel';
 import { TalentMediaModerationPanel } from '../components/admin/TalentMediaModerationPanel';
 
@@ -124,7 +126,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'community_moderation' | 'media_moderation';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation';
 
 interface AdminBookingItem {
   id: string;
@@ -157,7 +159,7 @@ const getBookingStatusMeta = (status: string): { label: string; className: strin
     case 'disputed_hold':
       return { label: 'Ditahan · Sengketa', className: 'bg-rose-100 text-rose-800' };
     case 'cancelled_by_customer':
-      return { label: 'Dibatalkan Customer', className: 'bg-slate-100 text-slate-600' };
+      return { label: 'Dibatalkan Member', className: 'bg-slate-100 text-slate-600' };
     case 'cancelled_by_talent':
       return { label: 'Dibatalkan Talent', className: 'bg-slate-100 text-slate-600' };
     case 'refunded':
@@ -263,7 +265,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'hero', 'promos', 'branding', 'admin_management', 'account_management');
+    if (isSuperAdmin) tabs.push('overview', 'hero', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories');
     return tabs;
   }, [adminAccess]);
 
@@ -439,7 +441,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         const bookingCodeMap = new Map((refundBookingLabels || []).map((b: any) => [b.id, b.booking_code]));
         setRefunds((refundRows || []).map((r) => ({
           ...r,
-          customer_name: refundCustomerMap.get(r.customer_id) || 'Customer YUKU',
+          customer_name: refundCustomerMap.get(r.customer_id) || 'Member YUKU',
           booking_code: bookingCodeMap.get(r.booking_id) || r.booking_id,
         })) as AdminRefundItem[]);
 
@@ -460,7 +462,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         const caseBookingMap = new Map((caseBookingLabels || []).map((b: any) => [b.id, b.booking_code]));
         setCustomerCancellationCases((cancellationCaseRows || []).map((c) => ({
           ...c,
-          customer_name: caseCustomerMap.get(c.customer_id) || 'Customer YUKU',
+          customer_name: caseCustomerMap.get(c.customer_id) || 'Member YUKU',
           booking_code: caseBookingMap.get(c.booking_id) || c.booking_id,
         })) as CustomerCancellationCaseItem[]);
       } else {
@@ -485,7 +487,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           const talMap = new Map((talProfiles || []).map((t) => [t.id, t.display_name]));
           enrichedBookings = (bookingRows || []).map((b) => ({
             ...b,
-            customer_name: custMap.get(b.customer_id) || 'Customer',
+            customer_name: custMap.get(b.customer_id) || 'Member',
             talent_name: talMap.get(b.talent_id) || 'Talent',
           }));
         } else {
@@ -498,7 +500,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setBookings([]);
       }
 
-      // SUPPORT: KTP Customer and incident reports. KTP query is already role-scoped by RLS.
+      // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
       if (canSupport) {
         const { data: allIdentityRows, error: identityFetchError } = await supabase
           .from('user_identities')
@@ -681,7 +683,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       if (!adminNotes.trim()) return;
       providerRefundId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';
       if (!providerRefundId.trim()) return;
-      if (!window.confirm(`Konfirmasi: ${amountLabel} sudah benar-benar dikembalikan kepada Customer. Catat keputusan ini?`)) return;
+      if (!window.confirm(`Konfirmasi: ${amountLabel} sudah benar-benar dikembalikan kepada Member. Catat keputusan ini?`)) return;
     } else if (decision === 'compensate_talent') {
       adminNotes = window.prompt(`Catatan kompensasi Talent sebesar ${amountLabel}. Seluruh nominal kotor dialokasikan kepada Talent tanpa komisi YUKU. Catatan wajib:`, '') || '';
       if (!adminNotes.trim() || !window.confirm(`Setujui kompensasi Talent sebesar ${amountLabel}? Dana akan menjadi saldo tersedia untuk payout, bukan transfer bank otomatis.`)) return;
@@ -710,7 +712,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       });
       if (error) throw new Error(error.message);
       const labels = {
-        refund_customer: 'Refund Customer berhasil dicatat. Pastikan referensi provider tersimpan.',
+        refund_customer: 'Refund Member berhasil dicatat. Pastikan referensi provider tersimpan.',
         compensate_talent: 'Kompensasi 100% dana tertahan telah dialokasikan ke saldo Talent tanpa komisi YUKU.',
         extend_hold: 'Masa penahanan dana berhasil diperpanjang; kasus tetap menunggu keputusan Admin.',
       };
@@ -728,7 +730,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (!reference || !reference.trim()) return;
     const providerRefundId = reference.trim();
 
-    const confirmed = window.confirm('Pastikan refund sudah benar-benar dikirim ke Customer di luar aplikasi. Lanjutkan pencatatan?');
+    const confirmed = window.confirm('Pastikan refund sudah benar-benar dikirim ke Member di luar aplikasi. Lanjutkan pencatatan?');
     if (!confirmed) return;
 
     setIsSubmittingAction(true);
@@ -886,8 +888,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       setSuccessMessage(
         decision === 'verified'
-          ? `e-KTP customer "${item.full_legal_name}" berhasil diverifikasi (18+). Customer kini dapat membuat booking.`
-          : `Pengajuan e-KTP customer "${item.full_legal_name}" telah ditolak.`
+          ? `e-KTP Member "${item.full_legal_name}" berhasil diverifikasi (18+). Member kini dapat membuat booking.`
+          : `Pengajuan e-KTP Member "${item.full_legal_name}" telah ditolak.`
       );
       await loadAdminData();
     } catch (err: any) {
@@ -1319,7 +1321,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           >
             <FileCheck className="w-3.5 h-3.5" />
             <span>
-              KTP Customer ({customerKtps.filter((c) => c.ktp_verification_status === 'pending_review').length})
+              KTP Member ({customerKtps.filter((c) => c.ktp_verification_status === 'pending_review').length})
             </span>
           </button>
           )}
@@ -1454,6 +1456,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           )}
           {isSuperAdmin && (
           <button
+            onClick={() => setActiveTab('activity_categories')}
+            className={`h-[76px] w-full min-w-0 max-w-[88px] rounded-2xl border-0 bg-transparent px-1 py-1 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-7 [&>svg]:w-7 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+              activeTab === 'activity_categories' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <Tag className={`w-3.5 h-3.5 ${activeTab === 'activity_categories' ? 'text-white' : 'text-purple-600'}`} />
+            <span>Kategori Aktivitas</span>
+          </button>
+          )}
+          {isSuperAdmin && (
+          <button
             onClick={() => setActiveTab('branding')}
             className={`h-[76px] w-full min-w-0 max-w-[88px] rounded-2xl border-0 bg-transparent px-1 py-1 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-7 [&>svg]:w-7 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'branding' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
@@ -1483,7 +1496,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   {({
                     talents: 'Kurasi Talent',
                     service_reviews: 'Pengajuan Talent',
-                    customer_ktp: 'Verifikasi KTP Customer',
+                    customer_ktp: 'Verifikasi KTP Member',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',
                     bookings: 'Audit Booking & Escrow',
@@ -1496,6 +1509,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     affiliate: 'Affiliate',
                     admin_management: 'Pengaturan Admin',
                     account_management: 'Manajemen Akun',
+                    activity_categories: 'Kategori Teman Aktivitas',
                     community_moderation: 'Moderasi Komunitas',
                     media_moderation: 'Moderasi Galeri Talent',
                     overview: 'Dashboard',
@@ -1539,6 +1553,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'affiliate' && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
         {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel />}
+        {activeTab === 'activity_categories' && isSuperAdmin && <ActivityCategoryAdminPanel />}
 
         {/* Overview: ringkasan hanya untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
@@ -1955,12 +1970,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <article key={c.id} className="rounded-xl border border-amber-200 p-3 space-y-3">
                       <div><p className="font-mono text-xs font-bold text-purple-900">{c.booking_code}</p><p className="text-sm font-semibold text-slate-900">{c.customer_name}</p><p className="text-[11px] text-slate-500">{c.policy_code === '6_to_24h' ? 'Pembatalan 6–24 jam' : 'Pembatalan kurang dari 6 jam'}</p></div>
                       <div className="bg-amber-50 rounded-lg p-2.5 space-y-2 text-xs">
-                        <div className="flex justify-between gap-2"><span>Refund Customer</span><strong>{formatRupiah(Number(c.automatic_refund_amount))}</strong></div>
+                        <div className="flex justify-between gap-2"><span>Refund Member</span><strong>{formatRupiah(Number(c.automatic_refund_amount))}</strong></div>
                         <div className="flex justify-between gap-2"><span>Ditahan untuk Admin</span><strong className="text-amber-800">{formatRupiah(Number(c.retained_pending_admin_amount))}</strong></div>
                         <div className="text-[10px] text-slate-600">Batas penahanan: {c.admin_hold_until ? new Date(c.admin_hold_until).toLocaleString('id-ID') : 'Belum diperpanjang'}</div>
                       </div>
                       <div className="grid grid-cols-1 gap-2">
-                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="min-h-11 py-2.5 rounded-lg bg-purple-700 text-white text-xs font-bold disabled:opacity-50">Refund Customer</button>
+                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="min-h-11 py-2.5 rounded-lg bg-purple-700 text-white text-xs font-bold disabled:opacity-50">Refund Member</button>
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'compensate_talent')} className="min-h-11 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Kompensasi Talent</button>
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="min-h-11 py-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold disabled:opacity-50">Perpanjang Tahan</button>
                       </div>
@@ -1969,7 +1984,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </div>
                 <div className="hidden sm:block overflow-x-auto">
                   <table className="w-full text-left text-xs min-w-[700px]">
-                    <thead className="bg-amber-50 text-slate-500"><tr><th className="p-3">Booking</th><th className="p-3">Customer</th><th className="p-3">Aturan</th><th className="p-3">Refund Customer</th><th className="p-3">Ditahan untuk Admin</th><th className="p-3">Batas Penahanan</th><th className="p-3">Keputusan Admin</th></tr></thead>
+                    <thead className="bg-amber-50 text-slate-500"><tr><th className="p-3">Booking</th><th className="p-3">Member</th><th className="p-3">Aturan</th><th className="p-3">Refund Member</th><th className="p-3">Ditahan untuk Admin</th><th className="p-3">Batas Penahanan</th><th className="p-3">Keputusan Admin</th></tr></thead>
                     <tbody className="divide-y divide-slate-100">
                       {customerCancellationCases.filter((c) => c.status === 'pending_admin_review').map((c) => (
                         <tr key={c.id}>
@@ -1981,7 +1996,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           <td className="p-3 text-slate-600">{c.admin_hold_until ? new Date(c.admin_hold_until).toLocaleString('id-ID') : 'Belum diperpanjang'}</td>
                           <td className="p-3">
                             <div className="flex flex-wrap gap-2">
-                              <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white font-semibold disabled:opacity-50">Refund Customer</button>
+                              <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white font-semibold disabled:opacity-50">Refund Member</button>
                               <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'compensate_talent')} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold disabled:opacity-50">Kompensasi Talent</button>
                               <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-semibold disabled:opacity-50">Perpanjang Tahan</button>
                             </div>
@@ -2017,7 +2032,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
                     <tr>
                       <th className="p-3">Booking</th>
-                      <th className="p-3">Customer</th>
+                      <th className="p-3">Member</th>
                       <th className="p-3">Nominal Refund</th>
                       <th className="p-3">Alasan</th>
                       <th className="p-3">Status</th>
@@ -2082,7 +2097,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="rounded-lg bg-slate-50 p-2 min-w-0">
-                        <p className="text-[10px] text-slate-500">Customer</p>
+                        <p className="text-[10px] text-slate-500">Member</p>
                         <p className="font-semibold text-slate-800 break-words">{b.customer_name}</p>
                       </div>
                       <div className="rounded-lg bg-slate-50 p-2 min-w-0">
@@ -2114,7 +2129,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                     <tr>
                       <th className="p-3.5">Kode Booking</th>
-                      <th className="p-3.5">Customer</th>
+                      <th className="p-3.5">Member</th>
                       <th className="p-3.5">Talent</th>
                       <th className="p-3.5">Lokasi Publik</th>
 {isSuperAdmin && (
@@ -2162,9 +2177,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             {customerKtps.length === 0 ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2 p-6">
                 <FileCheck className="w-8 h-8 text-slate-300 mx-auto" />
-                <h4 className="text-sm font-bold text-slate-800">Belum Ada Pengajuan KTP Customer</h4>
+                <h4 className="text-sm font-bold text-slate-800">Belum Ada Pengajuan KTP Member</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Pengajuan verifikasi e-KTP dari akun Customer akan tampil di sini untuk ditinjau.
+                  Pengajuan verifikasi e-KTP dari akun Member akan tampil di sini untuk ditinjau.
                 </p>
               </div>
             ) : (
@@ -2725,7 +2740,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </button>
                 {!selectedKtpItem.selfie_storage_path && (
                   <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    Foto selfie wajib untuk semua akun Customer dan Talent. Pengajuan belum dapat disetujui sebelum selfie tersedia.
+                    Foto selfie wajib untuk semua akun Member dan Talent. Pengajuan belum dapat disetujui sebelum selfie tersedia.
                   </p>
                 )}
                 {selectedKtpItem.selfie_storage_path && (

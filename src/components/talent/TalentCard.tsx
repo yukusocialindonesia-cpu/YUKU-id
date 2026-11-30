@@ -12,6 +12,7 @@ interface TalentCardProps {
   priceMode?: 'online' | 'offline' | 'all';
   showPrice?: boolean;
   compact?: boolean;
+  activityLabels?: string[];
 }
 
 // Foto stok bawaan lama dianggap "belum ada foto", supaya kartu tidak terlihat kembar.
@@ -37,16 +38,14 @@ function initialsOf(name: string): string {
   return letters.toUpperCase();
 }
 
-export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false }) => {
+export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [] }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const hasVoice = mediaTypes.includes('voice');
   const hasVideo = mediaTypes.includes('video');
   const hasPhoto = mediaTypes.includes('photo');
-  const isOnlineOnly = talent.serviceMode === 'Online Only';
-  const showOnlineRate = priceMode === 'online' || (priceMode === 'all' && isOnlineOnly);
-  const displayedRate = showOnlineRate ? talent.onlineChatRate : talent.hourlyRate;
-  const displayedRateLabel = showOnlineRate ? ' / jam online' : ' / jam offline';
+  const displayedRate = talent.hourlyRate;
+  const displayedRateLabel = ' / jam';
 
   const hasRealPhoto =
     Boolean(talent.avatarUrl) &&
@@ -98,15 +97,36 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               BARU
             </span>
           )}
-          {(talent.serviceMode || availableToday) && (
-            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              {availableToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" />}
+          {talent.serviceMode && (
+            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
               <span className="truncate">
-                {availableToday && talent.serviceMode ? `SIAP · ${talent.serviceMode}` : availableToday ? 'SIAP' : talent.serviceMode}
+                {priceMode === 'online'
+                  ? 'Online'
+                  : priceMode === 'offline'
+                    ? 'Offline'
+                    : talent.serviceMode === 'Offline & Online'
+                      ? 'Online & Offline'
+                      : talent.serviceMode === 'Hanya Online'
+                        ? 'Online'
+                        : talent.serviceMode === 'Hanya Offline'
+                          ? 'Offline'
+                          : talent.serviceMode}
               </span>
             </span>
           )}
           <div className="absolute inset-x-2 bottom-2.5 text-white">
+            {activityLabels.length > 0 && (
+              <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
+                {activityLabels.slice(0, 2).map((label) => (
+                  <span key={label} className="max-w-[62%] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                    {label}
+                  </span>
+                ))}
+                {activityLabels.length > 2 && (
+                  <span className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 2}</span>
+                )}
+              </div>
+            )}
             <div className="flex items-center gap-1 min-w-0">
               <h3 className="min-w-0 truncate text-[14px] font-extrabold leading-tight drop-shadow">
                 {talent.name}{talent.age ? `, ${talent.age}` : ''}
@@ -193,7 +213,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           </span>
           {talent.serviceMode && (
             <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {priceMode === 'online' ? 'Jasa Online' : priceMode === 'offline' ? 'Jasa Offline' : talent.serviceMode}
+              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline' : talent.serviceMode}
             </span>
           )}
         </div>

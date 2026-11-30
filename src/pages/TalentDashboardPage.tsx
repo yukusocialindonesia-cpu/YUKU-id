@@ -231,7 +231,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [newServiceCategoryId, setNewServiceCategoryId] = useState('');
   const [newServiceTitle, setNewServiceTitle] = useState('');
   const [newServiceDescription, setNewServiceDescription] = useState('');
-  const [newServiceRate, setNewServiceRate] = useState('');
   const [requestedDisplayName, setRequestedDisplayName] = useState('');
   const [identityChangeRequests, setIdentityChangeRequests] = useState<any[]>([]);
   const [referrals, setReferrals] = useState<ReferralNetworkItem[]>([]);
@@ -313,7 +312,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Edit Profile Form State
   const [profileForm, setProfileForm] = useState({
     hourlyRate: '150000',
-    onlineChatRate: '75000',
+    minimumBookingHours: '1',
     headline: '',
     bio: '',
     city: 'Jakarta',
@@ -362,7 +361,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         setProfile(profData as TalentProfileData);
         setProfileForm({
           hourlyRate: String(profData.hourly_rate || 150000),
-          onlineChatRate: String(profData.online_chat_rate || 75000),
+          minimumBookingHours: String(profData.minimum_booking_hours ?? 1),
           headline: profData.headline || '',
           bio: profData.bio || '',
           city: profData.city || 'Jakarta',
@@ -475,7 +474,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           const rep = reportMap.get(b.id) ?? null;
           return {
             ...b,
-            customer_name: customerMap.get(b.customer_id) || 'Customer YUKU',
+            customer_name: customerMap.get(b.customer_id) || 'Member YUKU',
             activity_title: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Pendamping Aktivitas',
             report: rep
               ? {
@@ -557,7 +556,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       const [{ data: serviceRows, error: serviceError }, { data: categoryRows }, { data: nameRequests }] = await Promise.all([
         supabase.from('talent_services').select('id,talent_id,activity_category_id,custom_title,custom_description,custom_rate_override,approval_status,is_active,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }),
-        supabase.from('activity_categories').select('id,title,is_active').eq('is_active', true).order('title'),
+        supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
       ]);
       if (serviceError) console.warn('Gagal membaca layanan Talent:', serviceError.message);
@@ -819,8 +818,20 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   // Action: Start Booking Session (confirmed_by_talent -> in_progress)
-  const handleStartBooking = async (bookingId: string) => {
+  const handleStartBooking = async (booking: TalentBookingItem) => {
     if (!currentUser) return;
+    const now = Date.now();
+    const startAt = new Date(booking.start_time).getTime();
+    const endAt = new Date(booking.end_time).getTime();
+    if (now < startAt - 15 * 60 * 1000) {
+      setErrorMessage('Sesi baru bisa dimulai maksimal 15 menit sebelum jadwal.');
+      return;
+    }
+    if (now >= endAt) {
+      setErrorMessage('Waktu booking sudah berakhir. Sesi tidak dapat dimulai.');
+      return;
+    }
+    const bookingId = booking.id;
     setIsSubmittingAction(true);
     setErrorMessage(null);
     setSuccessMessage(null);
@@ -876,7 +887,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       setSuccessMessage(
         completionResult.completed
           ? `Sesi selesai setelah dikonfirmasi kedua pihak. Penghasilan ${formatRupiah(booking.talent_gross_share)} akan tersedia sesuai proses pelepasan escrow jika tidak ada sengketa.`
-          : 'Konfirmasi penyelesaian Anda tercatat. Saldo akan diproses setelah Customer juga mengonfirmasi sesi.'
+          : 'Konfirmasi penyelesaian Anda tercatat. Saldo akan diproses setelah Member juga mengonfirmasi sesi.'
       );
       await loadDashboardData(currentUser.id);
     } catch (err: any) {
@@ -975,31 +986,27 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser || !newServiceCategoryId) return;
     if (newServiceTitle.trim().length < 3 || newServiceTitle.trim().length > 80) { setErrorMessage('Nama layanan harus 3–80 karakter.'); return; }
     if (newServiceDescription.trim().length < 10 || newServiceDescription.trim().length > 500) { setErrorMessage('Deskripsi layanan harus 10–500 karakter.'); return; }
-    const rate = newServiceRate.trim() ? Number(newServiceRate) : null;
-    if (rate !== null && (!Number.isFinite(rate) || rate < 50000)) {
-      setErrorMessage('Tarif khusus minimal Rp50.000.'); return;
-    }
     setIsSubmittingAction(true); setErrorMessage(null);
     try {
       const { error } = await supabase.rpc('request_talent_service_custom', {
         p_activity_category_id: newServiceCategoryId,
         p_custom_title: newServiceTitle.trim(),
         p_custom_description: newServiceDescription.trim(),
-        p_custom_rate_override: rate,
+        p_custom_rate_override: null,
       });
       if (error) throw error;
       setSuccessMessage('Pengajuan layanan terkirim dan menunggu persetujuan Admin.');
-      setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription(''); setNewServiceRate('');
+      setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription('');
       await loadDashboardData(currentUser.id);
     } catch (err: any) { setErrorMessage(err?.message || 'Gagal mengajukan layanan.'); }
     finally { setIsSubmittingAction(false); }
   };
 
-  const handleUpdateTalentService = async (serviceId: string, active: boolean | null, rate: number | null = null) => {
+  const handleUpdateTalentService = async (serviceId: string, active: boolean | null) => {
     setIsSubmittingAction(true); setErrorMessage(null);
     try {
       const { error } = await supabase.rpc('update_own_talent_service', {
-        p_service_id: serviceId, p_is_active: active, p_custom_rate_override: rate,
+        p_service_id: serviceId, p_is_active: active, p_custom_rate_override: null,
       });
       if (error) throw error;
       setSuccessMessage('Pengaturan layanan berhasil disimpan.');
@@ -1080,10 +1087,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser) return;
 
     const rateNum = parseInt(profileForm.hourlyRate, 10);
-    const onlineNum = profileForm.onlineChatRate ? parseInt(profileForm.onlineChatRate, 10) : null;
+    const minimumHoursNum = parseInt(profileForm.minimumBookingHours, 10);
 
     if (isNaN(rateNum) || rateNum < 50000) {
       setErrorMessage('Tarif per jam minimal adalah Rp 50.000.');
+      return;
+    }
+    if (!Number.isInteger(minimumHoursNum) || minimumHoursNum < 1 || minimumHoursNum > 23) {
+      setErrorMessage('Minimal durasi pemesanan harus 1–23 jam.');
       return;
     }
 
@@ -1119,7 +1130,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .update({
           ...(newAvatarUrl ? { avatar_url: newAvatarUrl } : {}),
           hourly_rate: rateNum,
-          online_chat_rate: onlineNum,
+          online_chat_rate: rateNum,
+          minimum_booking_hours: minimumHoursNum,
           headline: profileForm.headline.trim(),
           bio: profileForm.bio.trim(),
           city: profileForm.city.trim(),
@@ -1729,13 +1741,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <div>
             <span className="text-xs font-bold text-[#6C1DC9] uppercase tracking-wider block mb-1">
-              Akun Customer Terdeteksi
+              Akun Member Terdeteksi
             </span>
             <h1 className="text-2xl font-black text-slate-900">
               Anda Belum Terdaftar Sebagai Talent
             </h1>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Halo, <strong>{currentUser.email}</strong>. Akun Anda saat ini terdaftar sebagai pengguna umum (Customer). Dapatkan penghasilan dari aktivitas sosial positif dengan mendaftarkan diri sebagai Talent YUKU.
+              Halo, <strong>{currentUser.email}</strong>. Akun Anda saat ini terdaftar sebagai Member. Dapatkan penghasilan dari aktivitas sosial positif dengan mendaftarkan diri sebagai Talent YUKU.
             </p>
           </div>
           <div className="p-4 bg-purple-50 rounded-xl text-left text-xs text-purple-900 border border-purple-100 space-y-1.5">
@@ -1936,7 +1948,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
-              Permintaan reservasi customer menunggu persetujuan Anda.
+              Permintaan reservasi Member menunggu persetujuan Anda.
             </p>
             <button
               onClick={() => {
@@ -2063,7 +2075,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <section className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-6 shadow-sm space-y-4">
             <div>
               <h3 className="text-base font-bold text-slate-900">Lokasi Layanan & GPS</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Customer hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Member hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
               <label className="text-xs font-semibold text-slate-700">
@@ -2103,7 +2115,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 { label: 'Sedang Berlangsung', val: 'in_progress' },
                 { label: 'Selesai', val: 'completed' },
                 { label: 'Dalam Sengketa', val: 'disputed_hold' },
-                { label: 'Dibatalkan Customer', val: 'cancelled_by_customer' },
+                { label: 'Dibatalkan Member', val: 'cancelled_by_customer' },
                 { label: 'Dibatalkan Talent', val: 'cancelled_by_talent' },
                 { label: 'Refund', val: 'refunded' },
                 { label: 'Kedaluwarsa', val: 'expired' },
@@ -2134,7 +2146,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   Tidak Ada Pesanan Pada Kategori Ini
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar customer dapat menemukan Anda di katalog publik.
+                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.
                 </p>
               </div>
             ) : (
@@ -2203,7 +2215,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           ) : b.status === 'cancelled_by_customer' ? (
                             <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg flex items-center gap-1">
                               <XCircle className="w-3.5 h-3.5" />
-                              <span>Dibatalkan Customer</span>
+                              <span>Dibatalkan Member</span>
                             </span>
                           ) : b.status === 'cancelled_by_talent' ? (
                             <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg flex items-center gap-1">
@@ -2227,7 +2239,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       {/* Middle: Details Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
                         <div className="space-y-1">
-                          <span className="text-slate-400 font-semibold block text-[11px]">Customer:</span>
+                          <span className="text-slate-400 font-semibold block text-[11px]">Member:</span>
                           <div className="font-bold text-slate-900 flex items-center gap-1.5">
                             <User className="w-3.5 h-3.5 text-[#6C1DC9]" />
                             <span>{b.customer_name}</span>
@@ -2277,7 +2289,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F6F1FF] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
                               <MessageSquare className="w-3.5 h-3.5 text-[#6C1DC9]" />
-                              <span>Chat Customer</span>
+                              <span>Chat Member</span>
                             </button>
                           )}
 
@@ -2308,47 +2320,59 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         <div className="flex items-center gap-2">
                           {b.status === 'pending_payment' && (
                             <span className="text-xs font-medium text-amber-700">
-                              Menunggu pembayaran customer
+                              Menunggu pembayaran Member
                             </span>
                           )}
 
                           {b.status === 'paid_held_in_escrow' && (
-                            <>
-                              <button
-                                onClick={() => handleCancelBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                              >
-                                Tolak
-                              </button>
-                              <button
-                                onClick={() => handleAcceptBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>Terima & Konfirmasi</span>
-                              </button>
-                            </>
+                            new Date(b.start_time).getTime() > Date.now() ? (
+                              <>
+                                <button
+                                  onClick={() => handleCancelBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                                >
+                                  Tolak
+                                </button>
+                                <button
+                                  onClick={() => handleAcceptBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                >
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  <span>Terima & Konfirmasi</span>
+                                </button>
+                              </>
+                            ) : (
+                              <span className="text-xs font-semibold text-amber-700">Waktu sesi telah dimulai/terlewat. Silakan ajukan laporan insiden ke Admin.</span>
+                            )
                           )}
 
                           {b.status === 'confirmed_by_talent' && (
                             <>
-                              <button
-                                onClick={() => handleCancelBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-3 py-2 text-xs text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
-                              >
-                                Batalkan Jadwal
-                              </button>
-                              <button
-                                onClick={() => handleStartBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
-                              >
-                                <Clock className="w-3.5 h-3.5" />
-                                <span>Mulai Sesi</span>
-                              </button>
+                              {new Date(b.start_time).getTime() > Date.now() && (
+                                <button
+                                  onClick={() => handleCancelBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-3 py-2 text-xs text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
+                                >
+                                  Batalkan Jadwal
+                                </button>
+                              )}
+                              {Date.now() < new Date(b.start_time).getTime() - 15 * 60 * 1000 ? (
+                                <span className="text-xs font-semibold text-slate-500">Tombol mulai tersedia 15 menit sebelum jadwal.</span>
+                              ) : Date.now() < new Date(b.end_time).getTime() ? (
+                                <button
+                                  onClick={() => handleStartBooking(b)}
+                                  disabled={isSubmittingAction}
+                                  className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                >
+                                  <Clock className="w-3.5 h-3.5" />
+                                  <span>Mulai Sesi</span>
+                                </button>
+                              ) : (
+                                <span className="text-xs font-semibold text-amber-700">Waktu sesi telah berakhir. Silakan ajukan laporan insiden ke Admin.</span>
+                              )}
                             </>
                           )}
 
@@ -2363,7 +2387,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             </button>
                           )}
                           {b.status === 'in_progress' && b.talent_completed_at && (
-                            <span className="text-xs font-semibold text-amber-700">Menunggu konfirmasi Customer</span>
+                            <span className="text-xs font-semibold text-amber-700">Menunggu konfirmasi Member</span>
                           )}
                         </div>
                       </div>
@@ -2403,7 +2427,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   Tambah Slot Ketersediaan
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Atur jam operasional rutin mingguan atau tanggal khusus agar Customer memesan di waktu yang Anda inginkan.
+                  Atur hari dan jam yang benar-benar tersedia. Member hanya bisa memesan di dalam jadwal ini.
                 </p>
               </div>
 
@@ -2480,6 +2504,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <input
                       id="avail-start"
                       type="time"
+                      step={900}
                       required
                       value={availabilityForm.startTime}
                       onChange={(e) =>
@@ -2495,6 +2520,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <input
                       id="avail-end"
                       type="time"
+                      step={900}
                       required
                       value={availabilityForm.endTime}
                       onChange={(e) =>
@@ -2543,7 +2569,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     Daftar Jadwal Aktif Anda
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Jadwal ini tampil di halaman profil publik Anda dan memandu Customer saat memilih waktu booking.
+                    Member hanya dapat memesan pada jam yang Anda tandai tersedia. Tanggal khusus akan mengesampingkan jadwal mingguan.
                   </p>
                 </div>
               </div>
@@ -2553,7 +2579,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <Clock className="w-8 h-8 text-slate-300 mx-auto" />
                   <p className="text-sm font-bold text-slate-700">Belum Ada Jadwal Terdaftar</p>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Saat ini profil Anda menggunakan mode fleksibel. Tambahkan slot jam rutin atau tanggal khusus di formulir sebelah kiri.
+                    Booking belum dibuka karena jadwal belum diatur. Tambahkan jadwal rutin mingguan atau tanggal khusus agar Member dapat memesan.
                   </p>
                 </div>
               ) : (
@@ -2626,7 +2652,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-slate-900">Kelola layanan kamu</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Pilih layanan yang ingin kamu tawarkan. Layanan baru akan diperiksa Admin sebelum bisa dilihat dan dipesan Customer.
+                    Pilih layanan yang ingin kamu tawarkan. Layanan baru akan diperiksa Admin sebelum bisa dilihat dan dipesan Member.
                   </p>
                 </div>
               </div>
@@ -2667,11 +2693,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                 >
                   <option value="">Pilih kategori layanan</option>
-                  {serviceCategories.filter((c) => !talentServices.some((t) => t.activity_category_id === c.id && ['pending','approved'].includes(t.approval_status))).map((c) => (
+                  {serviceCategories.filter((c) => {
+                    if (c.is_active === false) return false;
+                    if (profileForm.serviceMode === 'Online Only') return c.is_online_available === true;
+                    if (profileForm.serviceMode === 'Offline Only') return c.is_offline_available === true;
+                    return c.is_online_available === true || c.is_offline_available === true;
+                  }).map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-slate-500">Kategori yang sedang diajukan atau sudah disetujui tidak akan muncul lagi.</p>
+                <p className="text-[11px] text-slate-500">Kamu boleh menyediakan layanan di beberapa kategori. Profilmu akan muncul pada kategori yang memiliki minimal satu layanan aktif dan disetujui Admin. Kamu juga boleh membuat beberapa layanan dalam kategori yang sama.</p>
               </div>
 
               <div className="space-y-1.5">
@@ -2687,21 +2718,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="talent-service-rate" className="block text-xs font-semibold text-slate-700">Tarif khusus <span className="font-normal text-slate-400">(opsional)</span></label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">Rp</span>
-                  <input
-                    id="talent-service-rate"
-                    type="number"
-                    min="50000"
-                    step="5000"
-                    value={newServiceRate}
-                    onChange={(e) => setNewServiceRate(e.target.value)}
-                    placeholder="Contoh: 150000"
-                    className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
-                  />
-                </div>
-                <p className="text-[11px] text-slate-500">Kosongkan jika ingin mengikuti tarif pada profil. Tarif khusus minimal Rp50.000.</p>
+                <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs text-purple-800">Semua layanan menggunakan satu tarif per jam yang kamu atur di profil. Biaya transportasi, tiket, dan makanan dibayar terpisah oleh Member.</p>
               </div>
 
               <button
@@ -2746,7 +2763,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
                         {service.custom_title && <p className="mt-1 text-[11px] font-medium text-[#6C1DC9]">{category?.title || service.activity_category_id}</p>}
                         {service.custom_description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{service.custom_description}</p>}
-                        <p className="mt-1.5 text-xs text-slate-500">Tarif: <span className="font-semibold text-slate-700">{service.custom_rate_override ? formatRupiah(service.custom_rate_override) : 'Mengikuti tarif profil'}</span></p>
                       </div>
                       <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold leading-tight ${statusClass}`}>{statusLabel}</span>
                     </div>
@@ -2756,7 +2772,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       </div>
                     )}
                     {service.approval_status === 'approved' && (
-                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+                      <div className="mt-4 border-t border-slate-100 pt-3">
                         <button
                           type="button"
                           disabled={isSubmittingAction}
@@ -2764,17 +2780,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           className={`min-h-11 rounded-xl px-3 py-2 text-xs font-bold transition disabled:opacity-50 ${service.is_active ? 'bg-amber-50 text-amber-800 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
                         >
                           {service.is_active ? 'Nonaktifkan' : 'Aktifkan'}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isSubmittingAction}
-                          onClick={() => {
-                            const val = window.prompt('Masukkan tarif khusus baru (minimal 50000). Kosongkan untuk tidak mengubah tarif.', service.custom_rate_override ? String(service.custom_rate_override) : '');
-                            if (val !== null && val.trim()) handleUpdateTalentService(service.id, null, Number(val));
-                          }}
-                          className="min-h-11 rounded-xl bg-purple-50 px-3 py-2 text-xs font-bold text-[#53169D] transition hover:bg-[#F6F1FF] disabled:opacity-50"
-                        >
-                          Ubah tarif
                         </button>
                       </div>
                     )}
@@ -2833,7 +2838,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       Tambah Foto, Video &amp; Voice Intro
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Tampilkan kepribadian, hobi, dan sapaan suara Anda agar profil lebih menarik saat dilihat Customer.
+                      Tampilkan kepribadian, hobi, dan sapaan suara Anda agar profil lebih menarik saat dilihat Member.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 sm:flex-nowrap">
@@ -3035,7 +3040,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </div>
                 {voiceItems.length === 0 ? (
                   <p className="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
-                    Belum ada Voice Intro. Rekaman suara singkat membantu Customer mengenal karakter ramah Anda sebelum booking.
+                    Belum ada Voice Intro. Rekaman suara singkat membantu Member mengenal karakter ramah Anda sebelum booking.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3159,7 +3164,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </h4>
                 {videoItems.length === 0 ? (
                   <p className="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
-                    Belum ada video perkenalan. Video singkat membantu membangun kepercayaan Customer sebelum melakukan booking.
+                    Belum ada video perkenalan. Video singkat membantu membangun kepercayaan Member sebelum melakukan booking.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3612,13 +3617,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <strong>Hanya di Area Publik Terbuka:</strong> Pertemuan tatap muka wajib dilakukan di kafe, restoran, pusat perbelanjaan (mall), atau tempat terbuka umum yang ramai.
                 </li>
                 <li>
-                  <strong>Larangan Keras Tempat Tertutup:</strong> Tolak dan batalkan sesi jika customer meminta bertemu di kamar hotel, apartemen tertutup, atau tempat tinggal pribadi.
+                  <strong>Larangan Keras Tempat Tertutup:</strong> Tolak dan batalkan sesi jika Member meminta bertemu di kamar hotel, apartemen tertutup, atau tempat tinggal pribadi.
                 </li>
                 <li>
                   <strong>Bukan Layanan Kencan:</strong> YUKU secara tegas melarang segala bentuk permintaan bernuansa seksual atau sentuhan fisik tidak sopan.
                 </li>
                 <li>
-                  <strong>Hak Membatalkan Sesi:</strong> Anda memegang kendali penuh. Anda berhak meninggalkan lokasi dan membatalkan pesanan secara sepihak jika customer melanggar etika.
+                  <strong>Hak Membatalkan Sesi:</strong> Anda memegang kendali penuh. Anda berhak meninggalkan lokasi dan membatalkan pesanan secara sepihak jika Member melanggar etika.
                 </li>
               </ul>
             </div>
@@ -3629,7 +3634,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <span>BANTUAN DARURAT & RESPONS CEPAT</span>
               </div>
               <p className="text-xs text-purple-200/90 leading-relaxed">
-                Jika Anda merasa tidak aman, terancam, atau mengalami kendala saat mendampingi customer di lapangan, gunakan jalur komunikasi resmi:
+                Jika Anda merasa tidak aman, terancam, atau mengalami kendala saat mendampingi Member di lapangan, gunakan jalur komunikasi resmi:
               </p>
               <div className="p-3 bg-purple-900/60 rounded-xl border border-purple-800 text-xs space-y-1">
                 <div className="font-bold text-amber-300">Tim Dukungan YUKU (24/7):</div>
@@ -3777,7 +3782,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                Tarif Pertemuan Tatap Muka (Rp/Jam) *
+                Tarif per jam (berlaku untuk semua kategori) *
               </label>
               <input
                 type="number"
@@ -3791,17 +3796,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
-                Tarif Online Chat (Rp/Jam Opsional)
-              </label>
-              <input
-                type="number"
-                step="5000"
-                placeholder="75000"
-                value={profileForm.onlineChatRate}
-                onChange={(e) => setProfileForm({ ...profileForm, onlineChatRate: e.target.value })}
+              <label className="block font-bold text-slate-700 mb-1">Minimal durasi pemesanan *</label>
+              <select
+                required
+                value={profileForm.minimumBookingHours}
+                onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-              />
+              >
+                {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
+              </select>
+              <p className="mt-1 text-[10px] text-slate-500">Member wajib memesan minimal sesuai pilihan ini.</p>
             </div>
           </div>
 
@@ -3831,8 +3835,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
               >
                 <option value="Offline & Online">Offline (Publik) & Online Chat</option>
-                <option value="Hanya Offline">Hanya Tatap Muka di Tempat Publik</option>
-                <option value="Hanya Online">Hanya Teman Online (Chat/Video)</option>
+                <option value="Offline Only">Hanya Tatap Muka di Tempat Publik</option>
+                <option value="Online Only">Hanya Teman Online (Chat/Video)</option>
               </select>
             </div>
           </div>
@@ -3894,7 +3898,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       <Modal
         isOpen={Boolean(reportTarget)}
         onClose={closeReportModal}
-        title="Laporkan Insiden Keamanan Customer"
+        title="Laporkan Insiden Keamanan Member"
       >
         {reportTarget && (
           <form onSubmit={handleSubmitReport} className="space-y-4 text-xs">
@@ -3902,11 +3906,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono font-bold text-rose-900">{reportTarget.booking_code}</span>
                 <span className="text-[11px] font-semibold text-rose-700">
-                  Customer: {reportTarget.customer_name}
+                  Member: {reportTarget.customer_name}
                 </span>
               </div>
               <p className="text-[11px] text-rose-800 leading-relaxed">
-                Keselamatan Talent adalah prioritas utama YUKU. Segera laporkan jika Customer melanggar batas etika atau meminta pertemuan di ruang tertutup.
+                Keselamatan Talent adalah prioritas utama YUKU. Segera laporkan jika Member melanggar batas etika atau meminta pertemuan di ruang tertutup.
               </p>
             </div>
 
@@ -3986,7 +3990,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
       </Modal>
 
-      {/* Real-Time Chat Modal with Customer */}
+      {/* Real-Time Chat Modal with Member */}
       {currentUser && (
         <BookingChatModal
           isOpen={Boolean(chatTargetBooking)}
@@ -4005,8 +4009,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               : null
           }
           currentUserId={currentUser.id}
-          partnerName={chatTargetBooking?.customer_name || 'Customer YUKU'}
-          partnerRoleLabel="Customer"
+          partnerName={chatTargetBooking?.customer_name || 'Member YUKU'}
+          partnerRoleLabel="Member"
         />
       )}
     </div>

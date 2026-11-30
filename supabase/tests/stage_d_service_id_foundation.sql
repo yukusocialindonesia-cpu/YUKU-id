@@ -64,12 +64,48 @@ BEGIN
     RAISE EXCEPTION 'Service identity trigger must run before financial snapshot trigger';
   END IF;
 
-  IF NOT EXISTS (
+  IF EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.talent_services'::regclass
       AND conname = 'uq_talent_activity'
   ) THEN
-    RAISE EXCEPTION 'Do not enable multi-offer-per-category before end-to-end exact ID rollout';
+    RAISE EXCEPTION 'Multi-offer-per-category rollout expects the legacy one-service-per-category constraint to be removed';
+  END IF;
+
+  IF position('v_matching_service_count > 1' IN pg_get_functiondef('public.assign_booking_service_snapshot()'::regprocedure)) = 0
+     OR position('v_matching_service_count = 0' IN pg_get_functiondef('public.assign_booking_service_snapshot()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Legacy category-only booking must reject missing or ambiguous active approved services';
+  END IF;
+
+  IF to_regprocedure('public.enforce_booking_talent_service_mode()') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.bookings'::regclass
+         AND tgname = 'trg_z_enforce_booking_talent_service_mode'
+         AND NOT tgisinternal
+     ) THEN
+    RAISE EXCEPTION 'Booking-time Talent service mode guard/trigger is missing';
+  END IF;
+
+  IF position('Online Only' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0
+     OR position('Offline Only' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0
+     OR position('Offline & Online' IN pg_get_functiondef('public.enforce_booking_talent_service_mode()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Booking-time Talent mode guard does not cover all supported profile modes';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger assign_trigger
+    JOIN pg_trigger mode_trigger
+      ON mode_trigger.tgrelid = assign_trigger.tgrelid
+    WHERE assign_trigger.tgrelid = 'public.bookings'::regclass
+      AND assign_trigger.tgname = 'trg_assign_booking_service_snapshot'
+      AND mode_trigger.tgname = 'trg_z_enforce_booking_talent_service_mode'
+      AND assign_trigger.tgname < mode_trigger.tgname
+      AND NOT assign_trigger.tgisinternal
+      AND NOT mode_trigger.tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Talent mode guard must run after service identity assignment';
   END IF;
 
   IF has_function_privilege('anon',
@@ -361,7 +397,7 @@ $$;
 
 
 -- The UI capability snapshot must agree with the database Customer profile requirement.
-DO $
+DO $$
 DECLARE
   v_access_snapshot_function TEXT;
 BEGIN
@@ -372,7 +408,7 @@ BEGIN
     RAISE EXCEPTION 'Customer capability must require an existing Customer profile';
   END IF;
 END;
-$;
+$$;
 
 -- Stage D.5: multi-profile booking authorization must not depend on primary users.role.
 DO $$

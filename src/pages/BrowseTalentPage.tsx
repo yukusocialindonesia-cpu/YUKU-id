@@ -288,17 +288,43 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
 
+  // Keep this helper at component scope: the catalogue cards also use it.
+  const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
+    const category = categories.find((item) => item.id === categoryId);
+    if (!category) return false;
+    const profileAllowsMode = mode === 'online'
+      ? talent.serviceMode?.includes('Online')
+      : mode === 'offline'
+        ? talent.serviceMode?.includes('Offline')
+        : false;
+    const categoryAllowsMode = mode === 'online'
+      ? category.isOnlineAvailable
+      : mode === 'offline'
+        ? category.isOfflineAvailable
+        : false;
+    return Boolean(profileAllowsMode && categoryAllowsMode);
+  };
+
+  const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
+    talent.activities.some((categoryId) =>
+      isCategoryModeAvailable(talent, categoryId, 'online') ||
+      isCategoryModeAvailable(talent, categoryId, 'offline')
+    );
+
   const filteredTalents = useMemo(() => {
     return talents.filter((talent) => {
       // Do not show the signed-in account's own profile in its discovery results.
       if (user?.id && talent.id === user.id) return false;
 
+      // A Talent appears only in categories that can actually be booked in at least one supported mode.
+      if (!hasAnyDiscoverableCategory(talent)) return false;
+
       // Activity filter
-      if (
-        selectedActivity !== 'all' &&
-        !talent.activities.includes(selectedActivity as any)
-      ) {
-        return false;
+      if (selectedActivity !== 'all') {
+        const requestedMode = selectedMode === 'all'
+          ? (isCategoryModeAvailable(talent, selectedActivity, 'online') || isCategoryModeAvailable(talent, selectedActivity, 'offline'))
+          : isCategoryModeAvailable(talent, selectedActivity, selectedMode);
+        if (!requestedMode) return false;
       }
 
       // City filter
@@ -311,11 +337,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         return false;
       }
 
-      // Mode filter
-      if (selectedMode !== 'all') {
-        if (selectedMode === 'online' && !talent.serviceMode?.includes('Online')) return false;
-        if (selectedMode === 'offline' && !talent.serviceMode?.includes('Offline')) return false;
-      }
+      // Mode filter checks each selected category, not only the Talent's global profile mode.
+      if (selectedMode !== 'all' && !talent.activities.some((categoryId) =>
+        isCategoryModeAvailable(talent, categoryId, selectedMode)
+      )) return false;
 
       // GPS is a meeting-distance filter only for offline-capable Talent.
       // If no nearby result exists, preserve the normal city-based discovery fallback.
@@ -339,7 +364,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         ? nearestTalentDistances[talent.id]
         : undefined,
     }));
-  }, [talents, user?.id, selectedActivity, selectedCity, selectedGender, selectedMode, searchQuery, customerLocation, nearestTalentDistances]);
+  }, [talents, categories, user?.id, selectedActivity, selectedCity, selectedGender, selectedMode, searchQuery, customerLocation, nearestTalentDistances]);
 
   useEffect(() => {
     const sentinel = loadMoreSentinelRef.current;
@@ -541,39 +566,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </p>
             )}
           </div>
-          {/* Row 2: Activity Categories Buttons */}
-          <div className="hidden sm:block pt-2 sm:pt-4 border-t border-purple-100/80">
-            <div className="flex flex-nowrap overflow-x-auto pb-1.5 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedActivity('all')}
-                aria-pressed={selectedActivity === 'all'}
-                className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  selectedActivity === 'all'
-                    ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                    : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
-                }`}
-              >
-                Semua Aktivitas
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedActivity(cat.id)}
-                  aria-pressed={selectedActivity === cat.id}
-                  className={`min-h-11 sm:min-h-0 px-3.5 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                    selectedActivity === cat.id
-                      ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-300/40 ring-1 ring-white/30'
-                      : 'bg-white/80 border border-purple-100 text-slate-700 hover:bg-purple-50 hover:border-purple-200 shadow-sm'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
             {/* Gender Segmented */}
@@ -598,32 +590,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </div>
             </div>
 
-            {/* Service Mode */}
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              <span className="font-semibold text-slate-500">Metode:</span>
-              <div className="inline-flex p-1 bg-white/70 border border-purple-100/80 shadow-inner rounded-full">
-                {[
-                  { id: 'all', label: 'Semua' },
-                  { id: 'offline', label: 'Offline' },
-                  { id: 'online', label: 'Online' },
-                ].map((mode) => (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    onClick={() => setSelectedMode(mode.id)}
-                    aria-pressed={selectedMode === mode.id}
-                    className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
-                      selectedMode === mode.id
-                        ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {mode.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             <div className="text-slate-500 font-medium tabular-nums">
               Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
@@ -639,8 +605,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         </div>
 
-        {/* Jenis aktivitas ditampilkan langsung di bawah pencarian pada mobile. */}
-        <section aria-label="Pilih jenis aktivitas" className="sm:hidden mb-1 -mx-1">
+        {/* Kategori selalu terlihat di semua ukuran layar; cukup satu baris geser. */}
+        <section aria-label="Pilih jenis aktivitas" className="mb-2 -mx-1">
           <div className="flex items-center gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
@@ -663,6 +629,24 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
+        <div className="mb-2 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter mode layanan">
+          <span className="shrink-0 text-[10px] font-bold text-slate-500">Mode</span>
+          {[
+            { id: 'all', label: 'Semua' },
+            { id: 'offline', label: 'Offline' },
+            { id: 'online', label: 'Online' },
+          ].map((mode) => (
+            <button
+              key={mode.id}
+              type="button"
+              onClick={() => setSelectedMode(mode.id)}
+              aria-pressed={selectedMode === mode.id}
+              className={`min-h-8 shrink-0 rounded-full px-3 text-[10px] font-semibold transition-all ${selectedMode === mode.id ? 'bg-[#330089] text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
         <div className="mb-2 mt-2 flex items-center justify-between gap-2">
@@ -708,6 +692,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   talent={talent}
                   showPrice={false}
                   compact
+                  activityLabels={categories.filter((category) =>
+                    talent.activities.includes(category.id) &&
+                    (selectedMode === 'all'
+                      ? isCategoryModeAvailable(talent, category.id, 'online') || isCategoryModeAvailable(talent, category.id, 'offline')
+                      : isCategoryModeAvailable(talent, category.id, selectedMode))
+                  ).map((category) => category.title)}
                   priceMode={selectedMode === 'online' || selectedMode === 'offline' ? selectedMode : 'all'}
                   onSelect={(id) => onNavigate('/talent/:id', { id })}
                 />

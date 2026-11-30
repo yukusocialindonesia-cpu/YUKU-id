@@ -145,7 +145,7 @@ export const AccountManagementPanel: React.FC = () => {
         <div className="flex items-start gap-2.5">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-violet-700" />
           <div>
-            <h3 className="text-sm font-black text-violet-950">Manajemen Akun Customer & Talent</h3>
+            <h3 className="text-sm font-black text-violet-950">Manajemen Akun Member & Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-violet-900">
               Menu ini hanya tersedia untuk Super Admin. Menonaktifkan akun memblokir login baru dan perpanjangan sesi; sesi yang sedang aktif berakhir saat access token kedaluwarsa. Talent tidak lagi tampil di katalog. Riwayat transaksi tidak dihapus.
             </p>
@@ -168,7 +168,7 @@ export const AccountManagementPanel: React.FC = () => {
 
       <div className="flex items-center justify-between text-xs text-slate-500">
         <span>{totalAccounts === 0 ? 'Belum ada akun' : `Menampilkan ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, totalAccounts)} dari ${totalAccounts} akun`}</span>
-        <span>Customer & Talent</span>
+        <span>Member & Talent</span>
       </div>
 
       {loading ? (

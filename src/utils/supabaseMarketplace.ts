@@ -24,10 +24,10 @@ export function mapSupabaseTalent(row: any, servicesCategoryIds: string[] = [], 
     reviewCount: row.review_count == null ? undefined : Number(row.review_count),
     completedHours: row.completed_hours == null ? undefined : Number(row.completed_hours),
     avatarUrl: row.avatar_url ?? '',
-    activities: servicesCategoryIds as ActivityCategoryId[],
+    activities: [...new Set(servicesCategoryIds)] as ActivityCategoryId[],
     serviceOffers,
     hourlyRate: row.hourly_rate == null ? undefined : Number(row.hourly_rate),
-    onlineChatRate: row.online_chat_rate == null ? undefined : Number(row.online_chat_rate),
+    minimumBookingHours: row.minimum_booking_hours == null ? 1 : Number(row.minimum_booking_hours),
     languages: Array.isArray(row.languages) ? row.languages : [],
     interests: Array.isArray(row.interests) ? row.interests : [],
     serviceMode: row.service_mode ?? '',
@@ -51,6 +51,7 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
     iconName: row.icon_name ?? '',
     examples: Array.isArray(row.examples) ? row.examples : [],
     isOnlineAvailable: Boolean(row.is_online_available),
+    isOfflineAvailable: Boolean(row.is_offline_available),
   };
 }
 
@@ -60,6 +61,37 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
  */
 // Share one in-flight category request across homepage/search/page components.
 // This prevents parallel duplicate requests from showing conflicting UI states.
+async function keepServicesCompatibleWithTalentMode(
+  talents: Array<{ id: string; service_mode?: string | null }>,
+  services: Array<{ id: string; talent_id: string; activity_category_id: string; approval_status: string; is_active: boolean; custom_title?: string | null; custom_description?: string | null }>
+) {
+  const categoryIds = [...new Set(services.map((service) => service.activity_category_id))];
+  if (categoryIds.length === 0) return [];
+  const { data: categoryRows, error } = await supabase
+    .from('activity_categories')
+    .select('id,is_online_available,is_offline_available,is_active')
+    .in('id', categoryIds);
+  if (error) {
+    throw new Error(`Gagal memeriksa mode kategori layanan: ${error.message} (${error.code || 'UNKNOWN'})`);
+  }
+  const categoryMode = new Map((categoryRows || []).map((category) => [
+    category.id,
+    { online: Boolean(category.is_online_available), offline: Boolean(category.is_offline_available), active: category.is_active === true },
+  ]));
+  const talentMode = new Map(talents.map((talent) => [talent.id, talent.service_mode || '']));
+  return services.filter((service) => {
+    if (service.approval_status !== 'approved' || service.is_active !== true) return false;
+    const category = categoryMode.get(service.activity_category_id);
+    if (!category?.active) return false;
+    const mode = talentMode.get(service.talent_id);
+    // A Talent offering both modes must still respect the category's own mode flags.
+    if (mode === 'Offline & Online') return category.online || category.offline;
+    if (mode === 'Online Only') return category.online;
+    if (mode === 'Offline Only') return category.offline;
+    return false;
+  });
+}
+
 let categoriesRequest: Promise<ActivityCategory[]> | null = null;
 
 export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
@@ -73,7 +105,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
       try {
         const { data, error } = await supabase
           .from('activity_categories')
-          .select('id, title, description, icon_name, examples, is_online_available, is_active')
+          .select('id, title, description, icon_name, examples, is_online_available, is_offline_available, is_active')
           .eq('is_active', true);
 
         if (error) {
@@ -159,8 +191,9 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .order('is_approved', { ascending: false });
 
   if (filters.sortBy === 'newest') {
@@ -233,24 +266,23 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     throw new Error(`Gagal membaca layanan Talent dari Supabase: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
+  const compatibleServices = await keepServicesCompatibleWithTalentMode(talentsData, servicesData || []);
   const servicesMap = new Map<string, string[]>();
   const offersMap = new Map<string, { id: string; categoryId: string; title: string; description: string }[]>();
-  if (servicesData) {
-    servicesData.filter((s) => s.approval_status === 'approved' && s.is_active).forEach((s) => {
-      const existing = servicesMap.get(s.talent_id) || [];
-      existing.push(s.activity_category_id);
-      servicesMap.set(s.talent_id, existing);
-      if (s.approval_status === 'approved' && s.is_active && s.custom_title) {
-        const offers = offersMap.get(s.talent_id) || [];
-        offers.push({ id: s.id, categoryId: s.activity_category_id, title: s.custom_title, description: s.custom_description || '' });
-        offersMap.set(s.talent_id, offers);
-      }
-    });
-  }
+  compatibleServices.forEach((service) => {
+    const existing = servicesMap.get(service.talent_id) || [];
+    existing.push(service.activity_category_id);
+    servicesMap.set(service.talent_id, existing);
+    if (service.custom_title) {
+      const offers = offersMap.get(service.talent_id) || [];
+      offers.push({ id: service.id, categoryId: service.activity_category_id, title: service.custom_title, description: service.custom_description || '' });
+      offersMap.set(service.talent_id, offers);
+    }
+  });
 
-  return talentsData.map((row) =>
-    mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || [])
-  );
+  return talentsData
+    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
 }
 
 
@@ -308,8 +340,9 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .in('id', uniqueIds);
 
   const normalizedSearch = searchTerm.trim();
@@ -336,9 +369,10 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     throw new Error(`Gagal membaca layanan Talent terdekat: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
+  const compatibleServices = await keepServicesCompatibleWithTalentMode(talentsData, servicesData || []);
   const servicesMap = new Map<string, string[]>();
   const offersMap = new Map<string, { id: string; categoryId: string; title: string; description: string }[]>();
-  (servicesData || []).filter((service) => service.approval_status === 'approved' && service.is_active).forEach((service) => {
+  compatibleServices.forEach((service) => {
     const existing = servicesMap.get(service.talent_id) || [];
     existing.push(service.activity_category_id);
     servicesMap.set(service.talent_id, existing);
@@ -349,7 +383,9 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     }
   });
 
-  return talentsData.map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
+  return talentsData
+    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
 }
 
 /**
@@ -360,8 +396,9 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   const { data, error } = await supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
+    .eq('is_approved', true)
     .eq('id', talentId)
     .maybeSingle();
 
@@ -376,19 +413,19 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   // Fetch services for this talent with explicit error checking
   const { data: servicesData, error: servicesError } = await supabase
     .from('talent_services')
-    .select('id, activity_category_id, custom_title, custom_description, approval_status, is_active')
+    .select('id, talent_id, activity_category_id, custom_title, custom_description, approval_status, is_active')
     .eq('talent_id', talentId);
 
   if (servicesError) {
     throw new Error(`Gagal membaca layanan Talent (${talentId}) dari Supabase: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
   }
 
-  const approvedServices = (servicesData || []).filter((s) => s.approval_status === 'approved' && s.is_active);
+  const approvedServices = await keepServicesCompatibleWithTalentMode([data], servicesData || []);
   const categoryIds = approvedServices.map((s) => s.activity_category_id);
   const offers = approvedServices.filter((s) => s.custom_title).map((s) => ({
     id: s.id,
     categoryId: s.activity_category_id,
-    title: s.custom_title,
+    title: s.custom_title || '',
     description: s.custom_description || '',
   }));
 

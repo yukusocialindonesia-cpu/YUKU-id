@@ -42,7 +42,7 @@ export function checkBookingAgainstAvailability(
   durationHours: number
 ): AvailabilityCheckResult {
   if (!slots || slots.length === 0) {
-    return { hasSchedule: false, isAvailable: true };
+    return { hasSchedule: false, isAvailable: false, reason: 'Talent belum mengatur jadwal ketersediaan.' };
   }
 
   const parsedDate = new Date(`${bookingDate}T00:00:00`);
@@ -98,13 +98,19 @@ export function checkBookingAgainstAvailability(
         reason: 'Talent hanya membuka pemesanan pada tanggal khusus yang tertera di profil.',
       };
     }
-    return { hasSchedule: false, isAvailable: true };
+    return { hasSchedule: true, isAvailable: false, reason: 'Talent belum mengatur jadwal rutin. Pemesanan hanya tersedia pada tanggal khusus yang tercantum.' };
   }
 
   const dayOfWeek = parsedDate.getDay();
-  const matchingDayAvailable = weeklySlots.filter(
-    (s) => s.day_of_week === dayOfWeek && s.is_available
+  const matchingDaySlots = weeklySlots.filter((s) => s.day_of_week === dayOfWeek);
+  const matchingDayAvailable = matchingDaySlots.filter((s) => s.is_available);
+  const blockedWeeklyOverlap = matchingDaySlots.some(
+    (s) => !s.is_available && startMin < toMinutes(s.end_time) && endMin > toMinutes(s.start_time)
   );
+
+  if (blockedWeeklyOverlap) {
+    return { hasSchedule: true, isAvailable: false, reason: 'Talent menandai waktu ini tidak tersedia.' };
+  }
 
   if (matchingDayAvailable.length === 0) {
     return {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ArrowLeft,
   Star,
@@ -100,8 +100,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [reviews, setReviews] = useState<PublicReviewItem[]>([]);
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
-  const [serviceRateOverrides, setServiceRateOverrides] = useState<Record<string, number | null>>({});
-  const [serviceIdsByCategory, setServiceIdsByCategory] = useState<Record<string, string>>({});
+  const [selectedServiceId, setSelectedServiceId] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
@@ -131,11 +130,23 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   // Real Booking Form States
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [durationHours, setDurationHours] = useState(2);
-  const [selectedActivity, setSelectedActivity] = useState<string>('');
+  const [durationHours, setDurationHours] = useState(1);
+  const [selectedBookingMode, setSelectedBookingMode] = useState<'offline' | 'online'>('online');
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
-  const [bookingMode, setBookingMode] = useState<'offline' | 'online'>('offline');
+  const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
+  const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
+  const canBookOnline = Boolean(
+    selectedServiceCategory?.isOnlineAvailable && talent?.serviceMode !== 'Offline Only'
+  );
+  const canBookOffline = Boolean(
+    selectedServiceCategory?.isOfflineAvailable && talent?.serviceMode !== 'Online Only'
+  );
+  const bookingMode: 'offline' | 'online' = canBookOnline && canBookOffline
+    ? selectedBookingMode
+    : canBookOnline
+      ? 'online'
+      : 'offline';
 
   // Tomorrow date string as minimum booking date
   const tomorrow = new Date();
@@ -144,6 +155,24 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   const [bookingDate, setBookingDate] = useState(tomorrowStr);
   const [bookingTime, setBookingTime] = useState('14:00');
+
+  // Only offer start times that fit the Talent's schedule for the selected date and duration.
+  const availableBookingTimes = useMemo(
+    () =>
+      Array.from({ length: 96 }, (_, index) => {
+        const minutes = index * 15;
+        return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+      }).filter((time) =>
+        checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours).isAvailable
+      ),
+    [availabilitySlots, bookingDate, durationHours]
+  );
+
+  useEffect(() => {
+    if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
+      setBookingTime(availableBookingTimes[0]);
+    }
+  }, [availableBookingTimes, bookingTime]);
 
   // Submission & Result States
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
@@ -184,7 +213,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     // A route change must never carry the previous provider's booking state
     // into the next profile while its data is loading.
     setTalent(null);
-    setSelectedActivity('');
+    setSelectedServiceId('');
     setBookingError(null);
     setCreatedBooking(null);
     setIsBookingModalOpen(false);
@@ -192,10 +221,9 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setReviews([]);
     setAvailabilitySlots([]);
     setMediaItems([]);
-    setServiceRateOverrides({});
-    setServiceIdsByCategory({});
+    setSelectedServiceId('');
     try {
-      const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes, serviceRatesRes] = await Promise.all([
+      const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes] = await Promise.all([
         fetchTalentByIdFromSupabase(talentId),
         fetchCategoriesFromSupabase(),
         supabase
@@ -218,10 +246,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           .eq('moderation_status', 'approved')
           .order('sort_order', { ascending: true })
           .order('created_at', { ascending: false }),
-        supabase
-          .from('talent_services')
-          .select('id, activity_category_id, custom_rate_override, approval_status, is_active')
-          .eq('talent_id', talentId),
       ]);
 
       // Jangan tampilkan jadwal seolah-olah fleksibel jika pembacaan jadwal gagal.
@@ -237,17 +261,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         throw new Error(`Galeri Talent belum tersedia dengan aman. Pastikan migrasi moderasi media sudah diterapkan: ${mediaRes.error.message}`);
       }
       const mediaRows = (mediaRes.data || []) as any[];
-      if (serviceRatesRes.error) {
-        throw new Error(`Gagal membaca tarif layanan Talent: ${serviceRatesRes.error.message}`);
-      }
-
       setTalent(talentData);
-      setBookingMode(talentData?.serviceMode === 'Online Only' ? 'online' : 'offline');
+      setDurationHours(Math.max(1, Math.min(23, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
-      const approvedServiceRows = (serviceRatesRes.data || []).filter((row) => row.approval_status === 'approved' && row.is_active);
-      setServiceRateOverrides(Object.fromEntries(approvedServiceRows.map((row) => [row.activity_category_id, row.custom_rate_override == null ? null : Number(row.custom_rate_override)])));
-      setServiceIdsByCategory(Object.fromEntries(approvedServiceRows.map((row) => [row.activity_category_id, row.id])));
+      if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
       const mediaWithSignedUrls = await Promise.all(approvedMedia.map(async (item) => {
         if (!item.storage_path) return { ...item, media_url: '' };
@@ -261,8 +279,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         return { ...item, media_url: signedData.signedUrl };
       }));
       setMediaItems(mediaWithSignedUrls.filter((item) => Boolean(item.media_url)) as TalentMediaRow[]);
-      if (talentData && talentData.activities.length > 0) {
-        setSelectedActivity(talentData.activities[0]);
+      if (talentData?.serviceOffers?.length) {
+        setSelectedServiceId(talentData.serviceOffers[0].id);
       }
 
       const rawReviews = reviewsRes.data ?? [];
@@ -363,14 +381,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     }
 
     // 3. Activity Guard
-    const finalActivity = selectedActivity || (talent.activities.length > 0 ? talent.activities[0] : '');
-    if (!finalActivity) {
-      setBookingError('Pilih jenis aktivitas terlebih dahulu.');
+    const selectedOffer = talent.serviceOffers?.find((offer) => offer.id === selectedServiceId);
+    const finalActivity = selectedOffer?.categoryId || '';
+    const finalServiceId = selectedOffer?.id || '';
+    if (!finalActivity || !finalServiceId) {
+      setBookingError('Pilih layanan yang tersedia terlebih dahulu.');
       return;
     }
-    const finalServiceId = serviceIdsByCategory[finalActivity];
-    if (!finalServiceId) {
-      setBookingError('Layanan ini belum memiliki identitas layanan yang valid. Silakan pilih layanan lain atau hubungi Admin.');
+
+    if (durationHours < (talent.minimumBookingHours ?? 1)) {
+      setBookingError(`Minimal durasi pemesanan Talent ini ${talent.minimumBookingHours ?? 1} jam.`);
       return;
     }
 
@@ -397,14 +417,20 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
-    // 5b. Check configured talent availability schedule
+    // 5b. Ensure the selected time is one of the schedule-valid choices.
+    if (!availableBookingTimes.includes(bookingTime)) {
+      setBookingError('Tidak ada jam yang tersedia untuk pilihan tanggal dan durasi ini. Silakan pilih tanggal atau durasi lain.');
+      return;
+    }
+
+    // 5c. Recheck configured talent availability schedule
     const availCheck = checkBookingAgainstAvailability(
       availabilitySlots,
       bookingDate,
       bookingTime,
       durationHours
     );
-    if (availCheck.hasSchedule && !availCheck.isAvailable) {
+    if (!availCheck.isAvailable) {
       setBookingError(
         availCheck.reason || 'Waktu yang dipilih berada di luar jadwal ketersediaan Talent.'
       );
@@ -484,12 +510,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setBookingError(null);
   };
 
-  const selectedBaseHourlyRate = bookingMode === 'online'
-    ? (talent?.onlineChatRate ?? talent?.hourlyRate)
-    : talent?.hourlyRate;
-  const selectedHourlyRate = selectedActivity && serviceRateOverrides[selectedActivity] != null
-    ? serviceRateOverrides[selectedActivity]
-    : selectedBaseHourlyRate;
+  const selectedHourlyRate = talent?.hourlyRate;
 
   if (loading) {
     return (
@@ -1032,7 +1053,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     {talent.serviceOffers.map((offer) => {
                       const category = categories.find((item) => item.id === offer.categoryId);
                       return (
-                        <div key={offer.categoryId} className="rounded-xl border border-purple-100 bg-white p-3">
+                        <div key={offer.id} className="rounded-xl border border-purple-100 bg-white p-3">
                           <div className="text-xs font-bold text-slate-900">{offer.title}</div>
                           <div className="mt-0.5 text-[10px] font-semibold text-[#6C1DC9]">{category?.title || 'Social Experience'}</div>
                           {offer.description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{offer.description}</p>}
@@ -1050,13 +1071,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#6C1DC9]" />
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                  Jadwal Ketersediaan
+                  Jadwal Talent
                 </h2>
               </div>
 
               {availabilitySlots.length === 0 ? (
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Jadwal fleksibel — Anda dapat memilih tanggal dan jam pertemuan secara langsung melalui tombol Ajukan Booking.
+                  Talent belum mengatur jadwal ketersediaan. Pemesanan belum dapat dilakukan sampai Talent membuka jadwal.
                 </p>
               ) : (
                 <div className="space-y-4 text-xs">
@@ -1115,7 +1136,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                                     year: 'numeric',
                                   })}{' '}
                                   • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} WIB{' '}
-                                  {s.is_available ? '(Tersedia)' : '(Libur)'}
+                                  {s.is_available ? '(Available)' : '(Unavailable)'}
                                 </span>
                               ))}
                             </div>
@@ -1240,12 +1261,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   {selectedHourlyRate ? formatRupiah(selectedHourlyRate) : 'Disesuaikan'}
                   {selectedHourlyRate ? (
                     <span className="text-xs font-medium text-violet-100">
-                      {' '}/ jam {bookingMode === 'online' ? 'online' : 'offline'}
+                      {' '}/ jam
                     </span>
                   ) : null}
                 </div>
                 <div className="mt-1 text-xs text-violet-100">
-                  Tarif mengikuti aktivitas dan mode layanan yang dipilih.
+                  Satu tarif per jam Talent berlaku untuk semua aktivitas, baik online maupun offline.
                 </div>
               </div>
 
@@ -1412,26 +1433,27 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       Pilih Aktivitas *
                     </label>
                     <select
-                      value={selectedActivity}
-                      onChange={(e) => setSelectedActivity(e.target.value)}
+                      value={selectedServiceId}
+                      onChange={(e) => {
+                        const nextServiceId = e.target.value;
+                        setSelectedServiceId(nextServiceId);
+                        const nextOffer = talent.serviceOffers?.find((offer) => offer.id === nextServiceId);
+                        const nextCategory = categories.find((category) => category.id === nextOffer?.categoryId);
+                        const nextCanBookOnline = Boolean(
+                          nextCategory?.isOnlineAvailable && talent.serviceMode !== 'Offline Only'
+                        );
+                        setSelectedBookingMode(nextCanBookOnline ? 'online' : 'offline');
+                      }}
                       className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {talent.activities.length > 0 ? (
-                        talent.activities.map((actId) => {
-                          const cat = categories.find((c) => c.id === actId);
-                          return (
-                            <option key={actId} value={actId}>
-                              {cat?.title || actId}
-                            </option>
-                          );
-                        })
-                      ) : (
-                        categories.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.title}
+                      {(talent.serviceOffers || []).map((offer) => {
+                        const cat = categories.find((c) => c.id === offer.categoryId);
+                        return (
+                          <option key={offer.id} value={offer.id}>
+                            {offer.title} — {cat?.title || offer.categoryId}
                           </option>
-                        ))
-                      )}
+                        );
+                      })}
                     </select>
                   </div>
 
@@ -1441,16 +1463,19 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     </label>
                     <select
                       value={bookingMode}
-                      onChange={(e) => setBookingMode(e.target.value as 'offline' | 'online')}
-                      className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-white p-3 text-base outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      disabled={!(canBookOnline && canBookOffline)}
+                      onChange={(event) => setSelectedBookingMode(event.target.value as 'offline' | 'online')}
+                      aria-describedby="booking-mode-hint"
+                      className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {talent.serviceMode !== 'Online Only' && (
-                        <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>
-                      )}
-                      {talent.onlineChatRate && talent.serviceMode !== 'Offline Only' && (
-                        <option value="online">Online Companion / Video Chat</option>
-                      )}
+                      {canBookOnline && <option value="online">Online Companion / Video Chat</option>}
+                      {canBookOffline && <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>}
                     </select>
+                    <p id="booking-mode-hint" className="mt-1 text-[11px] text-slate-500">
+                      {canBookOnline && canBookOffline
+                        ? 'Pilih Online atau Offline sesuai kebutuhan.'
+                        : 'Mode mengikuti ketersediaan kategori dan profil Talent ini.'}
+                    </p>
                   </div>
                 </div>
 
@@ -1475,22 +1500,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       Jam Mulai Pertemuan *
                     </label>
                     <select
-                      value={bookingTime}
+                      value={availableBookingTimes.includes(bookingTime) ? bookingTime : ''}
                       onChange={(e) => setBookingTime(e.target.value)}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      disabled={availableBookingTimes.length === 0}
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs disabled:cursor-not-allowed disabled:bg-slate-100"
                     >
-                      <option value="09:00">09:00 Pagi</option>
-                      <option value="10:00">10:00 Pagi</option>
-                      <option value="11:00">11:00 Siang</option>
-                      <option value="12:00">12:00 Siang</option>
-                      <option value="13:00">13:00 Siang</option>
-                      <option value="14:00">14:00 Siang</option>
-                      <option value="15:00">15:00 Sore</option>
-                      <option value="16:00">16:00 Sore</option>
-                      <option value="17:00">17:00 Sore</option>
-                      <option value="18:00">18:00 Malam</option>
-                      <option value="19:00">19:00 Malam</option>
-                      <option value="20:00">20:00 Malam</option>
+                      {availableBookingTimes.length === 0 ? (
+                        <option value="">Tidak ada jam tersedia</option>
+                      ) : (
+                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} WIB</option>)
+                      )}
                     </select>
                   </div>
                 </div>
@@ -1502,7 +1521,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     bookingTime,
                     durationHours
                   );
-                  if (!availCheck.hasSchedule) return null;
                   return (
                     <div
                       className={`p-2.5 rounded-lg border text-[11px] flex items-center gap-2 ${
@@ -1519,7 +1537,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       <span>
                         {availCheck.isAvailable
                           ? 'Waktu pilihan Anda sesuai dengan jadwal ketersediaan Talent.'
-                          : availCheck.reason}
+                          : (availCheck.reason || 'Waktu ini belum tersedia untuk dipesan.')}
                       </span>
                     </div>
                   );
@@ -1531,16 +1549,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Durasi Pertemuan *
                     </label>
+                    <p className="mb-1 text-[11px] text-slate-500">Minimal {talent?.minimumBookingHours ?? 1} jam sesuai ketentuan Talent.</p>
                     <select
                       value={durationHours}
                       onChange={(e) => setDurationHours(Number(e.target.value))}
                       className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      <option value={1}>1 Jam</option>
-                      <option value={2}>2 Jam</option>
-                      <option value={3}>3 Jam</option>
-                      <option value={4}>4 Jam</option>
-                      <option value={5}>5 Jam</option>
+                      {Array.from({ length: 24 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
+                        <option key={hours} value={hours}>{hours} Jam</option>
+                      ))}
                     </select>
                   </div>
 

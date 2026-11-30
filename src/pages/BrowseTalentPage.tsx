@@ -288,26 +288,30 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
 
+  // Keep this helper at component scope: the catalogue cards also use it.
+  const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
+    const category = categories.find((item) => item.id === categoryId);
+    if (!category) return false;
+    const profileAllowsMode = mode === 'online'
+      ? talent.serviceMode?.includes('Online')
+      : mode === 'offline'
+        ? talent.serviceMode?.includes('Offline')
+        : false;
+    const categoryAllowsMode = mode === 'online'
+      ? category.isOnlineAvailable
+      : mode === 'offline'
+        ? category.isOfflineAvailable
+        : false;
+    return Boolean(profileAllowsMode && categoryAllowsMode);
+  };
+
+  const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
+    talent.activities.some((categoryId) =>
+      isCategoryModeAvailable(talent, categoryId, 'online') ||
+      isCategoryModeAvailable(talent, categoryId, 'offline')
+    );
+
   const filteredTalents = useMemo(() => {
-    // A category is discoverable only when both the category and Talent profile support the mode.
-    const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: 'online' | 'offline') => {
-      const category = categories.find((item) => item.id === categoryId);
-      if (!category) return false;
-      const profileAllowsMode = mode === 'online'
-        ? talent.serviceMode?.includes('Online')
-        : talent.serviceMode?.includes('Offline');
-      const categoryAllowsMode = mode === 'online'
-        ? category.isOnlineAvailable
-        : category.isOfflineAvailable;
-      return Boolean(profileAllowsMode && categoryAllowsMode);
-    };
-
-    const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
-      talent.activities.some((categoryId) =>
-        isCategoryModeAvailable(talent, categoryId, 'online') ||
-        isCategoryModeAvailable(talent, categoryId, 'offline')
-      );
-
     return talents.filter((talent) => {
       // Do not show the signed-in account's own profile in its discovery results.
       if (user?.id && talent.id === user.id) return false;

@@ -10,9 +10,7 @@ BEGIN
       AND table_name = 'talent_profiles'
       AND column_name = 'minimum_booking_hours'
   ) THEN
-    GRANT SELECT (minimum_booking_hours)
-    ON TABLE public.talent_profiles
-    TO anon;
+    EXECUTE 'GRANT SELECT (minimum_booking_hours) ON TABLE public.talent_profiles TO anon';
   END IF;
 END
 $migration$;

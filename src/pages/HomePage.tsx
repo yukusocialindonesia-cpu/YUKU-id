@@ -211,7 +211,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-1.5 pb-2 md:hidden">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 md:hidden">
         <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
           <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
           <div className="relative z-10 flex items-center justify-between gap-3">

@@ -1093,8 +1093,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       setErrorMessage('Tarif per jam minimal adalah Rp 50.000.');
       return;
     }
-    if (!Number.isInteger(minimumHoursNum) || minimumHoursNum < 1 || minimumHoursNum > 5) {
-      setErrorMessage('Minimal durasi pemesanan harus 1–5 jam.');
+    if (!Number.isInteger(minimumHoursNum) || minimumHoursNum < 1 || minimumHoursNum > 23) {
+      setErrorMessage('Minimal durasi pemesanan harus 1–23 jam.');
       return;
     }
 
@@ -3796,7 +3796,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
               >
-                {[1, 2, 3, 4, 5].map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
+                {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
               </select>
               <p className="mt-1 text-[10px] text-slate-500">Customer wajib memesan minimal sesuai pilihan ini.</p>
             </div>

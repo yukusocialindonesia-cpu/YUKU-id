@@ -60,8 +60,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
       {!isNativeApp && (
         <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-          <div className="flex h-[54px] items-center justify-between">
-            <BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[390px]:[&>img]:h-10 min-[431px]:[&>img]:h-[42px]" onClick={() => onNavigate('/')} />
+          <div className="flex h-[54px] items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2"><BrandLogo size="md" showTagline={false} className="[&>img]:h-9 min-[390px]:[&>img]:h-10 min-[431px]:[&>img]:h-[42px]" onClick={() => onNavigate('/')} />{!user && <span className="yuku-brand-slogan">Real Friends. Real Moments.</span>}</div>
             <div className="flex items-center gap-2">
               {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
             </div>

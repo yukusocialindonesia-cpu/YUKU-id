@@ -1,105 +1,64 @@
 import React from 'react';
-import { UsersRound, MapPin, Video, MessageCircle, ArrowRight } from 'lucide-react';
+import { MapPin, Video, ArrowRight } from 'lucide-react';
 
 interface ServiceModeSectionProps {
   onSelectMode: (mode: 'offline' | 'online') => void;
 }
 
 export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelectMode }) => {
+  const modes = [
+    {
+      id: 'offline' as const,
+      title: 'Teman Offline',
+      description: 'Bertemu dan beraktivitas langsung.',
+      action: 'Cari teman offline',
+      Icon: MapPin,
+    },
+    {
+      id: 'online' as const,
+      title: 'Teman Online',
+      description: 'Ngobrol dan berinteraksi dari mana saja.',
+      action: 'Cari teman online',
+      Icon: Video,
+    },
+  ];
+
   return (
-    <section className="relative w-full overflow-hidden bg-transparent py-0 sm:py-12">
-      <div className="mx-auto w-full max-w-7xl px-0 sm:px-6 lg:px-8">
-        {/* Tampilan ringkas khusus HP */}
-        <div className="sm:hidden mx-3 px-0 py-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold tracking-tight text-[#3D1174]">Pilih cara menemani</h2>
-            <span className="text-[10px] font-semibold text-[#6C1DC9]/75">Online atau langsung</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectMode('offline')}
-              className="group flex min-h-[46px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/10 bg-white px-3 py-2 text-left text-[#3D1174] shadow-[0_3px_10px_rgba(61,17,116,0.05)] transition hover:bg-[#FBF9FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]/30"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEE5FF] text-[#6C1DC9]">
-                <MapPin className="h-3.5 w-3.5" />
-              </span>
-              <span className="min-w-0 flex-1 text-[13px] font-extrabold">Offline</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6C1DC9]" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectMode('online')}
-              className="group flex min-h-[46px] min-w-0 items-center gap-2 rounded-xl border border-white/25 bg-white px-3 py-2 text-left text-[#3D1174] shadow-sm transition hover:bg-[#F6F1FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEE5FF] text-[#6C1DC9]">
-                <MessageCircle className="h-3.5 w-3.5" />
-              </span>
-              <span className="min-w-0 flex-1 text-[13px] font-extrabold">Online</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6C1DC9]" />
-            </button>
+    <section className="relative w-full bg-transparent py-3 sm:py-8">
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
+          <div className="min-w-0">
+            <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8B6AAE] sm:text-[11px]">
+              PILIH CARA MENEMANI
+            </span>
+            <h2 className="text-[18px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">
+              Pilih Offline atau Online
+            </h2>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#81758E] sm:text-sm">
+              Sesuaikan pengalaman dengan yang kamu inginkan.
+            </p>
           </div>
         </div>
 
-        {/* Tampilan desktop dipertahankan seperti desain sebelumnya */}
-        <div className="hidden sm:block">
-          <div className="mb-2 sm:mb-6">
-            <span className="text-[11px] font-bold text-purple-700 tracking-wider uppercase">
-              Pilih Cara Menemani
-            </span>
-            <h2 className="mt-1 text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              Mau Teman Offline atau Online?
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500">
-              Pilih layanan yang sesuai dengan kebutuhanmu.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          {modes.map(({ id, title, description, action, Icon }) => (
             <button
+              key={id}
               type="button"
-              onClick={() => onSelectMode('offline')}
-              className="group relative min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-purple-100/90 bg-white p-2.5 sm:p-5 text-left shadow-[0_8px_24px_rgba(124,58,237,0.07)] hover:shadow-[0_16px_34px_rgba(124,58,237,0.14)] hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              onClick={() => onSelectMode(id)}
+              className="group flex min-h-[104px] min-w-0 flex-col items-start rounded-[18px] border border-[#E9DDF8] bg-white p-3 text-left shadow-[0_4px_14px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B99AE8] hover:shadow-[0_9px_22px_rgba(79,22,157,0.10)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[142px] sm:rounded-[22px] sm:p-5"
             >
-              <span className="mb-2 flex h-8 w-8 sm:mb-2.5 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200/70">
-                <span className="relative flex items-center justify-center" aria-hidden="true">
-                  <UsersRound className="h-4 w-4 sm:h-[22px] sm:w-[22px]" strokeWidth={2} />
-                  <span className="absolute -right-2 -bottom-1 flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 border-white bg-white text-purple-700">
-                    <MapPin className="h-2.5 w-2.5" strokeWidth={2.7} />
-                  </span>
-                </span>
+              <span className="mb-2.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#F1E7FF] to-[#E4D2FF] text-[#651BC4] sm:mb-3 sm:h-10 sm:w-10 sm:rounded-[13px]">
+                <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
               </span>
-              <span className="block text-sm sm:text-lg font-extrabold text-slate-900">Teman Offline</span>
-              <span className="mt-1 block min-h-8 text-[10.5px] sm:mt-1.5 sm:min-h-9 sm:text-sm leading-relaxed text-slate-600">
-                Teman untuk bertemu dan beraktivitas langsung.
-              </span>
-              <span className="mt-2 inline-flex items-center gap-1 text-[10.5px] sm:mt-3 sm:text-sm font-bold text-purple-700">
-                Cari teman offline <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              <span className="block text-[12px] font-extrabold leading-tight text-[#3D1768] sm:text-base">{title}</span>
+              <span className="mt-1 hidden text-xs leading-relaxed text-[#81758E] sm:block">{description}</span>
+              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-[10px] font-bold text-[#6C1DC9] sm:pt-3 sm:text-xs">
+                {action}
+                <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1 sm:h-3.5 sm:w-3.5" />
               </span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => onSelectMode('online')}
-              className="group relative min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-purple-100/90 bg-white p-2.5 sm:p-5 text-left shadow-[0_8px_24px_rgba(124,58,237,0.07)] hover:shadow-[0_16px_34px_rgba(124,58,237,0.14)] hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-            >
-              <span className="mb-2.5 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md shadow-purple-200/70">
-                <span className="relative flex items-center justify-center" aria-hidden="true">
-                  <Video className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={2} />
-                  <span className="absolute -right-2 -bottom-1 flex h-[17px] w-[17px] items-center justify-center rounded-full border-2 border-white bg-white text-purple-700">
-                    <MessageCircle className="h-2.5 w-2.5" strokeWidth={2.7} />
-                  </span>
-                </span>
-              </span>
-              <span className="block text-sm sm:text-lg font-extrabold text-slate-900">Teman Online</span>
-              <span className="mt-1 block min-h-9 text-[11px] sm:text-sm leading-relaxed text-slate-600">
-                Teman ngobrol dan berinteraksi dari mana saja.
-              </span>
-              <span className="mt-3 inline-flex items-center gap-1 text-[11px] sm:text-sm font-bold text-purple-700">
-                Cari teman online <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
-            </button>
-          </div>
+          ))}
         </div>
       </div>
     </section>

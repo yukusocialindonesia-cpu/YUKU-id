@@ -27,7 +27,7 @@ export function mapSupabaseTalent(row: any, servicesCategoryIds: string[] = [], 
     activities: [...new Set(servicesCategoryIds)] as ActivityCategoryId[],
     serviceOffers,
     hourlyRate: row.hourly_rate == null ? undefined : Number(row.hourly_rate),
-    onlineChatRate: row.online_chat_rate == null ? undefined : Number(row.online_chat_rate),
+    minimumBookingHours: row.minimum_booking_hours == null ? 1 : Number(row.minimum_booking_hours),
     languages: Array.isArray(row.languages) ? row.languages : [],
     interests: Array.isArray(row.interests) ? row.interests : [],
     serviceMode: row.service_mode ?? '',
@@ -159,7 +159,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
     .order('is_approved', { ascending: false });
 
@@ -308,7 +308,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
     .in('id', uniqueIds);
 
@@ -360,7 +360,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   const { data, error } = await supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
     .eq('id', talentId)
     .maybeSingle();

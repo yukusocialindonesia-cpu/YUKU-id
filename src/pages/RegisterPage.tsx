@@ -81,7 +81,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Sebagai Customer
+            Sebagai Member
           </button>
           <button
             type="button"

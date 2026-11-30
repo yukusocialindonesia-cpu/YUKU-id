@@ -597,23 +597,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
 
-        {/* Header Jelajah ringkas agar katalog cepat terlihat di layar HP. */}
-        <section className="relative mb-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#330089] to-[#6C1DC7] px-3 py-2.5 text-white shadow-[0_6px_16px_rgba(51,0,137,0.12)] sm:mb-4 sm:rounded-[24px] sm:px-6 sm:py-5">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <div className="min-w-0">
-              <h1 className="text-[18px] font-extrabold leading-tight tracking-tight sm:text-3xl">
-                Temukan Teman Aktivitasmu
-              </h1>
-              <p className="mt-0.5 text-[10px] leading-snug text-purple-100 sm:mt-1 sm:text-sm">
-                Pilih teman yang cocok untuk menemani aktivitasmu.
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[9px] font-semibold text-purple-100 sm:text-xs">
-              Online & Offline
-            </span>
-          </div>
-        </section>
-
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (
           <section aria-label="Promosi YUKU" className="mb-3 sm:mb-6">

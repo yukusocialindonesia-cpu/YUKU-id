@@ -84,10 +84,10 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);
 
   return (
-    <section className="relative bg-transparent py-4 md:py-12">
+    <section className="relative bg-transparent py-3 sm:py-8">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-3 flex items-end justify-between gap-2 md:mb-7 md:gap-4">
+        <div className="mb-3 flex items-end justify-between gap-2 sm:mb-5 sm:gap-4">
           <div>
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8B6AAE] sm:text-xs">
               TEMAN AKTIVITAS PILIHAN

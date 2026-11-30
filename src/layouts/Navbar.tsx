@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   if (isAuthLoading) {
     return (
       <header
-        className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 xl:sticky xl:inset-x-auto xl:top-3 z-40 w-full xl:w-[calc(100%-2rem)] bg-white xl:bg-white/75 backdrop-blur-none xl:backdrop-blur-2xl border-b xl:border border-white/80 xl:border-[#EEE5FF] shadow-[0_8px_28px_-18px_rgba(108,29,201,0.10)] xl:shadow-[0_16px_42px_-20px_rgba(108,29,201,0.10)] xl:rounded-2xl xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:mx-auto"
+        className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 xl:sticky xl:inset-x-auto xl:top-3 z-40 w-full xl:w-[calc(100%-2rem)] bg-[#FBF8FF]/95 xl:bg-[#FBF8FF]/90 backdrop-blur-md xl:backdrop-blur-xl border-b xl:border border-[#E9DFFF] shadow-[0_5px_20px_-14px_rgba(79,22,157,0.16)] xl:shadow-[0_12px_32px_-18px_rgba(79,22,157,0.16)] xl:rounded-2xl xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:mx-auto"
         aria-busy="true"
       >
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-[#6C1DC9]/10 bg-white shadow-[0_4px_18px_-12px_rgba(61,17,116,0.12)] backdrop-blur-xl xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border-[#6C1DC9]/10 xl:shadow-[0_8px_24px_-16px_rgba(61,17,116,0.12)] xl:mx-auto">
+    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] xl:pt-0 z-40 w-full border-b border-[#E9DFFF] bg-[#FBF8FF]/95 shadow-[0_5px_20px_-14px_rgba(79,22,157,0.16)] backdrop-blur-md xl:sticky xl:inset-x-auto xl:top-3 xl:w-[calc(100%-2rem)] xl:max-w-7xl xl:rounded-2xl xl:border-[#E9DFFF] xl:shadow-[0_10px_28px_-16px_rgba(79,22,157,0.16)] xl:mx-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">

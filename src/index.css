@@ -805,3 +805,16 @@ body {
   padding-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 6px) !important;
   min-height: calc(max(env(safe-area-inset-top, 0px), 24px) + 54px) !important;
 }
+
+/* Native bottom navigation: keep five tab labels compact and balanced on phones.
+   The global text-size floor is intended for page content, not persistent tab labels. */
+.native-app .yuku-app-bottom-nav button > span:last-child {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 360px) {
+  .native-app .yuku-app-bottom-nav button > span:last-child {
+    font-size: 9.5px !important;
+  }
+}

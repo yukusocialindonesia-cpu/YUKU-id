@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Users, BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
+import { BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -231,14 +231,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3 flex flex-col gap-2">
-            <button type="button" onClick={() => onNavigate('/talent')} className="flex min-h-[68px] w-full items-center gap-3 rounded-[18px] border border-white/70 bg-white px-3.5 text-left text-[#53169D] shadow-[0_8px_20px_rgba(24,8,48,.12)] transition hover:-translate-y-0.5 active:scale-[0.98]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9]"><Users className="h-5 w-5" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-[12px] font-black leading-tight">Teman Aktivitas</span><span className="mt-1 block text-[10px] text-[#765C91]">Temukan teman untuk makan, jalan, olahraga, dan lainnya</span></span>
-              <span aria-hidden="true" className="text-xl font-semibold text-[#6C1DC9]">›</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="flex min-h-11 w-full items-center justify-center gap-2 self-start rounded-full border border-white/30 bg-white/12 px-3.5 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]">
-              <BriefcaseBusiness className="h-3.5 w-3.5" /><span className="text-[10px] font-semibold">Butuh jasa profesional?</span><span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
+          <div className="relative z-10 mt-3">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-3.5 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]">
+              <BriefcaseBusiness className="h-3.5 w-3.5" />
+              <span className="text-[10px] font-semibold">Butuh jasa profesional?</span>
+              <span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
             </button>
           </div>
         </div>

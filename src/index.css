@@ -851,6 +851,19 @@ body {
 }
 
 
+/* Jelajah: permanent lavender backing for the complete sticky filter group. */
+.yuku-explore-filter-sticky {
+  background: #F6F1FF;
+  border-bottom: 1px solid #E9DDF8;
+  box-shadow: 0 7px 14px rgba(79, 22, 157, 0.045);
+}
+@media (min-width: 640px) {
+  .yuku-explore-filter-sticky {
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+}
+
 /* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */
 @media (max-width: 400px) {
   .yuku-explore-filter-sticky > section[aria-label="Pilih jenis aktivitas"] button {

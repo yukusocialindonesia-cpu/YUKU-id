@@ -31,7 +31,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   const getIcon = (iconName: string, title: string) => {
     const key = `${iconName} ${title}`.toLowerCase();
-    const iconClass = "h-5 w-5 stroke-[2.1]";
+    const iconClass = "h-[22px] w-[22px] stroke-[2.2]";
     if (/food|makan|kuliner|coffee|cafe|resto|restaurant|utensil/.test(key)) return <Utensils className={iconClass} />;
     if (/shop|belanja|shopping/.test(key)) return <ShoppingBag className={iconClass} />;
     if (/film|movie|bioskop|nonton|cinema/.test(key)) return <Film className={iconClass} />;

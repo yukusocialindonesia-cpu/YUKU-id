@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { SearchActivityWidget } from './SearchActivityWidget';
 import { HeroSlideRow } from '../../types/database';
-import { fetchHeroSlidesFromSupabase } from '../../utils/supabaseMarketplace';
 
 interface HeroSectionProps {
   onExploreClick: () => void;
@@ -11,31 +10,11 @@ interface HeroSectionProps {
   onRegisterCustomerClick: () => void;
   /** Dipanggil saat slide dengan tautan internal (diawali "/") diklik. */
   onSlideLinkClick?: (path: string) => void;
+  slides: HeroSlideRow[];
+  slidesLoaded: boolean;
 }
 
 const SLIDE_INTERVAL_MS = 6000;
-const SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
-
-/** Baca slide terakhir yang tersimpan di HP agar foto langsung tampil saat dibuka/refresh. */
-function readCachedSlides(): HeroSlideRow[] {
-  try {
-    const raw = localStorage.getItem(SLIDES_CACHE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeCachedSlides(rows: HeroSlideRow[]) {
-  try {
-    if (rows.length > 0) localStorage.setItem(SLIDES_CACHE_KEY, JSON.stringify(rows));
-    else localStorage.removeItem(SLIDES_CACHE_KEY);
-  } catch {
-    // Penyimpanan penuh atau diblokir: abaikan, hero tetap berfungsi tanpa cache.
-  }
-}
 
 /**
  * Hero Beranda berupa slide gambar yang diatur Admin
@@ -46,36 +25,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSearch,
   onRegisterCustomerClick,
   onSlideLinkClick,
+  slides,
+  slidesLoaded,
 }) => {
   const reduceMotion = useReducedMotion();
-  const [slides, setSlides] = useState<HeroSlideRow[]>(() => readCachedSlides());
-  const [slidesLoaded, setSlidesLoaded] = useState(false);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const [fallbackOk, setFallbackOk] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-
-  useEffect(() => {
-    let mounted = true;
-    fetchHeroSlidesFromSupabase()
-      .then((rows) => {
-        if (!mounted) return;
-        setSlides(rows);
-        setSlidesLoaded(true);
-        writeCachedSlides(rows);
-      })
-      .catch((error) => {
-        // Keep the last known-good cached slides; never replace them with an empty
-        // result when the network or Supabase is temporarily unavailable.
-        console.warn('YUKU: gagal memuat slide Beranda; memakai cache/fallback.', error);
-        if (mounted) setSlidesLoaded(true);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;

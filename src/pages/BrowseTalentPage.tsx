@@ -667,6 +667,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   talent={talent}
                   showPrice={false}
                   compact
+                  activityLabels={categories.filter((category) => talent.activities.includes(category.id)).map((category) => category.title)}
                   priceMode={selectedMode === 'online' || selectedMode === 'offline' ? selectedMode : 'all'}
                   onSelect={(id) => onNavigate('/talent/:id', { id })}
                 />

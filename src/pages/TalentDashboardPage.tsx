@@ -2325,42 +2325,54 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           )}
 
                           {b.status === 'paid_held_in_escrow' && (
-                            <>
-                              <button
-                                onClick={() => handleCancelBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-                              >
-                                Tolak
-                              </button>
-                              <button
-                                onClick={() => handleAcceptBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>Terima & Konfirmasi</span>
-                              </button>
-                            </>
+                            new Date(b.start_time).getTime() > Date.now() ? (
+                              <>
+                                <button
+                                  onClick={() => handleCancelBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                                >
+                                  Tolak
+                                </button>
+                                <button
+                                  onClick={() => handleAcceptBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                >
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  <span>Terima & Konfirmasi</span>
+                                </button>
+                              </>
+                            ) : (
+                              <span className="text-xs font-semibold text-amber-700">Waktu sesi telah dimulai/terlewat. Silakan ajukan laporan insiden ke Admin.</span>
+                            )
                           )}
 
                           {b.status === 'confirmed_by_talent' && (
                             <>
-                              <button
-                                onClick={() => handleCancelBooking(b.id)}
-                                disabled={isSubmittingAction}
-                                className="min-h-11 px-3 py-2 text-xs text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
-                              >
-                                Batalkan Jadwal
-                              </button>
-                              <button
-                                onClick={() => handleStartBooking(b)}
-                                disabled={isSubmittingAction}
-                                className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
-                              >
-                                <Clock className="w-3.5 h-3.5" />
-                                <span>Mulai Sesi</span>
-                              </button>
+                              {new Date(b.start_time).getTime() > Date.now() && (
+                                <button
+                                  onClick={() => handleCancelBooking(b.id)}
+                                  disabled={isSubmittingAction}
+                                  className="min-h-11 px-3 py-2 text-xs text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
+                                >
+                                  Batalkan Jadwal
+                                </button>
+                              )}
+                              {Date.now() < new Date(b.start_time).getTime() - 15 * 60 * 1000 ? (
+                                <span className="text-xs font-semibold text-slate-500">Tombol mulai tersedia 15 menit sebelum jadwal.</span>
+                              ) : Date.now() < new Date(b.end_time).getTime() ? (
+                                <button
+                                  onClick={() => handleStartBooking(b)}
+                                  disabled={isSubmittingAction}
+                                  className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                >
+                                  <Clock className="w-3.5 h-3.5" />
+                                  <span>Mulai Sesi</span>
+                                </button>
+                              ) : (
+                                <span className="text-xs font-semibold text-amber-700">Waktu sesi telah berakhir. Silakan ajukan laporan insiden ke Admin.</span>
+                              )}
                             </>
                           )}
 

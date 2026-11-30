@@ -27,17 +27,50 @@ DECLARE
   v_actor uuid := auth.uid();
 BEGIN
   IF NEW.status IS NOT DISTINCT FROM OLD.status THEN
+    IF NEW.status_before_dispute IS DISTINCT FROM OLD.status_before_dispute
+       AND pg_trigger_depth() <= 1
+       AND session_user NOT IN ('postgres', 'supabase_admin')
+       AND COALESCE(auth.jwt() ->> 'role', '') <> 'service_role' THEN
+      RAISE EXCEPTION 'Akses Ditolak: snapshot status sengketa hanya dapat diubah melalui alur moderasi laporan.';
+    END IF;
     RETURN NEW;
   END IF;
 
-  -- Booking, Finance, and Support actions can legitimately resolve
-  -- operational booking states through their individually guarded RPCs.
-  IF public.has_admin_permission('booking')
-     OR public.has_admin_permission('finance')
-     OR public.has_admin_permission('support') THEN
+  -- Support can place a booking on hold only while a related report is active.
+  IF public.has_admin_permission('support')
+     AND NEW.status = 'disputed_hold'::public.booking_status_type
+     AND OLD.status IN (
+       'paid_held_in_escrow'::public.booking_status_type,
+       'confirmed_by_talent'::public.booking_status_type,
+       'in_progress'::public.booking_status_type,
+       'completed'::public.booking_status_type
+     )
+     AND NEW.status_before_dispute = COALESCE(OLD.status_before_dispute, OLD.status)
+     AND EXISTS (
+       SELECT 1 FROM public.reports_complaints rc
+       WHERE rc.booking_id = OLD.id
+         AND rc.status IN ('open'::public.report_status_type, 'investigating'::public.report_status_type)
+     ) THEN
     RETURN NEW;
   END IF;
 
+  -- Support can restore the exact pre-dispute state only after every related
+  -- report is no longer open/investigating, and must clear the snapshot.
+  IF public.has_admin_permission('support')
+     AND OLD.status = 'disputed_hold'::public.booking_status_type
+     AND OLD.status_before_dispute IS NOT NULL
+     AND NEW.status = OLD.status_before_dispute
+     AND NEW.status_before_dispute IS NULL
+     AND NOT EXISTS (
+       SELECT 1 FROM public.reports_complaints rc
+       WHERE rc.booking_id = OLD.id
+         AND rc.status IN ('open'::public.report_status_type, 'investigating'::public.report_status_type)
+     ) THEN
+    RETURN NEW;
+  END IF;
+
+  -- Internal trigger cascades and trusted backend callbacks are the only
+  -- generic bypasses. Scoped Admin permissions are not a trigger bypass.
   IF session_user IN ('postgres', 'supabase_admin')
      OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
      OR pg_trigger_depth() > 1 THEN
@@ -78,7 +111,7 @@ BEGIN
 
   ELSIF NEW.status = 'disputed_hold'::public.booking_status_type THEN
     IF v_actor IS NULL OR v_actor NOT IN (OLD.customer_id, OLD.talent_id) THEN
-      RAISE EXCEPTION 'Hanya peserta booking atau Admin yang dapat menahan booking karena sengketa.';
+      RAISE EXCEPTION 'Hanya peserta booking atau Admin Support melalui alur laporan yang dapat menahan booking.';
     END IF;
     IF NOT EXISTS (
       SELECT 1 FROM public.reports_complaints rc
@@ -93,7 +126,7 @@ BEGIN
     'refunded'::public.booking_status_type,
     'expired'::public.booking_status_type
   ) THEN
-    RAISE EXCEPTION 'Perubahan status ini hanya boleh dilakukan backend pembayaran atau Admin.';
+    RAISE EXCEPTION 'Perubahan status ini hanya boleh dilakukan backend pembayaran atau alur Admin yang berwenang.';
   END IF;
 
   RETURN NEW;
@@ -107,11 +140,11 @@ SECURITY DEFINER
 SET search_path TO ''
 AS $function$
 BEGIN
-  IF public.has_admin_permission('booking')
-     OR public.has_admin_permission('finance')
-     OR public.has_admin_permission('support')
-     OR session_user IN ('postgres', 'supabase_admin')
-     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role' THEN
+  -- Only database-owned cascades and trusted backend callbacks skip this
+  -- validator. Booking/Finance/Support permissions never disable invariants.
+  IF session_user IN ('postgres', 'supabase_admin')
+     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+     OR pg_trigger_depth() > 1 THEN
     RETURN NEW;
   END IF;
 
@@ -129,7 +162,8 @@ BEGIN
     'paid_held_in_escrow'::public.booking_status_type,
     'confirmed_by_talent'::public.booking_status_type,
     'in_progress'::public.booking_status_type,
-    'completed'::public.booking_status_type
+    'completed'::public.booking_status_type,
+    'disputed_hold'::public.booking_status_type
   ) THEN
     IF NEW.start_time IS DISTINCT FROM OLD.start_time
        OR NEW.end_time IS DISTINCT FROM OLD.end_time
@@ -138,6 +172,27 @@ BEGIN
        OR NEW.meeting_location_address IS DISTINCT FROM OLD.meeting_location_address THEN
       RAISE EXCEPTION 'Akses Ditolak: Jadwal dan lokasi booking yang telah dibayar tidak dapat diubah sepihak.';
     END IF;
+  END IF;
+
+  -- The dispute snapshot can only be set/cleared by the tightly scoped
+  -- Support transition accepted by guard_booking_status_actor().
+  IF NEW.status_before_dispute IS DISTINCT FROM OLD.status_before_dispute
+     AND NOT (
+       public.has_admin_permission('support')
+       AND (
+         (
+           NEW.status = 'disputed_hold'::public.booking_status_type
+           AND NEW.status_before_dispute = COALESCE(OLD.status_before_dispute, OLD.status)
+         )
+         OR (
+           OLD.status = 'disputed_hold'::public.booking_status_type
+           AND OLD.status_before_dispute IS NOT NULL
+           AND NEW.status = OLD.status_before_dispute
+           AND NEW.status_before_dispute IS NULL
+         )
+       )
+     ) THEN
+    RAISE EXCEPTION 'Akses Ditolak: snapshot status sengketa hanya dapat dikelola melalui alur moderasi Support.';
   END IF;
 
   IF NEW.status IS DISTINCT FROM OLD.status THEN
@@ -175,6 +230,14 @@ BEGIN
     ELSIF OLD.status = 'completed'::public.booking_status_type
        AND NEW.status NOT IN ('disputed_hold'::public.booking_status_type) THEN
       RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'disputed_hold'::public.booking_status_type
+       AND (
+         OLD.status_before_dispute IS NULL
+         OR NEW.status IS DISTINCT FROM OLD.status_before_dispute
+         OR NEW.status_before_dispute IS NOT NULL
+         OR NOT public.has_admin_permission('support')
+       ) THEN
+      RAISE EXCEPTION 'Booking sengketa hanya dapat dipulihkan Support ke status sebelum sengketa setelah laporan selesai.';
     ELSIF OLD.status IN (
       'refunded'::public.booking_status_type,
       'cancelled_by_customer'::public.booking_status_type,
@@ -188,6 +251,11 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
+
+COMMENT ON FUNCTION public.guard_booking_status_actor() IS
+'Scoped Admins do not bypass booking status actor checks. Support may only hold/restore a booking through an active-report resolution flow.';
+COMMENT ON FUNCTION public.validate_booking_update() IS
+'Booking financial/participant snapshots are immutable to scoped Admins. Support dispute restoration is limited to the recorded pre-dispute status.';
 
 CREATE OR REPLACE FUNCTION public.handle_payout_status_update()
 RETURNS trigger

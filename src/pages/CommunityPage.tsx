@@ -199,7 +199,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="yuku-brand-canvas min-h-screen pb-24">
-      <div className="mx-auto min-h-screen w-full max-w-3xl bg-[#F6F1FF] px-3 py-3 sm:px-5 sm:py-5">
+      <div className="mx-auto min-h-screen w-full max-w-3xl bg-transparent px-3 py-3 sm:px-5 sm:py-5">
         <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <main className="min-w-0">
             <section className="rounded-2xl border border-white bg-white/95 px-3.5 py-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/10 sm:px-5 sm:py-4 sm:shadow-sm">

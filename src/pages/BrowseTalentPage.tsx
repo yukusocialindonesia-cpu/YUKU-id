@@ -548,14 +548,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
-          <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:pb-2">
+          <p className="mb-1.5 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori aktivitas</p>
+          <div className="grid grid-cols-3 gap-1.5 px-0.5 sm:grid-cols-4 sm:gap-2 lg:grid-cols-5">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`min-h-8 sm:min-h-9 shrink-0 rounded-full px-3 max-[400px]:px-2.5 sm:px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`flex min-h-9 w-full min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 text-[10px] font-semibold leading-tight transition-all ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
-              <span className="inline-flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-current" />Semua</span>
+              <Star className="h-3.5 w-3.5 shrink-0 fill-current" />
+              <span className="truncate">Semua</span>
             </button>
             {categories.map((cat) => (
               <button
@@ -563,9 +565,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
-                className={`min-h-9 shrink-0 rounded-full px-3.5 text-[10px] font-semibold whitespace-nowrap transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                title={cat.title}
+                className={`flex min-h-9 w-full min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 text-[10px] font-semibold leading-tight transition-all ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
-                <span className="inline-flex items-center gap-1.5">{getActivityIcon(cat)}{cat.title}</span>
+                <span className="shrink-0">{getActivityIcon(cat)}</span>
+                <span className="truncate">{cat.title}</span>
               </button>
             ))}
           </div>

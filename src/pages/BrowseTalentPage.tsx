@@ -546,8 +546,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Reset semua filter
             </button>
           </div>
-        </div>
-        {/* Kategori selalu terlihat di semua ukuran layar; cukup satu baris geser. */}
+        {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
           <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:pb-2">
             <button
@@ -588,6 +587,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               {mode.label}
             </button>
           ))}
+        </div>
         </div>
 
         </div>

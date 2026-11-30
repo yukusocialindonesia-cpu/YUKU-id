@@ -324,3 +324,50 @@ p[class*="text-[11.5px]"] {
   background: var(--yuku-background);
   color: var(--yuku-text);
 }
+
+
+/* YUKU app-wide premium refresh: consistent surfaces, controls and mobile rhythm. */
+:root {
+  --yuku-radius-card: 20px;
+  --yuku-radius-control: 14px;
+  --yuku-shadow-card: 0 8px 26px rgba(61, 17, 116, .085);
+}
+main {
+  min-width: 0;
+}
+main :where(article, [role="listitem"]) {
+  border-color: rgba(108, 29, 201, .12);
+}
+main :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+main :where(button:active, [role="button"]:active) {
+  transform: scale(.985);
+}
+main :where(input, select, textarea) {
+  background-color: #FFFFFF;
+  color: #28133D;
+  border: 1px solid rgba(108, 29, 201, .2);
+}
+main :where(input, select, textarea):focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .14);
+  outline: none;
+}
+@media (max-width: 767px) {
+  main {
+    overflow-x: clip;
+  }
+  main :where(img) {
+    max-width: 100%;
+  }
+  .yuku-home-feed {
+    background: #F6F1FF;
+  }
+  .yuku-home-feed :where(article, [class*="shadow"]) {
+    box-shadow: 0 6px 20px rgba(61, 17, 116, .075);
+  }
+}

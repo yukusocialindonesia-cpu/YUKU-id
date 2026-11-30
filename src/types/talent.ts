@@ -40,6 +40,8 @@ export interface TalentProfile {
   activities: ActivityCategoryId[];
   serviceOffers?: TalentServiceOffer[];
   hourlyRate?: number;
+  /** Legacy online field; mirrors hourlyRate for compatibility. */
+  onlineChatRate?: number;
   minimumBookingHours?: number;
   languages?: string[];
   interests?: string[];

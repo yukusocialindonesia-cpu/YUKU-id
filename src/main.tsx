@@ -15,6 +15,12 @@ if (!Capacitor.isNativePlatform() && typeof window !== 'undefined' && 'serviceWo
   }, { once: true });
 }
 
+// Native-only marker: lets the Android/iOS shell use app-specific layout without changing the website.
+if (Capacitor.isNativePlatform()) {
+  document.documentElement.classList.add('native-app');
+  document.body.classList.add('native-app');
+}
+
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root tidak ditemukan');
 

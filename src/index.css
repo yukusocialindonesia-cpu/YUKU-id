@@ -614,19 +614,35 @@ html, body {
 }
 
 
-/* One shared YUKU wallpaper behind the app; white remains reserved for content surfaces. */
+/* Single subtle YUKU wallpaper layer. Keep content surfaces clean and readable. */
 html, body {
   min-height: 100%;
 }
+html {
+  background: #f8f5ff;
+}
 body {
-  background-color: #f8f4ff !important;
-  background-image: url('/yuku-brand-background.svg') !important;
-  background-repeat: no-repeat !important;
-  background-position: center top !important;
-  background-size: 100% 100vh !important;
-  background-attachment: fixed !important;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/yuku-brand-background.svg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  opacity: .22;
 }
 #root {
+  position: relative;
+  z-index: 1;
   background: transparent !important;
 }
 #root > div.min-h-screen {

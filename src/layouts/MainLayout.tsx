@@ -34,7 +34,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
   return (
     <div
-      className={`min-h-screen flex flex-col ${currentPath === '/' ? 'bg-[#F6F1FF]' : 'bg-[#F6F1FF]'} text-[#24133D] ${
+      className={`min-h-screen flex flex-col bg-transparent text-[#24133D] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >

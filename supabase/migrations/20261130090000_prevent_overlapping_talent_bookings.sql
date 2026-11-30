@@ -1,9 +1,10 @@
 -- Prevent two active bookings from reserving the same Talent time window.
 -- The old GiST index accelerated overlap lookups but did not enforce uniqueness.
 ALTER TABLE public.bookings
-  DROP CONSTRAINT IF EXISTS bookings_no_overlapping_active_talent;
+  DROP CONSTRAINT IF EXISTS bookings_talent_id_tstzrange_excl;
 
-DROP INDEX IF EXISTS public.bookings_talent_id_tstzrange_excl;
+ALTER TABLE public.bookings
+  DROP CONSTRAINT IF EXISTS bookings_no_overlapping_active_talent;
 
 ALTER TABLE public.bookings
   ADD CONSTRAINT bookings_no_overlapping_active_talent

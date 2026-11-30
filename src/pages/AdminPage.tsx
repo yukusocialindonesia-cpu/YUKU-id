@@ -500,7 +500,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setBookings([]);
       }
 
-      // SUPPORT: KTP Customer and incident reports. KTP query is already role-scoped by RLS.
+      // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
       if (canSupport) {
         const { data: allIdentityRows, error: identityFetchError } = await supabase
           .from('user_identities')

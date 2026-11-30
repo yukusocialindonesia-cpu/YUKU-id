@@ -409,7 +409,6 @@ BEGIN
   END IF;
 END;
 $;
-
 -- Stage D.5: multi-profile booking authorization must not depend on primary users.role.
 DO $$
 DECLARE

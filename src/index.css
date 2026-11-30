@@ -1065,3 +1065,69 @@ html {
     min-height: 100dvh;
   }
 }
+
+
+/* =========================================================
+   YUKU UI CONSISTENCY — December 2026
+   Canonical shared tokens for new and existing UI components.
+   Keep this block last so it wins over legacy token declarations.
+   No route, content, pricing, or business logic changes.
+   ========================================================= */
+:root {
+  --yuku-primary: #6C1DCB;
+  --yuku-primary-royal: #9B4DE0;
+  --yuku-primary-dark: #48118A;
+  --yuku-background: #F7F2FC;
+  --yuku-surface: #FFFFFF;
+  --yuku-white: #FFFFFF;
+  --yuku-text: #28133D;
+  --yuku-muted: #766B82;
+  --yuku-primary-soft: rgba(108, 29, 203, .08);
+  --yuku-primary-border: rgba(108, 29, 203, .14);
+  --yuku-brand-primary: #6C1DCB;
+  --yuku-brand-secondary: #9B4DE0;
+  --yuku-brand-deep: #48118A;
+  --yuku-canvas: #F7F2FC;
+  --yuku-panel: #FFFFFF;
+  --yuku-line: rgba(108, 29, 203, .14);
+  --yuku-card-radius: 16px;
+  --yuku-control-radius: 12px;
+  --yuku-card-shadow: 0 4px 16px rgba(72, 17, 138, .07);
+  --yuku-panel-shadow: 0 8px 24px rgba(72, 17, 138, .09);
+  --yuku-font-page-title: 23px;
+  --yuku-font-section-title: 17px;
+  --yuku-font-card-title: 15px;
+  --yuku-font-body: 14px;
+  --yuku-font-control: 14px;
+  --yuku-font-label: 12px;
+  --yuku-font-meta: 12px;
+}
+
+/* Shared surfaces: consistent corners, quiet borders and restrained elevation. */
+.yuku-surface,
+.yuku-panel-elevated {
+  border-color: var(--yuku-line);
+  border-radius: var(--yuku-card-radius);
+  box-shadow: var(--yuku-card-shadow);
+  background-color: var(--yuku-panel);
+}
+
+.yuku-primary-action {
+  background: linear-gradient(135deg, var(--yuku-brand-primary), var(--yuku-brand-secondary));
+  border-radius: var(--yuku-control-radius);
+  box-shadow: 0 4px 12px rgba(108, 29, 203, .18);
+}
+
+/* Keep the app canvas calm; reserve the brighter purple for actions and highlights. */
+.yuku-page-canvas,
+.yuku-app-home,
+.yuku-app-explore,
+.yuku-app-community,
+.yuku-app-profile {
+  color: var(--yuku-text);
+}
+
+/* Readable text floor for essential labels without overriding deliberately tiny badges. */
+.yuku-home-feed :where(.section-title, [data-yuku-label="true"]) {
+  font-size: max(12px, 1em);
+}

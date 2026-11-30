@@ -1065,7 +1065,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#6C1DC9]" />
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                  Jadwal Ketersediaan
+                  Jadwal Talent
                 </h2>
               </div>
 
@@ -1130,7 +1130,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                                     year: 'numeric',
                                   })}{' '}
                                   • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} WIB{' '}
-                                  {s.is_available ? '(Tersedia)' : '(Libur)'}
+                                  {s.is_available ? '(Available)' : '(Unavailable)'}
                                 </span>
                               ))}
                             </div>

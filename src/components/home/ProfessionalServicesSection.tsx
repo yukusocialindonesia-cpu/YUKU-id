@@ -90,12 +90,12 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
             const Icon = iconMap[category.icon_name] || BriefcaseBusiness;
             const expanded = expandedId === category.id;
             return (
-              <article key={category.id} className={`overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#661EC8]/35 shadow-md shadow-[#661EC8]/[0.06]' : 'border-[#661EC8]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
+              <article key={category.id} className={`h-fit overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#661EC8]/35 shadow-md shadow-[#661EC8]/[0.06]' : 'border-[#661EC8]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex min-h-[98px] w-full flex-col items-start justify-between gap-2.5 p-2.5 text-left sm:min-h-[124px] sm:gap-3 sm:p-4"
+                  className="flex h-[100px] w-full flex-col items-start justify-between gap-2.5 p-2.5 text-left sm:h-[124px] sm:gap-3 sm:p-4"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[#661EC8] text-white shadow-[0_4px_10px_rgba(108,29,201,0.16)] sm:h-9 sm:w-9 sm:rounded-xl">
                     <Icon className="h-[18px] w-[18px]" />

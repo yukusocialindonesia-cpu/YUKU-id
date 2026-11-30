@@ -61,7 +61,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   }, []);
 
   return (
-    <section className="bg-transparent py-6 sm:py-10">
+    <section className="bg-transparent py-3 sm:py-8">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>

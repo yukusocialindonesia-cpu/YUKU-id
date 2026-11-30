@@ -212,21 +212,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
+        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-3.5 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
           <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
-              <p className="mt-1 text-[13px] font-semibold text-white">Mau melakukan apa hari ini?</p>
-            </div>
-          </div>
-          <div className="relative z-10 mt-4">
+          <div className="relative z-10 mt-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[300px] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[300px] text-[13px] leading-[1.55] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
+            <h1 className="mt-2 max-w-[300px] text-[23px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
+            <p className="mt-1.5 max-w-[300px] text-[13px] leading-[1.5] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-2.5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>

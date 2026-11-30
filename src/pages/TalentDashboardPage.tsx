@@ -2695,8 +2695,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <option value="">Pilih kategori layanan</option>
                   {serviceCategories.filter((c) => {
                     if (c.is_active === false) return false;
-                    if (profileForm.serviceMode === 'Hanya Online') return c.is_online_available === true;
-                    if (profileForm.serviceMode === 'Hanya Offline') return c.is_offline_available === true;
+                    if (profileForm.serviceMode === 'Online Only') return c.is_online_available === true;
+                    if (profileForm.serviceMode === 'Offline Only') return c.is_offline_available === true;
                     return c.is_online_available === true || c.is_offline_available === true;
                   }).map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
@@ -3835,8 +3835,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
               >
                 <option value="Offline & Online">Offline (Publik) & Online Chat</option>
-                <option value="Hanya Offline">Hanya Tatap Muka di Tempat Publik</option>
-                <option value="Hanya Online">Hanya Teman Online (Chat/Video)</option>
+                <option value="Offline Only">Hanya Tatap Muka di Tempat Publik</option>
+                <option value="Online Only">Hanya Teman Online (Chat/Video)</option>
               </select>
             </div>
           </div>

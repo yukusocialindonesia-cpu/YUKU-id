@@ -565,32 +565,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </div>
             </div>
 
-            {/* Service Mode */}
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              <span className="font-semibold text-slate-500">Metode:</span>
-              <div className="inline-flex p-1 bg-white/70 border border-purple-100/80 shadow-inner rounded-full">
-                {[
-                  { id: 'all', label: 'Semua' },
-                  { id: 'offline', label: 'Offline' },
-                  { id: 'online', label: 'Online' },
-                ].map((mode) => (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    onClick={() => setSelectedMode(mode.id)}
-                    aria-pressed={selectedMode === mode.id}
-                    className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
-                      selectedMode === mode.id
-                        ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {mode.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             <div className="text-slate-500 font-medium tabular-nums">
               Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
@@ -630,6 +604,24 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
+        <div className="mb-2 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter mode layanan">
+          <span className="shrink-0 text-[10px] font-bold text-slate-500">Mode</span>
+          {[
+            { id: 'all', label: 'Semua' },
+            { id: 'offline', label: 'Offline' },
+            { id: 'online', label: 'Online' },
+          ].map((mode) => (
+            <button
+              key={mode.id}
+              type="button"
+              onClick={() => setSelectedMode(mode.id)}
+              aria-pressed={selectedMode === mode.id}
+              className={`min-h-8 shrink-0 rounded-full px-3 text-[10px] font-semibold transition-all ${selectedMode === mode.id ? 'bg-[#330089] text-white shadow-sm' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
         <div className="mb-2 mt-2 flex items-center justify-between gap-2">

@@ -2693,7 +2693,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                 >
                   <option value="">Pilih kategori layanan</option>
-                  {serviceCategories.filter((c) => c.is_active !== false).map((c) => (
+                  {serviceCategories.filter((c) => {
+                    if (c.is_active === false) return false;
+                    if (profileForm.serviceMode === 'Online Only') return c.is_online_available === true;
+                    if (profileForm.serviceMode === 'Offline Only') return c.is_offline_available === true;
+                    return c.is_online_available === true || c.is_offline_available === true;
+                  }).map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>

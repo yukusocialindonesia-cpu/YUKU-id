@@ -60,17 +60,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     return <Sparkles className={iconClass} />;
   };
 
-
   return (
     <section className="relative w-full bg-transparent py-3 sm:py-8">
-      <style>{`
-        @keyframes yuku-activity-pulse {
-          0%, 100% { transform: scale(1); box-shadow: 0 4px 10px rgba(83,22,157,.18); }
-          50% { transform: scale(1.045); box-shadow: 0 6px 14px rgba(83,22,157,.28), 0 0 0 3px rgba(124,53,213,.10); }
-        }
-        .activity-icon-pulse { animation: yuku-activity-pulse 3.2s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .activity-icon-pulse { animation: none; } }
-      `}</style>
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
           <div className="min-w-0">
@@ -116,14 +107,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
-            {categories.map((cat, index) => (
+            {categories.map((cat) => (
               <button
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E5D5F7] bg-white px-1.5 py-2 text-center text-[#3B1768] shadow-[0_4px_14px_rgba(83,22,157,0.10),0_1px_3px_rgba(40,19,61,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#661EC8]/35 hover:shadow-[0_10px_22px_rgba(83,22,157,0.16),0_3px_6px_rgba(40,19,61,0.06)] active:translate-y-0 active:scale-[0.97] active:shadow-[0_2px_6px_rgba(83,22,157,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="activity-icon-pulse relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.22)] ring-1 ring-[#661EC8]/15 transition-all duration-200 group-hover:brightness-110 sm:h-11 sm:w-11" style={{ animationDelay: `${(index % 6) * 180}ms` }}>
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_7px_15px_rgba(102,30,200,.22)] ring-1 ring-[#661EC8]/15 transition-all duration-200 group-hover:brightness-110 sm:h-11 sm:w-11">
                   {getIcon(cat.iconName, cat.title)}
                 </span>
                 <span className="line-clamp-2 w-full break-words text-[9.5px] font-bold leading-tight text-[#3B1768] sm:text-xs">

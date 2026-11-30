@@ -26,9 +26,9 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
       <div
-        className="relative bg-white/95 rounded-[1.75rem] max-w-lg w-full max-h-[90dvh] flex flex-col shadow-[0_30px_90px_-28px_rgba(15,23,42,0.55)] border border-white/90 ring-1 ring-white/50 backdrop-blur-2xl overflow-hidden"
+        className="relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1rem)] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
@@ -42,7 +42,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-4 sm:p-6 overflow-y-auto">{children}</div>
+        <div className="min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>
   );

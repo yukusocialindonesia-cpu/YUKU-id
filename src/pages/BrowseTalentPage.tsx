@@ -502,7 +502,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
 
-        <div className="sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none">
+        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] xl:static z-30 -mx-3 border-b border-purple-100/80 bg-white/95 px-3 pb-2 pt-1 shadow-[0_8px_18px_rgba(51,0,137,0.05)] sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-0 sm:shadow-none">
         {/* Filter Bar Controls */}
         <div className="relative rounded-xl border border-slate-100 bg-white p-1.5 shadow-[0_4px_14px_rgba(35,16,64,0.05)] sm:mb-8 sm:space-y-4 sm:rounded-[22px] sm:p-5 sm:shadow-sm mb-1 space-y-1.5">
           {/* Row 1: Full-width search */}

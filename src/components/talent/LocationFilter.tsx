@@ -22,6 +22,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [dropdownTop, setDropdownTop] = useState(0);
+  const [listMaxHeight, setListMaxHeight] = useState(288);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const groupedCities: DynamicCityGroup[] = useMemo(
@@ -76,7 +77,10 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
 
     const updateDropdownPosition = () => {
       if (triggerRef.current) {
-        setDropdownTop(triggerRef.current.getBoundingClientRect().bottom + 8);
+        const top = triggerRef.current.getBoundingClientRect().bottom + 8;
+        setDropdownTop(top);
+        // Keep the searchable city list inside short phone viewports.
+        setListMaxHeight(Math.max(120, Math.min(288, window.innerHeight - top - 112)));
       }
     };
 
@@ -176,7 +180,8 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
             </div>
           </div>
 
-          <div className="max-h-72 overflow-y-auto p-2 space-y-1 text-sm">
+          <div style={{ maxHeight: `${listMaxHeight}px` }}
+            className="overflow-y-auto overscroll-contain p-2 space-y-1 text-sm">
             {/* All Cities Option */}
             <button
               type="button"

@@ -1442,12 +1442,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       Mode Aktivitas *
                     </label>
                     <select
-                      value={requiredBookingMode}
+                      value={bookingMode}
                       disabled
                       aria-describedby="booking-mode-hint"
                       className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {requiredBookingMode === 'online' ? (
+                      {bookingMode === 'online' ? (
                         <option value="online">Online Companion / Video Chat</option>
                       ) : (
                         <option value="offline">Tatap Muka di Tempat Publik (Offline)</option>

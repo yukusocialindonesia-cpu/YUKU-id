@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="col-span-2 space-y-3 md:space-y-4 rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.035] p-4 md:p-6 shadow-[0_20px_55px_-35px_rgba(0,0,0,0.8)] backdrop-blur-xl">
             <BrandLogo size="md" showTagline={true} inverted={true} />
             <p className="text-sm text-slate-200 leading-relaxed max-w-sm mt-2 md:mt-3">
-              YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan individu untuk berbagi momen aktivitas sosial yang positif, aman, dan beradab.
+              YUKU menghubungkan pengguna dengan teman aktivitas, komunitas, dan penyedia layanan profesional untuk menciptakan pengalaman nyata secara online maupun offline, dengan mengutamakan keamanan dan kepercayaan.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <div className="inline-flex min-h-11 items-center gap-2 rounded-full border border-purple-300/15 bg-purple-300/[0.07] px-3 py-2 text-xs sm:text-sm text-purple-100">

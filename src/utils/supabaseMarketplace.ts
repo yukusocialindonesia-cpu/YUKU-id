@@ -191,7 +191,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
     .eq('is_approved', true)
     .order('is_approved', { ascending: false });
@@ -340,7 +340,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, online_chat_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
     )
     .eq('is_approved', true)
     .in('id', uniqueIds);

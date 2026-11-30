@@ -11,6 +11,7 @@ export interface ActivityCategory {
   iconName: string;
   examples: string[];
   isOnlineAvailable: boolean;
+  isOfflineAvailable: boolean;
 }
 
 export type GenderType = 'Pria' | 'Wanita' | 'Semua';

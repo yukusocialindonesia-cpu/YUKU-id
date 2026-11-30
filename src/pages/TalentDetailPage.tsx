@@ -250,7 +250,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       const mediaRows = (mediaRes.data || []) as any[];
       setTalent(talentData);
       setBookingMode(talentData?.serviceMode === 'Online Only' ? 'online' : 'offline');
-      setDurationHours(Math.max(1, Math.min(5, talentData?.minimumBookingHours ?? 1)));
+      setDurationHours(Math.max(1, Math.min(24, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
@@ -1531,7 +1531,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       onChange={(e) => setDurationHours(Number(e.target.value))}
                       className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
-                      {Array.from({ length: 6 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
+                      {Array.from({ length: 25 - (talent?.minimumBookingHours ?? 1) }, (_, index) => (talent?.minimumBookingHours ?? 1) + index).map((hours) => (
                         <option key={hours} value={hours}>{hours} Jam</option>
                       ))}
                     </select>

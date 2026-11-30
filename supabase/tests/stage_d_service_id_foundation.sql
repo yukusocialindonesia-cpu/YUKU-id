@@ -397,7 +397,7 @@ $$;
 
 
 -- The UI capability snapshot must agree with the database Customer profile requirement.
-DO $
+DO $$
 DECLARE
   v_access_snapshot_function TEXT;
 BEGIN

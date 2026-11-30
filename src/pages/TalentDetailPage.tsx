@@ -133,17 +133,9 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [durationHours, setDurationHours] = useState(1);
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
-  const [bookingMode, setBookingMode] = useState<'offline' | 'online'>('offline');
-
   const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
   const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
-  const requiredBookingMode: 'offline' | 'online' = selectedServiceCategory?.isOnlineAvailable ? 'online' : 'offline';
-
-  useEffect(() => {
-    if (selectedServiceOffer && selectedServiceCategory) {
-      setBookingMode(requiredBookingMode);
-    }
-  }, [selectedServiceId, selectedServiceCategory?.id, selectedServiceCategory?.isOnlineAvailable]);
+  const bookingMode: 'offline' | 'online' = selectedServiceCategory?.isOnlineAvailable ? 'online' : 'offline';
 
   // Tomorrow date string as minimum booking date
   const tomorrow = new Date();
@@ -259,7 +251,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       }
       const mediaRows = (mediaRes.data || []) as any[];
       setTalent(talentData);
-      setBookingMode(talentData?.serviceMode === 'Online Only' ? 'online' : 'offline');
       setDurationHours(Math.max(1, Math.min(23, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);

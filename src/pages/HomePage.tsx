@@ -211,29 +211,31 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2 pb-1.5 md:hidden">
-        <div className="relative isolate overflow-hidden rounded-[24px] border border-[#E8DDF8] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] text-white shadow-[0_12px_30px_rgba(61,17,116,.16)] sm:rounded-[28px]">
-          {heroSlides.length > 0 && (
-            <div className="relative h-[108px] overflow-hidden sm:h-[132px]">
-              <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#421078]/55 to-transparent" />
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-2.5 pb-2 md:hidden">
+        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-3.5 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
+          <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
+          <div className="relative z-10 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
+              <p className="mt-1 text-[13px] font-semibold text-white">Mau melakukan apa hari ini?</p>
             </div>
-          )}
-          <div className="relative z-10 px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.12em] text-white/85">
-              <Sparkles className="h-3 w-3" /> TEMAN UNTUK SETIAP MOMEN
+          </div>
+          <div className="relative z-10 mt-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
+              <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[320px] text-[23px] font-extrabold leading-[1.1] tracking-[-0.045em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[320px] text-[12px] leading-[1.5] text-white/80 sm:text-sm">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-            <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4.5 text-[12px] font-extrabold text-[#53169D] shadow-[0_6px_18px_rgba(24,8,48,0.18)] transition hover:-translate-y-0.5 active:scale-[0.97]">
-                Mulai Jelajah <Search className="h-3.5 w-3.5" />
-              </button>
-              <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-3.5 text-[11px] font-semibold text-white transition hover:bg-white/20 active:scale-[0.98]">
-                <BriefcaseBusiness className="h-3.5 w-3.5" />
-                Jasa profesional
-              </button>
-            </div>
+            <h1 className="mt-2.5 max-w-[300px] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
+            <p className="mt-2 max-w-[300px] text-[13px] leading-[1.55] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
+              Mulai Jelajah <Search className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="relative z-10 mt-3">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-3.5 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]">
+              <BriefcaseBusiness className="h-3.5 w-3.5" />
+              <span className="text-[10px] font-semibold">Butuh jasa profesional?</span>
+              <span className="text-[10px] font-bold text-white">Jelajahi di sini ›</span>
+            </button>
           </div>
         </div>
       </motion.section>

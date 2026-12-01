@@ -900,7 +900,7 @@ body {
 .native-app .yuku-explore-filter-sticky::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
   top: calc(-1 * max(env(safe-area-inset-top, 0px), 24px));
   left: -100vw;

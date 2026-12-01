@@ -975,7 +975,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         *Selfie wajah biasa, tidak perlu memegang KTP. Hanya Admin berwenang yang dapat memeriksa.
                       </span>
                     </div>
-                  </div>
+                  </div>}
 
                   {talentStep === 2 && <>
                   {/* Headline & Foto Profil */}

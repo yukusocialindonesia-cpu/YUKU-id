@@ -77,11 +77,14 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
     const customerAvailable = accessSnapshot
       ? accessSnapshot.capabilities.customer.available
       : role === 'customer';
-    if (role === 'admin' || !customerAvailable) {
+    const talentWorkspaceAvailable = accessSnapshot
+      ? accessSnapshot.capabilities.talent?.status === 'approved'
+      : role === 'talent';
+    if (role === 'admin' || talentWorkspaceAvailable || !customerAvailable) {
       setProfile(null);
       setIsLoading(false);
       onNavigateRef.current(
-        role === 'talent' ? '/dashboard-talent'
+        role === 'talent' || talentWorkspaceAvailable ? '/dashboard-talent'
           : accessSnapshot?.capabilities.professionalProvider ? '/daftar-jasa-profesional'
             : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')
               ? '/merchant-center' : '/',

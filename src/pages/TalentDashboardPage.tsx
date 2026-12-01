@@ -713,11 +713,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     };
   }, [recordedVoiceUrl]);
 
-  // Derived Approval Status (KTP verified + users.account_status active + users.is_verified_18 true)
-  const isApproved =
+  // Keep Admin approval and identity verification as separate statuses.
+  const isKtpVerified =
     identity?.ktp_verification_status === 'verified' &&
     userAccount?.account_status === 'active' &&
     userAccount?.is_verified_18 === true;
+  const activeApprovedServiceCount = talentServices.filter(
+    (service) => service.approval_status === 'approved' && service.is_active
+  ).length;
+  const profileBasicsComplete = Boolean(
+    profile?.avatar_url && profile?.headline?.trim() && profile?.bio?.trim() && profile?.city?.trim()
+  );
 
   // Financial Calculations (derived from talent_earnings ledger)
   const completedBookings = bookings.filter((b) => b.status === 'completed');
@@ -1829,28 +1835,20 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   {profile?.display_name || 'Talent YUKU'}
                 </h1>
 
-                {/* Approval Badge */}
-                {isApproved ? (
-                  <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    <span>Aktif di Katalog</span>
-                  </span>
-                ) : (
-                  <span className="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    <span>Menunggu Kurasi Admin</span>
-                  </span>
-                )}
+                <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Disetujui Admin</span>
+                </span>
 
-                {/* KTP Status */}
-                {identity?.ktp_verification_status === 'verified' && userAccount?.is_verified_18 ? (
+                {/* KTP is a separate identity check, not the Talent application approval. */}
+                {isKtpVerified ? (
                   <span className="px-2.5 py-0.5 bg-[#F6F1FF] text-purple-900 text-[11px] font-bold rounded-full flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     <span>KTP Terverifikasi 18+</span>
                   </span>
                 ) : (
                   <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-[11px] font-medium rounded-full">
-                    KTP: {identity?.ktp_verification_status || 'unsubmitted'}
+                    KTP: {identity?.ktp_verification_status === 'pending_review' ? 'Menunggu pemeriksaan' : identity?.ktp_verification_status === 'rejected' ? 'Perlu diperbaiki' : 'Belum terverifikasi'}
                   </span>
                 )}
               </div>
@@ -1891,6 +1889,56 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
         </div>
+
+        {/* Approved Talent: clear next steps after Admin approval */}
+        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">Selamat! Pendaftaran Talent kamu sudah disetujui Admin.</h2>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                Akun Talent sudah disetujui. Agar Member bisa menemukan dan memesan layananmu, pastikan layanan sudah disetujui dan aktif, lalu atur jadwal ketersediaan.
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${activeApprovedServiceCount > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+                {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-xs text-slate-900">1. Layanan</strong>
+                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{activeApprovedServiceCount > 0 ? `${activeApprovedServiceCount} layanan aktif & disetujui` : 'Ajukan layanan dan tunggu persetujuan Admin'}</span>
+              </span>
+              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+            </button>
+            <button type="button" onClick={() => setActiveTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${availabilitySlots.length > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+                {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-xs text-slate-900">2. Jadwal</strong>
+                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{availabilitySlots.length > 0 ? `${availabilitySlots.length} jadwal tersimpan` : 'Atur hari dan jam kamu tersedia'}</span>
+              </span>
+              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+            </button>
+            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${profileBasicsComplete ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+                {profileBasicsComplete ? <CheckCircle2 className="h-4 w-4" /> : <User className="h-4 w-4" />}
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-xs text-slate-900">3. Profil</strong>
+                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{profileBasicsComplete ? 'Foto dan deskripsi profil terisi' : 'Lengkapi foto, headline, dan bio'}</span>
+              </span>
+              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+            </button>
+          </div>
+          <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+            Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
+          </p>
+        </section>
 
         {/* 4 Financial & Operational Metric Cards */}
         <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
@@ -1987,8 +2035,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="grid min-w-0 grid-cols-2 gap-1.5 rounded-2xl border border-white/90 bg-white/85 p-2 text-[11px] font-bold text-slate-600 shadow-[0_12px_28px_-20px_rgba(76,29,149,0.24)] ring-1 ring-purple-100/70 backdrop-blur-2xl sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:rounded-[26px] sm:p-2 sm:text-xs">
+        {/* Navigation grouped by the Talent's daily workflow */}
+        <div className="rounded-2xl border border-white/90 bg-white/85 p-3 shadow-[0_12px_28px_-20px_rgba(76,29,149,0.24)] ring-1 ring-purple-100/70 backdrop-blur-2xl sm:rounded-[26px] sm:p-4">
+          <p className="mb-2 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Aktivitas utama</p>
+          <div className="grid min-w-0 grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:text-xs">
           <button
             onClick={() => setActiveTab('bookings')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
@@ -1998,7 +2048,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
-            <span>Manajemen Pesanan ({bookings.length})</span>
+            <span>Pesanan ({bookings.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('availability')}
@@ -2009,22 +2059,25 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
-            <span>Jadwal Ketersediaan ({availabilitySlots.length})</span>
+            <span>Jadwal ({availabilitySlots.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('services')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'services' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
           >
             <Settings className="w-3.5 h-3.5" />
-            <span>Layanan Saya ({talentServices.length})</span>
+            <span>Layanan ({talentServices.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('location')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'location' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
           >
             <MapPin className="w-3.5 h-3.5" />
-            <span>Lokasi & GPS</span>
+            <span>Area Layanan</span>
           </button>
+          </div>
+          <p className="mb-2 mt-4 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Profil, penghasilan & bantuan</p>
+          <div className="grid min-w-0 grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:text-xs">
           <button
             onClick={() => setActiveTab('media')}
             className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
@@ -2034,7 +2087,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
-            <span>Galeri &amp; Voice ({mediaItems.length})</span>
+            <span>Galeri Profil ({mediaItems.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('referral')}
@@ -2045,7 +2098,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <Gift className="w-3.5 h-3.5" />
-            <span>Program Referral ({referrals.length})</span>
+            <span>Referral ({referrals.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('payouts')}
@@ -2056,7 +2109,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Riwayat Tarik Saldo ({payouts.length})</span>
+            <span>Penarikan ({payouts.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('safety')}
@@ -2067,8 +2120,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Protokol Keamanan Talent</span>
+            <span>Keamanan</span>
           </button>
+          </div>
         </div>
 
         {activeTab === 'location' && (

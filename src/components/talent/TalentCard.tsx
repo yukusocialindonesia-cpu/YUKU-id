@@ -103,7 +103,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 {priceMode === 'online'
                   ? 'Online'
                   : priceMode === 'offline'
-                    ? 'Offline'
+                    ? 'Offline (IRL)'
                     : talent.serviceMode === 'Offline & Online'
                       ? 'Online & Offline'
                       : talent.serviceMode === 'Hanya Online'

@@ -648,11 +648,14 @@ body {
   height: 56px !important;
 }
 .native-app .yuku-app-bottom-nav {
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
-  background: #FFFFFF !important;
-  border-top: 1px solid #EDE5F7 !important;
-  box-shadow: 0 -3px 12px rgba(40, 19, 61, .055) !important;
-  backdrop-filter: none !important;
+  /* Floating bar: keep the panel compact. Do not apply the Android safe-area
+     inset as inner padding; on some WebViews it expands into a large blank slab. */
+  padding: 6px 8px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #E9DFFF !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(49, 20, 86, .14) !important;
+  backdrop-filter: blur(12px) !important;
 }
 .native-app .yuku-app-bottom-nav button {
   min-height: 48px;

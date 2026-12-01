@@ -1151,3 +1151,9 @@ html {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+/* Keep each route's outer page wrapper transparent so the shared ambient canvas shows through. */
+.native-app .yuku-app-shell > main > :first-child {
+  background-color: transparent !important;
+  background-image: none !important;
+}

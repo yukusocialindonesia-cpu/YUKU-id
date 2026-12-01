@@ -1082,3 +1082,21 @@ html {
 @media (max-width: 380px) {
   .yuku-brand-slogan { font-size: 10.5px; letter-spacing: -0.025em; }
 }
+
+
+/* YUKU home spacing rhythm — native mobile only.
+   Keep the OS status-bar safe area owned by the shared app shell;
+   normalize the vertical rhythm between homepage sections without
+   changing card sizes, content order, or desktop/mobile-web layouts. */
+.native-app .yuku-app-home > section:first-of-type {
+  padding: 8px 12px 6px !important;
+}
+.native-app .yuku-app-home .yuku-home-section > section {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.native-app .yuku-app-home .yuku-home-categories > section,
+.native-app .yuku-app-home .yuku-home-featured > section {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}

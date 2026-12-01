@@ -1118,3 +1118,36 @@ html {
     padding-bottom: 1rem !important;
   }
 }
+
+
+/* YUKU native app — subtle premium purple ambient background.
+   Decorative layers stay behind all content and never intercept touch input.
+   Scoped to the installed Capacitor app; website styling is unchanged. */
+.native-app .yuku-app-shell {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+.native-app .yuku-app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #F7F3FC;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(177, 132, 239, .15) 0%, rgba(177, 132, 239, 0) 34%),
+    radial-gradient(ellipse at 96% 34%, rgba(108, 29, 201, .09) 0%, rgba(108, 29, 201, 0) 31%),
+    radial-gradient(ellipse at 18% 86%, rgba(196, 169, 239, .13) 0%, rgba(196, 169, 239, 0) 32%),
+    linear-gradient(145deg, #F7F3FC 0%, #F4EDFC 48%, #FBF9FE 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.native-app .yuku-app-shell > main,
+.native-app .yuku-app-home,
+.native-app .yuku-app-explore,
+.native-app .yuku-app-community,
+.native-app .yuku-app-profile {
+  background-color: transparent !important;
+  background-image: none !important;
+}

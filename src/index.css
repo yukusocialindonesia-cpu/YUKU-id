@@ -685,6 +685,7 @@ body {
    completely above the navigation instead of scrolling behind it. */
 .native-app .yuku-app-shell:has(.yuku-app-home) {
   height: 100dvh;
+  padding-bottom: 0 !important;
   min-height: 100dvh !important;
   overflow: hidden;
 }
@@ -695,8 +696,8 @@ body {
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;

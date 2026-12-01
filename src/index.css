@@ -1157,3 +1157,18 @@ html {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Native keyboard mode: keep fixed app tabs out of the keyboard area and
+   give focused form controls room when the visual viewport shrinks. */
+.native-app.keyboard-open .yuku-app-bottom-nav {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(110%) !important;
+}
+.native-app.keyboard-open .yuku-app-shell > main :where(input, select, textarea, [contenteditable="true"], [role="textbox"]) {
+  scroll-margin-block: 24px;
+}
+.native-app.keyboard-open .yuku-app-shell > main {
+  scroll-padding-block: 24px;
+}

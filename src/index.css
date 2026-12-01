@@ -1201,5 +1201,10 @@ html {
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   top: -24px !important;
   height: 24px !important;
-  z-index: -1 !important;
+  z-index: 0 !important;
+}
+/* Keep the opaque cover behind the controls, but above the wrapper background. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky > * {
+  position: relative;
+  z-index: 1;
 }

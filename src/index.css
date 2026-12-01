@@ -1203,3 +1203,16 @@ html {
     height: 25px !important;
   }
 }
+
+
+/* Native homepage: allow the Offline/Online mode cards to scroll completely
+   above the fixed bottom navigation. Keep this adjustment native-phone only. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+  }
+  .native-app .yuku-app-home > .yuku-home-section:nth-of-type(2) {
+    scroll-margin-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+  }
+}

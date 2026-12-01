@@ -53,6 +53,8 @@ export const AccountManagementPanel: React.FC = () => {
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false);
   const [singleDeleteId, setSingleDeleteId] = useState<string | null>(null);
   const [singleDeleteConfirmId, setSingleDeleteConfirmId] = useState<string | null>(null);
+  const [statusConfirm, setStatusConfirm] = useState<{ account: ManagedAccount; nextStatus: 'active' | 'suspended' } | null>(null);
+  const [statusReason, setStatusReason] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -196,14 +198,20 @@ export const AccountManagementPanel: React.FC = () => {
     }
   };
 
-  const changeStatus = async (account: ManagedAccount, nextStatus: 'active' | 'suspended') => {
-    const actionLabel = nextStatus === 'suspended' ? 'menonaktifkan' : 'mengaktifkan kembali';
-    const reason = window.prompt(`Alasan ${actionLabel} akun ${account.email}:`)?.trim();
-    if (!reason) return;
-    const confirmed = window.confirm(
-      `Yakin ${actionLabel} akun ${account.email}? Login baru dan perpanjangan sesi akan diblokir. Access token yang sudah terbit tetap berlaku sampai kedaluwarsa. Tindakan ini akan dicatat di audit log.`,
-    );
-    if (!confirmed) return;
+  const changeStatus = (account: ManagedAccount, nextStatus: 'active' | 'suspended') => {
+    setError(null);
+    setStatusReason('');
+    setStatusConfirm({ account, nextStatus });
+  };
+
+  const confirmStatusChange = async () => {
+    if (!statusConfirm) return;
+    const { account, nextStatus } = statusConfirm;
+    const reason = statusReason.trim();
+    if (reason.length < 5) {
+      setError('Alasan wajib diisi minimal 5 karakter.');
+      return;
+    }
 
     setBusyId(account.id);
     setError(null);
@@ -215,6 +223,8 @@ export const AccountManagementPanel: React.FC = () => {
       if (invokeError) throw invokeError;
       if (!data?.success) throw new Error(data?.error || 'Status akun gagal diperbarui.');
       setMessage(data.message || 'Status akun berhasil diperbarui.');
+      setStatusConfirm(null);
+      setStatusReason('');
       setPreflightResults((current) => {
         const next = { ...current };
         delete next[account.id];
@@ -376,6 +386,42 @@ export const AccountManagementPanel: React.FC = () => {
                     ) : null}
                   </div>
                 </div>
+
+                {statusConfirm?.account.id === account.id && (
+                  <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50 p-3">
+                    <p className="text-xs font-black text-violet-950">
+                      {statusConfirm.nextStatus === 'suspended' ? 'Konfirmasi nonaktifkan akun' : 'Konfirmasi aktifkan akun'}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-violet-900">
+                      {statusConfirm.nextStatus === 'suspended'
+                        ? 'Akun tidak dapat login kembali. Talent juga tidak tampil di katalog.'
+                        : 'Akun dapat login kembali sesuai status verifikasinya.'}
+                      {' '}Tindakan dicatat dalam audit log.
+                    </p>
+                    <label className="mt-3 block text-[11px] font-bold text-slate-700">Alasan perubahan status</label>
+                    <textarea
+                      value={statusReason}
+                      onChange={(event) => setStatusReason(event.target.value)}
+                      rows={2}
+                      maxLength={500}
+                      placeholder="Tulis alasan minimal 5 karakter"
+                      className="mt-1 min-h-20 w-full rounded-xl border border-violet-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                    />
+                    <button
+                      onClick={() => void confirmStatusChange()}
+                      disabled={busyId !== null || statusReason.trim().length < 5}
+                      className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {busyId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
+                      {busyId === account.id ? 'Menyimpan…' : 'Ya, konfirmasi perubahan'}
+                    </button>
+                    <button
+                      onClick={() => { setStatusConfirm(null); setStatusReason(''); }}
+                      disabled={busyId !== null}
+                      className="mt-2 min-h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600"
+                    >Batal</button>
+                  </div>
+                )}
 
                 {preflight && (
                   <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">

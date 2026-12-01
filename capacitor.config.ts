@@ -16,6 +16,11 @@ const config: CapacitorConfig = {
     CapacitorHttp: {
       enabled: true,
     },
+    Keyboard: {
+      // Resize the iOS WebView with the keyboard; enable Android fullscreen resize workaround.
+      resize: 'native',
+      resizeOnFullScreen: true,
+    },
     CapacitorUpdater: {
       autoUpdate: 'atBackground',
       updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',

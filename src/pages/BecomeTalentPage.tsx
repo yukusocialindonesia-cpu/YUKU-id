@@ -25,7 +25,7 @@ import { ActivityCategory } from '../types/talent';
 import { fetchCategoriesFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
-import { INDONESIA_CITIES } from '../utils/cities';
+import { INDONESIA_REGENCY_CITIES } from '../utils/indonesiaRegencies';
 import { PhotoCropEditor } from '../components/common/PhotoCropEditor';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { ResendConfirmation } from '../components/auth/ResendConfirmation';
@@ -859,7 +859,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
-                            list="indonesia-cities-list"
+                            list="indonesia-regencies-list"
                             required
                             placeholder="Contoh: Jakarta Selatan, Surabaya"
                             value={formData.city}
@@ -871,8 +871,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     )}
                   </div>
 
-                  <datalist id="indonesia-cities-list">
-                    {INDONESIA_CITIES.map((city) => (
+                  <datalist id="indonesia-regencies-list">
+                    {INDONESIA_REGENCY_CITIES.map((city) => (
                       <option key={city} value={city} />
                     ))}
                   </datalist>

@@ -705,7 +705,7 @@ body {
   max-width: 190px !important;
 }
 .native-app .yuku-app-explore {
-  padding: 8px 0 calc(92px + env(safe-area-inset-bottom)) !important;
+  padding: 8px 0 calc(84px + env(safe-area-inset-bottom)) !important;
 }
 .native-app .yuku-app-explore article {
   overflow: hidden;

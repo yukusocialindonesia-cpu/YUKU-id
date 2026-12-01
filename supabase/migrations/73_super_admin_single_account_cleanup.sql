@@ -1,3 +1,65 @@
+create or replace function public.get_bulk_customer_talent_cleanup_plan()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_ids uuid[];
+  v_objects jsonb;
+  v_pending_ids uuid[];
+  v_pending_log_id uuid;
+begin
+  if coalesce(auth.jwt()->>'role','') <> 'service_role' then
+    raise exception 'Akses ditolak.';
+  end if;
+
+  select coalesce(array_agg(u.id order by u.id), array[]::uuid[])
+    into v_ids
+  from public.users u
+  where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type);
+
+  select l.id,
+         array(select jsonb_array_elements_text(l.old_data->'account_ids')::uuid)
+    into v_pending_log_id, v_pending_ids
+  from public.admin_audit_logs l
+  where l.action_type in ('bulk_customer_talent_database_purged', 'customer_talent_account_database_purged')
+    and coalesce((l.new_data->>'auth_cleanup_complete')::boolean, false) = false
+  order by l.created_at desc
+  limit 1;
+
+  select coalesce(
+    jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name) order by o.bucket_id, o.name),
+    '[]'::jsonb
+  )
+  into v_objects
+  from storage.objects o
+  where o.owner_id = any(array(
+    select ids.id::text
+    from unnest(
+      case
+        when cardinality(coalesce(v_pending_ids, array[]::uuid[])) > 0
+          then v_pending_ids
+        else coalesce(v_ids, array[]::uuid[])
+      end
+    ) as ids(id)
+  ))
+    and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
+
+  return jsonb_build_object(
+    'user_ids', to_jsonb(v_ids),
+    'pending_auth_user_ids', to_jsonb(coalesce(v_pending_ids, array[]::uuid[])),
+    'pending_log_id', v_pending_log_id,
+    'user_count', cardinality(v_ids),
+    'storage_objects', v_objects,
+    'storage_object_count', jsonb_array_length(v_objects)
+  );
+end;
+$function$;
+
+revoke all on function public.get_bulk_customer_talent_cleanup_plan() from public, anon, authenticated;
+grant execute on function public.get_bulk_customer_talent_cleanup_plan() to service_role;
+
 create or replace function public.get_customer_talent_account_storage_plan(p_user_id uuid)
 returns jsonb
 language plpgsql
@@ -237,9 +299,9 @@ begin
     admin_user_id, action_type, target_table, target_id, old_data, new_data, created_at
   ) values (
     p_actor_id,
-    'bulk_customer_talent_database_purged',
+    case when v_target_count = 1 then 'customer_talent_account_database_purged' else 'bulk_customer_talent_database_purged' end,
     'public.users',
-    'bulk_customer_talent_cleanup',
+    case when v_target_count = 1 then v_current_ids[1]::text else 'bulk_customer_talent_cleanup' end,
     jsonb_build_object('account_count', v_target_count, 'account_ids', to_jsonb(v_current_ids)),
     jsonb_build_object('deleted_accounts', v_deleted, 'deleted_dependent_rows', v_total_deleted, 'auth_cleanup_complete', false),
     now()

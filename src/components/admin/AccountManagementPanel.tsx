@@ -196,6 +196,7 @@ export const AccountManagementPanel: React.FC = () => {
               ['Pembayaran sudah diteruskan', bulkAudit.releasedPayments],
               ['Payout Talent', bulkAudit.payouts],
               ['Payout belum final', bulkAudit.openPayouts],
+              ['Payout selesai terkonfirmasi', bulkAudit.completedPayouts],
               ['Entri ledger penghasilan', bulkAudit.payoutAllocations],
               ['Refund akun target', bulkAudit.refunds],
               ['Profil Member', bulkAudit.customerProfiles],

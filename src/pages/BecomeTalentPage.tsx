@@ -271,6 +271,21 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       return;
     }
 
+    // Mode profil mengikuti irisan kemampuan semua kategori yang dipilih.
+    // Jika seluruh kategori hanya mendukung Offline, profil otomatis Offline Only.
+    const selectedCategoryRows = categories.filter((category) => formData.selectedActivities.includes(category.id));
+    const supportsOffline = selectedCategoryRows.length > 0 && selectedCategoryRows.every((category) => category.isOfflineAvailable);
+    const supportsOnline = selectedCategoryRows.length > 0 && selectedCategoryRows.every((category) => category.isOnlineAvailable);
+    if (!supportsOffline && !supportsOnline) {
+      setSubmitError('Kategori yang dipilih memiliki mode berbeda. Pilih kategori yang semuanya mendukung Offline atau semuanya mendukung Online.');
+      return;
+    }
+    const derivedServiceMode = supportsOffline && supportsOnline
+      ? 'Offline & Online'
+      : supportsOffline
+        ? 'Offline Only'
+        : 'Online Only';
+
     if (!avatarFile) {
       setSubmitError('Unggah foto profil utama (JPG, PNG, atau WebP).');
       return;
@@ -479,7 +494,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         headline: formData.headline.trim() || `Teman ramah & terpercaya di ${formData.city}`,
         bio: formData.bio.trim(),
         hourly_rate: rateNum,
-        service_mode: 'Offline & Online',
+        service_mode: derivedServiceMode,
       };
 
       const { error: profileError } = existingProfile

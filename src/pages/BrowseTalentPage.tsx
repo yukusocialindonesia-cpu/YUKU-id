@@ -443,6 +443,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0;
 
   const handleResetFilters = () => {
+    // A late browser/GPS response must not reactivate location after Reset.
+    gpsRequestRef.current += 1;
+    setGpsLoading(false);
     setSearchQuery('');
     setSelectedActivity('all');
     setSelectedCity('Semua Kota');

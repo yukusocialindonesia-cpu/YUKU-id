@@ -699,8 +699,9 @@ body {
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  /* Reserve enough scroll space for the fixed bottom tabs and Android system area. */
+  padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px));
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;

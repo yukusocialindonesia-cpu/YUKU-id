@@ -1262,7 +1262,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           </div>
 
           {/* Right Column: Booking Widget Card */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24">
+          <div className="hidden lg:col-span-4 lg:sticky lg:top-24 lg:block">
             <div className="relative overflow-hidden bg-white rounded-[24px] border border-[#E8DDF8] shadow-[0_18px_45px_rgba(61,17,116,0.10)] p-5 sm:p-6 space-y-5">
               <div className="-mx-5 -mt-5 mb-1 rounded-t-[24px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 pb-5 pt-6 text-white sm:-mx-6 sm:-mt-6 sm:px-6">
                 <span className="block text-xs font-semibold text-violet-100">Tarif Layanan</span>

@@ -111,6 +111,7 @@ export const AccountManagementPanel: React.FC = () => {
 
   const runBulkAudit = async () => {
     setBulkAuditLoading(true);
+    setBulkDeleteConfirm('');
     setError(null);
     setMessage(null);
     try {
@@ -135,7 +136,7 @@ export const AccountManagementPanel: React.FC = () => {
     setMessage(null);
     try {
       const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
-        body: { action: 'bulk_delete', confirmation: bulkDeleteConfirm },
+        body: { action: 'bulk_delete', confirmation: bulkDeleteConfirm, expectedUserIds: bulkAudit?.targetIds || [] },
       });
       if (invokeError) throw invokeError;
       if (!data?.success) throw new Error(data?.error || 'Pembersihan akun gagal.');
@@ -227,6 +228,7 @@ export const AccountManagementPanel: React.FC = () => {
               ['Profil Member', bulkAudit.customerProfiles],
               ['Media Talent', bulkAudit.talentMedia],
               ['File Storage akun target', bulkAudit.storageFiles],
+              ['Finalisasi login tertunda', bulkAudit.pendingAuthCount],
               ['Identitas/KTP', bulkAudit.identities],
               ['Laporan akun target', bulkAudit.reports],
               ['Referral akun target', bulkAudit.referrals],
@@ -246,8 +248,8 @@ export const AccountManagementPanel: React.FC = () => {
         )}
         {bulkAudit?.financialBlockers && (
           <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3">
-            <p className="text-xs font-black text-amber-950">Penghapusan diblokir: ada catatan keuangan</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, atau penghasilan/payout Talent yang masih perlu dipertahankan dan diverifikasi. Selesaikan pemeriksaan keuangan terlebih dahulu. Tombol hapus tidak boleh melewati pengaman ini.</p>
+            <p className="text-xs font-black text-amber-950">Catatan transaksi percobaan terdeteksi</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, dan riwayat payout. Karena Anda telah mengonfirmasi seluruhnya data percobaan, catatan terkait akan ikut dibersihkan setelah frasa konfirmasi dimasukkan.</p>
           </div>
         )}
         {bulkAudit && (

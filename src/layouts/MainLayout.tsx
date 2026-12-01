@@ -49,7 +49,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   return (
     <div
       className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24133D] ${
-        showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : ''
+        showBottomNav ? 'pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >
       {/* Header desktop */}

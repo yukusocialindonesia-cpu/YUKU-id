@@ -190,15 +190,15 @@ export const AccountManagementPanel: React.FC = () => {
               ['Member', bulkAudit.customers],
               ['Talent', bulkAudit.talents],
               ['Admin dipertahankan', bulkAudit.admins],
-              ['Total booking terkait', bulkAudit.bookings],
-              ['Pembayaran terkait', bulkAudit.payments],
-              ['Payout terkait', bulkAudit.payouts],
-              ['Refund terkait', bulkAudit.refunds],
+              ['Total booking di sistem', bulkAudit.bookings],
+              ['Total pembayaran di sistem', bulkAudit.payments],
+              ['Total payout di sistem', bulkAudit.payouts],
+              ['Total refund di sistem', bulkAudit.refunds],
               ['Identitas/KTP', bulkAudit.identities],
-              ['Laporan terkait', bulkAudit.reports],
-              ['Referral terkait', bulkAudit.referrals],
-              ['Bukti QRIS', bulkAudit.qrisSubmissions],
-              ['Bisnis milik akun', bulkAudit.merchantBusinesses],
+              ['Total laporan di sistem', bulkAudit.reports],
+              ['Total referral di sistem', bulkAudit.referrals],
+              ['Total bukti QRIS', bulkAudit.qrisSubmissions],
+              ['Total bisnis di sistem', bulkAudit.merchantBusinesses],
             ].map(([label, value]) => (
               <div key={String(label)} className="rounded-xl border border-rose-100 bg-white p-3">
                 <p className="text-[10px] text-slate-500">{label}</p>

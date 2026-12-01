@@ -865,8 +865,12 @@ body {
 /* The shared main boundary owns status-bar clearance; keep the brand row compact
    so the logo sits visually higher without entering the system status-bar area. */
 .native-app .yuku-native-home-brand {
-  padding-top: 2px !important;
-  min-height: 54px !important;
+  padding-top: 0 !important;
+  min-height: 48px !important;
+}
+.native-app .yuku-native-home-brand img {
+  height: 46px !important;
+  max-height: 46px !important;
 }
 .native-app .yuku-app-explore {
   padding-top: 8px !important;

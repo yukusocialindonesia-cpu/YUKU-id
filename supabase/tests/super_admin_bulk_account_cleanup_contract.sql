@@ -58,11 +58,21 @@ begin
     into v_expected_ids
   from unnest(array[v_customer_id, v_talent_id]) as ids(id);
 
-  v_purge := public.purge_bulk_customer_talent_accounts(v_admin_id, v_expected_ids);
-  if coalesce((v_purge->>'deleted_accounts')::integer, 0) <> 2 then
-    raise exception 'Database cleanup did not remove exactly two target accounts: %', v_purge;
+  v_purge := public.purge_bulk_customer_talent_accounts(v_admin_id, array[v_customer_id]);
+  if coalesce((v_purge->>'deleted_accounts')::integer, 0) <> 1 then
+    raise exception 'Single-account cleanup did not remove exactly one target account: %', v_purge;
+  end if;
+  if exists (select 1 from public.users where id = v_customer_id) then
+    raise exception 'Selected Customer account still exists after cleanup.';
+  end if;
+  if not exists (select 1 from public.users where id = v_talent_id and role = 'talent') then
+    raise exception 'Unselected Talent account was incorrectly removed.';
   end if;
 
+  v_purge := public.purge_bulk_customer_talent_accounts(v_admin_id, array[v_talent_id]);
+  if coalesce((v_purge->>'deleted_accounts')::integer, 0) <> 1 then
+    raise exception 'Second single-account cleanup did not remove exactly one target account: %', v_purge;
+  end if;
   if exists (select 1 from public.users where id in (v_customer_id, v_talent_id)) then
     raise exception 'Customer/Talent public account rows still exist after cleanup.';
   end if;

@@ -88,7 +88,7 @@ begin
   if not exists (
     select 1 from public.admin_audit_logs
     where admin_user_id = v_admin_id
-      and action_type = 'bulk_customer_talent_database_purged'
+      and action_type = 'customer_talent_account_database_purged'
       and new_data->>'auth_cleanup_complete' = 'false'
   ) then
     raise exception 'Cleanup audit record was not created.';

@@ -78,7 +78,7 @@ begin
   if not private.is_super_admin(p_actor_id) or not exists (
     select 1 from public.users u
     where u.id = p_actor_id
-      and u.role = 'super_admin'::public.user_role_type
+      and u.role = 'admin'::public.user_role_type
       and u.account_status = 'active'
   ) then
     raise exception 'Hanya Super Admin aktif yang dapat menjalankan pembersihan massal.';

@@ -648,9 +648,9 @@ body {
   height: 56px !important;
 }
 .native-app .yuku-app-bottom-nav {
-  /* Floating bar: keep the panel compact. Do not apply the Android safe-area
-     inset as inner padding; on some WebViews it expands into a large blank slab. */
-  padding: 6px 8px !important;
+  /* Keep the panel flush to the screen while lifting tab icons and labels
+     above Android's bottom system-navigation area, even when WebView reports zero inset. */
+  padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
   background: rgba(255, 255, 255, 0.96) !important;
   border: 1px solid #E9DFFF !important;
   border-radius: 18px !important;

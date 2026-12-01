@@ -31,6 +31,7 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m
 const BookingHistoryPage = lazy(() => import('./pages/BookingHistoryPage').then((module) => ({ default: module.BookingHistoryPage })));
 const CustomerProfilePage = lazy(() => import('./pages/CustomerProfilePage').then((module) => ({ default: module.CustomerProfilePage })));
 const TalentDashboardPage = lazy(() => import('./pages/TalentDashboardPage').then((module) => ({ default: module.TalentDashboardPage })));
+const TalentApplicationStatusPage = lazy(() => import('./pages/TalentApplicationStatusPage').then((module) => ({ default: module.TalentApplicationStatusPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
 const VerifyKtpPage = lazy(() => import('./pages/VerifyKtpPage').then((module) => ({ default: module.VerifyKtpPage })));
 const ChangePasswordPage = lazy(() => import('./pages/ChangePasswordPage').then((module) => ({ default: module.ChangePasswordPage })));
@@ -57,6 +58,7 @@ export default function App() {
     if (pathname === '/merchant-partner') return '/merchant-partner';
     if (pathname === '/admin/merchant-partners') return '/admin/merchant-partners';
     if (pathname === '/dashboard-talent') return '/dashboard-talent';
+    if (pathname === '/status-pendaftaran-talent') return '/status-pendaftaran-talent';
     if (pathname === '/riwayat-booking') return '/riwayat-booking';
     if (pathname === '/profil-saya') return '/profil-saya';
     if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
@@ -128,6 +130,8 @@ export default function App() {
       setCurrentPath('/admin/merchant-partners');
     } else if (pathname === '/dashboard-talent') {
       setCurrentPath('/dashboard-talent');
+    } else if (pathname === '/status-pendaftaran-talent') {
+      setCurrentPath('/status-pendaftaran-talent');
     } else if (pathname === '/riwayat-booking') {
       setCurrentPath('/riwayat-booking');
     } else if (pathname === '/profil-saya') {
@@ -276,6 +280,8 @@ export default function App() {
         return <AdminMerchantReviewPage onNavigate={handleNavigate} />;
       case '/dashboard-talent':
         return <TalentDashboardPage onNavigate={handleNavigate} />;
+      case '/status-pendaftaran-talent':
+        return <TalentApplicationStatusPage onNavigate={handleNavigate} />;
       case '/riwayat-booking':
         return <BookingHistoryPage onNavigate={handleNavigate} />;
       case '/profil-saya':

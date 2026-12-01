@@ -16,6 +16,7 @@ export type AppRoute =
   | '/merchant-partner'
   | '/admin/merchant-partners'
   | '/dashboard-talent'
+  | '/status-pendaftaran-talent'
   | '/riwayat-booking'
   | '/profil-saya'
   | '/admin'

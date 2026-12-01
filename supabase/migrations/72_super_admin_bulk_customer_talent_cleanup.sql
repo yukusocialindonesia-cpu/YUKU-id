@@ -193,6 +193,7 @@ begin
          join pg_temp._yuku_bulk_purge_rows parent_rows
            on parent_rows.table_oid = %L::oid
           and parent_rows.row_ctid = parent_row.ctid
+         group by child_row.ctid
          on conflict (table_oid,row_ctid) do nothing',
         v_fk.child_oid,
         v_fk.child_schema, v_fk.child_table,

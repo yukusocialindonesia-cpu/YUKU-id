@@ -107,17 +107,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           {talent.serviceMode && (
             <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
               <span className="truncate">
-                {priceMode === 'online'
-                  ? 'Online'
-                  : priceMode === 'offline'
-                    ? 'Offline (IRL)'
-                    : talent.serviceMode === 'Offline & Online'
-                      ? 'Offline (IRL) & Online'
-                      : talent.serviceMode === 'Hanya Online'
-                        ? 'Online'
-                        : talent.serviceMode === 'Hanya Offline'
-                          ? 'Offline (IRL)'
-                          : talent.serviceMode}
+                {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline (IRL)' : getServiceModeLabel(talent.serviceMode)}
               </span>
             </span>
           )}

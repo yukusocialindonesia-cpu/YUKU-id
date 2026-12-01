@@ -1328,7 +1328,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">
               {selectedHourlyRate ? formatRupiah(selectedHourlyRate) : 'Disesuaikan'}
-              {selectedHourlyRate ? <span className="text-xs min-[360px]:text-sm font-normal text-slate-500"> / jam {bookingMode === 'online' ? 'online' : 'offline'}</span> : null}
+              {selectedHourlyRate ? <span className="text-xs min-[360px]:text-sm font-normal text-slate-500"> / jam</span> : null}
             </div>
           </div>
           <button

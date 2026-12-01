@@ -169,6 +169,8 @@ begin
       join pg_attribute child_att on child_att.attrelid = child.oid and child_att.attnum = c.conkey[1]
       join pg_attribute parent_att on parent_att.attrelid = parent.oid and parent_att.attnum = c.confkey[1]
       where c.contype = 'f'
+        -- Preserve SET NULL history/actor rows; only collect rows that block parent deletion.
+        and c.confdeltype in ('a', 'r')
         and array_length(c.conkey, 1) = 1
         and array_length(c.confkey, 1) = 1
         and child_ns.nspname = 'public'

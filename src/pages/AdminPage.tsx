@@ -1186,8 +1186,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="relative isolate py-4 sm:py-8 bg-[radial-gradient(ellipse_at_top,_rgba(233,213,255,0.34),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F6F3FA_100%)] min-h-screen overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+    <div className="relative isolate py-2 sm:py-8 bg-[radial-gradient(ellipse_at_top,_rgba(233,213,255,0.34),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F6F3FA_100%)] min-h-screen overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
@@ -1214,39 +1214,39 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         )}
 
         {/* Admin Header — mobile-first admin command center */}
-        <section className="relative overflow-hidden rounded-[1.75rem] border border-purple-900/10 bg-gradient-to-br from-[#200650] via-[#351078] to-[#6d28d9] p-3.5 text-white shadow-lg shadow-purple-950/10 sm:p-6">
+        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-gradient-to-br from-[#200650] via-[#351078] to-[#6d28d9] p-2.5 text-white shadow-md shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
           <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-fuchsia-400/20 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-orange-400/10 blur-3xl" />
-          <div className="relative flex flex-col gap-3 sm:gap-4">
-            <div className="flex items-start gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-inner backdrop-blur">
-                <ShieldCheck className="h-6 w-6 text-white" />
+          <div className="relative flex flex-col gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:items-start sm:gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
+                <ShieldCheck className="h-5 w-5 text-white sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-purple-100">
+                <div className="mb-0.5 flex flex-wrap items-center gap-1.5 sm:mb-1 sm:gap-2">
+                  <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-[0.12em] sm:px-2.5 sm:py-1 sm:text-[9px] sm:tracking-[0.16em] text-purple-100">
                     {isSuperAdmin ? 'Super Admin' : 'Admin'}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-200">
+                  <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-emerald-200 sm:text-[10px]">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Sesi aktif
                   </span>
                 </div>
-                <h1 className="text-xl font-black leading-tight tracking-tight sm:text-2xl">
+                <h1 className="text-base font-black leading-tight tracking-tight sm:text-2xl">
                   {isSuperAdmin ? 'Pusat Kendali YUKU' : 'Panel Operasional YUKU'}
                 </h1>
-                <p className="mt-1 break-all text-[11px] leading-relaxed text-purple-100/85">
+                <p className="mt-0.5 break-all text-[9px] leading-tight text-purple-100/85 sm:mt-1 sm:text-[11px] sm:leading-relaxed">
                   {currentUser.email}
                 </p>
               </div>
             </div>
-            <p className="max-w-2xl text-[11px] leading-relaxed text-white/80 sm:text-xs">
+            <p className="hidden max-w-2xl text-[11px] leading-relaxed text-white/80 sm:block sm:text-xs">
               {isSuperAdmin ? 'Pantau operasional, keuangan, keamanan, dan pengaturan seluruh platform dalam satu tempat.' : 'Kelola tugas operasional sesuai izin yang diberikan Super Admin.'}
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
               <button
                 onClick={loadAdminData}
                 disabled={isLoading}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-[11px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60"
               >
                 <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                 Segarkan Data

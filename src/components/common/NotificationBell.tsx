@@ -77,17 +77,17 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
   useEffect(() => {
     try {
-      const savedPreference = window.localStorage.getItem('yuku-notification-sound');
+      const savedPreference = window.localStorage.getItem(`yuku-notification-sound:${userId}`);
       // Admin receives review alerts by default on first use; an explicit
       // on/off choice is always respected and remains saved on this device.
       setSoundEnabled(savedPreference === null ? userRole === 'admin' : savedPreference === 'on');
       if (savedPreference === null && userRole === 'admin') {
-        window.localStorage.setItem('yuku-notification-sound', 'on');
+        window.localStorage.setItem(`yuku-notification-sound:${userId}`, 'on');
       }
     } catch {
       setSoundEnabled(userRole === 'admin');
     }
-  }, [userRole]);
+  }, [userRole, userId]);
 
   const loadNotifications = useCallback(async (playForNew = false) => {
     const requestedUserId = userId;
@@ -308,7 +308,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 const next = !soundEnabled;
                 setSoundEnabled(next);
                 try {
-                  window.localStorage.setItem('yuku-notification-sound', next ? 'on' : 'off');
+                  window.localStorage.setItem(`yuku-notification-sound:${userId}`, next ? 'on' : 'off');
                 } catch {
                   // Keep the preference for this session if storage is unavailable.
                 }

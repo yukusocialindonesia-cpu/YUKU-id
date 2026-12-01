@@ -285,7 +285,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       const rawReviews = reviewsRes.data ?? [];
       if (rawReviews.length > 0) {
-        const customerIds = Array.from(new Set(rawReviews.map((r) => r.customer_id)));
+        const customerIds = Array.from(new Set(rawReviews.map((r) => r.customer_id).filter((id): id is string => Boolean(id && isValidUuid(id)))));
         const customerNameMap = new Map<string, string>();
         if (customerIds.length > 0) {
           const { data: customerProfiles } = await supabase

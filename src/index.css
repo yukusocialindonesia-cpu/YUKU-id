@@ -886,11 +886,27 @@ body {
 
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
 .yuku-explore-filter-sticky {
+  position: relative;
   background: #F7F3FC !important;
   background-color: #F7F3FC !important;
   border-bottom: 0;
   box-shadow: none;
   isolation: isolate;
+}
+
+/* Native WebView: also paint the status-bar strip ABOVE the sticky controls.
+   Without this extension, scrolling cards remain visible through the 24px
+   gap between the top of the screen and the sticky element. */
+.native-app .yuku-explore-filter-sticky::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(-1 * max(env(safe-area-inset-top, 0px), 24px));
+  left: -100vw;
+  width: 200vw;
+  height: max(env(safe-area-inset-top, 0px), 24px);
+  background: #F7F3FC;
 }
 
 /* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */

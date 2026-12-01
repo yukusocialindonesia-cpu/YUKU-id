@@ -1195,16 +1195,14 @@ html {
   position: sticky !important;
   top: 0 !important;
   z-index: 40 !important;
+  /* Pull the sticky surface into the main safe-area gap, then restore that
+     space inside the surface so the controls keep their original position. */
+  margin-top: -24px !important;
+  padding-top: 24px !important;
   background: #F7F3FC !important;
   background-color: #F7F3FC !important;
+  isolation: isolate;
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  top: -24px !important;
-  height: 24px !important;
-  z-index: 0 !important;
-}
-/* Keep the opaque cover behind the controls, but above the wrapper background. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky > * {
-  position: relative;
-  z-index: 1;
+  content: none !important;
 }

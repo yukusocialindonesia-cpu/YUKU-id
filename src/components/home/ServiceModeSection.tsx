@@ -9,9 +9,9 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
   const modes = [
     {
       id: 'offline' as const,
-      title: 'Teman Offline',
+      title: 'Teman Offline (IRL)',
       description: 'Bertemu dan beraktivitas langsung.',
-      action: 'Cari teman offline',
+      action: 'Cari teman Offline (IRL)',
       Icon: MapPin,
     },
     {
@@ -32,7 +32,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               PILIH CARA MENEMANI
             </span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">
-              Pilih Offline atau Online
+              Pilih Offline (IRL) atau Online
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-[#81758E] sm:text-sm">
               Sesuaikan pengalaman dengan yang kamu inginkan.

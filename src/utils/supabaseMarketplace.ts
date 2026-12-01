@@ -377,9 +377,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     )
     .eq('is_approved', true)
     .eq('is_accepting_bookings', true)
-    .in('id', uniqueIds)
-    .eq('is_approved', true)
-    .eq('is_accepting_bookings', true);
+    .in('id', uniqueIds);
 
   if (filters.city && filters.city !== 'Semua Kota') {
     const cityPatterns = getTalentCityFilterPatterns(filters.city)

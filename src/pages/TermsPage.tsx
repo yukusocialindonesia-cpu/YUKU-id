@@ -69,7 +69,7 @@ export const TermsPage: React.FC = () => {
               3.1 Dilarang keras meminta, menawarkan, memfasilitasi, atau melakukan kontak fisik intim, aktivitas bernuansa asmara, atau segala bentuk layanan prostitusi/seksual.
             </p>
             <p>
-              3.2 Pertemuan offline (tatap muka) <strong>hanya diizinkan di tempat umum / ruang publik terbuka</strong> (contoh: kafe, restoran, pusat perbelanjaan, bioskop, atau tempat acara publik). Dilarang keras melakukan pertemuan di kamar hotel tertutup, indekos, apartemen privat, atau kediaman pribadi.
+              3.2 Pertemuan Offline (IRL) <strong>hanya diizinkan di tempat umum / ruang publik terbuka</strong> (contoh: kafe, restoran, pusat perbelanjaan, bioskop, atau tempat acara publik). Dilarang keras melakukan pertemuan di kamar hotel tertutup, indekos, apartemen privat, atau kediaman pribadi.
             </p>
             <p>
               3.3 Pelanggaran terhadap pasal ini akan berakibat pemblokiran permanen serta pelaporan kepada pihak berwajib jika mengandung unsur pidana.

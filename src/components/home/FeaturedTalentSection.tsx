@@ -73,11 +73,39 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
     }
   };
 
-  // Muat profil pilihan langsung saat Beranda dibuka.
-  // Tidak bergantung pada IntersectionObserver agar kartu tetap muncul di browser
-  // mobile/webview yang gagal memicu observer pada section yang baru dirender.
+  // Muat profil pilihan saat section mendekati layar agar request marketplace
+  // tidak membebani proses awal membuka Beranda.
   useEffect(() => {
-    void loadFeaturedTalents();
+    let active = true;
+    let requested = false;
+    let observer: IntersectionObserver | null = null;
+
+    const load = () => {
+      if (!active || requested) return;
+      requested = true;
+      void loadFeaturedTalents();
+    };
+
+    const target = scrollRef.current?.closest('section');
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      load();
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            load();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: '400px 0px' }
+      );
+      observer.observe(target);
+    }
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+    };
   }, []);
 
   // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.

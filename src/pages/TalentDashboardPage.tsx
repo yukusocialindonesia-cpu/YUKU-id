@@ -3839,8 +3839,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 onChange={(e) => setProfileForm({ ...profileForm, serviceMode: e.target.value })}
                 className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
-                <option value="Offline & Online">Offline (Publik) & Online Chat</option>
-                <option value="Offline Only">Hanya Tatap Muka di Tempat Publik</option>
+                <option value="Offline & Online">Offline (IRL) & Online</option>
+                <option value="Offline Only">Hanya Offline (IRL) di Tempat Publik</option>
                 <option value="Online Only">Hanya Teman Online (Chat/Video)</option>
               </select>
             </div>

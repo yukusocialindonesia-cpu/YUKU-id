@@ -620,6 +620,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           alt={`Foto profil ${talent.name}`}
                           className="h-full w-full"
                           imageClassName="w-full h-full object-cover object-[50%_25%]"
+                          lightboxImageClassName="!max-h-[78vh] !max-w-[min(88vw,420px)]"
                           referrerPolicy="no-referrer"
                           onError={() => setAvatarFailed(true)}
                         />

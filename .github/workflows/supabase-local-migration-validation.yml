@@ -37,7 +37,7 @@ jobs:
       - name: Replay the complete migration history
         run: supabase db reset --local
 
-      - name: Run Super Admin bulk account cleanup contract
+      - name: Run Super Admin single and bulk account cleanup contract
         shell: bash
         run: |
           set -euo pipefail

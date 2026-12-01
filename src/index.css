@@ -1312,3 +1312,17 @@ html {
     padding: 7px !important;
   }
 }
+
+
+/* Native mobile app: hide the visual scrollbar only; scrolling remains enabled. */
+@media (max-width: 767px) {
+  .native-app,
+  .native-app * {
+    scrollbar-width: none !important;
+  }
+  .native-app *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}

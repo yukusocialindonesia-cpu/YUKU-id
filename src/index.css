@@ -1169,3 +1169,37 @@ html {
     height: 0 !important;
   }
 }
+
+
+/* Native Jelajah: make its own main element the scrollport so the two filter
+   rows remain sticky while the title and talent catalogue scroll underneath. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) > main {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+  padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-top: 0;
+  scroll-padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px));
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  background: #F7F3FC !important;
+  background-color: #F7F3FC !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+  top: -24px !important;
+  height: 24px !important;
+  z-index: -1 !important;
+}

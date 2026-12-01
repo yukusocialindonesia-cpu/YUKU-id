@@ -460,8 +460,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-1 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1 min-[401px]:space-y-1.5">
-          {/* Row 1: Full-width search */}
-          <div className="relative w-full rounded-xl bg-[#F8F5FC]">
+          {/* Row 1: Search and filter stay side by side on mobile */}
+          <div className="flex items-center gap-2 sm:block">
+          <div className="relative min-w-0 flex-1 rounded-xl bg-[#F8F5FC] sm:w-full sm:flex-none">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
               type="text"
@@ -472,30 +473,40 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               className="h-9 max-[400px]:h-9 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
+          <button
+            type="button"
+            onClick={() => setShowMoreFilters((open) => !open)}
+            aria-expanded={showMoreFilters}
+            aria-controls="jelajah-advanced-filters"
+            aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
+            title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
+            className="relative inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100 md:hidden"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            <span>Filter</span>
+            {hasAdvancedFilters && <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#6C1DC9] ring-2 ring-purple-50" />}
+          </button>
+          </div>
 
-          {/* Row 2: City and advanced filter are separate, full-size controls */}
-          <div className="grid grid-cols-12 gap-2 sm:gap-3">
-            <div className="col-span-8 min-w-0 md:col-span-9">
+          {/* Row 2: GPS location and city selector share one line */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleUseMyLocation}
+              disabled={gpsLoading}
+              aria-label="Gunakan lokasi GPS saya"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-2.5 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-100 disabled:cursor-wait disabled:opacity-60 sm:hidden"
+            >
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>
+            </button>
+            <div className="min-w-0 flex-1">
               <LocationFilter
                 selectedCity={selectedCity}
                 talentCities={talentCities}
                 onChangeCity={setSelectedCity}
               />
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowMoreFilters((open) => !open)}
-              aria-expanded={showMoreFilters}
-              aria-controls="jelajah-advanced-filters"
-              aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
-              title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-              className="relative col-span-4 md:hidden min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100"
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-              <span>Filter</span>
-              {hasAdvancedFilters && <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#6C1DC9] ring-2 ring-purple-50" />}
-            </button>
 
             {/* Reset Button */}
             <div className="hidden md:flex md:col-span-3 items-center justify-end">
@@ -509,23 +520,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </button>
             </div>
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-purple-100/70 pt-1.5 sm:mt-2 sm:pt-2">
-            <button
-              type="button"
-              onClick={handleUseMyLocation}
-              disabled={gpsLoading}
-              aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60 sm:min-h-10 sm:text-xs"
-            >
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
-              {gpsLoading ? 'Mencari lokasi...' : customerLocation ? 'Lokasi Saya Aktif' : 'Gunakan Lokasi Saya'}
-            </button>
-            {gpsMessage && (
-              <p role="status" aria-live="polite" className="min-w-0 flex-1 px-1 text-[10px] leading-snug text-slate-600">
-                {gpsMessage}
-              </p>
-            )}
           </div>
+          {gpsMessage && (
+            <p role="status" aria-live="polite" className="px-1 text-[10px] leading-snug text-slate-600">
+              {gpsMessage}
+            </p>
+          )}
         </div>
         </div>
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}

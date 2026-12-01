@@ -22,15 +22,6 @@ begin
   from public.users u
   where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type);
 
-  select coalesce(
-    jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name) order by o.bucket_id, o.name),
-    '[]'::jsonb
-  )
-  into v_objects
-  from storage.objects o
-  where o.owner_id = any(array(select ids.id::text from unnest(v_ids) as ids(id)))
-    and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
-
   select l.id,
          array(select jsonb_array_elements_text(l.old_data->'account_ids')::uuid)
     into v_pending_log_id, v_pending_ids
@@ -39,6 +30,18 @@ begin
     and coalesce((l.new_data->>'auth_cleanup_complete')::boolean, false) = false
   order by l.created_at desc
   limit 1;
+
+  select coalesce(
+    jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name) order by o.bucket_id, o.name),
+    '[]'::jsonb
+  )
+  into v_objects
+  from storage.objects o
+  where o.owner_id = any(array(
+    select ids.id::text
+    from unnest(coalesce(v_pending_ids, array[]::uuid[]) || coalesce(v_ids, array[]::uuid[])) as ids(id)
+  ))
+    and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
 
   return jsonb_build_object(
     'user_ids', to_jsonb(v_ids),

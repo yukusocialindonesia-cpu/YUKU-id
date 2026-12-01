@@ -72,6 +72,16 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       onNavigateRef.current('/login');
       return;
     }
+    // Akun yang memulai pendaftaran Talent tidak boleh tersangkut di Profil Member.
+    // Metadata hanya penanda niat onboarding; role database tetap menjadi sumber otorisasi.
+    const requestedTalentOnboarding = user.user_metadata?.user_role === 'talent' && role === 'customer';
+    if (requestedTalentOnboarding) {
+      setProfile(null);
+      setIsLoading(false);
+      onNavigateRef.current('/daftar-talent');
+      return;
+    }
+
     // Snapshot multi-profile is authoritative when available: Talent/Professional/Merchant
     // accounts may also use their Customer profile. Keep legacy role fallback during rollout.
     const customerAvailable = accessSnapshot

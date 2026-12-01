@@ -166,6 +166,8 @@ Deno.serve(async (req: Request) => {
           .select('id,role')
           .in('role', ['customer', 'talent']);
         if (targetsError) throw targetsError;
+        const { data: cleanupPlan, error: cleanupPlanError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
+        if (cleanupPlanError || !cleanupPlan) throw cleanupPlanError || new Error('Rencana file pembersihan tidak tersedia.');
         const targetIds = (targets || []).map((row: any) => row.id);
         const customerIds = (targets || []).filter((row: any) => row.role === 'customer').map((row: any) => row.id);
         const talentIds = (targets || []).filter((row: any) => row.role === 'talent').map((row: any) => row.id);
@@ -246,6 +248,7 @@ Deno.serve(async (req: Request) => {
             partiallyPaidEarnings,
             fullyPaidEarnings,
             financialBlockers,
+            storageFiles: Number(cleanupPlan.storage_object_count || 0),
           },
           destructiveActionEnabled: false,
           note: 'Audit ini hanya membaca data. Data keuangan yang sudah dibayar, disetujui, atau masih memiliki saldo/payout akan menjadi penghalang sebelum penghapusan permanen.',

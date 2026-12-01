@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
+import { Star, MapPin, ArrowRight, Mic, Video, Image as ImageIcon } from 'lucide-react';
+import { VerifiedBadge } from './VerifiedBadge';
+import { TalentProfile } from '../../types/talent';
+import { formatRupiah } from '../../utils/formatters';
+
 const getServiceModeLabel = (mode?: string): string => {
   if (mode === 'Offline & Online') return 'Offline (IRL) & Online';
   if (mode === 'Offline Only' || mode === 'Hanya Offline') return 'Offline (IRL)';
   if (mode === 'Online Only' || mode === 'Hanya Online') return 'Online';
   return mode || '';
 };
-
-import { Star, MapPin, ArrowRight, Mic, Video, Image as ImageIcon } from 'lucide-react';
-import { VerifiedBadge } from './VerifiedBadge';
-import { TalentProfile } from '../../types/talent';
-import { formatRupiah } from '../../utils/formatters';
 
 interface TalentCardProps {
   talent: TalentProfile;

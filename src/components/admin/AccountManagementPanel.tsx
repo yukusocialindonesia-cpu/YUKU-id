@@ -178,7 +178,7 @@ export const AccountManagementPanel: React.FC = () => {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-black text-rose-950">Audit pembersihan semua Member & Talent</h3>
-            <p className="mt-1 text-xs leading-relaxed text-rose-900">Periksa cakupan akun dan data terkait sebelum penghapusan permanen. Audit ini hanya membaca data dan tidak menghapus akun.</p>
+            <p className="mt-1 text-xs leading-relaxed text-rose-900">Periksa jumlah akun dan relasi data yang terhubung langsung ke akun Member/Talent. Audit ini hanya membaca data dan tidak menghapus akun.</p>
           </div>
           <button onClick={() => void runBulkAudit()} disabled={bulkAuditLoading || loading || busyId !== null} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">
             {bulkAuditLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ClipboardCheck className="h-4 w-4" />} Audit semua akun
@@ -192,8 +192,11 @@ export const AccountManagementPanel: React.FC = () => {
               ['Admin dipertahankan', bulkAudit.admins],
               ['Total booking di sistem', bulkAudit.bookings],
               ['Total pembayaran di sistem', bulkAudit.payments],
-              ['Total payout di sistem', bulkAudit.payouts],
+              ['Payout Talent', bulkAudit.payouts],
+              ['Ledger penghasilan Talent', bulkAudit.payoutAllocations],
               ['Total refund di sistem', bulkAudit.refunds],
+              ['Profil Member', bulkAudit.customerProfiles],
+              ['Media Talent', bulkAudit.talentMedia],
               ['Identitas/KTP', bulkAudit.identities],
               ['Total laporan di sistem', bulkAudit.reports],
               ['Total referral di sistem', bulkAudit.referrals],

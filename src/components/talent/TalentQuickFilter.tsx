@@ -114,7 +114,7 @@ export const TalentQuickFilter: React.FC<TalentQuickFilterProps> = ({ value, onC
     ...(showToday
       ? [{ id: 'today' as QuickFilter, label: 'Hari ini', icon: <CalendarCheck className="w-3.5 h-3.5" /> }]
       : []),
-    { id: 'offline', label: 'Tatap muka', icon: <MapPin className="w-3.5 h-3.5" /> },
+    { id: 'offline', label: 'Offline (IRL)', icon: <MapPin className="w-3.5 h-3.5" /> },
     { id: 'online', label: 'Online', icon: <MessageCircle className="w-3.5 h-3.5" /> },
   ];
 

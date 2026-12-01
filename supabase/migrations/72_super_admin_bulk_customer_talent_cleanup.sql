@@ -26,7 +26,7 @@ begin
   )
   into v_objects
   from storage.objects o
-  where o.owner_id = any(select unnest(v_ids)::text)
+  where o.owner_id = any(array(select ids.id::text from unnest(v_ids) as ids(id)))
     and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
 
   return jsonb_build_object(

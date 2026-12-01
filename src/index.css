@@ -673,8 +673,16 @@ body {
 }
 .native-app .yuku-app-home {
   gap: 0 !important;
-  /* Keep the final homepage content scrollable clear of the fixed bottom tabs. */
-  padding-bottom: calc(184px + env(safe-area-inset-bottom)) !important;
+  /* Bottom clearance is owned by the native main scroll area below. */
+  padding-bottom: 24px !important;
+}
+
+/* Native homepage: make the main content grow naturally and reserve scroll
+   space at the scroll container boundary, above the fixed five-tab navbar. */
+.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;

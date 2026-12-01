@@ -1154,10 +1154,11 @@ html {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   padding-top: 0 !important;
-  /* Match the real native bottom-tab height plus a small scroll clearance. */
-  padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  /* Reserve only the actual native tab-bar height so the final pledge
+     can scroll fully above it without leaving an oversized blank tail. */
+  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   scroll-padding-top: 0;
-  scroll-padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px));
+  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px));
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-app-explore {
   padding-bottom: 0 !important;
@@ -1196,21 +1197,6 @@ html {
   opacity: 1 !important;
 }
 
-/* Native Jelajah: expand the white search/filter card to the same 12px
-   page gutters as the Talent cards. The sticky layer already has its own
-   horizontal inset, so compensate only the inner white card. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky > .relative.w-full.rounded-2xl.border.bg-white {
-  width: calc(100% + 24px) !important;
-  max-width: none !important;
-  margin-left: -12px !important;
-  margin-right: -12px !important;
-}
+/* The filter card stays at 100% of the sticky layer's padded content width,
+   matching the 12px side gutters used by the Talent grid. */
 
-
-/* Native Jelajah: the safety pledge is the final content block.
-   Keep only a small system-safe-area clearance after it; the previous
-   reserved 108px bottom gap created a large blank tail on the page. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) > main {
-  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-}

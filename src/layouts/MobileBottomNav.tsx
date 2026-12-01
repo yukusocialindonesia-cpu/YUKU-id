@@ -65,7 +65,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
+    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#6C1DC9] bg-[#6C1DC9] px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
     : 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {
@@ -163,18 +163,18 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-current={active ? 'page' : undefined}
                 className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   active
-                    ? 'bg-[#EEE5FF] text-[#4F169D]'
+                    ? 'bg-white/20 text-white'
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
                 <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-[#661EC8] text-white shadow-[0_3px_9px_rgba(79,22,157,0.20)]'
+                    ? 'bg-white/20 text-white shadow-[0_3px_9px_rgba(35,10,70,0.18)]'
                     : 'text-[#9298A7] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}
                 </span>
-                <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
+                <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-white" : ""}`}>{item.label}</span>
               </button>
             </li>
           );

@@ -1030,7 +1030,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     ) : (
                       <div className="space-y-4">
                         {([
-                          { title: 'OFFLINE', description: 'Aktivitas bertemu langsung', items: categories.filter((act) => act.isOfflineAvailable) },
+                          { title: 'OFFLINE (IRL)', description: 'Bertemu dan beraktivitas langsung di dunia nyata', items: categories.filter((act) => act.isOfflineAvailable) },
                           { title: 'ONLINE', description: 'Aktivitas melalui chat, voice call, atau internet', items: categories.filter((act) => act.isOnlineAvailable) },
                         ] as const).map((group) => (
                           group.items.length > 0 && (

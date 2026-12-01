@@ -39,7 +39,13 @@ begin
   from storage.objects o
   where o.owner_id = any(array(
     select ids.id::text
-    from unnest(coalesce(v_pending_ids, array[]::uuid[]) || coalesce(v_ids, array[]::uuid[])) as ids(id)
+    from unnest(
+      case
+        when cardinality(coalesce(v_pending_ids, array[]::uuid[])) > 0
+          then v_pending_ids
+        else coalesce(v_ids, array[]::uuid[])
+      end
+    ) as ids(id)
   ))
     and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
 

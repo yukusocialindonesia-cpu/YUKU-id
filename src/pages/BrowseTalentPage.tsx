@@ -4,7 +4,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase, fetchMarketplaceCities } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -57,6 +57,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 }) => {
   const { user } = useAuth();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
+  const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [categories, setCategories] = useState<ActivityCategory[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
@@ -179,9 +180,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     nextTalentOffsetRef.current = 0;
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
-      const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
+      const [talentsResult, categoriesResult, citiesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
+        fetchMarketplaceCities(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
           : Promise.resolve([] as TalentProfile[]),
@@ -201,6 +203,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       setTalents([...mergedTalents.values()]);
       nextTalentOffsetRef.current = talentsResult.value.length;
       setHasMoreTalents(talentsResult.value.length === TALENT_BATCH_SIZE);
+      if (citiesResult.status === 'fulfilled') {
+        setAllTalentCities(citiesResult.value);
+      } else {
+        console.warn('Daftar kota Talent tidak dapat dimuat:', citiesResult.reason);
+      }
       if (categoriesResult.status === 'fulfilled') {
         setCategories(categoriesResult.value);
       } else {
@@ -292,7 +299,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedMode(initialMode);
   }, [initialActivity, initialCity, initialMode]);
 
-  const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
+  const talentCities = useMemo(() => allTalentCities.length ? allTalentCities : talents.map((t) => t.city), [allTalentCities, talents]);
 
   // Keep this helper at component scope: the catalogue cards also use it.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {

@@ -1,4 +1,5 @@
 import type { CapacitorConfig } from '@capacitor/cli';
+import { KeyboardResize } from '@capacitor/keyboard';
 
 const config: CapacitorConfig = {
   // Confirmed application ID for Android and iOS.
@@ -18,7 +19,7 @@ const config: CapacitorConfig = {
     },
     Keyboard: {
       // Resize the iOS WebView with the keyboard; enable Android fullscreen resize workaround.
-      resize: 'native',
+      resize: KeyboardResize.Native,
       resizeOnFullScreen: true,
     },
     CapacitorUpdater: {

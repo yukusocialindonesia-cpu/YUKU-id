@@ -451,15 +451,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-1 flex items-center justify-between gap-2 sm:mb-2">
           <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
-            <p className="text-[10px] text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
+            <h1 className="text-[15px] font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
           </div>
         </div>
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-1 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1.5 min-[401px]:space-y-2">
+        <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1 min-[401px]:space-y-1.5">
           {/* Row 1: Full-width search */}
           <div className="relative w-full rounded-xl bg-[#F8F5FC]">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
@@ -469,7 +469,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 max-[400px]:h-9 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-9 max-[400px]:h-9 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
 
@@ -509,27 +509,26 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </button>
             </div>
           </div>
-
-        </div>
-        </div>
-        <div className="relative mt-2 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2">
-          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-100 bg-white/90 px-2 py-1.5 sm:mt-2 sm:px-3">
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 border-t border-purple-100/70 pt-1.5 sm:mt-2 sm:pt-2">
             <button
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60 sm:min-h-10 sm:text-xs"
             >
-              <MapPin className="h-4 w-4 shrink-0" />
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
               {gpsLoading ? 'Mencari lokasi...' : customerLocation ? 'Lokasi Saya Aktif' : 'Gunakan Lokasi Saya'}
             </button>
             {gpsMessage && (
-              <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">
+              <p role="status" aria-live="polite" className="min-w-0 flex-1 px-1 text-[10px] leading-snug text-slate-600">
                 {gpsMessage}
               </p>
             )}
           </div>
+        </div>
+        </div>
+        <div className="relative mt-1 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2">
           <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} md:block space-y-1.5 sm:space-y-4`}>
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
@@ -571,7 +570,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
           <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
-          <div className="grid grid-cols-4 gap-1 px-0.5 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
+          <div className="grid grid-cols-3 gap-1 px-0.5 min-[381px]:grid-cols-4 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}

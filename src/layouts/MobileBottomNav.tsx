@@ -6,6 +6,7 @@ import { AppRoute } from '../types/navigation';
 interface MobileBottomNavProps {
   currentPath: string;
   onNavigate: (path: AppRoute) => void;
+  isNativeApp?: boolean;
 }
 
 type NavEntry = {
@@ -19,7 +20,7 @@ type NavEntry = {
  * Navigasi bawah yang menempel penuh pada tepi layar HP.
  * Tujuan menu mengikuti capability snapshot, dengan fallback ke role lama.
  */
-export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate }) => {
+export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
@@ -63,8 +64,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2} />, onPress: openProfile },
   ];
 
-  const navShell =
-    'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
+  const navShell = isNativeApp
+    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-50 w-auto max-w-none rounded-2xl border border-[#E9DFFF] bg-white/95 px-2 pt-1.5 pb-1.5 shadow-[0_8px_28px_rgba(49,20,86,0.16)] backdrop-blur-md'
+    : 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {
     return (

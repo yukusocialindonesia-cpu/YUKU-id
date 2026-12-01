@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, MapPin, ArrowRight, Mic, Video, Image as ImageIcon } from 'lucide-react';
+import { Star, MapPin, Wifi, ArrowRight, Mic, Video, Image as ImageIcon } from 'lucide-react';
 import { VerifiedBadge } from './VerifiedBadge';
 import { TalentProfile } from '../../types/talent';
 import { formatRupiah } from '../../utils/formatters';
@@ -117,14 +117,14 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/35 bg-[#260D3D]/70 px-1.5 py-1 text-[8px] font-bold leading-none text-white shadow-sm backdrop-blur">
+            <span className={`absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/45 px-1.5 py-1 text-[8px] font-bold leading-none text-white shadow-sm backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#260D3D]/90' : 'bg-[#6C1DC9]/95'}`}>
               {serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? (
                 <>
                   <MapPin className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
                   <span>Offline</span>
                 </>
               ) : (
-                <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
+                <><Wifi className="h-2.5 w-2.5 shrink-0" aria-hidden="true" /><span className="truncate">Online</span></>
               )}
             </span>
           )}
@@ -226,14 +226,14 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.distanceKm != null && <span className="text-[11px] font-semibold text-emerald-200">± {talent.distanceKm.toFixed(1)} km dari Anda</span>}
           </span>
           {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/20 px-1.5 py-0.5 text-[9px] leading-none backdrop-blur-sm">
+            <span className={`inline-flex items-center gap-1 rounded-full border border-white/45 px-1.5 py-0.5 text-[9px] leading-none text-white shadow-sm backdrop-blur-sm ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#260D3D]/90' : 'bg-[#6C1DC9]/95'}`}>
               {serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? (
                 <>
                   <MapPin className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
                   <span>Offline</span>
                 </>
               ) : (
-                serviceModeLabel(talent.serviceMode, priceMode)
+                <><Wifi className="h-2.5 w-2.5 shrink-0" aria-hidden="true" /><span>Online</span></>
               )}
             </span>
           )}

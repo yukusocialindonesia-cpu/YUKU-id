@@ -85,8 +85,8 @@ begin
   end if;
 
   -- Block concurrent signup/role changes while the audited target set is purged.
-  lock table public.users in share row exclusive mode;
   lock table auth.users in share row exclusive mode;
+  lock table public.users in share row exclusive mode;
 
   perform 1
   from public.users u

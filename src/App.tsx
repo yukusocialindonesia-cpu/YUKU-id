@@ -77,7 +77,6 @@ export default function App() {
     return '/';
   });
   const [activeTalentId, setActiveTalentId] = useState<string>('');
-  const [preserveBrowseForTalentDetail, setPreserveBrowseForTalentDetail] = useState(false);
   const talentScrollYRef = useRef(0);
   const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
@@ -206,7 +205,6 @@ export default function App() {
     }
     previousPathRef.current = currentPath;
     if (currentPath !== '/talent' && currentPath !== '/talent/:id') {
-      setPreserveBrowseForTalentDetail(false);
     }
   }, [currentPath]);
 
@@ -214,9 +212,7 @@ export default function App() {
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
     if (currentPath === '/talent' && path === '/talent/:id') {
       talentScrollYRef.current = window.scrollY;
-      setPreserveBrowseForTalentDetail(true);
     } else if (path !== '/talent/:id' && path !== '/talent') {
-      setPreserveBrowseForTalentDetail(false);
     }
     let targetUrl = path as string;
 
@@ -276,33 +272,24 @@ export default function App() {
       case '/komunitas':
         return <CommunityPage onNavigate={handleNavigate} />;
       case '/talent':
-        return (
-          <BrowseTalentPage
-            initialActivity={initialActivityFilter}
-            initialCity={initialCityFilter}
-            initialMode={initialModeFilter}
-            initialSearch={initialSearchFilter}
-            onNavigate={handleNavigate}
-          />
-        );
       case '/talent/:id':
         return (
           <>
-            {preserveBrowseForTalentDetail && (
-              <div hidden aria-hidden="true">
-                <BrowseTalentPage
-                  initialActivity={initialActivityFilter}
-                  initialCity={initialCityFilter}
-                  initialMode={initialModeFilter}
-                  initialSearch={initialSearchFilter}
-                  onNavigate={handleNavigate}
-                />
-              </div>
+            <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
+              <BrowseTalentPage
+                initialActivity={initialActivityFilter}
+                initialCity={initialCityFilter}
+                initialMode={initialModeFilter}
+                initialSearch={initialSearchFilter}
+                onNavigate={handleNavigate}
+              />
+            </div>
+            {currentPath === '/talent/:id' && (
+              <TalentDetailPage
+                talentId={activeTalentId}
+                onNavigate={handleNavigate}
+              />
             )}
-            <TalentDetailPage
-              talentId={activeTalentId}
-              onNavigate={handleNavigate}
-            />
           </>
         );
       case '/cara-kerja':

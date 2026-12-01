@@ -306,8 +306,8 @@ Deno.serve(async (req: Request) => {
             targetIds,
             pendingAuthCount: Array.isArray(cleanupPlan.pending_auth_user_ids) ? cleanupPlan.pending_auth_user_ids.length : 0,
           },
-          destructiveActionEnabled: false,
-          note: 'Audit ini hanya membaca data. Data keuangan yang sudah dibayar, disetujui, atau masih memiliki saldo/payout akan menjadi penghalang sebelum penghapusan permanen.',
+          requiresTypedConfirmation: true,
+          note: 'Audit ini hanya membaca data. Penghapusan massal hanya berjalan setelah Super Admin mengonfirmasi bahwa data target adalah data percobaan dan mengetik frasa konfirmasi yang tepat.',
         });
       } catch (_error) {
         return json({ error: 'Audit massal tidak lengkap. Tidak ada data yang diubah.' }, 500);

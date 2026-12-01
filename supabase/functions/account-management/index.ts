@@ -81,6 +81,84 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if (body?.action === 'bulk_delete') {
+      if (body?.confirmation !== 'HAPUS SEMUA MEMBER & TALENT') {
+        return json({ error: 'Konfirmasi tidak cocok. Tidak ada data yang dihapus.' }, 400);
+      }
+
+      try {
+        const { data: plan, error: planError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
+        if (planError || !plan || !Array.isArray(plan.user_ids)) throw planError || new Error('Rencana pembersihan tidak tersedia.');
+        const targetIds = plan.user_ids as string[];
+        if (targetIds.length === 0) return json({ success: true, deleted_accounts: 0, message: 'Tidak ada akun Member/Talent yang tersisa.' });
+
+        const storageObjects = Array.isArray(plan.storage_objects) ? plan.storage_objects as Array<{ bucket: string; path: string }> : [];
+        const grouped = new Map<string, string[]>();
+        for (const object of storageObjects) {
+          if (!['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'].includes(object.bucket) || !object.path) {
+            throw new Error('Daftar file target tidak valid. Pembersihan dibatalkan.');
+          }
+          const paths = grouped.get(object.bucket) || [];
+          paths.push(object.path);
+          grouped.set(object.bucket, paths);
+        }
+
+        let deletedFiles = 0;
+        for (const [bucket, paths] of grouped.entries()) {
+          for (let offset = 0; offset < paths.length; offset += 100) {
+            const { error: storageError } = await serviceClient.storage.from(bucket).remove(paths.slice(offset, offset + 100));
+            if (storageError) {
+              return json({
+                error: 'Sebagian file belum berhasil dihapus. Akun dan database belum diproses; jalankan ulang setelah kendala Storage diperbaiki.',
+                deleted_files_before_error: deletedFiles,
+              }, 500);
+            }
+            deletedFiles += Math.min(100, paths.length - offset);
+          }
+        }
+
+        let deletedAuthUsers = 0;
+        for (const userId of targetIds) {
+          const { error: deleteAuthError } = await serviceClient.auth.admin.deleteUser(userId);
+          if (deleteAuthError && !/not found|user does not exist|user not found/i.test(deleteAuthError.message || '')) {
+            return json({
+              error: 'Sebagian login Auth belum berhasil dihapus. Jalankan ulang untuk melanjutkan; akun Admin tidak terdampak.',
+              deleted_files: deletedFiles,
+              deleted_auth_users_before_error: deletedAuthUsers,
+            }, 500);
+          }
+          if (!deleteAuthError) deletedAuthUsers += 1;
+        }
+
+        const { data: purgeResult, error: purgeError } = await serviceClient.rpc('purge_bulk_customer_talent_accounts', {
+          p_actor_id: authData.user.id,
+          p_expected_user_ids: targetIds,
+        });
+        if (purgeError || !purgeResult?.success) {
+          return json({
+            error: 'Login dan file target telah diproses, tetapi penghapusan relasi database gagal. Jalankan ulang setelah memeriksa error; data Admin tetap dilindungi.',
+            deleted_files: deletedFiles,
+            deleted_auth_users: deletedAuthUsers,
+            database_error: purgeError?.message || 'Penghapusan database tidak terkonfirmasi.',
+          }, 500);
+        }
+
+        return json({
+          success: true,
+          deleted_accounts: purgeResult.deleted_accounts,
+          deleted_dependent_rows: purgeResult.deleted_dependent_rows,
+          deleted_auth_users: deletedAuthUsers,
+          deleted_files: deletedFiles,
+          preserved_admin_accounts: true,
+          preserved_admin_audit_logs: true,
+          preserved_global_settings: true,
+          message: 'Seluruh akun percobaan Member dan Talent beserta data terkait telah diproses. Akun Admin/Super Admin dan konfigurasi aplikasi dipertahankan.',
+        });
+      } catch (_error) {
+        return json({ error: 'Pembersihan massal gagal pada tahap persiapan. Tidak ada konfirmasi penghapusan database.' }, 500);
+      }
+    }
+
     if (body?.action === 'bulk_preflight') {
       try {
         const { data: targets, error: targetsError } = await serviceClient

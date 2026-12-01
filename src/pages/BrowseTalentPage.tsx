@@ -199,8 +199,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         console.warn('Talent terdekat berdasarkan GPS tidak dapat dimuat ulang:', nearbyTalentsResult.reason);
       }
       setTalents([...mergedTalents.values()]);
-      nextTalentOffsetRef.current = talentsResult.value.length;
-      setHasMoreTalents(talentsResult.value.length === TALENT_BATCH_SIZE);
+      nextTalentOffsetRef.current = talentsResult.value.length > 0 ? TALENT_BATCH_SIZE : 0;
+      setHasMoreTalents(talentsResult.value.length > 0);
       if (categoriesResult.status === 'fulfilled') {
         setCategories(categoriesResult.value);
       } else {
@@ -243,9 +243,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           const existingIds = new Set(current.map((talent) => talent.id));
           return [...current, ...nextBatch.filter((talent) => !existingIds.has(talent.id))];
         });
-        nextTalentOffsetRef.current = offset + nextBatch.length;
       }
-      setHasMoreTalents(nextBatch.length === TALENT_BATCH_SIZE);
+      // Supabase paginates profile rows before service compatibility filtering.
+      // Advance by the raw page size to prevent overlapping pages; stop after an empty page.
+      nextTalentOffsetRef.current = offset + TALENT_BATCH_SIZE;
+      setHasMoreTalents(nextBatch.length > 0);
     } catch (error: any) {
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       console.warn('Batch Talent berikutnya gagal dimuat:', error);
@@ -437,9 +439,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+10rem)] pt-0 sm:py-8 sm:pb-10">
+    <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[10px] text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
+          </div>
+        </div>
+        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-1 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1.5 min-[401px]:space-y-2">
           {/* Row 1: Full-width search */}
@@ -546,7 +554,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Reset semua filter
             </button>
           </div>
-        {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
+        </div>
+        </div>
+        {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
           <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
           <div className="grid grid-cols-4 gap-1 px-0.5 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
@@ -595,9 +605,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         </div>
-
-        </div>
-
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (

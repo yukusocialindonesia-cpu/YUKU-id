@@ -47,6 +47,8 @@ export const AccountManagementPanel: React.FC = () => {
   const [preflightId, setPreflightId] = useState<string | null>(null);
   const [preflightResults, setPreflightResults] = useState<Record<string, AccountPreflight>>({});
   const [error, setError] = useState<string | null>(null);
+  const [bulkAudit, setBulkAudit] = useState<any | null>(null);
+  const [bulkAuditLoading, setBulkAuditLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -105,6 +107,25 @@ export const AccountManagementPanel: React.FC = () => {
     }
   };
 
+  const runBulkAudit = async () => {
+    setBulkAuditLoading(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
+        body: { action: 'bulk_preflight' },
+      });
+      if (invokeError) throw invokeError;
+      if (!data?.success || !data.summary) throw new Error(data?.error || 'Audit pembersihan massal gagal.');
+      setBulkAudit(data.summary);
+    } catch (err: any) {
+      setBulkAudit(null);
+      setError(err?.message || 'Audit pembersihan massal gagal. Tidak ada data yang diubah.');
+    } finally {
+      setBulkAuditLoading(false);
+    }
+  };
+
   const changeStatus = async (account: ManagedAccount, nextStatus: 'active' | 'suspended') => {
     const actionLabel = nextStatus === 'suspended' ? 'menonaktifkan' : 'mengaktifkan kembali';
     const reason = window.prompt(`Alasan ${actionLabel} akun ${account.email}:`)?.trim();
@@ -151,6 +172,42 @@ export const AccountManagementPanel: React.FC = () => {
             </p>
           </div>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-sm font-black text-rose-950">Audit pembersihan semua Member & Talent</h3>
+            <p className="mt-1 text-xs leading-relaxed text-rose-900">Periksa cakupan akun dan data terkait sebelum penghapusan permanen. Audit ini hanya membaca data dan tidak menghapus akun.</p>
+          </div>
+          <button onClick={() => void runBulkAudit()} disabled={bulkAuditLoading || loading || busyId !== null} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">
+            {bulkAuditLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ClipboardCheck className="h-4 w-4" />} Audit semua akun
+          </button>
+        </div>
+        {bulkAudit && (
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              ['Member', bulkAudit.customers],
+              ['Talent', bulkAudit.talents],
+              ['Admin dipertahankan', bulkAudit.admins],
+              ['Total booking terkait', bulkAudit.bookings],
+              ['Pembayaran terkait', bulkAudit.payments],
+              ['Payout terkait', bulkAudit.payouts],
+              ['Refund terkait', bulkAudit.refunds],
+              ['Identitas/KTP', bulkAudit.identities],
+              ['Laporan terkait', bulkAudit.reports],
+              ['Referral terkait', bulkAudit.referrals],
+              ['Bukti QRIS', bulkAudit.qrisSubmissions],
+              ['Bisnis milik akun', bulkAudit.merchantBusinesses],
+            ].map(([label, value]) => (
+              <div key={String(label)} className="rounded-xl border border-rose-100 bg-white p-3">
+                <p className="text-[10px] text-slate-500">{label}</p>
+                <p className="mt-1 text-lg font-black tabular-nums text-slate-900">{Number(value || 0).toLocaleString('id-ID')}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-3 text-[11px] leading-relaxed text-rose-900">Penghapusan permanen belum diaktifkan. Data transaksi, audit, kepemilikan bisnis, dan file Storage perlu diproses dengan urutan khusus agar akun Admin, konfigurasi, dan catatan keamanan tidak ikut terhapus.</p>
       </div>
 
       {error && <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}

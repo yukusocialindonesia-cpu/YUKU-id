@@ -451,12 +451,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-1 flex items-center justify-between gap-2 sm:mb-2">
-          <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
-            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
-          </div>
-        </div>
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 bg-[#F8F5FC] px-3 pb-1 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1 min-[401px]:space-y-1.5">
@@ -526,6 +520,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               {gpsMessage}
             </p>
           )}
+        </div>
+        <div className="mb-1 flex items-center justify-between gap-2 sm:mb-2">
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
+          </div>
         </div>
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}
         <div className="hidden sm:block relative mt-2 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:rounded-[22px] sm:p-5">

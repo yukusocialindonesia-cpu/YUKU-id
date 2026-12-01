@@ -674,7 +674,7 @@ body {
 .native-app .yuku-app-home {
   gap: 0 !important;
   /* Keep the final homepage content scrollable clear of the fixed bottom tabs. */
-  padding-bottom: calc(136px + env(safe-area-inset-bottom)) !important;
+  padding-bottom: calc(184px + env(safe-area-inset-bottom)) !important;
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;

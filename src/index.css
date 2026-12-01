@@ -1100,3 +1100,21 @@ html {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
+
+
+/* Secondary-page vertical rhythm — native phones only.
+   The shared app shell already reserves room for the fixed bottom nav.
+   Keep a modest page-specific scroll cushion, avoiding stacked oversized gaps. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4rem) !important;
+  }
+
+  .native-app .yuku-app-community {
+    padding-bottom: 1.5rem !important;
+  }
+
+  .native-app .yuku-app-professional-services {
+    padding-bottom: 1rem !important;
+  }
+}

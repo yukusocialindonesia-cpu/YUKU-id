@@ -196,7 +196,7 @@ export const AccountManagementPanel: React.FC = () => {
               ['Pembayaran sudah diteruskan', bulkAudit.releasedPayments],
               ['Payout Talent', bulkAudit.payouts],
               ['Payout belum final', bulkAudit.openPayouts],
-              ['Ledger penghasilan Talent', bulkAudit.payoutAllocations],
+              ['Entri ledger penghasilan', bulkAudit.payoutAllocations],
               ['Refund akun target', bulkAudit.refunds],
               ['Profil Member', bulkAudit.customerProfiles],
               ['Media Talent', bulkAudit.talentMedia],
@@ -217,7 +217,7 @@ export const AccountManagementPanel: React.FC = () => {
             ))}
           </div>
         )}
-        {bulkAudit.financialBlockers && (
+        {bulkAudit?.financialBlockers && (
           <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3">
             <p className="text-xs font-black text-amber-950">Penghapusan diblokir: ada catatan keuangan</p>
             <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, atau penghasilan/payout Talent yang masih perlu dipertahankan dan diverifikasi. Selesaikan pemeriksaan keuangan terlebih dahulu. Tombol hapus tidak boleh melewati pengaman ini.</p>

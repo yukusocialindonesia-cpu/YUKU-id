@@ -100,6 +100,35 @@ Deno.serve(async (req: Request) => {
       }
 
       try {
+        // Enforce financial, booking, dispute, and payout blockers on the server.
+        // The client-side preflight is informational and is never trusted for authorization.
+        const isTalent = target.role === 'talent';
+        const activeBookingStatuses = ['pending_payment', 'paid_held_in_escrow', 'confirmed_by_talent', 'in_progress', 'disputed_hold'];
+        const pendingPaymentStatuses = ['pending', 'settled_held', 'disputed_hold'];
+        const pendingPayoutStatuses = ['requested', 'processing'];
+        const pendingRefundStatuses = ['requested', 'approved'];
+        const activeReportStatuses = ['open', 'investigating'];
+        const activeEarningStatuses = ['held_in_escrow', 'disputed_hold', 'available_for_payout', 'partially_paid_out'];
+        const [
+          activeBookings, pendingPayments, pendingPayouts, pendingRefunds, activeReports,
+          pendingRewards, affiliateEarnings, outstandingTalentEarnings, reservedAllocations,
+        ] = await Promise.all([
+          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId}`).in('status', activeBookingStatuses)),
+          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).eq(isTalent ? 'bookings.talent_id' : 'bookings.customer_id', targetUserId).in('payment_status', pendingPaymentStatuses)),
+          isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('payout_status', pendingPayoutStatuses)) : Promise.resolve(0),
+          countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).eq(isTalent ? 'bookings.talent_id' : 'customer_id', targetUserId).in('status', pendingRefundStatuses)),
+          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`).in('status', activeReportStatuses)),
+          countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId).eq('status', 'pending_completion')),
+          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
+          isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
+          isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId).eq('status', 'reserved')) : Promise.resolve(0),
+        ]);
+        const blockers = activeBookings + pendingPayments + pendingPayouts + pendingRefunds + activeReports +
+          pendingRewards + affiliateEarnings + outstandingTalentEarnings + reservedAllocations;
+        if (blockers > 0) {
+          return json({ error: 'Akun belum dapat dihapus karena masih memiliki booking, transaksi, sengketa, reward, atau payout yang belum selesai. Selesaikan kewajiban tersebut terlebih dahulu.', blockers }, 409);
+        }
+
         const { data: cleanupPlan, error: planError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
         if (planError || !cleanupPlan) throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
         if (Array.isArray(cleanupPlan.pending_auth_user_ids) && cleanupPlan.pending_auth_user_ids.length > 0) {

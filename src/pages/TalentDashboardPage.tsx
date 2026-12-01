@@ -275,7 +275,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [availabilityForm, setAvailabilityForm] = useState({
     mode: 'weekly' as 'weekly' | 'specific',
     dayOfWeek: 1,
-    specificDate: new Date().toISOString().split('T')[0],
+    specificDate: (() => { const today = new Date(); return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`; })(),
     startTime: '10:00',
     endTime: '18:00',
     isAvailable: true,

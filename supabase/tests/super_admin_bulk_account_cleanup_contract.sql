@@ -47,7 +47,7 @@ begin
   values ('avatars', v_customer_id::text || '/cleanup-contract.png', v_customer_id, v_customer_id::text);
 
   v_plan := public.get_bulk_customer_talent_cleanup_plan();
-  if (coalesce((v_plan->>'user_count')::integer, 0) <> 2 then
+  if coalesce((v_plan->>'user_count')::integer, 0) <> 2 then
     raise exception 'Cleanup plan did not identify exactly two test accounts: %', v_plan;
   end if;
   if coalesce((v_plan->>'storage_object_count')::integer, 0) <> 1 then

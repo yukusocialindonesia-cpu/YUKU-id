@@ -81,6 +81,86 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if (body?.action === 'delete_one') {
+      const targetUserId = typeof body.userId === 'string' ? body.userId : '';
+      if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(targetUserId)) return json({ error: 'ID akun tidak valid.' }, 400);
+      if (targetUserId === authData.user.id) return json({ error: 'Super Admin tidak dapat menghapus akunnya sendiri.' }, 400);
+
+      const { data: target, error: targetError } = await serviceClient
+        .from('users')
+        .select('id,email,role')
+        .eq('id', targetUserId)
+        .maybeSingle();
+      if (targetError) return json({ error: 'Data akun target gagal diverifikasi.' }, 500);
+      if (!target || !['customer', 'talent'].includes(target.role)) {
+        return json({ error: 'Akun Member/Talent tidak ditemukan atau tidak dapat dihapus.' }, 404);
+      }
+      if (body.confirmation !== `HAPUS ${target.email}`) {
+        return json({ error: 'Konfirmasi tidak cocok. Tidak ada data yang dihapus.' }, 400);
+      }
+
+      try {
+        const { data: cleanupPlan, error: planError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
+        if (planError || !cleanupPlan) throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
+        if (Array.isArray(cleanupPlan.pending_auth_user_ids) && cleanupPlan.pending_auth_user_ids.length > 0) {
+          return json({ error: 'Ada proses penghapusan sebelumnya yang belum selesai. Selesaikan finalisasi tertunda melalui Audit semua akun terlebih dahulu.' }, 409);
+        }
+
+        const allowedBuckets = ['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'];
+        const { data: ownedFiles, error: filesError } = await serviceClient
+          .from('objects')
+          .select('bucket_id,name')
+          .eq('owner_id', targetUserId)
+          .in('bucket_id', allowedBuckets);
+        if (filesError) throw filesError;
+
+        const { data: purgeResult, error: purgeError } = await serviceClient.rpc('purge_bulk_customer_talent_accounts', {
+          p_actor_id: authData.user.id,
+          p_expected_user_ids: [targetUserId],
+        });
+        if (purgeError || !purgeResult?.success) {
+          return json({ error: 'Penghapusan database gagal dan transaksinya dibatalkan. File dan login belum disentuh.', detail: purgeError?.message || 'Penghapusan tidak terkonfirmasi.' }, 500);
+        }
+
+        const grouped = new Map<string, string[]>();
+        for (const file of ownedFiles || []) {
+          if (!allowedBuckets.includes(file.bucket_id) || !file.name) throw new Error('Daftar file akun tidak valid.');
+          const paths = grouped.get(file.bucket_id) || [];
+          paths.push(file.name);
+          grouped.set(file.bucket_id, paths);
+        }
+        for (const [bucket, paths] of grouped.entries()) {
+          for (let offset = 0; offset < paths.length; offset += 100) {
+            const { error: storageError } = await serviceClient.storage.from(bucket).remove(paths.slice(offset, offset + 100));
+            if (storageError) {
+              return json({ error: 'Data database akun sudah dihapus, tetapi sebagian file belum terhapus. Jalankan Audit semua akun untuk melanjutkan finalisasi.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
+            }
+          }
+        }
+
+        const { error: authDeleteError } = await serviceClient.auth.admin.deleteUser(targetUserId);
+        if (authDeleteError && !/not found|user does not exist|user not found/i.test(authDeleteError.message || '')) {
+          return json({ error: 'Data akun dan file sudah dihapus, tetapi login Auth belum selesai dihapus. Jalankan Audit semua akun untuk melanjutkan finalisasi.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
+        }
+
+        const { data: auditRow, error: auditReadError } = await serviceClient
+          .from('admin_audit_logs')
+          .select('new_data')
+          .eq('id', purgeResult.cleanup_log_id)
+          .maybeSingle();
+        if (auditReadError || !auditRow) throw auditReadError || new Error('Catatan audit penghapusan tidak ditemukan.');
+        const { error: auditUpdateError } = await serviceClient
+          .from('admin_audit_logs')
+          .update({ new_data: { ...(auditRow.new_data || {}), auth_cleanup_complete: true, auth_cleanup_completed_at: new Date().toISOString(), deletion_scope: 'single_account' } })
+          .eq('id', purgeResult.cleanup_log_id);
+        if (auditUpdateError) throw auditUpdateError;
+
+        return json({ success: true, deleted_accounts: 1, message: `Akun ${target.email} dan data terkait berhasil dihapus. Akun lain tetap aman.` });
+      } catch (_error) {
+        return json({ error: 'Penghapusan akun tidak selesai. Tidak ada akun lain yang diproses.' }, 500);
+      }
+    }
+
     if (body?.action === 'bulk_delete') {
       if (body?.confirmation !== 'HAPUS SEMUA MEMBER & TALENT') {
         return json({ error: 'Konfirmasi tidak cocok. Tidak ada data yang dihapus.' }, 400);

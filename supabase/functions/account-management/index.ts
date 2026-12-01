@@ -118,7 +118,7 @@ Deno.serve(async (req: Request) => {
             bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
             customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
           ].filter(Boolean).join(','))) : Promise.resolve(0),
-          talentProfileIds.length ? serviceClient.from('payout_requests').select('id,requested_amount,approved_amount,paid_amount,payout_status') .in('talent_id', talentProfileIds) : Promise.resolve({ data: [], error: null }),
+          talentProfileIds.length ? serviceClient.from('payout_requests').select('id,amount,payout_status') .in('talent_id', talentProfileIds) : Promise.resolve({ data: [], error: null }),
           talentProfileIds.length ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
           customerIds.length ? countRows(serviceClient.from('customer_profiles').select('id', { count: 'exact', head: true }).in('id', customerIds)) : Promise.resolve(0),
           talentProfileIds.length ? countRows(serviceClient.from('talent_media').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),

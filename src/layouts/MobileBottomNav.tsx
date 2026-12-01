@@ -65,7 +65,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+8px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
+    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
     : 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {

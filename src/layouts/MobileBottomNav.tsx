@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Search, MoreHorizontal, User, Users, X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
+import { Home, Search, Grid2X2, User, Users, X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 
@@ -57,7 +57,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     {
       label: 'Menu',
       route: null,
-      icon: <MoreHorizontal className={icon} strokeWidth={2} />,
+      icon: <Grid2X2 className={icon} strokeWidth={2} />,
       onPress: () => setIsMenuOpen(true),
     },
     { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2} />, onPress: openProfile },

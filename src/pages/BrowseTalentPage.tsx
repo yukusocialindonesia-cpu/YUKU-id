@@ -510,6 +510,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
 
+        </div>
+        </div>
+        <div className="relative mt-2 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2">
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-100 bg-white/90 px-2 py-1.5 sm:mt-2 sm:px-3">
             <button
               type="button"
@@ -564,7 +567,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Reset semua filter
             </button>
           </div>
-        </div>
         </div>
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">

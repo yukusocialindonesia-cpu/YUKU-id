@@ -191,8 +191,11 @@ export const AccountManagementPanel: React.FC = () => {
               ['Talent', bulkAudit.talents],
               ['Admin dipertahankan', bulkAudit.admins],
               ['Booking akun target', bulkAudit.bookings],
+              ['Booking selesai', bulkAudit.completedBookings],
               ['Pembayaran akun target', bulkAudit.payments],
+              ['Pembayaran sudah diteruskan', bulkAudit.releasedPayments],
               ['Payout Talent', bulkAudit.payouts],
+              ['Payout belum final', bulkAudit.openPayouts],
               ['Ledger penghasilan Talent', bulkAudit.payoutAllocations],
               ['Refund akun target', bulkAudit.refunds],
               ['Profil Member', bulkAudit.customerProfiles],
@@ -201,6 +204,10 @@ export const AccountManagementPanel: React.FC = () => {
               ['Laporan akun target', bulkAudit.reports],
               ['Referral akun target', bulkAudit.referrals],
               ['Bukti QRIS akun target', bulkAudit.qrisSubmissions],
+              ['QRIS disetujui', bulkAudit.approvedQris],
+              ['Penghasilan siap dicairkan', bulkAudit.availableEarnings],
+              ['Penghasilan dibayar sebagian', bulkAudit.partiallyPaidEarnings],
+              ['Penghasilan lunas', bulkAudit.fullyPaidEarnings],
               ['Bisnis milik akun target', bulkAudit.merchantBusinesses],
             ].map(([label, value]) => (
               <div key={String(label)} className="rounded-xl border border-rose-100 bg-white p-3">
@@ -208,6 +215,12 @@ export const AccountManagementPanel: React.FC = () => {
                 <p className="mt-1 text-lg font-black tabular-nums text-slate-900">{Number(value || 0).toLocaleString('id-ID')}</p>
               </div>
             ))}
+          </div>
+        )}
+        {bulkAudit.financialBlockers && (
+          <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3">
+            <p className="text-xs font-black text-amber-950">Penghapusan diblokir: ada catatan keuangan</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, atau penghasilan/payout Talent yang masih perlu dipertahankan dan diverifikasi. Selesaikan pemeriksaan keuangan terlebih dahulu. Tombol hapus tidak boleh melewati pengaman ini.</p>
           </div>
         )}
         <p className="mt-3 text-[11px] leading-relaxed text-rose-900">Penghapusan permanen belum diaktifkan. Data transaksi, audit, kepemilikan bisnis, dan file Storage perlu diproses dengan urutan khusus agar akun Admin, konfigurasi, dan catatan keamanan tidak ikut terhapus.</p>

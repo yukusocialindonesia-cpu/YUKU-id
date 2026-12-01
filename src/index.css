@@ -939,21 +939,15 @@ body {
   .yuku-app-header:not(.native-app *) img { height: 42px !important; }
 }
 
-/* Native home brand: compact on narrow phones, balanced on larger phones and tablets. */
+/* Native home brand: make the YUKU logo and its embedded tagline readable on phones. */
 .native-app .yuku-native-home-brand img {
-  height: 36px !important;
-  max-height: 44px !important;
+  height: 46px !important;
+  max-height: 48px !important;
   width: auto !important;
   object-fit: contain;
 }
-@media (min-width: 390px) {
-  .native-app .yuku-native-home-brand img { height: 40px !important; }
-}
-@media (min-width: 431px) {
-  .native-app .yuku-native-home-brand img { height: 42px !important; }
-}
 @media (min-width: 768px) {
-  .native-app .yuku-native-home-brand img { height: 44px !important; }
+  .native-app .yuku-native-home-brand img { height: 48px !important; }
 }
 
 

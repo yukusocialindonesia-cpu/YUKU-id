@@ -3619,7 +3619,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </p>
               <ul className="text-xs text-slate-700 space-y-2.5 list-disc list-inside">
                 <li>
-                  <strong>Hanya di Area Publik Terbuka:</strong> Pertemuan tatap muka wajib dilakukan di kafe, restoran, pusat perbelanjaan (mall), atau tempat terbuka umum yang ramai.
+                  <strong>Hanya di Area Publik Terbuka:</strong> Aktivitas Offline (IRL) wajib dilakukan di kafe, restoran, pusat perbelanjaan (mal), atau tempat umum terbuka yang ramai.
                 </li>
                 <li>
                   <strong>Larangan Keras Tempat Tertutup:</strong> Tolak dan batalkan sesi jika Member meminta bertemu di kamar hotel, apartemen tertutup, atau tempat tinggal pribadi.

@@ -1501,6 +1501,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Logo & Branding</span>
           </button>
           )}
+            </div>
             )}
           </>
         )}

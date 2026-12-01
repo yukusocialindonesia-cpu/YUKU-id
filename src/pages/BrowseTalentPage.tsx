@@ -310,21 +310,19 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const talentCities = useMemo(() => allTalentCities.length ? allTalentCities : talents.map((t) => t.city), [allTalentCities, talents]);
 
-  // Keep this helper at component scope: the catalogue cards also use it.
+  // Normalize canonical and legacy labels before checking profile service modes.
+  const profileSupportsMode = (talent: TalentProfile, mode: string) => {
+    const serviceMode = (talent.serviceMode || '').trim().toLowerCase();
+    if (mode === 'online') return serviceMode.includes('online');
+    if (mode === 'offline') return serviceMode.includes('offline') || serviceMode.includes('irl');
+    return false;
+  };
+
+  // A Talent is discoverable only when both the profile and category support the selected mode.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
     const category = categories.find((item) => item.id === categoryId);
-    if (!category) return false;
-    const profileAllowsMode = mode === 'online'
-      ? talent.serviceMode?.includes('Online')
-      : mode === 'offline'
-        ? talent.serviceMode?.includes('Offline')
-        : false;
-    const categoryAllowsMode = mode === 'online'
-      ? category.isOnlineAvailable
-      : mode === 'offline'
-        ? category.isOfflineAvailable
-        : false;
-    return Boolean(profileAllowsMode && categoryAllowsMode);
+    if (!category || !profileSupportsMode(talent, mode)) return false;
+    return mode === 'online' ? category.isOnlineAvailable : mode === 'offline' ? category.isOfflineAvailable : false;
   };
 
   const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
@@ -371,18 +369,18 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         customerLocation &&
         hasNearbyResults &&
         selectedMode !== 'online' &&
-        talent.serviceMode !== 'Online Only' &&
+        profileSupportsMode(talent, 'offline') &&
         nearestTalentDistances?.[talent.id] == null
       ) return false;
       return true;
     }).sort((a, b) => {
       if (!customerLocation || !nearestTalentDistances || selectedMode === 'online' || Object.keys(nearestTalentDistances).length === 0) return 0;
-      const distanceA = a.serviceMode === 'Online Only' ? Number.POSITIVE_INFINITY : (nearestTalentDistances[a.id] ?? Number.POSITIVE_INFINITY);
-      const distanceB = b.serviceMode === 'Online Only' ? Number.POSITIVE_INFINITY : (nearestTalentDistances[b.id] ?? Number.POSITIVE_INFINITY);
+      const distanceA = profileSupportsMode(a, 'offline') ? (nearestTalentDistances[a.id] ?? Number.POSITIVE_INFINITY) : Number.POSITIVE_INFINITY;
+      const distanceB = profileSupportsMode(b, 'offline') ? (nearestTalentDistances[b.id] ?? Number.POSITIVE_INFINITY) : Number.POSITIVE_INFINITY;
       return distanceA - distanceB;
     }).map((talent) => ({
       ...talent,
-      distanceKm: customerLocation && nearestTalentDistances && selectedMode !== 'online' && talent.serviceMode !== 'Online Only'
+      distanceKm: customerLocation && nearestTalentDistances && selectedMode !== 'online' && profileSupportsMode(talent, 'offline')
         ? nearestTalentDistances[talent.id]
         : undefined,
     }));

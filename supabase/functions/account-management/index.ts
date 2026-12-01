@@ -94,7 +94,7 @@ Deno.serve(async (req: Request) => {
         const [talentProfilesResult, bookingsResult, identities, reports, referrals, qrisSubmissions, merchantBusinesses, admins] = await Promise.all([
           talentIds.length ? serviceClient.from('talent_profiles').select('id').in('id', talentIds) : Promise.resolve({ data: [], error: null }),
           (customerIds.length || talentIds.length)
-            ? serviceClient.from('bookings').select('id,customer_id,talent_id').or([
+            ? serviceClient.from('bookings').select('id,customer_id,talent_id,status').or([
                 customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
                 talentIds.length ? `talent_id.in.(${talentIds.join(',')})` : '',
               ].filter(Boolean).join(','))
@@ -112,17 +112,34 @@ Deno.serve(async (req: Request) => {
         if (talentProfilesResult.error || bookingsResult.error) throw talentProfilesResult.error || bookingsResult.error;
         const talentProfileIds = (talentProfilesResult.data || []).map((row: any) => row.id);
         const bookingIds = (bookingsResult.data || []).map((row: any) => row.id);
-        const [payments, refunds, payouts, payoutAllocations, customerProfiles, talentMedia] = await Promise.all([
-          bookingIds.length ? countRows(serviceClient.from('payments').select('id', { count: 'exact', head: true }).in('booking_id', bookingIds)) : Promise.resolve(0),
+        const [paymentRows, refunds, payoutRows, payoutAllocations, customerProfiles, talentMedia, earningRows, qrisRows] = await Promise.all([
+          bookingIds.length ? serviceClient.from('payments').select('id,payment_status').in('booking_id', bookingIds) : Promise.resolve({ data: [], error: null }),
           bookingIds.length || customerIds.length ? countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true }).or([
             bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
             customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
           ].filter(Boolean).join(','))) : Promise.resolve(0),
-          talentProfileIds.length ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
+          talentProfileIds.length ? serviceClient.from('payout_requests').select('id,requested_amount,approved_amount,paid_amount,payout_status') .in('talent_id', talentProfileIds) : Promise.resolve({ data: [], error: null }),
           talentProfileIds.length ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
           customerIds.length ? countRows(serviceClient.from('customer_profiles').select('id', { count: 'exact', head: true }).in('id', customerIds)) : Promise.resolve(0),
           talentProfileIds.length ? countRows(serviceClient.from('talent_media').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
+          talentProfileIds.length ? serviceClient.from('talent_earnings').select('id,status,net_earning,allocated_payout_amount,paid_out_amount').in('talent_id', talentProfileIds) : Promise.resolve({ data: [], error: null }),
+          customerIds.length || bookingIds.length ? serviceClient.from('qris_payment_submissions').select('id,status').or([
+            customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
+            bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
+          ].filter(Boolean).join(',')) : Promise.resolve({ data: [], error: null }),
         ]);
+        const financialQueryError = paymentRows.error || payoutRows.error || earningRows.error || qrisRows.error;
+        if (financialQueryError) throw financialQueryError;
+        const payments = (paymentRows.data || []).length;
+        const payouts = (payoutRows.data || []).length;
+        const completedBookings = (bookingsResult.data || []).filter((row: any) => row.status === 'completed').length;
+        const releasedPayments = (paymentRows.data || []).filter((row: any) => row.payment_status === 'released_to_talent').length;
+        const approvedQris = (qrisRows.data || []).filter((row: any) => row.status === 'approved').length;
+        const availableEarnings = (earningRows.data || []).filter((row: any) => row.status === 'available_for_payout').length;
+        const partiallyPaidEarnings = (earningRows.data || []).filter((row: any) => row.status === 'partially_paid_out').length;
+        const fullyPaidEarnings = (earningRows.data || []).filter((row: any) => row.status === 'fully_paid_out').length;
+        const openPayouts = (payoutRows.data || []).filter((row: any) => !['paid', 'rejected', 'cancelled', 'failed'].includes(String(row.payout_status || '').toLowerCase())).length;
+        const financialBlockers = completedBookings + releasedPayments + approvedQris + availableEarnings + partiallyPaidEarnings + openPayouts > 0;
         return json({
           success: true,
           summary: {
@@ -130,20 +147,28 @@ Deno.serve(async (req: Request) => {
             talents: talentIds.length,
             admins,
             bookings: bookingIds.length,
+            completedBookings,
             payments,
+            releasedPayments,
             payouts,
+            openPayouts,
             refunds,
             identities,
             reports,
             referrals,
-            qrisSubmissions,
+            qrisSubmissions: (qrisRows.data || []).length,
+            approvedQris,
             merchantBusinesses,
             customerProfiles,
             talentMedia,
             payoutAllocations,
+            availableEarnings,
+            partiallyPaidEarnings,
+            fullyPaidEarnings,
+            financialBlockers,
           },
           destructiveActionEnabled: false,
-          note: 'Jumlah relasi dihitung dari ID akun Customer/Talent yang akan menjadi target. Audit ini hanya membaca data dan tidak menghapus apa pun.',
+          note: 'Audit ini hanya membaca data. Data keuangan yang sudah dibayar, disetujui, atau masih memiliki saldo/payout akan menjadi penghalang sebelum penghapusan permanen.',
         });
       } catch (_error) {
         return json({ error: 'Audit massal tidak lengkap. Tidak ada data yang diubah.' }, 500);

@@ -93,9 +93,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
   const [nearestTalentDistances, setNearestTalentDistances] = useState<Record<string, number> | null>(null);
+  const gpsRequestRef = useRef(0);
   const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest'>('popular');
 
   const handleUseMyLocation = () => {
+    // Ignore callbacks from an older GPS attempt if the user retries.
+    const gpsRequestId = ++gpsRequestRef.current;
     // A failed or denied new GPS attempt must not leave an older location active.
     setCustomerLocation(null);
     setNearestTalentDistances(null);
@@ -110,6 +113,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setGpsMessage(null);
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (gpsRequestId !== gpsRequestRef.current) return;
         const nextLocation = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
@@ -124,6 +128,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               p_limit: 500,
             });
             if (error) throw error;
+            if (gpsRequestId !== gpsRequestRef.current) return;
             const distances = Object.fromEntries(
               ((data || []) as Array<{ talent_id: string; distance_km: number }>).map((item) => [item.talent_id, Number(item.distance_km)])
             );
@@ -135,14 +140,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               ? 'Talent di sekitar Anda sudah diurutkan berdasarkan jarak perkiraan.'
               : 'Belum ada Talent aktif dalam radius layanan. Anda tetap bisa mencari berdasarkan kota.');
           } catch (error: any) {
+            if (gpsRequestId !== gpsRequestRef.current) return;
             setNearestTalentDistances(null);
             setGpsMessage(error?.message || 'Pencarian jarak belum tersedia. Anda tetap bisa mencari berdasarkan kota.');
           } finally {
-            setGpsLoading(false);
+            if (gpsRequestId === gpsRequestRef.current) setGpsLoading(false);
           }
         })();
       },
       (error) => {
+        if (gpsRequestId !== gpsRequestRef.current) return;
         const message = error.code === error.PERMISSION_DENIED
           ? 'Izin lokasi ditolak. Kamu tetap bisa memilih kota secara manual.'
           : error.code === error.POSITION_UNAVAILABLE

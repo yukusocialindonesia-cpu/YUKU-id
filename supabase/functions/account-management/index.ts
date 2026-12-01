@@ -108,7 +108,7 @@ Deno.serve(async (req: Request) => {
 
         const allowedBuckets = ['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'];
         const { data: ownedFiles, error: filesError } = await serviceClient
-          .from('objects')
+          .schema('storage').from('objects')
           .select('bucket_id,name')
           .eq('owner_id', targetUserId)
           .in('bucket_id', allowedBuckets);

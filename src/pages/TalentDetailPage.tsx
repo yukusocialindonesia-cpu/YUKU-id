@@ -1285,7 +1285,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <Clock className="w-4 h-4 text-slate-400" />
                     <span>Minimal Booking:</span>
                   </span>
-                  <span className="font-semibold text-slate-800">1 Jam</span>
+                  <span className="font-semibold text-slate-800">{talent.minimumBookingHours ?? 1} Jam</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">

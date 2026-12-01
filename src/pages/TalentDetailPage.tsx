@@ -1262,7 +1262,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           </div>
 
           {/* Right Column: Booking Widget Card */}
-          <div className="hidden lg:col-span-4 lg:sticky lg:top-24 lg:block">
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
             <div className="relative overflow-hidden bg-white rounded-[24px] border border-[#E8DDF8] shadow-[0_18px_45px_rgba(61,17,116,0.10)] p-5 sm:p-6 space-y-5">
               <div className="-mx-5 -mt-5 mb-1 rounded-t-[24px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 pb-5 pt-6 text-white sm:-mx-6 sm:-mt-6 sm:px-6">
                 <span className="block text-xs font-semibold text-violet-100">Tarif Layanan</span>
@@ -1323,7 +1323,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       </div>
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
-      <div className="lg:hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
+      <div className="hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between min-[390px]:gap-3">
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">

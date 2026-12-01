@@ -84,6 +84,10 @@ begin
     raise exception 'Hanya Super Admin aktif yang dapat menjalankan pembersihan massal.';
   end if;
 
+  -- Block concurrent signup/role changes while the audited target set is purged.
+  lock table public.users in share row exclusive mode;
+  lock table auth.users in share row exclusive mode;
+
   perform 1
   from public.users u
   where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)

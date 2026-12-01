@@ -75,7 +75,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
 
-      {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} />}
+      {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
     </div>
   );
 };

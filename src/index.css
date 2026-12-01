@@ -839,7 +839,7 @@ body {
    so the logo sits visually higher without entering the system status-bar area. */
 .native-app .yuku-native-home-brand {
   padding-top: 2px !important;
-  min-height: 60px !important;
+  min-height: 54px !important;
 }
 .native-app .yuku-app-explore {
   padding-top: 8px !important;

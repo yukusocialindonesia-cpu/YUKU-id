@@ -183,7 +183,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
-          ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
+          ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm, getMarketplaceFilters())
           : Promise.resolve([] as TalentProfile[]),
       ]);
 

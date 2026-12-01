@@ -208,6 +208,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
 
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);
@@ -1268,8 +1269,26 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Menu utama: hanya tampil di Overview untuk Super Admin */}
+        {/* Menu Superadmin dibuat ringkas di HP; seluruh menu tetap tersedia saat dibuka. */}
         {(!isSuperAdmin || activeTab === 'overview') && (
+          <>
+            {isSuperAdmin && (
+              <button
+                type="button"
+                aria-expanded={isSuperAdminMenuExpanded}
+                onClick={() => setIsSuperAdminMenuExpanded((expanded) => !expanded)}
+                className="mb-2 flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-white px-4 py-3 text-left shadow-sm transition hover:bg-violet-50"
+              >
+                <span className="min-w-0">
+                  <span className="block text-xs font-extrabold text-slate-900">Menu Superadmin</span>
+                  <span className="mt-0.5 block text-[10px] text-slate-500">Akses pengelolaan dan pengaturan platform</span>
+                </span>
+                <span className="shrink-0 rounded-lg bg-purple-700 px-3 py-2 text-[10px] font-bold text-white">
+                  {isSuperAdminMenuExpanded ? 'Tutup Menu' : 'Lihat Semua Menu'}
+                </span>
+              </button>
+            )}
+            {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
         <div className="grid grid-cols-2 items-stretch gap-1.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3 rounded-[22px] border border-white/90 bg-white/70 p-2 shadow-[0_18px_42px_-24px_rgba(76,29,149,0.24)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:grid-cols-5 sm:gap-3 sm:p-4">
           <div className="col-span-full px-1 pt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Konten & Tampilan</div>
           {isSuperAdmin && (
@@ -1482,7 +1501,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Logo & Branding</span>
           </button>
           )}
-        </div>
+            </div>
+            )}
+          </>
         )}
 
         {isSuperAdmin && activeTab !== 'overview' && (

@@ -673,16 +673,17 @@ body {
 }
 .native-app .yuku-app-home {
   gap: 0 !important;
-  /* Bottom clearance is owned by the native main scroll area below. */
-  padding-bottom: 24px !important;
+  /* Keep real scrollable space inside the page content, not outside the
+     homepage flex child, so the final cards can clear the fixed bottom nav. */
+  padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
-/* Native homepage: make the main content grow naturally and reserve scroll
-   space at the scroll container boundary, above the fixed five-tab navbar. */
+/* Native homepage uses the document/page scroll. Do not rely on main padding
+   for clearance because the fixed bottom navigation overlays the viewport. */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
   flex: 0 0 auto !important;
   min-height: 0 !important;
-  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: 0 !important;
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;
@@ -1205,14 +1206,13 @@ html {
 }
 
 
-/* Native homepage: allow the Offline/Online mode cards to scroll completely
-   above the fixed bottom navigation. Keep this adjustment native-phone only. */
+/* Native homepage: keep the mode cards fully scrollable above the fixed nav.
+   The clearance is placed on the page itself, only in native phone layouts. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)) !important;
-    scroll-padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+  .native-app .yuku-app-home {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .native-app .yuku-app-home > .yuku-home-mode {
-    scroll-margin-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+    scroll-margin-bottom: 16px;
   }
 }

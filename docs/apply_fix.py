@@ -1,5 +1,5 @@
 import os, sys
-BASE = "https://yuku-friends.yukusocial-indonesia.workers.dev"
+BASE = "https://yukupriends.my.id"
 EDITS = {
  "src/layouts/MainLayout.tsx": [
   ("  // Halaman profil talent sudah punya tombol \"Ajukan Booking\" tetap di bawah layar, jadi menu bawah disembunyikan di sana.\n  const showBottomNav = currentPath !== '/talent/:id';",

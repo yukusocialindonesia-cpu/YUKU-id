@@ -1132,16 +1132,20 @@ html {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #F7F3FC;
   background-image:
-    radial-gradient(ellipse at 8% 12%, rgba(177, 132, 239, .15) 0%, rgba(177, 132, 239, 0) 34%),
-    radial-gradient(ellipse at 96% 34%, rgba(108, 29, 201, .09) 0%, rgba(108, 29, 201, 0) 31%),
-    radial-gradient(ellipse at 18% 86%, rgba(196, 169, 239, .13) 0%, rgba(196, 169, 239, 0) 32%),
-    linear-gradient(145deg, #F7F3FC 0%, #F4EDFC 48%, #FBF9FE 100%);
+    radial-gradient(ellipse at 7% 10%, rgba(177, 132, 239, .28) 0%, rgba(177, 132, 239, 0) 38%),
+    radial-gradient(ellipse at 96% 36%, rgba(108, 29, 201, .18) 0%, rgba(108, 29, 201, 0) 35%),
+    radial-gradient(ellipse at 16% 88%, rgba(196, 169, 239, .24) 0%, rgba(196, 169, 239, 0) 38%),
+    linear-gradient(145deg, #F5EFFC 0%, #F0E6FB 48%, #FBF9FE 100%);
   background-repeat: no-repeat;
   background-size: cover;
+}
+.native-app .yuku-app-shell > * {
+  position: relative;
+  z-index: 1;
 }
 .native-app .yuku-app-shell > main,
 .native-app .yuku-app-home,

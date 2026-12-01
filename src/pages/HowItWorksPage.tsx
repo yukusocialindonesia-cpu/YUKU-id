@@ -140,7 +140,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
                 <span>1. Wajib Ruang Publik</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Seluruh aktivitas tatap muka wajib berlokasi di tempat umum berkeramaian (pusat perbelanjaan, restoran, kafe, bioskop). Dilarang bertemu di area privat atau kamar tidur.
+                Seluruh aktivitas Offline (IRL) wajib berlokasi di tempat umum yang ramai (pusat perbelanjaan, restoran, kafe, bioskop). Dilarang bertemu di area privat atau kamar tidur.
               </p>
             </div>
 

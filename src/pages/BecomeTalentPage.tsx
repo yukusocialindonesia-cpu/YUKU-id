@@ -1028,28 +1028,43 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         {categoryError}
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {categories.map((act) => {
-                          const isChecked = formData.selectedActivities.includes(act.id);
-                          return (
-                            <label
-                              key={act.id}
-                              className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
-                                isChecked
-                                  ? 'bg-purple-50 border-purple-400 text-purple-900 font-semibold'
-                                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-                              }`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => handleActivityToggle(act.id)}
-                                className="accent-purple-700 rounded"
-                              />
-                              <span>{act.title}</span>
-                            </label>
-                          );
-                        })}
+                      <div className="space-y-4">
+                        {([
+                          { title: 'OFFLINE', description: 'Aktivitas bertemu langsung', items: categories.filter((act) => act.isOfflineAvailable) },
+                          { title: 'ONLINE', description: 'Aktivitas melalui chat, voice call, atau internet', items: categories.filter((act) => act.isOnlineAvailable) },
+                        ] as const).map((group) => (
+                          group.items.length > 0 && (
+                            <section key={group.title} className="space-y-2">
+                              <div>
+                                <h4 className="text-[11px] font-extrabold tracking-wider text-[#53169D]">{group.title}</h4>
+                                <p className="text-[11px] text-slate-500">{group.description}</p>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {group.items.map((act) => {
+                                  const isChecked = formData.selectedActivities.includes(act.id);
+                                  return (
+                                    <label
+                                      key={act.id}
+                                      className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
+                                        isChecked
+                                          ? 'bg-purple-50 border-purple-400 text-purple-900 font-semibold'
+                                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                                      }`}
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={isChecked}
+                                        onChange={() => handleActivityToggle(act.id)}
+                                        className="accent-purple-700 rounded"
+                                      />
+                                      <span>{act.title}</span>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </section>
+                          )
+                        ))}
                       </div>
                     )}
                   </div>

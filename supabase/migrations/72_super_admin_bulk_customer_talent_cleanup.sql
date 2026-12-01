@@ -49,7 +49,6 @@ set search_path = ''
 as $function$
 declare
   v_current_ids uuid[];
-  v_admin_id uuid;
   v_fk record;
   v_table record;
   v_added integer;
@@ -57,7 +56,6 @@ declare
   v_total_deleted integer := 0;
   v_table_deleted integer;
   v_target_count integer;
-  v_storage_count integer;
 begin
   if coalesce(auth.jwt()->>'role','') <> 'service_role' then
     raise exception 'Akses ditolak.';
@@ -72,11 +70,15 @@ begin
     raise exception 'Hanya Super Admin aktif yang dapat menjalankan pembersihan massal.';
   end if;
 
-  select coalesce(array_agg(u.id order by u.id), array[]::uuid[])
-    into v_current_ids
+  perform 1
   from public.users u
   where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
   for update;
+
+  select coalesce(array_agg(u.id order by u.id), array[]::uuid[])
+    into v_current_ids
+  from public.users u
+  where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type);
 
   if coalesce(p_expected_user_ids, array[]::uuid[]) is distinct from v_current_ids then
     raise exception 'Daftar akun berubah sejak audit. Jalankan audit ulang sebelum menghapus.';
@@ -93,14 +95,6 @@ begin
   ) then
     raise exception 'Ada referensi akun target pada admin audit log. Pembersihan dibatalkan agar riwayat keamanan tetap utuh.';
   end if;
-
-  select u.id into v_admin_id
-  from public.users u
-  where u.role = 'super_admin'::public.user_role_type
-    and u.account_status = 'active'
-    and u.id <> p_actor_id
-  order by u.created_at
-  limit 1;
 
   -- Keep global configuration rows and clear only their optional editor reference.
   update public.affiliate_settings set updated_by = null where updated_by = any(v_current_ids);
@@ -174,7 +168,6 @@ begin
         v_fk.parent_oid
       );
       get diagnostics v_added = row_count;
-      v_total_deleted := v_total_deleted + 0;
       -- The loop repeats until no FK descendant is newly discovered.
       if v_added > 0 then
         exit;

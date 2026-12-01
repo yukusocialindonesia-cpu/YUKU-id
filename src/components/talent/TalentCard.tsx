@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+const getServiceModeLabel = (mode?: string): string => {
+  if (mode === 'Offline & Online') return 'Offline (IRL) & Online';
+  if (mode === 'Offline Only' || mode === 'Hanya Offline') return 'Offline (IRL)';
+  if (mode === 'Online Only' || mode === 'Hanya Online') return 'Online';
+  return mode || '';
+};
+
 import { Star, MapPin, ArrowRight, Mic, Video, Image as ImageIcon } from 'lucide-react';
 import { VerifiedBadge } from './VerifiedBadge';
 import { TalentProfile } from '../../types/talent';
@@ -213,7 +220,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           </span>
           {talent.serviceMode && (
             <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline (IRL)' : talent.serviceMode === 'Offline & Online' ? 'Offline (IRL) & Online' : talent.serviceMode === 'Hanya Offline' ? 'Offline (IRL)' : talent.serviceMode}
+              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline (IRL)' : getServiceModeLabel(talent.serviceMode)}
             </span>
           )}
         </div>

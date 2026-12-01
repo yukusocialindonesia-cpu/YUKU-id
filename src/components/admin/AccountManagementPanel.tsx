@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, Search, ShieldAlert, UserCheck, UserX } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, Search, ShieldAlert, Trash2, UserCheck, UserX } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 type ManagedRole = 'customer' | 'talent';
@@ -51,6 +51,7 @@ export const AccountManagementPanel: React.FC = () => {
   const [bulkAuditLoading, setBulkAuditLoading] = useState(false);
   const [bulkDeleteConfirm, setBulkDeleteConfirm] = useState('');
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false);
+  const [singleDeleteId, setSingleDeleteId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -106,6 +107,42 @@ export const AccountManagementPanel: React.FC = () => {
       });
     } finally {
       setPreflightId(null);
+    }
+  };
+
+  const deleteOneAccount = async (account: ManagedAccount) => {
+    const preflight = preflightResults[account.id];
+    if (!preflight || preflight.blockers > 0) {
+      setError('Periksa kelayakan akun terlebih dahulu. Akun dengan kewajiban terbuka tidak dapat dihapus.');
+      return;
+    }
+    const confirmation = window.prompt(`Untuk menghapus akun ini, ketik persis: HAPUS ${account.email}`)?.trim();
+    if (confirmation !== `HAPUS ${account.email}`) return;
+    const manualReviewText = preflight.manualReviews > 0
+      ? '\n\nAda riwayat yang perlu ditinjau. Pastikan data akun ini memang data percobaan dan tidak memiliki kewajiban yang masih berjalan.'
+      : '';
+    if (!window.confirm(`Hapus permanen akun ${account.full_name || account.email} beserta data terkait? Login, profil, file milik akun, dan relasi data akan dihapus. Tindakan tidak dapat dibatalkan.${manualReviewText}`)) return;
+
+    setSingleDeleteId(account.id);
+    setError(null);
+    setMessage(null);
+    try {
+      const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
+        body: { action: 'delete_one', userId: account.id, confirmation },
+      });
+      if (invokeError) throw invokeError;
+      if (!data?.success) throw new Error(data?.error || 'Penghapusan akun gagal.');
+      setMessage(data.message || `Akun ${account.email} berhasil dihapus.`);
+      setPreflightResults((current) => {
+        const next = { ...current };
+        delete next[account.id];
+        return next;
+      });
+      await load(page);
+    } catch (err: any) {
+      setError(err?.message || 'Penghapusan akun gagal. Periksa status proses sebelum mencoba kembali.');
+    } finally {
+      setSingleDeleteId(null);
     }
   };
 
@@ -350,7 +387,17 @@ export const AccountManagementPanel: React.FC = () => {
                       ))}
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
-                    <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan permanen belum tersedia. Hasil ini bukan izin untuk menghapus akun.</p>
+                    {preflight.blockers > 0 ? (
+                      <p className="mt-2 text-[11px] font-bold text-rose-700">Akun belum dapat dihapus karena masih memiliki kewajiban atau proses terbuka.</p>
+                    ) : (
+                      <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
+                        <p className="text-[11px] leading-relaxed text-slate-700">Hapus hanya akun ini beserta login, profil, file milik akun, dan data terkait. Akun lain tidak terpengaruh. Riwayat audit Admin tetap disimpan.</p>
+                        <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
+                          {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                          {singleDeleteId === account.id ? 'Menghapus akun…' : 'Hapus akun ini saja'}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </article>
@@ -368,7 +415,7 @@ export const AccountManagementPanel: React.FC = () => {
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
-        <strong>Penghapusan permanen belum diaktifkan.</strong> Pemeriksaan kelayakan hanya membaca data. Sebelum anonimisasi, retensi transaksi, audit, dokumen KTP, bukti pembayaran, dan file penyimpanan tetap perlu ditinjau manual.
+        <strong>Penghapusan akun satu per satu.</strong> Periksa kelayakan setiap akun terlebih dahulu. Akun dengan kewajiban terbuka diblokir; riwayat audit Admin tetap dipertahankan.
       </div>
     </section>
   );

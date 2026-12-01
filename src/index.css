@@ -1205,3 +1205,12 @@ html {
   margin-left: -12px !important;
   margin-right: -12px !important;
 }
+
+
+/* Native Jelajah: the safety pledge is the final content block.
+   Keep only a small system-safe-area clearance after it; the previous
+   reserved 108px bottom gap created a large blank tail on the page. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) > main {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+}

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { MainLayout } from './layouts/MainLayout';
 
 // Load secondary routes only when a visitor opens them. Keep the homepage eager
@@ -77,6 +77,9 @@ export default function App() {
     return '/';
   });
   const [activeTalentId, setActiveTalentId] = useState<string>('');
+  const [preserveBrowseForTalentDetail, setPreserveBrowseForTalentDetail] = useState(false);
+  const talentScrollYRef = useRef(0);
+  const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
   const [initialActivityFilter, setInitialActivityFilter] = useState<string>('all');
   const [initialCityFilter, setInitialCityFilter] = useState<string>('Semua Kota');
@@ -191,8 +194,30 @@ export default function App() {
     };
   }, [parseCurrentLocation]);
 
+  // Restore Jelajah after a Talent profile without discarding its loaded list and filters.
+  useEffect(() => {
+    const previousPath = previousPathRef.current;
+    if (previousPath === '/talent/:id' && currentPath === '/talent') {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' }));
+      });
+    } else if (previousPath !== currentPath) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    previousPathRef.current = currentPath;
+    if (currentPath !== '/talent' && currentPath !== '/talent/:id') {
+      setPreserveBrowseForTalentDetail(false);
+    }
+  }, [currentPath]);
+
   // Navigate handler with browser history synchronization
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
+    if (currentPath === '/talent' && path === '/talent/:id') {
+      talentScrollYRef.current = window.scrollY;
+      setPreserveBrowseForTalentDetail(true);
+    } else if (path !== '/talent/:id' && path !== '/talent') {
+      setPreserveBrowseForTalentDetail(false);
+    }
     let targetUrl = path as string;
 
     if (path === '/jasa-profesional/:id') {
@@ -235,7 +260,6 @@ export default function App() {
     }
 
     setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Render appropriate page view
@@ -263,10 +287,23 @@ export default function App() {
         );
       case '/talent/:id':
         return (
-          <TalentDetailPage
-            talentId={activeTalentId}
-            onNavigate={handleNavigate}
-          />
+          <>
+            {preserveBrowseForTalentDetail && (
+              <div hidden aria-hidden="true">
+                <BrowseTalentPage
+                  initialActivity={initialActivityFilter}
+                  initialCity={initialCityFilter}
+                  initialMode={initialModeFilter}
+                  initialSearch={initialSearchFilter}
+                  onNavigate={handleNavigate}
+                />
+              </div>
+            )}
+            <TalentDetailPage
+              talentId={activeTalentId}
+              onNavigate={handleNavigate}
+            />
+          </>
         );
       case '/cara-kerja':
         return <HowItWorksPage onNavigate={handleNavigate} />;

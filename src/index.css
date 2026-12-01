@@ -1187,9 +1187,13 @@ html {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
-  padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  /* Match the real native bottom-tab height plus a small scroll clearance. */
+  padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   scroll-padding-top: 0;
-  scroll-padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px));
+  scroll-padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px));
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-app-explore {
+  padding-bottom: 0 !important;
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   position: sticky !important;

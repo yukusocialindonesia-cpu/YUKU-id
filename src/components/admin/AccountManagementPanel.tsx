@@ -52,6 +52,8 @@ export const AccountManagementPanel: React.FC = () => {
   const [bulkDeleteConfirm, setBulkDeleteConfirm] = useState('');
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false);
   const [singleDeleteId, setSingleDeleteId] = useState<string | null>(null);
+  const [singleDeleteConfirmId, setSingleDeleteConfirmId] = useState<string | null>(null);
+  const [singleDeleteConfirm, setSingleDeleteConfirm] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -110,18 +112,28 @@ export const AccountManagementPanel: React.FC = () => {
     }
   };
 
-  const deleteOneAccount = async (account: ManagedAccount) => {
+  const beginSingleDelete = (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
     if (!preflight || preflight.blockers > 0) {
       setError('Periksa kelayakan akun terlebih dahulu. Akun dengan kewajiban terbuka tidak dapat dihapus.');
       return;
     }
-    const confirmation = window.prompt(`Untuk menghapus akun ini, ketik persis: HAPUS ${account.email}`)?.trim();
-    if (confirmation !== `HAPUS ${account.email}`) return;
-    const manualReviewText = preflight.manualReviews > 0
-      ? '\n\nAda riwayat yang perlu ditinjau. Pastikan data akun ini memang data percobaan dan tidak memiliki kewajiban yang masih berjalan.'
-      : '';
-    if (!window.confirm(`Hapus permanen akun ${account.full_name || account.email} beserta data terkait? Login, profil, file milik akun, dan relasi data akan dihapus. Tindakan tidak dapat dibatalkan.${manualReviewText}`)) return;
+    setError(null);
+    setSingleDeleteConfirmId(account.id);
+    setSingleDeleteConfirm('');
+  };
+
+  const deleteOneAccount = async (account: ManagedAccount) => {
+    const preflight = preflightResults[account.id];
+    if (!preflight || preflight.blockers > 0 || singleDeleteConfirmId !== account.id) {
+      setError('Periksa kelayakan akun dan buka konfirmasi penghapusan terlebih dahulu.');
+      return;
+    }
+    const confirmation = singleDeleteConfirm.trim();
+    if (confirmation !== `HAPUS ${account.email}`) {
+      setError(`Frasa konfirmasi harus persis: HAPUS ${account.email}`);
+      return;
+    }
 
     setSingleDeleteId(account.id);
     setError(null);
@@ -133,6 +145,8 @@ export const AccountManagementPanel: React.FC = () => {
       if (invokeError) throw invokeError;
       if (!data?.success) throw new Error(data?.error || 'Penghapusan akun gagal.');
       setMessage(data.message || `Akun ${account.email} berhasil dihapus.`);
+      setSingleDeleteConfirmId(null);
+      setSingleDeleteConfirm('');
       setPreflightResults((current) => {
         const next = { ...current };
         delete next[account.id];
@@ -392,10 +406,23 @@ export const AccountManagementPanel: React.FC = () => {
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
                         <p className="text-[11px] leading-relaxed text-slate-700">Hapus hanya akun ini beserta login, profil, file milik akun, dan data terkait. Akun lain tidak terpengaruh. Riwayat audit Admin tetap disimpan.</p>
-                        <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
-                          {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-                          {singleDeleteId === account.id ? 'Menghapus akun…' : 'Hapus akun ini saja'}
-                        </button>
+                        {singleDeleteConfirmId !== account.id ? (
+                          <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
+                            <Trash2 className="h-4 w-4" /> Siapkan hapus akun ini saja
+                          </button>
+                        ) : (
+                          <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
+                            <p className="text-[11px] font-bold text-rose-900">Penghapusan permanen hanya untuk akun {account.email}. Akun lain dan riwayat audit Admin tetap dipertahankan.</p>
+                            {preflight.manualReviews > 0 && <p className="text-[11px] text-amber-800">Ada {preflight.manualReviews} catatan yang perlu ditinjau. Pastikan akun ini memang data percobaan sebelum melanjutkan.</p>}
+                            <label className="block text-[11px] font-bold text-slate-700">Ketik persis: HAPUS {account.email}</label>
+                            <input value={singleDeleteConfirm} onChange={(event) => setSingleDeleteConfirm(event.target.value)} autoComplete="off" placeholder="Ketik frasa konfirmasi" className="min-h-11 w-full rounded-xl border border-rose-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100" />
+                            <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteConfirm.trim() !== `HAPUS ${account.email}` || singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
+                              {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                              {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun ini'}
+                            </button>
+                            <button onClick={() => { setSingleDeleteConfirmId(null); setSingleDeleteConfirm(''); }} disabled={singleDeleteId !== null} className="min-h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">Batal</button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

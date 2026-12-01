@@ -589,7 +589,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           {/* Left Column: Photos & Details */}
           <div className="min-w-0 lg:col-span-8 space-y-3 sm:space-y-6">
             {/* Mobile / tablet profile header (layout ala aplikasi) */}
-            <div className="lg:hidden -mx-4 sm:mx-0">
+            <div className="lg:hidden">
               {(() => {
                 const avatarOk = !!talent.avatarUrl && !talent.avatarUrl.includes('photo-1534528741775-53994a69daeb');
                 const heroUrl = avatarOk ? talent.avatarUrl : photoMedia[0]?.media_url;

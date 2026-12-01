@@ -837,6 +837,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
+                      <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                        Digunakan untuk komunikasi resmi dan pemberitahuan dari YUKU. Nomor WhatsApp tidak ditampilkan kepada Customer.
+                      </p>
                     </div>
 
                     {!currentSessionUser && (

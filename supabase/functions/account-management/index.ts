@@ -138,8 +138,9 @@ Deno.serve(async (req: Request) => {
         const availableEarnings = (earningRows.data || []).filter((row: any) => row.status === 'available_for_payout').length;
         const partiallyPaidEarnings = (earningRows.data || []).filter((row: any) => row.status === 'partially_paid_out').length;
         const fullyPaidEarnings = (earningRows.data || []).filter((row: any) => row.status === 'fully_paid_out').length;
-        const openPayouts = (payoutRows.data || []).filter((row: any) => !['paid', 'rejected', 'cancelled', 'failed'].includes(String(row.payout_status || '').toLowerCase())).length;
-        const financialBlockers = completedBookings + releasedPayments + approvedQris + availableEarnings + partiallyPaidEarnings + openPayouts > 0;
+        const openPayouts = (payoutRows.data || []).filter((row: any) => ['requested', 'processing'].includes(String(row.payout_status || '').toLowerCase())).length;
+        const completedPayouts = (payoutRows.data || []).filter((row: any) => row.payout_status === 'completed_provider_confirmed').length;
+        const financialBlockers = completedBookings + releasedPayments + approvedQris + availableEarnings + partiallyPaidEarnings + fullyPaidEarnings + openPayouts + completedPayouts > 0;
         return json({
           success: true,
           summary: {
@@ -152,6 +153,7 @@ Deno.serve(async (req: Request) => {
             releasedPayments,
             payouts,
             openPayouts,
+            completedPayouts,
             refunds,
             identities,
             reports,

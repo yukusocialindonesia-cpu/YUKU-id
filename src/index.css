@@ -680,10 +680,23 @@ body {
 
 /* Native homepage uses the document/page scroll. Do not rely on main padding
    for clearance because the fixed bottom navigation overlays the viewport. */
+/* Native app: make the shared main area the actual vertical scroll
+   container. The fixed bottom tabs stay outside it, so content can move
+   completely above the navigation instead of scrolling behind it. */
+.native-app .yuku-app-shell:has(.yuku-app-home) {
+  height: 100dvh;
+  min-height: 100dvh !important;
+  overflow: hidden;
+}
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  flex: 0 0 auto !important;
+  flex: 1 1 0% !important;
   min-height: 0 !important;
-  padding-bottom: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;
@@ -1210,7 +1223,7 @@ html {
    The clearance is placed on the page itself, only in native phone layouts. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
-    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .native-app .yuku-app-home > .yuku-home-mode {
     scroll-margin-bottom: 16px;

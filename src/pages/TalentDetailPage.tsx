@@ -1253,7 +1253,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 Panduan Sesi Bersama Talent YUKU
               </h3>
               <ul className="text-xs text-purple-200/80 space-y-1.5 list-disc list-inside">
-                <li>Pertemuan tatap muka hanya boleh dilakukan di tempat umum dan terbuka (mall, kafe, bioskop).</li>
+                <li>Aktivitas Offline (IRL) hanya boleh dilakukan di tempat umum dan terbuka (mal, kafe, bioskop).</li>
                 <li>Dilarang mengajak Talent ke tempat tertutup, kamar hotel, atau tempat tinggal pribadi.</li>
                 <li>YUKU secara tegas bukan layanan kencan dan menolak keras segala bentuk permintaan seksual.</li>
                 <li>Semua pihak wajib berusia minimal 18 tahun dan telah terverifikasi identitas.</li>
@@ -1275,7 +1275,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   ) : null}
                 </div>
                 <div className="mt-1 text-xs text-violet-100">
-                  Satu tarif per jam Talent berlaku untuk semua aktivitas, baik online maupun offline.
+                  Satu tarif per jam Talent berlaku untuk semua aktivitas, baik Online maupun Offline (IRL).
                 </div>
               </div>
 
@@ -1426,7 +1426,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 <div className="rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-[#F6F1FF] to-white p-4 leading-relaxed text-[#53169D] shadow-sm">
                   <strong>Ketentuan Layanan YUKU:</strong>{' '}
                   {bookingMode === 'offline'
-                    ? 'Pertemuan tatap muka wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
+                    ? 'Aktivitas Offline (IRL) wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
                     : 'Untuk sesi online, tentukan platform atau kanal komunikasi yang akan digunakan. Jangan membagikan data pribadi atau informasi sensitif.'}
                 </div>
                 {!isPaymentCheckoutEnabled && (

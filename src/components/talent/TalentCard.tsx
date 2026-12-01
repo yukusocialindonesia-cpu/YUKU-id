@@ -117,8 +117,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
+            <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center gap-1 rounded-full border border-white/35 bg-[#260D3D]/70 px-1.5 py-1 text-[8px] font-bold leading-none text-white shadow-sm backdrop-blur">
+              {serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? (
+                <>
+                  <MapPin className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                  <span>Offline</span>
+                </>
+              ) : (
+                <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
+              )}
             </span>
           )}
           <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
@@ -219,8 +226,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.distanceKm != null && <span className="text-[11px] font-semibold text-emerald-200">± {talent.distanceKm.toFixed(1)} km dari Anda</span>}
           </span>
           {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {serviceModeLabel(talent.serviceMode, priceMode)}
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/20 px-1.5 py-0.5 text-[9px] leading-none backdrop-blur-sm">
+              {serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? (
+                <>
+                  <MapPin className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                  <span>Offline</span>
+                </>
+              ) : (
+                serviceModeLabel(talent.serviceMode, priceMode)
+              )}
             </span>
           )}
         </div>

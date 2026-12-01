@@ -1186,7 +1186,7 @@ html {
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+  padding-top: 0 !important;
   /* Match the real native bottom-tab height plus a small scroll clearance. */
   padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   scroll-padding-top: 0;
@@ -1199,30 +1199,26 @@ html {
   position: sticky !important;
   top: 0 !important;
   z-index: 40 !important;
-  /* Pull the sticky surface into the main safe-area gap, then restore that
-     space inside the surface so the controls keep their original position. */
-  margin-top: -24px !important;
-  padding-top: 24px !important;
+  /* The sticky layer itself owns the status-bar space. No negative margin:
+     this keeps the top edge continuous while the list scrolls underneath. */
+  margin-top: 0 !important;
+  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
   background: #F7F3FC !important;
   background-color: #F7F3FC !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: 0 -32px 0 0 #F7F3FC !important;
   isolation: isolate;
 }
-/* Paint the status-bar safe-area with the same opaque surface as the sticky
-   controls. The upward shadow is part of the sticky layer, not a translucent
-   overlay, so scrolling cards cannot show through above the filters. */
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   content: "" !important;
   position: absolute !important;
   z-index: -1 !important;
   pointer-events: none !important;
-  top: -32px !important;
+  top: calc(-1 * max(env(safe-area-inset-top, 0px), 24px)) !important;
   left: -100vw !important;
   width: 200vw !important;
-  height: 32px !important;
+  height: max(env(safe-area-inset-top, 0px), 24px) !important;
   background: #F7F3FC !important;
   opacity: 1 !important;
 }

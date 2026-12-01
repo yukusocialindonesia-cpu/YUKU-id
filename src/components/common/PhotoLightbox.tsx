@@ -7,6 +7,7 @@ interface PhotoLightboxProps {
   alt: string;
   className?: string;
   imageClassName?: string;
+  lightboxImageClassName?: string;
   onError?: React.ReactEventHandler<HTMLImageElement>;
   referrerPolicy?: React.HTMLAttributeReferrerPolicy;
 }
@@ -16,6 +17,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   alt,
   className = '',
   imageClassName = '',
+  lightboxImageClassName = '',
   onError,
   referrerPolicy,
 }) => {
@@ -60,7 +62,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
             src={src}
             alt={alt}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+            className={`max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl ${lightboxImageClassName}`}
           />
         </div>,
         document.body

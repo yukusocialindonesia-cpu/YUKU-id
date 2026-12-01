@@ -1473,7 +1473,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('/admin/merchant-partners')}
-            className="min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 sm:min-h-11 sm:w-full"
+            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 sm:min-h-11 sm:w-full'}
           >
             <Building className="h-4 w-4 text-amber-600" />
             <span className="text-[10px] font-semibold sm:text-[11px]">Review Merchant</span>

@@ -677,6 +677,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   useEffect(() => {
     if (isCheckingAuth || !currentUserId || talentWorkspaceAvailable) return;
     if (role === 'admin') onNavigateRef.current('/admin');
+    else if (accessSnapshot?.capabilities.talent?.status === 'pending_review') onNavigateRef.current('/status-pendaftaran-talent');
     else if (customerWorkspaceAvailable) onNavigateRef.current('/profil-saya');
     else if (accessSnapshot?.capabilities.professionalProvider) onNavigateRef.current('/daftar-jasa-profesional');
     else if (accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')) onNavigateRef.current('/merchant-center');

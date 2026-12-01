@@ -213,7 +213,6 @@ export default function App() {
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
     if (currentPath === '/talent' && path === '/talent/:id') {
       talentScrollYRef.current = window.scrollY;
-    } else if (path !== '/talent/:id' && path !== '/talent') {
     }
     let targetUrl = path as string;
 

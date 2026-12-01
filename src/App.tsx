@@ -77,6 +77,7 @@ export default function App() {
     return '/';
   });
   const [activeTalentId, setActiveTalentId] = useState<string>('');
+  const [keepBrowseMounted, setKeepBrowseMounted] = useState<boolean>(() => currentPath === '/talent');
   const talentScrollYRef = useRef(0);
   const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
@@ -204,8 +205,8 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     previousPathRef.current = currentPath;
-    if (currentPath !== '/talent' && currentPath !== '/talent/:id') {
-    }
+    if (currentPath === '/talent') setKeepBrowseMounted(true);
+    else if (currentPath !== '/talent/:id') setKeepBrowseMounted(false);
   }, [currentPath]);
 
   // Navigate handler with browser history synchronization
@@ -275,15 +276,17 @@ export default function App() {
       case '/talent/:id':
         return (
           <>
-            <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
-              <BrowseTalentPage
-                initialActivity={initialActivityFilter}
-                initialCity={initialCityFilter}
-                initialMode={initialModeFilter}
-                initialSearch={initialSearchFilter}
-                onNavigate={handleNavigate}
-              />
-            </div>
+            {(currentPath === '/talent' || keepBrowseMounted) && (
+              <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
+                <BrowseTalentPage
+                  initialActivity={initialActivityFilter}
+                  initialCity={initialCityFilter}
+                  initialMode={initialModeFilter}
+                  initialSearch={initialSearchFilter}
+                  onNavigate={handleNavigate}
+                />
+              </div>
+            )}
             {currentPath === '/talent/:id' && (
               <TalentDetailPage
                 talentId={activeTalentId}

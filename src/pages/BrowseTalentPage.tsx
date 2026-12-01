@@ -576,6 +576,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </section>
         <div className="mt-2 border-t border-purple-100 px-1 pt-2" aria-label="Filter mode layanan">
           <p className="mb-1.5 text-[10px] font-bold text-slate-500">Mode layanan</p>
+          <p className="mb-1.5 px-0.5 text-[10px] leading-snug text-slate-500">Offline (IRL) berarti bertemu dan beraktivitas langsung di dunia nyata.</p>
           <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#F7F3FC] p-1">
             {[
               { id: 'all', label: 'Semua' },

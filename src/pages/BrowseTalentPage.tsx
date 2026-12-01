@@ -4,7 +4,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -180,7 +180,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
-        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
+        fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
@@ -192,15 +192,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         throw talentsResult.reason;
       }
 
-      const mergedTalents = new Map(talentsResult.value.map((talent) => [talent.id, talent]));
+      const mergedTalents = new Map(talentsResult.value.talents.map((talent) => [talent.id, talent]));
       if (nearbyTalentsResult.status === 'fulfilled') {
         nearbyTalentsResult.value.forEach((talent) => mergedTalents.set(talent.id, talent));
       } else {
         console.warn('Talent terdekat berdasarkan GPS tidak dapat dimuat ulang:', nearbyTalentsResult.reason);
       }
       setTalents([...mergedTalents.values()]);
-      nextTalentOffsetRef.current = talentsResult.value.length;
-      setHasMoreTalents(talentsResult.value.length === TALENT_BATCH_SIZE);
+      nextTalentOffsetRef.current = talentsResult.value.nextOffset;
+      setHasMoreTalents(talentsResult.value.hasMore);
       if (categoriesResult.status === 'fulfilled') {
         setCategories(categoriesResult.value);
       } else {
@@ -235,7 +235,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     const requestedSearch = searchQuery;
     try {
       const offset = nextTalentOffsetRef.current;
-      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
+      const nextPage = await fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
+      const nextBatch = nextPage.talents;
       // Ignore a page response if the user has since started a new search.
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       if (nextBatch.length > 0) {
@@ -243,9 +244,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           const existingIds = new Set(current.map((talent) => talent.id));
           return [...current, ...nextBatch.filter((talent) => !existingIds.has(talent.id))];
         });
-        nextTalentOffsetRef.current = offset + nextBatch.length;
       }
-      setHasMoreTalents(nextBatch.length === TALENT_BATCH_SIZE);
+      // Use raw profile-row pagination metadata, not the filtered card count.
+      nextTalentOffsetRef.current = nextPage.nextOffset;
+      setHasMoreTalents(nextPage.hasMore);
     } catch (error: any) {
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       console.warn('Batch Talent berikutnya gagal dimuat:', error);
@@ -399,10 +401,20 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const displayTalents = useMemo(() => {
     const items = [...filteredTalents];
-    // Supabase has already sorted the complete filtered result set before pagination.
-    // GPS mode is the only client-side override because distances come from its RPC.
+    // When Customer GPS is active, place eligible nearby offline-capable Talent
+    // first in exact ascending RPC distance order. Non-nearby/online-only results
+    // remain available after nearby results when mode is set to "Semua".
     if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) {
-      return items;
+      items.sort((a, b) => {
+        const distanceA = nearestTalentDistances[a.id];
+        const distanceB = nearestTalentDistances[b.id];
+        const hasDistanceA = Number.isFinite(distanceA);
+        const hasDistanceB = Number.isFinite(distanceB);
+        if (hasDistanceA && hasDistanceB) return distanceA - distanceB;
+        if (hasDistanceA) return -1;
+        if (hasDistanceB) return 1;
+        return 0;
+      });
     }
     return items;
   }, [filteredTalents, customerLocation, nearestTalentDistances, selectedMode]);
@@ -437,9 +449,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Seluruh hasil Jelajah memakai satu pola kartu agar konsisten saat pengguna scroll.
 
   return (
-    <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+10rem)] pt-0 sm:py-8 sm:pb-10">
+    <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-[calc(env(safe-area-inset-bottom)+5rem)] pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-2 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[10px] text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
+          </div>
+        </div>
+        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 px-3 pb-1 pt-1 sm:mx-0 sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1.5 min-[401px]:space-y-2">
           {/* Row 1: Full-width search */}
@@ -492,24 +510,24 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
 
-          <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} md:block space-y-1.5 sm:space-y-4`}>
-          <div className="rounded-xl border border-purple-100/80 bg-[#FAF8FF] p-2 sm:p-3">
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-100 bg-white/90 px-2 py-1.5 sm:mt-2 sm:px-3">
             <button
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-100 disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60"
             >
               <MapPin className="h-4 w-4 shrink-0" />
               {gpsLoading ? 'Mencari lokasi...' : customerLocation ? 'Lokasi Saya Aktif' : 'Gunakan Lokasi Saya'}
             </button>
             {gpsMessage && (
-              <p role="status" aria-live="polite" className="mt-1 text-center text-[10px] leading-snug text-slate-600 sm:text-xs">
+              <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">
                 {gpsMessage}
               </p>
             )}
           </div>
+          <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} md:block space-y-1.5 sm:space-y-4`}>
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
             {/* Gender Segmented */}
@@ -546,7 +564,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Reset semua filter
             </button>
           </div>
-        {/* Kategori dan mode layanan tetap menjadi satu panel dengan pencarian dan filter. */}
+        </div>
+        </div>
+        {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
           <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
           <div className="grid grid-cols-4 gap-1 px-0.5 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
@@ -594,10 +614,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </div>
-        </div>
-
-        </div>
-
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (

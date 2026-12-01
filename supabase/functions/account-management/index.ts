@@ -106,13 +106,14 @@ Deno.serve(async (req: Request) => {
           return json({ error: 'Ada proses penghapusan sebelumnya yang belum selesai. Selesaikan finalisasi tertunda melalui Audit semua akun terlebih dahulu.' }, 409);
         }
 
+        const { data: storagePlan, error: filesError } = await serviceClient.rpc('get_customer_talent_account_storage_plan', {
+          p_user_id: targetUserId,
+        });
+        if (filesError || !storagePlan || !Array.isArray(storagePlan.storage_objects)) {
+          throw filesError || new Error('Inventaris file akun tidak tersedia.');
+        }
         const allowedBuckets = ['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'];
-        const { data: ownedFiles, error: filesError } = await serviceClient
-          .schema('storage').from('objects')
-          .select('bucket_id,name')
-          .eq('owner_id', targetUserId)
-          .in('bucket_id', allowedBuckets);
-        if (filesError) throw filesError;
+        const ownedFiles = storagePlan.storage_objects as Array<{ bucket: string; path: string }>;
 
         const { data: purgeResult, error: purgeError } = await serviceClient.rpc('purge_bulk_customer_talent_accounts', {
           p_actor_id: authData.user.id,
@@ -124,10 +125,10 @@ Deno.serve(async (req: Request) => {
 
         const grouped = new Map<string, string[]>();
         for (const file of ownedFiles || []) {
-          if (!allowedBuckets.includes(file.bucket_id) || !file.name) throw new Error('Daftar file akun tidak valid.');
-          const paths = grouped.get(file.bucket_id) || [];
-          paths.push(file.name);
-          grouped.set(file.bucket_id, paths);
+          if (!allowedBuckets.includes(file.bucket) || !file.path) throw new Error('Daftar file akun tidak valid.');
+          const paths = grouped.get(file.bucket) || [];
+          paths.push(file.path);
+          grouped.set(file.bucket, paths);
         }
         for (const [bucket, paths] of grouped.entries()) {
           for (let offset = 0; offset < paths.length; offset += 100) {

@@ -3816,7 +3816,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Kota Domisili Utama *</label>
+              <label className="block font-bold text-slate-700 mb-1">Lokasi Layanan *</label>
               <input
                 type="text"
                 list="talent-dashboard-cities-list"

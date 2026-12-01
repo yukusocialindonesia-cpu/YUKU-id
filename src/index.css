@@ -886,8 +886,8 @@ body {
 
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
 .yuku-explore-filter-sticky {
-  background: #F8F5FC !important;
-  background-color: #F8F5FC !important;
+  background: #F7F3FC !important;
+  background-color: #F7F3FC !important;
   border-bottom: 0;
   box-shadow: none;
   isolation: isolate;

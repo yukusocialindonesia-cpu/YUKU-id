@@ -25,7 +25,7 @@ export const FAQ_ITEMS = [
   {
     category: 'Umum',
     q: 'Apa itu YUKU?',
-    a: 'YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan customer dengan Talent untuk menemani berbagai aktivitas sosial berbayar, baik secara tatap muka (offline) di tempat publik maupun daring (online).',
+    a: 'YUKU adalah platform Social Experience & Paid Companionship Marketplace pertama di Indonesia yang menghubungkan customer dengan Talent untuk menemani berbagai aktivitas sosial berbayar, baik secara langsung di dunia nyata (Offline/IRL) maupun melalui internet (Online).',
   },
   {
     category: 'Umum',
@@ -39,8 +39,8 @@ export const FAQ_ITEMS = [
   },
   {
     category: 'Keamanan',
-    q: 'Bagaimana YUKU menjaga keamanan saat sesi offline?',
-    a: 'Semua pertemuan offline WAJIB dilakukan di tempat umum/publik (seperti kafe, pusat perbelanjaan, bioskop, atau venue acara). Tidak diizinkan bertemu di area privat atau kamar tertutup.',
+    q: 'Bagaimana YUKU menjaga keamanan saat sesi Offline (IRL)?',
+    a: 'Semua aktivitas Offline (IRL) WAJIB dilakukan di tempat umum/publik (seperti kafe, pusat perbelanjaan, bioskop, atau venue acara). Tidak diizinkan bertemu di area privat atau kamar tertutup.',
   },
   {
     category: 'Talent & Penghasilan',

@@ -49,6 +49,8 @@ export const AccountManagementPanel: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [bulkAudit, setBulkAudit] = useState<any | null>(null);
   const [bulkAuditLoading, setBulkAuditLoading] = useState(false);
+  const [bulkDeleteConfirm, setBulkDeleteConfirm] = useState('');
+  const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -123,6 +125,29 @@ export const AccountManagementPanel: React.FC = () => {
       setError(err?.message || 'Audit pembersihan massal gagal. Tidak ada data yang diubah.');
     } finally {
       setBulkAuditLoading(false);
+    }
+  };
+
+  const runBulkDelete = async () => {
+    if (bulkDeleteConfirm !== 'HAPUS SEMUA MEMBER & TALENT') return;
+    setBulkDeleteLoading(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
+        body: { action: 'bulk_delete', confirmation: bulkDeleteConfirm },
+      });
+      if (invokeError) throw invokeError;
+      if (!data?.success) throw new Error(data?.error || 'Pembersihan akun gagal.');
+      setMessage(data.message || `Berhasil menghapus ${Number(data.deleted_accounts || 0)} akun percobaan.`);
+      setBulkAudit(null);
+      setBulkDeleteConfirm('');
+      setPreflightResults({});
+      await load(1);
+    } catch (err: any) {
+      setError(err?.message || 'Pembersihan gagal. Periksa status proses sebelum mencoba kembali.');
+    } finally {
+      setBulkDeleteLoading(false);
     }
   };
 
@@ -224,7 +249,30 @@ export const AccountManagementPanel: React.FC = () => {
             <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, atau penghasilan/payout Talent yang masih perlu dipertahankan dan diverifikasi. Selesaikan pemeriksaan keuangan terlebih dahulu. Tombol hapus tidak boleh melewati pengaman ini.</p>
           </div>
         )}
-        <p className="mt-3 text-[11px] leading-relaxed text-rose-900">Penghapusan permanen belum diaktifkan. Data transaksi, audit, kepemilikan bisnis, dan file Storage perlu diproses dengan urutan khusus agar akun Admin, konfigurasi, dan catatan keamanan tidak ikut terhapus.</p>
+        {bulkAudit && (
+          <div className="mt-4 rounded-xl border border-rose-300 bg-white p-3">
+            <p className="text-xs font-black text-rose-950">Penghapusan permanen seluruh akun percobaan</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-700">Aksi ini menghapus semua akun Member dan Talent saat ini, login Auth, profil, booking, transaksi percobaan, referral, notifikasi, dokumen KTP, foto, media Talent, serta bukti QRIS milik akun target. Akun Admin/Super Admin, admin audit log, pengaturan aplikasi, banner, promosi, dan struktur database dipertahankan.</p>
+            <p className="mt-2 text-[11px] font-semibold text-rose-800">Tindakan tidak dapat dibatalkan. Pastikan seluruh data yang tampil di atas memang data testing.</p>
+            <label className="mt-3 block text-[11px] font-bold text-slate-700">Ketik persis: HAPUS SEMUA MEMBER & TALENT</label>
+            <input
+              value={bulkDeleteConfirm}
+              onChange={(event) => setBulkDeleteConfirm(event.target.value)}
+              placeholder="Ketik frasa konfirmasi"
+              autoComplete="off"
+              className="mt-1 min-h-11 w-full rounded-xl border border-rose-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-100"
+            />
+            <button
+              onClick={() => void runBulkDelete()}
+              disabled={bulkDeleteConfirm !== 'HAPUS SEMUA MEMBER & TALENT' || bulkDeleteLoading || bulkAuditLoading || loading}
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {bulkDeleteLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldAlert className="h-4 w-4" />}
+              {bulkDeleteLoading ? 'Memproses penghapusan…' : 'Hapus permanen semua Member & Talent'}
+            </button>
+          </div>
+        )}
+        <p className="mt-3 text-[11px] leading-relaxed text-rose-900">Penghapusan hanya tersedia setelah audit ditampilkan dan frasa konfirmasi diketik tepat. Semua akun target dipilih ulang oleh backend; akun Admin/Super Admin tidak termasuk.</p>
       </div>
 
       {error && <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}

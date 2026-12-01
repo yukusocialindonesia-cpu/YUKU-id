@@ -372,7 +372,7 @@ Deno.serve(async (req: Request) => {
           ].filter(Boolean).join(','))) : Promise.resolve(0),
           customerIds.length ? countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true }).in('customer_id', customerIds)) : Promise.resolve(0),
           targetIds.length ? countRows(serviceClient.from('merchant_businesses').select('id', { count: 'exact', head: true }).in('owner_user_id', targetIds)) : Promise.resolve(0),
-          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).in('role', ['admin', 'super_admin'])),
+          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).eq('role', 'admin')),
         ]);
         if (talentProfilesResult.error || bookingsResult.error) throw talentProfilesResult.error || bookingsResult.error;
         const talentProfileIds = (talentProfilesResult.data || []).map((row: any) => row.id);

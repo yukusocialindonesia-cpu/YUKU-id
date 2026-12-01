@@ -226,6 +226,7 @@ export const AccountManagementPanel: React.FC = () => {
               ['Refund akun target', bulkAudit.refunds],
               ['Profil Member', bulkAudit.customerProfiles],
               ['Media Talent', bulkAudit.talentMedia],
+              ['File Storage akun target', bulkAudit.storageFiles],
               ['Identitas/KTP', bulkAudit.identities],
               ['Laporan akun target', bulkAudit.reports],
               ['Referral akun target', bulkAudit.referrals],

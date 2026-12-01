@@ -1195,3 +1195,13 @@ html {
   background: #F7F3FC !important;
   opacity: 1 !important;
 }
+
+/* Native Jelajah: expand the white search/filter card to the same 12px
+   page gutters as the Talent cards. The sticky layer already has its own
+   horizontal inset, so compensate only the inner white card. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky > .relative.w-full.rounded-2xl.border.bg-white {
+  width: calc(100% + 24px) !important;
+  max-width: none !important;
+  margin-left: -12px !important;
+  margin-right: -12px !important;
+}

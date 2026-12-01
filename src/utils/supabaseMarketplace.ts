@@ -158,7 +158,7 @@ export interface MarketplaceTalentFilters {
   sortBy?: 'popular' | 'rating' | 'newest';
 }
 
-async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
+async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
   let activityTalentIds: string[] | null = null;
   if (filters.activity && filters.activity !== 'all') {
     // Supabase may cap a response at 1,000 rows. Page through all matching
@@ -185,7 +185,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       serviceOffset += servicePageSize;
     }
     activityTalentIds = [...matchingTalentIds];
-    if (activityTalentIds.length === 0) return [];
+    if (activityTalentIds.length === 0) return { talents: [], rawCount: 0 };
   }
 
   let query = supabase
@@ -253,7 +253,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   }
 
   if (!talentsData || talentsData.length === 0) {
-    return [];
+    return { talents: [], rawCount: 0 };
   }
 
   // Fetch talent_services to map category IDs with explicit error checking
@@ -281,9 +281,14 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     }
   });
 
-  return talentsData
-    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
-    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
+  return {
+    // rawCount is intentionally measured before service compatibility filtering so pagination
+    // advances by database rows, even when some rows are hidden from the public catalog.
+    rawCount: talentsData.length,
+    talents: talentsData
+      .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+      .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || [])),
+  };
 }
 
 
@@ -292,10 +297,23 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
  * browser/network failures. This avoids competing requests from homepage,
  * search, and browse components while preserving real query errors.
  */
-const talentListRequests = new Map<string, Promise<TalentProfile[]>>();
+export interface MarketplaceTalentPage {
+  talents: TalentProfile[];
+  rawCount: number;
+  nextOffset: number;
+  hasMore: boolean;
+}
 
-export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
-  const requestKey = JSON.stringify([limit ?? null, offset, searchTerm.trim(), filters]);
+/**
+ * Fetch a page and preserve the raw Supabase row count before service filtering.
+ * This prevents skipped Talent pages when profiles without compatible active services are hidden.
+ */
+const talentListRequests = new Map<string, Promise<MarketplaceTalentPage>>();
+
+export function fetchTalentPageFromSupabase(limit: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<MarketplaceTalentPage> {
+  const safeLimit = Math.max(1, Math.floor(limit));
+  const safeOffset = Math.max(0, Math.floor(offset));
+  const requestKey = JSON.stringify([safeLimit, safeOffset, searchTerm.trim(), filters]);
   const existingRequest = talentListRequests.get(requestKey);
   if (existingRequest) return existingRequest;
 
@@ -303,7 +321,12 @@ export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm 
     let lastError: unknown;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        return await fetchTalentsOnce(limit, offset, searchTerm, filters);
+        const page = await fetchTalentsOnce(safeLimit, safeOffset, searchTerm, filters);
+        return {
+          ...page,
+          nextOffset: safeOffset + page.rawCount,
+          hasMore: page.rawCount === safeLimit,
+        };
       } catch (err: unknown) {
         lastError = err;
         const message = err instanceof Error ? err.message : String(err);
@@ -328,6 +351,15 @@ export function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm 
   };
   void request.then(clearRequest, clearRequest);
   return request;
+}
+
+export async function fetchTalentsFromSupabase(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
+  if (limit === undefined) {
+    const result = await fetchTalentsOnce(undefined, offset, searchTerm, filters);
+    return result.talents;
+  }
+  const page = await fetchTalentPageFromSupabase(limit, offset, searchTerm, filters);
+  return page.talents;
 }
 
 /**

@@ -2035,95 +2035,45 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         </div>
 
-        {/* Navigation grouped by the Talent's daily workflow */}
-        <div className="rounded-2xl border border-white/90 bg-white/85 p-3 shadow-[0_12px_28px_-20px_rgba(76,29,149,0.24)] ring-1 ring-purple-100/70 backdrop-blur-2xl sm:rounded-[26px] sm:p-4">
-          <p className="mb-2 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Aktivitas utama</p>
-          <div className="grid min-w-0 grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:text-xs">
-          <button
-            onClick={() => setActiveTab('bookings')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'bookings'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Pesanan ({bookings.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('availability')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'availability'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5" />
-            <span>Jadwal ({availabilitySlots.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('services')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'services' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
-          >
-            <Settings className="w-3.5 h-3.5" />
-            <span>Layanan ({talentServices.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('location')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${activeTab === 'location' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30' : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'}`}
-          >
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Area Layanan</span>
-          </button>
+        {/* Navigasi utama disederhanakan: empat menu, fitur pendukung di Profil */}
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 z-20 rounded-2xl border border-purple-100 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+          <div className="grid grid-cols-4 gap-1">
+            {[
+              { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
+              { id: 'availability', label: 'Jadwal', icon: <Clock className="h-4 w-4" /> },
+              { id: 'services', label: 'Layanan', icon: <Settings className="h-4 w-4" /> },
+              { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
+            ].map((item) => (
+              <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
+                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold transition-colors sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6C1DC9] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                {item.icon}<span>{item.label}</span>
+              </button>
+            ))}
           </div>
-          <p className="mb-2 mt-4 px-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Profil, penghasilan & bantuan</p>
-          <div className="grid min-w-0 grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-600 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:text-xs">
-          <button
-            onClick={() => setActiveTab('media')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'media'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <ImageIcon className="w-3.5 h-3.5" />
-            <span>Galeri Profil ({mediaItems.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('referral')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'referral'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <Gift className="w-3.5 h-3.5" />
-            <span>Referral ({referrals.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('payouts')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'payouts'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <CreditCard className="w-3.5 h-3.5" />
-            <span>Penarikan ({payouts.length})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('safety')}
-            className={`min-h-11 w-full min-w-0 whitespace-normal px-2 py-2 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-center sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:px-3 ${
-              activeTab === 'safety'
-                ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-[0_8px_20px_-10px_rgba(76,29,149,0.40)] ring-1 ring-[#8B5CF6]/30'
-                : 'hover:bg-[#F6F1FF] hover:text-[#53169D] text-slate-700'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Keamanan</span>
-          </button>
-          </div>
-        </div>
+        </nav>
+
+        {activeTab === 'profile' && (
+          <section className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm">
+            <h2 className="text-sm font-extrabold text-slate-900">Pengaturan Profil</h2>
+            <p className="mt-1 text-xs text-slate-500">Kelola informasi dan fitur pendukung akun Talent dari satu tempat.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {[
+                { id: 'media', label: 'Galeri Profil', detail: 'Foto dan video' },
+                { id: 'location', label: 'Area Layanan', detail: 'Lokasi dan radius' },
+                { id: 'payouts', label: 'Penghasilan', detail: 'Penarikan dan riwayat' },
+                { id: 'referral', label: 'Referral', detail: 'Undang teman' },
+                { id: 'safety', label: 'Keamanan', detail: 'Perlindungan akun' },
+              ].map((item) => (
+                <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
+                  className="min-h-[68px] rounded-xl border border-slate-100 bg-slate-50 p-3 text-left transition hover:border-purple-200 hover:bg-purple-50">
+                  <span className="block text-xs font-bold text-slate-800">{item.label}</span>
+                  <span className="mt-1 block text-[10px] text-slate-500">{item.detail}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="mt-3 min-h-11 w-full rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Ubah Data Profil</button>
+          </section>
+        )}
 
         {activeTab === 'location' && (
           <section className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-6 shadow-sm space-y-4">

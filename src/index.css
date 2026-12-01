@@ -1227,96 +1227,9 @@ html {
    The clearance is placed on the page itself, only in native phone layouts. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
-    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .native-app .yuku-app-home > .yuku-home-mode {
     scroll-margin-bottom: 16px;
-  }
-}
-
-
-/* Native phone homepage: reclaim vertical space so both mode choices are visible
-   on first load, while preserving the hero, all nine categories and the bottom nav. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home > section:first-of-type > div {
-    padding: 9px !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type > div > .relative.z-10.mt-4 {
-    margin-top: 5px !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type h1 {
-    font-size: clamp(18px, 4.9vw, 20px) !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type h1 + p {
-    margin-top: 4px !important;
-    font-size: 10px !important;
-    line-height: 1.25 !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type h1 + p + button {
-    min-height: 32px !important;
-    margin-top: 6px !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type > div > .relative.z-10.mt-3 {
-    margin-top: 5px !important;
-  }
-  .native-app .yuku-app-home > section:first-of-type > div > .relative.z-10.mt-3 button {
-    min-height: 27px !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories [aria-label="Pilihan aktivitas"] > button {
-    min-height: 54px !important;
-    height: 54px !important;
-    padding: 3px 2px !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
-    width: 25px !important;
-    height: 25px !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
-    font-size: 8.5px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode > section {
-    padding-top: 3px !important;
-    padding-bottom: 3px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode > section > div > div:first-child {
-    margin-bottom: 5px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode h2 {
-    font-size: 15px !important;
-    line-height: 1.12 !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode h2 + p {
-    margin-top: 2px !important;
-    font-size: 10px !important;
-    line-height: 1.2 !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button {
-    min-height: 76px !important;
-    padding: 8px !important;
-    border-radius: 14px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button > span:first-child {
-    width: 24px !important;
-    height: 24px !important;
-    margin-bottom: 4px !important;
-    border-radius: 8px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button > span:first-child svg {
-    width: 14px !important;
-    height: 14px !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button > span:nth-child(2) {
-    font-size: 10px !important;
-    line-height: 1.1 !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button > span:last-child {
-    padding-top: 3px !important;
-    font-size: 8px !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-  }
-  .native-app .yuku-app-home > .yuku-home-mode .grid > button > span:last-child svg {
-    width: 10px !important;
-    height: 10px !important;
   }
 }

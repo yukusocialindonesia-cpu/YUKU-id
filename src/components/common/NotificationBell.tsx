@@ -77,11 +77,17 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
   useEffect(() => {
     try {
-      setSoundEnabled(window.localStorage.getItem('yuku-notification-sound') === 'on');
+      const savedPreference = window.localStorage.getItem('yuku-notification-sound');
+      // Admin receives review alerts by default on first use; an explicit
+      // on/off choice is always respected and remains saved on this device.
+      setSoundEnabled(savedPreference === null ? userRole === 'admin' : savedPreference === 'on');
+      if (savedPreference === null && userRole === 'admin') {
+        window.localStorage.setItem('yuku-notification-sound', 'on');
+      }
     } catch {
-      setSoundEnabled(false);
+      setSoundEnabled(userRole === 'admin');
     }
-  }, []);
+  }, [userRole]);
 
   const loadNotifications = useCallback(async (playForNew = false) => {
     const requestedUserId = userId;

@@ -72,7 +72,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     email: '',
     password: '',
     phone: '',
-    city: 'Jakarta',
+    city: '',
     gender: 'Wanita' as 'Wanita' | 'Pria',
     dateOfBirth: '',
     ktpNumber: '',
@@ -212,6 +212,11 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         setSubmitError('Lengkapi nama, email, dan nomor WhatsApp untuk membuat akun.');
         return;
       }
+      const normalizedPhone = formData.phone.replace(/[\s()-]/g, '');
+      if (!/^(?:\+?62|0)8[1-9]\d{7,10}$/.test(normalizedPhone)) {
+        setSubmitError('Masukkan nomor WhatsApp Indonesia yang valid, contoh 081234567890.');
+        return;
+      }
       if (!formData.password || formData.password.length < 8) {
         setSubmitError('Kata sandi wajib diisi minimal 8 karakter untuk keamanan akun Anda.');
         return;
@@ -246,6 +251,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     }
 
     // Validasi profil hanya setelah pengguna login.
+    if (!INDONESIA_REGENCY_CITIES.includes(formData.city.trim())) {
+      setSubmitError('Pilih Lokasi Layanan dari daftar kabupaten/kota yang tersedia.');
+      return;
+    }
     if (!formData.agreeAge18 || !formData.agreeTerms) {
       setSubmitError('Harap setujui pernyataan usia minimal 18 tahun dan kepatuhan norma komunitas YUKU.');
       return;
@@ -861,7 +870,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             type="text"
                             list="indonesia-regencies-list"
                             required
-                            placeholder="Pilih kabupaten/kota layanan"
+                            placeholder="Ketik atau pilih kabupaten/kota"
+                            autoComplete="off"
                             value={formData.city}
                             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                             className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
@@ -911,8 +921,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
-                        Usulan Tarif / Jam (Rp) *
+                        Tarif per Jam (Rp) *
                       </label>
+                      <p className="text-[10px] text-slate-500 mb-1">Satu tarif berlaku untuk semua kategori aktivitas.</p>
                       <input
                         type="number"
                         step="10000"
@@ -982,7 +993,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
-                        Headline / Sapaan Singkat *
+                        Deskripsi Singkat *
                       </label>
                       <input
                         type="text"
@@ -1072,12 +1083,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   {/* Short Bio */}
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
-                      Ceritakan Singkat Tentang Dirimu & Hobi *
+                      Tentang Dirimu *
                     </label>
                     <textarea
                       rows={3}
                       required
-                      placeholder="Contoh: Saya menyukai kulineran kafe baru dan jalan santai. Saya ramah, pendengar yang baik, dan suka mengobrol tentang musik dan film."
+                      placeholder="Ceritakan hobi, minat, dan aktivitas yang kamu sukai."
                       value={formData.bio}
                       onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                       className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"

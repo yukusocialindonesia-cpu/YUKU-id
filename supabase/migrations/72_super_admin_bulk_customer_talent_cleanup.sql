@@ -229,10 +229,13 @@ begin
     v_total_deleted := v_total_deleted + v_table_deleted;
   end loop;
 
-  delete from public.users
-  where id = any(v_current_ids)
-    and role in ('customer'::public.user_role_type, 'talent'::public.user_role_type);
-  get diagnostics v_deleted = row_count;
+  with deleted_users as (
+    delete from public.users
+    where id = any(v_current_ids)
+      and role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+    returning id
+  )
+  select count(*)::integer into v_deleted from deleted_users;
 
   if v_deleted <> v_target_count then
     raise exception 'Jumlah akun yang terhapus tidak sesuai dengan hasil audit. Transaksi dibatalkan.';

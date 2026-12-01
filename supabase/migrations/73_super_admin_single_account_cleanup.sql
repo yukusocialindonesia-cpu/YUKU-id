@@ -1,3 +1,43 @@
+create or replace function public.get_customer_talent_account_storage_plan(p_user_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_objects jsonb;
+begin
+  if coalesce(auth.jwt()->>'role','') <> 'service_role' then
+    raise exception 'Akses ditolak.';
+  end if;
+  if not exists (
+    select 1 from public.users
+    where id = p_user_id
+      and role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+  ) then
+    raise exception 'Akun Member/Talent tidak ditemukan.';
+  end if;
+
+  select coalesce(
+    jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name) order by o.bucket_id, o.name),
+    '[]'::jsonb
+  )
+  into v_objects
+  from storage.objects o
+  where o.owner_id = p_user_id::text
+    and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
+
+  return jsonb_build_object(
+    'user_id', p_user_id,
+    'storage_objects', v_objects,
+    'storage_object_count', jsonb_array_length(v_objects)
+  );
+end;
+$function$;
+
+revoke all on function public.get_customer_talent_account_storage_plan(uuid) from public, anon, authenticated;
+grant execute on function public.get_customer_talent_account_storage_plan(uuid) to service_role;
+
 -- Allow the same guarded cleanup transaction to target exactly one selected account.
 -- The existing bulk action still passes the complete audited ID set.
 create or replace function public.purge_bulk_customer_talent_accounts(

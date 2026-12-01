@@ -274,10 +274,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     // Mode profil mengikuti irisan kemampuan semua kategori yang dipilih.
     // Jika seluruh kategori hanya mendukung Offline, profil otomatis Offline Only.
     const selectedCategoryRows = categories.filter((category) => formData.selectedActivities.includes(category.id));
-    const supportsOffline = selectedCategoryRows.length > 0 && selectedCategoryRows.every((category) => category.isOfflineAvailable);
-    const supportsOnline = selectedCategoryRows.length > 0 && selectedCategoryRows.every((category) => category.isOnlineAvailable);
-    if (!supportsOffline && !supportsOnline) {
-      setSubmitError('Kategori yang dipilih memiliki mode berbeda. Pilih kategori yang semuanya mendukung Offline atau semuanya mendukung Online.');
+    const supportsOffline = selectedCategoryRows.some((category) => category.isOfflineAvailable);
+    const supportsOnline = selectedCategoryRows.some((category) => category.isOnlineAvailable);
+    if (selectedCategoryRows.length === 0 || (!supportsOffline && !supportsOnline)) {
+      setSubmitError('Kategori yang dipilih belum memiliki mode layanan yang tersedia. Silakan pilih kategori lain.');
       return;
     }
     const derivedServiceMode = supportsOffline && supportsOnline

@@ -109,7 +109,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                       : talent.serviceMode === 'Hanya Online'
                         ? 'Online'
                         : talent.serviceMode === 'Hanya Offline'
-                          ? 'Offline'
+                          ? 'Offline (IRL)'
                           : talent.serviceMode}
               </span>
             </span>
@@ -213,7 +213,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           </span>
           {talent.serviceMode && (
             <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline' : talent.serviceMode}
+              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline (IRL)' : talent.serviceMode === 'Offline & Online' ? 'Offline (IRL) & Online' : talent.serviceMode === 'Hanya Offline' ? 'Offline (IRL)' : talent.serviceMode}
             </span>
           )}
         </div>

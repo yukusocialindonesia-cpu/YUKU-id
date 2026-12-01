@@ -1214,12 +1214,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         )}
 
         {/* Admin Header — mobile-first admin command center */}
-        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-gradient-to-br from-[#200650] via-[#351078] to-[#6d28d9] p-2.5 text-white shadow-md shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
+        <section className="relative overflow-hidden rounded-xl border border-purple-900/10 bg-gradient-to-br from-[#200650] via-[#351078] to-[#6d28d9] p-2 text-white shadow-sm shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
           <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-fuchsia-400/20 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-orange-400/10 blur-3xl" />
-          <div className="relative flex flex-col gap-2 sm:gap-4">
+          <div className="relative flex flex-col gap-1.5 sm:gap-4">
             <div className="flex items-center gap-2 sm:items-start sm:gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
                 <ShieldCheck className="h-5 w-5 text-white sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1231,10 +1231,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Sesi aktif
                   </span>
                 </div>
-                <h1 className="text-base font-black leading-tight tracking-tight sm:text-2xl">
+                <h1 className="text-sm font-black leading-tight tracking-tight sm:text-2xl">
                   {isSuperAdmin ? 'Pusat Kendali YUKU' : 'Panel Operasional YUKU'}
                 </h1>
-                <p className="mt-0.5 break-all text-[9px] leading-tight text-purple-100/85 sm:mt-1 sm:text-[11px] sm:leading-relaxed">
+                <p className="mt-0.5 hidden break-all text-[9px] leading-tight text-purple-100/85 sm:mt-1 sm:block sm:text-[11px] sm:leading-relaxed">
                   {currentUser.email}
                 </p>
               </div>
@@ -1242,27 +1242,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <p className="hidden max-w-2xl text-[11px] leading-relaxed text-white/80 sm:block sm:text-xs">
               {isSuperAdmin ? 'Pantau operasional, keuangan, keamanan, dan pengaturan seluruh platform dalam satu tempat.' : 'Kelola tugas operasional sesuai izin yang diberikan Super Admin.'}
             </p>
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-3 gap-1 sm:gap-2">
               <button
                 onClick={loadAdminData}
                 disabled={isLoading}
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-white/20 bg-white/10 px-1 py-1 text-[9px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
                 <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-                Segarkan Data
+                Refresh
               </button>
               <button
                 onClick={() => onNavigate('/talent')}
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-white px-1 py-1 text-[9px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
-                Lihat Katalog <ChevronRight className="h-4 w-4" />
+                Katalog <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
               </button>
               {canAccess('talent') && (
                 <button
                   onClick={() => onNavigate('/admin/jasa-profesional')}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-white px-1 py-1 text-[8px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
                 >
-                  Review Jasa Profesional <ChevronRight className="h-4 w-4" />
+                  Review Jasa <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
                 </button>
               )}
             </div>

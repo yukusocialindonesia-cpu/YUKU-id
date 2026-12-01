@@ -95,6 +95,23 @@ Deno.serve(async (req: Request) => {
 
         // Resume an earlier cross-service cleanup before starting a new account batch.
         if (pendingAuthIds.length > 0 && pendingLogId) {
+          const pendingStorageObjects = Array.isArray(plan.storage_objects) ? plan.storage_objects as Array<{ bucket: string; path: string }> : [];
+          const pendingGrouped = new Map<string, string[]>();
+          for (const object of pendingStorageObjects) {
+            if (!['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'].includes(object.bucket) || !object.path) {
+              throw new Error('Daftar file tertunda tidak valid.');
+            }
+            const paths = pendingGrouped.get(object.bucket) || [];
+            paths.push(object.path);
+            pendingGrouped.set(object.bucket, paths);
+          }
+          for (const [bucket, paths] of pendingGrouped.entries()) {
+            for (let offset = 0; offset < paths.length; offset += 100) {
+              const { error: storageError } = await serviceClient.storage.from(bucket).remove(paths.slice(offset, offset + 100));
+              if (storageError) return json({ error: 'Pembersihan file tertunda belum selesai. Jalankan ulang setelah kendala Storage diperbaiki.' }, 500);
+            }
+          }
+
           let deletedAuthUsers = 0;
           for (const userId of pendingAuthIds) {
             const { error: deleteAuthError } = await serviceClient.auth.admin.deleteUser(userId);
@@ -134,28 +151,9 @@ Deno.serve(async (req: Request) => {
         }
 
         const storageObjects = Array.isArray(plan.storage_objects) ? plan.storage_objects as Array<{ bucket: string; path: string }> : [];
-        const grouped = new Map<string, string[]>();
         for (const object of storageObjects) {
           if (!['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'].includes(object.bucket) || !object.path) {
             throw new Error('Daftar file target tidak valid. Pembersihan dibatalkan.');
-          }
-          const paths = grouped.get(object.bucket) || [];
-          paths.push(object.path);
-          grouped.set(object.bucket, paths);
-        }
-
-        let deletedFiles = 0;
-        for (const [bucket, paths] of grouped.entries()) {
-          for (let offset = 0; offset < paths.length; offset += 100) {
-            const batch = paths.slice(offset, offset + 100);
-            const { error: storageError } = await serviceClient.storage.from(bucket).remove(batch);
-            if (storageError) {
-              return json({
-                error: 'Sebagian file belum berhasil dihapus. Akun dan database belum diproses; jalankan ulang setelah kendala Storage diperbaiki.',
-                deleted_files_before_error: deletedFiles,
-              }, 500);
-            }
-            deletedFiles += batch.length;
           }
         }
 
@@ -165,10 +163,33 @@ Deno.serve(async (req: Request) => {
         });
         if (purgeError || !purgeResult?.success) {
           return json({
-            error: 'Penghapusan relasi database gagal dan transaksinya dibatalkan. File target sudah dibersihkan; jalankan ulang setelah memeriksa kendala database.',
-            deleted_files: deletedFiles,
+            error: 'Penghapusan database gagal dan transaksinya dibatalkan. File belum disentuh.',
             database_error: purgeError?.message || 'Penghapusan database tidak terkonfirmasi.',
           }, 500);
+        }
+
+        // Remove owned files only after the database transaction commits. If this stage
+        // fails, the audit record retains target IDs and a retry discovers remaining files.
+        let deletedFiles = 0;
+        const grouped = new Map<string, string[]>();
+        for (const object of storageObjects) {
+          const paths = grouped.get(object.bucket) || [];
+          paths.push(object.path);
+          grouped.set(object.bucket, paths);
+        }
+        for (const [bucket, paths] of grouped.entries()) {
+          for (let offset = 0; offset < paths.length; offset += 100) {
+            const batch = paths.slice(offset, offset + 100);
+            const { error: storageError } = await serviceClient.storage.from(bucket).remove(batch);
+            if (storageError) {
+              return json({
+                error: 'Database sudah dibersihkan, tetapi sebagian file belum terhapus. Jalankan ulang untuk melanjutkan pembersihan file dan login.',
+                deleted_files_before_error: deletedFiles,
+                cleanup_log_id: purgeResult.cleanup_log_id,
+              }, 500);
+            }
+            deletedFiles += batch.length;
+          }
         }
 
         let deletedAuthUsers = 0;

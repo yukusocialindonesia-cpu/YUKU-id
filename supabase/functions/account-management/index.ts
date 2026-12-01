@@ -83,25 +83,67 @@ Deno.serve(async (req: Request) => {
 
     if (body?.action === 'bulk_preflight') {
       try {
-        const [customers, talents, admins, bookings, payments, payouts, refunds, identities, reports, referrals, qrisSubmissions, merchantBusinesses] = await Promise.all([
-          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).eq('role', 'customer')),
-          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).eq('role', 'talent')),
+        const { data: targets, error: targetsError } = await serviceClient
+          .from('users')
+          .select('id,role')
+          .in('role', ['customer', 'talent']);
+        if (targetsError) throw targetsError;
+        const targetIds = (targets || []).map((row: any) => row.id);
+        const customerIds = (targets || []).filter((row: any) => row.role === 'customer').map((row: any) => row.id);
+        const talentIds = (targets || []).filter((row: any) => row.role === 'talent').map((row: any) => row.id);
+        const [talentProfilesResult, bookingsResult, identities, reports, referrals, qrisSubmissions, merchantBusinesses, admins] = await Promise.all([
+          talentIds.length ? serviceClient.from('talent_profiles').select('id').in('id', talentIds) : Promise.resolve({ data: [], error: null }),
+          (customerIds.length || talentIds.length)
+            ? serviceClient.from('bookings').select('id,customer_id,talent_id').or([
+                customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
+                talentIds.length ? `talent_id.in.(${talentIds.join(',')})` : '',
+              ].filter(Boolean).join(','))
+            : Promise.resolve({ data: [], error: null }),
+          targetIds.length ? countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true }).in('id', targetIds)) : Promise.resolve(0),
+          targetIds.length ? countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.in.(${targetIds.join(',')}),reported_user_id.in.(${targetIds.join(',')})`)) : Promise.resolve(0),
+          (targetIds.length || talentIds.length) ? countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).or([
+            targetIds.length ? `referrer_id.in.(${targetIds.join(',')})` : '',
+            talentIds.length ? `referee_talent_id.in.(${talentIds.join(',')})` : '',
+          ].filter(Boolean).join(','))) : Promise.resolve(0),
+          customerIds.length ? countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true }).in('customer_id', customerIds)) : Promise.resolve(0),
+          targetIds.length ? countRows(serviceClient.from('merchant_businesses').select('id', { count: 'exact', head: true }).in('owner_user_id', targetIds)) : Promise.resolve(0),
           countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).in('role', ['admin', 'super_admin'])),
-          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or('customer_id.not.is.null,talent_id.not.is.null')),
-          countRows(serviceClient.from('payments').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true })),
-          countRows(serviceClient.from('merchant_businesses').select('id', { count: 'exact', head: true })),
+        ]);
+        if (talentProfilesResult.error || bookingsResult.error) throw talentProfilesResult.error || bookingsResult.error;
+        const talentProfileIds = (talentProfilesResult.data || []).map((row: any) => row.id);
+        const bookingIds = (bookingsResult.data || []).map((row: any) => row.id);
+        const [payments, refunds, payouts, payoutAllocations, customerProfiles, talentMedia] = await Promise.all([
+          bookingIds.length ? countRows(serviceClient.from('payments').select('id', { count: 'exact', head: true }).in('booking_id', bookingIds)) : Promise.resolve(0),
+          bookingIds.length || customerIds.length ? countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true }).or([
+            bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
+            customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
+          ].filter(Boolean).join(','))) : Promise.resolve(0),
+          talentProfileIds.length ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
+          talentProfileIds.length ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
+          customerIds.length ? countRows(serviceClient.from('customer_profiles').select('id', { count: 'exact', head: true }).in('id', customerIds)) : Promise.resolve(0),
+          talentProfileIds.length ? countRows(serviceClient.from('talent_media').select('id', { count: 'exact', head: true }).in('talent_id', talentProfileIds)) : Promise.resolve(0),
         ]);
         return json({
           success: true,
-          summary: { customers, talents, admins, bookings, payments, payouts, refunds, identities, reports, referrals, qrisSubmissions, merchantBusinesses },
+          summary: {
+            customers: customerIds.length,
+            talents: talentIds.length,
+            admins,
+            bookings: bookingIds.length,
+            payments,
+            payouts,
+            refunds,
+            identities,
+            reports,
+            referrals,
+            qrisSubmissions,
+            merchantBusinesses,
+            customerProfiles,
+            talentMedia,
+            payoutAllocations,
+          },
           destructiveActionEnabled: false,
-          note: 'Audit hanya membaca hitungan tabel. Penghapusan permanen belum tersedia dan tidak ada data yang diubah.',
+          note: 'Jumlah relasi dihitung dari ID akun Customer/Talent yang akan menjadi target. Audit ini hanya membaca data dan tidak menghapus apa pun.',
         });
       } catch (_error) {
         return json({ error: 'Audit massal tidak lengkap. Tidak ada data yang diubah.' }, 500);

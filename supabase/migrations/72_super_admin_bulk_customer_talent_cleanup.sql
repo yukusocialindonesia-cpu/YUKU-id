@@ -215,7 +215,7 @@ begin
   for v_table in
     select table_oid, max(depth) as max_depth
     from pg_temp._yuku_bulk_purge_rows
-    where table_oid <> 'public.users'::regclass::oid
+    where table_oid not in ('public.users'::regclass::oid, 'auth.users'::regclass::oid)
     group by table_oid
     order by max(depth) desc, table_oid
   loop

@@ -69,9 +69,10 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </header>
       )}
 
-      <main className="flex-1">{children}</main>
-
-      {currentPath !== '/' && <SafetyPledgeBanner />}
+      <main className="flex-1">
+        {children}
+        {currentPath !== '/' && <SafetyPledgeBanner />}
+      </main>
 
       <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
 

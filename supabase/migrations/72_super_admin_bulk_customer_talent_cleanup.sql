@@ -10,6 +10,8 @@ as $function$
 declare
   v_ids uuid[];
   v_objects jsonb;
+  v_pending_ids uuid[];
+  v_pending_log_id uuid;
 begin
   if coalesce(auth.jwt()->>'role','') <> 'service_role' then
     raise exception 'Akses ditolak.';
@@ -29,8 +31,19 @@ begin
   where o.owner_id = any(array(select ids.id::text from unnest(v_ids) as ids(id)))
     and o.bucket_id in ('avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs');
 
+  select l.id,
+         array(select jsonb_array_elements_text(l.old_data->'account_ids')::uuid)
+    into v_pending_log_id, v_pending_ids
+  from public.admin_audit_logs l
+  where l.action_type = 'bulk_customer_talent_database_purged'
+    and coalesce((l.new_data->>'auth_cleanup_complete')::boolean, false) = false
+  order by l.created_at desc
+  limit 1;
+
   return jsonb_build_object(
     'user_ids', to_jsonb(v_ids),
+    'pending_auth_user_ids', to_jsonb(coalesce(v_pending_ids, array[]::uuid[])),
+    'pending_log_id', v_pending_log_id,
     'user_count', cardinality(v_ids),
     'storage_objects', v_objects,
     'storage_object_count', jsonb_array_length(v_objects)
@@ -56,6 +69,7 @@ declare
   v_total_deleted integer := 0;
   v_table_deleted integer;
   v_target_count integer;
+  v_log_id uuid;
 begin
   if coalesce(auth.jwt()->>'role','') <> 'service_role' then
     raise exception 'Akses ditolak.';
@@ -73,6 +87,14 @@ begin
   perform 1
   from public.users u
   where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+  for update;
+
+  perform 1
+  from auth.users a
+  where a.id in (
+    select u.id from public.users u
+    where u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+  )
   for update;
 
   select coalesce(array_agg(u.id order by u.id), array[]::uuid[])
@@ -100,6 +122,7 @@ begin
   update public.affiliate_settings set updated_by = null where updated_by = any(v_current_ids);
   update public.bank_transfer_settings set updated_by = null where updated_by = any(v_current_ids);
   update public.qris_payment_settings set updated_by = null where updated_by = any(v_current_ids);
+  update public.site_branding set updated_by = null where updated_by = any(v_current_ids);
 
   drop table if exists pg_temp._yuku_bulk_purge_rows;
   create temporary table _yuku_bulk_purge_rows (
@@ -113,6 +136,11 @@ begin
   select 'public.users'::regclass::oid, u.ctid, 0
   from public.users u
   where u.id = any(v_current_ids);
+
+  insert into pg_temp._yuku_bulk_purge_rows(table_oid, row_ctid, depth)
+  select 'auth.users'::regclass::oid, a.ctid, 0
+  from auth.users a
+  where a.id = any(v_current_ids);
 
   -- Build the complete dependent-row closure from actual single-column FK metadata.
   -- Global configuration/content and admin audit history are deliberately excluded.
@@ -139,7 +167,7 @@ begin
         and array_length(c.conkey, 1) = 1
         and array_length(c.confkey, 1) = 1
         and child_ns.nspname = 'public'
-        and parent_ns.nspname = 'public'
+        and (parent_ns.nspname = 'public' or (parent_ns.nspname = 'auth' and parent.relname = 'users'))
         and child.relkind in ('r','p')
         and parent.relkind in ('r','p')
         and child.relname not in (
@@ -149,7 +177,8 @@ begin
           'bank_transfer_settings',
           'qris_payment_settings',
           'hero_slides',
-          'promotions'
+          'promotions',
+          'site_branding'
         )
     loop
       execute format(
@@ -208,15 +237,16 @@ begin
     admin_user_id, action_type, target_table, target_id, old_data, new_data, created_at
   ) values (
     p_actor_id,
-    'bulk_customer_talent_test_accounts_deleted',
+    'bulk_customer_talent_database_purged',
     'public.users',
     'bulk_customer_talent_cleanup',
     jsonb_build_object('account_count', v_target_count, 'account_ids', to_jsonb(v_current_ids)),
-    jsonb_build_object('deleted_accounts', v_deleted, 'deleted_dependent_rows', v_total_deleted),
+    jsonb_build_object('deleted_accounts', v_deleted, 'deleted_dependent_rows', v_total_deleted, 'auth_cleanup_complete', false),
     now()
-  );
+  ) returning id into v_log_id;
 
   return jsonb_build_object(
+    'cleanup_log_id', v_log_id,
     'success', true,
     'deleted_accounts', v_deleted,
     'deleted_dependent_rows', v_total_deleted,

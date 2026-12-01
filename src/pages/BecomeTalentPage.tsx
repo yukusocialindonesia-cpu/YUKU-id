@@ -45,6 +45,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const { user: currentSessionUser } = useAuth();
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [talentStep, setTalentStep] = useState<2 | 3>(2);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
     talentId: string;
@@ -292,6 +293,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     }
     if (ageCalc < 18) {
       setSubmitError('Pendaftaran ditolak: Usia minimal Talent adalah 18 tahun.');
+      return;
+    }
+
+    // Tahap profil disimpan sebagai draf di formulir. Lanjutkan ke verifikasi identitas
+    // setelah data profil lengkap, tanpa mengirim data setengah jadi ke backend.
+    if (currentSessionUser && talentStep === 2) {
+      setTalentStep(3);
+      setSubmitError(null);
       return;
     }
 
@@ -723,6 +732,23 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 </p>
               </div>
 
+              {currentSessionUser && (
+                <div className="mb-5 rounded-xl border border-violet-100 bg-violet-50/70 p-3.5">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-[#53169D]">
+                    <span>PROSES PENDAFTARAN TALENT</span>
+                    <span>Tahap {talentStep === 2 ? '2 dari 3' : '3 dari 3'}</span>
+                  </div>
+                  <div className="mb-3 flex gap-1.5" aria-label="Progres pendaftaran">
+                    <span className="h-1.5 flex-1 rounded-full bg-[#6C1DC9]" />
+                    <span className="h-1.5 flex-1 rounded-full bg-[#6C1DC9]" />
+                    <span className={`h-1.5 flex-1 rounded-full ${talentStep === 3 ? 'bg-[#6C1DC9]' : 'bg-violet-200'}`} />
+                  </div>
+                  <p className="text-xs font-semibold text-slate-800">{talentStep === 2 ? 'Lengkapi profil Talent' : 'Verifikasi identitas'}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{talentStep === 2 ? 'Isi informasi profil dan aktivitas yang ingin kamu tawarkan. Setelah itu, lanjutkan ke verifikasi identitas.' : 'Siapkan NIK, foto e-KTP, dan selfie wajah. Data ini hanya digunakan untuk pemeriksaan Admin YUKU.'}</p>
+                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6C1DC9] underline">Kembali ke profil</button>}
+                </div>
+              )}
+
               {submitError && (
                 <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
@@ -824,7 +850,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       </div>
                     )}
 
-                    {currentSessionUser && (
+                    {currentSessionUser && talentStep === 2 && (
                       <div>
                         <label className="block font-bold text-slate-700 mb-1">
                           Kota Domisili Utama *
@@ -853,6 +879,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
                   {currentSessionUser && (
                     <>
+                  {talentStep === 2 && <>
                   {/* Gender, Tanggal Lahir (KTP 18+), Hourly Rate */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -898,8 +925,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   </div>
 
+                  </>}
+
                   {/* NIK e-KTP, foto KTP, dan selfie biasa */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
+                  {talentStep === 3 && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor Induk Kependudukan (NIK e-KTP)
@@ -948,6 +977,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   </div>
 
+                  {talentStep === 2 && <>
                   {/* Headline & Foto Profil */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -1066,9 +1096,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       Isi jika Anda diundang bergabung oleh sesama Talent YUKU (hanya berlaku 1 kali & permanen).
                     </p>
                   </div>
+                  </>}
 
-                  {/* Mandatory Checkboxes */}
-                  <div className="space-y-2 pt-2 border-t border-slate-100">
+                  {talentStep === 2 && <div className="space-y-2 pt-2 border-t border-slate-100">
                     <label className="flex items-start gap-2 text-slate-700 cursor-pointer">
                       <input
                         type="checkbox"
@@ -1096,7 +1126,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         seluruh Syarat & Ketentuan serta kebijakan anti-layanan seksual.
                       </span>
                     </label>
-                  </div>
+                  </div>}
 
                     </>
                   )}
@@ -1114,7 +1144,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>{currentSessionUser ? 'Kirim Pendaftaran Talent' : 'Buat Akun & Lanjutkan'}</span>
+                        <span>{currentSessionUser ? (talentStep === 2 ? 'Lanjut ke Verifikasi Identitas' : 'Kirim Pendaftaran Talent') : 'Buat Akun & Lanjutkan'}</span>
                       </>
                     )}
                   </button>
@@ -1132,7 +1162,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                     {successInfo.emailNeedsConfirmation ? (
                       <>
-                        Akun Anda (<code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-purple-900">{successInfo.email}</code>) telah dibuat, namun data profil dan dokumen KTP Anda <strong>belum tersimpan</strong> karena email belum dikonfirmasi.
+                        Akun Anda (<code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-purple-900">{successInfo.email}</code>) sudah dibuat. Tahap profil dan dokumen Talent <strong>belum dikirim</strong>; lanjutkan setelah email dikonfirmasi dan Anda masuk kembali.
                       </>
                     ) : (
                       <>

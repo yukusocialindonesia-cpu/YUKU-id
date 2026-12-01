@@ -26,7 +26,7 @@ export const ForgotPasswordPage: React.FC<ForgotPasswordPageProps> = ({ onNaviga
       // Send native password recovery to the deployed web route; browser builds
       // continue to use their current origin.
       const resetBaseUrl = Capacitor.isNativePlatform()
-        ? (import.meta.env.VITE_PUBLIC_APP_URL || 'https://yuku-friends.yukusocial-indonesia.workers.dev')
+        ? (import.meta.env.VITE_PUBLIC_APP_URL || 'https://yukupriends.my.id')
         : window.location.origin;
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: new URL('/reset-sandi', resetBaseUrl).toString(),

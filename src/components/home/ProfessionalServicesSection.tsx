@@ -35,9 +35,17 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     let active = true;
+    let requested = false;
+    let observer: IntersectionObserver | null = null;
+
     const load = async () => {
+      if (requested) return;
+      requested = true;
+
       const { data, error } = await supabase
         .from('professional_service_categories')
         .select('id, title, description, icon_name, professional_service_subcategories(id, title, description, verification_level, delivery_modes)')
@@ -56,12 +64,30 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       setLoaded(true);
     };
 
-    void load();
-    return () => { active = false; };
+    const target = sectionRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      void load();
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            void load();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: '350px 0px' }
+      );
+      observer.observe(target);
+    }
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+    };
   }, []);
 
   return (
-    <section className="bg-transparent py-3 sm:py-8">
+    <section ref={sectionRef} className="bg-transparent py-3 sm:py-8">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>

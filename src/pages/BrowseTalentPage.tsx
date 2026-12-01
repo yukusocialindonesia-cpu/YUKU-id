@@ -580,7 +580,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
           <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
-          <div className="grid grid-cols-3 gap-1 px-0.5 min-[381px]:grid-cols-4 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-1 px-0.5 min-[361px]:grid-cols-3 min-[431px]:grid-cols-4 sm:grid-cols-5 sm:gap-1.5 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}

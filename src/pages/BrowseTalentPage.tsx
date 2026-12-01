@@ -180,10 +180,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     nextTalentOffsetRef.current = 0;
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
-      const [talentsResult, categoriesResult, citiesResult, nearbyTalentsResult] = await Promise.allSettled([
+      const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
-        fetchMarketplaceCities(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
           : Promise.resolve([] as TalentProfile[]),
@@ -203,11 +202,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       setTalents([...mergedTalents.values()]);
       nextTalentOffsetRef.current = talentsResult.value.length;
       setHasMoreTalents(talentsResult.value.length === TALENT_BATCH_SIZE);
-      if (citiesResult.status === 'fulfilled') {
-        setAllTalentCities(citiesResult.value);
-      } else {
-        console.warn('Daftar kota Talent tidak dapat dimuat:', citiesResult.reason);
-      }
       if (categoriesResult.status === 'fulfilled') {
         setCategories(categoriesResult.value);
       } else {
@@ -265,6 +259,21 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       }
     }
   };
+
+  // Daftar kota dimuat sekali, tidak bergantung pada batch Talent yang sedang terlihat.
+  useEffect(() => {
+    let isMounted = true;
+    fetchMarketplaceCities()
+      .then((cities) => {
+        if (isMounted) setAllTalentCities(cities);
+      })
+      .catch((error) => {
+        console.warn('Daftar kota Talent tidak dapat dimuat:', error);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Promosi dimuat terpisah agar gangguan tabel promosi tidak menghambat katalog Talent.
   useEffect(() => {

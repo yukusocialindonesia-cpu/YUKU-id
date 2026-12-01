@@ -1246,21 +1246,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <button
                 onClick={loadAdminData}
                 disabled={isLoading}
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5 text-[10px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
                 <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                 Segarkan Data
               </button>
               <button
                 onClick={() => onNavigate('/talent')}
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
                 Lihat Katalog <ChevronRight className="h-4 w-4" />
               </button>
               {canAccess('talent') && (
                 <button
                   onClick={() => onNavigate('/admin/jasa-profesional')}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
                 >
                   Review Jasa Profesional <ChevronRight className="h-4 w-4" />
                 </button>

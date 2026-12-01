@@ -70,33 +70,33 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Role Segmented */}
-        <div className="grid grid-cols-2 p-1.5 bg-slate-100/90 border border-white rounded-2xl shadow-inner shadow-purple-950/[0.04] text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => setRole('customer')}
-            className={`min-h-11 py-2 rounded-lg transition-all cursor-pointer ${
-              role === 'customer'
-                ? 'bg-white text-[#53169D] shadow-md ring-1 ring-[#DDCCFF]'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Sebagai Member
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setRole('talent');
-              onNavigate('/daftar-talent');
-            }}
-            className={`py-2 rounded-lg transition-all cursor-pointer ${
-              role === 'talent'
-                ? 'bg-white text-[#53169D] shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Sebagai Talent
-          </button>
+        {/* Pilih jenis akun dengan penjelasan alur yang jelas */}
+        <div className="space-y-2">
+          <p className="text-xs font-bold text-slate-800">Pilih cara bergabung</p>
+          <div className="grid grid-cols-1 gap-3">
+            <button
+              type="button"
+              onClick={() => setRole('customer')}
+              className={`rounded-2xl border p-4 text-left transition-all ${
+                role === 'customer'
+                  ? 'border-[#8B5CF6] bg-violet-50 ring-2 ring-[#8B5CF6]/15'
+                  : 'border-slate-200 bg-white hover:border-violet-200'
+              }`}
+            >
+              <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Member</span>
+              <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Buat akun untuk mencari Talent, menjelajahi aktivitas, dan melakukan pemesanan.</span>
+              <span className="mt-2 block text-[11px] font-bold text-[#6C1DC9]">Pendaftaran akun sederhana · sekitar 1 menit</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/daftar-talent')}
+              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#8B5CF6] hover:bg-violet-50"
+            >
+              <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Talent</span>
+              <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia teman aktivitas. Kamu perlu membuat akun, melengkapi profil, lalu verifikasi identitas.</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6C1DC9]">Lanjut ke pendaftaran Talent <ArrowRight className="h-3.5 w-3.5" /></span>
+            </button>
+          </div>
         </div>
 
         {errorMsg && (

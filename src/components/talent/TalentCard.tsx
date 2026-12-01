@@ -31,6 +31,25 @@ function pickGradient(seed: string): string {
   return GRADIENTS[hash % GRADIENTS.length];
 }
 
+function serviceModeLabel(serviceMode: TalentProfile['serviceMode'], priceMode: 'online' | 'offline' | 'all'): string | null {
+  if (priceMode === 'online') return 'Online';
+  if (priceMode === 'offline') return 'Offline (IRL)';
+
+  switch (serviceMode) {
+    case 'Offline & Online':
+      return 'Online & Offline (IRL)';
+    case 'Online Only':
+    case 'Hanya Online':
+      return 'Online';
+    case 'Offline Only':
+    case 'Hanya Offline':
+    case 'Offline':
+      return 'Offline (IRL)';
+    default:
+      return null;
+  }
+}
+
 function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'Y';
@@ -97,21 +116,9 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               BARU
             </span>
           )}
-          {talent.serviceMode && (
+          {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className="absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/35 bg-[#260D3D]/70 px-2 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
-              <span className="truncate">
-                {priceMode === 'online'
-                  ? 'Online'
-                  : priceMode === 'offline'
-                    ? 'Offline (IRL)'
-                    : talent.serviceMode === 'Offline & Online'
-                      ? 'Online & Offline'
-                      : talent.serviceMode === 'Hanya Online'
-                        ? 'Online'
-                        : talent.serviceMode === 'Hanya Offline'
-                          ? 'Offline'
-                          : talent.serviceMode}
-              </span>
+              <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
             </span>
           )}
           <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
@@ -211,9 +218,9 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.city && <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0" />{talent.city}</span>}
             {talent.distanceKm != null && <span className="text-[11px] font-semibold text-emerald-200">± {talent.distanceKm.toFixed(1)} km dari Anda</span>}
           </span>
-          {talent.serviceMode && (
+          {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {priceMode === 'online' ? 'Online' : priceMode === 'offline' ? 'Offline' : talent.serviceMode}
+              {serviceModeLabel(talent.serviceMode, priceMode)}
             </span>
           )}
         </div>

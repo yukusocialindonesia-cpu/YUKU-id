@@ -1260,7 +1260,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               {canAccess('talent') && (
                 <button
                   onClick={() => onNavigate('/admin/jasa-profesional')}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-white px-1 py-1 text-[8px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
                 >
                   Review Jasa <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
                 </button>

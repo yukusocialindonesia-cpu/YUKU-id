@@ -579,7 +579,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#F7F3FC] p-1">
             {[
               { id: 'all', label: 'Semua' },
-              { id: 'offline', label: 'Offline' },
+              { id: 'offline', label: 'Offline (IRL)' },
               { id: 'online', label: 'Online' },
             ].map((mode) => (
               <button

@@ -91,7 +91,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
       return;
     }
     if (!form.is_online_available && !form.is_offline_available) {
-      setError('Pilih minimal satu mode layanan: Online atau Offline.');
+      setError('Pilih minimal satu mode layanan: Online atau Offline (IRL).');
       return;
     }
     if (examples.length > 8) {
@@ -187,10 +187,10 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
             <legend className="text-xs font-semibold text-slate-700">Mode layanan yang tersedia</legend>
             <div className="flex flex-wrap gap-4 text-xs text-slate-700">
               <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_online_available} onChange={(e) => setForm({ ...form, is_online_available: e.target.checked })} /> Online</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_offline_available} onChange={(e) => setForm({ ...form, is_offline_available: e.target.checked })} /> Offline</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={form.is_offline_available} onChange={(e) => setForm({ ...form, is_offline_available: e.target.checked })} /> Offline (IRL)</label>
             </div>
             {!form.is_online_available && !form.is_offline_available && <p role="alert" className="text-[11px] text-rose-600">Pilih minimal satu mode layanan.</p>}
-            <p className="text-[11px] text-slate-500">Pilih Online, Offline, atau keduanya. Talent dan Member hanya akan melihat mode yang tersedia.</p>
+            <p className="text-[11px] text-slate-500">Pilih Online, Offline (IRL), atau keduanya. Talent dan Member hanya akan melihat mode yang tersedia.</p>
           </fieldset>
           <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6C1DC9] px-4 text-xs font-bold text-white disabled:opacity-50">
@@ -216,7 +216,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${category.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>{category.is_active ? 'Aktif' : 'Nonaktif'}</span>
               </div>
               <p className="mt-1 text-xs text-slate-600">{category.description}</p>
-              <p className="mt-1 text-[10px] text-slate-400">ID: {category.id} · {category.is_online_available && category.is_offline_available ? 'Online & Offline' : category.is_online_available ? 'Online' : category.is_offline_available ? 'Offline' : 'Tidak tersedia'}</p>
+              <p className="mt-1 text-[10px] text-slate-400">ID: {category.id} · {category.is_online_available && category.is_offline_available ? 'Online & Offline (IRL)' : category.is_online_available ? 'Online' : category.is_offline_available ? 'Offline (IRL)' : 'Tidak tersedia'}</p>
             </div>
             <div className="flex shrink-0 gap-2">
               <button type="button" onClick={() => editCategory(category)} className="min-h-9 rounded-lg border border-purple-200 px-3 text-xs font-bold text-purple-800">Edit</button>

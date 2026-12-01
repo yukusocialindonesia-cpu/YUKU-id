@@ -150,6 +150,37 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
  * Fetch public talent profiles from Supabase talent_profiles table via SELECT.
  * Explicitly checks errors on both talent_profiles and talent_services queries to prevent masking failures.
  */
+/** Fetch every approved Talent city independently of the currently loaded catalogue batch. */
+export async function fetchMarketplaceCities(): Promise<string[]> {
+  const pageSize = 1000;
+  const cities = new Set<string>();
+  let offset = 0;
+
+  while (true) {
+    const { data, error } = await supabase
+      .from('talent_profiles')
+      .select('city')
+      .eq('is_approved', true)
+      .not('city', 'is', null)
+      .order('city', { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      throw new Error(`Gagal memuat daftar kota Talent: ${error.message} (${error.code || 'UNKNOWN'})`);
+    }
+
+    (data || []).forEach((row) => {
+      const city = typeof row.city === 'string' ? row.city.trim() : '';
+      if (city) cities.add(city);
+    });
+
+    if (!data || data.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return [...cities].sort((a, b) => a.localeCompare(b, 'id'));
+}
+
 export interface MarketplaceTalentFilters {
   activity?: string;
   city?: string;

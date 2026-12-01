@@ -11,7 +11,7 @@ export const ValuePropsSection: React.FC = () => {
     {
       icon: <Eye className="w-6 h-6 text-fuchsia-600" />,
       title: 'Hanya di Ruang Publik',
-      desc: 'Pertemuan tatap muka wajib di tempat umum (kafe, mall, bioskop, dsb) untuk menjamin rasa aman kedua pihak.',
+      desc: 'Aktivitas Offline (IRL) wajib dilakukan di tempat umum seperti kafe, mal, atau bioskop demi keamanan kedua pihak.',
     },
     {
       icon: <Wallet className="w-6 h-6 text-amber-600" />,
@@ -30,8 +30,8 @@ export const ValuePropsSection: React.FC = () => {
     },
     {
       icon: <CheckCircle2 className="w-6 h-6 text-emerald-600" />,
-      title: 'Pilihan Fleksibel Offline & Online',
-      desc: 'Dapat memilih teman jalan santai di kotamu atau teman mengobrol online dari kenyamanan rumahmu.',
+      title: 'Pilihan Fleksibel Offline (IRL) & Online',
+      desc: 'Pilih teman untuk aktivitas langsung di kotamu (IRL) atau teman mengobrol secara online dari mana saja.',
     },
   ];
 

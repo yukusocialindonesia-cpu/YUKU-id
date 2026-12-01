@@ -23,7 +23,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
-  const icon = 'w-6 h-6';
+  const icon = 'block h-6 w-6 shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -51,16 +51,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const items: NavEntry[] = [
-    { label: 'Beranda', route: '/', icon: <Home className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/') },
-    { label: 'Jelajah', route: '/talent', icon: <Search className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/talent') },
-    { label: 'Komunitas', route: '/komunitas', icon: <Users className={icon} strokeWidth={2.1} />, onPress: () => onNavigate('/komunitas') },
+    { label: 'Beranda', route: '/', icon: <Home className={icon} strokeWidth={2} />, onPress: () => onNavigate('/') },
+    { label: 'Jelajah', route: '/talent', icon: <Search className={icon} strokeWidth={2} />, onPress: () => onNavigate('/talent') },
+    { label: 'Komunitas', route: '/komunitas', icon: <Users className={icon} strokeWidth={2} />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
       route: null,
-      icon: <MoreHorizontal className={icon} strokeWidth={2.1} />,
+      icon: <MoreHorizontal className={icon} strokeWidth={2} />,
       onPress: () => setIsMenuOpen(true),
     },
-    { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2.1} />, onPress: openProfile },
+    { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2} />, onPress: openProfile },
   ];
 
   const navShell =

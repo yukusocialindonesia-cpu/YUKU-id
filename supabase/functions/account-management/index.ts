@@ -123,6 +123,12 @@ Deno.serve(async (req: Request) => {
         }
 
         const targetIds = plan.user_ids as string[];
+        const expectedIds = Array.isArray(body?.expectedUserIds) ? body.expectedUserIds as string[] : [];
+        const normalizedExpected = [...expectedIds].sort();
+        const normalizedCurrent = [...targetIds].sort();
+        if (JSON.stringify(normalizedExpected) !== JSON.stringify(normalizedCurrent)) {
+          return json({ error: 'Daftar akun berubah sejak audit. Jalankan audit ulang sebelum menghapus.' }, 409);
+        }
         if (targetIds.length === 0) {
           return json({ success: true, deleted_accounts: 0, message: 'Tidak ada akun Member/Talent yang tersisa.' });
         }
@@ -297,6 +303,8 @@ Deno.serve(async (req: Request) => {
             fullyPaidEarnings,
             financialBlockers,
             storageFiles: Number(cleanupPlan.storage_object_count || 0),
+            targetIds,
+            pendingAuthCount: Array.isArray(cleanupPlan.pending_auth_user_ids) ? cleanupPlan.pending_auth_user_ids.length : 0,
           },
           destructiveActionEnabled: false,
           note: 'Audit ini hanya membaca data. Data keuangan yang sudah dibayar, disetujui, atau masih memiliki saldo/payout akan menjadi penghalang sebelum penghapusan permanen.',

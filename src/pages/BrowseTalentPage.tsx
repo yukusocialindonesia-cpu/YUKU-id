@@ -4,7 +4,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentsFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -180,7 +180,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     try {
       const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
-        fetchTalentsFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
+        fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
           ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm)
@@ -192,15 +192,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         throw talentsResult.reason;
       }
 
-      const mergedTalents = new Map(talentsResult.value.map((talent) => [talent.id, talent]));
+      const mergedTalents = new Map(talentsResult.value.talents.map((talent) => [talent.id, talent]));
       if (nearbyTalentsResult.status === 'fulfilled') {
         nearbyTalentsResult.value.forEach((talent) => mergedTalents.set(talent.id, talent));
       } else {
         console.warn('Talent terdekat berdasarkan GPS tidak dapat dimuat ulang:', nearbyTalentsResult.reason);
       }
       setTalents([...mergedTalents.values()]);
-      nextTalentOffsetRef.current = talentsResult.value.length > 0 ? TALENT_BATCH_SIZE : 0;
-      setHasMoreTalents(talentsResult.value.length > 0);
+      nextTalentOffsetRef.current = talentsResult.value.nextOffset;
+      setHasMoreTalents(talentsResult.value.hasMore);
       if (categoriesResult.status === 'fulfilled') {
         setCategories(categoriesResult.value);
       } else {
@@ -235,7 +235,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     const requestedSearch = searchQuery;
     try {
       const offset = nextTalentOffsetRef.current;
-      const nextBatch = await fetchTalentsFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
+      const nextPage = await fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, offset, requestedSearch, getMarketplaceFilters());
+      const nextBatch = nextPage.talents;
       // Ignore a page response if the user has since started a new search.
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       if (nextBatch.length > 0) {
@@ -244,10 +245,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           return [...current, ...nextBatch.filter((talent) => !existingIds.has(talent.id))];
         });
       }
-      // Supabase paginates profile rows before service compatibility filtering.
-      // Advance by the raw page size to prevent overlapping pages; stop after an empty page.
-      nextTalentOffsetRef.current = offset + TALENT_BATCH_SIZE;
-      setHasMoreTalents(nextBatch.length > 0);
+      // Use raw profile-row pagination metadata, not the filtered card count.
+      nextTalentOffsetRef.current = nextPage.nextOffset;
+      setHasMoreTalents(nextPage.hasMore);
     } catch (error: any) {
       if (requestId !== searchRequestRef.current || requestedSearch !== activeSearchQueryRef.current) return;
       console.warn('Batch Talent berikutnya gagal dimuat:', error);

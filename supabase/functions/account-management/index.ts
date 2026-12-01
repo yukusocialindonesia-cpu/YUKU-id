@@ -81,6 +81,33 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if (body?.action === 'bulk_preflight') {
+      try {
+        const [customers, talents, admins, bookings, payments, payouts, refunds, identities, reports, referrals, qrisSubmissions, merchantBusinesses] = await Promise.all([
+          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).eq('role', 'customer')),
+          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).eq('role', 'talent')),
+          countRows(serviceClient.from('users').select('id', { count: 'exact', head: true }).in('role', ['admin', 'super_admin'])),
+          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or('customer_id.not.is.null,talent_id.not.is.null')),
+          countRows(serviceClient.from('payments').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true })),
+          countRows(serviceClient.from('merchant_businesses').select('id', { count: 'exact', head: true })),
+        ]);
+        return json({
+          success: true,
+          summary: { customers, talents, admins, bookings, payments, payouts, refunds, identities, reports, referrals, qrisSubmissions, merchantBusinesses },
+          destructiveActionEnabled: false,
+          note: 'Audit hanya membaca hitungan tabel. Penghapusan permanen belum tersedia dan tidak ada data yang diubah.',
+        });
+      } catch (_error) {
+        return json({ error: 'Audit massal tidak lengkap. Tidak ada data yang diubah.' }, 500);
+      }
+    }
+
     if (body?.action === 'preflight') {
       const targetUserId = typeof body.userId === 'string' ? body.userId : '';
       if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(targetUserId)) return json({ error: 'ID akun tidak valid.' }, 400);

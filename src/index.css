@@ -1212,7 +1212,7 @@ html {
     padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)) !important;
     scroll-padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
   }
-  .native-app .yuku-app-home > .yuku-home-section:nth-of-type(2) {
+  .native-app .yuku-app-home > .yuku-home-mode {
     scroll-margin-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
   }
 }

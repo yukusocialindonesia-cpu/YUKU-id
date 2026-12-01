@@ -46,14 +46,14 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               key={id}
               type="button"
               onClick={() => onSelectMode(id)}
-              className="group flex min-h-[104px] min-w-0 flex-col items-start rounded-[18px] border border-[#E9DDF8] bg-white p-3 text-left shadow-[0_4px_14px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B99AE8] hover:shadow-[0_9px_22px_rgba(79,22,157,0.10)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[142px] sm:rounded-[22px] sm:p-5"
+              className="group flex min-h-[88px] min-w-0 flex-col items-start rounded-[16px] border border-[#E9DDF8] bg-white p-2.5 text-left shadow-[0_4px_14px_rgba(79,22,157,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B99AE8] hover:shadow-[0_9px_22px_rgba(79,22,157,0.10)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[142px] sm:rounded-[22px] sm:p-5"
             >
-              <span className="mb-2.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#F1E7FF] to-[#E4D2FF] text-[#651BC4] sm:mb-3 sm:h-10 sm:w-10 sm:rounded-[13px]">
+              <span className="mb-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#F1E7FF] to-[#E4D2FF] text-[#651BC4] sm:mb-3 sm:h-10 sm:w-10 sm:rounded-[13px]">
                 <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
               </span>
-              <span className="block text-[12px] font-extrabold leading-tight text-[#3D1768] sm:text-base">{title}</span>
+              <span className="block text-[11px] font-extrabold leading-tight text-[#3D1768] sm:text-base">{title}</span>
               <span className="mt-1 hidden text-xs leading-relaxed text-[#81758E] sm:block">{description}</span>
-              <span className="mt-auto inline-flex items-center gap-1 pt-2 text-[10px] font-bold text-[#6C1DC9] sm:pt-3 sm:text-xs">
+              <span className="mt-auto inline-flex items-center gap-1 pt-1.5 text-[9px] font-bold text-[#6C1DC9] sm:pt-3 sm:text-xs">
                 {action}
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1 sm:h-3.5 sm:w-3.5" />
               </span>

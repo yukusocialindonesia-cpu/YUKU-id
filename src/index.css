@@ -884,11 +884,13 @@ body {
 }
 
 
-/* Jelajah: keep the sticky filter wrapper visually transparent and seamless. */
+/* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
 .yuku-explore-filter-sticky {
-  background: transparent;
+  background: #F8F5FC !important;
+  background-color: #F8F5FC !important;
   border-bottom: 0;
   box-shadow: none;
+  isolation: isolate;
 }
 
 /* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */

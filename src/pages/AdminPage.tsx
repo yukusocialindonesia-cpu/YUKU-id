@@ -1253,14 +1253,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </button>
               <button
                 onClick={() => onNavigate('/talent')}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-3 py-2.5 text-[11px] font-bold text-purple-900 transition hover:bg-purple-50"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50"
               >
                 Lihat Katalog <ChevronRight className="h-4 w-4" />
               </button>
               {canAccess('talent') && (
                 <button
                   onClick={() => onNavigate('/admin/jasa-profesional')}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-3 py-2.5 text-[11px] font-bold text-purple-900 transition hover:bg-purple-50"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50"
                 >
                   Review Jasa Profesional <ChevronRight className="h-4 w-4" />
                 </button>
@@ -1277,24 +1277,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 type="button"
                 aria-expanded={isSuperAdminMenuExpanded}
                 onClick={() => setIsSuperAdminMenuExpanded((expanded) => !expanded)}
-                className="mb-2 flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-white px-4 py-3 text-left shadow-sm transition hover:bg-violet-50"
+                className="mb-1 flex min-h-10 w-full items-center justify-between gap-2 rounded-xl border border-violet-200 bg-white px-3 py-2 text-left shadow-sm transition hover:bg-violet-50"
               >
                 <span className="min-w-0">
                   <span className="block text-xs font-extrabold text-slate-900">Menu Superadmin</span>
-                  <span className="mt-0.5 block text-[10px] text-slate-500">Akses pengelolaan dan pengaturan platform</span>
+                  <span className="mt-0.5 hidden text-[10px] text-slate-500 sm:block">Akses pengelolaan dan pengaturan platform</span>
                 </span>
-                <span className="shrink-0 rounded-lg bg-purple-700 px-3 py-2 text-[10px] font-bold text-white">
+                <span className="shrink-0 rounded-lg bg-purple-700 px-2.5 py-1.5 text-[9px] font-bold text-white">
                   {isSuperAdminMenuExpanded ? 'Tutup Menu' : 'Lihat Semua Menu'}
                 </span>
               </button>
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
-        <div className="grid grid-cols-3 items-stretch gap-0.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3 rounded-[22px] border border-white/90 bg-white/70 p-2 shadow-[0_18px_42px_-24px_rgba(76,29,149,0.24)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:grid-cols-5 sm:gap-3 sm:p-4">
-          <div className="col-span-full px-1 pt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Konten & Tampilan</div>
+        <div className="grid grid-cols-3 items-stretch gap-0.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3 rounded-xl sm:rounded-[22px] border border-white/90 bg-white/70 p-1.5 sm:p-2 shadow-[0_18px_42px_-24px_rgba(76,29,149,0.24)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:grid-cols-5 sm:gap-3 sm:p-4">
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('promos')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'promos' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1302,21 +1302,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Banner Jelajah ({promoPosters.filter((p) => p.is_active).length})</span>
           </button>
           )}
-          <div className="col-span-full px-1 pt-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Ringkasan</div>
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Ringkasan</div>
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('overview')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'overview' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'overview' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
           >
             <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'overview' ? 'text-white' : 'text-emerald-600'}`} />
             <span>Ringkasan</span>
           </button>
           )}
-          <div className="col-span-full px-1 pt-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Verifikasi & Talent</div>
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Verifikasi & Talent</div>
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'talents' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1328,7 +1328,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('media_moderation')}
-            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700')}
+            className={'min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700')}
           >
             <ImageIcon className={'w-3.5 h-3.5 ' + (activeTab === 'media_moderation' ? 'text-white' : 'text-purple-600')} />
             <span>Moderasi Galeri</span>
@@ -1337,7 +1337,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('customer_ktp')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'customer_ktp' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1347,11 +1347,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             </span>
           </button>
           )}
-          <div className="col-span-full px-1 pt-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Keuangan</div>
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Keuangan</div>
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('payouts')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'payouts' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1362,7 +1362,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('refunds')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'refunds' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1370,11 +1370,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Refund & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
           </button>
           )}
-          <div className="col-span-full px-1 pt-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Operasional & Keamanan</div>
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Operasional & Keamanan</div>
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'bookings' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1385,7 +1385,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('community_moderation')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'}`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Moderasi Komunitas</span>
@@ -1394,7 +1394,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('reports')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'reports' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1405,7 +1405,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('qris')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'qris' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1416,7 +1416,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
             <button
               onClick={() => setActiveTab('bank_transfer')}
-              className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+              className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
                 activeTab === 'bank_transfer' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
               }`}
             >
@@ -1424,11 +1424,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <span>Transfer Bank</span>
             </button>
           )}
-          <div className="col-span-full px-1 pt-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Pengaturan Platform</div>
+          <div className="col-span-full px-1 pt-0.5 text-[8px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Pengaturan Platform</div>
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('hero')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'hero' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1439,7 +1439,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'affiliate' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1450,7 +1450,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('admin_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'admin_management' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1461,7 +1461,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('account_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'account_management' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1473,7 +1473,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('/admin/merchant-partners')}
-            className="min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 sm:h-24 sm:w-24"
+            className="min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 sm:h-24 sm:w-24"
           >
             <Building className="h-4 w-4 text-amber-600" />
             <span className="text-[10px] font-semibold sm:text-[11px]">Review Merchant</span>
@@ -1482,7 +1482,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('activity_categories')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'activity_categories' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1493,7 +1493,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('branding')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-2xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
+            className={`min-h-[38px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-0.5 py-0.5 transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 text-center whitespace-normal leading-tight hover:bg-purple-50 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:h-24 sm:w-24 sm:gap-2.5 sm:[&>svg]:h-8 sm:[&>svg]:w-8 sm:[&>span]:text-[11px] ${
               activeTab === 'branding' ? 'border-purple-700 bg-gradient-to-br from-purple-700 to-violet-600 text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1584,8 +1584,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         {/* Overview: ringkasan hanya untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
-          <section className="space-y-3">
-            <div className="flex items-end justify-between gap-3 px-0.5">
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-end justify-between gap-2 px-0.5">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-purple-700">Business overview</p>
                 <h2 className="mt-0.5 text-base font-black tracking-tight text-slate-900 sm:text-lg">Ringkasan Platform</h2>
@@ -1593,38 +1593,38 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </div>
               <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold text-emerald-700">Data terkini</span>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-              <div className="min-w-0 rounded-[26px] border border-white/90 bg-white/85 p-3.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-amber-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-4 lg:grid-cols-4">
+              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-amber-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
+                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Talent menunggu review</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><Clock className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-amber-100 text-amber-700"><Clock className="h-4 w-4" /></span>
                 </div>
-                <div className="text-2xl font-black tracking-tight text-amber-700 tabular-nums sm:text-3xl">{talents.filter((t) => !t.is_approved).length}</div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Belum disetujui atau belum terverifikasi e-KTP.</p>
+                <div className="text-xl sm:text-2xl font-black tracking-tight text-amber-700 tabular-nums sm:text-3xl">{talents.filter((t) => !t.is_approved).length}</div>
+                <p className="mt-1 text-[10px] leading-snug text-slate-500">Belum disetujui atau belum terverifikasi e-KTP.</p>
               </div>
-              <div className="min-w-0 rounded-[26px] border border-white/90 bg-white/85 p-3.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-violet-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-violet-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
+                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Antrean pencairan</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><CreditCard className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-violet-100 text-violet-700"><CreditCard className="h-4 w-4" /></span>
                 </div>
-                <div className="text-2xl font-black tracking-tight text-violet-800 tabular-nums sm:text-3xl">{payouts.filter((p) => p.payout_status === 'requested').length}</div>
+                <div className="text-xl sm:text-2xl font-black tracking-tight text-violet-800 tabular-nums sm:text-3xl">{payouts.filter((p) => p.payout_status === 'requested').length}</div>
                 <p className="mt-1.5 break-words text-[10px] font-semibold leading-relaxed text-violet-700">Total {formatRupiah(talentPayoutsPending)}</p>
               </div>
-              <div className="min-w-0 rounded-[26px] border border-white/90 bg-white/85 p-3.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-emerald-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-emerald-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
+                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Pendapatan platform · 20%</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
                 </div>
-                <div className="break-words text-xl font-black tracking-tight text-emerald-800 tabular-nums sm:text-2xl">{formatRupiah(platformRevenueFee)}</div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Dari {completedBookings.length} order selesai.</p>
+                <div className="break-words text-base sm:text-xl font-black tracking-tight text-emerald-800 tabular-nums sm:text-2xl">{formatRupiah(platformRevenueFee)}</div>
+                <p className="mt-1 text-[10px] leading-snug text-slate-500">Dari {completedBookings.length} order selesai.</p>
               </div>
-              <div className="min-w-0 rounded-[26px] border border-white/90 bg-white/85 p-3.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-slate-200/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-slate-200/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
+                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Nilai transaksi · GMV</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-700"><DollarSign className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-slate-200 text-slate-700"><DollarSign className="h-4 w-4" /></span>
                 </div>
-                <div className="break-words text-xl font-black tracking-tight text-slate-900 tabular-nums sm:text-2xl">{formatRupiah(grossMarketplaceVolume)}</div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">Akumulasi transaksi di sistem escrow.</p>
+                <div className="break-words text-base sm:text-xl font-black tracking-tight text-slate-900 tabular-nums sm:text-2xl">{formatRupiah(grossMarketplaceVolume)}</div>
+                <p className="mt-1 text-[10px] leading-snug text-slate-500">Akumulasi transaksi di sistem escrow.</p>
               </div>
             </div>
           </section>

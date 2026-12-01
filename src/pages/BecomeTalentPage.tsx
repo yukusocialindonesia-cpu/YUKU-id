@@ -617,13 +617,13 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         {/* Header */}
         <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
           <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-2 block">
-            Peluang Karir & Penghasilan Fleksibel
+            Peluang Karier Fleksibel
           </span>
           <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
-            Daftar Menjadi Talent YUKU
+            Daftar Jadi Talent YUKU
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Dapatkan penghasilan dari aktivitas sosial positif yang kamu sukai. Jadwalkan waktu sesukamu dan bergabung dalam komunitas pendamping terpercaya di Indonesia.
+            Dapatkan penghasilan dari aktivitas yang kamu sukai. Atur jadwal sendiri dan bergabung bersama komunitas Talent YUKU.
           </p>
         </div>
 
@@ -635,7 +635,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </span>
             <div className="text-xl font-black text-[#6C1DC9]">Adil & Transparan</div>
             <p className="text-xs text-slate-600 mt-1">
-              Talent menikmati kompensasi langsung yang layak dari setiap sesi aktivitas sosial berbayar.
+              Dapatkan penghasilan dari setiap sesi aktivitas.
             </p>
           </div>
 
@@ -645,7 +645,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </span>
             <div className="text-xl font-black text-amber-600">Apresiasi Rekan</div>
             <p className="text-xs text-slate-600 mt-1">
-              Bonus apresiasi tambahan saat mengundang rekan berintegritas untuk bergabung sebagai Talent.
+              Raih bonus dengan mengajak rekan bergabung sebagai Talent.
             </p>
           </div>
 
@@ -657,7 +657,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               {formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}
             </div>
             <p className="text-xs text-slate-600 mt-1">
-              Cairkan penghasilanmu langsung ke bank lokal pilihanmu.
+              Tarik penghasilan ke rekening bank pilihanmu.
             </p>
           </div>
 
@@ -667,7 +667,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </span>
             <div className="text-2xl font-black text-fuchsia-700">18+ Tahun</div>
             <p className="text-xs text-slate-600 mt-1">
-              Wajib memiliki KTP resmi untuk verifikasi identitas legal.
+              Verifikasi menggunakan e-KTP.
             </p>
           </div>
         </div>
@@ -683,19 +683,19 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               <ul className="space-y-3 text-xs sm:text-sm text-slate-600">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Warga Negara Indonesia berusia minimal 18 tahun (memiliki e-KTP sah).</span>
+                  <span>WNI, minimal 18 tahun, dan memiliki e-KTP.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Memiliki etika komunikasi yang sopan, ramah, dan tepat waktu.</span>
+                  <span>Ramah, sopan, dan tepat waktu.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Bersedia hanya bertemu di tempat umum/publik yang aman.</span>
+                  <span>Bersedia bertemu di tempat umum yang aman.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Mematuhi larangan keras aktivitas seksual dan penipuan.</span>
+                  <span>Tidak melakukan aktivitas seksual atau penipuan.</span>
                 </li>
               </ul>
             </div>
@@ -709,10 +709,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 Kamu Selalu Memegang Kendali
               </h3>
               <p className="text-xs text-purple-200/80 leading-relaxed mb-3">
-                Sebagai Talent, kamu berhak menolak ajakan yang tidak sesuai kenyamananmu atau membatalkan sesi jika customer melanggar etika dan batasan ruang publik.
+                Kamu berhak menolak ajakan yang tidak nyaman atau membatalkan sesi jika aturan dilanggar.
               </p>
               <div className="text-[11px] text-purple-300 border-t border-purple-900/60 pt-2">
-                YUKU menyediakan tombol darurat dan tim dukungan respons cepat selama sesi berlangsung.
+                YUKU menyediakan tombol darurat dan dukungan selama sesi.
               </div>
             </div>
           </div>
@@ -725,10 +725,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  Ajukan Profil Talent Kamu
+                  Lengkapi Profil Talent
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Isi data dirimu di bawah ini untuk memulai proses kurasi dan verifikasi.
+                  Isi data untuk memulai proses pendaftaran.
                 </p>
               </div>
 
@@ -744,7 +744,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     <span className={`h-1.5 flex-1 rounded-full ${talentStep === 3 ? 'bg-[#6C1DC9]' : 'bg-violet-200'}`} />
                   </div>
                   <p className="text-xs font-semibold text-slate-800">{talentStep === 2 ? 'Lengkapi profil Talent' : 'Verifikasi identitas'}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{talentStep === 2 ? 'Isi informasi profil dan aktivitas yang ingin kamu tawarkan. Setelah itu, lanjutkan ke verifikasi identitas.' : 'Siapkan NIK, foto e-KTP, dan selfie wajah. Data ini hanya digunakan untuk pemeriksaan Admin YUKU.'}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{talentStep === 2 ? 'Lengkapi profil, lalu lanjutkan verifikasi identitas.' : 'Siapkan NIK, foto e-KTP, dan selfie untuk verifikasi Admin.'}</p>
                   {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6C1DC9] underline">Kembali ke profil</button>}
                 </div>
               )}

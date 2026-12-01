@@ -401,10 +401,20 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const displayTalents = useMemo(() => {
     const items = [...filteredTalents];
-    // Supabase has already sorted the complete filtered result set before pagination.
-    // GPS mode is the only client-side override because distances come from its RPC.
+    // When Customer GPS is active, place eligible nearby offline-capable Talent
+    // first in exact ascending RPC distance order. Non-nearby/online-only results
+    // remain available after nearby results when mode is set to "Semua".
     if (customerLocation && nearestTalentDistances && selectedMode !== 'online' && Object.keys(nearestTalentDistances).length > 0) {
-      return items;
+      items.sort((a, b) => {
+        const distanceA = nearestTalentDistances[a.id];
+        const distanceB = nearestTalentDistances[b.id];
+        const hasDistanceA = Number.isFinite(distanceA);
+        const hasDistanceB = Number.isFinite(distanceB);
+        if (hasDistanceA && hasDistanceB) return distanceA - distanceB;
+        if (hasDistanceA) return -1;
+        if (hasDistanceB) return 1;
+        return 0;
+      });
     }
     return items;
   }, [filteredTalents, customerLocation, nearestTalentDistances, selectedMode]);

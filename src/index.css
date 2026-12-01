@@ -651,10 +651,10 @@ body {
   /* Keep the panel flush to the screen while lifting tab icons and labels
      above Android's bottom system-navigation area, even when WebView reports zero inset. */
   padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  border: 1px solid #E9DFFF !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(49, 20, 86, .14) !important;
+  background: #6C1DC9 !important;
+  border: 1px solid #6C1DC9 !important;
+  border-radius: 18px 18px 0 0 !important;
+  box-shadow: 0 8px 24px rgba(49, 20, 86, .22) !important;
   backdrop-filter: blur(12px) !important;
 }
 .native-app .yuku-app-bottom-nav button {
@@ -663,8 +663,8 @@ body {
   touch-action: manipulation;
 }
 .native-app .yuku-app-bottom-nav button[aria-current="page"] {
-  color: #661EC8 !important;
-  background: #F1E9FC !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, .18) !important;
 }
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,

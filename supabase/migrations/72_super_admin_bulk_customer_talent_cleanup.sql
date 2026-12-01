@@ -65,6 +65,7 @@ declare
   v_fk record;
   v_table record;
   v_added integer;
+  v_round_added integer;
   v_deleted integer := 0;
   v_total_deleted integer := 0;
   v_table_deleted integer;
@@ -149,7 +150,7 @@ begin
   -- Build the complete dependent-row closure from actual single-column FK metadata.
   -- Global configuration/content and admin audit history are deliberately excluded.
   loop
-    v_added := 0;
+    v_round_added := 0;
     for v_fk in
       select
         child_ns.nspname as child_schema,
@@ -202,13 +203,11 @@ begin
         v_fk.parent_oid
       );
       get diagnostics v_added = row_count;
-      -- The loop repeats until no FK descendant is newly discovered.
-      if v_added > 0 then
-        exit;
-      end if;
+      v_round_added := v_round_added + v_added;
     end loop;
 
-    exit when v_added = 0;
+    -- Repeat the full FK scan until an entire pass discovers no new rows.
+    exit when v_round_added = 0;
   end loop;
 
   -- Delete deepest dependants first, then the Customer/Talent user rows.

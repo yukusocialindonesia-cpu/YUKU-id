@@ -366,7 +366,7 @@ export async function fetchTalentsFromSupabase(limit?: number, offset = 0, searc
  * Fetch a targeted set of public Talent profiles by ID.
  * Used by GPS discovery so nearby profiles are not missed by the first catalog page.
  */
-export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchTerm = ''): Promise<TalentProfile[]> {
+export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<TalentProfile[]> {
   const uniqueIds = [...new Set(talentIds.filter((id) => typeof id === 'string' && id.length > 0))];
   if (uniqueIds.length === 0) return [];
 
@@ -378,6 +378,18 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     .eq('is_approved', true)
     .eq('is_accepting_bookings', true)
     .in('id', uniqueIds);
+
+  if (filters.city && filters.city !== 'Semua Kota') {
+    const cityPatterns = getTalentCityFilterPatterns(filters.city)
+      .map((city) => city.replace(/[,"%()]/g, ' ').trim())
+      .filter(Boolean)
+      .map((city) => `city.ilike.%${city}%`);
+    if (cityPatterns.length === 1) query = query.ilike('city', `%${filters.city}%`);
+    else if (cityPatterns.length > 1) query = query.or(cityPatterns.join(','));
+  }
+  if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
+  if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
+  if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
 
   const normalizedSearch = searchTerm.trim();
   if (normalizedSearch) {
@@ -394,10 +406,14 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   }
   if (!talentsData || talentsData.length === 0) return [];
 
-  const { data: servicesData, error: servicesError } = await supabase
+  let servicesQuery = supabase
     .from('talent_services')
     .select('id, talent_id, activity_category_id, custom_title, custom_description, approval_status, is_active')
     .in('talent_id', talentsData.map((talent) => talent.id));
+  if (filters.activity && filters.activity !== 'all') {
+    servicesQuery = servicesQuery.eq('activity_category_id', filters.activity);
+  }
+  const { data: servicesData, error: servicesError } = await servicesQuery;
 
   if (servicesError) {
     throw new Error(`Gagal membaca layanan Talent terdekat: ${servicesError.message} (${servicesError.code || 'UNKNOWN'})`);
@@ -417,9 +433,14 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     }
   });
 
-  return talentsData
-    .filter((row) => (servicesMap.get(row.id) || []).length > 0)
-    .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []));
+  const talentById = new Map(talentsData.map((row) => [
+    row.id,
+    mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || []),
+  ]));
+  // Preserve the nearest-first order returned by find_nearest_talents.
+  return uniqueIds
+    .map((id) => talentById.get(id))
+    .filter((talent): talent is TalentProfile => Boolean(talent) && talent!.activities.length > 0);
 }
 
 /**

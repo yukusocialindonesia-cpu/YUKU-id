@@ -24,7 +24,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
-  const icon = 'block h-6 w-6 shrink-0';
+  const icon = 'block h-[26px] w-[26px] shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'

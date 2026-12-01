@@ -31,7 +31,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   const getIcon = (iconName: string, title: string) => {
     const key = `${iconName} ${title}`.toLowerCase();
-    const iconClass = "h-5 w-5 stroke-[2.2] sm:h-6 sm:w-6";
+    const iconClass = "h-4 w-4 stroke-[2.2] sm:h-6 sm:w-6";
     if (/food|makan|kuliner|coffee|cafe|resto|restaurant|utensil/.test(key)) return <Utensils className={iconClass} />;
     if (/shop|belanja|shopping/.test(key)) return <ShoppingBag className={iconClass} />;
     if (/film|movie|bioskop|nonton|cinema/.test(key)) return <Film className={iconClass} />;
@@ -114,7 +114,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex min-h-[84px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#6C1DCB]/15 bg-white px-1.5 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110">
+                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110">
                   {getIcon(cat.iconName, cat.title)}
                 </span>
                 <span className="line-clamp-2 w-full break-words text-[10px] font-bold leading-tight text-[#48118A] sm:text-xs">

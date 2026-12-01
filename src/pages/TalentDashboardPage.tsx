@@ -82,6 +82,7 @@ interface TalentProfileData {
   review_count: number;
   completed_hours: number;
   referral_code?: string | null;
+  is_accepting_bookings: boolean;
 }
 
 interface UserAccountData {
@@ -1009,6 +1010,19 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     finally { setIsSubmittingAction(false); }
   };
 
+  const handleToggleBookingAvailability = async () => {
+    if (!currentUser || !profile) return;
+    setIsSubmittingAction(true); setErrorMessage(null); setSuccessMessage(null);
+    try {
+      const nextAvailable = !profile.is_accepting_bookings;
+      const { error } = await supabase.rpc('set_my_talent_booking_availability', { p_is_available: nextAvailable });
+      if (error) throw error;
+      setProfile({ ...profile, is_accepting_bookings: nextAvailable });
+      setSuccessMessage(nextAvailable ? 'Profil kini tersedia untuk menerima booking.' : 'Profil disembunyikan dari daftar Talent yang siap menerima booking.');
+    } catch (err: any) { setErrorMessage(err?.message || 'Gagal mengubah ketersediaan booking.'); }
+    finally { setIsSubmittingAction(false); }
+  };
+
   const handleUpdateTalentService = async (serviceId: string, active: boolean | null) => {
     setIsSubmittingAction(true); setErrorMessage(null);
     try {
@@ -1857,6 +1871,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <p className="text-xs text-[#6C1DC9] font-semibold line-clamp-1 mb-2">
                 {profile?.headline || 'Teman pendamping ramah & menyenangkan'}
               </p>
+              <div className="flex flex-wrap items-center gap-2 mt-2">
+                <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>
+                  {profile?.is_accepting_bookings ? '● Tersedia menerima booking' : '○ Tidak menerima booking'}
+                </span>
+                <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile}
+                  className={`min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6C1DC9] hover:bg-[#53169D]'}`}>
+                  {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Penerimaan Booking'}
+                </button>
+              </div>
 
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs text-slate-500">
                 <span className="flex items-center gap-1">

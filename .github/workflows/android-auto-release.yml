@@ -1,0 +1,118 @@
+name: YUKU Android automatic release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.ts"
+      - "android/**"
+      - ".github/workflows/android-auto-release.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yuku-android-auto-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build signed APK and publish download
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      RELEASE_VERSION: "2.0.${{ github.run_number }}"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate release configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production web bundle
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Set Android release version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION_CODE=$((2026120000 + GITHUB_RUN_NUMBER))
+          if (( VERSION_CODE > 2100000000 )); then
+            echo "::error::Android versionCode exceeds the supported maximum"
+            exit 1
+          fi
+          sed -i "s/versionCode 1/versionCode ${VERSION_CODE}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"${RELEASE_VERSION}\"/" android/app/build.gradle
+          grep -q "versionCode ${VERSION_CODE}" android/app/build.gradle
+          grep -q "versionName \"${RELEASE_VERSION}\"" android/app/build.gradle
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Prepare Android signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/yuku-upload-key.jks"
+          test -s "$RUNNER_TEMP/yuku-upload-key.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/yuku-upload-key.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK and App Bundle
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease bundleRelease --no-daemon --max-workers=2
+
+      - name: Verify release files
+        run: |
+          test -s android/app/build/outputs/apk/release/app-release.apk
+          test -s android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish downloadable GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ env.RELEASE_VERSION }}"
+          name: "YUKU ${{ env.RELEASE_VERSION }}"
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab

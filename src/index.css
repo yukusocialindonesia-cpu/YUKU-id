@@ -1207,16 +1207,15 @@ html {
 
 
 
-/* Native homepage: render the artwork exactly once on the fixed body canvas.
-   The page itself stays transparent, preventing a second stretched copy from
-   creating a visible seam below the Android status bar. */
+/* Native homepage: keep the lavender artwork at the top of the document.
+   It scrolls away with the header and fades to a plain white content canvas. */
 .native-app body:has(.yuku-app-home) {
-  background-color: #F7F2FF !important;
+  background-color: #FFFFFF !important;
   background-image: url('/yuku-home-background.svg') !important;
   background-position: center top !important;
-  background-size: 100% auto !important;
+  background-size: 100% 460px !important;
   background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+  background-attachment: scroll !important;
 }
 .native-app body:has(.yuku-app-home) #root,
 .native-app body:has(.yuku-app-home) .yuku-app-shell,

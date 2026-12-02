@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 850" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 460" preserveAspectRatio="none">
   <defs>
     <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F0E9FF"/>
@@ -23,10 +23,10 @@
     </linearGradient>
     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".96"/>
     </linearGradient>
   </defs>
-  <rect width="390" height="850" fill="url(#base)"/>
+  <rect width="390" height="460" fill="url(#base)"/>
   <path d="M0 0H390V92 C344 78 318 57 276 55 C226 52 202 83 151 88 C94 93 55 68 0 78Z" fill="url(#wave-back)"/>
   <path d="M0 42 C51 30 91 45 132 55 C184 69 220 47 266 40 C314 33 352 48 390 63 V165 C342 145 309 135 266 140 C213 146 185 172 132 167 C79 162 42 145 0 153Z" fill="url(#wave-mid)"/>
   <path d="M0 103 C48 86 91 100 132 115 C178 132 218 126 258 109 C307 87 350 96 390 114 V224 C344 204 307 195 267 202 C216 212 178 231 128 222 C79 213 42 192 0 202Z" fill="url(#wave-front)"/>

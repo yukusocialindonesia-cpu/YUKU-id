@@ -333,18 +333,35 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setErrorMessage(null);
 
     try {
-      // 1. Fetch Talent Profile
-      const { data: profData, error: profError } = await supabase
-        .from('talent_profiles')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
+      // Load independent account data concurrently to avoid a serial network waterfall.
+      const [
+        { data: profData, error: profError },
+        { data: ownLocation, error: ownLocationError },
+        { data: idData },
+        { data: userData },
+      ] = await Promise.all([
+        supabase
+          .from('talent_profiles')
+          .select('*')
+          .eq('id', userId)
+          .maybeSingle(),
+        supabase.rpc('get_my_talent_service_location'),
+        supabase
+          .from('user_identities')
+          .select('ktp_verification_status, full_legal_name, ktp_rejection_reason, ktp_storage_path')
+          .eq('id', userId)
+          .maybeSingle(),
+        supabase
+          .from('users')
+          .select('account_status, is_verified_18')
+          .eq('id', userId)
+          .maybeSingle(),
+      ]);
 
       if (profError) {
         console.warn('Gagal membaca profil talent:', profError.message);
       }
 
-      const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
       if (ownLocationError) {
         console.warn('Gagal membaca pengaturan lokasi Talent:', ownLocationError.message);
       } else {
@@ -370,26 +387,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         });
       }
 
-      // 2. Fetch User Identity & Users Account Status
-      const { data: idData } = await supabase
-        .from('user_identities')
-        .select('ktp_verification_status, full_legal_name, ktp_rejection_reason, ktp_storage_path')
-        .eq('id', userId)
-        .maybeSingle();
-
-      if (idData) {
-        setIdentity(idData as UserIdentityData);
-      }
-
-      const { data: userData } = await supabase
-        .from('users')
-        .select('account_status, is_verified_18')
-        .eq('id', userId)
-        .maybeSingle();
-
-      if (userData) {
-        setUserAccount(userData as UserAccountData);
-      }
+      if (idData) setIdentity(idData as UserIdentityData);
+      if (userData) setUserAccount(userData as UserAccountData);
 
       // 3. Fetch Bookings for this Talent
       const legacyBookingSelect = `
@@ -492,67 +491,56 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       setBookings(enrichedBookings);
 
-      // 4. Fetch Payout Requests
-      const { data: payoutRows, error: payoutErr } = await supabase
-        .from('payout_requests')
-        .select(`
-          id,
-          payout_number,
-          amount,
-          bank_name,
-          bank_account_number,
-          bank_account_holder_name,
-          payout_status,
-          payout_provider_ref,
-          rejection_reason,
-          created_at
-        `)
-        .eq('talent_id', userId)
-        .order('created_at', { ascending: false });
+      // Fetch independent dashboard collections concurrently.
+      const [
+        { data: payoutRows, error: payoutErr },
+        { data: earningRows, error: earningErr },
+        { data: affiliateEarningRows, error: affiliateEarningErr },
+        { data: availabilityRows, error: availabilityErr },
+      ] = await Promise.all([
+        supabase
+          .from('payout_requests')
+          .select(`
+            id,
+            payout_number,
+            amount,
+            bank_name,
+            bank_account_number,
+            bank_account_holder_name,
+            payout_status,
+            payout_provider_ref,
+            rejection_reason,
+            created_at
+          `)
+          .eq('talent_id', userId)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('talent_earnings')
+          .select('id, booking_id, net_earning, allocated_payout_amount, paid_out_amount, status')
+          .eq('talent_id', userId),
+        supabase
+          .from('talent_affiliate_earnings')
+          .select('id, reward_amount, allocated_payout_amount, paid_out_amount, status')
+          .eq('talent_id', userId),
+        supabase
+          .from('talent_availability')
+          .select('id, talent_id, day_of_week, specific_date, start_time, end_time, is_available, created_at')
+          .eq('talent_id', userId)
+          .order('day_of_week', { ascending: true, nullsFirst: false })
+          .order('specific_date', { ascending: true, nullsFirst: false })
+          .order('start_time', { ascending: true }),
+      ]);
 
-      if (payoutErr) {
-        console.warn('Gagal membaca riwayat payout:', payoutErr.message);
-      }
-
+      if (payoutErr) console.warn('Gagal membaca riwayat payout:', payoutErr.message);
       setPayouts((payoutRows as PayoutItem[]) || []);
 
-      // 5. Fetch Talent Earnings Ledger
-      const { data: earningRows, error: earningErr } = await supabase
-        .from('talent_earnings')
-        .select('id, booking_id, net_earning, allocated_payout_amount, paid_out_amount, status')
-        .eq('talent_id', userId);
-
-      if (earningErr) {
-        console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
-      }
-
+      if (earningErr) console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
       setEarnings((earningRows as TalentEarningItem[]) || []);
 
-      // 5a. Fetch Affiliate Earnings Ledger (only credited rewards are withdrawable)
-      const { data: affiliateEarningRows, error: affiliateEarningErr } = await supabase
-        .from('talent_affiliate_earnings')
-        .select('id, reward_amount, allocated_payout_amount, paid_out_amount, status')
-        .eq('talent_id', userId);
-
-      if (affiliateEarningErr) {
-        console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
-      }
-
+      if (affiliateEarningErr) console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
       setAffiliateEarnings((affiliateEarningRows as TalentAffiliateEarningItem[]) || []);
 
-      // 6. Fetch Talent Availability Schedule
-      const { data: availabilityRows, error: availabilityErr } = await supabase
-        .from('talent_availability')
-        .select('id, talent_id, day_of_week, specific_date, start_time, end_time, is_available, created_at')
-        .eq('talent_id', userId)
-        .order('day_of_week', { ascending: true, nullsFirst: false })
-        .order('specific_date', { ascending: true, nullsFirst: false })
-        .order('start_time', { ascending: true });
-
-      if (availabilityErr) {
-        console.warn('Gagal membaca jadwal ketersediaan talent:', availabilityErr.message);
-      }
-
+      if (availabilityErr) console.warn('Gagal membaca jadwal ketersediaan talent:', availabilityErr.message);
       setAvailabilitySlots((availabilityRows as TalentAvailabilityRow[]) || []);
 
       const [{ data: serviceRows, error: serviceError }, { data: categoryRows }, { data: nameRequests }] = await Promise.all([

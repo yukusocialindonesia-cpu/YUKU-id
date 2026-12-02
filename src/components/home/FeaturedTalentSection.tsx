@@ -143,7 +143,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         {loading ? (
           <div className="flex gap-2 overflow-hidden rounded-[20px] p-1 sm:gap-3 sm:rounded-[30px]">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-[164px] w-[42vw] max-w-[160px] shrink-0 rounded-2xl bg-slate-200 animate-pulse sm:h-80 sm:w-[260px]" />
+              <div key={i} className="aspect-[4/5] w-[54vw] min-w-[164px] max-w-[204px] shrink-0 rounded-[18px] bg-white/80 ring-1 ring-[#DDCCFF] animate-pulse sm:h-80 sm:aspect-auto sm:w-[260px] sm:rounded-[28px]" />
             ))}
           </div>
         ) : errorMsg ? (

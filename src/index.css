@@ -1226,17 +1226,7 @@ html {
   background:
     radial-gradient(ellipse 88% 300px at 50% 7%, rgba(167, 120, 255, .20) 0%, rgba(167, 120, 255, 0) 74%),
     radial-gradient(ellipse 86% 340px at 50% 36%, rgba(197, 160, 255, .17) 0%, rgba(197, 160, 255, 0) 76%),
-    radial-gradient(ellipse 92% 420px at 50% 73%, rgba(102, 30, 200, .055) 0%, rgba(102, 30, 200, 0) 72%);
-}
-
-.native-app .yuku-app-home::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  opacity: .72;
-  background:
+    radial-gradient(ellipse 92% 420px at 50% 73%, rgba(102, 30, 200, .055) 0%, rgba(102, 30, 200, 0) 72%),
     radial-gradient(ellipse 78% 150px at -8% 24%, transparent 63%, rgba(143, 104, 230, .13) 64%, transparent 66%),
     radial-gradient(ellipse 76% 170px at 108% 47%, transparent 63%, rgba(111, 151, 245, .11) 64%, transparent 66%),
     radial-gradient(ellipse 82% 165px at -10% 72%, transparent 63%, rgba(193, 157, 255, .14) 64%, transparent 66%),

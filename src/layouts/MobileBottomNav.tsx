@@ -113,7 +113,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   return (
     <>
     {isMenuOpen && (
-      <div className={`fixed inset-0 z-[60] ${isNativeApp ? ''' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
+      <div className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
         <button type="button" aria-label="Tutup menu" onClick={() => setIsMenuOpen(false)} className="absolute inset-0 h-full w-full bg-[#1B1028]/40" />
         <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E9DFFF] bg-[#FBF8FF] shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
           <div className="flex items-center justify-between border-b border-[#E9DFFF] px-4 py-3">

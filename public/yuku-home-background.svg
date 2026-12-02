@@ -6,30 +6,26 @@
       <stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
     <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B58AEF" stop-opacity=".30"/>
-      <stop offset=".52" stop-color="#D0B5F2" stop-opacity=".17"/>
-      <stop offset="1" stop-color="#E9DDF9" stop-opacity=".025"/>
+      <stop offset="0" stop-color="#B58AEF" stop-opacity=".28"/>
+      <stop offset=".52" stop-color="#D0B5F2" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#E9DDF9" stop-opacity=".015"/>
     </linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".58"/>
-      <stop offset="1" stop-color="#D9C5F4" stop-opacity=".10"/>
-    </linearGradient>
-    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A879E4" stop-opacity=".19"/>
-      <stop offset="1" stop-color="#CDB5EF" stop-opacity=".015"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#D9C5F4" stop-opacity=".07"/>
     </linearGradient>
   </defs>
 
   <rect width="390" height="1200" fill="url(#base)"/>
 
-  <!-- One broad, quiet organic wave in the upper-right -->
-  <path d="M224 -92 C300 -105 385 -68 427 9 C464 77 439 164 385 220 C346 260 302 276 255 280 C322 222 345 161 322 105 C300 51 241 22 224 -92Z" fill="url(#wave)"/>
+  <!-- Extended organic wave flowing diagonally down from the upper-right -->
+  <path d="M226 -100 C314 -112 398 -62 435 20 C474 107 436 198 373 263 C328 309 274 347 218 392 C281 322 312 268 313 211 C315 149 278 111 239 73 C205 40 198 -27 226 -100Z" fill="url(#wave)"/>
 
-  <!-- Translucent glass-like form, kept light and away from the content area -->
-  <path d="M319 -34 C375 -8 411 40 407 99 C404 151 376 194 335 222 C357 166 351 118 320 83 C296 56 294 8 319 -34Z" fill="url(#glass)"/>
+  <!-- Soft translucent layer follows the same long curve -->
+  <path d="M316 -42 C386 -8 426 61 412 140 C400 208 355 266 300 310 C345 241 357 185 342 133 C330 90 294 62 291 20 C289 -5 299 -27 316 -42Z" fill="url(#glass)"/>
 
-  <!-- Fine flowing ribbon lines add depth without visual clutter -->
-  <path d="M205 24 C269 54 309 105 315 163 C320 211 296 250 260 279" fill="none" stroke="#A879E4" stroke-opacity=".16" stroke-width="1.2"/>
-  <path d="M239 -8 C303 26 345 75 354 132 C361 179 345 216 318 246" fill="none" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="1.4"/>
-  <path d="M277 -52 C345 -15 385 36 393 91" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="1"/>
+  <!-- Minimal flowing contours; no filters, blur, or animation -->
+  <path d="M199 16 C272 57 318 121 321 195 C324 268 278 326 222 377" fill="none" stroke="#A879E4" stroke-opacity=".14" stroke-width="1.2"/>
+  <path d="M242 -16 C312 29 358 91 365 163 C371 225 342 280 298 326" fill="none" stroke="#FFFFFF" stroke-opacity=".68" stroke-width="1.4"/>
+  <path d="M282 -58 C351 -18 397 40 407 111" fill="none" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1"/>
 </svg>

@@ -1314,3 +1314,36 @@ html {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
 }
+
+
+/* =========================================================
+   NATIVE APP — final responsive authority
+   Keep the native shell compact and avoid stacked safe-area
+   / bottom-navigation clearance from older overrides.
+   ========================================================= */
+.native-app .yuku-app-bottom-nav {
+  inset-inline: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  border-radius: 18px 18px 0 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  padding-top: 8px !important;
+  padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 24px) + 8px) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 -5px 20px rgba(49, 20, 86, .10) !important;
+}
+
+.native-app .yuku-app-home {
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 380px) {
+  .native-app .yuku-app-bottom-nav {
+    padding-inline: 4px !important;
+  }
+  .native-app .yuku-app-bottom-nav button {
+    min-height: 48px !important;
+  }
+}

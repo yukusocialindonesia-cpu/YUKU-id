@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -44,6 +45,18 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     if (route.endsWith('/:id')) return currentPath.startsWith(route.slice(0, -4));
     return currentPath === route;
   });
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return;
+
+    // Draw the WebView behind Android's status bar so the homepage canvas
+    // can continue naturally underneath the clock and system icons.
+    void StatusBar.setOverlaysWebView({ overlay: true })
+      .then(() => StatusBar.setStyle({ style: Style.Light }))
+      .catch((error) => {
+        console.warn('YUKU: status bar edge-to-edge mode could not be enabled.', error);
+      });
+  }, []);
+
   const { user, role } = useAuth();
 
   return (

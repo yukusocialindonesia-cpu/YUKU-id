@@ -1347,3 +1347,31 @@ html {
     min-height: 48px !important;
   }
 }
+
+
+/* Native homepage: restrained lavender ornaments on the canvas only.
+   Cards and content remain solid white and fully readable. */
+.native-app .yuku-app-home {
+  position: relative;
+  isolation: isolate;
+  background-color: #FFFFFF !important;
+  background-image:
+    radial-gradient(ellipse 58% 22% at 100% 18%, rgba(205, 177, 245, .18) 0%, rgba(205, 177, 245, 0) 100%),
+    radial-gradient(ellipse 52% 20% at 0% 48%, rgba(226, 211, 249, .20) 0%, rgba(226, 211, 249, 0) 100%),
+    radial-gradient(ellipse 60% 24% at 100% 82%, rgba(214, 194, 244, .14) 0%, rgba(214, 194, 244, 0) 100%),
+    linear-gradient(180deg, #F8F4FE 0%, #FFFFFF 34%, #FCFAFF 100%) !important;
+}
+.native-app .yuku-app-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(139, 92, 246, .07) 0 34px, transparent 35px),
+    radial-gradient(circle at 7% 37%, rgba(139, 92, 246, .055) 0 48px, transparent 49px),
+    radial-gradient(circle at 94% 70%, rgba(139, 92, 246, .045) 0 58px, transparent 59px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-app .yuku-app-home::before { transition: none; }
+}

@@ -101,6 +101,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {total > 0 ? (
           slides.map((slide, index) => {
             const isCurrent = index === active;
+            const isNext = slides.length > 1 && index === (active + 1) % slides.length;
+            // Avoid mounting/downloading every overlapping slide image at first paint.
+            if (!isCurrent && !isNext) return null;
             return (
               <div
                 key={slide.id}
@@ -120,9 +123,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       src={slide.image_url}
                       alt={slide.title}
                       referrerPolicy="no-referrer"
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading={isCurrent ? 'eager' : 'lazy'}
                       decoding="async"
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      fetchPriority={isCurrent ? 'high' : 'low'}
                       onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
                       className={`w-full h-full object-cover md:object-[70%_20%] ${
                         slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'

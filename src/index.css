@@ -1304,13 +1304,13 @@ html {
 .native-app body:has(.yuku-app-explore) .yuku-app-shell,
 .native-app body:has(.yuku-app-explore) .yuku-app-shell > main,
 .native-app .yuku-app-explore {
-  background-color: #7928CA !important;
+  background-color: #8B35E8 !important;
   background-image: none !important;
   color: #FFFFFF;
 }
 .native-app .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: #7928CA !important;
-  background-color: #7928CA !important;
+  background: #8B35E8 !important;
+  background-color: #8B35E8 !important;
 }

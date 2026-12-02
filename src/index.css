@@ -1207,28 +1207,8 @@ html {
 
 
 
-/* =========================================================
-   YUKU HOME — unified flowing wave background
-   Broad, connected organic shapes; no circles, rings, or thin stripes.
-   ========================================================= */
+/* YUKU native homepage uses one static artwork asset.
+   No CSS gradients, pseudo-elements, or layered decorative effects. */
 .native-app .yuku-app-home {
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(180deg, #EDE2FF 0%, #F5EEFF 48%, #FFFFFF 100%) !important;
-}
-
-.native-app .yuku-app-home::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 1100' preserveAspectRatio='none'%3E%3Cpath d='M-55 115 C35 45 105 65 165 125 C235 195 300 190 445 95 L445 335 C330 425 250 395 175 325 C95 250 35 270 -55 345Z' fill='%23C6A2FF' fill-opacity='.20'/%3E%3Cpath d='M-55 385 C35 315 105 340 175 405 C245 475 315 475 445 385 L445 625 C325 710 250 690 170 610 C95 535 30 555 -55 625Z' fill='%23B58AF7' fill-opacity='.13'/%3E%3Cpath d='M-55 690 C35 620 110 645 180 710 C250 780 320 780 445 690 L445 920 C325 1010 245 985 170 910 C95 835 30 855 -55 925Z' fill='%23D8C2FF' fill-opacity='.17'/%3E%3Cpath d='M-55 970 C40 900 115 930 185 990 C255 1055 330 1050 445 965 L445 1100 L-55 1100Z' fill='%23E9DEFF' fill-opacity='.30'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-.native-app .yuku-app-home > * {
-  position: relative;
-  z-index: 1;
+  background: #F7F2FF url('/yuku-home-background.svg') center top / 100% 100% no-repeat !important;
 }

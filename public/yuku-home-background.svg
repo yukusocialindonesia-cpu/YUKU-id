@@ -1,58 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1600" preserveAspectRatio="none">
-  <defs>
-    <linearGradient id="base" x1="0" y1="0" x2=".2" y2="1">
-      <stop offset="0" stop-color="#F7DFFF"/>
-      <stop offset=".24" stop-color="#F1D8FF"/>
-      <stop offset=".52" stop-color="#F8E9FF"/>
-      <stop offset=".78" stop-color="#EBD2FF"/>
-      <stop offset="1" stop-color="#F5D9FF"/>
-    </linearGradient>
-    <linearGradient id="violetWave" x1="0" y1="0" x2="1" y2=".35">
-      <stop offset="0" stop-color="#8B20E8" stop-opacity=".62"/>
-      <stop offset=".48" stop-color="#B13AF0" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#7625D6" stop-opacity=".52"/>
-    </linearGradient>
-    <linearGradient id="pinkWave" x1="0" y1="0" x2="1" y2=".15">
-      <stop offset="0" stop-color="#E64CF4" stop-opacity=".46"/>
-      <stop offset=".52" stop-color="#C45CF4" stop-opacity=".20"/>
-      <stop offset="1" stop-color="#F28BFA" stop-opacity=".48"/>
-    </linearGradient>
-    <linearGradient id="lightWave" x1="0" y1="0" x2="1" y2=".1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".72"/>
-      <stop offset=".5" stop-color="#E8C8FF" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".66"/>
-    </linearGradient>
-    <radialGradient id="purpleGlow">
-      <stop offset="0" stop-color="#A52DF1" stop-opacity=".62"/>
-      <stop offset=".62" stop-color="#C65BFA" stop-opacity=".24"/>
-      <stop offset="1" stop-color="#DCA8FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="pinkGlow">
-      <stop offset="0" stop-color="#F45DF2" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#F45DF2" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="whiteGlow">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
-  </defs>
-  <rect width="390" height="1600" fill="url(#base)"/>
-  <ellipse cx="-12" cy="270" rx="170" ry="300" fill="url(#purpleGlow)"/>
-  <ellipse cx="390" cy="650" rx="165" ry="260" fill="url(#pinkGlow)"/>
-  <ellipse cx="8" cy="1110" rx="180" ry="260" fill="url(#purpleGlow)"/>
-  <ellipse cx="360" cy="1450" rx="190" ry="240" fill="url(#pinkGlow)"/>
-  <ellipse cx="185" cy="500" rx="240" ry="120" fill="url(#whiteGlow)" opacity=".62" filter="url(#soft)"/>
-  <path d="M0 90 C70 20 126 68 184 106 C252 151 315 42 390 66 L390 260 C312 224 254 300 184 270 C110 238 60 190 0 230Z" fill="url(#violetWave)"/>
-  <path d="M0 205 C72 146 124 202 186 236 C250 270 324 186 390 206 L390 370 C312 338 260 394 188 374 C116 352 60 310 0 340Z" fill="url(#lightWave)"/>
-  <path d="M0 510 C72 430 128 488 188 526 C260 570 322 472 390 500 L390 700 C314 668 254 744 184 712 C112 680 58 620 0 666Z" fill="url(#pinkWave)"/>
-  <path d="M0 650 C68 590 126 650 184 684 C250 724 322 636 390 660 L390 850 C318 822 256 884 186 860 C112 834 60 776 0 808Z" fill="url(#lightWave)"/>
-  <path d="M0 900 C72 824 128 878 190 916 C254 958 320 866 390 894 L390 1100 C316 1068 256 1138 186 1110 C114 1080 60 1020 0 1060Z" fill="url(#violetWave)"/>
-  <path d="M0 1060 C72 1000 128 1050 188 1086 C254 1128 322 1040 390 1068 L390 1260 C316 1230 254 1292 184 1270 C112 1246 58 1184 0 1220Z" fill="url(#lightWave)"/>
-  <path d="M0 1320 C70 1248 128 1308 190 1344 C258 1386 320 1296 390 1322 V1600 H0Z" fill="url(#pinkWave)"/>
-  <path d="M0 1450 C74 1388 130 1442 190 1474 C260 1512 322 1432 390 1452 V1600 H0Z" fill="url(#violetWave)" opacity=".68"/>
-  <g fill="#FFFFFF" opacity=".42">
-    <circle cx="38" cy="392" r="3"/><circle cx="344" cy="575" r="4"/><circle cx="68" cy="820" r="3"/>
-    <circle cx="314" cy="1012" r="3"/><circle cx="142" cy="1354" r="4"/>
-  </g>
+ <defs>
+  <linearGradient id="base" x1="0" y1="0" x2=".25" y2="1">
+   <stop offset="0" stop-color="#F6DFFF"/><stop offset=".35" stop-color="#F2D9FF"/><stop offset=".7" stop-color="#F7E9FF"/><stop offset="1" stop-color="#EED7FF"/>
+  </linearGradient>
+  <radialGradient id="violet"><stop stop-color="#9B28E8" stop-opacity=".62"/><stop offset=".55" stop-color="#B64BF0" stop-opacity=".27"/><stop offset="1" stop-color="#B64BF0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pink"><stop stop-color="#F276F4" stop-opacity=".48"/><stop offset="1" stop-color="#F276F4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#FFFFFF" stop-opacity=".78"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+  <linearGradient id="softWave" x1="0" y1="0" x2="1" y2=".2">
+   <stop stop-color="#A83CEB" stop-opacity=".22"/><stop offset=".5" stop-color="#F7C8FF" stop-opacity=".12"/><stop offset="1" stop-color="#8B36D8" stop-opacity=".2"/>
+  </linearGradient>
+ </defs>
+ <rect width="390" height="1600" fill="url(#base)"/>
+ <g filter="url(#blur)">
+  <ellipse cx="10" cy="180" rx="145" ry="210" fill="url(#violet)"/>
+  <ellipse cx="385" cy="390" rx="150" ry="235" fill="url(#pink)"/>
+  <ellipse cx="25" cy="690" rx="175" ry="240" fill="url(#violet)"/>
+  <ellipse cx="370" cy="960" rx="170" ry="240" fill="url(#pink)"/>
+  <ellipse cx="20" cy="1290" rx="175" ry="230" fill="url(#violet)"/>
+  <ellipse cx="355" cy="1510" rx="175" ry="180" fill="url(#pink)"/>
+  <ellipse cx="190" cy="520" rx="250" ry="150" fill="url(#glow)"/>
+  <ellipse cx="200" cy="1120" rx="260" ry="160" fill="url(#glow)"/>
+ </g>
+ <path d="M-30 170 C60 90 118 150 180 176 C250 206 322 112 430 152 L430 260 C330 228 260 292 182 270 C102 248 50 214 -30 278Z" fill="url(#softWave)" opacity=".65" filter="url(#blur)"/>
+ <path d="M-30 760 C60 690 120 744 185 770 C260 800 330 720 430 750 L430 860 C330 830 258 890 180 866 C100 842 45 810 -30 872Z" fill="url(#softWave)" opacity=".55" filter="url(#blur)"/>
+ <path d="M-30 1320 C65 1240 124 1300 188 1328 C260 1360 330 1270 430 1305 L430 1420 C330 1385 260 1445 182 1420 C100 1395 48 1360 -30 1430Z" fill="url(#softWave)" opacity=".55" filter="url(#blur)"/>
 </svg>

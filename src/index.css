@@ -1429,6 +1429,6 @@ html {
    The main scrollport must end above the tab bar, not extend underneath it.
    This prevents the first visible activity cards from appearing covered. */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  margin-bottom: calc(66px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  margin-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   min-height: 0 !important;
 }

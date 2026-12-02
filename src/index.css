@@ -629,13 +629,10 @@ body {
 }
 .native-app body {
   min-height: 100dvh;
-  background: #F7F3FC !important;
-  background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #F7F3FC !important;
 }
 .native-app .yuku-app-header {
   padding-top: env(safe-area-inset-top);
@@ -671,12 +668,6 @@ body {
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
   min-height: calc(100dvh - 56px);
-  background: #F7F3FC !important;
-  background-image: none !important;
-}
-.native-app .yuku-app-home {
-  background: linear-gradient(180deg, #EDE2FF 0%, #F7F2FF 52%, #FFFFFF 100%) !important;
-  background-image: linear-gradient(180deg, #EDE2FF 0%, #F7F2FF 52%, #FFFFFF 100%) !important;
 }
 
 .native-app .yuku-app-home {

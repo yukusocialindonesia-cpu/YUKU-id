@@ -70,17 +70,23 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
 
   if (slides.length === 0) return null;
   const activeSlide = slides[active];
+  const nextSlideIndex = slides.length > 1 ? (active + 1) % slides.length : -1;
   const bannerLink = activeSlide?.link_url?.trim() || '';
   const internalLink = bannerLink.startsWith('/');
   const externalLink = /^https?:\/\//i.test(bannerLink);
   return <div className="pointer-events-none absolute inset-0 z-0" aria-label="Banner pilihan YUKU">
-    {slides.map((slide, index) => <React.Fragment key={slide.id}>
+    {slides.map((slide, index) => {
+      // Keep only the current and next banner mounted. The remaining slides
+      // are fetched when they approach the active position, reducing startup image traffic.
+      if (index !== active && index !== nextSlideIndex) return null;
+      return <React.Fragment key={slide.id}>
       {brokenSlides[slide.id] ? (
         <div aria-hidden="true" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
       ) : (
-        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
+        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === active ? 'eager' : 'lazy'} fetchPriority={index === active ? 'high' : 'low'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
       )}
-    </React.Fragment>)}
+    </React.Fragment>;
+    })}
     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
     {internalLink && <button type="button" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} onClick={() => onNavigate(bannerLink as AppRoute)} className="pointer-events-auto absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}
     {externalLink && <a href={bannerLink} target="_blank" rel="noopener noreferrer" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} className="pointer-events-auto absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}

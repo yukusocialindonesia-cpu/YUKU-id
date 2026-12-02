@@ -227,8 +227,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
-          <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
+        <div className="relative isolate overflow-visible rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] sm:rounded-[30px]">
+            <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
+          </div>
+          <img
+            src="/hero-popout-upload.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="pointer-events-none absolute z-20 -top-6 right-[-5px] w-[48%] max-w-[215px] h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,5,45,0.42)]"
+          />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
@@ -239,8 +249,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[300px] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[300px] text-[13px] leading-[1.55] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <h1 className="mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
+            <p className="mt-2 max-w-[62%] text-[13px] leading-[1.55] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
             <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>

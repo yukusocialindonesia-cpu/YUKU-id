@@ -124,13 +124,11 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
             {activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                {activityLabels.slice(0, 2).map((label) => (
-                  <span key={label} className="max-w-[62%] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
-                    {label}
-                  </span>
-                ))}
-                {activityLabels.length > 2 && (
-                  <span className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 2}</span>
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                  {activityLabels[0]}
+                </span>
+                {activityLabels.length > 1 && (
+                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
                 )}
               </div>
             )}

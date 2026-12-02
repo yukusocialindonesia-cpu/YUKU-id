@@ -35,7 +35,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
       loading="eager"
       decoding="async"
       onError={() => setImageFailed(true)}
-      className="block h-[88px] w-full object-contain sm:h-auto sm:max-h-48"
+      className="block h-auto w-full object-contain sm:max-h-48"
     />
   );
 };
@@ -460,7 +460,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
               type="text"
-              placeholder="Cari nama Talent atau aktivitas..."
+              placeholder="Cari nama talent atau aktivitas"
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

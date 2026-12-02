@@ -1208,13 +1208,13 @@ html {
 
 
 /* =========================================================
-   YUKU HOME — soft brand ornaments
-   Visual-only treatment for the native homepage.
+   YUKU HOME — flowing organic wave background
+   One decorative layer: no circles, rings, or radial ornaments.
    ========================================================= */
 .native-app .yuku-app-home {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(180deg, #EDE2FF 0%, #F7F2FF 52%, #FFFFFF 100%) !important;
+  background: linear-gradient(180deg, #EDE2FF 0%, #F5EEFF 48%, #FFFFFF 100%) !important;
 }
 
 .native-app .yuku-app-home::before {
@@ -1223,14 +1223,9 @@ html {
   z-index: 0;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 88% 300px at 50% 7%, rgba(167, 120, 255, .20) 0%, rgba(167, 120, 255, 0) 74%),
-    radial-gradient(ellipse 86% 340px at 50% 36%, rgba(197, 160, 255, .17) 0%, rgba(197, 160, 255, 0) 76%),
-    radial-gradient(ellipse 92% 420px at 50% 73%, rgba(102, 30, 200, .055) 0%, rgba(102, 30, 200, 0) 72%),
-    radial-gradient(ellipse 78% 150px at -8% 24%, transparent 63%, rgba(143, 104, 230, .13) 64%, transparent 66%),
-    radial-gradient(ellipse 76% 170px at 108% 47%, transparent 63%, rgba(111, 151, 245, .11) 64%, transparent 66%),
-    radial-gradient(ellipse 82% 165px at -10% 72%, transparent 63%, rgba(193, 157, 255, .14) 64%, transparent 66%),
-    radial-gradient(ellipse 74% 150px at 110% 91%, transparent 63%, rgba(143, 104, 230, .10) 64%, transparent 66%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 1000' preserveAspectRatio='none'%3E%3Cpath d='M-30 165 C55 105 105 225 195 170 S315 105 430 165 L430 245 C320 185 280 285 185 235 S45 180 -30 245Z' fill='%23C9A8FF' fill-opacity='.17'/%3E%3Cpath d='M-35 440 C55 365 115 505 205 440 S325 365 430 430 L430 500 C320 450 275 555 185 500 S45 445 -35 520Z' fill='%23A77BFF' fill-opacity='.10'/%3E%3Cpath d='M-35 710 C60 635 120 770 210 705 S325 635 430 700 L430 775 C325 720 275 825 185 770 S45 715 -35 790Z' fill='%23C9A8FF' fill-opacity='.13'/%3E%3Cpath d='M-30 900 C65 845 120 950 215 900 S330 840 430 890' fill='none' stroke='%238B5CF6' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .native-app .yuku-app-home > * {

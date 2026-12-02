@@ -85,11 +85,17 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
     };
 
     updateDropdownPosition();
+    // Native YUKU scrolls inside MainLayout's <main>, not window.
+    // Listen to both scrollports so the fixed dropdown stays attached to
+    // the location button on Android and in the regular browser.
+    const nativeMain = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
     window.addEventListener('scroll', updateDropdownPosition, { passive: true });
+    nativeMain?.addEventListener('scroll', updateDropdownPosition, { passive: true });
     window.addEventListener('resize', updateDropdownPosition);
 
     return () => {
       window.removeEventListener('scroll', updateDropdownPosition);
+      nativeMain?.removeEventListener('scroll', updateDropdownPosition);
       window.removeEventListener('resize', updateDropdownPosition);
     };
   }, [isOpen]);

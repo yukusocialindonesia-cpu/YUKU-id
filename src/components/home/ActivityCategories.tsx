@@ -29,6 +29,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     void loadCategories();
   }, []);
 
+  // Sembunyikan kategori belajar/produktivitas hanya dari beranda.
+  // Data kategori di Supabase tetap utuh dan halaman pencarian tidak terpengaruh.
+  const homepageCategories = categories.filter((cat) =>
+    !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${cat.title} ${cat.iconName}`)
+  );
+
   const getIcon = (iconName: string, title: string) => {
     const key = `${iconName} ${title}`.toLowerCase();
     const iconClass = "h-5 w-5 stroke-[2.2] sm:h-6 sm:w-6";
@@ -98,7 +104,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               <span>Coba Lagi</span>
             </button>
           </div>
-        ) : categories.length === 0 ? (
+        ) : homepageCategories.length === 0 ? (
           <div className="rounded-2xl border border-[#661EC8]/15 bg-white px-4 py-5 text-center text-xs text-slate-600">
             Kategori teman belum tersedia.
           </div>
@@ -107,7 +113,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
-            {categories.map((cat) => (
+            {homepageCategories.map((cat) => (
               <button
                 type="button"
                 key={cat.id}

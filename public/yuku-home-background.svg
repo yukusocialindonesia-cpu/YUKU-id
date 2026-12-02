@@ -18,13 +18,13 @@
       <stop offset="1" stop-color="#E2B7F1" stop-opacity=".34"/>
     </linearGradient>
     <radialGradient id="violetGlow">
-      <stop stop-color="#A66AE8" stop-opacity=".30"/>
-      <stop offset=".55" stop-color="#B995ED" stop-opacity=".14"/>
+      <stop stop-color="#A66AE8" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#B995ED" stop-opacity=".10"/>
       <stop offset="1" stop-color="#B995ED" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="pinkGlow">
-      <stop stop-color="#E8A5E8" stop-opacity=".28"/>
-      <stop offset=".58" stop-color="#E8A5E8" stop-opacity=".10"/>
+      <stop stop-color="#E8A5E8" stop-opacity=".20"/>
+      <stop offset=".58" stop-color="#E8A5E8" stop-opacity=".07"/>
       <stop offset="1" stop-color="#E8A5E8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="whiteGlow">
@@ -51,17 +51,17 @@
   </g>
 
   <!-- Flowing YUKU ribbons: soft, broad curves instead of hard wave edges. -->
-  <path d="M-35 110 C42 42 112 68 170 112 C238 164 310 142 430 62 L430 250 C326 318 250 300 174 250 C104 205 42 206 -35 286Z" fill="url(#waveA)" opacity=".68"/>
-  <path d="M-35 305 C58 250 114 280 184 322 C256 365 330 340 430 276 L430 382 C322 444 250 430 174 389 C100 348 42 366 -35 422Z" fill="url(#waveB)" opacity=".54"/>
+  <path d="M-35 110 C42 42 112 68 170 112 C238 164 310 142 430 62 L430 250 C326 318 250 300 174 250 C104 205 42 206 -35 286Z" fill="url(#waveA)" opacity=".40"/>
+  <path d="M-35 305 C58 250 114 280 184 322 C256 365 330 340 430 276 L430 382 C322 444 250 430 174 389 C100 348 42 366 -35 422Z" fill="url(#waveB)" opacity=".32"/>
 
-  <path d="M-35 590 C48 520 112 548 180 596 C248 644 326 616 430 548 L430 700 C330 760 250 744 174 700 C102 660 42 670 -35 738Z" fill="url(#waveB)" opacity=".48"/>
-  <path d="M-35 780 C48 720 112 742 180 786 C252 834 328 808 430 744 L430 870 C328 926 250 910 174 870 C100 830 42 842 -35 900Z" fill="url(#waveA)" opacity=".38"/>
+  <path d="M-35 590 C48 520 112 548 180 596 C248 644 326 616 430 548 L430 700 C330 760 250 744 174 700 C102 660 42 670 -35 738Z" fill="url(#waveB)" opacity=".28"/>
+  <path d="M-35 780 C48 720 112 742 180 786 C252 834 328 808 430 744 L430 870 C328 926 250 910 174 870 C100 830 42 842 -35 900Z" fill="url(#waveA)" opacity=".23"/>
 
-  <path d="M-35 1080 C48 1010 112 1038 180 1084 C250 1132 326 1108 430 1040 L430 1190 C326 1250 250 1234 174 1190 C102 1150 42 1162 -35 1228Z" fill="url(#waveA)" opacity=".42"/>
+  <path d="M-35 1080 C48 1010 112 1038 180 1084 C250 1132 326 1108 430 1040 L430 1190 C326 1250 250 1234 174 1190 C102 1150 42 1162 -35 1228Z" fill="url(#waveA)" opacity=".25"/>
   <path d="M-35 1320 C48 1260 112 1280 180 1326 C252 1374 328 1348 430 1284 L430 1440 C328 1496 250 1480 174 1440 C100 1400 42 1412 -35 1470Z" fill="url(#waveB)" opacity=".48"/>
 
   <!-- Fine luminous highlights soften transitions between the ribbons. -->
-  <path d="M-20 240 C72 188 126 212 190 250 C262 292 326 270 410 222" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="22" filter="url(#softBlur)"/>
-  <path d="M-20 850 C72 798 126 820 190 858 C262 900 326 880 410 832" fill="none" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="24" filter="url(#softBlur)"/>
-  <path d="M-20 1450 C72 1398 126 1420 190 1458 C262 1500 326 1480 410 1432" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="24" filter="url(#softBlur)"/>
+  <path d="M-20 240 C72 188 126 212 190 250 C262 292 326 270 410 222" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="22" filter="url(#softBlur)"/>
+  <path d="M-20 850 C72 798 126 820 190 858 C262 900 326 880 410 832" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="24" filter="url(#softBlur)"/>
+  <path d="M-20 1450 C72 1398 126 1420 190 1458 C262 1500 326 1480 410 1432" fill="none" stroke="#FFFFFF" stroke-opacity=".15" stroke-width="24" filter="url(#softBlur)"/>
 </svg>

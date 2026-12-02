@@ -62,17 +62,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   return (
     <div
       className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24133D] ${
-        showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0' : ''
+        showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >
       {/* Header desktop */}
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
       {!isNativeApp && (
-        <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+        <header className="yuku-app-header lg:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         {currentPath !== '/' && <SafetyPledgeBanner />}
       </main>
 
-      <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
+      <div className="hidden lg:block"><Footer onNavigate={onNavigate} /></div>
 
       {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
     </div>

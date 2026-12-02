@@ -78,9 +78,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6" aria-label="Memuat kategori teman">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[108px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[112px]" />
+              <div key={i} className="h-[84px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[88px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -104,7 +104,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6"
+            className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
             {categories.map((cat) => (
@@ -112,12 +112,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[112px] w-full flex-col items-center justify-center gap-2.5 rounded-[20px] border border-[#E5D9F2] bg-white px-3 py-3 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[112px] sm:rounded-[20px]"
+                className="group flex min-h-[84px] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E5D9F2] bg-white px-1.5 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110 sm:h-12 sm:w-12">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110 sm:h-9 sm:w-9">
                   {getIcon(cat.iconName, cat.title)}
                 </span>
-                <span className="line-clamp-2 w-full break-words text-[13px] font-bold leading-[1.25] text-[#48118A] sm:text-sm">
+                <span className="line-clamp-2 w-full break-words text-[10px] font-bold leading-tight text-[#48118A] sm:text-xs">
                   {cat.title}
                 </span>
               </button>

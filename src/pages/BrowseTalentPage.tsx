@@ -35,7 +35,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
       loading="eager"
       decoding="async"
       onError={() => setImageFailed(true)}
-      className="block h-[104px] w-full object-contain sm:h-auto sm:max-h-48"
+      className="block h-[88px] w-full object-contain sm:h-auto sm:max-h-48"
     />
   );
 };
@@ -464,7 +464,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-9 max-[400px]:h-9 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-11 max-[400px]:h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
           <button
@@ -578,13 +578,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
-          <p className="mb-1 px-1 text-[10px] font-bold tracking-wide text-slate-500">Kategori</p>
+          <p className="mb-1.5 px-1 text-[11px] font-bold tracking-wide text-slate-500">Kategori</p>
           <div className="flex gap-2 overflow-x-auto overscroll-x-contain px-0.5 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:gap-1.5 sm:pb-0 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-11 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[10px] font-semibold leading-none transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`flex min-h-11 min-w-[82px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold leading-none transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
               <Star className="h-3 w-3 shrink-0 fill-current" />
               <span className="w-full text-center">Semua</span>
@@ -596,9 +596,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-11 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`flex min-h-11 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold leading-tight transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
-                <span className="shrink-0 [&>svg]:h-3 [&>svg]:w-3">{getActivityIcon(cat)}</span>
+                <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4">{getActivityIcon(cat)}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}
@@ -617,7 +617,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedMode(mode.id)}
                 aria-pressed={selectedMode === mode.id}
-                className={`min-h-9 rounded-lg px-2 text-[11px] font-bold transition-all sm:min-h-9 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
+                className={`min-h-10 rounded-lg px-2 text-[11px] font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
               >
                 {mode.label}
               </button>
@@ -627,7 +627,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (
-          <section aria-label="Promosi YUKU" className="mb-3 sm:mb-6">
+          <section aria-label="Promosi YUKU" className="mb-2.5 sm:mb-6">
             {(() => {
               const promotion = promotions[activePromotionIndex] || promotions[0];
               const safeLink = promotion.link_url?.trim() || '';
@@ -707,7 +707,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className="space-y-2 pb-3 sm:pb-0">
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

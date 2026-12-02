@@ -453,18 +453,18 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 -mx-3 w-[calc(100%+1.5rem)] bg-[#F7F3FC] px-3 pb-1 pt-1 sm:mx-0 sm:w-full sm:px-0 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
-        <div className="relative mx-0 w-full rounded-2xl border border-[#E9DDF8] bg-[#F7F3FC] p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 mb-1 space-y-1 min-[401px]:space-y-1.5">
+        <div className="relative mx-0 mb-1 w-full space-y-2 rounded-2xl border border-[#E9DDF8] bg-[#F7F3FC] p-2.5 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5">
           {/* Row 1: Search and filter stay side by side on mobile */}
           <div className="flex items-center gap-2 sm:block">
-          <div className="relative min-w-0 flex-1 rounded-xl bg-[#F8F5FC] sm:w-full sm:flex-none">
+          <div className="relative min-w-0 flex-1 rounded-xl border border-[#E9DDF8] bg-white sm:w-full sm:flex-none">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
               type="text"
-              placeholder="Cari nama talent atau aktivitas"
+              placeholder="Cari talent atau aktivitas"
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-11 w-full min-w-0 rounded-xl border-0 bg-transparent py-2 pl-10 pr-2 text-[12px] shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:pr-3 sm:text-sm"
             />
           </div>
           <button
@@ -474,7 +474,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className="relative inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100 lg:hidden"
+            className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-purple-50 lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -489,7 +489,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-2.5 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-100 disabled:cursor-wait disabled:opacity-60 sm:hidden"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-white px-2.5 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60 sm:hidden"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>

@@ -537,7 +537,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        <div className="relative mt-1 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2">
+        <div className={`relative mt-1 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2 ${showMoreFilters ? "block" : "hidden"} lg:block`}>
           <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} lg:block space-y-1.5 sm:space-y-4`}>
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">

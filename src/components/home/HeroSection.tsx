@@ -224,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Optional transparent foreground cutout for the 3D pop-out hero effect. */}
       <img
-        src="/hero-popout.png"
+        src="/hero-popout-upload.png"
         alt=""
         aria-hidden="true"
         loading="lazy"

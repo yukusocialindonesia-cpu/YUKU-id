@@ -1244,18 +1244,6 @@ html {
     0 0 0 38px rgba(167, 120, 255, .018);
   transform: translate3d(-50%, 0, 0) rotate(-18deg);
   pointer-events: none;
-  animation: yuku-home-orbit 18s ease-in-out infinite alternate;
-}
-
-@keyframes yuku-home-orbit {
-  from { transform: translate3d(-50%, 0, 0) rotate(-18deg); }
-  to { transform: translate3d(calc(-50% - 4px), 14px, 0) rotate(-8deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .native-app .yuku-app-home::after {
-    animation: none;
-  }
 }
 
 .native-app .yuku-app-home > * {

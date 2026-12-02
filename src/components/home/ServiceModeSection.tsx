@@ -24,7 +24,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
   ];
 
   return (
-    <section className="relative w-full bg-transparent py-4 sm:py-8">
+    <section className="relative w-full bg-transparent pt-6 pb-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-end justify-between gap-3 sm:mb-5">
           <div className="min-w-0">

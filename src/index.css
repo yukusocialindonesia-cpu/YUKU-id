@@ -1229,18 +1229,6 @@ html {
     radial-gradient(ellipse 92% 420px at 50% 73%, rgba(102, 30, 200, .055) 0%, rgba(102, 30, 200, 0) 72%);
 }
 
-.native-app .yuku-app-home::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 78% 260px at -8% 18%, transparent 66%, rgba(133, 78, 218, .24) 67%, rgba(133, 78, 218, .24) 68.2%, transparent 69.2%),
-    radial-gradient(ellipse 82% 300px at 108% 48%, transparent 67%, rgba(151, 104, 226, .22) 68%, rgba(151, 104, 226, .22) 69.2%, transparent 70.2%),
-    radial-gradient(ellipse 68% 230px at 8% 88%, transparent 67%, rgba(133, 78, 218, .18) 68%, rgba(133, 78, 218, .18) 69.2%, transparent 70.2%);
-}
-
 .native-app .yuku-app-home > * {
   position: relative;
   z-index: 1;

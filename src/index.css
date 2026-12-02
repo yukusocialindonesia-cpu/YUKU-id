@@ -1423,3 +1423,31 @@ html {
   content: none !important;
   display: none !important;
 }
+
+
+/* Native homepage visual refinement: edge-to-edge hero and softer atmospheric
+   lavender/purple canvas. Keep image source/admin-managed content unchanged. */
+.native-app body:has(.yuku-app-home) {
+  background-color: #F2DFFF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+.native-app .yuku-app-home {
+  background: transparent !important;
+  background-image: none !important;
+}
+.native-app .yuku-app-home > section:first-of-type {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-top: 6px !important;
+  padding-bottom: 8px !important;
+}
+.native-app .yuku-app-home > section:first-of-type > div {
+  width: 100% !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}

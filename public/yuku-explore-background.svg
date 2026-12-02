@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0E9FF"/>
+      <stop offset=".42" stop-color="#F8F5FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="wave-back" x1="0" y1="0" x2="1" y2=".8">
+      <stop offset="0" stop-color="#C9A9F2" stop-opacity=".30"/>
+      <stop offset=".5" stop-color="#B98BEA" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#DCCAF7" stop-opacity=".30"/>
+    </linearGradient>
+    <linearGradient id="wave-mid" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".70"/>
+      <stop offset=".52" stop-color="#DCCAF7" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="wave-front" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#E7D9FA" stop-opacity=".68"/>
+      <stop offset=".48" stop-color="#C9A8EF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#F0E7FC" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".82"/>
+    </linearGradient>
+  </defs>
+  <rect width="390" height="1200" fill="url(#base)"/>
+  <path d="M0 0H390V176 C344 150 319 116 276 112 C226 107 202 151 151 158 C94 166 55 126 0 145Z" fill="url(#wave-back)"/>
+  <path d="M0 72 C51 52 91 76 132 91 C184 111 220 78 266 69 C314 59 352 81 390 105 V238 C342 205 309 190 266 197 C213 206 185 244 132 238 C79 232 42 199 0 213Z" fill="url(#wave-mid)"/>
+  <path d="M0 148 C48 123 91 143 132 165 C178 189 218 181 258 157 C307 127 350 139 390 165 V310 C344 282 307 270 267 280 C216 293 178 323 128 311 C79 299 42 270 0 286Z" fill="url(#wave-front)"/>
+  <path d="M0 145 C55 126 94 157 139 174 C188 193 222 171 267 145 C311 120 350 137 390 158" fill="none" stroke="#FFFFFF" stroke-opacity=".58" stroke-width="1.4"/>
+  <path d="M0 286 C48 264 87 291 130 308 C181 329 218 300 266 280 C313 261 353 278 390 300" fill="none" stroke="#FFFFFF" stroke-opacity=".34" stroke-width="1.1"/>
+  <rect y="250" width="390" height="230" fill="url(#fade)"/>
+</svg>

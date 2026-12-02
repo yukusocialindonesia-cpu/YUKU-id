@@ -237,7 +237,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             aria-hidden="true"
             loading="eager"
             decoding="async"
-            className="pointer-events-none absolute z-20 -top-6 right-[-5px] w-[48%] max-w-[215px] h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,5,45,0.42)]"
+            className="pointer-events-none absolute z-20 -top-1 right-1 w-[42%] max-w-[175px] h-auto object-contain drop-shadow-[0_12px_16px_rgba(20,5,45,0.38)]"
           />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -246,7 +246,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
           <div className="relative z-10 mt-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-white/85">
+            <span className="inline-flex max-w-[62%] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] text-white/85 whitespace-nowrap">
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
             <h1 className="mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>

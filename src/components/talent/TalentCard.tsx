@@ -92,7 +92,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_6px_20px_rgba(108,29,201,0.11)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
           {hasRealPhoto ? (
@@ -112,12 +112,12 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#260D3D]/90 via-[#260D3D]/12 to-black/5" />
           {isNew && (
-            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 text-[8px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
+            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 text-[9px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
               BARU
             </span>
           )}
           {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className={`absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1.5 py-0.5 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
+            <span className={`absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1.5 py-0.5 text-[9px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
             </span>
           )}
@@ -147,7 +147,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             )}
             <div className="mt-1.5 flex items-center justify-between gap-1">
               {talent.city && (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[12px] font-medium text-white/85">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-medium text-white/90">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>

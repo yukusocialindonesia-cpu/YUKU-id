@@ -21,6 +21,18 @@ interface HomePageProps {
 
 const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
 
+/**
+ * Native Beranda scrolls inside MainLayout's <main>; the regular web page
+ * scrolls the document. Read the active scrollport so pull-to-refresh only
+ * starts when the actual content area is at its top.
+ */
+function getHomeScrollTop(): number {
+  const nativeMain = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
+  if (nativeMain) return nativeMain.scrollTop;
+
+  return document.scrollingElement?.scrollTop ?? window.scrollY;
+}
+
 function readMobileHeroSlidesCache(): HeroSlideRow[] {
   try {
     const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
@@ -95,7 +107,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [refreshKey, setRefreshKey] = useState(0);
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
-    if (window.scrollY > 0 || refreshing) {
+    if (getHomeScrollTop() > 0 || refreshing) {
       touchStartY.current = null;
       return;
     }
@@ -104,14 +116,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   }, [refreshing]);
 
   const handleTouchMove = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartY.current === null || window.scrollY > 0 || refreshing) return;
+    if (touchStartY.current === null || getHomeScrollTop() > 0 || refreshing) return;
     const distance = (event.touches[0]?.clientY ?? touchStartY.current) - touchStartY.current;
     pullDistance.current = Math.max(0, Math.min(distance, 130));
     setPullOffset(pullDistance.current);
   }, [refreshing]);
 
   const handleTouchEnd = useCallback(() => {
-    const shouldRefresh = touchStartY.current !== null && pullDistance.current >= 85 && window.scrollY <= 0 && !refreshing;
+    const shouldRefresh = touchStartY.current !== null && pullDistance.current >= 85 && getHomeScrollTop() <= 0 && !refreshing;
     touchStartY.current = null;
     pullDistance.current = 0;
     setPullOffset(0);

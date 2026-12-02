@@ -1225,3 +1225,23 @@ html {
   background: transparent !important;
   background-image: none !important;
 }
+
+
+/* Native Jelajah: reuse the approved full-width lavender artwork from Beranda.
+   Keep the sticky search/filter surface opaque; only the page canvas is transparent.
+   This is a background-only change and does not alter scroll or filter behavior. */
+.native-app body:has(.yuku-app-explore) {
+  background-color: #F7F2FF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.native-app body:has(.yuku-app-explore) #root,
+.native-app body:has(.yuku-app-explore) #root .yuku-app-shell,
+.native-app body:has(.yuku-app-explore) #root .yuku-app-shell > main,
+.native-app body:has(.yuku-app-explore) .yuku-app-explore {
+  background: transparent !important;
+  background-image: none !important;
+}

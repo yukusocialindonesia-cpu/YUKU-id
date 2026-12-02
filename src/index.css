@@ -1214,7 +1214,7 @@ html {
   background-color: #F7F2FF !important;
   background-image: url('/yuku-home-background.svg') !important;
   background-position: center top !important;
-  background-size: 100% 100dvh !important;
+  background-size: 100% auto !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }

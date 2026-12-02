@@ -121,12 +121,12 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label="Filter lokasi kota"
-          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-white border rounded-xl text-left transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-[#F0E8FA] border border-[#E4D8F2] rounded-xl text-left transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
             isOpen
-              ? 'border-purple-400 bg-white'
+              ? 'border-purple-400 bg-[#F0E8FA]'
               : selectedCity !== 'Semua Kota'
-              ? 'border-purple-300 bg-[#F6F1FF] text-purple-950 font-semibold'
-              : 'border-slate-200 hover:bg-slate-100/70 text-slate-700'
+              ? 'border-purple-300 bg-[#E8DDF5] text-purple-950 font-semibold'
+              : 'border-[#E4D8F2] hover:bg-[#E8DDF5] text-slate-700'
           }`}
         >
           <MapPin className="w-4 h-4 text-purple-700 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

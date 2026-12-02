@@ -296,9 +296,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
 
+  // Index categories once so filtering many Talent profiles uses O(1) lookups.
+  const categoriesById = useMemo(
+    () => new Map(categories.map((category) => [category.id, category])),
+    [categories]
+  );
+
   // Keep this helper at component scope: the catalogue cards also use it.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
-    const category = categories.find((item) => item.id === categoryId);
+    const category = categoriesById.get(categoryId);
     if (!category) return false;
     const profileAllowsMode = mode === 'online'
       ? talent.serviceMode?.includes('Online')
@@ -361,18 +367,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         nearestTalentDistances?.[talent.id] == null
       ) return false;
       return true;
-    }).sort((a, b) => {
-      if (!customerLocation || !nearestTalentDistances || selectedMode === 'online' || Object.keys(nearestTalentDistances).length === 0) return 0;
-      const distanceA = a.serviceMode === 'Online Only' ? Number.POSITIVE_INFINITY : (nearestTalentDistances[a.id] ?? Number.POSITIVE_INFINITY);
-      const distanceB = b.serviceMode === 'Online Only' ? Number.POSITIVE_INFINITY : (nearestTalentDistances[b.id] ?? Number.POSITIVE_INFINITY);
-      return distanceA - distanceB;
     }).map((talent) => ({
       ...talent,
       distanceKm: customerLocation && nearestTalentDistances && selectedMode !== 'online' && talent.serviceMode !== 'Online Only'
         ? nearestTalentDistances[talent.id]
         : undefined,
     }));
-  }, [talents, categories, user?.id, selectedActivity, selectedCity, selectedGender, selectedMode, searchQuery, customerLocation, nearestTalentDistances]);
+  }, [talents, categoriesById, user?.id, selectedActivity, selectedCity, selectedGender, selectedMode, searchQuery, customerLocation, nearestTalentDistances]);
 
   useEffect(() => {
     const sentinel = loadMoreSentinelRef.current;

@@ -1212,3 +1212,15 @@ html {
 .native-app .yuku-app-home {
   background: #F7F2FF url('/yuku-home-background.svg') center top / 100% 100% no-repeat !important;
 }
+
+
+/* Native Android edge-to-edge homepage canvas:
+   let the same artwork continue behind the transparent status bar. */
+.native-app body:has(.yuku-app-home) {
+  background: #F7F2FF url('/yuku-home-background.svg') center top / 100% 100dvh no-repeat fixed !important;
+  background-image: url('/yuku-home-background.svg') !important;
+}
+.native-app body:has(.yuku-app-home) #root,
+.native-app body:has(.yuku-app-home) .yuku-app-shell {
+  background: transparent !important;
+}

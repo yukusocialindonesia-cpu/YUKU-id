@@ -1401,19 +1401,23 @@ html {
 }
 
 
-/* NATIVE BERANDA — single permanent canvas color.
-   One solid YUKU lavender-white across status-bar safe area, root, shell,
-   main content and homepage. Individual cards and bottom navigation retain
-   their own white surfaces. This final rule supersedes older background art. */
-.native-app body:has(.yuku-app-home),
+/* Native Beranda: one continuous purple-lavender wave background inspired by the approved reference.
+   Keep cards and bottom navigation white; website and desktop are untouched. */
+.native-app body:has(.yuku-app-home) {
+  background-color: #EEDCFF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
 .native-app body:has(.yuku-app-home) #root,
 .native-app body:has(.yuku-app-home) .yuku-app-shell,
 .native-app body:has(.yuku-app-home) .yuku-app-shell > main,
 .native-app .yuku-app-home {
-  background: #F8F4FE !important;
-  background-color: #F8F4FE !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  background-attachment: scroll !important;
 }
 .native-app .yuku-app-home::before {
   content: none !important;

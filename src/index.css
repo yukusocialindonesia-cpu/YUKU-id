@@ -1207,20 +1207,21 @@ html {
 
 
 
-/* YUKU native homepage uses one static artwork asset.
-   No CSS gradients, pseudo-elements, or layered decorative effects. */
-.native-app .yuku-app-home {
-  background: #F7F2FF url('/yuku-home-background.svg') center top / 100% 100% no-repeat !important;
-}
-
-
-/* Native Android edge-to-edge homepage canvas:
-   let the same artwork continue behind the transparent status bar. */
+/* Native homepage: render the artwork exactly once on the fixed body canvas.
+   The page itself stays transparent, preventing a second stretched copy from
+   creating a visible seam below the Android status bar. */
 .native-app body:has(.yuku-app-home) {
-  background: #F7F2FF url('/yuku-home-background.svg') center top / 100% 100dvh no-repeat fixed !important;
+  background-color: #F7F2FF !important;
   background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100% 100dvh !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
 }
 .native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell {
+.native-app body:has(.yuku-app-home) .yuku-app-shell,
+.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
+.native-app .yuku-app-home {
   background: transparent !important;
+  background-image: none !important;
 }

@@ -1436,5 +1436,5 @@ html {
   min-height: 0 !important;
 }
 .native-app .yuku-app-shell:has(.yuku-app-home) .yuku-app-home {
-  padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  padding-bottom: calc(120px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
 }

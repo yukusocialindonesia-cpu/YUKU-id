@@ -1264,6 +1264,25 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .native-app .yuku-app-home::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: url('/yuku-app-icon-transparent.png');
+  background-repeat: repeat;
+  background-size: 190px 190px;
+  background-position: 18px 26px;
+  opacity: .045;
+  pointer-events: none;
+}
+
+.native-app .yuku-app-home > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-app .yuku-app-home::after {
     animation: none;
   }
 }

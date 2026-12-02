@@ -127,6 +127,7 @@ body {
 :root {
   /* Consolidated global design tokens; final pre-existing values are preserved. */
   color-scheme: light;
+  --yuku-primary: #661EC8;
   --yuku-primary-royal: #661EC8;
   --yuku-primary-dark: #4F169D;
   --yuku-background: #FBF8FF;
@@ -157,7 +158,6 @@ body {
   --yuku-control-radius: 12px;
   --yuku-card-shadow: 0 5px 18px rgba(79, 22, 157, .07);
   --yuku-panel-shadow: 0 10px 28px rgba(79, 22, 157, .08);
-  --yuku-primary: #661EC8;
   --yuku-brand-magenta: #661EC8;
   --yuku-brand-orange: #661EC8;
 }

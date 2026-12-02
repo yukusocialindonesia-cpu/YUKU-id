@@ -92,7 +92,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_6px_20px_rgba(108,29,201,0.11)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#DDCCFF] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EEE5FF]">
           {hasRealPhoto ? (
@@ -147,7 +147,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             )}
             <div className="mt-1.5 flex items-center justify-between gap-1">
               {talent.city && (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-medium text-white/90">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-medium text-white/85">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>

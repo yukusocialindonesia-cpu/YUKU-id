@@ -1,44 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1400" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1600" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="0.16" y2="1">
-      <stop offset="0" stop-color="#F0D5FF"/>
-      <stop offset=".22" stop-color="#F8E9FF"/>
-      <stop offset=".48" stop-color="#EBD9FF"/>
-      <stop offset=".74" stop-color="#F4E7FF"/>
-      <stop offset="1" stop-color="#E8D5FF"/>
+    <linearGradient id="base" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#F7DFFF"/>
+      <stop offset=".24" stop-color="#F1D8FF"/>
+      <stop offset=".52" stop-color="#F8E9FF"/>
+      <stop offset=".78" stop-color="#EBD2FF"/>
+      <stop offset="1" stop-color="#F5D9FF"/>
     </linearGradient>
-    <linearGradient id="wave-purple" x1="0" y1="0" x2="1" y2=".8">
-      <stop offset="0" stop-color="#A735F0" stop-opacity=".34"/>
-      <stop offset=".48" stop-color="#7B2BD2" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#D34BEF" stop-opacity=".24"/>
+    <linearGradient id="violetWave" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#8B20E8" stop-opacity=".62"/>
+      <stop offset=".48" stop-color="#B13AF0" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#7625D6" stop-opacity=".52"/>
     </linearGradient>
-    <linearGradient id="wave-light" x1="0" y1="0" x2="1" y2=".2">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
-      <stop offset=".52" stop-color="#D6B4FF" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".52"/>
+    <linearGradient id="pinkWave" x1="0" y1="0" x2="1" y2=".15">
+      <stop offset="0" stop-color="#E64CF4" stop-opacity=".46"/>
+      <stop offset=".52" stop-color="#C45CF4" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#F28BFA" stop-opacity=".48"/>
     </linearGradient>
-    <linearGradient id="wave-pink" x1="0" y1="0" x2="1" y2=".3">
-      <stop offset="0" stop-color="#F28BFF" stop-opacity=".24"/>
-      <stop offset=".55" stop-color="#B65BEE" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#F7B7FF" stop-opacity=".28"/>
-    </linearGradient>
-    <radialGradient id="glow">
+    <linearGradient id="lightWave" x1="0" y1="0" x2="1" y2=".1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#E8C8FF" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".66"/>
+    </linearGradient>
+    <radialGradient id="purpleGlow">
+      <stop offset="0" stop-color="#A52DF1" stop-opacity=".62"/>
+      <stop offset=".62" stop-color="#C65BFA" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#DCA8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkGlow">
+      <stop offset="0" stop-color="#F45DF2" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F45DF2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="whiteGlow">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/>
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
   </defs>
-  <rect width="390" height="1400" fill="url(#base)"/>
-  <ellipse cx="26" cy="110" rx="150" ry="190" fill="url(#glow)" opacity=".7"/>
-  <ellipse cx="372" cy="420" rx="150" ry="220" fill="url(#glow)" opacity=".55"/>
-  <ellipse cx="35" cy="950" rx="170" ry="230" fill="url(#glow)" opacity=".48"/>
-  <path d="M0 150 C72 95 116 145 174 164 C244 188 296 94 390 120 L390 340 C316 314 265 366 195 345 C121 322 69 286 0 330Z" fill="url(#wave-purple)"/>
-  <path d="M0 300 C62 260 112 286 166 316 C229 352 303 278 390 302 L390 510 C320 480 260 530 192 508 C114 482 65 450 0 482Z" fill="url(#wave-light)"/>
-  <path d="M0 520 C78 472 122 518 184 544 C255 574 321 504 390 530 L390 740 C314 710 256 758 188 736 C116 712 58 672 0 708Z" fill="url(#wave-pink)"/>
-  <path d="M0 760 C66 710 126 746 182 780 C248 820 314 744 390 770 L390 1000 C322 972 264 1022 190 996 C120 972 62 930 0 964Z" fill="url(#wave-purple)"/>
-  <path d="M0 1010 C76 968 126 1000 184 1034 C248 1070 318 1002 390 1028 L390 1240 C320 1210 256 1260 188 1236 C112 1210 58 1170 0 1204Z" fill="url(#wave-light)"/>
-  <path d="M0 1240 C70 1198 126 1234 184 1260 C250 1290 320 1220 390 1248 V1400 H0Z" fill="url(#wave-pink)"/>
-  <g fill="#FFFFFF" opacity=".34">
-    <circle cx="42" cy="390" r="3"/><circle cx="346" cy="590" r="4"/><circle cx="70" cy="870" r="3"/>
-    <circle cx="310" cy="1110" r="3"/><circle cx="140" cy="1320" r="4"/>
+  <rect width="390" height="1600" fill="url(#base)"/>
+  <ellipse cx="-12" cy="270" rx="170" ry="300" fill="url(#purpleGlow)"/>
+  <ellipse cx="390" cy="650" rx="165" ry="260" fill="url(#pinkGlow)"/>
+  <ellipse cx="8" cy="1110" rx="180" ry="260" fill="url(#purpleGlow)"/>
+  <ellipse cx="360" cy="1450" rx="190" ry="240" fill="url(#pinkGlow)"/>
+  <ellipse cx="185" cy="500" rx="240" ry="120" fill="url(#whiteGlow)" opacity=".62" filter="url(#soft)"/>
+  <path d="M0 90 C70 20 126 68 184 106 C252 151 315 42 390 66 L390 260 C312 224 254 300 184 270 C110 238 60 190 0 230Z" fill="url(#violetWave)"/>
+  <path d="M0 205 C72 146 124 202 186 236 C250 270 324 186 390 206 L390 370 C312 338 260 394 188 374 C116 352 60 310 0 340Z" fill="url(#lightWave)"/>
+  <path d="M0 510 C72 430 128 488 188 526 C260 570 322 472 390 500 L390 700 C314 668 254 744 184 712 C112 680 58 620 0 666Z" fill="url(#pinkWave)"/>
+  <path d="M0 650 C68 590 126 650 184 684 C250 724 322 636 390 660 L390 850 C318 822 256 884 186 860 C112 834 60 776 0 808Z" fill="url(#lightWave)"/>
+  <path d="M0 900 C72 824 128 878 190 916 C254 958 320 866 390 894 L390 1100 C316 1068 256 1138 186 1110 C114 1080 60 1020 0 1060Z" fill="url(#violetWave)"/>
+  <path d="M0 1060 C72 1000 128 1050 188 1086 C254 1128 322 1040 390 1068 L390 1260 C316 1230 254 1292 184 1270 C112 1246 58 1184 0 1220Z" fill="url(#lightWave)"/>
+  <path d="M0 1320 C70 1248 128 1308 190 1344 C258 1386 320 1296 390 1322 V1600 H0Z" fill="url(#pinkWave)"/>
+  <path d="M0 1450 C74 1388 130 1442 190 1474 C260 1512 322 1432 390 1452 V1600 H0Z" fill="url(#violetWave)" opacity=".68"/>
+  <g fill="#FFFFFF" opacity=".42">
+    <circle cx="38" cy="392" r="3"/><circle cx="344" cy="575" r="4"/><circle cx="68" cy="820" r="3"/>
+    <circle cx="314" cy="1012" r="3"/><circle cx="142" cy="1354" r="4"/>
   </g>
 </svg>

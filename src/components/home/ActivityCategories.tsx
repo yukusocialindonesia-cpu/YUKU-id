@@ -80,7 +80,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[108px] animate-pulse rounded-2xl border border-[#661EC8]/10 bg-white sm:h-[112px]" />
+              <div key={i} className="h-[108px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[112px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -112,7 +112,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[108px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-[#6C1DCB]/15 bg-white px-3 py-3 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[112px] sm:rounded-[20px]"
+                className="group flex min-h-[108px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-[#DCD3EA] bg-white px-3 py-3 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[112px] sm:rounded-[20px]"
               >
                 <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110 sm:h-12 sm:w-12">
                   {getIcon(cat.iconName, cat.title)}

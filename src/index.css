@@ -1232,7 +1232,7 @@ html {
    This is a background-only change and does not alter scroll or filter behavior. */
 .native-app body:has(.yuku-app-explore) {
   background-color: #F7F2FF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: url('/yuku-explore-background.svg') !important;
   background-position: center top !important;
   background-size: 100% auto !important;
   background-repeat: no-repeat !important;

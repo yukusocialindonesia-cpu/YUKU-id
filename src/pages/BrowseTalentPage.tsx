@@ -609,7 +609,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </section>
         <div className="mt-2.5 flex items-center gap-3 border-t border-purple-100 px-1 pt-2.5 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F1EAFB] p-1.5 sm:flex-none">
+          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F7F3FC] p-1 sm:flex-none">
             {[
               { id: 'all', label: 'Semua' },
               { id: 'offline', label: 'Offline' },
@@ -620,7 +620,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedMode(mode.id)}
                 aria-pressed={selectedMode === mode.id}
-                className={`min-h-11 rounded-xl px-2 text-xs font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md' : 'text-slate-600 hover:bg-white'}`}
+                className={`min-h-11 rounded-xl px-2 text-xs font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
               >
                 {mode.label}
               </button>

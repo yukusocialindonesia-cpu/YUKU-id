@@ -111,14 +111,14 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#260D3D]/90 via-[#260D3D]/12 to-black/5" />
-          {isNew && (
-            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 text-[9px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
-              BARU
+          {serviceModeLabel(talent.serviceMode, priceMode) && (
+            <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
+              <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
             </span>
           )}
-          {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className={`absolute right-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1.5 py-0.5 text-[9px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
-              <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
+          {isNew && (
+            <span className="absolute right-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0 text-[8px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
+              BARU
             </span>
           )}
           <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
@@ -201,10 +201,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
 
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/70 to-transparent" />
 
-        {/* Badge BARU tetap di atas; status ketersediaan dipindah ke bawah foto. */}
+        {/* Badge mode di kiri dan BARU di kanan, sejajar di bagian atas foto. */}
+        {serviceModeLabel(talent.serviceMode, priceMode) && (
+          <span className={`absolute top-3 left-3 max-w-[68%] truncate rounded-full border border-white/55 bg-white/20 px-2 py-1 text-[9.5px] font-bold text-white backdrop-blur-sm ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/90' : 'bg-[#260D3D]/70'}`}>
+            {serviceModeLabel(talent.serviceMode, priceMode)}
+          </span>
+        )}
         {isNew && (
           <div className="absolute top-3 right-3">
-            <span className="shrink-0 inline-flex items-center h-[22px] px-2.5 rounded-full bg-amber-400 text-amber-950 text-[9.5px] font-extrabold tracking-widest">
+            <span className="shrink-0 inline-flex items-center h-[19px] px-2 rounded-full bg-amber-400 text-amber-950 text-[8.5px] font-extrabold tracking-widest">
               BARU
             </span>
           </div>
@@ -216,11 +221,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.city && <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0" />{talent.city}</span>}
             {talent.distanceKm != null && <span className="text-[11px] font-semibold text-emerald-200">± {talent.distanceKm.toFixed(1)} km dari Anda</span>}
           </span>
-          {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className="text-[11px] bg-white/20 backdrop-blur-sm border border-white/30 px-2 py-0.5 rounded-full">
-              {serviceModeLabel(talent.serviceMode, priceMode)}
-            </span>
-          )}
+
         </div>
       </div>
 

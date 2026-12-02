@@ -537,8 +537,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        <div className="relative mt-1 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2">
-          <div id="jelajah-advanced-filters" className={`${showMoreFilters ? "block" : "hidden"} lg:block space-y-1.5 sm:space-y-4`}>
+        <div className={`${showMoreFilters ? "block" : "hidden lg:block"} relative mt-1 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
+          <div id="jelajah-advanced-filters" className="space-y-1.5 sm:space-y-4">
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-2 sm:pt-4 border-t border-purple-100/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
             {/* Gender Segmented */}
@@ -577,7 +577,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-2 border-t border-purple-100 pt-2 sm:mt-3 sm:pt-3">
+        <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-3 sm:pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
@@ -607,7 +607,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mt-2.5 flex items-center gap-3 border-t border-purple-100 px-1 pt-2.5 sm:block" aria-label="Filter mode layanan">
+        <div className="mt-1.5 flex items-center gap-3 border-t border-purple-100 px-1 pt-1.5 sm:mt-2.5 sm:pt-2.5 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F7F3FC] p-1 sm:flex-none">
             {[

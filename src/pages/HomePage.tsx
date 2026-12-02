@@ -66,7 +66,7 @@ const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: Ap
       {brokenSlides[slide.id] ? (
         <div aria-hidden="true" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
       ) : (
-        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
+        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover object-[center_42%] transition-opacity duration-700 motion-reduce:transition-none" />
       )}
     </React.Fragment>)}
     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
@@ -214,7 +214,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="relative px-0 pt-0 pb-0 lg:hidden">
-        <div className="relative isolate min-h-[780px] overflow-hidden rounded-none border-0 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] px-4 pt-[170px] pb-5 text-white shadow-none">
+        <div className="relative isolate min-h-[570px] overflow-hidden rounded-none border-0 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] px-4 pt-[145px] pb-5 text-white shadow-none">
           <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
           <div className="yuku-native-home-brand absolute left-5 right-5 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex items-center justify-between gap-3">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[62px]" onClick={() => onNavigate('/')} />

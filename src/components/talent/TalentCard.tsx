@@ -112,7 +112,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#260D3D]/90 via-[#260D3D]/12 to-black/5" />
           {isNew && (
-            <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#6C1DC9] shadow-sm">
+            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0.5 text-[8px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
               BARU
             </span>
           )}

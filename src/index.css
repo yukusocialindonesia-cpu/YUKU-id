@@ -1233,22 +1233,14 @@ html {
   content: "";
   position: absolute;
   z-index: 0;
-  top: 235px;
-  left: 8%;
-  width: 84%;
-  height: 118px;
+  inset: 0;
   pointer-events: none;
-  opacity: .28;
-  background: linear-gradient(
-    105deg,
-    rgba(143, 104, 230, 0) 0%,
-    rgba(143, 104, 230, .10) 22%,
-    rgba(193, 157, 255, .22) 52%,
-    rgba(111, 151, 245, .10) 82%,
-    rgba(111, 151, 245, 0) 100%
-  );
-  border-radius: 48% 52% 46% 54% / 35% 28% 72% 65%;
-  transform: rotate(-5deg);
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 78% 150px at -8% 24%, transparent 63%, rgba(143, 104, 230, .13) 64%, transparent 66%),
+    radial-gradient(ellipse 76% 170px at 108% 47%, transparent 63%, rgba(111, 151, 245, .11) 64%, transparent 66%),
+    radial-gradient(ellipse 82% 165px at -10% 72%, transparent 63%, rgba(193, 157, 255, .14) 64%, transparent 66%),
+    radial-gradient(ellipse 74% 150px at 110% 91%, transparent 63%, rgba(143, 104, 230, .10) 64%, transparent 66%);
 }
 
 .native-app .yuku-app-home > * {

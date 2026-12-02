@@ -65,8 +65,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
-    : 'yuku-app-bottom-nav md:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
+    ? 'yuku-app-bottom-nav lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
+    : 'yuku-app-bottom-nav lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {
     return (
@@ -113,7 +113,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   return (
     <>
     {isMenuOpen && (
-      <div className="fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="Menu YUKU">
+      <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu YUKU">
         <button type="button" aria-label="Tutup menu" onClick={() => setIsMenuOpen(false)} className="absolute inset-0 h-full w-full bg-[#1B1028]/40" />
         <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E9DFFF] bg-[#FBF8FF] shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
           <div className="flex items-center justify-between border-b border-[#E9DFFF] px-4 py-3">

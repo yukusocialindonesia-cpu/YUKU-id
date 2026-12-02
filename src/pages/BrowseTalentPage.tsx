@@ -528,7 +528,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}
-        <div className="hidden sm:block relative mt-2 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:rounded-[22px] sm:p-5">
+        <div className="hidden lg:block relative mt-2 rounded-2xl border border-[#E9DDF8] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:rounded-[22px] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-100 bg-white/90 px-2 py-1.5 sm:px-3">
             <button type="button" onClick={handleUseMyLocation} disabled={gpsLoading} aria-label="Gunakan lokasi GPS saya" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60">
               <MapPin className="h-4 w-4 shrink-0" />

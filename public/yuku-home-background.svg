@@ -1,14 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1600" preserveAspectRatio="none">
  <defs>
-  <linearGradient id="base" x1="0" y1="0" x2=".25" y2="1">
-   <stop offset="0" stop-color="#F6DFFF"/><stop offset=".35" stop-color="#F2D9FF"/><stop offset=".7" stop-color="#F7E9FF"/><stop offset="1" stop-color="#EED7FF"/>
+  <linearGradient id="base" x1="0" y1="0" x2=".2" y2="1">
+   <stop offset="0" stop-color="#F7F1FF"/>
+   <stop offset=".42" stop-color="#FBF8FF"/>
+   <stop offset="1" stop-color="#F8F3FF"/>
   </linearGradient>
-  <radialGradient id="violet"><stop stop-color="#9B28E8" stop-opacity=".62"/><stop offset=".55" stop-color="#B64BF0" stop-opacity=".27"/><stop offset="1" stop-color="#B64BF0" stop-opacity="0"/></radialGradient>
-  <radialGradient id="pink"><stop stop-color="#F276F4" stop-opacity=".48"/><stop offset="1" stop-color="#F276F4" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glow"><stop stop-color="#FFFFFF" stop-opacity=".78"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-  <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+  <radialGradient id="violet">
+   <stop stop-color="#A879E8" stop-opacity=".18"/>
+   <stop offset=".58" stop-color="#B995ED" stop-opacity=".08"/>
+   <stop offset="1" stop-color="#B995ED" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="pink">
+   <stop stop-color="#E9A6E9" stop-opacity=".16"/>
+   <stop offset="1" stop-color="#E9A6E9" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glow">
+   <stop stop-color="#FFFFFF" stop-opacity=".42"/>
+   <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
   <linearGradient id="softWave" x1="0" y1="0" x2="1" y2=".2">
-   <stop stop-color="#A83CEB" stop-opacity=".22"/><stop offset=".5" stop-color="#F7C8FF" stop-opacity=".12"/><stop offset="1" stop-color="#8B36D8" stop-opacity=".2"/>
+   <stop stop-color="#A879E8" stop-opacity=".10"/>
+   <stop offset=".5" stop-color="#F3DDF8" stop-opacity=".08"/>
+   <stop offset="1" stop-color="#9C78DB" stop-opacity=".10"/>
   </linearGradient>
  </defs>
  <rect width="390" height="1600" fill="url(#base)"/>
@@ -22,7 +36,7 @@
   <ellipse cx="190" cy="520" rx="250" ry="150" fill="url(#glow)"/>
   <ellipse cx="200" cy="1120" rx="260" ry="160" fill="url(#glow)"/>
  </g>
- <path d="M-30 170 C60 90 118 150 180 176 C250 206 322 112 430 152 L430 260 C330 228 260 292 182 270 C102 248 50 214 -30 278Z" fill="url(#softWave)" opacity=".65" filter="url(#blur)"/>
- <path d="M-30 760 C60 690 120 744 185 770 C260 800 330 720 430 750 L430 860 C330 830 258 890 180 866 C100 842 45 810 -30 872Z" fill="url(#softWave)" opacity=".55" filter="url(#blur)"/>
- <path d="M-30 1320 C65 1240 124 1300 188 1328 C260 1360 330 1270 430 1305 L430 1420 C330 1385 260 1445 182 1420 C100 1395 48 1360 -30 1430Z" fill="url(#softWave)" opacity=".55" filter="url(#blur)"/>
+ <path d="M-30 170 C60 90 118 150 180 176 C250 206 322 112 430 152 L430 260 C330 228 260 292 182 270 C102 248 50 214 -30 278Z" fill="url(#softWave)" opacity=".30" filter="url(#blur)"/>
+ <path d="M-30 760 C60 690 120 744 185 770 C260 800 330 720 430 750 L430 860 C330 830 258 890 180 866 C100 842 45 810 -30 872Z" fill="url(#softWave)" opacity=".24" filter="url(#blur)"/>
+ <path d="M-30 1320 C65 1240 124 1300 188 1328 C260 1360 330 1270 430 1305 L430 1420 C330 1385 260 1445 182 1420 C100 1395 48 1360 -30 1430Z" fill="url(#softWave)" opacity=".22" filter="url(#blur)"/>
 </svg>

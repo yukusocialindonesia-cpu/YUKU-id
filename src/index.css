@@ -1208,8 +1208,8 @@ html {
 
 
 /* =========================================================
-   YUKU HOME — flowing organic wave background
-   One decorative layer: no circles, rings, or radial ornaments.
+   YUKU HOME — unified flowing wave background
+   Broad, connected organic shapes; no circles, rings, or thin stripes.
    ========================================================= */
 .native-app .yuku-app-home {
   position: relative;
@@ -1223,7 +1223,7 @@ html {
   z-index: 0;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 1000' preserveAspectRatio='none'%3E%3Cpath d='M-30 165 C55 105 105 225 195 170 S315 105 430 165 L430 245 C320 185 280 285 185 235 S45 180 -30 245Z' fill='%23C9A8FF' fill-opacity='.17'/%3E%3Cpath d='M-35 440 C55 365 115 505 205 440 S325 365 430 430 L430 500 C320 450 275 555 185 500 S45 445 -35 520Z' fill='%23A77BFF' fill-opacity='.10'/%3E%3Cpath d='M-35 710 C60 635 120 770 210 705 S325 635 430 700 L430 775 C325 720 275 825 185 770 S45 715 -35 790Z' fill='%23C9A8FF' fill-opacity='.13'/%3E%3Cpath d='M-30 900 C65 845 120 950 215 900 S330 840 430 890' fill='none' stroke='%238B5CF6' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 1100' preserveAspectRatio='none'%3E%3Cpath d='M-55 115 C35 45 105 65 165 125 C235 195 300 190 445 95 L445 335 C330 425 250 395 175 325 C95 250 35 270 -55 345Z' fill='%23C6A2FF' fill-opacity='.20'/%3E%3Cpath d='M-55 385 C35 315 105 340 175 405 C245 475 315 475 445 385 L445 625 C325 710 250 690 170 610 C95 535 30 555 -55 625Z' fill='%23B58AF7' fill-opacity='.13'/%3E%3Cpath d='M-55 690 C35 620 110 645 180 710 C250 780 320 780 445 690 L445 920 C325 1010 245 985 170 910 C95 835 30 855 -55 925Z' fill='%23D8C2FF' fill-opacity='.17'/%3E%3Cpath d='M-55 970 C40 900 115 930 185 990 C255 1055 330 1050 445 965 L445 1100 L-55 1100Z' fill='%23E9DEFF' fill-opacity='.30'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }

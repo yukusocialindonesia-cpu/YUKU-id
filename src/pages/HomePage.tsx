@@ -53,39 +53,6 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
   }
 }
 
-const MobileHeroBanner: React.FC<{ slides: HeroSlideRow[]; onNavigate: (path: AppRoute) => void }> = ({ slides, onNavigate }) => {
-  const [active, setActive] = useState(0);
-  const [brokenSlides, setBrokenSlides] = useState<Record<string, boolean>>({});
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    setActive(0);
-  }, [slides]);
-
-  useEffect(() => {
-    if (slides.length <= 1 || reduceMotion) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [slides.length, reduceMotion]);
-
-  if (slides.length === 0) return null;
-  const activeSlide = slides[active];
-  const bannerLink = activeSlide?.link_url?.trim() || '';
-  const internalLink = bannerLink.startsWith('/');
-  const externalLink = /^https?:\/\//i.test(bannerLink);
-  return <div className="pointer-events-none absolute inset-0 z-0" aria-label="Banner pilihan YUKU">
-    {slides.map((slide, index) => <React.Fragment key={slide.id}>
-      {brokenSlides[slide.id] ? (
-        <div aria-hidden="true" style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 bg-gradient-to-br from-[#260D3D] via-[#53169D] to-[#6C1DC9] transition-opacity duration-700" />
-      ) : (
-        <img src={slide.mobile_image_url || slide.image_url} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" onError={() => setBrokenSlides((current) => ({ ...current, [slide.id]: true }))} style={{ opacity: index === active ? 1 : 0 }} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none" />
-      )}
-    </React.Fragment>)}
-    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#1B004D]/75 via-[#1B004D]/55 to-[#1B004D]/35" />
-    {internalLink && <button type="button" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} onClick={() => onNavigate(bannerLink as AppRoute)} className="pointer-events-auto absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}
-    {externalLink && <a href={bannerLink} target="_blank" rel="noopener noreferrer" tabIndex={0} aria-label={activeSlide?.title || 'Buka banner'} className="pointer-events-auto absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white" />}
-  </div>;
-};
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
@@ -228,8 +195,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className="relative isolate overflow-visible rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] sm:rounded-[30px]">
-            <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] bg-[radial-gradient(ellipse_at_78%_18%,rgba(190,145,255,0.42),transparent_38%),radial-gradient(ellipse_at_12%_88%,rgba(126,52,224,0.48),transparent_42%),linear-gradient(135deg,#241044_0%,#40136F_48%,#6923B4_100%)] sm:rounded-[30px]">
+            <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-fuchsia-300/10 blur-3xl" />
+            <div className="absolute -bottom-24 left-1/4 h-52 w-52 rounded-full bg-violet-300/15 blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-[#1B0738]/20" />
           </div>
           <img
             src="/hero-popout-upload.png"

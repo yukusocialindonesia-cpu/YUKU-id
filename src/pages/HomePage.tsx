@@ -207,16 +207,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[62px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
+      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="relative px-0 pt-0 pb-0 lg:hidden">
+        <div className="relative isolate min-h-[780px] overflow-hidden rounded-none border-0 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] px-4 pt-[170px] pb-5 text-white shadow-none">
           <MobileHeroBanner slides={heroSlides} onNavigate={onNavigate} />
+          <div className="yuku-native-home-brand absolute left-5 right-5 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex items-center justify-between gap-3">
+            <BrandLogo size="md" showTagline={false} className="[&>img]:h-[62px]" onClick={() => onNavigate('/')} />
+            {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+          </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>

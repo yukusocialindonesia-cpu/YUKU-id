@@ -464,7 +464,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-11 max-[400px]:h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
+              className="h-10 w-full rounded-xl border-0 bg-transparent py-2 pl-10 pr-3 text-xs shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:text-sm"
             />
           </div>
           <button
@@ -474,7 +474,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className="relative inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100 lg:hidden"
+            className="relative inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-3 text-xs font-semibold text-purple-800 shadow-sm active:bg-purple-100 lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -489,7 +489,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-2.5 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-100 disabled:cursor-wait disabled:opacity-60 sm:hidden"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50 px-2.5 text-[11px] font-semibold text-purple-800 transition-colors hover:bg-purple-100 disabled:cursor-wait disabled:opacity-60 sm:hidden"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>
@@ -577,16 +577,19 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-1.5 border-t border-purple-100 pt-1.5 sm:mt-2 sm:pt-2">
-          <p className="mb-1.5 px-1 text-[11px] font-bold tracking-wide text-slate-500">Kategori</p>
-          <div className="flex gap-2 overflow-x-auto overscroll-x-contain px-0.5 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:gap-1.5 sm:pb-0 lg:grid-cols-6">
+        <section aria-label="Pilih jenis aktivitas" className="mt-2 border-t border-purple-100 pt-2 sm:mt-3 sm:pt-3">
+          <div className="mb-2 flex items-center justify-between px-1">
+            <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
+            <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
+          </div>
+          <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-0.5 pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:gap-2 sm:pb-0 lg:grid-cols-6">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-11 min-w-[82px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold leading-none transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+              className={`flex min-h-[68px] min-w-[92px] snap-start shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-semibold leading-none transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
-              <Star className="h-3 w-3 shrink-0 fill-current" />
+              <Star className="h-4 w-4 shrink-0 fill-current" />
               <span className="w-full text-center">Semua</span>
             </button>
             {categories.map((cat) => (
@@ -596,7 +599,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-11 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold leading-tight transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
+                className={`flex min-h-[68px] min-w-[112px] snap-start shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-semibold leading-tight transition-all sm:min-w-0 sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
                 <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4">{getActivityIcon(cat)}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
@@ -604,9 +607,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mt-2 flex items-center gap-2 border-t border-purple-100 px-1 pt-2 sm:block" aria-label="Filter mode layanan">
+        <div className="mt-2.5 flex items-center gap-3 border-t border-purple-100 px-1 pt-2.5 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-xl bg-[#F7F3FC] p-1 sm:flex-none">
+          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F1EAFB] p-1.5 sm:flex-none">
             {[
               { id: 'all', label: 'Semua' },
               { id: 'offline', label: 'Offline' },
@@ -617,7 +620,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedMode(mode.id)}
                 aria-pressed={selectedMode === mode.id}
-                className={`min-h-10 rounded-lg px-2 text-[11px] font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
+                className={`min-h-11 rounded-xl px-2 text-xs font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md' : 'text-slate-600 hover:bg-white'}`}
               >
                 {mode.label}
               </button>

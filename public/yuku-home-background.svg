@@ -1,34 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 460" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1400" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F0E9FF"/>
-      <stop offset=".28" stop-color="#F8F5FF"/>
-      <stop offset=".48" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#FFFFFF"/>
+    <linearGradient id="base" x1="0" y1="0" x2="0.16" y2="1">
+      <stop offset="0" stop-color="#F0D5FF"/>
+      <stop offset=".22" stop-color="#F8E9FF"/>
+      <stop offset=".48" stop-color="#EBD9FF"/>
+      <stop offset=".74" stop-color="#F4E7FF"/>
+      <stop offset="1" stop-color="#E8D5FF"/>
     </linearGradient>
-    <linearGradient id="wave-back" x1="0" y1="0" x2="1" y2=".8">
-      <stop offset="0" stop-color="#C9A9F2" stop-opacity=".30"/>
-      <stop offset=".5" stop-color="#B98BEA" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#DCCAF7" stop-opacity=".30"/>
+    <linearGradient id="wave-purple" x1="0" y1="0" x2="1" y2=".8">
+      <stop offset="0" stop-color="#A735F0" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#7B2BD2" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#D34BEF" stop-opacity=".24"/>
     </linearGradient>
-    <linearGradient id="wave-mid" x1="0" y1="0" x2="1" y2=".2">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".70"/>
-      <stop offset=".52" stop-color="#DCCAF7" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".66"/>
+    <linearGradient id="wave-light" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+      <stop offset=".52" stop-color="#D6B4FF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".52"/>
     </linearGradient>
-    <linearGradient id="wave-front" x1="0" y1="0" x2="1" y2=".3">
-      <stop offset="0" stop-color="#E7D9FA" stop-opacity=".68"/>
-      <stop offset=".48" stop-color="#C9A8EF" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#F0E7FC" stop-opacity=".58"/>
+    <linearGradient id="wave-pink" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#F28BFF" stop-opacity=".24"/>
+      <stop offset=".55" stop-color="#B65BEE" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#F7B7FF" stop-opacity=".28"/>
     </linearGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".96"/>
-    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="390" height="460" fill="url(#base)"/>
-  <path d="M0 0H390V92 C344 78 318 57 276 55 C226 52 202 83 151 88 C94 93 55 68 0 78Z" fill="url(#wave-back)"/>
-  <path d="M0 42 C51 30 91 45 132 55 C184 69 220 47 266 40 C314 33 352 48 390 63 V165 C342 145 309 135 266 140 C213 146 185 172 132 167 C79 162 42 145 0 153Z" fill="url(#wave-mid)"/>
-  <path d="M0 103 C48 86 91 100 132 115 C178 132 218 126 258 109 C307 87 350 96 390 114 V224 C344 204 307 195 267 202 C216 212 178 231 128 222 C79 213 42 192 0 202Z" fill="url(#wave-front)"/>
-  <rect y="160" width="390" height="190" fill="url(#fade)"/>
+  <rect width="390" height="1400" fill="url(#base)"/>
+  <ellipse cx="26" cy="110" rx="150" ry="190" fill="url(#glow)" opacity=".7"/>
+  <ellipse cx="372" cy="420" rx="150" ry="220" fill="url(#glow)" opacity=".55"/>
+  <ellipse cx="35" cy="950" rx="170" ry="230" fill="url(#glow)" opacity=".48"/>
+  <path d="M0 150 C72 95 116 145 174 164 C244 188 296 94 390 120 L390 340 C316 314 265 366 195 345 C121 322 69 286 0 330Z" fill="url(#wave-purple)"/>
+  <path d="M0 300 C62 260 112 286 166 316 C229 352 303 278 390 302 L390 510 C320 480 260 530 192 508 C114 482 65 450 0 482Z" fill="url(#wave-light)"/>
+  <path d="M0 520 C78 472 122 518 184 544 C255 574 321 504 390 530 L390 740 C314 710 256 758 188 736 C116 712 58 672 0 708Z" fill="url(#wave-pink)"/>
+  <path d="M0 760 C66 710 126 746 182 780 C248 820 314 744 390 770 L390 1000 C322 972 264 1022 190 996 C120 972 62 930 0 964Z" fill="url(#wave-purple)"/>
+  <path d="M0 1010 C76 968 126 1000 184 1034 C248 1070 318 1002 390 1028 L390 1240 C320 1210 256 1260 188 1236 C112 1210 58 1170 0 1204Z" fill="url(#wave-light)"/>
+  <path d="M0 1240 C70 1198 126 1234 184 1260 C250 1290 320 1220 390 1248 V1400 H0Z" fill="url(#wave-pink)"/>
+  <g fill="#FFFFFF" opacity=".34">
+    <circle cx="42" cy="390" r="3"/><circle cx="346" cy="590" r="4"/><circle cx="70" cy="870" r="3"/>
+    <circle cx="310" cy="1110" r="3"/><circle cx="140" cy="1320" r="4"/>
+  </g>
 </svg>

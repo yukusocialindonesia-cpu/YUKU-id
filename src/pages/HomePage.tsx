@@ -200,14 +200,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="absolute -bottom-24 left-1/4 h-52 w-52 rounded-full bg-violet-300/15 blur-3xl" />
             <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-[#1B0738]/20" />
           </div>
-          <img
-            src="/hero-popout-upload.png"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute z-20 -top-1 right-1 w-[42%] max-w-[175px] h-auto object-contain drop-shadow-[0_12px_16px_rgba(20,5,45,0.38)]"
-          />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Activity, CalendarDays, Music2, Heart, Utensils, Dumbbell, Gamepad2, Sparkles, Star } from 'lucide-react';
+import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
@@ -9,6 +9,7 @@ import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
+import { renderActivityCategoryIcon } from '../utils/activityCategoryIcons';
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -419,17 +420,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     return items;
   }, [filteredTalents, customerLocation, nearestTalentDistances, selectedMode]);
 
-  const getActivityIcon = (category: ActivityCategory) => {
-    const key = `${category.iconName} ${category.title}`.toLowerCase();
-    if (/run|sport|olahraga|fitness|gym/.test(key)) return <Dumbbell className="h-4 w-4" />;
-    if (/event|calendar|acara|meeting/.test(key)) return <CalendarDays className="h-4 w-4" />;
-    if (/music|musik|karaoke|hiburan/.test(key)) return <Music2 className="h-4 w-4" />;
-    if (/food|kuliner|makan|coffee|kopi/.test(key)) return <Utensils className="h-4 w-4" />;
-    if (/game|gaming|permainan/.test(key)) return <Gamepad2 className="h-4 w-4" />;
-    if (/social|sosial|friend|teman|heart/.test(key)) return <Heart className="h-4 w-4" />;
-    if (/activity|aktivitas/.test(key)) return <Activity className="h-4 w-4" />;
-    return <Sparkles className="h-4 w-4" />;
-  };
+
 
   const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0;
 
@@ -601,7 +592,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 title={cat.title}
                 className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
-                <span className="shrink-0 [&>svg]:h-3.5 [&>svg]:w-3.5 sm:[&>svg]:h-4 sm:[&>svg]:w-4">{getActivityIcon(cat)}</span>
+                <span className="shrink-0 [&>svg]:h-3.5 [&>svg]:w-3.5 sm:[&>svg]:h-4 sm:[&>svg]:w-4">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-4 w-4')}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}

@@ -1468,12 +1468,20 @@ html {
   background-image: none !important;
 }
 
-/* Keep the sticky search/filter area transparent so it reveals the same
-   continuous background underneath, instead of painting a second mismatched wave. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky,
+/* Keep the sticky search/filter area fully opaque while reusing the
+   exact same fixed lavender + wave background as the Jelajah page canvas. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  background-color: #EEDCFF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   background: transparent !important;
-  background-color: transparent !important;
   background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

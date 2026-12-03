@@ -1449,16 +1449,15 @@ html {
 }
 
 
-/* Native Jelajah: use the same continuous YUKU lavender wave artwork as Beranda.
-   Keep the search/filter controls readable while allowing the canvas to show through.
-   No changes to catalogue data, filters, card layout, or scrolling behavior. */
+/* Native Jelajah: reuse the exact same two-part brand canvas as Beranda:
+   the lavender base plus the YUKU wave artwork. Keep it fixed and aligned identically. */
 .native-app body:has(.yuku-app-explore) {
   background-color: #EEDCFF !important;
   background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100% 100% !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
+  background-attachment: fixed !important;
 }
 .native-app body:has(.yuku-app-explore) #root,
 .native-app body:has(.yuku-app-explore) .yuku-app-shell,
@@ -1468,28 +1467,14 @@ html {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+/* Keep the sticky search/filter area transparent so it reveals the same
+   continuous background underneath, instead of painting a second mismatched wave. */
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: rgba(248, 242, 255, 0.94) !important;
-  background-color: rgba(248, 242, 255, 0.94) !important;
-}
-
-
-/* Native Jelajah: repeat the actual YUKU brand wave artwork in the sticky
-   header so its lower edge continues the same wave instead of forming a seam. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background-color: #EBD8FF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: none !important;
-  background-image: none !important;
-  opacity: 1 !important;
 }

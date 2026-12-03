@@ -6,6 +6,7 @@ import { AppRoute } from '../../types/navigation';
 interface PromoCarouselProps {
   promotions: PromotionRow[];
   isLoading?: boolean;
+  nativeVisual?: boolean;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -16,6 +17,7 @@ const DEFAULT_RATIO = 16 / 9;
 export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   promotions,
   isLoading = false,
+  nativeVisual = false,
   onNavigate,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,7 +47,8 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
 
   const totalSlides = promotions.length;
   const rawRatio = imageRatios[promotions[activeIndex]?.id ?? ''] ?? DEFAULT_RATIO;
-  const frameRatio = Math.min(3, Math.max(1.5, rawRatio));
+  // Native Beranda follows Jelajah's natural poster proportions; web stays unchanged.
+  const frameRatio = nativeVisual ? rawRatio : Math.min(3, Math.max(1.5, rawRatio));
 
   const handleNext = useCallback(() => {
     if (totalSlides <= 1) return;
@@ -130,7 +133,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
           >
             {/* Kotak mengikuti rasio asli poster yang sedang tampil (dibatasi 3:2 sampai 3:1), jadi poster tidak terpotong. */}
             <div
-              className="relative w-full touch-pan-y overflow-hidden rounded-[18px] border border-white/90 bg-slate-900 shadow-[0_10px_26px_rgba(108,29,201,0.10)] ring-1 ring-[#6C1DC9]/10 sm:rounded-[28px] sm:shadow-[0_20px_48px_rgba(108,29,201,0.14)]"
+              className={`relative w-full touch-pan-y overflow-hidden ${nativeVisual ? "rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]" : "rounded-[18px] border border-white/90 bg-slate-900 shadow-[0_10px_26px_rgba(108,29,201,0.10)] ring-1 ring-[#6C1DC9]/10 sm:rounded-[28px] sm:shadow-[0_20px_48px_rgba(108,29,201,0.14)]"}` }
               style={{ aspectRatio: String(frameRatio) }}
             >
               {promotions.map((promo, index) => {

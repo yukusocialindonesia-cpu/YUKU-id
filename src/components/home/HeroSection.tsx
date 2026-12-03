@@ -34,7 +34,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const [fallbackOk, setFallbackOk] = useState(true);
-  const [popoutLoaded, setPopoutLoaded] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
@@ -221,18 +220,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         )}
       </div>
-
-      {/* Optional transparent foreground cutout for the 3D pop-out hero effect. */}
-      <img
-        src="/hero-popout-upload.png"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        onLoad={() => setPopoutLoaded(true)}
-        onError={() => setPopoutLoaded(false)}
-        className={`pointer-events-none absolute z-20 right-[-2%] top-[-14px] w-[58%] max-w-[320px] h-auto object-contain drop-shadow-[0_12px_18px_rgba(55,16,110,0.22)] transition-opacity duration-300 ${popoutLoaded ? 'opacity-100' : 'opacity-0'}`}
-      />
 
       {/* Konten tetap di depan slide */}
       <div

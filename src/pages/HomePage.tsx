@@ -235,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full rounded-[26px] object-cover transition-opacity duration-700 sm:rounded-[30px] ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={index === 0 ? 'high' : 'auto'}
@@ -243,7 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[26px] sm:rounded-[30px] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
+          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

@@ -79,8 +79,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
   const mobileHeroImageUrl = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
+  // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
-    && mobileHeroLoadedIds.includes(mobileHeroSlide?.id || '')
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);

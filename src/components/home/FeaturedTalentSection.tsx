@@ -9,7 +9,7 @@ import {
   matchesQuickFilter,
   useAvailableTodayIds,
 } from '../talent/TalentQuickFilter';
-import { fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
 import { supabase } from '../../lib/supabase';
 
 interface FeaturedTalentSectionProps {
@@ -39,25 +39,50 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
     setLoading(true);
     setErrorMsg(null);
     try {
-      const data = await fetchTalentsFromSupabase(10);
+      // Web HP memuat seluruh halaman kandidat agar filter tidak terbatas pada 10 profil awal.
+      // Android dan desktop tetap memakai pengambilan 10 profil seperti sebelumnya.
+      const isMobileWeb = typeof window !== 'undefined'
+        && window.matchMedia('(max-width: 767px)').matches
+        && !document.querySelector('.native-app');
+      let data: TalentProfile[];
+
+      if (isMobileWeb) {
+        const pageSize = 50;
+        let offset = 0;
+        const allTalents: TalentProfile[] = [];
+
+        while (true) {
+          const page = await fetchTalentPageFromSupabase(pageSize, offset);
+          allTalents.push(...page.talents);
+          if (!page.hasMore || page.nextOffset <= offset) break;
+          offset = page.nextOffset;
+        }
+
+        data = allTalents;
+      } else {
+        data = await fetchTalentsFromSupabase(10);
+      }
       setTalents(data);
 
-      // Ambil jenis media semua Talent sekaligus, bukan satu query per kartu.
+      // Ambil indikator media dalam kelompok kecil agar query tetap aman untuk daftar panjang.
       const talentIds = data.map((talent) => talent.id);
       if (talentIds.length > 0) {
         try {
-          const { data: mediaRows, error } = await supabase
-            .from('talent_media')
-            .select('talent_id, media_type')
-            .in('talent_id', talentIds);
-          if (error) throw error;
-
           const grouped: Record<string, string[]> = {};
-          (mediaRows ?? []).forEach((media: { talent_id: string; media_type: string }) => {
-            const types = grouped[media.talent_id] ?? [];
-            if (!types.includes(String(media.media_type))) types.push(String(media.media_type));
-            grouped[media.talent_id] = types;
-          });
+          for (let i = 0; i < talentIds.length; i += 100) {
+            const batchIds = talentIds.slice(i, i + 100);
+            const { data: mediaRows, error } = await supabase
+              .from('talent_media')
+              .select('talent_id, media_type')
+              .in('talent_id', batchIds);
+            if (error) throw error;
+
+            (mediaRows ?? []).forEach((media: { talent_id: string; media_type: string }) => {
+              const types = grouped[media.talent_id] ?? [];
+              if (!types.includes(String(media.media_type))) types.push(String(media.media_type));
+              grouped[media.talent_id] = types;
+            });
+          }
           setMediaTypesByTalent(grouped);
         } catch {
           // Informasi media hanya indikator tambahan; kartu tetap tampil jika query gagal.

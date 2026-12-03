@@ -274,13 +274,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           })}
           <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${isMobileHeroPopout ? 'bg-gradient-to-r from-black/10 via-transparent to-black/10' : showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
           </div>
-          <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="relative z-30 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${isMobileHeroImageReady ? 'text-white/75' : 'text-[#6C1DC9]/75'}`}>Mulai dari sini</p>
               <p className={`mt-1 text-[13px] font-semibold ${mobileHeroTextClass}`}>Mau melakukan apa hari ini?</p>
             </div>
           </div>
-          <div className="relative z-10 mt-4">
+          <div className="relative z-30 mt-4">
             <span className={`yuku-home-mobile-hero-eyebrow inline-flex max-w-[62%] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] whitespace-nowrap ${isMobileHeroImageReady ? 'border-white/20 bg-white/10 text-white/85' : 'border-[#6C1DC9]/15 bg-white/70 text-[#6C1DC9]'}`}>
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
@@ -290,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3">
+          <div className="relative z-30 mt-3">
             <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="yuku-home-mobile-hero-service-link inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-3.5 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]">
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               <span className="text-[10px] font-semibold">Butuh jasa profesional?</span>

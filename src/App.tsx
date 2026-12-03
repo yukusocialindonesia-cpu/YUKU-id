@@ -296,6 +296,9 @@ export default function App() {
       case '/talent/:id':
         return (
           <>
+            <div hidden aria-hidden="true">
+              <HomePage onNavigate={handleNavigate} />
+            </div>
             <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
               <BrowseTalentPage
                 initialActivity={initialActivityFilter}

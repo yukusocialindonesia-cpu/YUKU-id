@@ -1749,3 +1749,28 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* Native Jelajah: the Android app has no mobile header, so the old 68–72px
+   sticky offset left the top strip uncovered while results moved underneath.
+   Pin the opaque filter surface to the viewport top and reserve the status-bar
+   safe area inside that same painted surface. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  top: 0 !important;
+  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+  background-color: #EEDCFF !important;
+  background-image: linear-gradient(
+    180deg,
+    #6C1DCB 0%,
+    #913EDE 9%,
+    #CD9DF6 22%,
+    #EEDCFF 48%,
+    #EEDCFF 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate !important;
+}

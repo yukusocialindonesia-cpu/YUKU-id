@@ -82,6 +82,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
+  const isMobileHeroImageReady = Boolean(mobileHeroSlide?.id)
+    && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
+    && !mobileHeroBrokenIds.includes(mobileHeroSlide.id);
+  const mobileHeroTextClass = isMobileHeroImageReady ? 'text-white' : 'text-[#28133D]';
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
@@ -235,7 +239,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#51465F] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
+        <div className={`relative isolate overflow-hidden rounded-[26px] ${isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -260,16 +264,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>
-              <p className="mt-1 text-[13px] font-semibold text-white">Mau melakukan apa hari ini?</p>
+              <p className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${isMobileHeroImageReady ? 'text-white/75' : 'text-[#6C1DC9]/75'}`}>Mulai dari sini</p>
+              <p className={`mt-1 text-[13px] font-semibold ${mobileHeroTextClass}`}>Mau melakukan apa hari ini?</p>
             </div>
           </div>
           <div className="relative z-10 mt-4">
-            <span className="yuku-home-mobile-hero-eyebrow inline-flex max-w-[62%] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] text-white/85 whitespace-nowrap">
+            <span className={`yuku-home-mobile-hero-eyebrow inline-flex max-w-[62%] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] whitespace-nowrap ${isMobileHeroImageReady ? 'border-white/20 bg-white/10 text-white/85' : 'border-[#6C1DC9]/15 bg-white/70 text-[#6C1DC9]'}`}>
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className="mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl">Cari teman untuk setiap momen.</h1>
-            <p className="mt-2 max-w-[62%] text-[13px] leading-[1.55] text-white/80">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+            <h1 className={`mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl ${mobileHeroTextClass}`}>Cari teman untuk setiap momen.</h1>
+            <p className={`mt-2 max-w-[62%] text-[13px] leading-[1.55] ${isMobileHeroImageReady ? 'text-white/80' : 'text-[#51465F]/85'}`}>Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
             <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>

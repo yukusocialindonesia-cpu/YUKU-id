@@ -1767,3 +1767,32 @@ body.native-app {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* FINAL OVERRIDE — Android Jelajah sticky panel must be fully opaque.
+   This intentionally outranks legacy native selectors earlier in this file. */
+.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-app-shell > main .yuku-app-explore .yuku-explore-filter-sticky,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  isolation: isolate !important;
+  background: #D9B8F2 !important;
+  background-color: #D9B8F2 !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 18px rgba(65, 20, 120, 0.12) !important;
+}
+.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-explore-filter-sticky::before,
+.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-explore-filter-sticky::after,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

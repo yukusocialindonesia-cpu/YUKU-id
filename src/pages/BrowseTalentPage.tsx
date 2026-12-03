@@ -465,7 +465,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className="relative inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F8F5FC] lg:hidden"
+            className="relative inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F8F5FC] lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -480,7 +480,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDCBEF] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F8F5FC] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDCBEF] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F8F5FC] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>

@@ -1475,19 +1475,19 @@ html {
 }
 
 
-/* Native Jelajah: blend the sticky search/filter area with the same
-   soft lavender canvas used by Beranda, while keeping content readable. */
+/* Native Jelajah: use the opaque top lavender tone from the YUKU
+   branded background. No transparency or blur behind the sticky controls. */
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background: rgba(248, 242, 255, 0.92) !important;
-  background-color: rgba(248, 242, 255, 0.92) !important;
+  background: #EBD8FF !important;
+  background-color: #EBD8FF !important;
   background-image: none !important;
   opacity: 1 !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: rgba(248, 242, 255, 0.92) !important;
-  background-color: rgba(248, 242, 255, 0.92) !important;
+  background: #EBD8FF !important;
+  background-color: #EBD8FF !important;
   background-image: none !important;
   opacity: 1 !important;
 }

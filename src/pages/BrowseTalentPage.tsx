@@ -173,6 +173,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const loadMarketplaceData = async (searchTerm = searchQuery) => {
     const requestId = ++searchRequestRef.current;
+    // Keep the last rendered cards on screen during refreshes. Replacing them
+    // with skeletons on every request makes Jelajah visibly blink on mobile.
     setLoading(true);
     setErrorMsg(null);
     setLoadMoreError(null);
@@ -180,7 +182,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     loadingMoreRef.current = false;
     setLoadingMoreTalents(false);
     setVisibleTalentCount(TALENT_DISPLAY_STEP);
-    setTalents([]);
     setHasMoreTalents(false);
     nextTalentOffsetRef.current = 0;
     try {
@@ -688,7 +689,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
 
         {/* Results Grid */}
-        {loading ? (
+        {loading && talents.length === 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(108,29,201,0.08)] animate-pulse" />

@@ -30,14 +30,16 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
   }
 
   return (
-    <img
-      src={imageUrl}
-      alt={title || 'Promosi YUKU'}
-      loading="eager"
-      decoding="async"
-      onError={() => setImageFailed(true)}
-      className="block h-auto max-h-[240px] w-full object-contain"
-    />
+    <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden bg-[#3D1174]">
+      <img
+        src={imageUrl}
+        alt={title || 'Promosi YUKU'}
+        loading="eager"
+        decoding="async"
+        onError={() => setImageFailed(true)}
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+    </div>
   );
 };
 
@@ -628,7 +630,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               const canNavigate = /^(https?:\/\/|\/(?!\/)|#)/i.test(safeLink);
               return (
                 <div className="relative w-full overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
-                  <div className="relative w-full max-h-[240px] overflow-hidden bg-[#3D1174]">
+                  <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden bg-[#3D1174]">
                     <PromotionBannerVisual
                       key={promotion.id}
                       imageUrl={promotion.image_url}

@@ -585,7 +585,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-pressed={selectedActivity === 'all'}
               className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 shadow-sm hover:bg-purple-50'}`}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#F7E7B8] via-[#D4AF37] to-[#7C3AED] p-[2px] ring-1 ring-[#D4AF37]/45 sm:h-8 sm:w-8 sm:rounded-xl sm:p-[2.5px]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#6C1DCB] via-[#7C3AED] to-[#9B4DE0] p-[2px] ring-1 ring-[#6C1DCB]/45 sm:h-8 sm:w-8 sm:rounded-xl sm:p-[2.5px]">
                 <span className="flex h-full w-full items-center justify-center rounded-[7px] bg-white/95 p-[2px] sm:rounded-[9px]">
                   <img
                     src={iconUrl}

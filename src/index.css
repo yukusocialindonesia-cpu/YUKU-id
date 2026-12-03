@@ -1567,24 +1567,25 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     width: 0 !important;
     height: 0 !important;
   }
-  /* Keep all homepage activity categories above the fixed mobile nav on web.
-     Browser chrome reduces the available first-screen height versus native;
-     compact only the mobile web hero's internal spacing, not its artwork/content. */
+  /* Keep both rows of homepage activity categories clear of the fixed mobile nav.
+     The browser's own address/tool bars reduce the visible page height, so make
+     a small web-only vertical compaction while preserving font sizes and card sizes. */
   html:not(.native-app) .yuku-app-home > section:first-of-type {
+    padding-top: 4px !important;
     padding-bottom: 0 !important;
   }
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
-    padding: 12px !important;
+    padding: 10px !important;
   }
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(2) {
     margin-top: 8px !important;
   }
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(3) {
-    margin-top: 8px !important;
+    margin-top: 4px !important;
   }
   html:not(.native-app) .yuku-home-categories > section {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
   }
 
 }

@@ -121,6 +121,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   };
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // Prevent a slower request for an older Talent profile from overwriting the active profile.
+  const detailRequestRef = useRef(0);
 
   // Auth state for booking
   const { user: currentUser, role, accountStatus, accessSnapshot } = useAuth();
@@ -208,6 +210,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   };
 
   const loadTalentDetail = async () => {
+    const requestId = ++detailRequestRef.current;
     setLoading(true);
     setErrorMsg(null);
     // A route change must never carry the previous provider's booking state
@@ -247,6 +250,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           .order('sort_order', { ascending: true })
           .order('created_at', { ascending: false }),
       ]);
+      if (requestId !== detailRequestRef.current) return;
 
       // Jangan tampilkan jadwal seolah-olah fleksibel jika pembacaan jadwal gagal.
       if (availabilityRes.error) {
@@ -278,6 +282,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         }
         return { ...item, media_url: signedData.signedUrl };
       }));
+      if (requestId !== detailRequestRef.current) return;
       setMediaItems(mediaWithSignedUrls.filter((item) => Boolean(item.media_url)) as TalentMediaRow[]);
       if (talentData?.serviceOffers?.length) {
         setSelectedServiceId(talentData.serviceOffers[0].id);
@@ -292,6 +297,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             .from('customer_profiles')
             .select('id, display_name')
             .in('id', customerIds);
+          if (requestId !== detailRequestRef.current) return;
           customerProfiles?.forEach((c) => {
             if (c.display_name) {
               customerNameMap.set(c.id, c.display_name);
@@ -314,9 +320,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         setReviews([]);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal memuat detail Talent dari Supabase.');
+      if (requestId === detailRequestRef.current) {
+        setErrorMsg(err.message || 'Gagal memuat detail Talent dari Supabase.');
+      }
     } finally {
-      setLoading(false);
+      if (requestId === detailRequestRef.current) setLoading(false);
     }
   };
 
@@ -325,11 +333,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     // Never send an empty or malformed ID to UUID columns in Supabase.
     if (!talentId) return;
     if (!isValidUuid(talentId)) {
+      detailRequestRef.current += 1;
       setLoading(false);
       setErrorMsg('Tautan Talent tidak valid. Silakan kembali ke daftar Talent dan pilih profil yang tersedia.');
       return;
     }
-    loadTalentDetail();
+    void loadTalentDetail();
+    return () => {
+      // Invalidate any in-flight work when the active Talent ID changes or the page unmounts.
+      detailRequestRef.current += 1;
+    };
   }, [talentId]);
 
   const photoMedia = mediaItems.filter((m) => m.media_type === 'photo');

@@ -1668,3 +1668,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     line-height: 1.2 !important;
   }
 }
+
+/* Native Beranda: keep the brand row fully below Android's clock and status icons. */
+.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+  padding-top: max(env(safe-area-inset-top, 0px), 32px) !important;
+}

@@ -19,6 +19,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   onClick,
 }) => {
   const { logoUrl, iconUrl, isLoaded } = useBranding();
+  const visibilityClass = isLoaded ? '' : 'invisible';
   // Tampilkan logo bawaan langsung saat konfigurasi logo dimuat.
   const heightClasses = {
     sm: 'h-8',
@@ -45,7 +46,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <img
           src={iconUrl}
           alt="YUKU"
-          className={`${iconSizes[size]} object-contain `}
+          className={`${iconSizes[size]} object-contain ${visibilityClass}`}
           loading="eager"
         />
       </div>
@@ -66,7 +67,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <img
             src={logoUrl}
             alt="YUKU — Real Friends. Real Moments."
-            className={`${heightClasses[size]} w-auto object-contain block `}
+            className={`${heightClasses[size]} w-auto object-contain block ${visibilityClass}`}
             loading="eager"
           />
         </div>
@@ -84,7 +85,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         src={logoUrl}
         alt="YUKU — Real Friends. Real Moments."
-        className={`${heightClasses[size]} w-auto object-contain block `}
+        className={`${heightClasses[size]} w-auto object-contain block ${visibilityClass}`}
         loading="eager"
       />
     </div>

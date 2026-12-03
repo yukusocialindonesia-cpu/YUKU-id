@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 alt=""
                 aria-hidden="true"
                 className={`pointer-events-none absolute transition-opacity duration-200 ${isMobileHeroPopout
-                  ? 'right-[-16%] top-[-10%] z-[1] h-[125%] w-[145%] max-w-none object-contain object-right'
+                  ? 'right-[-22%] top-[-5%] z-[1] h-[115%] w-[128%] max-w-none object-contain object-right'
                   : 'inset-0 z-0 h-full w-full object-cover object-[42%_center]'
                 } ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}

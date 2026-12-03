@@ -47,7 +47,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const total = slides.length;
   const activeImageUrl = total > 0 ? slides[active]?.image_url || '' : '';
-  const activeImageIsPopoutPng = /\.png(?:[?#]|$)/i.test(activeImageUrl);
 
   useEffect(() => {
     if (active >= total) setActive(0);
@@ -100,7 +99,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           Rasio 12:5 sama dengan gambar desktop 1920x800, jadi foto tampil utuh di HP. */}
       {/* HP: banner foto di atas (tanpa teks menimpa wajah). md ke atas: lapisan penuh seperti semula. */}
       <div className="relative mx-3 mt-2 h-[clamp(92px,25vw,142px)] sm:mx-6 sm:h-[clamp(150px,24vw,210px)] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(108,29,201,0.12)] ring-1 ring-[#6C1DC9]/15 md:absolute md:inset-0 md:m-0 md:h-auto md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:ring-0">
-        {activeImageIsPopoutPng && <div aria-hidden="true" className="absolute inset-0 z-0 bg-gradient-to-br from-[#32134F] via-[#661EC8] to-[#A72BD6]" />}
         {total > 0 ? (
           slides.map((slide, index) => {
             const isCurrent = index === active;
@@ -110,7 +108,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 aria-hidden={!isCurrent}
                 className={`absolute inset-0 transition-[opacity,transform] duration-700 motion-reduce:transition-none ${
                   isCurrent ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
-                } ${/\.png(?:[?#]|$)/i.test(slide.image_url) ? 'overflow-visible bg-gradient-to-br from-[#32134F] via-[#661EC8] to-[#A72BD6]' : ''}`}
+                }`}
               >
                 {broken[slide.id] ? (
                   <div className="w-full h-full bg-[#3D1174]" />
@@ -127,9 +125,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       decoding="async"
                       fetchPriority={index === 0 ? 'high' : 'auto'}
                       onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                      className={/\.png(?:[?#]|$)/i.test(slide.image_url)
-                        ? 'absolute right-[-2%] top-[-10%] h-[120%] w-[68%] object-contain object-right'
-                        : `w-full h-full object-cover md:object-[70%_20%] ${slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'}`}
+                      className={`w-full h-full object-cover md:object-[70%_20%] ${slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'}`}
                     />
                   </picture>
                 )}
@@ -157,7 +153,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}
         {total > 0 && (
-          <div className={`hidden md:block absolute inset-0 pointer-events-none ${activeImageIsPopoutPng ? 'md:bg-gradient-to-r md:from-[#32134F]/90 md:via-[#32134F]/55 md:to-transparent md:w-[62%]' : 'md:bg-gradient-to-r md:from-white/90 md:via-white/55 md:to-transparent md:w-[62%]'}`} />
+          <div className={`hidden md:block absolute inset-0 pointer-events-none md:bg-gradient-to-r md:from-white/90 md:via-white/55 md:to-transparent md:w-[62%]`} />
         )}
 
         {/* Area klik slide (di belakang konten) */}

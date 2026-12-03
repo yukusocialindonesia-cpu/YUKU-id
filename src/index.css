@@ -1639,3 +1639,32 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     height: 0 !important;
   }
 }
+
+
+/* Compact only the two service-mode cards on mobile web.
+   Native Android and desktop retain their existing dimensions. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-home-service-mode-card {
+    min-height: 88px !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-icon {
+    width: 28px !important;
+    height: 28px !important;
+    margin-bottom: 6px !important;
+    border-radius: 9px !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-title {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-action {
+    padding-top: 4px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+  }
+}

@@ -208,8 +208,9 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: enteringTalentDetail ? 'auto' : 'smooth' });
     }
     previousPathRef.current = currentPath;
+    // Keep Jelajah mounted after its first visit so returning from Beranda
+    // does not recreate the page or repeat its initial data-loading cycle.
     if (currentPath === '/talent') setKeepBrowseMounted(true);
-    else if (currentPath !== '/talent/:id') setKeepBrowseMounted(false);
   }, [currentPath]);
 
   // Navigate handler with browser history synchronization
@@ -265,7 +266,24 @@ export default function App() {
   const renderCurrentPage = () => {
     switch (currentPath) {
       case '/':
-        return <HomePage onNavigate={handleNavigate} />;
+        return (
+          <>
+            <div>
+              <HomePage onNavigate={handleNavigate} />
+            </div>
+            {keepBrowseMounted && (
+              <div hidden aria-hidden="true">
+                <BrowseTalentPage
+                  initialActivity={initialActivityFilter}
+                  initialCity={initialCityFilter}
+                  initialMode={initialModeFilter}
+                  initialSearch={initialSearchFilter}
+                  onNavigate={handleNavigate}
+                />
+              </div>
+            )}
+          </>
+        );
       case '/jasa-profesional':
         return <ProfessionalServicesPage onNavigate={handleNavigate} />;
       case '/daftar-jasa-profesional':
@@ -278,23 +296,23 @@ export default function App() {
       case '/talent/:id':
         return (
           <>
-            {(currentPath === '/talent' || keepBrowseMounted) && (
-              <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
-                <BrowseTalentPage
-                  initialActivity={initialActivityFilter}
-                  initialCity={initialCityFilter}
-                  initialMode={initialModeFilter}
-                  initialSearch={initialSearchFilter}
-                  onNavigate={handleNavigate}
-                />
-              </div>
-            )}
+            <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>
+              <BrowseTalentPage
+                initialActivity={initialActivityFilter}
+                initialCity={initialCityFilter}
+                initialMode={initialModeFilter}
+                initialSearch={initialSearchFilter}
+                onNavigate={handleNavigate}
+              />
+            </div>
+            <div hidden={currentPath !== '/talent/:id'} aria-hidden={currentPath !== '/talent/:id'}>
             {currentPath === '/talent/:id' && (
               <TalentDetailPage
                 talentId={activeTalentId}
                 onNavigate={handleNavigate}
               />
             )}
+            </div>
           </>
         );
       case '/cara-kerja':

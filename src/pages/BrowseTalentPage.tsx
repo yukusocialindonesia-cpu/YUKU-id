@@ -580,7 +580,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-pressed={selectedActivity === 'all'}
               className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
             >
-              <Star className="h-3.5 w-3.5 shrink-0 fill-current sm:h-4 sm:w-4" />
+              <img src="/yuku-logo-white.png" alt="" aria-hidden="true" className="h-4 w-4 shrink-0 object-contain sm:h-[18px] sm:w-[18px]" />
               <span className="w-full text-center">Semua</span>
             </button>
             {categories.map((cat) => (

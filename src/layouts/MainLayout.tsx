@@ -42,7 +42,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     || Capacitor.getPlatform() === 'ios'
     || (typeof document !== 'undefined' && document.documentElement.classList.contains('native-app'));
   const showBottomNav = !HIDE_BOTTOM_NAV.some((route) => {
-    if (route.endsWith('/:id')) return currentPath.startsWith(route.slice(0, -4));
+    if (route.endsWith('/:id')) {
+      const detailBasePath = route.slice(0, -4);
+      // Hide only on a detail URL (for example /talent/123), never on its listing page (/talent).
+      return currentPath.startsWith(`${detailBasePath}/`);
+    }
     return currentPath === route;
   });
   useEffect(() => {

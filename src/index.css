@@ -1615,10 +1615,27 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 
   /* Match Android's clean banner edges on mobile web only:
-     no border/ring, a restrained corner radius and a soft shadow. */
+     no border/ring and almost no floating-card shadow. */
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
     border: 0 !important;
     border-radius: 22px !important;
-    box-shadow: 0 4px 14px rgba(40, 19, 61, .08) !important;
+    box-shadow: 0 2px 8px rgba(40, 19, 61, .04) !important;
+  }
+
+  /* Hide only the page-level purple scrollbar seen at the right edge.
+     Scrolling stays enabled; inner horizontal carousels keep their behavior. */
+  html:not(.native-app),
+  html:not(.native-app) body,
+  html:not(.native-app) #root,
+  html:not(.native-app) .yuku-app-shell > main {
+    scrollbar-width: none !important;
+  }
+  html:not(.native-app)::-webkit-scrollbar,
+  html:not(.native-app) body::-webkit-scrollbar,
+  html:not(.native-app) #root::-webkit-scrollbar,
+  html:not(.native-app) .yuku-app-shell > main::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 }

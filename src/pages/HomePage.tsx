@@ -64,6 +64,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
   const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
+  const mobileHeroSlide = heroSlides[0];
+  const mobileHeroImage = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
+  const [mobileHeroImageBroken, setMobileHeroImageBroken] = useState(false);
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
@@ -104,12 +107,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     let isMounted = true;
     let requestInFlight = false;
     let hasLoaded = false;
-    const desktopHero = window.matchMedia('(min-width: 1024px)');
 
-    // Native/mobile Beranda does not render the desktop HeroSection.
-    // Skip its Supabase request until the desktop hero can actually be shown.
+    // Load active hero slides on mobile too: the compact mobile hero uses the first
+    // admin-managed slide as its background image.
     const loadHeroSlides = async () => {
-      if (!desktopHero.matches || requestInFlight || hasLoaded) return;
+      if (requestInFlight || hasLoaded) return;
       requestInFlight = true;
       try {
         const rows = await fetchHeroSlidesFromSupabase();
@@ -127,14 +129,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     };
 
     void loadHeroSlides();
-    desktopHero.addEventListener('change', loadHeroSlides);
     window.addEventListener('online', loadHeroSlides);
     return () => {
       isMounted = false;
-      desktopHero.removeEventListener('change', loadHeroSlides);
       window.removeEventListener('online', loadHeroSlides);
     };
   }, [refreshKey]);
+
+  useEffect(() => {
+    setMobileHeroImageBroken(false);
+  }, [mobileHeroImage]);
 
   useEffect(() => {
     setIsLoadingPromotions(true);
@@ -208,8 +212,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className="relative isolate overflow-visible rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_16px_38px_rgba(61,17,116,.22)] sm:rounded-[30px] sm:p-5">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] bg-[radial-gradient(ellipse_at_82%_12%,rgba(190,145,255,0.22),transparent_42%),linear-gradient(135deg,#241044_0%,#40136F_52%,#6923B4_100%)] sm:rounded-[30px]">
-            <div className="absolute inset-0 bg-gradient-to-b from-white/[0.025] to-[#1B0738]/15" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] sm:rounded-[30px]">
+            {mobileHeroImage && !mobileHeroImageBroken && (
+              <img
+                src={mobileHeroImage}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+                onError={() => setMobileHeroImageBroken(true)}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+            )}
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(36,16,68,.9)_0%,rgba(64,19,111,.72)_55%,rgba(105,35,180,.36)_100%)]" />
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

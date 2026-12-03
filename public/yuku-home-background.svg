@@ -1,68 +1,35 @@
-<!-- Shared YUKU lavender canvas v2: refined premium soft-lavender palette. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1600" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="canvas" x1="0" y1="0" x2="0.16" y2="1">
-      <stop offset="0" stop-color="#E9D5FF"/>
-      <stop offset=".18" stop-color="#F1E5FF"/>
-      <stop offset=".43" stop-color="#FCF9FF"/>
-      <stop offset=".68" stop-color="#F4EBFF"/>
-      <stop offset="1" stop-color="#F8F4FF"/>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6414C5"/>
+      <stop offset=".18" stop-color="#8436D5"/>
+      <stop offset=".42" stop-color="#B77BEA"/>
+      <stop offset=".68" stop-color="#D9B8F2"/>
+      <stop offset="1" stop-color="#F0E3FC"/>
     </linearGradient>
-    <linearGradient id="waveA" x1="0" y1="0" x2="1" y2=".3">
-      <stop stop-color="#8D55D6" stop-opacity=".30"/>
-      <stop offset=".48" stop-color="#CFA5F2" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#7950D2" stop-opacity=".25"/>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#A45BE5" stop-opacity=".88"/>
+      <stop offset=".5" stop-color="#D4A5F1" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#F0D8FF" stop-opacity=".94"/>
     </linearGradient>
-    <linearGradient id="waveB" x1="0" y1="0" x2="1" y2=".2">
-      <stop stop-color="#E8B9F2" stop-opacity=".27"/>
-      <stop offset=".5" stop-color="#BFA0EC" stop-opacity=".20"/>
-      <stop offset="1" stop-color="#D8B5EF" stop-opacity=".26"/>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#E7C9FA" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#C69AEF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#F8EFFF" stop-opacity=".95"/>
     </linearGradient>
-    <radialGradient id="violetGlow">
-      <stop stop-color="#A66AE8" stop-opacity=".22"/>
-      <stop offset=".55" stop-color="#B995ED" stop-opacity=".10"/>
-      <stop offset="1" stop-color="#B995ED" stop-opacity="0"/>
+    <radialGradient id="glow">
+      <stop stop-color="#F7E8FF" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F7E8FF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="pinkGlow">
-      <stop stop-color="#E8A5E8" stop-opacity=".20"/>
-      <stop offset=".58" stop-color="#E8A5E8" stop-opacity=".07"/>
-      <stop offset="1" stop-color="#E8A5E8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="whiteGlow">
-      <stop stop-color="#FFFFFF" stop-opacity=".72"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
   </defs>
-
-  <rect width="390" height="1600" fill="url(#canvas)"/>
-
-  <!-- Soft ambient light, deliberately kept behind the content cards. -->
-  <g filter="url(#softBlur)">
-    <ellipse cx="18" cy="150" rx="160" ry="220" fill="url(#violetGlow)"/>
-    <ellipse cx="380" cy="360" rx="160" ry="240" fill="url(#pinkGlow)"/>
-    <ellipse cx="20" cy="690" rx="180" ry="250" fill="url(#pinkGlow)"/>
-    <ellipse cx="380" cy="980" rx="180" ry="250" fill="url(#violetGlow)"/>
-    <ellipse cx="10" cy="1280" rx="180" ry="240" fill="url(#violetGlow)"/>
-    <ellipse cx="370" cy="1530" rx="180" ry="190" fill="url(#pinkGlow)"/>
-    <ellipse cx="190" cy="510" rx="250" ry="170" fill="url(#whiteGlow)"/>
-    <ellipse cx="190" cy="1110" rx="260" ry="180" fill="url(#whiteGlow)"/>
-  </g>
-
-  <!-- Flowing YUKU ribbons: soft, broad curves instead of hard wave edges. -->
-  <path d="M-35 110 C42 42 112 68 170 112 C238 164 310 142 430 62 L430 250 C326 318 250 300 174 250 C104 205 42 206 -35 286Z" fill="url(#waveA)" opacity=".40"/>
-  <path d="M-35 305 C58 250 114 280 184 322 C256 365 330 340 430 276 L430 382 C322 444 250 430 174 389 C100 348 42 366 -35 422Z" fill="url(#waveB)" opacity=".32"/>
-
-  <path d="M-35 590 C48 520 112 548 180 596 C248 644 326 616 430 548 L430 700 C330 760 250 744 174 700 C102 660 42 670 -35 738Z" fill="url(#waveB)" opacity=".28"/>
-  <path d="M-35 780 C48 720 112 742 180 786 C252 834 328 808 430 744 L430 870 C328 926 250 910 174 870 C100 830 42 842 -35 900Z" fill="url(#waveA)" opacity=".23"/>
-
-  <path d="M-35 1080 C48 1010 112 1038 180 1084 C250 1132 326 1108 430 1040 L430 1190 C326 1250 250 1234 174 1190 C102 1150 42 1162 -35 1228Z" fill="url(#waveA)" opacity=".25"/>
-  <path d="M-35 1320 C48 1260 112 1280 180 1326 C252 1374 328 1348 430 1284 L430 1440 C328 1496 250 1480 174 1440 C100 1400 42 1412 -35 1470Z" fill="url(#waveB)" opacity=".48"/>
-
-  <!-- Fine luminous highlights soften transitions between the ribbons. -->
-  <path d="M-20 240 C72 188 126 212 190 250 C262 292 326 270 410 222" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="22" filter="url(#softBlur)"/>
-  <path d="M-20 850 C72 798 126 820 190 858 C262 900 326 880 410 832" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="24" filter="url(#softBlur)"/>
-  <path d="M-20 1450 C72 1398 126 1420 190 1458 C262 1500 326 1480 410 1432" fill="none" stroke="#FFFFFF" stroke-opacity=".15" stroke-width="24" filter="url(#softBlur)"/>
+  <rect width="390" height="1600" fill="url(#base)"/>
+  <ellipse cx="345" cy="230" rx="210" ry="260" fill="url(#glow)"/>
+  <ellipse cx="25" cy="870" rx="230" ry="280" fill="url(#glow)" opacity=".55"/>
+  <path d="M-30 250 C48 205 104 212 164 250 C238 296 314 284 420 198 L420 430 C322 502 244 480 170 438 C96 396 40 416 -30 478Z" fill="url(#wave1)"/>
+  <path d="M-30 390 C48 348 106 360 170 400 C246 448 318 438 420 360" fill="none" stroke="#F8EFFF" stroke-opacity=".38" stroke-width="3"/>
+  <path d="M-30 700 C42 646 108 664 174 710 C246 760 318 742 420 670 L420 900 C326 966 246 948 172 906 C100 866 40 884 -30 944Z" fill="url(#wave2)" opacity=".62"/>
+  <path d="M-30 1080 C48 1020 110 1040 174 1084 C246 1134 318 1114 420 1040 L420 1260 C324 1324 246 1308 172 1266 C100 1226 42 1244 -30 1300Z" fill="url(#wave1)" opacity=".48"/>
+  <path d="M-30 1380 C50 1320 112 1340 178 1384 C250 1434 324 1414 420 1340 L420 1600 L-30 1600Z" fill="url(#wave2)" opacity=".78"/>
+  <path d="M-20 910 C70 850 128 872 190 910 C258 952 330 936 410 884" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M-20 1300 C70 1240 128 1262 190 1300 C258 1342 330 1326 410 1274" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
 </svg>

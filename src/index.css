@@ -1497,13 +1497,15 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 /* WEB MOBILE Beranda: mirror Android's in-feed brand, canvas and scroll model.
    Scoped to phone widths and the homepage route only; desktop and native stay untouched. */
 @media (max-width: 767px) {
+  /* Match the final Android brand-row geometry: 48px row, no extra top
+     padding, and a 46px logo. Browser chrome already sits outside the page. */
   html:not(.native-app) .yuku-native-home-brand {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 12px !important;
     min-height: 48px !important;
-    padding: 0 16px 4px !important;
+    padding: 0 16px !important;
     background: transparent !important;
   }
 
@@ -1536,7 +1538,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     margin-bottom: 0 !important;
     overflow-x: clip !important;
     overflow-y: auto !important;
-    padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+    padding-top: 0 !important;
     padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px));
     -webkit-overflow-scrolling: touch;

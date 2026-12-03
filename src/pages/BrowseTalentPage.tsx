@@ -455,7 +455,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full min-w-0 rounded-xl border-0 bg-transparent py-2 pl-10 pr-2 text-[12px] shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:pr-3 sm:text-sm"
+              className="h-[42px] w-full min-w-0 rounded-xl border-0 bg-transparent py-2 pl-10 pr-2 text-[12px] shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:pr-3 sm:text-sm"
             />
           </div>
           <button
@@ -465,7 +465,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className="relative inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F8F5FC] lg:hidden"
+            className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F8F5FC] lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>

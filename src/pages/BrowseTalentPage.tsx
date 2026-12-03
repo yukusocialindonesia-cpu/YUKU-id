@@ -588,7 +588,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <img
                 src={iconUrl}
                 alt="YUKU"
-                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+                className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.28)] sm:h-8 sm:w-8 sm:drop-shadow-[0_4px_7px_rgba(0,0,0,0.3)]"
                 loading="eager"
               />
               <span className="text-center text-[10px] font-extrabold leading-none tracking-wide sm:text-[11px]">YUKU</span>

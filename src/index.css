@@ -1475,19 +1475,29 @@ html {
 }
 
 
-/* Native Jelajah: use the opaque top lavender tone from the YUKU
-   branded background. No transparency or blur behind the sticky controls. */
+/* Native Jelajah: continue the YUKU lavender palette down the sticky
+   header and softly blend its lower edge into the branded page background. */
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background: #EBD8FF !important;
-  background-color: #EBD8FF !important;
-  background-image: none !important;
+  background: linear-gradient(
+    180deg,
+    #EBD8FF 0%,
+    #F5E8FF 48%,
+    #FBF4FF 82%,
+    rgba(251, 244, 255, 0) 100%
+  ) !important;
+  background-color: #F5E8FF !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: #EBD8FF !important;
-  background-color: #EBD8FF !important;
-  background-image: none !important;
+  background: linear-gradient(
+    180deg,
+    #EBD8FF 0%,
+    #F5E8FF 48%,
+    #FBF4FF 82%,
+    rgba(251, 244, 255, 0) 100%
+  ) !important;
+  background-color: #F5E8FF !important;
   opacity: 1 !important;
 }

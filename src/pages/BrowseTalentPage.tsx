@@ -591,7 +591,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
                 loading="eager"
               />
-              <span className="w-full text-center">YUKU</span>
+              <span className="text-center text-[10px] font-extrabold leading-none tracking-wide sm:text-[11px]">YUKU</span>
             </button>
             {categories.map((cat) => (
               <button

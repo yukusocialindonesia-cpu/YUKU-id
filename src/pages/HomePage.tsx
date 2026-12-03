@@ -79,8 +79,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
-  // Transparent PNG slides are rendered as foreground artwork so characters can extend beyond the card.
-  const isMobileHeroPopout = /\.png(?:[?#]|$)/i.test(mobileHeroImageUrl);
+  // Homepage uploads always use the standard banner layout; 3D pop-out is disabled.
+  const isMobileHeroPopout = false;
   const isMobileHeroImageReady = !isMobileViewport || (
     Boolean(mobileHeroSlide?.id)
     && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
@@ -240,12 +240,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className={`yuku-home-mobile-hero ${isMobileHeroPopout ? 'yuku-home-mobile-hero-popout overflow-visible' : 'overflow-hidden'} relative isolate rounded-[26px] ${isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
-          {isMobileHeroPopout && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#32134F] via-[#661EC8] to-[#A72BD6] sm:rounded-[30px]">
-              <div className="absolute inset-y-0 left-0 w-[76%] bg-gradient-to-r from-[#32134F]/55 via-[#32134F]/20 to-transparent" />
-            </div>
-          )}
+        <div className={`yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] ${isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -257,10 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute transition-opacity duration-200 ${isMobileHeroPopout
-                  ? 'right-[-22%] top-[-5%] z-[1] h-[115%] w-[128%] max-w-none object-contain object-right'
-                  : 'inset-0 z-0 h-full w-full object-cover object-[42%_center]'
-                } ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -269,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${showMobileHeroImage ? (isMobileHeroPopout ? 'bg-gradient-to-r from-[#32134F]/70 via-[#32134F]/25 to-transparent' : 'bg-gradient-to-b from-black/25 via-black/20 to-black/55') : 'bg-[#51465F]'}`}>
+          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -281,7 +273,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <span className={`yuku-home-mobile-hero-eyebrow inline-flex max-w-[62%] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] whitespace-nowrap ${isMobileHeroImageReady ? 'border-white/20 bg-white/10 text-white/85' : 'border-[#6C1DC9]/15 bg-white/70 text-[#6C1DC9]'}`}>
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className={`mt-2.5 ${isMobileHeroPopout ? 'max-w-[58%]' : 'max-w-[62%]'} text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl ${mobileHeroTextClass}`}>Cari teman untuk setiap momen.</h1>
+            <h1 className={`mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl ${mobileHeroTextClass}`}>Cari teman untuk setiap momen.</h1>
             <p className={`mt-2 ${isMobileHeroPopout ? 'max-w-[58%]' : 'max-w-[62%]'} text-[13px] leading-[1.55] ${isMobileHeroImageReady ? 'text-white/80' : 'text-[#51465F]/85'}`}>Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
             <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />

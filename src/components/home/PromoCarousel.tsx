@@ -6,7 +6,6 @@ import { AppRoute } from '../../types/navigation';
 interface PromoCarouselProps {
   promotions: PromotionRow[];
   isLoading?: boolean;
-  nativeVisual?: boolean;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -17,7 +16,6 @@ const DEFAULT_RATIO = 16 / 9;
 export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   promotions,
   isLoading = false,
-  nativeVisual = false,
   onNavigate,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,8 +45,8 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
 
   const totalSlides = promotions.length;
   const rawRatio = imageRatios[promotions[activeIndex]?.id ?? ''] ?? DEFAULT_RATIO;
-  // Native Beranda follows Jelajah's natural poster proportions; web stays unchanged.
-  const frameRatio = nativeVisual ? rawRatio : Math.min(3, Math.max(1.5, rawRatio));
+  // All platforms preserve the poster ratio; the frame is capped to keep tall posters from dominating the screen.
+  const frameRatio = rawRatio;
 
   const handleNext = useCallback(() => {
     if (totalSlides <= 1) return;
@@ -79,7 +77,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
     <section aria-label="Ruang Promosi YUKU" className="relative bg-transparent py-4 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="aspect-[16/9] w-full animate-pulse rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-br from-[#F6F1FF] to-slate-100 sm:rounded-3xl md:mx-auto md:max-w-[1000px]" />
+          <div className="aspect-[16/9] max-h-[240px] w-full animate-pulse rounded-2xl border border-purple-100 bg-[#3D1174] md:mx-auto md:max-w-[1000px]" />
         ) : totalSlides === 0 ? (
           <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
             <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">
@@ -131,10 +129,10 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
               setIsPaused(false);
             }}
           >
-            {/* Kotak mengikuti rasio asli poster yang sedang tampil (dibatasi 3:2 sampai 3:1), jadi poster tidak terpotong. */}
+            {/* Rasio asli poster dipertahankan; tinggi frame dibatasi agar poster portrait tetap proporsional di layar. */}
             <div
-              className={`relative w-full touch-pan-y overflow-hidden ${nativeVisual ? "rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]" : "rounded-[18px] border border-white/90 bg-slate-900 shadow-[0_10px_26px_rgba(108,29,201,0.10)] ring-1 ring-[#6C1DC9]/10 sm:rounded-[28px] sm:shadow-[0_20px_48px_rgba(108,29,201,0.14)]"}` }
-              style={{ aspectRatio: String(frameRatio) }}
+              className="relative w-full max-h-[240px] touch-pan-y overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]"
+              style={{ aspectRatio: String(frameRatio), maxHeight: 240 }}
             >
               {promotions.map((promo, index) => {
                 const isCurrent = index === activeIndex;

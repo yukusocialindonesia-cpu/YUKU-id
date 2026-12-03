@@ -4,7 +4,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -63,7 +63,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const { user } = useAuth();
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
-  const [categories, setCategories] = useState<ActivityCategory[]>([]);
+  const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
@@ -211,7 +211,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         setCategories(categoriesResult.value);
       } else {
         console.warn('Kategori aktivitas Jelajah tidak dapat dimuat:', categoriesResult.reason);
-        setCategories([]);
+        // Keep the last valid category cache visible if a refresh temporarily fails.
       }
     } catch (err: any) {
       if (requestId === searchRequestRef.current) {

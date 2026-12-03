@@ -263,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-[5] h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-cover object-[42%_center]'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-20 h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-cover object-[42%_center]'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}

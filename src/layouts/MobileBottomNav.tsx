@@ -24,7 +24,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
-  const icon = 'block h-[26px] w-[26px] shrink-0';
+  const icon = 'block h-6 w-6 shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -161,16 +161,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
+                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1 text-[11px] font-semibold transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   active
-                    ? 'bg-[#EEE5FF] text-[#4F169D]'
+                    ? 'text-[#4F169D]'
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
                 <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-[#6C1DC9] text-white shadow-[0_3px_9px_rgba(35,10,70,0.18)]'
-                    : 'text-[#8B5CF6] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
+                    ? 'bg-[#6C1DC9] text-white'
+                    : 'text-[#8B5CF6] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}
                 </span>

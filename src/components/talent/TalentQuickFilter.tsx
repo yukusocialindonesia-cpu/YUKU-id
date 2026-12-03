@@ -49,20 +49,29 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
     }
     let alive = true;
     (async () => {
-      const { data, error } = await supabase
-        .from('talent_availability')
-        .select('talent_id, day_of_week, specific_date, start_time, end_time, is_available')
-        .in('talent_id', talents.map((t) => t.id));
+      const talentIds = talents.map((t) => t.id);
+      const availabilityRows: TalentAvailabilityRow[] = [];
 
-      if (!alive) return;
-      if (error || !data) {
-        // Jadwal gagal dimuat: chip "Hari ini" disembunyikan, filter lain tetap jalan.
-        setTodayReady(false);
-        return;
+      // Pecah ID menjadi batch agar daftar panjang di web HP tidak membuat query terlalu besar.
+      for (let i = 0; i < talentIds.length; i += 100) {
+        const batchIds = talentIds.slice(i, i + 100);
+        const { data, error } = await supabase
+          .from('talent_availability')
+          .select('talent_id, day_of_week, specific_date, start_time, end_time, is_available')
+          .in('talent_id', batchIds);
+
+        if (!alive) return;
+        if (error || !data) {
+          // Jadwal gagal dimuat: chip "Hari ini" disembunyikan, filter lain tetap jalan.
+          setTodayReady(false);
+          return;
+        }
+        availabilityRows.push(...(data as unknown as TalentAvailabilityRow[]));
       }
 
+      if (!alive) return;
       const byTalent = new Map<string, TalentAvailabilityRow[]>();
-      (data as unknown as TalentAvailabilityRow[]).forEach((row) => {
+      availabilityRows.forEach((row) => {
         const list = byTalent.get(row.talent_id) ?? [];
         list.push(row);
         byTalent.set(row.talent_id, list);

@@ -54,7 +54,6 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const isNativeApp = typeof document !== 'undefined' && document.body.classList.contains('native-app');
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   // Mobile web should paint the homepage immediately; keep reveal motion on desktop only.
@@ -318,14 +317,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
       <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
-        {!isLoadingPromotions && promotions.length > 0 && (
-          <PromoCarousel
-            promotions={promotions}
-            isLoading={false}
-            nativeVisual={isNativeApp}
-            onNavigate={onNavigate}
-          />
-        )}
+        <PromoCarousel
+          promotions={promotions}
+          isLoading={isLoadingPromotions}
+          onNavigate={onNavigate}
+        />
       </motion.div>
 
       <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">

@@ -1616,3 +1616,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* Transparent PNG hero artwork: preserve the left-side scrim on web and native mobile. */
+.yuku-home-mobile-hero-popout .yuku-home-mobile-hero-overlay {
+  background: linear-gradient(90deg, rgba(50, 19, 79, .70) 0%, rgba(50, 19, 79, .25) 48%, transparent 100%) !important;
+  background-image: linear-gradient(90deg, rgba(50, 19, 79, .70) 0%, rgba(50, 19, 79, .25) 48%, transparent 100%) !important;
+  opacity: 1 !important;
+}
+
+.yuku-home-mobile-hero-popout { isolation: isolate; }

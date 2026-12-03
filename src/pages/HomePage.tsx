@@ -79,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
-  const isMobileHeroImageReady = !isMobileWeb || (
+  const isMobileHeroImageReady = !isMobileViewport || (
     Boolean(mobileHeroSlide?.id)
     && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide.id)

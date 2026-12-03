@@ -1493,3 +1493,59 @@ html {
   background-image: none !important;
   opacity: 1 !important;
 }
+
+/* Bottom navigation polish: clean, full-width white bar with a restrained
+   active icon tile. Keep Android safe-area clearance and existing routes. */
+.yuku-app-bottom-nav {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #EEE7F6 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 -3px 12px rgba(49, 20, 86, .06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.yuku-app-bottom-nav ul { max-width: 520px; }
+.yuku-app-bottom-nav button {
+  min-height: 50px !important;
+  border-radius: 10px !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+}
+.yuku-app-bottom-nav button > span:first-child {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+}
+.yuku-app-bottom-nav button > span:first-child svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+.yuku-app-bottom-nav button > span:last-child {
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0 !important;
+}
+.yuku-app-bottom-nav button[aria-current="page"] {
+  background: transparent !important;
+  color: #53169D !important;
+}
+.native-app .yuku-app-bottom-nav {
+  inset-inline: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #EEE7F6 !important;
+  padding-top: 6px !important;
+  padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 24px) + 6px) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 -3px 12px rgba(49, 20, 86, .06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+@media (max-width: 380px) {
+  .yuku-app-bottom-nav button { min-height: 48px !important; }
+  .yuku-app-bottom-nav button > span:last-child { font-size: 10.5px !important; }
+}

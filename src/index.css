@@ -1493,3 +1493,29 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     top: 0 !important;
   }
 }
+
+/* WEB MOBILE Beranda: render the same in-feed brand row as Android.
+   The page already owns its logo; do not add a separate website header.
+   Keep this scoped to phone widths so desktop remains unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-native-home-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 48px !important;
+    padding: 0 16px 4px !important;
+    background: transparent !important;
+  }
+
+  html:not(.native-app) .yuku-native-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  html:not(.native-app) .yuku-app-home > section:first-of-type {
+    padding-top: 6px !important;
+  }
+}

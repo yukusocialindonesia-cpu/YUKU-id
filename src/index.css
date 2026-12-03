@@ -1613,4 +1613,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-home-mobile-hero-service-link span:last-child {
     color: #53169D !important;
   }
+
+  /* Match Android's clean banner edges on mobile web only:
+     no border/ring, a restrained corner radius and a soft shadow. */
+  html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
+    border: 0 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 4px 14px rgba(40, 19, 61, .08) !important;
+  }
 }

@@ -70,11 +70,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
-  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>(() =>
-    readMobileHeroSlidesCache()
-      .filter((slide) => Boolean(slide.mobile_image_url || slide.image_url))
-      .map((slide) => slide.id)
-  );
+  // A cached URL is not proof that the browser has painted the image.
+  // Wait for this page view's actual onLoad event before switching web text to white.
+  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>([]);
   const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
@@ -82,9 +80,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
-  const isMobileHeroImageReady = Boolean(mobileHeroSlide?.id)
+  const isMobileHeroImageReady = !isMobileWeb || (
+    Boolean(mobileHeroSlide?.id)
     && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
-    && !mobileHeroBrokenIds.includes(mobileHeroSlide.id);
+    && !mobileHeroBrokenIds.includes(mobileHeroSlide.id)
+  );
   const mobileHeroTextClass = isMobileHeroImageReady ? 'text-white' : 'text-[#28133D]';
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);

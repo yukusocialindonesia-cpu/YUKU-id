@@ -71,7 +71,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       </div>
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
-      {!isNativeApp && currentPath !== '/talent' && (
+      {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && (
         <header className="yuku-app-header lg:hidden sticky top-0 z-40 border-b border-[#E9DFFF] bg-[#FBF8FF]/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md">
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />

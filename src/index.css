@@ -674,10 +674,6 @@ body {
   background: #F7F3FC !important;
   background-image: none !important;
 }
-.native-app .yuku-app-home {
-  background: linear-gradient(180deg, #EDE2FF 0%, #F7F2FF 52%, #FFFFFF 100%) !important;
-  background-image: linear-gradient(180deg, #EDE2FF 0%, #F7F2FF 52%, #FFFFFF 100%) !important;
-}
 
 .native-app .yuku-app-home {
   gap: 0 !important;
@@ -1207,25 +1203,6 @@ html {
 
 
 
-/* Native homepage: keep the lavender artwork at the top of the document.
-   It scrolls away with the header and fades to a plain white content canvas. */
-.native-app body:has(.yuku-app-home) {
-  background-color: #FFFFFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100% 460px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
-}
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
-.native-app .yuku-app-home {
-  background: transparent !important;
-  background-image: none !important;
-}
-
-
 /* Native Jelajah: reuse the approved full-width lavender artwork from Beranda.
    Keep the sticky search/filter surface opaque; only the page canvas is transparent.
    This is a background-only change and does not alter scroll or filter behavior. */
@@ -1349,34 +1326,6 @@ html {
 }
 
 
-/* Native homepage: restrained lavender ornaments on the canvas only.
-   Cards and content remain solid white and fully readable. */
-.native-app .yuku-app-home {
-  position: relative;
-  isolation: isolate;
-  background-color: #FFFFFF !important;
-  background-image:
-    radial-gradient(ellipse 58% 22% at 100% 18%, rgba(205, 177, 245, .18) 0%, rgba(205, 177, 245, 0) 100%),
-    radial-gradient(ellipse 52% 20% at 0% 48%, rgba(226, 211, 249, .20) 0%, rgba(226, 211, 249, 0) 100%),
-    radial-gradient(ellipse 60% 24% at 100% 82%, rgba(214, 194, 244, .14) 0%, rgba(214, 194, 244, 0) 100%),
-    linear-gradient(180deg, #F8F4FE 0%, #FFFFFF 34%, #FCFAFF 100%) !important;
-}
-.native-app .yuku-app-home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 92% 10%, rgba(139, 92, 246, .07) 0 34px, transparent 35px),
-    radial-gradient(circle at 7% 37%, rgba(139, 92, 246, .055) 0 48px, transparent 49px),
-    radial-gradient(circle at 94% 70%, rgba(139, 92, 246, .045) 0 58px, transparent 59px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .native-app .yuku-app-home::before { transition: none; }
-}
-
-
 /* Extend the native homepage lavender canvas behind the logo and Android
    status-bar safe area. Keep this scoped to native app only. */
 .native-app body,
@@ -1389,20 +1338,15 @@ html {
     #FBF9FF 100%
   ) !important;
 }
-.native-app .yuku-app-home {
-  background-color: transparent !important;
-  background-image:
-    radial-gradient(ellipse 58% 22% at 100% 18%, rgba(205, 177, 245, .18) 0%, rgba(205, 177, 245, 0) 100%),
-    radial-gradient(ellipse 52% 20% at 0% 48%, rgba(226, 211, 249, .20) 0%, rgba(226, 211, 249, 0) 100%),
-    radial-gradient(ellipse 60% 24% at 100% 82%, rgba(214, 194, 244, .14) 0%, rgba(214, 194, 244, 0) 100%) !important;
-}
 .native-app .yuku-native-home-brand {
   background: transparent !important;
 }
 
 
-/* Native Beranda: one continuous purple-lavender wave background inspired by the approved reference.
-   Keep cards and bottom navigation white; website and desktop are untouched. */
+/* Native Beranda background — single source of truth.
+   The SVG supplies its own gradient, wave layers and soft blur.
+   Keep the shell/content transparent so this artwork shows through.
+   Cards and bottom navigation retain their own white surfaces. */
 .native-app body:has(.yuku-app-home) {
   background-color: #EEDCFF !important;
   background-image: url('/yuku-home-background.svg') !important;

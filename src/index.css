@@ -1436,11 +1436,18 @@ html {
    lavender canvas and opaque filter controls. Cards remain white. */
 html:not(.native-app) body:has(.yuku-app-home) {
   background-color: #EEDCFF !important;
+  background-image: none !important;
+}
+
+/* Put the SVG on the homepage content wrapper itself, not the body viewport.
+   The wrapper grows with the full page content, so the artwork reaches the
+   actual bottom on both short and long screens. */
+html:not(.native-app) .yuku-app-home {
+  background-color: #EEDCFF !important;
   background-image: url('/yuku-home-background.svg') !important;
   background-position: center top !important;
-  background-size: 100% 1100px !important;
+  background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
 }
 html:not(.native-app) body:has(.yuku-app-home) #root,
 html:not(.native-app) body:has(.yuku-app-home) #root > div,
@@ -1467,13 +1474,4 @@ html:not(.native-app) .yuku-explore-filter-sticky {
   -webkit-backdrop-filter: blur(12px);
 }
 
-@media (max-width: 640px) {
-  html:not(.native-app) body:has(.yuku-app-home) {
-    background-size: 100% 1450px !important;
-  }
-}
-@media (min-width: 1024px) {
-  html:not(.native-app) body:has(.yuku-app-home) {
-    background-size: 100% 950px !important;
-  }
-}
+

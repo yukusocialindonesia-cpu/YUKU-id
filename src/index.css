@@ -1553,4 +1553,16 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-app-home > section:first-of-type {
     padding-top: 6px !important;
   }
+
+  /* The browser shows a horizontal scroll track under the talent quick filters;
+     Android hides scrollbars globally. Hide only the visual track, not scrolling. */
+  html:not(.native-app) .yuku-home-featured,
+  html:not(.native-app) .yuku-home-featured * {
+    scrollbar-width: none !important;
+  }
+  html:not(.native-app) .yuku-home-featured *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
 }

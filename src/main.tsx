@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { AuthProvider } from './contexts/AuthContext';
-import { NativeUpdateNotice } from './components/NativeUpdateNotice';
 import './index.css';
 
 if (!Capacitor.isNativePlatform() && typeof window !== 'undefined' && 'serviceWorker' in navigator && window.isSecureContext) {
@@ -40,7 +39,6 @@ createRoot(rootElement).render(
     <NativeUpdateReady />
     <AuthProvider>
       <App />
-      <NativeUpdateNotice />
     </AuthProvider>
   </>,
 );

@@ -1774,3 +1774,31 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   -webkit-backdrop-filter: none !important;
   isolation: isolate !important;
 }
+
+
+/* YUKU GLOBAL LAVENDER CANVAS — one shared background across every route.
+   Keep content cards/panels responsible for their own white surfaces. */
+:root {
+  --yuku-lavender-base: #F7F2FF;
+  --yuku-lavender-light: #FCFAFF;
+  --yuku-lavender-mid: #EDE1FC;
+  --yuku-purple-premium: #6C1DCB;
+}
+html,
+body,
+#root {
+  background-color: var(--yuku-lavender-base) !important;
+}
+body:has(.yuku-app-shell) {
+  background-color: var(--yuku-lavender-base) !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: repeat-y !important;
+  background-attachment: fixed !important;
+}
+.yuku-app-shell,
+.yuku-app-shell > main {
+  background-color: transparent !important;
+  background-image: none !important;
+}

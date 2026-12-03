@@ -1409,7 +1409,8 @@ html {
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+  /* Scroll with the page instead of repainting a fixed full-height artwork. */
+  background-attachment: scroll !important;
 }
 .native-app body:has(.yuku-app-home) #root,
 .native-app body:has(.yuku-app-home) .yuku-app-shell,

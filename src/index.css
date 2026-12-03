@@ -1620,8 +1620,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
 /* Transparent PNG hero artwork: preserve the left-side scrim on web and native mobile. */
 .yuku-home-mobile-hero-popout .yuku-home-mobile-hero-overlay {
-  background: linear-gradient(90deg, rgba(50, 19, 79, .70) 0%, rgba(50, 19, 79, .25) 48%, transparent 100%) !important;
-  background-image: linear-gradient(90deg, rgba(50, 19, 79, .70) 0%, rgba(50, 19, 79, .25) 48%, transparent 100%) !important;
+  background: linear-gradient(90deg, rgba(50, 19, 79, .84) 0%, rgba(50, 19, 79, .62) 48%, rgba(50, 19, 79, .18) 70%, transparent 84%) !important;
+  background-image: linear-gradient(90deg, rgba(50, 19, 79, .84) 0%, rgba(50, 19, 79, .62) 48%, rgba(50, 19, 79, .18) 70%, transparent 84%) !important;
   opacity: 1 !important;
 }
 

@@ -93,6 +93,12 @@ async function keepServicesCompatibleWithTalentMode(
 }
 
 let categoriesRequest: Promise<ActivityCategory[]> | null = null;
+let cachedActivityCategories: ActivityCategory[] | null = null;
+
+/** Return the most recently fetched categories for instant rendering on page re-entry. */
+export function getCachedActivityCategories(): ActivityCategory[] {
+  return cachedActivityCategories || [];
+}
 
 export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
   if (categoriesRequest) return categoriesRequest;
@@ -120,7 +126,9 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
           throw fetchError;
         }
 
-        return (data || []).map(mapSupabaseCategory);
+        const categories = (data || []).map(mapSupabaseCategory);
+        cachedActivityCategories = categories;
+        return categories;
       } catch (err: unknown) {
         lastError = err;
         const message = err instanceof Error ? err.message : String(err);

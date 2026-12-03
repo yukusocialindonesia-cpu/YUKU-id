@@ -565,7 +565,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="pt-0 sm:pt-8 pb-8 lg:pb-12 bg-[#F6F1FF]">
+    <div className="pt-[calc(max(env(safe-area-inset-top),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+2rem)] lg:pb-12 bg-[#F6F1FF]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button
@@ -632,14 +632,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#24133D]/65 via-[#24133D]/15 to-transparent" />
                       <button
                         type="button"
-                        onClick={() => onNavigate('/talent')}
-                        aria-label="Kembali"
-                        className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/95 shadow flex items-center justify-center text-slate-800 cursor-pointer sm:hidden"
-                      >
-                        <ArrowLeft className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
                         onClick={handleShare}
                         aria-label="Bagikan"
                         className="absolute top-[4.5rem] right-4 md:top-4 w-10 h-10 rounded-full bg-[#6C1DC9]/85 text-white flex items-center justify-center cursor-pointer"
@@ -648,7 +640,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </button>
                     </div>
 
-                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-3 sm:px-5">
+                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">
@@ -663,7 +655,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </div>
 
                       {/* Semua info singkat dalam satu kelompok chip yang rapat */}
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-2">
                         {effectiveReviewCount === 0 && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[#F1EAF6] px-2.5 py-1 text-xs font-bold text-[#6C1DC9]">
                             <Star className="w-3.5 h-3.5 fill-purple-700" /> Talent Baru
@@ -748,7 +740,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-900 mb-1.5">
                             <Star className="w-4 h-4 fill-amber-400 text-amber-400" /> Aktivitas Favorit
                           </h2>
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className="flex flex-wrap gap-2">
                             {talent.activities.slice(0, 6).map((actId) => {
                               const cat = categories.find((c) => c.id === actId);
                               if (!cat) return null;

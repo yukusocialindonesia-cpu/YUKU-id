@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
-import { fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
+import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
 import { renderActivityCategoryIcon } from '../../utils/activityCategoryIcons';
 
 interface ActivityCategoriesProps {
@@ -9,18 +9,19 @@ interface ActivityCategoriesProps {
 }
 
 export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory }) => {
-  const [categories, setCategories] = useState<ActivityCategory[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
+  const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const loadCategories = async () => {
-    setLoading(true);
+    // Keep cached categories visible while Supabase refreshes in the background.
+    if (getCachedActivityCategories().length === 0) setLoading(true);
     setErrorMsg(null);
     try {
       const data = await fetchCategoriesFromSupabase();
       setCategories(data);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal memuat kategori teman.');
+      if (getCachedActivityCategories().length === 0) setErrorMsg(err.message || 'Gagal memuat kategori teman.');
     } finally {
       setLoading(false);
     }

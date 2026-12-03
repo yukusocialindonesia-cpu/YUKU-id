@@ -51,6 +51,7 @@
   </g>
 
   <!-- Flowing YUKU ribbons: soft, broad curves instead of hard wave edges. -->
+  <g transform="translate(0 -50)">
   <path d="M-35 110 C42 42 112 68 170 112 C238 164 310 142 430 62 L430 250 C326 318 250 300 174 250 C104 205 42 206 -35 286Z" fill="url(#waveA)" opacity=".40"/>
   <path d="M-35 305 C58 250 114 280 184 322 C256 365 330 340 430 276 L430 382 C322 444 250 430 174 389 C100 348 42 366 -35 422Z" fill="url(#waveB)" opacity=".32"/>
 
@@ -64,4 +65,5 @@
   <path d="M-20 240 C72 188 126 212 190 250 C262 292 326 270 410 222" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="22" filter="url(#softBlur)"/>
   <path d="M-20 850 C72 798 126 820 190 858 C262 900 326 880 410 832" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="24" filter="url(#softBlur)"/>
   <path d="M-20 1450 C72 1398 126 1420 190 1458 C262 1500 326 1480 410 1432" fill="none" stroke="#FFFFFF" stroke-opacity=".15" stroke-width="24" filter="url(#softBlur)"/>
+  </g>
 </svg>

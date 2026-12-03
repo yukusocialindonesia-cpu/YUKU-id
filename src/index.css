@@ -1443,10 +1443,10 @@ html:not(.native-app) body:has(.yuku-app-home) {
    The wrapper grows with the full page content, so the artwork reaches the
    actual bottom on both short and long screens. */
 html:not(.native-app) .yuku-app-home {
-  background-color: #EEDCFF !important;
+  background-color: #F8EDFF !important;
   background-image: url('/yuku-home-background.svg') !important;
   background-position: center top !important;
-  background-size: 100% 100% !important;
+  background-size: 100% auto !important;
   background-repeat: no-repeat !important;
 }
 html:not(.native-app) body:has(.yuku-app-home) #root,

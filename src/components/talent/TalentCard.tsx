@@ -110,7 +110,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="text-4xl font-black text-white">{initialsOf(talent.name)}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#260D3D]/90 via-[#260D3D]/12 to-black/5" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3D1174]/65 via-[#53169D]/18 to-transparent" />
           {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>

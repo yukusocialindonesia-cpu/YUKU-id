@@ -447,7 +447,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
           <div className="flex items-center gap-2 sm:block">
-          <div className="relative min-w-0 flex-1 rounded-xl border border-[#DDCBEF] bg-white shadow-[0_4px_14px_rgba(79,22,157,0.13)] sm:w-full sm:flex-none">
+          <div className="relative min-w-0 flex-1 rounded-xl border border-[#DDCBEF] bg-white shadow-[0_7px_20px_rgba(76,29,149,0.18)] sm:w-full sm:flex-none">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
               type="text"
@@ -480,7 +480,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDCBEF] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-[0_4px_14px_rgba(79,22,157,0.13)] transition-all hover:bg-[#F8F5FC] hover:shadow-[0_6px_16px_rgba(79,22,157,0.16)] disabled:cursor-wait disabled:opacity-60 sm:hidden"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDCBEF] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-[0_7px_20px_rgba(76,29,149,0.18)] transition-all hover:bg-[#F8F5FC] hover:shadow-[0_9px_22px_rgba(76,29,149,0.2)] disabled:cursor-wait disabled:opacity-60 sm:hidden"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>

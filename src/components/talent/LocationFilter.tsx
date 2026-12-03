@@ -121,7 +121,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label="Filter lokasi kota"
-          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-white border border-[#E4D8F2] rounded-xl text-left transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-white border border-[#DDCBEF] rounded-xl text-left shadow-[0_4px_14px_rgba(79,22,157,0.13)] transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
             isOpen
               ? 'border-purple-400 bg-[#F8F5FC]'
               : selectedCity !== 'Semua Kota'

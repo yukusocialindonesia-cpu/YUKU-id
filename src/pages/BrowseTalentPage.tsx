@@ -10,6 +10,7 @@ import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
 import { renderActivityCategoryIcon } from '../utils/activityCategoryIcons';
+import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -19,7 +20,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
       <div
         role="img"
         aria-label={`Gambar promosi ${title} tidak tersedia`}
-        className="flex min-h-24 w-full items-center justify-center bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 py-6 text-center text-white sm:min-h-32"
+        className="flex h-full min-h-0 w-full items-center justify-center bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 py-6 text-center text-white"
       >
         <div>
           <p className="text-sm font-extrabold tracking-wide">YUKU</p>
@@ -30,7 +31,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
   }
 
   return (
-    <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden bg-[#3D1174]">
+    <div className="absolute inset-0">
       <img
         src={imageUrl}
         alt={title || 'Promosi YUKU'}
@@ -629,8 +630,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               const safeLink = promotion.link_url?.trim() || '';
               const canNavigate = /^(https?:\/\/|\/(?!\/)|#)/i.test(safeLink);
               return (
-                <div className="relative w-full overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
-                  <div className="relative aspect-[16/9] max-h-[240px] w-full overflow-hidden bg-[#3D1174]">
+                <PromotionPosterFrame className="shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
                     <PromotionBannerVisual
                       key={promotion.id}
                       imageUrl={promotion.image_url}
@@ -659,8 +659,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                         </div>
                       </>
                     )}
-                  </div>
-                </div>
+                </PromotionPosterFrame>
               );
             })()}
           </section>

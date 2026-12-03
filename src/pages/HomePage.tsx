@@ -66,7 +66,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
-  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>([]);
+  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>(() =>
+    readMobileHeroSlidesCache()
+      .filter((slide) => Boolean(slide.mobile_image_url || slide.image_url))
+      .map((slide) => slide.id)
+  );
   const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
@@ -226,7 +230,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#6C1DC9] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
+        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#51465F] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -247,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#6C1DC9]'}`}>
+          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

@@ -1804,3 +1804,23 @@ body:has(.yuku-app-shell) {
 }
 
 /* Shared canvas artwork revision: 2026-12-04 — pairs with refined yuku-home-background.svg. */
+
+/* FINAL NATIVE HOME CANVAS FIX — ensure Beranda uses the same refined lavender artwork.
+   Override legacy flat-white/F7F3FC declarations; keep cards and hero artwork intact. */
+.native-app body:has(.yuku-app-shell .yuku-app-home) {
+  background-color: #F7F2FF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: repeat-y !important;
+  background-attachment: fixed !important;
+}
+.native-app body:has(.yuku-app-shell .yuku-app-home) #root,
+.native-app body:has(.yuku-app-shell .yuku-app-home) .yuku-app-shell,
+.native-app body:has(.yuku-app-shell .yuku-app-home) .yuku-app-shell > main,
+.native-app body:has(.yuku-app-shell .yuku-app-home) .yuku-app-home,
+.native-app body:has(.yuku-app-shell .yuku-app-home) .yuku-home-feed {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+

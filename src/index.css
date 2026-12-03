@@ -1593,7 +1593,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #EEDCFF !important;
   background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
+  background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
@@ -1608,7 +1608,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   background-color: #EEDCFF !important;
   background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
+  background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;

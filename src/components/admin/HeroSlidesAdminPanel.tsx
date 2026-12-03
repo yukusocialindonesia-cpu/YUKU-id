@@ -11,14 +11,17 @@ const extOf = (file: File) =>
   (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
 
 function validate(file: File) {
-  if (!ALLOWED.includes(file.type)) throw new Error('Format gambar harus PNG, JPG, atau WebP.');
+  const extension = extOf(file);
+  const allowedExtension = ['png', 'jpg', 'jpeg', 'webp'].includes(extension);
+  const allowedMime = !file.type || ALLOWED.includes(file.type) || file.type === 'application/octet-stream';
+  if (!allowedExtension || !allowedMime) throw new Error('Format gambar harus PNG, JPG, atau WebP.');
   if (file.size > MAX_BYTES) throw new Error('Ukuran gambar maksimal 5 MB.');
 }
 
-
-/** Detect a real alpha channel, not merely a .png filename. */
+/** Detect a real alpha channel; Android file pickers sometimes omit the PNG MIME type. */
 async function hasTransparentPixels(file: File): Promise<boolean> {
-  if (file.type !== 'image/png') return false;
+  const isPng = extOf(file) === 'png' || file.type === 'image/png';
+  if (!isPng) return false;
   if (typeof createImageBitmap !== 'function') return false;
   let bitmap: ImageBitmap | null = null;
   try {
@@ -49,7 +52,9 @@ async function uploadTo(folder: string, file: File) {
   const path = `${folder}/${Date.now()}-${crypto.randomUUID()}${popoutSuffix}.${extOf(file)}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     upsert: false,
-    contentType: file.type,
+    contentType: file.type && file.type !== 'application/octet-stream'
+      ? file.type
+      : extOf(file) === 'png' ? 'image/png' : extOf(file) === 'webp' ? 'image/webp' : 'image/jpeg',
   });
   if (error) throw new Error(`Gagal mengunggah gambar: ${error.message}`);
   const url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;

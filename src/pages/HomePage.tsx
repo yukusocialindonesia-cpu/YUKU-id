@@ -222,7 +222,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
+      <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className="relative isolate overflow-hidden rounded-[26px] bg-[#17131F] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
@@ -271,7 +271,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </motion.section>
 
-      <motion.div key={`hero-${refreshKey}`} {...reveal(0.04)} className="yuku-home-hero hidden lg:block">
+      <motion.div {...reveal(0.04)} className="yuku-home-hero hidden lg:block">
         <HeroSection
           onExploreClick={() => onNavigate('/talent')}
           onSearch={handleSearch}
@@ -282,24 +282,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
       </motion.div>
 
-      <motion.div key={`categories-${refreshKey}`} {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
-      <motion.div key={`mode-${refreshKey}`} {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-4 sm:pt-0">
+      <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-4 sm:pt-0">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
-      <motion.div key={`featured-${refreshKey}`} {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
+      <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
 
-      <motion.div key={`services-${refreshKey}`} {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
+      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
-      <motion.div key={`promos-${refreshKey}`} {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
+      <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         {!isLoadingPromotions && promotions.length > 0 && (
           <PromoCarousel
             promotions={promotions}

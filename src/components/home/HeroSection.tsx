@@ -16,6 +16,17 @@ interface HeroSectionProps {
 
 const SLIDE_INTERVAL_MS = 6000;
 
+/** Uploads marked by the admin only when the PNG really contains transparent pixels. */
+function isTransparentPopoutUrl(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    return /-popout\.png$/i.test(new URL(value, window.location.origin).pathname);
+  } catch {
+    return /-popout\.png(?:$|[?#])/i.test(value);
+  }
+}
+
+
 /**
  * Hero Beranda berupa slide gambar yang diatur Admin
  * (Admin > "Slide Hero", tabel public.hero_slides).
@@ -102,6 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {total > 0 ? (
           slides.map((slide, index) => {
             const isCurrent = index === active;
+            const isPopout = isTransparentPopoutUrl(slide.image_url);
             return (
               <div
                 key={slide.id}
@@ -113,6 +125,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 {broken[slide.id] ? (
                   <div className="w-full h-full bg-[#3D1174]" />
                 ) : (
+                  <>
+                  {isPopout && <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88]" />}
                   <picture>
                     {slide.mobile_image_url && (
                       <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
@@ -125,9 +139,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       decoding="async"
                       fetchPriority={index === 0 ? 'high' : 'auto'}
                       onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                      className={`w-full h-full object-cover md:object-[70%_20%] ${slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'}`}
+                      className={isPopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)]' : `w-full h-full object-cover md:object-[70%_20%] ${slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'}`}
                     />
                   </picture>
+                  </>
                 )}
               </div>
             );

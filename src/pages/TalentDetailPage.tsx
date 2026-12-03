@@ -565,7 +565,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="pt-[calc(max(env(safe-area-inset-top),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+2rem)] lg:pb-12 bg-[#F6F1FF]">
+    <div className="pt-[calc(max(env(safe-area-inset-top),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F6F1FF]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button
@@ -685,7 +685,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         )}
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
                           <Calendar className="w-3.5 h-3.5 text-[#6C1DC9]" />
-                          Min. 1 jam
+                          Min. {talent.minimumBookingHours ?? 1} jam
                         </span>
                         {talent.languages && talent.languages.length > 0 && (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
@@ -1278,7 +1278,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <Clock className="w-4 h-4 text-slate-400" />
                     <span>Minimal Booking:</span>
                   </span>
-                  <span className="font-semibold text-slate-800">1 Jam</span>
+                  <span className="font-semibold text-slate-800">{talent.minimumBookingHours ?? 1} Jam</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
@@ -1316,7 +1316,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       </div>
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
-      <div className="hidden fixed bottom-[env(safe-area-inset-bottom,0px)] inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-3 shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between min-[390px]:gap-3">
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">

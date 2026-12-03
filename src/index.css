@@ -1202,96 +1202,6 @@ html {
 
 
 
-/* Native Jelajah: reuse the approved full-width lavender artwork from Beranda.
-   Keep the sticky search/filter surface opaque; only the page canvas is transparent.
-   This is a background-only change and does not alter scroll or filter behavior. */
-.native-app body:has(.yuku-app-explore) {
-  background-color: #F7F2FF !important;
-  background-image: url('/yuku-explore-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100% auto !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-.native-app body:has(.yuku-app-explore) #root,
-.native-app body:has(.yuku-app-explore) #root .yuku-app-shell,
-.native-app body:has(.yuku-app-explore) #root .yuku-app-shell > main,
-.native-app body:has(.yuku-app-explore) .yuku-app-explore {
-  background: transparent !important;
-  background-image: none !important;
-}
-
-
-/* Native app background direction inspired by the Professional Services page:
-   retain each page's existing dark-purple hero/header and use a calm lavender
-   canvas for the scrolling content. Remove the previous decorative wave art.
-   Scoped to native app only; cards, layout, sticky filters and desktop web stay intact. */
-.native-app body:has(.yuku-app-home),
-.native-app body:has(.yuku-app-explore) {
-  background-color: #F6F1FF !important;
-  background-image: none !important;
-  background-attachment: scroll !important;
-}
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
-.native-app .yuku-app-home,
-.native-app body:has(.yuku-app-explore) #root,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell > main,
-.native-app .yuku-app-explore {
-  background-color: #F6F1FF !important;
-  background-image: none !important;
-}
-
-
-/* Native app: strengthen the full-page lavender-purple canvas.
-   Keep cards and navigation white; align Jelajah's sticky filter surface. */
-.native-app body:has(.yuku-app-home),
-.native-app body:has(.yuku-app-explore),
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
-.native-app .yuku-app-home,
-.native-app body:has(.yuku-app-explore) #root,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell > main,
-.native-app .yuku-app-explore {
-  background-color: #EEE4FF !important;
-  background-image: none !important;
-}
-.native-app .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background-color: #EEE4FF !important;
-  background: #EEE4FF !important;
-}
-
-
-/* Native Beranda + Jelajah: replace the lavender canvas with YUKU deep purple.
-   Keep individual content cards white and preserve existing layout/behavior. */
-.native-app body:has(.yuku-app-home),
-.native-app body:has(.yuku-app-explore),
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
-.native-app .yuku-app-home,
-.native-app body:has(.yuku-app-explore) #root,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell > main,
-.native-app .yuku-app-explore {
-  background-color: #FFFFFF !important;
-  background-image: none !important;
-  color: #28133D;
-}
-.native-app .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-}
-
-
 /* =========================================================
    NATIVE APP — final responsive authority
    Keep the native shell compact and avoid stacked safe-area
@@ -1671,35 +1581,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 /* Native Beranda: keep the brand row fully below Android's clock and status icons. */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
   padding-top: max(env(safe-area-inset-top, 0px), 32px) !important;
-}
-
-
-/* Native Jelajah: extend the full lavender YUKU artwork behind Android's status bar.
-   Keep the same fixed artwork on the sticky search/filter surface and its safe-area cap. */
-.native-app body:has(.yuku-app-explore) {
-  background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  opacity: 1 !important;
 }
 
 

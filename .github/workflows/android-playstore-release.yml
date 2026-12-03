@@ -3,16 +3,6 @@ name: YUKU Android Play Store release
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-    paths:
-      - "src/**"
-      - "public/**"
-      - "android/**"
-      - "capacitor.config.ts"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/android-playstore-release.yml"
     tags:
       - "android-v*"
 

@@ -16,6 +16,17 @@ interface HeroSectionProps {
 
 const SLIDE_INTERVAL_MS = 6000;
 
+/** Uploads marked by the admin only when the PNG really contains transparent pixels. */
+function isTransparentPopoutUrl(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    return /-popout\.png$/i.test(new URL(value, window.location.origin).pathname);
+  } catch {
+    return /-popout\.png(?:$|[?#])/i.test(value);
+  }
+}
+
+
 /**
  * Hero Beranda berupa slide gambar yang diatur Admin
  * (Admin > "Slide Hero", tabel public.hero_slides).
@@ -102,6 +113,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {total > 0 ? (
           slides.map((slide, index) => {
             const isCurrent = index === active;
+            const mobileImageUrl = slide.mobile_image_url || slide.image_url;
+            const isMobilePopout = isTransparentPopoutUrl(mobileImageUrl);
+            const isDesktopPopout = isTransparentPopoutUrl(slide.image_url);
             return (
               <div
                 key={slide.id}
@@ -113,21 +127,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 {broken[slide.id] ? (
                   <div className="w-full h-full bg-[#3D1174]" />
                 ) : (
-                  <picture>
-                    {slide.mobile_image_url && (
-                      <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
-                    )}
-                    <img
-                      src={slide.image_url}
-                      alt={slide.title}
-                      referrerPolicy="no-referrer"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                      className={`w-full h-full object-cover md:object-[70%_20%] ${slide.mobile_image_url ? 'object-center' : 'object-[70%_20%]'}`}
-                    />
-                  </picture>
+                  <>
+                  {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 md:hidden bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88]" />}
+                  {isDesktopPopout && <div aria-hidden="true" className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88]" />}
+                  <img
+                    src={mobileImageUrl}
+                    alt={slide.title}
+                    referrerPolicy="no-referrer"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
+                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : `h-full w-full object-cover object-center md:hidden`}
+                  />
+                  <img
+                    src={slide.image_url}
+                    alt={slide.title}
+                    referrerPolicy="no-referrer"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
+                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:block' : 'hidden h-full w-full object-cover object-[70%_20%] md:block'}
+                  />
+                  </>
                 )}
               </div>
             );

@@ -21,6 +21,17 @@ interface HomePageProps {
 
 const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
 
+/** Uploads marked by the admin only when the PNG really contains transparent pixels. */
+function isTransparentPopoutUrl(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    return /-popout\.png$/i.test(new URL(value, window.location.origin).pathname);
+  } catch {
+    return /-popout\.png(?:$|[?#])/i.test(value);
+  }
+}
+
+
 /**
  * Native Beranda scrolls inside MainLayout's <main>; the regular web page
  * scrolls the document. Read the active scrollport so pull-to-refresh only
@@ -79,8 +90,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   // The scrim must not cover the cached image while its load event is pending.
   const showMobileHeroImage = Boolean(mobileHeroImageUrl)
     && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
-  // Homepage uploads always use the standard banner layout; 3D pop-out is disabled.
-  const isMobileHeroPopout = false;
+  // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
+  const isMobileHeroPopout = isTransparentPopoutUrl(mobileHeroImageUrl);
   const isMobileHeroImageReady = !isMobileViewport || (
     Boolean(mobileHeroSlide?.id)
     && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
@@ -240,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className={`yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] ${isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
+        <div className={`yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] ${isMobileHeroPopout ? 'bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88] text-white' : isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -252,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-30 h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-cover object-[42%_center]'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -261,25 +272,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
+          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${isMobileHeroPopout ? 'bg-gradient-to-r from-black/10 via-transparent to-black/10' : showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
           </div>
-          <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="relative z-30 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className={`text-[11px] font-extrabold uppercase tracking-[0.16em] ${isMobileHeroImageReady ? 'text-white/75' : 'text-[#6C1DC9]/75'}`}>Mulai dari sini</p>
               <p className={`mt-1 text-[13px] font-semibold ${mobileHeroTextClass}`}>Mau melakukan apa hari ini?</p>
             </div>
           </div>
-          <div className="relative z-10 mt-4">
+          <div className="relative z-30 mt-4">
             <span className={`yuku-home-mobile-hero-eyebrow inline-flex max-w-[62%] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] font-bold tracking-[0.08em] whitespace-nowrap ${isMobileHeroImageReady ? 'border-white/20 bg-white/10 text-white/85' : 'border-[#6C1DC9]/15 bg-white/70 text-[#6C1DC9]'}`}>
               <Sparkles className="h-3 w-3" /> TEMUKAN PENGALAMAN BARU
             </span>
-            <h1 className={`mt-2.5 max-w-[62%] text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl ${mobileHeroTextClass}`}>Cari teman untuk setiap momen.</h1>
+            <h1 className={`mt-2.5 ${isMobileHeroPopout ? 'max-w-[58%]' : 'max-w-[62%]'} text-[24px] font-extrabold leading-[1.08] tracking-[-0.05em] sm:text-3xl ${mobileHeroTextClass}`}>Cari teman untuk setiap momen.</h1>
             <p className={`mt-2 ${isMobileHeroPopout ? 'max-w-[58%]' : 'max-w-[62%]'} text-[13px] leading-[1.55] ${isMobileHeroImageReady ? 'text-white/80' : 'text-[#51465F]/85'}`}>Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
             <button type="button" onClick={() => onNavigate('/talent')} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-extrabold text-[#53169D] shadow-[0_8px_22px_rgba(24,8,48,0.22)] transition hover:-translate-y-0.5 active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="relative z-10 mt-3">
+          <div className="relative z-30 mt-3">
             <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="yuku-home-mobile-hero-service-link inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-3.5 text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]">
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               <span className="text-[10px] font-semibold">Butuh jasa profesional?</span>

@@ -15,9 +15,38 @@ function validate(file: File) {
   if (file.size > MAX_BYTES) throw new Error('Ukuran gambar maksimal 5 MB.');
 }
 
+
+/** Detect a real alpha channel, not merely a .png filename. */
+async function hasTransparentPixels(file: File): Promise<boolean> {
+  if (file.type !== 'image/png') return false;
+  if (typeof createImageBitmap !== 'function') return false;
+  let bitmap: ImageBitmap | null = null;
+  try {
+    bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 256 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) return false;
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 3; i < pixels.length; i += 4) {
+      if (pixels[i] < 250) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    bitmap?.close();
+  }
+}
+
 async function uploadTo(folder: string, file: File) {
   validate(file);
-  const path = `${folder}/${Date.now()}-${crypto.randomUUID()}.${extOf(file)}`;
+  const isPopout = await hasTransparentPixels(file);
+  const popoutSuffix = isPopout ? '-popout' : '';
+  const path = `${folder}/${Date.now()}-${crypto.randomUUID()}${popoutSuffix}.${extOf(file)}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     upsert: false,
     contentType: file.type,
@@ -196,13 +225,13 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             <ImagePlus className="w-4 h-4 text-purple-700" /> Upload Banner Beranda
           </h3>
           <p className="text-xs text-slate-500">
-            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. Unggah gambar desktop dan/atau mobile. Minimal pilih satu gambar; jika hanya mengunggah mobile, gambar itu juga dipakai sebagai cadangan desktop. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
+            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. PNG dengan area transparan otomatis memakai efek 3D Pop-Out; JPG, WebP, dan PNG tanpa transparansi tetap menjadi banner normal. Unggah gambar desktop dan/atau mobile. Minimal pilih satu gambar; jika hanya mengunggah mobile, gambar itu juga dipakai sebagai cadangan desktop. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
           </p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda desktop (opsional) — 1920×800 px (rasio 12:5)
+            Gambar Beranda desktop (opsional) — 1920×800 px (rasio 12:5). PNG transparan = 3D Pop-Out
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -211,7 +240,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             />
           </label>
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda mobile (opsional) — 1200×1000 px (rasio 6:5), objek utama di tengah
+            Gambar Beranda mobile (opsional) — 1200×1000 px (rasio 6:5). PNG transparan = 3D Pop-Out
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"

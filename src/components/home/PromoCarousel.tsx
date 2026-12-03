@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Megaphone } from 'lucide-react';
 import { PromotionRow } from '../../types/database';
 import { AppRoute } from '../../types/navigation';
+import { PromotionPosterFrame } from '../promo/PromotionPosterFrame';
 
 interface PromoCarouselProps {
   promotions: PromotionRow[];
@@ -9,9 +10,8 @@ interface PromoCarouselProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
-// Sama dengan banner Hero di atasnya.
+// Standar ukuran banner promosi digunakan bersama Beranda dan Jelajah.
 const SLIDE_INTERVAL_MS = 6000;
-const DEFAULT_RATIO = 16 / 9;
 
 export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   promotions,
@@ -122,7 +122,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
               setIsPaused(false);
             }}
           >
-            <div className="relative aspect-[16/9] max-h-[240px] w-full touch-pan-y overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
+            <PromotionPosterFrame className="touch-pan-y shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
               {promotions.map((promo, index) => {
                 const isCurrent = index === activeIndex;
                 // Keep only the active poster and its immediate neighbors eligible
@@ -244,7 +244,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                   </button>
                 </div>
               )}
-            </div>
+            </PromotionPosterFrame>
           </div>
         )}
       </div>

@@ -50,23 +50,42 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
     let alive = true;
     (async () => {
       const talentIds = talents.map((t) => t.id);
-      const availabilityRows: TalentAvailabilityRow[] = [];
+      const isMobileWeb = typeof window !== 'undefined'
+        && window.matchMedia('(max-width: 767px)').matches
+        && !document.querySelector('.native-app');
+      let availabilityRows: TalentAvailabilityRow[];
 
-      // Pecah ID menjadi batch agar daftar panjang di web HP tidak membuat query terlalu besar.
-      for (let i = 0; i < talentIds.length; i += 100) {
-        const batchIds = talentIds.slice(i, i + 100);
+      if (isMobileWeb) {
+        availabilityRows = [];
+        // Pecah ID menjadi batch agar daftar panjang di web HP tidak membuat query terlalu besar.
+        for (let i = 0; i < talentIds.length; i += 100) {
+          const batchIds = talentIds.slice(i, i + 100);
+          const { data, error } = await supabase
+            .from('talent_availability')
+            .select('talent_id, day_of_week, specific_date, start_time, end_time, is_available')
+            .in('talent_id', batchIds);
+
+          if (!alive) return;
+          if (error || !data) {
+            // Jadwal gagal dimuat: chip "Hari ini" disembunyikan, filter lain tetap jalan.
+            setTodayReady(false);
+            return;
+          }
+          availabilityRows.push(...(data as unknown as TalentAvailabilityRow[]));
+        }
+      } else {
+        // Pertahankan satu query seperti perilaku Android dan desktop sebelumnya.
         const { data, error } = await supabase
           .from('talent_availability')
           .select('talent_id, day_of_week, specific_date, start_time, end_time, is_available')
-          .in('talent_id', batchIds);
+          .in('talent_id', talentIds);
 
         if (!alive) return;
         if (error || !data) {
-          // Jadwal gagal dimuat: chip "Hari ini" disembunyikan, filter lain tetap jalan.
           setTodayReady(false);
           return;
         }
-        availabilityRows.push(...(data as unknown as TalentAvailabilityRow[]));
+        availabilityRows = data as unknown as TalentAvailabilityRow[];
       }
 
       if (!alive) return;

@@ -1834,3 +1834,43 @@ body.native-app,
   box-shadow: none !important;
   border-bottom: 1px solid rgba(108,29,203,.10) !important;
 }
+
+
+/* RESTORE ORIGINAL SOFT LAVENDER WAVES — before the dark-purple gradient experiment. */
+:root {
+  --yuku-canvas: #F8F4FF;
+  --yuku-canvas-sticky: #EEDCFF;
+  --yuku-purple-premium: #6C1DCB;
+}
+html, body, #root,
+html.native-app body,
+body.native-app,
+.native-app body:has(.yuku-app-shell) {
+  background-color: #F8F4FF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center top !important;
+  background-size: 100% 1600px !important;
+  background-repeat: repeat-y !important;
+  background-attachment: fixed !important;
+}
+.yuku-app-shell,
+.yuku-app-shell > main,
+.yuku-app-home,
+.yuku-home-feed,
+.yuku-app-explore,
+.yuku-explore-brand-bg {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* Keep Jelajah filter readable and opaque over the restored artwork. */
+.yuku-explore-filter-sticky,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  background: #EEDCFF !important;
+  background-color: #EEDCFF !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(108,29,203,.10) !important;
+}

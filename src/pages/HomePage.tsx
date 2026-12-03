@@ -104,12 +104,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     let isMounted = true;
     let requestInFlight = false;
     let hasLoaded = false;
-    const desktopHero = window.matchMedia('(min-width: 1024px)');
 
-    // Native/mobile Beranda does not render the desktop HeroSection.
-    // Skip its Supabase request until the desktop hero can actually be shown.
+    // Load active hero slides on mobile too: the compact mobile hero uses the first
+    // admin-managed slide as its background image.
     const loadHeroSlides = async () => {
-      if (!desktopHero.matches || requestInFlight || hasLoaded) return;
+      if (requestInFlight || hasLoaded) return;
       requestInFlight = true;
       try {
         const rows = await fetchHeroSlidesFromSupabase();
@@ -127,11 +126,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     };
 
     void loadHeroSlides();
-    desktopHero.addEventListener('change', loadHeroSlides);
     window.addEventListener('online', loadHeroSlides);
     return () => {
       isMounted = false;
-      desktopHero.removeEventListener('change', loadHeroSlides);
       window.removeEventListener('online', loadHeroSlides);
     };
   }, [refreshKey]);

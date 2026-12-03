@@ -607,7 +607,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             ))}
           </div>
         </section>
-        <div className="mt-2 flex items-center gap-3 border-t border-purple-100 px-1 pt-2 sm:block" aria-label="Filter mode layanan">
+        <div className="mt-2 flex items-center gap-3 px-1 pt-2 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F7F3FC] p-1 sm:flex-none">
             {[

@@ -56,7 +56,11 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
-  const reveal = (delay = 0) => reduceMotion ? {} : {
+  // Mobile web should paint the homepage immediately; keep reveal motion on desktop only.
+  const isMobileWeb = typeof window !== 'undefined'
+    && window.matchMedia('(max-width: 767px)').matches
+    && !document.querySelector('.native-app');
+  const reveal = (delay = 0) => reduceMotion || isMobileWeb ? {} : {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.12 },
@@ -242,10 +246,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-700 ${isActive && mobileHeroLoadedIds.includes(slide.id) ? 'opacity-100' : 'opacity-0'}`}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
-                fetchPriority={index === 0 ? 'high' : 'auto'}
+                fetchPriority={isActive ? 'high' : 'auto'}
                 onLoad={() => setMobileHeroLoadedIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
                 onError={() => setMobileHeroBrokenIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
               />

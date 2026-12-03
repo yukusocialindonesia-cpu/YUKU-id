@@ -66,11 +66,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
+  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>([]);
   const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
   const mobileHeroImageUrl = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
-  const showMobileHeroImage = Boolean(mobileHeroImageUrl) && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
+  const showMobileHeroImage = Boolean(mobileHeroImageUrl)
+    && mobileHeroLoadedIds.includes(mobileHeroSlide?.id || '')
+    && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
@@ -223,7 +226,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#17131F] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
+        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#6C1DC9] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -235,15 +238,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-700 ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[42%_center] transition-opacity duration-700 ${isActive && mobileHeroLoadedIds.includes(slide.id) ? 'opacity-100' : 'opacity-0'}`}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={index === 0 ? 'high' : 'auto'}
+                onLoad={() => setMobileHeroLoadedIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
                 onError={() => setMobileHeroBrokenIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
               />
             );
           })}
-          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
+          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#6C1DC9]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

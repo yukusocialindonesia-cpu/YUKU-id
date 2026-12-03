@@ -223,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       <motion.section key={`mobile-hero-${refreshKey}`} {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="relative isolate overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#661EC8] p-4 text-white shadow-[0_12px_28px_rgba(61,17,116,.14)] sm:rounded-[30px] sm:p-5">
+        <div className="relative isolate overflow-hidden rounded-[26px] bg-[#17131F] p-4 text-white shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -243,12 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[26px] sm:rounded-[30px] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[radial-gradient(ellipse_at_78%_18%,rgba(190,145,255,0.42),transparent_38%),radial-gradient(ellipse_at_12%_88%,rgba(126,52,224,0.48),transparent_42%),linear-gradient(135deg,#241044_0%,#40136F_48%,#6923B4_100%)]'}`}>
-            {!showMobileHeroImage && <>
-              <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-fuchsia-300/10 blur-3xl" />
-              <div className="absolute -bottom-24 left-1/4 h-52 w-52 rounded-full bg-violet-300/15 blur-3xl" />
-              <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-[#1B0738]/20" />
-            </>}
+          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[26px] sm:rounded-[30px] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

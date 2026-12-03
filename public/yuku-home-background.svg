@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1600" preserveAspectRatio="none">
   <defs>
     <linearGradient id="canvas" x1="0" y1="0" x2="0.16" y2="1">
-      <stop offset="0" stop-color="#EBD8FF"/>
-      <stop offset=".18" stop-color="#F5E8FF"/>
-      <stop offset=".43" stop-color="#FBF4FF"/>
-      <stop offset=".68" stop-color="#F2E5FF"/>
-      <stop offset="1" stop-color="#F8EDFF"/>
+      <stop offset="0" stop-color="#E9D5FF"/>
+      <stop offset=".18" stop-color="#F1E5FF"/>
+      <stop offset=".43" stop-color="#FCF9FF"/>
+      <stop offset=".68" stop-color="#F4EBFF"/>
+      <stop offset="1" stop-color="#F8F4FF"/>
     </linearGradient>
     <linearGradient id="waveA" x1="0" y1="0" x2="1" y2=".3">
-      <stop stop-color="#A66AE8" stop-opacity=".34"/>
-      <stop offset=".48" stop-color="#D9A9F3" stop-opacity=".24"/>
-      <stop offset="1" stop-color="#8B5CF6" stop-opacity=".30"/>
+      <stop stop-color="#8D55D6" stop-opacity=".30"/>
+      <stop offset=".48" stop-color="#CFA5F2" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7950D2" stop-opacity=".25"/>
     </linearGradient>
     <linearGradient id="waveB" x1="0" y1="0" x2="1" y2=".2">
-      <stop stop-color="#F0B8F0" stop-opacity=".34"/>
-      <stop offset=".5" stop-color="#C6A0F4" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#E2B7F1" stop-opacity=".34"/>
+      <stop stop-color="#E8B9F2" stop-opacity=".27"/>
+      <stop offset=".5" stop-color="#BFA0EC" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#D8B5EF" stop-opacity=".26"/>
     </linearGradient>
     <radialGradient id="violetGlow">
       <stop stop-color="#A66AE8" stop-opacity=".22"/>

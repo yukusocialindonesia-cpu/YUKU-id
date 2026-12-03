@@ -1588,4 +1588,10 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     padding-bottom: 2px !important;
   }
 
+  /* Match Android Beranda: do not darken the uploaded mobile hero image on web. */
+  html:not(.native-app) .yuku-home-mobile-hero-overlay {
+    background: transparent !important;
+    background-image: none !important;
+    opacity: 1 !important;
+  }
 }

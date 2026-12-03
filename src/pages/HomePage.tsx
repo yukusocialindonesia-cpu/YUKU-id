@@ -54,6 +54,7 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const isNativeApp = typeof document !== 'undefined' && document.body.classList.contains('native-app');
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   // Mobile web should paint the homepage immediately; keep reveal motion on desktop only.
@@ -321,6 +322,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <PromoCarousel
             promotions={promotions}
             isLoading={false}
+            nativeVisual={isNativeApp}
             onNavigate={onNavigate}
           />
         )}

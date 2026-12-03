@@ -1499,7 +1499,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 @media (max-width: 767px) {
   /* Match the final Android brand-row geometry: 48px row, no extra top
      padding, and a 46px logo. Browser chrome already sits outside the page. */
-  html:not(.native-app) .yuku-native-home-brand {
+  html:not(.native-app) .yuku-web-home-brand {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -1509,7 +1509,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     background: transparent !important;
   }
 
-  html:not(.native-app) .yuku-native-home-brand img {
+  html:not(.native-app) .yuku-web-home-brand img {
     width: auto !important;
     height: 46px !important;
     max-height: 46px !important;

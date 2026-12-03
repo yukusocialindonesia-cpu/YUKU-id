@@ -56,11 +56,10 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
-  // Mobile web should paint the homepage immediately; keep reveal motion on desktop only.
-  const isMobileWeb = typeof window !== 'undefined'
-    && window.matchMedia('(max-width: 767px)').matches
-    && !document.querySelector('.native-app');
-  const reveal = (delay = 0) => reduceMotion || isMobileWeb ? {} : {
+  // Keep mobile and native-app page transitions immediate; reveal motion is desktop-only.
+  const isMobileViewport = typeof window !== 'undefined'
+    && window.matchMedia('(max-width: 767px)').matches;
+  const reveal = (delay = 0) => reduceMotion || isMobileViewport ? {} : {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.12 },

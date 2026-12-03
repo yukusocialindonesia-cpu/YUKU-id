@@ -250,22 +250,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-[#1B0738]/20" />
             </>}
           </div>
-          {mobileHeroTotal > 1 && (
-            <div className="absolute bottom-2 right-3 z-20 flex items-center gap-1.5" aria-label="Navigasi banner">
-              {heroSlides.map((slide, index) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  aria-label={`Tampilkan banner ${index + 1}`}
-                  aria-pressed={index === mobileHeroActive}
-                  onClick={() => setMobileHeroActive(index)}
-                  className="flex h-7 min-w-4 items-center justify-center"
-                >
-                  <span className={`h-1.5 rounded-full transition-all ${index === mobileHeroActive ? 'w-5 bg-white' : 'w-1.5 bg-white/65'}`} />
-                </button>
-              ))}
-            </div>
-          )}
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/75">Mulai dari sini</p>

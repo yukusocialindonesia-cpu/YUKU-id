@@ -123,7 +123,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110 sm:h-9 sm:w-9">
                   {getIcon(cat.iconName, cat.title)}
                 </span>
-                <span className="line-clamp-2 w-full break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:text-xs">
+                <span className="line-clamp-3 w-full break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:text-xs">
                   {cat.title}
                 </span>
               </button>

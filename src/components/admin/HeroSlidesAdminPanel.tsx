@@ -63,6 +63,8 @@ async function uploadTo(folder: string, file: File) {
 
 export const HeroSlidesAdminPanel: React.FC = () => {
   const [slides, setSlides] = useState<HeroSlideRow[]>([]);
+  const [heroMode, setHeroMode] = useState<'homepage' | 'slide'>('homepage');
+  const [savingHeroMode, setSavingHeroMode] = useState(false);
   const loadRequestIdRef = useRef(0);
   const [loading, setLoading] = useState(true);
   const [migrationMissing, setMigrationMissing] = useState(false);
@@ -81,6 +83,8 @@ export const HeroSlidesAdminPanel: React.FC = () => {
   const load = useCallback(async () => {
     const requestId = ++loadRequestIdRef.current;
     setLoading(true);
+    const { data: branding } = await (supabase as any).from('site_branding').select('hero_mode').eq('id', true).maybeSingle();
+    if (requestId === loadRequestIdRef.current && branding?.hero_mode) setHeroMode(branding.hero_mode === 'slide' ? 'slide' : 'homepage');
     const { data, error: err } = await supabase
       .from('hero_slides')
       .select('*')
@@ -179,6 +183,27 @@ export const HeroSlidesAdminPanel: React.FC = () => {
     }, 'Slide baru berhasil ditambahkan ke Beranda.');
   };
 
+  const saveHeroMode = async (mode: 'homepage' | 'slide') => {
+    setSavingHeroMode(true);
+    setError('');
+    setMessage('');
+    try {
+      const { data, error: updateError } = await (supabase as any)
+        .from('site_branding')
+        .update({ hero_mode: mode, updated_at: new Date().toISOString() })
+        .eq('id', true)
+        .select('id');
+      if (updateError) throw updateError;
+      if (!data?.length) throw new Error('Pengaturan gagal disimpan. Pastikan akun memiliki akses Admin dan migrasi terbaru sudah dijalankan.');
+      setHeroMode(mode);
+      setMessage(mode === 'slide' ? 'Slide Hero dipilih. Kotak hero homepage versi lama di HP akan disembunyikan.' : 'Hero Homepage dipilih. Kotak homepage versi lama di HP akan ditampilkan kembali.');
+    } catch (e: any) {
+      setError(e?.message || 'Gagal menyimpan pilihan tampilan.');
+    } finally {
+      setSavingHeroMode(false);
+    }
+  };
+
   const toggleActive = (s: HeroSlideRow) =>
     run(async () => {
       const { error: err } = await supabase.from('hero_slides').update({ is_active: !s.is_active }).eq('id', s.id);
@@ -217,6 +242,26 @@ export const HeroSlidesAdminPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <section className="rounded-2xl border border-violet-200 bg-violet-50/60 p-4 space-y-3">
+        <div>
+          <h3 className="font-extrabold text-slate-900">Tampilan Hero Homepage</h3>
+          <p className="text-xs text-slate-600">Pilih satu tampilan utama. Saat Slide Hero dipilih, kotak hero homepage versi lama di HP otomatis dimatikan, sehingga tidak ada dua kotak bertumpuk.</p>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button type="button" disabled={savingHeroMode} onClick={() => saveHeroMode('homepage')} className={`rounded-xl border p-3 text-left transition ${heroMode === 'homepage' ? 'border-purple-700 bg-white ring-2 ring-purple-200' : 'border-slate-200 bg-white/70'}`}>
+            <span className="block text-sm font-bold text-slate-900">Hero Homepage</span>
+            <span className="mt-1 block text-xs text-slate-600">Pakai kotak homepage lama di HP.</span>
+            {heroMode === 'homepage' && <span className="mt-2 inline-block text-[11px] font-bold text-purple-700">Sedang dipilih</span>}
+          </button>
+          <button type="button" disabled={savingHeroMode} onClick={() => saveHeroMode('slide')} className={`rounded-xl border p-3 text-left transition ${heroMode === 'slide' ? 'border-purple-700 bg-white ring-2 ring-purple-200' : 'border-slate-200 bg-white/70'}`}>
+            <span className="block text-sm font-bold text-slate-900">Slide Hero / 3D Pop-Out</span>
+            <span className="mt-1 block text-xs text-slate-600">Matikan kotak homepage lama di HP dan tampilkan Slide Hero.</span>
+            {heroMode === 'slide' && <span className="mt-2 inline-block text-[11px] font-bold text-purple-700">Sedang dipilih</span>}
+          </button>
+        </div>
+        {savingHeroMode && <p className="text-xs text-slate-500">Menyimpan pilihan…</p>}
+      </section>
+
       {migrationMissing && (
         <p className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
           <strong>Tabel slide hero belum aktif.</strong> Jalankan{' '}

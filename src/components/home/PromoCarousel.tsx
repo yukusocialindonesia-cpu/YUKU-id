@@ -22,10 +22,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [brokenImageIds, setBrokenImageIds] = useState<Record<string, boolean>>({});
-  // Rasio asli tiap poster (lebar/tinggi), diisi saat gambar selesai dimuat,
-  // supaya kotak slide mengikuti poster dan isinya tidak terpotong.
-  const [imageRatios, setImageRatios] = useState<Record<string, number>>({});
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+    const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -44,10 +41,6 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   }, [promotions.length, activeIndex]);
 
   const totalSlides = promotions.length;
-  const rawRatio = imageRatios[promotions[activeIndex]?.id ?? ''] ?? DEFAULT_RATIO;
-  // All platforms preserve the poster ratio; the frame is capped to keep tall posters from dominating the screen.
-  const frameRatio = rawRatio;
-
   const handleNext = useCallback(() => {
     if (totalSlides <= 1) return;
     setActiveIndex((prev) => (prev + 1) % totalSlides);
@@ -129,11 +122,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
               setIsPaused(false);
             }}
           >
-            {/* Rasio asli poster dipertahankan; tinggi frame dibatasi agar poster portrait tetap proporsional di layar. */}
-            <div
-              className="relative w-full max-h-[240px] touch-pan-y overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]"
-              style={{ aspectRatio: String(frameRatio), maxHeight: 240 }}
-            >
+            <div className="relative aspect-[16/9] max-h-[240px] w-full touch-pan-y overflow-hidden rounded-2xl border border-purple-100 bg-[#3D1174] shadow-[0_10px_28px_rgba(76,29,149,0.14)]">
               {promotions.map((promo, index) => {
                 const isCurrent = index === activeIndex;
                 // Keep only the active poster and its immediate neighbors eligible
@@ -162,15 +151,6 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                         loading={isCurrent ? 'eager' : 'lazy'}
                         decoding="async"
                         fetchPriority={isCurrent ? 'high' : 'low'}
-                        onLoad={(e) => {
-                          const { naturalWidth, naturalHeight } = e.currentTarget;
-                          if (naturalWidth > 0 && naturalHeight > 0) {
-                            setImageRatios((prev) => ({
-                              ...prev,
-                              [promo.id]: naturalWidth / naturalHeight,
-                            }));
-                          }
-                        }}
                         onError={() => setBrokenImageIds((prev) => ({ ...prev, [promo.id]: true }))}
                         className="w-full h-full object-contain"
                       />

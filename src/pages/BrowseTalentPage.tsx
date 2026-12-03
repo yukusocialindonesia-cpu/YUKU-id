@@ -577,7 +577,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-2 border-t border-purple-100 pt-2 sm:mt-3 sm:pt-3">
+        <section aria-label="Pilih jenis aktivitas" className="mt-2 pt-2 sm:mt-3 sm:pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>

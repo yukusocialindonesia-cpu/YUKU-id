@@ -194,7 +194,9 @@ export default function App() {
     };
   }, [parseCurrentLocation]);
 
-  // Restore Jelajah after a Talent profile without discarding its loaded list and filters.
+  // Restore Jelajah's exact scroll position when returning from a Talent profile.
+  // Enter Talent detail at the top immediately, regardless of whether it was opened
+  // from Beranda or from a scrolled Jelajah list, so its header starts consistently.
   useEffect(() => {
     const previousPath = previousPathRef.current;
     if (previousPath === '/talent/:id' && currentPath === '/talent') {
@@ -202,7 +204,8 @@ export default function App() {
         window.requestAnimationFrame(() => window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' }));
       });
     } else if (previousPath !== currentPath) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const enteringTalentDetail = currentPath === '/talent/:id';
+      window.scrollTo({ top: 0, behavior: enteringTalentDetail ? 'auto' : 'smooth' });
     }
     previousPathRef.current = currentPath;
     if (currentPath === '/talent') setKeepBrowseMounted(true);

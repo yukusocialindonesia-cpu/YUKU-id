@@ -1796,3 +1796,41 @@ body.native-app {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* FINAL BRAND RESET — solid lavender canvas across all YUKU pages. */
+:root {
+  --yuku-canvas: #E9D5FF;
+  --yuku-canvas-sticky: #E9D5FF;
+  --yuku-purple-premium: #6C1DCB;
+}
+html, body, #root,
+html.native-app body,
+body.native-app,
+.native-app body:has(.yuku-app-shell) {
+  background: #E9D5FF !important;
+  background-color: #E9D5FF !important;
+  background-image: none !important;
+  background-attachment: initial !important;
+}
+.yuku-app-shell,
+.yuku-app-shell > main,
+.yuku-app-home,
+.yuku-home-feed,
+.yuku-app-explore,
+.yuku-explore-brand-bg {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.yuku-explore-filter-sticky,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  background: #E9D5FF !important;
+  background-color: #E9D5FF !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(108,29,203,.10) !important;
+}

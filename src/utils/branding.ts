@@ -13,8 +13,24 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON };
-let loaded = false;
+const BRANDING_CACHE_KEY = 'yuku_branding_cache_v1';
+
+function readCachedBranding(): Branding | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem(BRANDING_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Branding>;
+    if (typeof parsed.logoUrl !== 'string' || typeof parsed.iconUrl !== 'string') return null;
+    return { logoUrl: parsed.logoUrl, iconUrl: parsed.iconUrl };
+  } catch {
+    return null;
+  }
+}
+
+const cachedBranding = readCachedBranding();
+let current: Branding = cachedBranding ?? { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON };
+let loaded = Boolean(cachedBranding);
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
@@ -33,11 +49,16 @@ export async function refreshBranding(): Promise<void> {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
     };
-  } catch {
-    // Gagal memuat: tetap pakai logo bawaan.
-  } finally {
     loaded = true;
+    try {
+      window.localStorage.setItem(BRANDING_CACHE_KEY, JSON.stringify(current));
+    } catch {
+      // Cache browser opsional; branding tetap tampil dari hasil Supabase.
+    }
     listeners.forEach((listener) => listener(current, true));
+  } catch {
+    // Jika jaringan gagal, pertahankan logo terakhir yang tersimpan; jangan tampilkan logo lama.
+    if (loaded) listeners.forEach((listener) => listener(current, true));
   }
 }
 

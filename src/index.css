@@ -1482,3 +1482,57 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
+
+
+/* WEB MOBILE Jelajah: mirror the native sticky filter geometry and keep the
+   branded canvas continuous behind the phone status-bar area. Desktop is untouched. */
+@media (max-width: 767px) {
+  html:not(.native-app) body:has(.yuku-app-explore) {
+    background-color: #EEDCFF !important;
+    background-image: url('/yuku-home-background.svg') !important;
+    background-position: center -50px !important;
+    background-size: 100vw 1600px !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    display: flow-root !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-top: 0 !important;
+    padding: max(env(safe-area-inset-top, 0px), 24px) 12px 4px !important;
+    background-color: #EEDCFF !important;
+    background-image: url('/yuku-home-background.svg') !important;
+    background-position: center -50px !important;
+    background-size: 100vw 1600px !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    isolation: isolate;
+  }
+
+  html:not(.native-app) .yuku-explore-filter-sticky::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    top: calc(-1 * max(env(safe-area-inset-top, 0px), 24px)) !important;
+    left: -100vw !important;
+    width: 200vw !important;
+    height: max(env(safe-area-inset-top, 0px), 24px) !important;
+    background-color: #EEDCFF !important;
+    background-image: url('/yuku-home-background.svg') !important;
+    background-position: center -50px !important;
+    background-size: 100vw 1600px !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    opacity: 1 !important;
+  }
+}

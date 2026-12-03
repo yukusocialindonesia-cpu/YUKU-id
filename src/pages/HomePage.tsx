@@ -243,7 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
+          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[1] ${showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#17131F]'}`}>
           </div>
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

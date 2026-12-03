@@ -621,7 +621,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (
-          <section aria-label="Promosi YUKU" className="mb-2.5 sm:mb-6">
+          <section aria-label="Promosi YUKU" className="mt-4 mb-2.5 sm:mt-4 sm:mb-6">
             {(() => {
               const promotion = promotions[activePromotionIndex] || promotions[0];
               const safeLink = promotion.link_url?.trim() || '';

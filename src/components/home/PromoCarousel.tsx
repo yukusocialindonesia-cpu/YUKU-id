@@ -70,7 +70,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
     <section aria-label="Ruang Promosi YUKU" className="relative bg-transparent py-4 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="aspect-[16/9] max-h-[240px] w-full animate-pulse rounded-2xl border border-purple-100 bg-[#3D1174] md:mx-auto md:max-w-[1000px]" />
+          <div className="h-[160px] w-full animate-pulse rounded-2xl border border-purple-100 bg-[#3D1174] sm:h-[200px] lg:h-[240px] md:mx-auto md:max-w-[1000px]" />
         ) : totalSlides === 0 ? (
           <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
             <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">

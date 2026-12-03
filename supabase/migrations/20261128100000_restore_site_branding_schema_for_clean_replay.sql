@@ -6,9 +6,12 @@ create table if not exists public.site_branding (
   id boolean primary key default true check (id = true),
   logo_path text,
   icon_path text,
+  hero_mode text not null default 'homepage' check (hero_mode in ('homepage', 'slide')),
   updated_by uuid references public.users(id) on delete set null,
   updated_at timestamptz not null default now()
 );
+
+alter table public.site_branding add column if not exists hero_mode text not null default 'homepage' check (hero_mode in ('homepage', 'slide'));
 
 alter table public.site_branding enable row level security;
 

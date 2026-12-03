@@ -135,6 +135,12 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
             >
               {promotions.map((promo, index) => {
                 const isCurrent = index === activeIndex;
+                // Keep only the active poster and its immediate neighbors eligible
+                // for image loading; distant slides remain lightweight until needed.
+                const isNearActive =
+                  isCurrent ||
+                  index === (activeIndex + 1) % totalSlides ||
+                  index === (activeIndex - 1 + totalSlides) % totalSlides;
                 const isBroken = Boolean(brokenImageIds[promo.id]);
                 const link = promo.link_url?.trim() || '';
                 const isExternal = link.startsWith('http://') || link.startsWith('https://');
@@ -149,12 +155,12 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                       </div>
                     ) : (
                       <img
-                        src={promo.image_url}
+                        src={isNearActive ? promo.image_url : undefined}
                         alt={promo.title || 'Poster promosi YUKU'}
                         referrerPolicy="no-referrer"
-                        loading={index === 0 ? 'eager' : 'lazy'}
+                        loading={isCurrent ? 'eager' : 'lazy'}
                         decoding="async"
-                        fetchPriority={index === 0 ? 'high' : 'auto'}
+                        fetchPriority={isCurrent ? 'high' : 'low'}
                         onLoad={(e) => {
                           const { naturalWidth, naturalHeight } = e.currentTarget;
                           if (naturalWidth > 0 && naturalHeight > 0) {

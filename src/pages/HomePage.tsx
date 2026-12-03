@@ -102,23 +102,36 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   useEffect(() => {
     let isMounted = true;
+    let requestInFlight = false;
+    let hasLoaded = false;
+    const desktopHero = window.matchMedia('(min-width: 1024px)');
+
+    // Native/mobile Beranda does not render the desktop HeroSection.
+    // Skip its Supabase request until the desktop hero can actually be shown.
     const loadHeroSlides = async () => {
+      if (!desktopHero.matches || requestInFlight || hasLoaded) return;
+      requestInFlight = true;
       try {
         const rows = await fetchHeroSlidesFromSupabase();
         if (!isMounted) return;
         setHeroSlides(rows);
         writeMobileHeroSlidesCache(rows);
+        hasLoaded = true;
       } catch (error) {
         // Keep the last known-good cache if Supabase is temporarily unavailable.
         console.warn('YUKU: gagal memuat banner Beranda; memakai cache.', error);
       } finally {
+        requestInFlight = false;
         if (isMounted) setHeroSlidesLoaded(true);
       }
     };
+
     void loadHeroSlides();
+    desktopHero.addEventListener('change', loadHeroSlides);
     window.addEventListener('online', loadHeroSlides);
     return () => {
       isMounted = false;
+      desktopHero.removeEventListener('change', loadHeroSlides);
       window.removeEventListener('online', loadHeroSlides);
     };
   }, [refreshKey]);

@@ -206,7 +206,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             aria-hidden="true"
             loading="eager"
             decoding="async"
-            className="pointer-events-none absolute z-20 -top-1 right-1 w-[42%] max-w-[175px] h-auto object-contain drop-shadow-[0_12px_16px_rgba(20,5,45,0.38)]"
+            className="pointer-events-none absolute z-20 -top-1 right-3 w-[46%] max-w-[195px] h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,5,45,0.42)]"
           />
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="min-w-0">

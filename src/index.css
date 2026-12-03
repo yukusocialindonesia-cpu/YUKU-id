@@ -1536,3 +1536,26 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     opacity: 1 !important;
   }
 }
+
+
+/* WEB MOBILE Jelajah: retain the website's document scroll model so browser
+   navigation/scroll restoration keeps working. The mobile header remains
+   above the sticky filters; remove duplicate shell bottom clearance because
+   BrowseTalentPage already reserves space for the fixed bottom navigation. */
+@media (max-width: 767px) {
+  html:not(.native-app) body:has(.yuku-app-explore) .yuku-app-shell {
+    padding-bottom: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    top: 68px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}
+
+@media (min-width: 431px) and (max-width: 767px) {
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    top: 72px !important;
+  }
+}

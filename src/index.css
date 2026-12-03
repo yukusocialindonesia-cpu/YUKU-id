@@ -1594,4 +1594,23 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     background-image: none !important;
     opacity: 1 !important;
   }
+  /* Clean mobile web hero: remove glass treatment while preserving contrast. */
+  html:not(.native-app) .yuku-home-mobile-hero-eyebrow {
+    background: transparent !important;
+    border-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding-left: 0 !important;
+  }
+  html:not(.native-app) .yuku-home-mobile-hero-service-link {
+    background: #ffffff !important;
+    color: #53169D !important;
+    border: 0 !important;
+    box-shadow: 0 5px 16px rgba(24, 8, 48, 0.16) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html:not(.native-app) .yuku-home-mobile-hero-service-link span:last-child {
+    color: #53169D !important;
+  }
 }

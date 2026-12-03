@@ -14,6 +14,7 @@ import { NotificationBell } from '../components/common/NotificationBell';
 import { useAuth } from '../contexts/AuthContext';
 import { HeroSlideRow, PromotionRow } from '../types/database';
 import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { supabase } from '../lib/supabase';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
@@ -77,6 +78,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
   const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+  const [heroMode, setHeroMode] = useState<'homepage' | 'slide'>('homepage');
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
@@ -145,6 +147,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     }, 6000);
     return () => window.clearInterval(timer);
   }, [mobileHeroTotal, reduceMotion]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadHeroMode = async () => {
+      const { data, error } = await (supabase as any).from('site_branding').select('hero_mode').eq('id', true).maybeSingle();
+      if (isMounted && !error && data?.hero_mode) setHeroMode(data.hero_mode === 'slide' ? 'slide' : 'homepage');
+    };
+    void loadHeroMode();
+    return () => { isMounted = false; };
+  }, [refreshKey]);
 
   useEffect(() => {
     let isMounted = true;
@@ -250,7 +262,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
+      {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className={`yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] ${isMobileHeroPopout ? 'bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88] text-white' : isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
@@ -298,9 +310,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </button>
           </div>
         </div>
-      </motion.section>
+      </motion.section>}
 
-      <motion.div {...reveal(0.04)} className="yuku-home-hero hidden lg:block">
+      <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
         <HeroSection
           onExploreClick={() => onNavigate('/talent')}
           onSearch={handleSearch}

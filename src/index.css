@@ -1329,7 +1329,7 @@ html {
    status-bar safe area. Keep this scoped to native app only. */
 .native-app body,
 .native-app .yuku-app-shell {
-  background-color: #E9D5FF !important;
+  background-color: #F5EEFF !important;
   background-image: linear-gradient(
     180deg,
     #F2E9FF 0%,
@@ -1674,203 +1674,30 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
-/* YUKU SOLID CANVAS — one consistent, opaque lavender surface across every page.
-   No background artwork, layered gradients, transparency, or page-specific canvas patches. */
-:root {
-  --yuku-canvas: #E9D5FF;
-  --yuku-canvas-sticky: #D9B8F2;
-  --yuku-purple-premium: #6C1DCB;
-}
-html,
-body,
-#root,
-body:has(.yuku-app-shell),
-.native-app body {
-  background: var(--yuku-canvas) !important;
-  background-color: var(--yuku-canvas) !important;
-  background-image: none !important;
-  background-attachment: scroll !important;
-}
-.yuku-app-shell,
-.yuku-app-shell > main,
-.yuku-app-home,
-.yuku-home-feed,
-.yuku-app-explore,
-.yuku-explore-brand-bg {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-/* Jelajah search and filter stay opaque at the viewport top while scrolling. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  top: 0 !important;
-  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
-  background: var(--yuku-canvas-sticky) !important;
-  background-color: var(--yuku-canvas-sticky) !important;
-  background-image: none !important;
-  background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  isolation: isolate !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* Keep Beranda content below Android's system status icons. */
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  padding-top: max(env(safe-area-inset-top, 0px), 32px) !important;
-}
-
-
-/* YUKU PREMIUM PURPLE-LAVENDER WAVES — shared canvas across all routes. */
-:root {
-  --yuku-canvas: #D9B8F2;
-  --yuku-canvas-sticky: #E9D5FF;
-  --yuku-purple-premium: #6C1DCB;
-}
-html, body, #root,
-html.native-app body,
-body.native-app {
-  background-color: #6414C5 !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100% 1600px !important;
-  background-repeat: repeat-y !important;
-  background-attachment: fixed !important;
-}
-.yuku-app-shell,
-.yuku-app-shell > main,
-.yuku-app-home,
-.yuku-home-feed,
-.yuku-app-explore,
-.yuku-explore-brand-bg {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-/* Jelajah's sticky search/filter remains opaque for readable scrolling. */
-.yuku-explore-filter-sticky {
-  background: #D9B8F2 !important;
-  background-color: #D9B8F2 !important;
-  background-image: none !important;
-  border-bottom: 1px solid rgba(108, 29, 203, 0.14) !important;
-  box-shadow: 0 8px 18px rgba(65, 20, 120, 0.10) !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-
-/* FINAL OVERRIDE — Android Jelajah sticky panel must be fully opaque.
-   This intentionally outranks legacy native selectors earlier in this file. */
-.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-app-shell > main .yuku-app-explore .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 100 !important;
-  isolation: isolate !important;
-  background: #D9B8F2 !important;
-  background-color: #D9B8F2 !important;
-  background-image: none !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: 0 8px 18px rgba(65, 20, 120, 0.12) !important;
-}
-.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-explore-filter-sticky::before,
-.native-app body:has(.yuku-app-shell .yuku-app-explore) .yuku-explore-filter-sticky::after,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-
-/* FINAL BRAND RESET — solid lavender canvas across all YUKU pages. */
-:root {
-  --yuku-canvas: #E9D5FF;
-  --yuku-canvas-sticky: #E9D5FF;
-  --yuku-purple-premium: #6C1DCB;
-}
-html, body, #root,
-html.native-app body,
-body.native-app,
-.native-app body:has(.yuku-app-shell) {
-  background: #E9D5FF !important;
-  background-color: #E9D5FF !important;
-  background-image: none !important;
-  background-attachment: initial !important;
-}
-.yuku-app-shell,
-.yuku-app-shell > main,
-.yuku-app-home,
-.yuku-home-feed,
-.yuku-app-explore,
-.yuku-explore-brand-bg {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-.yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background: #E9D5FF !important;
-  background-color: #E9D5FF !important;
-  background-image: none !important;
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  border-bottom: 1px solid rgba(108,29,203,.10) !important;
-}
-
-
-/* RESTORE ORIGINAL SOFT LAVENDER WAVES — before the dark-purple gradient experiment. */
-:root {
-  --yuku-canvas: #F8F4FF;
-  --yuku-canvas-sticky: #EEDCFF;
-  --yuku-purple-premium: #6C1DCB;
-}
-html, body, #root,
-html.native-app body,
-body.native-app,
-.native-app body:has(.yuku-app-shell) {
-  background-color: #F8F4FF !important;
-  background-image: url('/yuku-home-background.svg') !important;
-  background-position: center top !important;
-  background-size: 100% 1600px !important;
-  background-repeat: repeat-y !important;
-  background-attachment: fixed !important;
-}
-.yuku-app-shell,
-.yuku-app-shell > main,
-.yuku-app-home,
-.yuku-home-feed,
-.yuku-app-explore,
-.yuku-explore-brand-bg {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-/* Keep Jelajah filter readable and opaque over the restored artwork. */
-.yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background: #EEDCFF !important;
+/* Native Jelajah: extend the full lavender YUKU artwork behind Android's status bar.
+   Keep the same fixed artwork on the sticky search/filter surface and its safe-area cap. */
+.native-app body:has(.yuku-app-explore) {
   background-color: #EEDCFF !important;
-  background-image: none !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  background-color: #EEDCFF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+  background-color: #EEDCFF !important;
+  background-image: url('/yuku-home-background.svg') !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  border-bottom: 1px solid rgba(108,29,203,.10) !important;
 }

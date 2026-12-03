@@ -1174,10 +1174,9 @@ html {
   padding-right: 12px !important;
   top: 0 !important;
   z-index: 40 !important;
-  /* The sticky layer itself owns the status-bar space. No negative margin:
-     this keeps the top edge continuous while the list scrolls underneath. */
+  /* Preserve the status-bar background while raising Jelajah controls. */
   margin-top: 0 !important;
-  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+  padding-top: 2px !important;
   background: #F7F3FC !important;
   background-color: #F7F3FC !important;
   opacity: 1 !important;

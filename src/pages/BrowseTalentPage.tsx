@@ -592,7 +592,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 title={cat.title}
                 className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 hover:bg-purple-50'}`}
               >
-                <span className="shrink-0 [&>svg]:h-3.5 [&>svg]:w-3.5 sm:[&>svg]:h-4 sm:[&>svg]:w-4">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-4 w-4')}</span>
+                <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 sm:h-8 sm:w-8">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2.2]')}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}

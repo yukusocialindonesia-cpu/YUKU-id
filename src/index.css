@@ -1494,9 +1494,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 }
 
-/* WEB MOBILE Beranda: render the same in-feed brand row as Android.
-   The page already owns its logo; do not add a separate website header.
-   Keep this scoped to phone widths so desktop remains unchanged. */
+/* WEB MOBILE Beranda: mirror Android's in-feed brand, canvas and scroll model.
+   Scoped to phone widths and the homepage route only; desktop and native stay untouched. */
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-native-home-brand {
     display: flex !important;
@@ -1513,6 +1512,42 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     height: 46px !important;
     max-height: 46px !important;
     object-fit: contain !important;
+  }
+
+  html:not(.native-app) body:has(.yuku-app-home) {
+    background-color: #EEDCFF !important;
+    background-image: url('/yuku-home-background.svg') !important;
+    background-position: center -50px !important;
+    background-size: 100vw 1600px !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+    padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
   }
 
   html:not(.native-app) .yuku-app-home > section:first-of-type {

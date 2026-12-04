@@ -151,9 +151,10 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </p>
               )}
               {(talent.reviewCount ?? 0) > 0 && talent.rating !== undefined && (
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-bold drop-shadow">
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold drop-shadow">
                   <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                   {talent.rating.toFixed(1)}
+                  <span className="text-[9px] font-semibold text-white/85">({talent.reviewCount} ulasan)</span>
                 </span>
               )}
             </div>

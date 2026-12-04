@@ -87,7 +87,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-transparent py-3 sm:py-8">
+    <section ref={sectionRef} className="yuku-home-professional-services bg-transparent py-3 sm:py-8">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>
@@ -100,7 +100,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
 
         {!loaded ? (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Memuat kategori jasa profesional">
-            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#661EC8]/10 bg-white/80 sm:h-[124px]" />)}
+            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#E9E0F3] bg-white sm:h-[124px]" />)}
           </div>
         ) : categories.length === 0 ? (
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#661EC8]/15 bg-[#F4EDFF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">

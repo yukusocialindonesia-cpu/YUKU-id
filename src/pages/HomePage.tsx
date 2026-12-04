@@ -249,7 +249,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[62px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
+      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[68px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
       <div className="yuku-web-home-brand hidden items-center justify-between gap-3 px-4"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
@@ -259,7 +259,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#EDE1FA]" style={{ aspectRatio: "1.32", background: mobileHeroHasVisibleImage ? "#EDE1FA" : "linear-gradient(135deg, #3B1768 0%, #661EC8 58%, #8B5CF6 100%)" }}>
+          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#EDE1FA]" style={{ aspectRatio: "1.32", background: "#3B1768" }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;

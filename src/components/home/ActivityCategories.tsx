@@ -40,16 +40,13 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     return category.title;
   };
 
-  // Sembunyikan kategori belajar/produktivitas hanya dari beranda.
-  // Data kategori di Supabase tetap utuh dan halaman pencarian tidak terpengaruh.
-  const homepageCategories = categories
-    .filter((cat) => !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${getHomepageCategoryTitle(cat)} ${cat.iconName}`))
-    .slice(0, 8);
+  // Beranda menampilkan hingga sembilan kategori aktif; ID tetap sama agar booking dan pencarian tidak berubah.
+  const homepageCategories = categories.slice(0, 9);
 
 
 
   return (
-    <section className="relative w-full bg-transparent pt-3 pb-5 sm:py-8">
+    <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center sm:mb-5">
           <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
@@ -58,8 +55,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
               <div key={i} className="h-[86px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[100px]" />
             ))}
           </div>
@@ -84,7 +81,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+            className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat) => (
@@ -92,12 +89,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[82px] min-h-[82px] w-full flex-col items-center justify-between rounded-2xl border border-transparent bg-transparent px-1 py-2 text-center text-[#48118A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFE5FA] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E9E0F3] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
                 </span>
-                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[10px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">
+                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.15] text-[#292333] sm:h-10 sm:text-xs">
                   {getHomepageCategoryTitle(cat)}
                 </span>
               </button>

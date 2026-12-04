@@ -67,7 +67,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   };
 
   return (
-    <section aria-label="Ruang Promosi YUKU" className="relative bg-transparent py-4 sm:py-10">
+    <section aria-label="Ruang Promosi YUKU" className="yuku-home-promo relative bg-transparent py-4 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
           <div className="h-[140px] w-full animate-pulse rounded-2xl border border-purple-100 bg-[#3D1174] sm:h-[180px] lg:h-[220px] md:mx-auto md:max-w-[1000px]" />
@@ -157,7 +157,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                     )}
 
                     {(isInternal || isExternal) && (
-                      <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950/80 text-white text-[10px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 backdrop-blur-xs">
+                      <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#24103F] text-white text-[10px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5">
                         <span>Lihat Promo</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-purple-200" />
                       </div>

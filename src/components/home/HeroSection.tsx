@@ -138,7 +138,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : `h-full w-full object-contain object-center md:hidden`}
+                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : 'absolute inset-0 h-full w-full object-contain object-center md:hidden'}
                   />
                   <img
                     src={slide.image_url}

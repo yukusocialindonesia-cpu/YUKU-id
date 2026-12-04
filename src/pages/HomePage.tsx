@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { BriefcaseBusiness, Search, Sparkles, RefreshCw } from 'lucide-react';
+import { BriefcaseBusiness, Search, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -82,24 +82,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
-  // A cached URL is not proof that the browser has painted the image.
-  // Wait for this page view's actual onLoad event before switching web text to white.
-  const [mobileHeroLoadedIds, setMobileHeroLoadedIds] = useState<string[]>([]);
   const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
   const mobileHeroImageUrl = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
-  // The scrim must not cover the cached image while its load event is pending.
-  const showMobileHeroImage = Boolean(mobileHeroImageUrl)
-    && !mobileHeroBrokenIds.includes(mobileHeroSlide?.id || '');
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const isMobileHeroPopout = isTransparentPopoutUrl(mobileHeroImageUrl);
-  const isMobileHeroImageReady = !isMobileViewport || (
-    Boolean(mobileHeroSlide?.id)
-    && mobileHeroLoadedIds.includes(mobileHeroSlide.id)
-    && !mobileHeroBrokenIds.includes(mobileHeroSlide.id)
-  );
-  const mobileHeroTextClass = isMobileHeroImageReady ? 'text-white' : 'text-[#28133D]';
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);
@@ -263,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate min-h-[220px] overflow-hidden rounded-[26px] bg-transparent sm:min-h-[260px] sm:rounded-[30px]">
+        <div className="yuku-home-mobile-hero relative isolate min-h-[260px] overflow-hidden rounded-[26px] bg-transparent sm:min-h-[300px] sm:rounded-[30px]">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -275,11 +263,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-30 h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-cover object-[42%_center]'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-30 h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-contain object-center'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
-                onLoad={() => setMobileHeroLoadedIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
                 onError={() => setMobileHeroBrokenIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
               />
             );

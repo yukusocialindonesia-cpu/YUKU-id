@@ -426,7 +426,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 {topics.map((topic) => (
                   <button key={topic} type="button" onClick={() => setActiveTopic(topic)}
                     className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-semibold text-slate-600 transition hover:bg-[#F4F0F7] hover:text-[#6C1DC9]">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F4F0F7] text-[#6C1DC9]"><Hash className="h-3.5 w-3.5" /></span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7024C9] text-white"><Hash className="h-3.5 w-3.5" /></span>
                     {topic}
                     <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
                   </button>
@@ -434,7 +434,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               </div>
             </section>
             <section className="overflow-hidden rounded-[1.6rem] border border-white bg-white p-5 shadow-[0_4px_18px_rgba(50,19,79,0.05)] ring-1 ring-[#E5DCEB]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#6C1DC9] shadow-sm"><Users className="h-5 w-5" /></div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><Users className="h-5 w-5" /></div>
               <h3 className="mt-3 text-sm font-extrabold text-slate-900">Dari kenalan ke aktivitas</h3>
               <p className="mt-2 text-xs leading-5 text-slate-600">Temukan talent, pilih aktivitas yang kamu suka, lalu lakukan booking melalui sistem YUKU.</p>
               <button type="button" onClick={() => onNavigate('/talent')}
@@ -443,7 +443,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               </button>
             </section>
             <section className="rounded-[1.6rem] border border-white bg-gradient-to-br from-amber-50 to-white p-5 shadow-[0_14px_36px_rgba(180,83,9,0.07)] ring-1 ring-amber-100/90">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm"><ShieldCheck className="h-5 w-5" /></div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><ShieldCheck className="h-5 w-5" /></div>
               <h3 className="mt-3 text-sm font-extrabold text-slate-900">Jaga ruang tetap positif</h3>
               <p className="mt-2 text-xs leading-5 text-slate-600">Hormati anggota lain, hindari spam, dan bagikan konten yang aman serta relevan.</p>
             </section>

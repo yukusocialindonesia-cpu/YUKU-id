@@ -2059,3 +2059,38 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* Shared YUKU white + signature-purple language — Talent dashboard, mobile only. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has([class*="radial-gradient(ellipse_at_top"]) > main {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse 78% 20% at 0% 0%, rgba(112,36,201,.085), transparent 76%),
+      radial-gradient(ellipse 60% 16% at 100% 45%, rgba(157,112,218,.055), transparent 78%),
+      linear-gradient(180deg,#FFFFFF 0%,#FDFBFF 55%,#FFFFFF 100%) !important;
+  }
+  .native-app [class*="radial-gradient(ellipse_at_top"] {
+    background-color: transparent !important;
+    background-image: radial-gradient(ellipse at 100% 0%,rgba(112,36,201,.055),transparent 65%) !important;
+    color: #292333 !important;
+  }
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="bg-purple-50"],
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="bg-purple-50/"],
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="bg-[#F6F1FF]"],
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="bg-[#EEE5FF]"] {
+    background: #F7F2FC !important;
+    background-image: none !important;
+  }
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="border-purple-100"],
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="border-purple-200"],
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="border-slate-200"] {
+    border-color: #E9E0F3 !important;
+  }
+  .native-app [class*="radial-gradient(ellipse_at_top"] h1,
+  .native-app [class*="radial-gradient(ellipse_at_top"] h2,
+  .native-app [class*="radial-gradient(ellipse_at_top"] h3 { color: #292333 !important; }
+  .native-app [class*="radial-gradient(ellipse_at_top"] [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}

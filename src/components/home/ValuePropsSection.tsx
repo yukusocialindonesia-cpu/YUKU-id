@@ -4,32 +4,32 @@ import { Shield, Sparkles, Wallet, HeartHandshake, Eye, CheckCircle2 } from 'luc
 export const ValuePropsSection: React.FC = () => {
   const values = [
     {
-      icon: <Shield className="w-6 h-6 text-purple-600" />,
+      icon: <Shield className="w-6 h-6 text-white" />,
       title: 'Verifikasi Usia Wajib 18+',
       desc: 'Standar kepatuhan hukum yang ketat untuk memastikan ekosistem dewasa yang bertanggung jawab dan aman.',
     },
     {
-      icon: <Eye className="w-6 h-6 text-fuchsia-600" />,
+      icon: <Eye className="w-6 h-6 text-white" />,
       title: 'Hanya di Ruang Publik',
       desc: 'Pertemuan tatap muka wajib di tempat umum (kafe, mall, bioskop, dsb) untuk menjamin rasa aman kedua pihak.',
     },
     {
-      icon: <Wallet className="w-6 h-6 text-amber-600" />,
+      icon: <Wallet className="w-6 h-6 text-white" />,
       title: 'Sistem Pembayaran Terlindungi',
       desc: 'Dana customer diamankan oleh platform dan hanya dicairkan kepada Talent setelah aktivitas selesai terkonfirmasi.',
     },
     {
-      icon: <HeartHandshake className="w-6 h-6 text-rose-600" />,
+      icon: <HeartHandshake className="w-6 h-6 text-white" />,
       title: 'Murni Koneksi Sosial Positif',
       desc: 'Menghadirkan pendamping aktivitas ramah tanpa tekanan kencan, komitmen asmara, atau ekspektasi non-sosial.',
     },
     {
-      icon: <Sparkles className="w-6 h-6 text-purple-600" />,
+      icon: <Sparkles className="w-6 h-6 text-white" />,
       title: 'Tarif Jelas & Transparan per Jam',
       desc: 'Lihat tarif per jam langsung di setiap profil sebelum memesan, tanpa biaya tersembunyi.',
     },
     {
-      icon: <CheckCircle2 className="w-6 h-6 text-emerald-600" />,
+      icon: <CheckCircle2 className="w-6 h-6 text-white" />,
       title: 'Pilihan Fleksibel Offline & Online',
       desc: 'Dapat memilih teman jalan santai di kotamu atau teman mengobrol online dari kenyamanan rumahmu.',
     },
@@ -56,7 +56,7 @@ export const ValuePropsSection: React.FC = () => {
               key={item.title}
               className="p-6 max-sm:p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-purple-200 hover:shadow-md transition-all flex flex-col justify-start"
             >
-              <div className="w-12 h-12 max-sm:w-10 max-sm:h-10 rounded-xl bg-purple-50 flex items-center justify-center mb-4 max-sm:mb-3 shrink-0">
+              <div className="w-12 h-12 max-sm:w-10 max-sm:h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-4 max-sm:mb-3 shrink-0">
                 {item.icon}
               </div>
               <h3 className="text-base font-bold text-slate-900 mb-2 max-sm:mb-1.5">

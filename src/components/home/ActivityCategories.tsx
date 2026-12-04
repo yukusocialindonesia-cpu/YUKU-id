@@ -94,7 +94,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex min-h-[86px] w-full flex-col items-center justify-between rounded-2xl border border-[#E5D9F2] bg-white px-1 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[88px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-[0_2px_5px_rgba(72,17,138,.12)] transition-all duration-200 group-hover:bg-[#6420B5] sm:h-9 sm:w-9">
+                <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-colors duration-200 group-hover:bg-[#6420B5] sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-4 w-4 stroke-[2.2] sm:h-6 sm:w-6')}
                 </span>
                 <span className="flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-auto sm:min-h-10 sm:text-xs">

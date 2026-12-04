@@ -66,7 +66,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
   const navShell = isNativeApp
     ? 'yuku-app-bottom-nav fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-white/95 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] shadow-[0_-6px_24px_rgba(49,20,86,0.12)] backdrop-blur-md'
-    : 'yuku-app-bottom-nav lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-none border-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
+    : 'yuku-app-bottom-nav lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[22px] rounded-b-none border-x-0 border-b-0 border-t border-[#E9DFFF] bg-[#FBF8FF] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)] shadow-[0_-3px_14px_rgba(79,22,157,0.07)]';
 
   if (isAuthLoading) {
     return (
@@ -170,7 +170,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               >
                 <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
                   selected
-                    ? 'translate-y-[-2px] scale-[1.08] bg-[#5F17B7] shadow-[0_6px_16px_rgba(95,23,183,0.32)] ring-2 ring-[#DCC7FF]'
+                    ? 'translate-y-[-1px] scale-[1.05] bg-[#5F17B7] shadow-[0_3px_10px_rgba(95,23,183,0.20)] ring-2 ring-[#DCC7FF]'
                     : 'scale-100 bg-[#7024C9] group-hover:scale-105 group-hover:bg-[#6420B5]'
                 }`}>
                   {item.icon}

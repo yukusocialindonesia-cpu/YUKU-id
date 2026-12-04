@@ -1597,3 +1597,26 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
 
 .yuku-home-mobile-hero-popout { isolation: isolate; }
+
+
+/* Android Beranda: lift the full homepage stack so the last category row
+   clears the fixed bottom navigation. Preserve logo/banner/card dimensions
+   and keep desktop + mobile web untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home > section:first-of-type {
+    padding-top: 4px !important;
+    padding-bottom: 2px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-section > section {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories > section {
+    padding-top: 4px !important;
+    padding-bottom: 24px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-mode > section > div > div:first-child,
+  .native-app .yuku-app-home .yuku-home-categories > section > div > div:first-child {
+    margin-bottom: 8px !important;
+  }
+}

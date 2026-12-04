@@ -2351,6 +2351,18 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background: #F8F5FC !important;
     border-color: #EEE6F5 !important;
   }
+  .native-app .yuku-app-home .yuku-home-professional-services article {
+    border-color: #E9E0F3 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(73,31,119,.055) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 108px !important;
+    padding: 12px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured > div > div > h2 {
+    color: #292333 !important;
+  }
   .native-app .yuku-app-home .yuku-home-promo [class*="promotion-poster"],
   .native-app .yuku-app-home .yuku-home-promo > div > div.relative {
     overflow: hidden !important;

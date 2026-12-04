@@ -2023,3 +2023,65 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+ 
+/* YUKU account, booking and guidance routes — white-purple mobile identity. */
+@media (max-width: 767px) {
+  .native-app .yuku-auth-page,
+  .native-app .yuku-how-it-works,
+  .native-app .yuku-booking-history,
+  .native-app .yuku-app-profile {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse at 7% 5%, rgba(112, 36, 201, .075), transparent 34%),
+      radial-gradient(ellipse at 96% 45%, rgba(177, 132, 220, .065), transparent 31%) !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-auth-page [class*="backdrop-blur"],
+  .native-app .yuku-how-it-works [class*="backdrop-blur"],
+  .native-app .yuku-booking-history [class*="backdrop-blur"],
+  .native-app .yuku-app-profile [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-auth-page [class*="bg-white/"],
+  .native-app .yuku-how-it-works [class*="bg-white/"],
+  .native-app .yuku-booking-history [class*="bg-white/"],
+  .native-app .yuku-app-profile [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
+  }
+
+  .native-app .yuku-auth-page input,
+  .native-app .yuku-auth-page select,
+  .native-app .yuku-auth-page textarea,
+  .native-app .yuku-app-profile input,
+  .native-app .yuku-app-profile select,
+  .native-app .yuku-app-profile textarea {
+    background-color: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-how-it-works [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-how-it-works [class*="bg-[#EEE5FF]"],
+  .native-app .yuku-booking-history [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-booking-history [class*="bg-[#EEE5FF]"] {
+    background: #F8F3FC !important;
+  }
+
+  .native-app .yuku-auth-page h1,
+  .native-app .yuku-how-it-works h1,
+  .native-app .yuku-booking-history h1,
+  .native-app .yuku-app-profile h1,
+  .native-app .yuku-auth-page h2,
+  .native-app .yuku-how-it-works h2,
+  .native-app .yuku-booking-history h2,
+  .native-app .yuku-app-profile h2 {
+    color: #292333 !important;
+  }
+}

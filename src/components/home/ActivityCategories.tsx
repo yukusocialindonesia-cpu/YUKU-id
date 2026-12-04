@@ -36,7 +36,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const getHomepageCategoryTitle = (category: ActivityCategory) => {
     if (category.id === 'jalan-wisata') return 'Jalan & Wisata';
     if (category.id === 'ngopi-makan') return 'Ngopi & Makan';
-    if (/^game online\\s*&\\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
+    if (/^game online\s*&\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
     return category.title;
   };
 

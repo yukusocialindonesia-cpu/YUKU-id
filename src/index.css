@@ -1620,3 +1620,11 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     margin-bottom: 8px !important;
   }
 }
+
+/* Android Beranda: add breathing room above the fixed bottom navigation
+   by lifting the category block slightly; keep card dimensions unchanged. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home > .yuku-home-categories {
+    margin-top: -12px !important;
+  }
+}

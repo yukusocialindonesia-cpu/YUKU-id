@@ -1296,8 +1296,8 @@ html {
   margin-bottom: 0 !important;
   overflow-x: clip !important;
   overflow-y: auto !important;
-  padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px));
+  padding-bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), 24px));
   -webkit-overflow-scrolling: touch;
 }
 .native-app .yuku-app-shell:has(.yuku-app-home) .yuku-app-home {

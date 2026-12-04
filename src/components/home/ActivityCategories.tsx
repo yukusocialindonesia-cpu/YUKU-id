@@ -94,7 +94,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex h-[82px] min-h-[82px] w-full flex-col items-center justify-between rounded-2xl border border-transparent bg-transparent px-1 py-2 text-center text-[#48118A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFE5FA] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
                 </span>
                 <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[10px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">

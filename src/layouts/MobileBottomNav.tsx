@@ -169,7 +169,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               >
                 <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
                   active
-                    ? 'bg-[#6C1DC9] text-white shadow-[0_3px_9px_rgba(35,10,70,0.18)]'
+                    ? 'bg-[#7024C9] text-white'
                     : 'text-[#8B5CF6] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
                 }`}>
                   {item.icon}

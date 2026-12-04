@@ -1917,7 +1917,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* Approved Talent: clear next steps after Admin approval */}
         <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white">
               <CheckCircle2 className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -2702,7 +2702,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
             <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 backdrop-blur-lg space-y-4">
               <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-[#6C1DC9]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white">
                   <Plus className="h-4 w-4" />
                 </div>
                 <div>

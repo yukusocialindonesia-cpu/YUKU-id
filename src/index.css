@@ -2006,9 +2006,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background-image: none !important;
   }
 
-  .native-app .yuku-talent-detail h1,
-  .native-app .yuku-talent-detail h2,
-  .native-app .yuku-talent-detail h3 {
+  .native-app .yuku-talent-detail h1 {
     color: #292333;
   }
 
@@ -2016,7 +2014,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 1.5rem;
   }
 
-  .native-app .yuku-talent-detail > div.fixed.bottom-0 {
+  .native-app .yuku-talent-mobile-cta {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     border-top: 1px solid #EEEAE4 !important;

@@ -59,7 +59,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
         {loading ? (
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div key={i} className="h-[86px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[100px]" />
             ))}
           </div>
@@ -97,7 +97,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
                 </span>
-                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">
+                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[10px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">
                   {getHomepageCategoryTitle(cat)}
                 </span>
               </button>

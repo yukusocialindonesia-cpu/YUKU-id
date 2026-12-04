@@ -126,19 +126,19 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
           <div className="overflow-y-auto overscroll-contain p-3">
             <div className="grid grid-cols-2 gap-2">
               {menuLinks.map((link) => (
-                <button key={link.path} type="button" onClick={() => go(link.path)} className="flex min-h-12 items-center gap-2 rounded-xl border border-[#E9DFFF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4B286D] transition-colors hover:bg-[#F1E9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]">
-                  <span className="text-[#6C1DC9]">{link.icon}</span><span>{link.label}</span>
+                <button key={link.path} type="button" onClick={() => go(link.path)} className="group flex min-h-12 items-center gap-2 rounded-xl border border-[#E9DFFF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4B286D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CDB2F5] hover:bg-[#F7F1FF] hover:shadow-[0_4px_12px_rgba(79,22,157,0.08)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">{link.icon}</span><span>{link.label}</span>
                 </button>
               ))}
             </div>
             <div className="mt-3 border-t border-[#E9DFFF] pt-3">
               {loggedIn ? (
-                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D]"><LogOut className="h-4 w-4" />Keluar dari Akun</button>
+                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none"><LogOut className="h-4 w-4" />Keluar dari Akun</button>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#DCCAF5] bg-white text-sm font-bold text-[#53169D]">Masuk</button>
-                  <button type="button" onClick={() => go('/register')} className="min-h-12 rounded-xl bg-[#6C1DC9] text-sm font-bold text-white">Daftar</button>
-                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#EEE5FF] text-sm font-semibold text-[#53169D]">Gabung sebagai Talent</button>
+                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#DCCAF5] bg-white text-sm font-bold text-[#53169D] transition-all duration-200 hover:bg-[#F7F1FF] active:scale-[0.98] motion-reduce:transition-none">Masuk</button>
+                  <button type="button" onClick={() => go('/register')} className="min-h-12 rounded-xl bg-[#6C1DC9] text-sm font-bold text-white transition-all duration-200 hover:bg-[#5F17B7] hover:shadow-[0_4px_12px_rgba(95,23,183,0.2)] active:scale-[0.98] motion-reduce:transition-none">Daftar</button>
+                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#EEE5FF] text-sm font-semibold text-[#53169D] transition-all duration-200 hover:bg-[#E5D7FF] active:scale-[0.98] motion-reduce:transition-none">Gabung sebagai Talent</button>
                 </div>
               )}
             </div>

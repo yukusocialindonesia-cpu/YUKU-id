@@ -1105,7 +1105,10 @@ html {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
-.native-app .yuku-app-home .yuku-home-categories > section,
+.native-app .yuku-app-home .yuku-home-categories > section {
+  padding-top: 8px !important;
+  padding-bottom: 24px !important;
+}
 .native-app .yuku-app-home .yuku-home-featured > section {
   padding-top: 8px !important;
   padding-bottom: 8px !important;

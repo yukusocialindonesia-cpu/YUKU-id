@@ -578,7 +578,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="pt-[calc(max(env(safe-area-inset-top),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F6F1FF]">
+    <div className="yuku-talent-detail pt-[calc(max(env(safe-area-inset-top),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F6F1FF]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button
@@ -643,17 +643,20 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         </div>
                       )}
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#24133D]/65 via-[#24133D]/15 to-transparent" />
+                    </div>
+
+                    <div className="flex justify-end px-2 -mb-2">
                       <button
                         type="button"
                         onClick={handleShare}
                         aria-label="Bagikan"
-                        className="absolute top-[4.5rem] right-4 md:top-4 w-10 h-10 rounded-full bg-[#6C1DC9]/85 text-white flex items-center justify-center cursor-pointer"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E8E4DC] bg-white px-3 text-xs font-semibold text-[#7024C9] shadow-sm"
                       >
-                        <Share2 className="w-5 h-5" />
+                        <Share2 className="h-4 w-4" />
+                        Bagikan Profil
                       </button>
                     </div>
-
-                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
+                    <div className="relative mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">

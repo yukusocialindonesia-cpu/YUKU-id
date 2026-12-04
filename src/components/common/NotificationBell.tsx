@@ -282,7 +282,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
-        <Bell className="w-5 h-5 text-[#6C1DC9]" strokeWidth={2.1} />
+        <img src="/yuku-notification-icon.png" alt="" aria-hidden="true" className="h-7 w-7 object-contain" />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs tabular-nums">
             {unreadCount > 9 ? '9+' : unreadCount}

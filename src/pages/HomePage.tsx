@@ -257,6 +257,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
+            const isPopoutSlide = isTransparentPopoutUrl(imageUrl);
             const isBroken = mobileHeroBrokenIds.includes(slide.id);
             if (!imageUrl || isBroken) return null;
             return (
@@ -265,7 +266,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -279,7 +280,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/70 bg-transparent px-3.5 text-[11px] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.55)] transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#E7D7FA] bg-white/95 px-3.5 text-[11px] font-bold text-[#53169D] shadow-md transition active:scale-[0.98]">
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               Butuh jasa profesional?
             </button>

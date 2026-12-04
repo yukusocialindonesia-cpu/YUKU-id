@@ -2082,11 +2082,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero img {
     position: absolute !important;
-    inset: 0 !important;
     z-index: 1 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero button {
     position: relative;
@@ -2321,14 +2317,15 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 /* Beranda final consistency pass: real component selectors, balanced brand and lower cards. */
 @media (max-width: 767px) {
   .native-app .yuku-native-home-brand {
-    min-height: 66px !important;
-    padding: 5px 16px 4px !important;
+    min-height: 68px !important;
+    align-items: center !important;
+    padding: 4px 16px 5px !important;
     background: transparent !important;
   }
   .native-app .yuku-native-home-brand img {
     width: auto !important;
-    height: 54px !important;
-    max-height: 54px !important;
+    height: 58px !important;
+    max-height: 58px !important;
     object-fit: contain !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services h2,

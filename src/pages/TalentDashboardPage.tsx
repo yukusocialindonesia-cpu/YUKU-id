@@ -1929,7 +1929,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${activeApprovedServiceCount > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
               <span className="min-w-0">
@@ -1939,7 +1939,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
             <button type="button" onClick={() => setActiveTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${availabilitySlots.length > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
                 {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
               </span>
               <span className="min-w-0">
@@ -1949,7 +1949,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
             <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${profileBasicsComplete ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-[#6C1DC9]'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
                 {profileBasicsComplete ? <CheckCircle2 className="h-4 w-4" /> : <User className="h-4 w-4" />}
               </span>
               <span className="min-w-0">

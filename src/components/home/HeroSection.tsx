@@ -270,7 +270,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onRegisterCustomerClick}
-              className="basis-full mt-0 md:mt-0 md:basis-auto w-full md:w-auto text-xs px-4 py-2 md:py-1.5 rounded-full border border-[#6C1DC9]/25 bg-white/90 hover:bg-white font-bold text-[#3D1174] hover:text-[#3D1174] shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+              className="basis-full mt-0 md:mt-0 md:basis-auto w-full md:w-auto text-xs px-4 py-2 md:py-1.5 rounded-full border border-[#6C1DC9]/25 bg-white/90 hover:bg-white font-bold text-[#3D1174] hover:text-[#3D1174] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
             >
               Daftar gratis
             </button>

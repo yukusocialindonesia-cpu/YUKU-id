@@ -35,7 +35,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                 return (
                   <div
                     key={item.step}
-                    className="flex flex-col items-center rounded-[17px] border border-[#6C1DC9]/10 bg-white p-2.5 text-center shadow-[0_5px_14px_rgba(61,17,116,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(76,29,149,0.10)] sm:rounded-[22px] sm:p-4"
+                    className="flex flex-col items-center rounded-[17px] border border-[#6C1DC9]/10 bg-white p-2.5 text-center shadow-[0_5px_14px_rgba(61,17,116,0.045)] transition-all duration-200 hover:-translate-y-1 hover:border-[#6C1DC9]/25 hover:shadow-[0_12px_24px_rgba(76,29,149,0.10)] active:scale-[0.99] sm:rounded-[22px] sm:p-4"
                   >
                     <div className="relative mb-1.5 sm:mb-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-12 sm:w-12 sm:rounded-2xl">
@@ -77,7 +77,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
 
             <button
               onClick={onLearnMoreClick}
-              className="mt-2 inline-flex min-h-10 items-center gap-2 text-[11px] font-extrabold text-[#6C1DC9] transition-colors hover:text-[#3D1174] sm:mt-5 sm:min-h-11 sm:text-sm"
+              className="mt-2 inline-flex min-h-10 items-center gap-2 text-[11px] font-extrabold text-[#6C1DC9] transition-all duration-200 hover:gap-3 active:scale-[0.98] hover:text-[#3D1174] sm:mt-5 sm:min-h-11 sm:text-sm"
             >
               <span>Pelajari Pedoman Etika & Panduan Lengkap</span>
               <ArrowRight className="w-4 h-4" />

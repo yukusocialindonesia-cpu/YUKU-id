@@ -1631,3 +1631,11 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     margin-top: -12px !important;
   }
 }
+
+/* Android Beranda: add a small, controlled gap after the banner only.
+   Leave the Offline/Online and Pilih Aktivitas spacing unchanged. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    margin-bottom: 6px !important;
+  }
+}

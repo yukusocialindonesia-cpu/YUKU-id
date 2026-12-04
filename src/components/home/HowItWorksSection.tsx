@@ -38,7 +38,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                     className="flex flex-col items-center rounded-[17px] border border-[#6C1DC9]/10 bg-white p-2.5 text-center shadow-[0_5px_14px_rgba(61,17,116,0.045)] transition-all duration-200 hover:-translate-y-1 hover:border-[#6C1DC9]/25 hover:shadow-[0_12px_24px_rgba(76,29,149,0.10)] active:scale-[0.99] sm:rounded-[22px] sm:p-4"
                   >
                     <div className="relative mb-1.5 sm:mb-2">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-12 sm:w-12 sm:rounded-2xl">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7024C9] text-white sm:h-12 sm:w-12 sm:rounded-lg">
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
                       </span>
                       <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B5CF6] text-[9px] font-black text-white ring-2 ring-white sm:h-5 sm:w-5 sm:text-[11px]">
@@ -62,7 +62,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                 return (
                   <React.Fragment key={item.step}>
                     <span
-                      className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-10 sm:w-10"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7024C9] text-white sm:h-10 sm:w-10"
                       title={item.title}
                     >
                       <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2} aria-hidden="true" />
@@ -96,7 +96,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
             <div className="grid grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-3">
               {TRUST_ITEMS.map(({ label, Icon }) => (
                 <div key={label} className="flex flex-col lg:flex-row items-center lg:gap-3 text-center lg:text-left">
-                  <span className="w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-xl bg-[#7024C9] text-white flex items-center justify-center">
+                  <span className="w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-lg bg-[#7024C9] text-white flex items-center justify-center">
                     <Icon className="w-5 h-5 md:w-6 md:h-6" />
                   </span>
                   <span className="mt-1.5 lg:mt-0 text-xs lg:text-sm font-semibold text-slate-700 leading-tight">{label}</span>

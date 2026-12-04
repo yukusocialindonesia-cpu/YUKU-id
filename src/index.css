@@ -629,13 +629,13 @@ body {
 }
 .native-app body {
   min-height: 100dvh;
-  background: #F7F3FC !important;
+  background: #FAF9F6 !important;
   background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #F7F3FC !important;
+  background: #FAF9F6 !important;
 }
 .native-app .yuku-app-header {
   padding-top: env(safe-area-inset-top);
@@ -671,7 +671,7 @@ body {
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
   min-height: calc(100dvh - 56px);
-  background: #F7F3FC !important;
+  background: #FAF9F6 !important;
   background-image: none !important;
 }
 
@@ -872,8 +872,8 @@ body {
 }
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
  .yuku-explore-filter-sticky {
-  background: #F7F3FC !important;
-  background-color: #F7F3FC !important;
+  background: #FAF9F6 !important;
+  background-color: #FAF9F6 !important;
   border-bottom: 0;
   box-shadow: none;
   isolation: isolate;

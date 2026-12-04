@@ -232,7 +232,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                     </div>
                     <button type="button" onClick={() => void publishPost()}
                       disabled={!draft.trim() || isSubmitting}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#6C1DC9] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#53169D] disabled:cursor-not-allowed disabled:opacity-40">
+                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7024C9] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40">
                       <Send className="h-3.5 w-3.5" /> {isSubmitting ? 'Mengirim...' : 'Bagikan'}
                     </button>
                   </div>
@@ -299,18 +299,18 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   {activeTopic === 'Semua' ? (
                     isAuthenticated ? (
                       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="mt-4 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#6C1DC9]">
+                        className="mt-4 rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
                         Buat cerita pertama
                       </button>
                     ) : (
                       <button type="button" onClick={() => onNavigate('/login')}
-                        className="mt-4 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#6C1DC9]">
+                        className="mt-4 rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
                         Login untuk mulai berbagi
                       </button>
                     )
                   ) : (
                     <button type="button" onClick={() => setActiveTopic('Semua')}
-                      className="mt-4 rounded-xl border border-[#E5DCEB] bg-[#F4F0F7] px-4 py-2.5 text-xs font-bold text-[#6C1DC9] transition hover:bg-[#F4F0F7]">
+                      className="mt-4 rounded-xl border border-[#E5DCEB] bg-[#F4F0F7] px-4 py-2.5 text-xs font-bold text-[#7024C9] transition hover:bg-[#EEE5FF] active:scale-[0.98]">
                       Lihat semua cerita
                     </button>
                   )}
@@ -402,7 +402,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                             className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6C1DC9]/10" />
                           <button type="button" onClick={() => void publishComment(post.id)}
                             disabled={!(commentDrafts[post.id] || '').trim() || busyCommentPostIds.includes(post.id)}
-                            className="rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#6C1DC9] disabled:opacity-40">Kirim</button>
+                            className="rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:opacity-40">Kirim</button>
                         </div>
                       ) : (
                         <button type="button" onClick={() => onNavigate('/login')}

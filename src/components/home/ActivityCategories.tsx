@@ -49,7 +49,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
 
   return (
-    <section className="relative w-full bg-transparent pt-4 pb-6 sm:py-8">
+    <section className="relative w-full bg-transparent pt-3 pb-5 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center sm:mb-5">
           <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
@@ -92,9 +92,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[86px] min-h-[86px] w-full flex-col items-center justify-between rounded-2xl border border-[#E5D9F2] bg-white px-1 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[82px] min-h-[82px] w-full flex-col items-center justify-between rounded-2xl border border-transparent bg-transparent px-1 py-2 text-center text-[#48118A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EFE5FA] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
                 </span>
                 <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">

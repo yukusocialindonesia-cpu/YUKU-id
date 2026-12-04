@@ -46,7 +46,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
 
   return (
-    <section className="relative w-full bg-transparent pt-3 pb-5 sm:py-8">
+    <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center sm:mb-5">
           <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
@@ -89,7 +89,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[92px] min-h-[92px] w-full flex-col items-center justify-between rounded-[17px] border border-[#EEEAE4] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#EEEAE4] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}

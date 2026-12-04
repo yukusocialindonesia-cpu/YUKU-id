@@ -252,7 +252,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate overflow-hidden rounded-[26px] bg-transparent" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : undefined, minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
+        <div className="yuku-home-mobile-hero relative isolate rounded-[26px] bg-transparent">
+          <div className="relative w-full overflow-hidden rounded-[26px]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -264,7 +265,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'absolute -right-[3%] bottom-0 z-30 h-[118%] w-[66%] object-contain object-bottom drop-shadow-[0_16px_22px_rgba(20,5,45,0.35)]' : 'absolute inset-0 z-0 h-full w-full object-contain object-center'} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -273,7 +274,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div className="absolute bottom-3 left-3 z-40 flex flex-wrap items-center gap-2 sm:bottom-4 sm:left-4">
+          </div>
+          <div className="relative z-40 flex flex-wrap items-center justify-center gap-2 px-2 pt-3 pb-1">
             <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>

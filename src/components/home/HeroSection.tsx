@@ -248,15 +248,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 md:pt-14 md:pb-14"
       >
         <div className="md:max-w-xl">
-          {/* HP: label kecil di atas judul (tidak menutupi foto) */}
-          <p className="md:hidden flex items-center gap-1.5 mb-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#6C1DC9]">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>TEMAN AKTIVITAS & PENGALAMAN SOSIAL</span>
-          </p>
-          <div className="hidden md:inline-flex max-w-full items-center gap-2 px-3 py-1 bg-white/90 border border-[#6C1DC9]/15 rounded-full text-[#3D1174] text-xs font-semibold mb-5">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#6C1DC9]" />
-            <span className="truncate">Social Experience & Paid Companionship</span>
-          </div>
 
           <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-white tracking-tight mb-1 md:mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
             <span className="hero-slogan-enter">Cari teman</span>{' '}

@@ -723,7 +723,10 @@ body {
   margin-block: 0 !important;
   scroll-margin-top: 66px;
 }
-.native-app .yuku-app-home .yuku-home-categories > section,
+.native-app .yuku-app-home .yuku-home-categories > section {
+  padding-top: 20px !important;
+  padding-bottom: 8px !important;
+}
 .native-app .yuku-app-home .yuku-home-featured > section {
   padding-block: 8px !important;
 }

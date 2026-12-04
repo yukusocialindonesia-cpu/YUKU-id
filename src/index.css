@@ -2060,7 +2060,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
     content: "";
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     border: 1px solid rgba(255,255,255,.20);
     border-radius: 52%;
@@ -2082,7 +2082,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero img {
     position: relative;
-    z-index: 2 !important;
+    z-index: 1 !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero button {
     position: relative;

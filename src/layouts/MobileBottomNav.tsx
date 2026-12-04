@@ -65,8 +65,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[18px] rounded-b-none border-x-0 border-b-0 border-t border-[#E8DDF1] bg-white px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)]'
-    : 'yuku-app-bottom-nav lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[18px] rounded-b-none border-x-0 border-b-0 border-t border-[#E8DDF1] bg-white px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)]';
+    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[26px] rounded-b-none border-x-0 border-b-0 border-t border-[#E8DDF1] bg-gradient-to-b from-white via-white to-[#FBF8FF] shadow-[0_-9px_28px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] px-2 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+24px)]'
+    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-0 bottom-0 z-50 w-full max-w-none rounded-t-[26px] rounded-b-none border-x-0 border-b-0 border-t border-[#E8DDF1] bg-gradient-to-b from-white via-white to-[#FBF8FF] shadow-[0_-9px_28px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+6px)]';
 
   if (isAuthLoading) {
     return (

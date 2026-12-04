@@ -284,6 +284,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
+          <div className="absolute bottom-3 left-3 z-40 flex flex-wrap items-center gap-2 sm:bottom-4 sm:left-4">
+            <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
+              Mulai Jelajah <Search className="h-3.5 w-3.5" />
+            </button>
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/70 bg-transparent px-3.5 text-[11px] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.55)] transition active:scale-[0.98]">
+              <BriefcaseBusiness className="h-3.5 w-3.5" />
+              Butuh jasa profesional?
+            </button>
+          </div>
         </div>
       </motion.section>}
 

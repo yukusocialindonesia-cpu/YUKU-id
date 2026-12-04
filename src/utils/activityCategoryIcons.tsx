@@ -17,8 +17,8 @@ export const renderActivityCategoryIcon = (
 ): ReactNode => {
   const key = `${iconName} ${title}`.toLowerCase();
   // Homepage activity-category icon overrides requested for these exact categories.
-  if (/jalan-jalan\s*&?\s*wisata/.test(title.toLowerCase())) return <MapPin className={className} />;
-  if (/ngopi\s*&?\s*makan\s+bersama/.test(title.toLowerCase())) return <Coffee className={className} />;
+  if (/jalan(?:-jalan)?\s*&?\s*wisata/.test(title.toLowerCase())) return <MapPin className={className} />;
+  if (/ngopi\s*&?\s*makan(?:\s+bersama)?/.test(title.toLowerCase())) return <Coffee className={className} />;
   if (/kreatif\s*&?\s*konten/.test(title.toLowerCase())) return <Camera className={className} />;
   if (/food|makan|kuliner|coffee|cafe|resto|restaurant|utensil/.test(key)) return <Utensils className={className} />;
   if (/shop|belanja|shopping/.test(key)) return <ShoppingBag className={className} />;

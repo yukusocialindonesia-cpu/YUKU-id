@@ -252,8 +252,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate rounded-[26px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[26px]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
+        <div className="yuku-home-mobile-hero relative isolate bg-transparent">
+          <div className="relative w-full" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -275,6 +275,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
+          </div>
+          <div className="relative z-40 px-2 pt-4 pb-1 text-center">
+            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-[#53169D]">Temukan teman untuk setiap momen.</h1>
+            <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-[#765C91]">Jelajahi aktivitas, temukan teman, dan ciptakan pengalaman baru.</p>
           </div>
           <div className="relative z-40 flex flex-wrap items-center justify-center gap-2 px-2 pt-3 pb-1">
             <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">

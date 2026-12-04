@@ -263,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className={`yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] ${isMobileHeroPopout ? 'bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88] text-white' : isMobileHeroImageReady ? 'bg-[#51465F] text-white' : 'bg-[#F1ECF7] text-[#28133D]'} p-4 shadow-[0_10px_24px_rgba(0,0,0,.12)] sm:rounded-[30px] sm:p-5`}>
+        <div className="yuku-home-mobile-hero overflow-hidden relative isolate rounded-[26px] bg-transparent p-4 sm:rounded-[30px] sm:p-5">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -284,7 +284,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          <div aria-hidden="true" className={`yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] ${isMobileHeroPopout ? 'bg-gradient-to-r from-black/10 via-transparent to-black/10' : showMobileHeroImage ? 'bg-gradient-to-b from-black/25 via-black/20 to-black/55' : 'bg-[#51465F]'}`}>
+          <div aria-hidden="true" className="yuku-home-mobile-hero-overlay pointer-events-none absolute inset-0 z-[2] bg-transparent">
           </div>
           <div className="relative z-30 flex items-center justify-between gap-3">
             <div className="min-w-0">

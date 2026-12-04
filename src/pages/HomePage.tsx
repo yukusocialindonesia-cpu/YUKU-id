@@ -275,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full ${object-contain} object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}

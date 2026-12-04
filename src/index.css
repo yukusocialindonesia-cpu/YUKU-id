@@ -1227,9 +1227,6 @@ html {
   box-shadow: 0 -5px 20px rgba(49, 20, 86, .10) !important;
 }
 
-.native-app .yuku-app-home {
-  padding-bottom: 0 !important;
-}
 
 @media (max-width: 380px) {
   .native-app .yuku-app-bottom-nav {

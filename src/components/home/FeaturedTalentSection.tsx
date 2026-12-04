@@ -187,7 +187,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </div>
         ) : talents.length === 0 ? (
           <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-xs text-slate-500">
-            <Users className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+            <Users className="w-8 h-8 text-slate-400 mx-auto mb-2" strokeWidth={2} />
             <p>Belum ada profil Talent aktif yang terdaftar di Supabase.</p>
           </div>
         ) : visibleTalents.length === 0 ? (

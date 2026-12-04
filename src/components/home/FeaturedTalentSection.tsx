@@ -227,6 +227,8 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
               <motion.div
                 key={talent.id}
                 className="flex w-[54vw] min-w-[164px] max-w-[204px] shrink-0 snap-start rounded-[18px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
+                whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: Math.min(i, 5) * 0.06, ease: 'easeOut' }}

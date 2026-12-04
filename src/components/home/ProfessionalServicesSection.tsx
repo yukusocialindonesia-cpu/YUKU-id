@@ -87,7 +87,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-transparent py-3 sm:py-8">
+    <section ref={sectionRef} className="yuku-home-professional-services bg-transparent py-3 sm:py-8">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>

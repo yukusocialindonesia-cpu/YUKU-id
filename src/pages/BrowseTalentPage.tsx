@@ -489,7 +489,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDCBEF] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F8F5FC] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Lokasi Saya'}</span>
+              <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Gunakan Lokasi Saya'}</span>
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter

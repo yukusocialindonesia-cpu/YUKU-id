@@ -1961,3 +1961,67 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: none !important;
   }
 }
+
+
+/* YUKU premium Talent profile — native mobile only */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-detail {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
+  .native-app .yuku-talent-detail [class*="border-purple-100"],
+  .native-app .yuku-talent-detail [class*="border-slate-100"] {
+    border-color: #EEEAE4 !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-talent-detail [class*="bg-purple-50"],
+  .native-app .yuku-talent-detail [class*="bg-purple-50/"] {
+    background: #F4F0E9 !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="bg-white/85"],
+  .native-app .yuku-talent-detail [class*="bg-white/95"] {
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="bg-gradient-to-r"][class*="border-[#E8DDF8]"] {
+    background: #F4F0E9 !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="bg-gradient-to-br"][class*="border-[#E8DDF8]"] {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-talent-detail h1,
+  .native-app .yuku-talent-detail h2,
+  .native-app .yuku-talent-detail h3 {
+    color: #292333;
+  }
+
+  .native-app .yuku-talent-detail > .mx-auto {
+    padding-bottom: 1.5rem;
+  }
+
+  .native-app .yuku-talent-detail > div.fixed.bottom-0 {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #EEEAE4 !important;
+    box-shadow: 0 -6px 20px rgba(41, 35, 51, 0.08) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

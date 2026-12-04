@@ -153,6 +153,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             item.route !== null &&
             (currentPath === item.route ||
               (item.route !== '/' && currentPath.startsWith(item.route)));
+          const selected = active || (item.label === 'Menu' && isMenuOpen);
 
           return (
             <li key={item.label} className="min-w-0">
@@ -161,16 +162,20 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
-                  active
+                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-all duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
+                  selected
                     ? 'bg-[#EEE5FF] text-[#4F169D]'
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-colors duration-200">
+                <span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-all duration-200 ease-out group-active:scale-90 ${
+                  selected
+                    ? 'scale-110 shadow-[0_5px_14px_rgba(112,36,201,0.28)] ring-2 ring-[#DCC7FF]'
+                    : 'scale-100 group-hover:scale-105'
+                }`}>
                   {item.icon}
                 </span>
-                <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
+                <span className={`max-w-full truncate leading-none transition-all duration-200 ${selected ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
               </button>
             </li>
           );

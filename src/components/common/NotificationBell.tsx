@@ -243,16 +243,16 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   const renderIcon = (type: NotificationType) => {
     switch (type) {
       case 'booking_update':
-        return <Calendar className="w-4 h-4 text-[#6C1DC9]" />;
+        return <Calendar className="w-4 h-4 text-white" />;
       case 'payment_status':
-        return <CreditCard className="w-4 h-4 text-emerald-600" />;
+        return <CreditCard className="w-4 h-4 text-white" />;
       case 'payout_status':
-        return <Wallet className="w-4 h-4 text-amber-600" />;
+        return <Wallet className="w-4 h-4 text-white" />;
       case 'referral_bonus':
-        return <Gift className="w-4 h-4 text-[#8B5CF6]" />;
+        return <Gift className="w-4 h-4 text-white" />;
       case 'system_alert':
       default:
-        return <ShieldAlert className="w-4 h-4 text-rose-600" />;
+        return <ShieldAlert className="w-4 h-4 text-white" />;
     }
   };
 

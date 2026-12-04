@@ -168,8 +168,8 @@ body {
 
   .yuku-home-categories > section,
   .yuku-home-featured > section {
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
   }
 
   .yuku-home-featured article {

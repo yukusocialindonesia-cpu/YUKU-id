@@ -546,7 +546,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             <p>{errorMsg}</p>
             <button
               onClick={loadTalentDetail}
-              className="px-4 py-2.5 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] text-white rounded-xl font-bold inline-flex items-center gap-1.5 shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer"
+              className="px-4 py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white rounded-xl font-bold inline-flex items-center gap-1.5 shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Coba Lagi</span>
@@ -568,7 +568,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           </p>
           <button
             onClick={() => onNavigate('/talent')}
-            className="px-5 py-2.5 bg-gradient-to-r from-purple-700 to-[#8B5CF6] text-white text-xs font-bold rounded-xl shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all"
+            className="px-5 py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white text-xs font-bold rounded-xl shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all"
           >
             Kembali ke Katalog Talent
           </button>
@@ -715,7 +715,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       )}
 
                       {voiceMedia.length > 0 && (
-                        <div className="rounded-2xl bg-gradient-to-br from-[#6C1DC9] to-[#4B2670] text-white pl-2 pr-4 h-12 flex items-center gap-3">
+                        <div className="rounded-2xl bg-[#7024C9] text-white pl-2 pr-4 h-12 flex items-center gap-3">
                           <button
                             type="button"
                             onClick={toggleVoice}
@@ -1314,7 +1314,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="w-full min-h-12 py-3.5 px-4 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] hover:brightness-110 text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
+                className="w-full min-h-12 py-3.5 px-4 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
@@ -1340,7 +1340,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <button
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
-            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] hover:brightness-110 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
@@ -1381,7 +1381,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       handleCloseModal();
                       onNavigate('/login');
                     }}
-                    className="min-h-11 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-5 py-2 font-bold text-white shadow-sm transition hover:from-[#3D1174] hover:to-[#53169D] cursor-pointer"
+                    className="min-h-11 rounded-xl bg-[#7024C9] px-5 py-2 font-bold text-white shadow-sm transition hover:bg-[#5F17B7] cursor-pointer"
                   >
                     Masuk Sekarang
                   </button>
@@ -1634,7 +1634,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   <button
                     type="submit"
                     disabled={isSubmittingBooking || !isPaymentCheckoutEnabled}
-                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-5 py-2.5 font-bold text-white shadow-md shadow-purple-200 transition hover:brightness-110 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#7024C9] px-5 py-2.5 font-bold text-white shadow-md shadow-purple-200 transition hover:bg-[#5F17B7] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     {isSubmittingBooking ? (
                       <>

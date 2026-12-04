@@ -246,7 +246,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="yuku-app-home yuku-home-feed yuku-brand-canvas relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-28 bg-transparent text-[#6C1DC9]"
+      className="yuku-app-home yuku-home-feed yuku-brand-canvas relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-36 bg-transparent text-[#6C1DC9]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -310,12 +310,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </motion.div>
       )}
 
-      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
-        <ActivityCategories onSelectCategory={handleSelectCategory} />
+      <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
+        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
-      <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-4 sm:pt-0">
-        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
+      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+        <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 
       <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">

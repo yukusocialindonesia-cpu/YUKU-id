@@ -5,6 +5,7 @@ import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
+import { ProfessionalServicesSection } from '../components/home/ProfessionalServicesSection';
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
@@ -318,6 +319,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
+
+      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
       <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel

@@ -92,12 +92,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
   const [mobileHeroNaturalSize, setMobileHeroNaturalSize] = useState<{ id: string; ratio: number } | null>(null);
-  const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
   const mobileHeroImageUrl = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
-  const isMobileHeroPopout = isTransparentPopoutUrl(mobileHeroImageUrl);
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
   const promoSectionRef = useRef<HTMLDivElement | null>(null);

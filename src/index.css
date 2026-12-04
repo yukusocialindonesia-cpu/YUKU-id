@@ -2024,162 +2024,98 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 }
 
-
-/* Final Beranda polish — native Android mobile only.
-   Warm ivory is the single canvas; white cards and restrained YUKU purple accents.
-   No blur/glass, no changes to desktop layout or marketplace behavior. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
-    background-color: #3B1768 !important;
-    background-image: none !important;
-    border-radius: 22px !important;
-    box-shadow: 0 5px 16px rgba(41, 35, 51, .10) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-service-mode-card {
-    background: #FFFFFF !important;
-    border: 1px solid #EEEAE4 !important;
-    box-shadow: 0 2px 9px rgba(41, 35, 51, .045) !important;
-  }
-  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
-    color: #292333 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
-    color: #81758E !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-categories button.group {
-    background: #FFFFFF !important;
-    border: 1px solid #EEEAE4 !important;
-    color: #292333 !important;
-    box-shadow: 0 2px 9px rgba(41, 35, 51, .035) !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
-    color: #292333 !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-featured article {
-    border-color: #EEEAE4 !important;
-    box-shadow: 0 3px 12px rgba(41, 35, 51, .055) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-professional-services h2,
-  .native-app .yuku-app-home .yuku-home-promo h2 {
-    color: #292333 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-professional-services article {
-    border-color: #EEEAE4 !important;
-    box-shadow: 0 2px 9px rgba(41, 35, 51, .035) !important;
-  }
-  .native-app .yuku-app-home .yuku-home-professional-services article > button {
-    background: #FFFFFF !important;
-  }
-  .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F4F0E9 !important;
-    border-color: #EEEAE4 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child > button {
-    background: #FFFFFF !important;
-    border-color: #EEEAE4 !important;
-    color: #7024C9 !important;
-    box-shadow: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-promo > div > div:has(> div:first-child) {
-    border-color: #EEEAE4 !important;
-  }
-  .native-app .yuku-app-home [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-
-/* =========================================================
-   YUKU BERANDA — premium visual language (native Android only)
-   Focus: canvas, iconography, ornamental depth and restrained motion.
-   No glass, no blur, no structural/layout or desktop changes.
-   ========================================================= */
+/* YUKU Beranda — unified white + signature purple visual system.
+   Native mobile only. Decorative layers never intercept input; desktop untouched. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
-    background-color: #FAF9F6 !important;
+    background: #FFFFFF !important;
     background-image:
-      radial-gradient(ellipse at 8% 9%, rgba(112, 36, 201, .055) 0, rgba(112, 36, 201, 0) 34%),
-      radial-gradient(ellipse at 96% 38%, rgba(208, 190, 164, .13) 0, rgba(208, 190, 164, 0) 29%),
-      linear-gradient(180deg, #FAF9F6 0%, #F8F6F1 48%, #FAF9F6 100%) !important;
+      radial-gradient(ellipse 76% 17% at 0% 5%, rgba(112,36,201,.10), transparent 76%),
+      radial-gradient(ellipse 62% 16% at 100% 30%, rgba(157,112,218,.075), transparent 78%),
+      radial-gradient(ellipse 68% 18% at 0% 72%, rgba(112,36,201,.045), transparent 78%),
+      linear-gradient(180deg, #FFFFFF 0%, #FDFBFF 52%, #FFFFFF 100%) !important;
     color: #292333 !important;
   }
 
-  /* Hero: deep signature purple, quiet radial light and fine ornamental rings. */
+  .native-app .yuku-app-home h2 {
+    color: #292333 !important;
+    letter-spacing: -.03em;
+  }
+
+  /* Hero: deep purple field with two restrained curved ribbon ornaments. */
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative !important;
     isolation: isolate;
-    overflow: hidden;
-    background-color: #35145F !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,.24) !important;
+    border-radius: 22px !important;
+    background-color: #4A1687 !important;
     background-image:
-      radial-gradient(circle at 82% 18%, rgba(255,255,255,.17) 0, rgba(255,255,255,0) 29%),
-      radial-gradient(circle at 8% 100%, rgba(174,128,235,.22) 0, rgba(174,128,235,0) 42%),
-      linear-gradient(128deg, #321052 0%, #54218C 54%, #3E176F 100%) !important;
-    border: 1px solid rgba(255,255,255,.20) !important;
-    box-shadow: 0 12px 28px rgba(54, 25, 83, .17), 0 2px 5px rgba(54,25,83,.08) !important;
+      radial-gradient(ellipse at 84% 8%, rgba(255,255,255,.22), transparent 34%),
+      radial-gradient(ellipse at 6% 100%, rgba(190,151,244,.25), transparent 42%),
+      linear-gradient(128deg, #35105F 0%, #7024C9 58%, #4B168A 100%) !important;
+    box-shadow: 0 12px 28px rgba(83,35,139,.18), 0 3px 8px rgba(83,35,139,.08) !important;
   }
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    width: 210px;
-    height: 210px;
-    right: -86px;
-    top: -104px;
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 50%;
-    box-shadow: 0 0 0 18px rgba(255,255,255,.035), 0 0 0 38px rgba(255,255,255,.025);
-  }
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div::before,
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
     content: "";
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    width: 120px;
-    height: 120px;
-    left: -62px;
-    bottom: -76px;
-    border: 1px solid rgba(255,255,255,.14);
-    border-radius: 50%;
-    box-shadow: 0 0 0 14px rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 52%;
+  }
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div::before {
+    width: 245px;
+    height: 150px;
+    right: -92px;
+    bottom: -66px;
+    transform: rotate(-24deg);
+    box-shadow: 0 0 0 10px rgba(255,255,255,.05), 0 0 0 25px rgba(255,255,255,.03);
+  }
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
+    width: 116px;
+    height: 116px;
+    left: -64px;
+    bottom: -78px;
+    box-shadow: 0 0 0 13px rgba(255,255,255,.04), 0 0 0 27px rgba(255,255,255,.022);
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero img {
+    position: relative;
     z-index: 2 !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero button {
-    z-index: 4 !important;
-    box-shadow: 0 7px 18px rgba(24, 9, 42, .22) !important;
+    position: relative;
+    z-index: 3 !important;
+    box-shadow: 0 6px 16px rgba(24,9,42,.18) !important;
   }
 
-  /* Section backgrounds carry depth through tone, not separate boxed panels. */
-  .native-app .yuku-app-home .yuku-home-mode,
-  .native-app .yuku-app-home .yuku-home-categories,
-  .native-app .yuku-app-home .yuku-home-featured,
-  .native-app .yuku-app-home .yuku-home-professional-services,
-  .native-app .yuku-app-home .yuku-home-promo {
-    background-color: transparent !important;
-    background-image: radial-gradient(ellipse at 96% 0%, rgba(112,36,201,.035), transparent 38%) !important;
+  /* White cards share one border, radius language and quiet purple depth. */
+  .native-app .yuku-app-home .yuku-home-service-mode-card,
+  .native-app .yuku-app-home .yuku-home-categories button.group,
+  .native-app .yuku-app-home .yuku-home-featured article,
+  .native-app .yuku-app-home .yuku-home-professional-services article {
+    background: #FFFFFF !important;
+    border: 1px solid #E9E0F3 !important;
+    box-shadow: 0 4px 13px rgba(73,31,119,.055), 0 1px 3px rgba(41,35,51,.025) !important;
   }
-  .native-app .yuku-app-home h2 {
-    color: #292333 !important;
-    letter-spacing: -.035em;
+  .native-app .yuku-app-home .yuku-home-service-mode-card,
+  .native-app .yuku-app-home .yuku-home-categories button.group {
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-card:active,
+  .native-app .yuku-app-home .yuku-home-categories button.group:active {
+    transform: scale(.98) !important;
   }
 
-  /* One icon language: compact purple enamel tile, fine keyline and soft depth. */
+  /* Consistent purple icon tiles; preserve each icon's original glyph and meaning. */
   .native-app .yuku-app-home .yuku-home-service-mode-icon,
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child > span,
-  .native-app .yuku-app-home .yuku-home-promo [class*="rounded-xl"][class*="bg-[#7024C9]"] {
-    background-color: #6125A0 !important;
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
+    background: #6125A0 !important;
     color: #FFFFFF !important;
     border: 1px solid rgba(255,255,255,.20) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 4px 9px rgba(63,25,103,.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 4px 9px rgba(63,25,103,.14) !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
   .native-app .yuku-app-home .yuku-home-categories button.group svg,
@@ -2188,123 +2124,54 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .native-app .yuku-app-home .yuku-home-categories button.group {
     border-radius: 18px !important;
-    border-color: #EBE5DC !important;
-    box-shadow: 0 3px 10px rgba(41,35,51,.045), inset 0 1px 0 rgba(255,255,255,.9) !important;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
   }
-  .native-app .yuku-app-home .yuku-home-categories button.group:active,
-  .native-app .yuku-app-home .yuku-home-service-mode-card:active {
-    transform: scale(.975) !important;
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child,
+  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    color: #292333 !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    color: #81758E !important;
   }
 
-  /* Cards feel tactile and refined without translucent/glass surfaces. */
-  .native-app .yuku-app-home .yuku-home-service-mode-card,
-  .native-app .yuku-app-home .yuku-home-featured article,
-  .native-app .yuku-app-home .yuku-home-professional-services article {
-    background: #FFFFFF !important;
-    border: 1px solid #EBE5DC !important;
-    box-shadow: 0 4px 13px rgba(41,35,51,.045), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  /* Section-edge ornaments stay faint, so content remains the focus. */
+  .native-app .yuku-app-home .yuku-home-categories,
+  .native-app .yuku-app-home .yuku-home-featured,
+  .native-app .yuku-app-home .yuku-home-professional-services {
+    background-image:
+      radial-gradient(ellipse 180px 52px at 100% 0%, rgba(112,36,201,.045), transparent 78%),
+      radial-gradient(ellipse 150px 42px at 0% 100%, rgba(157,112,218,.035), transparent 78%) !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F4F0E9 !important;
-    border-color: #E9E2D8 !important;
+    background: #F8F5FC !important;
+    border-color: #EEE7F5 !important;
   }
   .native-app .yuku-app-home .yuku-home-promo > div > div:has(> div:first-child) {
-    border: 1px solid #E9E2D8 !important;
-    box-shadow: 0 8px 20px rgba(41,35,51,.07) !important;
+    border: 1px solid #E9E0F3 !important;
+    box-shadow: 0 7px 18px rgba(73,31,119,.06) !important;
   }
-  .native-app .yuku-app-home .yuku-home-promo [class*="backdrop-blur"] {
+  .native-app .yuku-app-home [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
-  /* Tiny decorative accent: warm divider and a restrained brand marker. */
+  /* Small brand marker under section headings, not a decorative divider everywhere. */
   .native-app .yuku-app-home .yuku-home-categories h2::after,
   .native-app .yuku-app-home .yuku-home-featured h2::after,
   .native-app .yuku-app-home .yuku-home-professional-services h2::after {
     content: "";
     display: inline-block;
-    width: 22px;
+    width: 20px;
     height: 3px;
     margin-left: 9px;
     vertical-align: middle;
     border-radius: 999px;
-    background: linear-gradient(90deg, #7024C9, #C7A9E7);
-    opacity: .82;
+    background: linear-gradient(90deg, #7024C9, #B99ADD);
+    opacity: .8;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-service-mode-card,
-  .native-app .yuku-app-home .yuku-home-categories button.group,
-  .native-app .yuku-app-home .yuku-home-professional-services article {
-    transition-duration: 180ms !important;
-  }
-}
-
-
-/* Approved direction: clean white + signature purple, with soft ornamental waves. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home {
-    background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse 72% 19% at 0% 5%, rgba(112,36,201,.105) 0%, rgba(112,36,201,0) 76%),
-      radial-gradient(ellipse 58% 16% at 100% 27%, rgba(157,112,218,.085) 0%, rgba(157,112,218,0) 78%),
-      radial-gradient(ellipse 65% 20% at 0% 68%, rgba(112,36,201,.055) 0%, rgba(112,36,201,0) 78%),
-      radial-gradient(ellipse 55% 15% at 100% 91%, rgba(157,112,218,.075) 0%, rgba(157,112,218,0) 78%),
-      linear-gradient(180deg, #FFFFFF 0%, #FDFBFF 54%, #FFFFFF 100%) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
-    background-color: #4A1687 !important;
-    background-image:
-      radial-gradient(ellipse at 84% 8%, rgba(255,255,255,.24) 0%, transparent 34%),
-      radial-gradient(ellipse at 6% 100%, rgba(190,151,244,.28) 0%, transparent 42%),
-      radial-gradient(ellipse at 100% 100%, rgba(124,61,196,.45) 0%, transparent 42%),
-      linear-gradient(128deg, #35105F 0%, #7024C9 58%, #4B168A 100%) !important;
-    border-color: rgba(255,255,255,.28) !important;
-    box-shadow: 0 12px 28px rgba(83,35,139,.20), 0 3px 8px rgba(83,35,139,.09) !important;
-  }
-
-  /* Curved brand ribbons and orbit details: decorative only, never cover controls. */
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::before {
-    width: 245px !important;
-    height: 150px !important;
-    right: -92px !important;
-    top: auto !important;
-    bottom: -66px !important;
-    border: 2px solid rgba(255,255,255,.22) !important;
-    border-radius: 52% !important;
-    transform: rotate(-24deg) !important;
-    box-shadow:
-      0 0 0 9px rgba(255,255,255,.055),
-      0 0 0 22px rgba(255,255,255,.035),
-      0 0 0 38px rgba(255,255,255,.022) !important;
-  }
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
-    width: 116px !important;
-    height: 116px !important;
-    left: -64px !important;
-    bottom: -78px !important;
-    border: 1px solid rgba(255,255,255,.20) !important;
-    box-shadow: 0 0 0 13px rgba(255,255,255,.045), 0 0 0 27px rgba(255,255,255,.025) !important;
-  }
-
-  /* Small ornamental curves at section edges keep the page from feeling flat. */
-  .native-app .yuku-app-home .yuku-home-categories,
-  .native-app .yuku-app-home .yuku-home-featured,
-  .native-app .yuku-app-home .yuku-home-professional-services {
-    background-image:
-      radial-gradient(ellipse 180px 52px at 100% 0%, rgba(112,36,201,.055), transparent 78%),
-      radial-gradient(ellipse 150px 42px at 0% 100%, rgba(157,112,218,.045), transparent 78%) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-service-mode-card,
-  .native-app .yuku-app-home .yuku-home-categories button.group,
-  .native-app .yuku-app-home .yuku-home-featured article,
-  .native-app .yuku-app-home .yuku-home-professional-services article {
-    background-color: #FFFFFF !important;
-    border-color: #E9E0F3 !important;
-    box-shadow: 0 5px 15px rgba(73,31,119,.065), 0 1px 3px rgba(73,31,119,.035) !important;
+  .native-app .yuku-app-home .yuku-home-categories button.group {
+    transition: none !important;
   }
 }

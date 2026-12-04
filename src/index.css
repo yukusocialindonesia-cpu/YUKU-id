@@ -598,8 +598,8 @@ html {
 }
 body {
   position: relative;
-  background: linear-gradient(180deg, #F2E9FF 0%, #F7F2FF 52%, #FBF8FF 100%) !important;
-  background-image: linear-gradient(180deg, #F2E9FF 0%, #F7F2FF 52%, #FBF8FF 100%) !important;
+  background: #F8F4FC !important;
+  background-image: none !important;
   background-attachment: scroll;
 }
 #root {
@@ -651,11 +651,11 @@ body {
   /* Keep the panel flush to the screen while lifting tab icons and labels
      above Android's bottom system-navigation area, even when WebView reports zero inset. */
   padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: #FFFFFF !important;
   border: 1px solid #E9DFFF !important;
   border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(49, 20, 86, .14) !important;
-  backdrop-filter: blur(12px) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
 }
 .native-app .yuku-app-bottom-nav button {
   min-height: 48px;
@@ -1223,8 +1223,8 @@ html {
   border-bottom: 0 !important;
   padding-top: 8px !important;
   padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 24px) + 8px) !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  box-shadow: 0 -5px 20px rgba(49, 20, 86, .10) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
 
@@ -1261,7 +1261,7 @@ html {
    Cards and bottom navigation retain their own white surfaces. */
 .native-app body:has(.yuku-app-home) {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1309,7 +1309,7 @@ html {
    the lavender base plus the YUKU wave artwork. Keep it fixed and aligned identically. */
 .native-app body:has(.yuku-app-explore) {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1328,7 +1328,7 @@ html {
    exact same fixed lavender + wave background as the Jelajah page canvas. */
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1348,7 +1348,7 @@ html {
    lavender canvas and opaque filter controls. Cards remain white. */
 html:not(.native-app) body:has(.yuku-app-home) {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1364,7 +1364,7 @@ html:not(.native-app) .yuku-app-home {
 /* Web Jelajah mirrors the native Android canvas and sticky filter background. */
 html:not(.native-app) body:has(.yuku-app-explore) {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1378,7 +1378,7 @@ html:not(.native-app) .yuku-app-explore {
 }
 html:not(.native-app) .yuku-explore-filter-sticky {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1430,7 +1430,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
   html:not(.native-app) body:has(.yuku-app-home) {
     background-color: #EEDCFF !important;
-    background-image: url('/yuku-home-background.svg') !important;
+    background-image: none !important;
     background-position: center -50px !important;
     background-size: 100vw 1600px !important;
     background-repeat: no-repeat !important;
@@ -1569,7 +1569,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1584,7 +1584,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 html:not(.native-app) .yuku-explore-filter-sticky::before,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   background-color: #EEDCFF !important;
-  background-image: url('/yuku-home-background.svg') !important;
+  background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
   background-repeat: no-repeat !important;
@@ -1681,5 +1681,113 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+}
+
+/* =========================================================
+   YUKU MOBILE VISUAL AUTHORITY
+   One opaque canvas and solid surfaces across every mobile route.
+   Layout, routing, data, and desktop presentation are untouched.
+   ========================================================= */
+:root {
+  --yuku-canvas: #F8F4FC;
+  --yuku-background: #F8F4FC;
+  --yuku-panel: #FFFFFF;
+  --yuku-surface: #FFFFFF;
+  --yuku-line: #E8DDF1;
+  --yuku-primary: #7024C9;
+}
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    background-color: #F8F4FC !important;
+    background-image: none !important;
+  }
+  body {
+    background: #F8F4FC !important;
+  }
+  .yuku-app-shell {
+    background: #F8F4FC !important;
+    background-image: none !important;
+  }
+  .yuku-app-bottom-nav,
+  .native-app .yuku-app-bottom-nav {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-top: 1px solid #E8DDF1 !important;
+    border-radius: 18px 18px 0 0 !important;
+    box-shadow: none !important;
+  }
+  .yuku-explore-filter-sticky,
+  .native-app .yuku-explore-filter-sticky,
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    background: #F8F4FC !important;
+    background-color: #F8F4FC !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .yuku-explore-filter-sticky::before,
+  .native-app .yuku-explore-filter-sticky::before,
+  html:not(.native-app) .yuku-explore-filter-sticky::before {
+    background: #F8F4FC !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .yuku-app-header {
+    background: #F8F4FC !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .yuku-home-feed,
+  .yuku-app-home,
+  .yuku-app-explore,
+  .yuku-app-community,
+  .yuku-app-profile {
+    background-color: #F8F4FC !important;
+    background-image: none !important;
+  }
+  .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background: #F0E7F9 !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+
+/* Beranda mobile: richer lavender canvas to visually connect the purple icon tiles.
+   Keep the treatment flat and opaque; no glass, blur, or decorative gradients. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-home-feed,
+  .native-app body:has(.yuku-app-home),
+  .native-app body:has(.yuku-app-home) #root {
+    background: #F4ECFA !important;
+    background-color: #F4ECFA !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-app-header:has(+ main .yuku-app-home),
+  .native-app .yuku-app-header:has(~ main .yuku-app-home) {
+    background: #F4ECFA !important;
+    background-color: #F4ECFA !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background: #EDE1F7 !important;
+    border-color: #E2D1F0 !important;
   }
 }

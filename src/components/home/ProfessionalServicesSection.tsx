@@ -116,14 +116,14 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
             const Icon = iconMap[category.icon_name] || BriefcaseBusiness;
             const expanded = expandedId === category.id;
             return (
-              <article key={category.id} className={`h-fit overflow-hidden rounded-[17px] border bg-white transition-colors ${expanded ? 'border-[#661EC8]/35 shadow-md shadow-[#661EC8]/[0.06]' : 'border-[#661EC8]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
+              <article key={category.id} className={`group h-fit overflow-hidden rounded-[17px] border bg-white transition-all duration-200 active:scale-[0.99] motion-reduce:transition-none ${expanded ? 'border-[#661EC8]/35 shadow-md shadow-[#661EC8]/[0.06]' : 'border-[#661EC8]/10 shadow-[0_5px_15px_rgba(61,17,116,0.04)]'}`}>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex min-h-[116px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-colors hover:bg-[#FCFAFF] active:bg-[#F8F3FF] sm:min-h-[136px] sm:gap-3.5 sm:p-4"
+                  className="flex min-h-[116px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FCFAFF] active:bg-[#F8F3FF] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[136px] sm:gap-3.5 sm:p-4"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#7024C9] text-white sm:h-11 sm:w-11 sm:rounded-[15px]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#7024C9] text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[15px]">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">

@@ -1763,3 +1763,31 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* Beranda mobile: richer lavender canvas to visually connect the purple icon tiles.
+   Keep the treatment flat and opaque; no glass, blur, or decorative gradients. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-home-feed,
+  .native-app body:has(.yuku-app-home),
+  .native-app body:has(.yuku-app-home) #root {
+    background: #F4ECFA !important;
+    background-color: #F4ECFA !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-app-header:has(+ main .yuku-app-home),
+  .native-app .yuku-app-header:has(~ main .yuku-app-home) {
+    background: #F4ECFA !important;
+    background-color: #F4ECFA !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background: #EDE1F7 !important;
+    border-color: #E2D1F0 !important;
+  }
+}

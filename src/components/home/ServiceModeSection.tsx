@@ -20,7 +20,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
   ];
 
   return (
-    <section className="yuku-home-service-mode relative w-full bg-transparent pt-1 pb-4 sm:py-6">
+    <section className="yuku-home-service-mode relative w-full bg-transparent pt-0 pb-1 sm:py-6">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
           <h2 className="text-[20px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">

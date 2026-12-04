@@ -253,7 +253,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-t-[28px]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: 220, maxHeight: 360 }}>
+          <div className="relative w-full overflow-hidden rounded-t-[28px]" style={{ height: 200, minHeight: 200, maxHeight: 200 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;

@@ -2023,3 +2023,58 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* YUKU Member profile — premium warm ivory mobile treatment. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-profile {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+  .native-app .yuku-app-profile form {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-color: #EEEAE4 !important;
+    box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .native-app .yuku-app-profile form > div:first-child {
+    background: #F4F0E9 !important;
+    background-image: none !important;
+    border-color: #EEEAE4 !important;
+  }
+  .native-app .yuku-app-profile [class*="bg-purple-50"],
+  .native-app .yuku-app-profile [class*="bg-purple-100"],
+  .native-app .yuku-app-profile [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-app-profile [class*="bg-[#EEE5FF]"] {
+    background: #F4F0E9 !important;
+    background-image: none !important;
+  }
+  .native-app .yuku-app-profile [class*="bg-white/"],
+  .native-app .yuku-app-profile input,
+  .native-app .yuku-app-profile select,
+  .native-app .yuku-app-profile textarea {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    border-color: #E8E4DC !important;
+    color: #292333 !important;
+    box-shadow: none !important;
+  }
+  .native-app .yuku-app-profile [class*="border-purple-"],
+  .native-app .yuku-app-profile [class*="border-violet-"],
+  .native-app .yuku-app-profile [class*="border-[#E5D9F5]"] {
+    border-color: #EEEAE4 !important;
+  }
+  .native-app .yuku-app-profile h1,
+  .native-app .yuku-app-profile h2,
+  .native-app .yuku-app-profile label {
+    color: #292333 !important;
+  }
+  .native-app .yuku-app-profile [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

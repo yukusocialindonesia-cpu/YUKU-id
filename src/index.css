@@ -1791,3 +1791,65 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-color: #E2D1F0 !important;
   }
 }
+
+
+/* YUKU premium Beranda refresh — warm ivory canvas, purple brand accents.
+   Native mobile only. Preserve page structure, banner, interactions and desktop. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-app-home),
+  .native-app body:has(.yuku-app-home) #root,
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-home-feed {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-app-header:has(+ main .yuku-app-home),
+  .native-app .yuku-app-header:has(~ main .yuku-app-home) {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    border-bottom-color: #EEEAE4 !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-service-mode-card {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-color: #EEEAE4 !important;
+    color: #292333 !important;
+    box-shadow: 0 2px 10px rgba(41, 35, 51, .045) !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-service-mode-card:hover {
+    background: #F5F1EB !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-categories,
+  .native-app .yuku-home-feed .yuku-home-featured,
+  .native-app .yuku-home-feed .yuku-home-service-mode {
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-categories h2,
+  .native-app .yuku-home-feed .yuku-home-service-mode h2,
+  .native-app .yuku-home-feed .yuku-home-featured h2 {
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-categories button {
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-categories button:hover {
+    background: #F0ECE6 !important;
+  }
+
+  .native-app .yuku-home-feed .yuku-home-categories button span:last-child {
+    color: #292333 !important;
+  }
+}

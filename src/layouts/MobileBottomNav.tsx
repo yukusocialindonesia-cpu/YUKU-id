@@ -154,6 +154,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             (currentPath === item.route ||
               (item.route !== '/' && currentPath.startsWith(item.route)));
           const selected = active || (item.label === 'Menu' && isMenuOpen);
+          const iconTone = item.label === 'Beranda'
+            ? 'bg-gradient-to-br from-[#F1E8FF] to-[#E4D4FF] text-[#7024C9] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(112,36,201,0.14)]'
+            : item.label === 'Jelajah'
+              ? 'bg-gradient-to-br from-[#EAF3FF] to-[#D7E8FF] text-[#3974D6] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(57,116,214,0.14)]'
+              : item.label === 'Komunitas'
+                ? 'bg-gradient-to-br from-[#E5F7F3] to-[#CDEFE8] text-[#238B80] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(35,139,128,0.14)]'
+                : item.label === 'Profil'
+                  ? 'bg-gradient-to-br from-[#FCEAF2] to-[#F8D6E6] text-[#C04B83] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(192,75,131,0.14)]'
+                  : 'bg-gradient-to-br from-[#8B4DE2] to-[#5F17B7] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_13px_rgba(95,23,183,0.28)]';
 
           return (
             <li key={item.label} className="min-w-0">
@@ -168,10 +177,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
-                <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
+                <span className={`relative flex h-9 w-9 items-center justify-center rounded-[13px] transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
+                  iconTone
+                } ${
                   selected
-                    ? 'translate-y-[-1px] scale-[1.05] bg-[#5F17B7] shadow-[0_3px_10px_rgba(95,23,183,0.20)] ring-2 ring-[#DCC7FF]'
-                    : 'scale-100 bg-[#7024C9] group-hover:scale-105 group-hover:bg-[#6420B5]'
+                    ? 'z-10 -translate-y-1 scale-[1.08] ring-2 ring-white shadow-[0_8px_16px_rgba(65,31,97,0.18)]'
+                    : 'scale-100 group-hover:-translate-y-0.5 group-hover:scale-105'
                 }`}>
                   {item.icon}
                 </span>

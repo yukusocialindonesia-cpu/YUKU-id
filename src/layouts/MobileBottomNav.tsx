@@ -24,7 +24,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const loggedIn = Boolean(user);
-  const icon = 'block h-[26px] w-[26px] shrink-0';
+  const icon = 'block h-[22px] w-[22px] shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -167,11 +167,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
-                <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
-                  active
-                    ? 'bg-[#7024C9] text-white'
-                    : 'text-[#8B5CF6] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
-                }`}>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-colors duration-200">
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>

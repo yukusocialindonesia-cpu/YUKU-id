@@ -33,9 +33,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   // Sembunyikan kategori belajar/produktivitas hanya dari beranda.
   // Data kategori di Supabase tetap utuh dan halaman pencarian tidak terpengaruh.
-  const homepageCategories = categories.filter((cat) =>
-    !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${cat.title} ${cat.iconName}`)
-  );
+  const homepageCategories = categories
+    .filter((cat) => !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${cat.title} ${cat.iconName}`))
+    .slice(0, 8);
 
 
 
@@ -57,7 +57,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
+          <div className="grid grid-cols-4 gap-3 sm:grid-cols-4 sm:gap-4" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-[84px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[88px]" />
             ))}
@@ -91,12 +91,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex min-h-[86px] w-full flex-col items-center justify-between rounded-2xl border border-[#E5D9F2] bg-white px-1 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:min-h-[88px] sm:rounded-[20px]"
+                className="group relative flex min-h-[94px] w-full flex-col items-center justify-center gap-2 rounded-[20px] border border-white/80 bg-gradient-to-br from-white via-[#FBF7FF] to-[#F0E4FF] px-1.5 py-3 text-center text-[#48118A] shadow-[0_5px_0_#D8C3F0,0_8px_16px_rgba(72,17,138,0.12)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_7px_0_#D8C3F0,0_13px_20px_rgba(72,17,138,0.16)] active:translate-y-[3px] active:shadow-[0_2px_0_#D8C3F0,0_4px_8px_rgba(72,17,138,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/40 sm:min-h-[112px] sm:rounded-[22px]"
               >
-                <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C1DCB] to-[#9B4DE0] text-white shadow-[0_4px_10px_rgba(108,29,203,.18)] ring-1 ring-[#6C1DCB]/15 transition-all duration-200 group-hover:brightness-110 sm:h-9 sm:w-9">
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6C1DCB] via-[#8535D5] to-[#F06B9B] text-white shadow-[0_4px_0_#54209A,0_7px_12px_rgba(108,29,203,.22)] ring-1 ring-white/80 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:brightness-110 sm:h-12 sm:w-12">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-4 w-4 stroke-[2.2] sm:h-6 sm:w-6')}
                 </span>
-                <span className="flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-auto sm:min-h-10 sm:text-xs">
+                <span className="flex min-h-8 w-full items-center justify-center break-words text-[10px] font-extrabold leading-tight text-[#48118A] sm:min-h-9 sm:text-xs">
                   {cat.title}
                 </span>
               </button>

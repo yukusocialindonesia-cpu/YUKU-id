@@ -252,11 +252,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate rounded-[26px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[26px]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
+        <div className="yuku-home-mobile-hero relative isolate bg-transparent">
+          <div className="relative w-full" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : "3 / 2", minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
+            const isPopoutSlide = isTransparentPopoutUrl(imageUrl);
             const isBroken = mobileHeroBrokenIds.includes(slide.id);
             if (!imageUrl || isBroken) return null;
             return (
@@ -265,7 +266,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isMobileHeroPopout && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -275,11 +276,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             );
           })}
           </div>
+          <div className="relative z-40 px-2 pt-4 pb-1 text-center">
+            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-[#53169D]">Temukan teman untuk setiap momen.</h1>
+            <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-[#765C91]">Jelajahi aktivitas, temukan teman, dan ciptakan pengalaman baru.</p>
+          </div>
           <div className="relative z-40 flex flex-wrap items-center justify-center gap-2 px-2 pt-3 pb-1">
             <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
               Mulai Jelajah <Search className="h-3.5 w-3.5" />
             </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/70 bg-transparent px-3.5 text-[11px] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.55)] transition active:scale-[0.98]">
+            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#E7D7FA] bg-white/95 px-3.5 text-[11px] font-bold text-[#53169D] shadow-md transition active:scale-[0.98]">
               <BriefcaseBusiness className="h-3.5 w-3.5" />
               Butuh jasa profesional?
             </button>

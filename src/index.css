@@ -1636,3 +1636,20 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     margin-bottom: 6px !important;
   }
 }
+
+
+/* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
+@media (max-width: 767px) {
+  .native-app .yuku-home-feed {
+    background: #FBF8FF !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-app-bottom-nav {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 -3px 14px rgba(79, 22, 157, .07) !important;
+  }
+}

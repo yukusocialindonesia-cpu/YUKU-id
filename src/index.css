@@ -1853,3 +1853,111 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     color: #292333 !important;
   }
 }
+
+
+/* YUKU premium Jelajah refresh — mobile only.
+   Match Beranda's warm ivory canvas and keep the sticky controls fully opaque.
+   Preserve search, GPS, city, category, sorting, cards, and desktop behavior. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-app-explore),
+  .native-app body:has(.yuku-app-explore) #root,
+  .native-app .yuku-app-shell:has(.yuku-app-explore),
+  .native-app .yuku-app-shell:has(.yuku-app-explore) > main,
+  .native-app .yuku-app-explore {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  /* The status-bar area and sticky search/filter block share one solid canvas. */
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    top: 0 !important;
+    padding-top: max(env(safe-area-inset-top, 0px), 30px) !important;
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid #EEEAE4 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    isolation: isolate !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+    content: none !important;
+    display: none !important;
+    background: #FAF9F6 !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
+    background-color: #FFFFFF !important;
+    border-color: #E8E4DC !important;
+    color: #292333 !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
+    white-space: nowrap !important;
+    color: #7024C9 !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"] svg,
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] svg {
+    color: #7024C9 !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
+    background: #FFFFFF !important;
+    border-color: #E8E4DC !important;
+    color: #7024C9 !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-explore h1,
+  .native-app .yuku-app-explore h2 {
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
+    background: #FFFFFF !important;
+    border-color: #E8E4DC !important;
+    color: #4B4650 !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="true"] {
+    background: #7024C9 !important;
+    border-color: #7024C9 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] > div {
+    background: #F0ECE6 !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="false"] {
+    color: #4B4650 !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
+    background: #7024C9 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-explore select[aria-label="Urutkan talent"] {
+    border-color: #E8E4DC !important;
+    color: #7024C9 !important;
+    box-shadow: none !important;
+  }
+}

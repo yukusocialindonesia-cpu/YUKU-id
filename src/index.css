@@ -2081,8 +2081,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: 0 0 0 13px rgba(255,255,255,.04), 0 0 0 27px rgba(255,255,255,.022);
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero img {
-    position: relative;
+    position: absolute !important;
+    inset: 0 !important;
     z-index: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero button {
     position: relative;

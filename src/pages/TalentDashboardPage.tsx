@@ -1784,7 +1784,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <button
             onClick={() => onNavigate('/daftar-talent')}
-            className="w-full py-3.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+            className="w-full py-3.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
           >
             Ajukan Profil Talent Saya Sekarang
           </button>
@@ -3538,7 +3538,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
                 disabled={availableBalance < 100000}
-                className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
+                className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
               </button>

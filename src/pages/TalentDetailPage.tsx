@@ -674,10 +674,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                             <Star className="w-3.5 h-3.5 fill-purple-700" /> Talent Baru
                           </span>
                         )}
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
-                          <Clock className="w-3.5 h-3.5 text-[#6C1DC9]" />
-                          {talent.completedHours ?? 0} jam selesai
-                        </span>
+                        {(talent.completedHours ?? 0) > 0 && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                            <Clock className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                            {talent.completedHours} jam selesai
+                          </span>
+                        )}
                         {talent.city && (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700">
                             <MapPin className="w-3.5 h-3.5 text-[#6C1DC9]" />
@@ -1317,7 +1319,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 className="w-full min-h-12 py-3.5 px-4 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6C1DC9]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
+                <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Cek Layanan & Harga'}</span>
               </button>
 
               <p className="text-[11px] text-slate-400 text-center leading-tight">

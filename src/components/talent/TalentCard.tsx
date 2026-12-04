@@ -151,12 +151,19 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </p>
               )}
               {(talent.reviewCount ?? 0) > 0 && talent.rating !== undefined && (
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-bold drop-shadow">
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold drop-shadow">
                   <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                   {talent.rating.toFixed(1)}
+                  <span className="text-[9px] font-semibold text-white/85">({talent.reviewCount} ulasan)</span>
                 </span>
               )}
             </div>
+            {showPrice && (
+              <div className="mt-1.5 inline-flex min-w-0 max-w-full items-center gap-1 rounded-lg border border-white/80 bg-white/95 px-2 py-1 text-[12px] font-extrabold leading-tight text-[#53169D] shadow-sm">
+                <span className="min-w-0 truncate">{displayedRate ? formatRupiah(displayedRate) : 'Hubungi Talent'}</span>
+                {displayedRate ? <span className="shrink-0 whitespace-nowrap font-semibold text-[#765C91]">/ jam</span> : null}
+              </div>
+            )}
           </div>
         </div>
       </article>

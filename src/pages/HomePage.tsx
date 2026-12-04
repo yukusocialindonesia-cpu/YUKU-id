@@ -284,15 +284,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          </div>
-          <div className="relative z-40 flex flex-wrap items-center justify-center gap-2 px-2 pt-3 pb-1">
-            <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
-              Mulai Jelajah <Search className="h-3.5 w-3.5" />
-            </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#E7D7FA] bg-white/95 px-3.5 text-[11px] font-bold text-[#53169D] shadow-md transition active:scale-[0.98]">
-              <BriefcaseBusiness className="h-3.5 w-3.5" />
-              Butuh jasa profesional?
-            </button>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-[#24103F]/45 to-transparent" />
+            <div className="absolute inset-x-0 bottom-3 z-40 flex flex-wrap items-center justify-center gap-2 px-2">
+              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-[12px] font-extrabold text-[#53169D] shadow-md transition active:scale-[0.97]">
+                Mulai Jelajah <Search className="h-3.5 w-3.5" />
+              </button>
+              <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#E7D7FA] bg-white/95 px-3.5 text-[11px] font-bold text-[#53169D] shadow-md transition active:scale-[0.98]">
+                <BriefcaseBusiness className="h-3.5 w-3.5" />
+                Butuh jasa profesional?
+              </button>
+            </div>
           </div>
         </div>
       </motion.section>}

@@ -2023,3 +2023,79 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* YUKU shared white-purple identity — Explore and Talent detail, mobile only.
+   Keep content structure, controls, data, booking/payment flows and desktop untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore,
+  .native-app .yuku-talent-detail {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse at 8% 8%, rgba(126, 63, 190, .075), transparent 34%),
+      radial-gradient(ellipse at 96% 42%, rgba(177, 132, 220, .065), transparent 30%) !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-explore),
+  .native-app .yuku-app-shell:has(.yuku-app-explore) > main,
+  .native-app body:has(.yuku-app-explore),
+  .native-app body:has(.yuku-app-explore) #root {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse at 8% 8%, rgba(126, 63, 190, .075), transparent 34%),
+      radial-gradient(ellipse at 96% 42%, rgba(177, 132, 220, .065), transparent 30%) !important;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    background: rgba(255, 255, 255, .98) !important;
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E9DDF3 !important;
+    box-shadow: 0 5px 16px rgba(75, 35, 110, .045) !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
+    border-color: #E8DDF1 !important;
+    box-shadow: 0 2px 8px rgba(75, 35, 110, .035) !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
+    background: #FFFFFF !important;
+    border-color: #E8DDF1 !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="true"],
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
+    background: #7024C9 !important;
+    border-color: #7024C9 !important;
+    color: #FFFFFF !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
+  .native-app .yuku-talent-detail [class*="border-purple-100"],
+  .native-app .yuku-talent-detail [class*="border-slate-100"] {
+    border-color: #E9DDF3 !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-talent-detail [class*="bg-purple-50"],
+  .native-app .yuku-talent-detail [class*="bg-purple-50/"] {
+    background: #F8F3FC !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-talent-detail [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-talent-mobile-cta {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E9DDF3 !important;
+    box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
+  }
+}

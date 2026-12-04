@@ -42,18 +42,10 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   return (
     <section className="relative w-full bg-transparent pt-1 pb-6 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center justify-between gap-3 sm:mb-5">
-          <div className="min-w-0">
-            <span className="mb-0.5 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#6C1DCB]">
-              TEMAN AKTIVITAS
-            </span>
-            <h2 className="text-[18px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">
-              Pilihan Aktivitas
-            </h2>
-            <p className="mt-0.5 hidden text-[13px] leading-relaxed text-[#81758E] sm:block sm:text-sm">
-              Pilih aktivitas, temukan teman yang cocok.
-            </p>
-          </div>
+        <div className="mb-3 flex items-center sm:mb-5">
+          <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
+            Teman Aktivitas Pilihan
+          </h2>
         </div>
 
         {loading ? (

@@ -2078,3 +2078,44 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* Shared YUKU white + signature-purple language — Member profile, mobile only. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-profile {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse 78% 18% at 0% 0%, rgba(112,36,201,.085), transparent 76%),
+      radial-gradient(ellipse 58% 15% at 100% 72%, rgba(157,112,218,.055), transparent 78%),
+      linear-gradient(180deg,#FFFFFF 0%,#FDFBFF 58%,#FFFFFF 100%) !important;
+  }
+  .native-app .yuku-app-profile form {
+    background: #FFFFFF !important;
+    border-color: #E9E0F3 !important;
+    box-shadow: 0 5px 16px rgba(73,31,119,.055) !important;
+  }
+  .native-app .yuku-app-profile form > div:first-child,
+  .native-app .yuku-app-profile [class*="bg-purple-50"],
+  .native-app .yuku-app-profile [class*="bg-purple-100"],
+  .native-app .yuku-app-profile [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-app-profile [class*="bg-[#EEE5FF]"] {
+    background: #F7F2FC !important;
+    background-image: none !important;
+    border-color: #E9E0F3 !important;
+  }
+  .native-app .yuku-app-profile input,
+  .native-app .yuku-app-profile select,
+  .native-app .yuku-app-profile textarea {
+    background: #FFFFFF !important;
+    border-color: #E9E0F3 !important;
+    color: #292333 !important;
+  }
+  .native-app .yuku-app-profile [class*="border-purple-"],
+  .native-app .yuku-app-profile [class*="border-violet-"],
+  .native-app .yuku-app-profile [class*="border-[#E5D9F5]"] {
+    border-color: #E9E0F3 !important;
+  }
+  .native-app .yuku-app-profile [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}

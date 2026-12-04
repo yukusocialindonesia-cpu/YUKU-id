@@ -31,10 +31,19 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     void loadCategories();
   }, []);
 
+  // Label beranda tetap memakai nama baru meskipun perangkat masih menyimpan cache kategori lama.
+  // ID kategori tidak diubah agar layanan Talent dan riwayat booking tetap terhubung.
+  const getHomepageCategoryTitle = (category: ActivityCategory) => {
+    if (category.id === 'jalan-wisata') return 'Jalan & Wisata';
+    if (category.id === 'ngopi-makan') return 'Ngopi & Makan';
+    if (/^game online\\s*&\\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
+    return category.title;
+  };
+
   // Sembunyikan kategori belajar/produktivitas hanya dari beranda.
   // Data kategori di Supabase tetap utuh dan halaman pencarian tidak terpengaruh.
   const homepageCategories = categories
-    .filter((cat) => !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${cat.title} ${cat.iconName}`))
+    .filter((cat) => !/belajar|produktivitas|productivity|study|learning/i.test(`${cat.id} ${getHomepageCategoryTitle(cat)} ${cat.iconName}`))
     .slice(0, 8);
 
 
@@ -89,7 +98,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-4 w-4 stroke-[2.2] sm:h-6 sm:w-6')}
                 </span>
                 <span className="flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-auto sm:min-h-10 sm:text-xs">
-                  {cat.title}
+                  {getHomepageCategoryTitle(cat)}
                 </span>
               </button>
             ))}

@@ -346,7 +346,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#6C1DC9] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-[#7024C9] hover:bg-[#5F17B7] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Daftar Sekarang</span>
@@ -428,7 +428,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/dashboard-talent')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/dashboard-talent'
-                        ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-sm'
+                        ? 'bg-[#7024C9] text-white shadow-sm'
                         : 'bg-purple-50 text-[#53169D] hover:bg-purple-100'
                     }`}
                   >
@@ -548,7 +548,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </button>
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-gradient-to-r from-[#53169D] to-[#6C1DC9] rounded-lg shadow-xs"
+                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-[#7024C9] hover:bg-[#5F17B7] rounded-lg shadow-xs"
                 >
                   Daftar Akun Customer
                 </button>

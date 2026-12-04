@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appId: 'yuku.app',
   appName: 'YUKU',
   webDir: 'dist',
-  backgroundColor: '#F6F1FF',
+  backgroundColor: '#FAF9F6',
   android: {
     allowMixedContent: false,
   },
@@ -25,7 +25,7 @@ const config: CapacitorConfig = {
     },
     SplashScreen: {
       launchShowDuration: 0,
-      backgroundColor: '#F6F1FF',
+      backgroundColor: '#FAF9F6',
       showSpinner: false,
     },
   },

@@ -167,8 +167,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
-                <span className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-[10px] border border-white/70 bg-gradient-to-br from-[#B79AFF] via-[#7C3AED] to-[#43149B] text-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.8),0_3px_7px_rgba(76,29,149,0.28)] transition-transform duration-200 group-active:scale-95">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-1 top-[2px] h-[35%] rounded-full bg-gradient-to-b from-white/55 to-transparent" />
+                <span className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors duration-200 ${
+                  active
+                    ? 'bg-[#6C1DC9] text-white shadow-[0_3px_9px_rgba(35,10,70,0.18)]'
+                    : 'text-[#8B5CF6] group-hover:bg-[#F6F1FF] group-hover:text-[#6C1DC9]'
+                }`}>
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none ${active ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>

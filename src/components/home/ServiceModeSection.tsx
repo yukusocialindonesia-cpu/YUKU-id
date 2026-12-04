@@ -37,7 +37,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               className="yuku-home-service-mode-card group flex min-h-[58px] min-w-0 items-center gap-2 rounded-[17px] border border-[#E7DDF2] bg-white/95 px-2.5 py-1 text-left shadow-[0_4px_14px_rgba(79,22,157,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B99AE8] hover:shadow-[0_8px_20px_rgba(79,22,157,0.12)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
             >
               <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#7024C9] text-white sm:h-11 sm:w-11 sm:rounded-[15px]">
-                              <Icon className="relative h-[19px] w-[19px] sm:h-5 sm:w-5" strokeWidth={2.1} />
+                              <Icon className="relative h-[19px] w-[19px] sm:h-5 sm:w-5" strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-extrabold leading-tight text-[#3D1768] sm:text-sm">{title}</span>

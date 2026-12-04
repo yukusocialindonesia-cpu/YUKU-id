@@ -262,7 +262,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
-          <div className="relative w-full aspect-video overflow-hidden rounded-[28px]">
+          <div className="relative h-[280px] w-full overflow-hidden rounded-[28px]">
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -275,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 src={imageUrl}
                 alt=""
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
@@ -284,15 +284,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-          </div>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 px-1">
-            <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-gradient-to-r from-[#7625D6] via-[#C43BCB] to-[#F47758] px-4 text-[12px] font-extrabold text-white shadow-sm transition active:scale-[0.97]">
-              Mulai Jelajah <Search className="h-3.5 w-3.5" />
-            </button>
-            <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[#E7D7FA] bg-white px-3 text-[10px] font-semibold text-[#765C91] transition active:scale-[0.98]">
-              <BriefcaseBusiness className="h-3 w-3" />
-              Butuh jasa profesional?
-            </button>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#24103F]/80 via-[#24103F]/30 to-transparent" />
+            <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
+              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-gradient-to-r from-[#7625D6] via-[#C43BCB] to-[#F47758] px-4 text-[12px] font-extrabold text-white shadow-sm transition active:scale-[0.97]">
+                Mulai Jelajah <Search className="h-3.5 w-3.5" />
+              </button>
+              <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/70 bg-white/95 px-3 text-[10px] font-semibold text-[#765C91] transition active:scale-[0.98]">
+                <BriefcaseBusiness className="h-3 w-3" />
+                Butuh jasa profesional?
+              </button>
+            </div>
           </div>
         </div>
       </motion.section>}

@@ -39,7 +39,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                   >
                     <div className="relative mb-1.5 sm:mb-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-12 sm:w-12 sm:rounded-2xl">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
                       </span>
                       <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B5CF6] text-[9px] font-black text-white ring-2 ring-white sm:h-5 sm:w-5 sm:text-[11px]">
                         {index + 1}
@@ -65,7 +65,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                       className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-10 sm:w-10"
                       title={item.title}
                     >
-                      <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+                      <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </span>
                     {index < HOW_IT_WORKS_STEPS.length - 1 && (
                       <ArrowRight className="h-4 w-4 shrink-0 text-purple-400" aria-hidden="true" />

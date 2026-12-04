@@ -92,12 +92,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[86px] min-h-[86px] w-full flex-col items-center justify-between rounded-2xl border border-[#E5D9F2] bg-white px-1 py-2 text-center text-[#48118A] shadow-[0_3px_10px_rgba(72,17,138,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DCB]/35 hover:shadow-[0_8px_18px_rgba(72,17,138,0.12)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[86px] min-h-[86px] w-full flex-col items-center justify-between rounded-xl bg-transparent px-1 py-2 text-center text-[#48118A] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#7024C9]/[0.04] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DCB]/35 sm:h-[100px] sm:min-h-[100px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
                 </span>
-                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[9px] font-bold leading-[1.15] text-[#48118A] sm:h-10 sm:text-xs">
+                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[10px] font-semibold leading-[1.2] text-[#48118A] sm:h-10 sm:text-xs">
                   {getHomepageCategoryTitle(cat)}
                 </span>
               </button>

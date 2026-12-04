@@ -261,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate bg-transparent">
+        <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
           <div className="relative w-full overflow-hidden rounded-t-[28px]" style={{ height: 200, minHeight: 200, maxHeight: 200 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';

@@ -109,7 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Gambar slide (crossfade): banner rasio tetap di HP, lapisan penuh di layar lebar.
           Rasio 12:5 sama dengan gambar desktop 1920x800, jadi foto tampil utuh di HP. */}
       {/* HP: banner foto di atas (tanpa teks menimpa wajah). md ke atas: lapisan penuh seperti semula. */}
-      <div className="relative mx-3 mt-2 h-[clamp(92px,25vw,142px)] sm:mx-6 sm:h-[clamp(150px,24vw,210px)] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(108,29,201,0.12)] ring-1 ring-[#6C1DC9]/15 md:absolute md:inset-0 md:m-0 md:h-auto md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:ring-0">
+      <div className="relative mx-3 mt-2 h-[200px] sm:mx-6 sm:h-[200px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(108,29,201,0.12)] ring-1 ring-[#6C1DC9]/15 md:absolute md:inset-0 md:m-0 md:h-auto md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:ring-0">
         {total > 0 ? (
           slides.map((slide, index) => {
             const isCurrent = index === active;
@@ -138,7 +138,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : `h-full w-full object-cover object-center md:hidden`}
+                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : `h-full w-full object-contain object-center md:hidden`}
                   />
                   <img
                     src={slide.image_url}

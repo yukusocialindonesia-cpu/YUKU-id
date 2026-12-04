@@ -82,6 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
+  const [mobileHeroNaturalSize, setMobileHeroNaturalSize] = useState<{ id: string; ratio: number } | null>(null);
   const mobileHeroTouchStartX = useRef<number | null>(null);
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
@@ -251,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       )}
       {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate min-h-[260px] overflow-hidden rounded-[26px] bg-transparent sm:min-h-[300px] sm:rounded-[30px]">
+        <div className="yuku-home-mobile-hero relative isolate overflow-hidden rounded-[26px] bg-transparent" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? `${mobileHeroNaturalSize.ratio}` : undefined, minHeight: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? 0 : 220 }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -267,6 +268,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 loading={isActive ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={isActive ? 'high' : 'auto'}
+                onLoad={(event) => { const image = event.currentTarget; if (isActive && image.naturalWidth > 0 && image.naturalHeight > 0) setMobileHeroNaturalSize({ id: slide.id, ratio: image.naturalWidth / image.naturalHeight }); }}
                 onError={() => setMobileHeroBrokenIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
               />
             );

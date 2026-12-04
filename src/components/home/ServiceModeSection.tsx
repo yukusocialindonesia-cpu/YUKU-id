@@ -31,7 +31,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-          {modes.map(({ id, title, Icon }) => (
+          {modes.map(({ id, title, description, Icon }) => (
             <button
               key={id}
               type="button"
@@ -43,7 +43,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-extrabold leading-tight text-[#3D1768] sm:text-sm">{title}</span>
-                <span className="mt-1 block text-[9px] leading-snug text-[#765C91] sm:text-xs">{modes.find((mode) => mode.id === id)?.description}</span>
+                <span className="mt-1 block text-[9px] leading-snug text-[#765C91] sm:text-xs">{description}</span>
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8A48C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </button>

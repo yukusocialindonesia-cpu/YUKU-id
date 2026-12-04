@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
-      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
+      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 

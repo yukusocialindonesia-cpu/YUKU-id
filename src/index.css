@@ -1497,32 +1497,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     padding-bottom: 2px !important;
   }
 
-  /* Match Android Beranda: do not darken the uploaded mobile hero image on web. */
-  html:not(.native-app) .yuku-home-mobile-hero-overlay {
-    background: transparent !important;
-    background-image: none !important;
-    opacity: 1 !important;
-  }
-  /* Clean mobile web hero: remove glass treatment while preserving contrast. */
-  html:not(.native-app) .yuku-home-mobile-hero-eyebrow {
-    background: transparent !important;
-    border-color: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    padding-left: 0 !important;
-  }
-  html:not(.native-app) .yuku-home-mobile-hero-service-link {
-    background: #ffffff !important;
-    color: #53169D !important;
-    border: 0 !important;
-    box-shadow: 0 5px 16px rgba(24, 8, 48, 0.16) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  html:not(.native-app) .yuku-home-mobile-hero-service-link span:last-child {
-    color: #53169D !important;
-  }
-
   /* Match Android's clean banner edges on mobile web only:
      no border/ring and almost no floating-card shadow. */
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
@@ -1618,11 +1592,5 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* Transparent PNG hero artwork: preserve the left-side scrim on web and native mobile. */
-.yuku-home-mobile-hero-popout .yuku-home-mobile-hero-overlay {
-  background: linear-gradient(90deg, rgba(50, 19, 79, .84) 0%, rgba(50, 19, 79, .62) 48%, rgba(50, 19, 79, .18) 70%, transparent 84%) !important;
-  background-image: linear-gradient(90deg, rgba(50, 19, 79, .84) 0%, rgba(50, 19, 79, .62) 48%, rgba(50, 19, 79, .18) 70%, transparent 84%) !important;
-  opacity: 1 !important;
-}
 
 .yuku-home-mobile-hero-popout { isolation: isolate; }

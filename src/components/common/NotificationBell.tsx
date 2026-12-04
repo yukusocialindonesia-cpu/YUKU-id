@@ -363,7 +363,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                       : 'bg-[#F6F1FF] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#EEE5FF]/70'
                   }`}
                 >
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCC9F5] bg-white shadow-[0_6px_16px_rgba(76,29,149,0.09)] sm:h-10 sm:w-10 sm:rounded-2xl">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-10 sm:w-10 sm:rounded-2xl">
                     {renderIcon(item.type)}
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">

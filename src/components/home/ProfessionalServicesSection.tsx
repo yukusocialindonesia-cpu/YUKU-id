@@ -105,7 +105,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
         ) : categories.length === 0 ? (
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#661EC8]/15 bg-[#F4EDFF] p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
             <span className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#661EC8] text-white shadow-md shadow-[#661EC8]/20"><BriefcaseBusiness className="h-5 w-5" /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#7024C9] text-white"><BriefcaseBusiness className="h-5 w-5" /></span>
               <span className="min-w-0"><span className="block text-sm font-extrabold text-[#3B1768]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Lihat kategori layanan yang sedang disiapkan di YUKU.</span></span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 text-[#661EC8] transition-transform group-hover:translate-x-1" />
@@ -123,7 +123,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                   onClick={() => setExpandedId(expanded ? null : category.id)}
                   className="flex min-h-[116px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-colors hover:bg-[#FCFAFF] active:bg-[#F8F3FF] sm:min-h-[136px] sm:gap-3.5 sm:p-4"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#7C35D5] to-[#53169D] text-white shadow-[0_5px_12px_rgba(102,30,200,.20)] ring-1 ring-[#6C1DC9]/10 sm:h-11 sm:w-11 sm:rounded-[15px]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#7024C9] text-white sm:h-11 sm:w-11 sm:rounded-[15px]">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">

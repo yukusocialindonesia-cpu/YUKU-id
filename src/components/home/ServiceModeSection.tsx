@@ -10,33 +10,26 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
     {
       id: 'offline' as const,
       title: 'Offline (IRL)',
-      description: 'Bertemu langsung',
       Icon: MapPin,
     },
     {
       id: 'online' as const,
       title: 'Online',
-      description: 'Temani secara virtual',
       Icon: Video,
     },
   ];
 
   return (
-    <section className="yuku-home-service-mode relative w-full bg-transparent pt-2 pb-3 sm:py-6">
+    <section className="yuku-home-service-mode relative w-full bg-transparent pt-1 pb-4 sm:py-6">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-2.5 flex items-end justify-between gap-3 sm:mb-4">
-          <div className="min-w-0">
-            <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8B6AAE] sm:text-[11px]">
-              PILIH CARA MENEMANI
-            </span>
-            <h2 className="text-[18px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">
-              Offline atau Online?
-            </h2>
-          </div>
+        <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+          <h2 className="text-[20px] font-extrabold tracking-[-0.045em] text-[#28133D] sm:text-2xl">
+            Offline atau Online?
+          </h2>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-          {modes.map(({ id, title, description, Icon }) => (
+          {modes.map(({ id, title, Icon }) => (
             <button
               key={id}
               type="button"
@@ -49,7 +42,6 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-extrabold leading-tight text-[#3D1768] sm:text-sm">{title}</span>
-                <span className="mt-1 block text-[9px] leading-tight text-[#81758E] sm:text-[11px]">{description}</span>
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8A48C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </button>

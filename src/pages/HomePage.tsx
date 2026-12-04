@@ -68,9 +68,18 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
+  // Track viewport changes so only the hero variant for the current device is mounted.
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobileViewport(media.matches);
+    updateViewport();
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, []);
   // Keep mobile and native-app page transitions immediate; reveal motion is desktop-only.
-  const isMobileViewport = typeof window !== 'undefined'
-    && window.matchMedia('(max-width: 767px)').matches;
   const reveal = (delay = 0) => reduceMotion || isMobileViewport ? {} : {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
@@ -130,12 +139,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   }, [mobileHeroActive, mobileHeroTotal]);
 
   useEffect(() => {
-    if (mobileHeroTotal <= 1 || reduceMotion) return;
+    if (!isMobileViewport || heroMode !== 'homepage' || mobileHeroTotal <= 1 || reduceMotion) return;
     const timer = window.setInterval(() => {
       setMobileHeroActive((current) => (current + 1) % mobileHeroTotal);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [mobileHeroTotal, reduceMotion]);
+  }, [mobileHeroTotal, reduceMotion, isMobileViewport, heroMode]);
 
   useEffect(() => {
     let isMounted = true;
@@ -251,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
+      {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate bg-transparent">
           <div className="relative w-full overflow-hidden rounded-t-[28px]" style={{ height: 200, minHeight: 200, maxHeight: 200 }}>
           {heroSlides.map((slide, index) => {
@@ -288,16 +297,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </motion.section>}
 
-      <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
-        <HeroSection
-          onExploreClick={() => onNavigate('/talent')}
-          onSearch={handleSearch}
-          onRegisterCustomerClick={() => onNavigate('/register')}
-          onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
-          slides={heroSlides}
-          slidesLoaded={heroSlidesLoaded}
-        />
-      </motion.div>
+      {(!isMobileViewport || heroMode === 'slide') && (
+        <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
+          <HeroSection
+            onExploreClick={() => onNavigate('/talent')}
+            onSearch={handleSearch}
+            onRegisterCustomerClick={() => onNavigate('/register')}
+            onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
+            slides={heroSlides}
+            slidesLoaded={heroSlidesLoaded}
+          />
+        </motion.div>
+      )}
 
       <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories">
         <ActivityCategories onSelectCategory={handleSelectCategory} />

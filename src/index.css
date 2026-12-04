@@ -1594,3 +1594,53 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
 
 .yuku-home-mobile-hero-popout { isolation: isolate; }
+
+
+/* HOMEPAGE VERTICAL RHYTHM — compact the full phone feed without shrinking
+   the logo, banner, activity cards, or touch targets. Keep desktop untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home,
+  html:not(.native-app) .yuku-app-home {
+    gap: 0 !important;
+  }
+
+  /* Keep the brand row tidy; OS/browser safe-area clearance stays with the shell. */
+  .native-app .yuku-native-home-brand,
+  html:not(.native-app) .yuku-web-home-brand {
+    min-height: 48px !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Reduce the hand-off from logo to hero and the whitespace below the banner. */
+  .native-app .yuku-app-home > section:first-of-type,
+  html:not(.native-app) .yuku-app-home > section:first-of-type {
+    padding-top: 4px !important;
+    padding-bottom: 2px !important;
+  }
+  .native-app .yuku-home-mobile-hero > div:last-child,
+  html:not(.native-app) .yuku-home-mobile-hero > div:last-child {
+    padding-top: 8px !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* Consistent compact spacing between the major homepage sections. */
+  .native-app .yuku-app-home .yuku-home-section > section,
+  html:not(.native-app) .yuku-app-home .yuku-home-section > section {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-mode > section,
+  html:not(.native-app) .yuku-app-home .yuku-home-mode > section {
+    padding-top: 4px !important;
+    padding-bottom: 8px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories > section,
+  html:not(.native-app) .yuku-app-home .yuku-home-categories > section {
+    padding-top: 6px !important;
+    padding-bottom: 8px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-section > section > div > div:first-child,
+  html:not(.native-app) .yuku-app-home .yuku-home-section > section > div > div:first-child {
+    margin-bottom: 8px !important;
+  }
+}

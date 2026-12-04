@@ -56,7 +56,7 @@ export const ValuePropsSection: React.FC = () => {
               key={item.title}
               className="p-6 max-sm:p-4 rounded-2xl bg-white border border-slate-200/80 shadow-[0_3px_12px_rgba(61,17,116,0.04)] hover:-translate-y-1 hover:border-[#7024C9]/25 hover:shadow-[0_10px_24px_rgba(61,17,116,0.09)] active:scale-[0.99] transition-all duration-200 flex flex-col justify-start"
             >
-              <div className="w-12 h-12 max-sm:w-10 max-sm:h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-4 max-sm:mb-3 shrink-0">
+              <div className="w-12 h-12 max-sm:w-10 max-sm:h-10 rounded-lg bg-[#7024C9] text-white flex items-center justify-center mb-4 max-sm:mb-3 shrink-0">
                 {item.icon}
               </div>
               <h3 className="text-base font-bold text-slate-900 mb-2 max-sm:mb-1.5">

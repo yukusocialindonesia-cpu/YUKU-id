@@ -44,7 +44,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center sm:mb-5">
           <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
-            Teman Aktivitas Pilihan
+            Pilih Aktivitas
           </h2>
         </div>
 

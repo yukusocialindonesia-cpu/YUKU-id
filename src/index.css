@@ -2261,3 +2261,54 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-top: 12px !important;
   }
 }
+
+/* Beranda: finish the lower sections with the same quiet white-purple language. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-promo {
+    padding-top: 10px !important;
+    padding-bottom: 12px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-promo > div > div:not([class*="absolute"]) {
+    border-color: #E9E0F3 !important;
+  }
+  .native-app .yuku-app-home .yuku-home-promo [class*="bg-gradient-to-r"][class*="from-[#F6F1FF]"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E9E0F3 !important;
+    box-shadow: 0 5px 16px rgba(73,31,119,.05) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-professional-services {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-professional-services article {
+    border-color: #E9E0F3 !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 13px rgba(73,31,119,.05) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-professional-services article [class*="border-t"] {
+    border-color: #EEE6F5 !important;
+    background: #F9F6FC !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured {
+    padding-top: 12px !important;
+    padding-bottom: 14px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    border-radius: 18px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div > article {
+    overflow: hidden !important;
+    border: 1px solid #E9E0F3 !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 5px 16px rgba(73,31,119,.07) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured .snap-x {
+    scroll-padding-inline: 12px !important;
+    scrollbar-width: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div:first-child {
+    margin-left: 1px !important;
+  }
+}

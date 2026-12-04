@@ -275,7 +275,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             <ImagePlus className="w-4 h-4 text-purple-700" /> Upload Banner Beranda
           </h3>
           <p className="text-xs text-slate-500">
-            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. PNG dengan area transparan otomatis memakai efek 3D Pop-Out; JPG, WebP, dan PNG tanpa transparansi tetap menjadi banner normal. Unggah gambar desktop dan/atau mobile. Minimal pilih satu gambar; jika hanya mengunggah mobile, gambar itu juga dipakai sebagai cadangan desktop. Ukuran rekomendasi: desktop 1920×800 px (rasio 12:5), mobile 1200×1000 px (rasio 6:5). Gambar akan dipotong mengikuti area banner; letakkan teks, logo, dan wajah di area tengah gambar mobile. Untuk desktop, letakkan objek utama di sisi kanan karena sisi kiri tertutup teks dan kolom pencarian.
+            Khusus untuk halaman Beranda. Banner Beranda memakai pengaturan dan penyimpanan terpisah dari Banner Jelajah. PNG transparan otomatis memakai efek 3D Pop-Out; JPG, WebP, dan PNG tanpa transparansi ditampilkan sebagai gambar normal. Unggah gambar desktop dan/atau mobile dengan rasio bebas; tampilan mobile akan membaca dimensi asli file dan menyesuaikan tinggi area secara otomatis tanpa memaksa gambar menjadi kotak atau memotongnya. Minimal pilih satu gambar; jika hanya mengunggah mobile, gambar itu juga dipakai sebagai cadangan desktop. Rasio 12:5 desktop dan 6:5 mobile hanya rekomendasi, bukan kewajiban.
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             />
           </label>
           <label className="block text-xs font-bold text-slate-700 space-y-1">
-            Gambar Beranda mobile (opsional) — 1200×1000 px (rasio 6:5). PNG transparan = 3D Pop-Out
+            Gambar Beranda mobile (opsional) — rasio bebas, otomatis mengikuti ukuran file. PNG transparan = 3D Pop-Out
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -311,7 +311,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
             {mobilePreview && (
               <div className="min-w-0 space-y-1">
                 <p className="text-[11px] font-semibold text-slate-600">Pratinjau mobile · 6:5</p>
-                <img src={mobilePreview} alt="Pratinjau banner mobile" className="w-full aspect-[6/5] rounded-lg border border-slate-200 object-cover bg-slate-100" />
+                <img src={mobilePreview} alt="Pratinjau banner mobile" className="w-full max-h-64 rounded-lg border border-slate-200 object-contain bg-slate-100" />
               </div>
             )}
           </div>

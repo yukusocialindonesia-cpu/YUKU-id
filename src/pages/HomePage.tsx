@@ -92,6 +92,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [mobileHeroActive, setMobileHeroActive] = useState(0);
   const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
   const [mobileHeroNaturalSize, setMobileHeroNaturalSize] = useState<{ id: string; ratio: number } | null>(null);
+  const mobileHeroHasVisibleImage = Boolean(mobileHeroSlide && (mobileHeroSlide.mobile_image_url || mobileHeroSlide.image_url) && !mobileHeroBrokenIds.includes(mobileHeroSlide.id));
   const mobileHeroTotal = heroSlides.length;
   const mobileHeroSlide = heroSlides[mobileHeroActive];
   const mobileHeroImageUrl = mobileHeroSlide?.mobile_image_url || mobileHeroSlide?.image_url || '';
@@ -260,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       )}
       {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#EDE1FA]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? String(mobileHeroNaturalSize.ratio) : "1.32" }}>
+          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#EDE1FA]" style={{ aspectRatio: mobileHeroNaturalSize?.id === mobileHeroSlide?.id ? String(mobileHeroNaturalSize.ratio) : "1.32", background: mobileHeroHasVisibleImage ? "#EDE1FA" : "linear-gradient(135deg, #3B1768 0%, #661EC8 58%, #8B5CF6 100%)" }}>
           {heroSlides.map((slide, index) => {
             const imageUrl = slide.mobile_image_url || slide.image_url || '';
             const isActive = index === mobileHeroActive;
@@ -282,7 +283,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               />
             );
           })}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#24103F]/80 via-[#24103F]/30 to-transparent" />
+            {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#24103F]/80 via-[#24103F]/30 to-transparent" />}
             <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
               <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-gradient-to-r from-[#7625D6] via-[#C43BCB] to-[#F47758] px-4 text-[12px] font-extrabold text-white shadow-sm transition active:scale-[0.97]">
                 Mulai Jelajah <Search className="h-3.5 w-3.5" />

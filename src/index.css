@@ -2339,7 +2339,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 5px 16px rgba(73,31,119,.07) !important;
-    ring: 0 !important;
   }
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
     border-radius: 18px !important;
@@ -2359,9 +2358,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     min-height: 108px !important;
     padding: 12px !important;
-  }
-  .native-app .yuku-app-home .yuku-home-featured > div > div > h2 {
-    color: #292333 !important;
   }
   .native-app .yuku-app-home .yuku-home-promo [class*="promotion-poster"],
   .native-app .yuku-app-home .yuku-home-promo > div > div.relative {

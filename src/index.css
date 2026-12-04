@@ -2023,3 +2023,58 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
+
+
+/* YUKU Community — shared white-purple premium identity, native mobile only. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-community {
+    background-color: #FFFFFF !important;
+    background-image:
+      radial-gradient(ellipse at 4% 3%, rgba(112, 36, 201, .075), transparent 34%),
+      radial-gradient(ellipse at 98% 48%, rgba(177, 132, 220, .07), transparent 31%) !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-app-community [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-app-community [class*="bg-white/95"],
+  .native-app .yuku-app-community [class*="bg-white/85"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  .native-app .yuku-app-community [class*="bg-[#F6F1FF]"],
+  .native-app .yuku-app-community [class*="bg-[#F4F0F7]"] {
+    background: #F8F3FC !important;
+  }
+
+  .native-app .yuku-app-community [class*="border-[#E5DCEB]"],
+  .native-app .yuku-app-community [class*="border-[#E7E1EA]"],
+  .native-app .yuku-app-community [class*="border-slate-100"] {
+    border-color: #E9DDF3 !important;
+  }
+
+  .native-app .yuku-app-community [class*="bg-gradient-to-br"][class*="from-amber-50"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  .native-app .yuku-app-community textarea,
+  .native-app .yuku-app-community input,
+  .native-app .yuku-app-community select {
+    background-color: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  .native-app .yuku-app-community h1,
+  .native-app .yuku-app-community h2,
+  .native-app .yuku-app-community h3 {
+    color: #292333 !important;
+  }
+}

@@ -260,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-2 lg:hidden">
+      {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
           <div className="relative w-full overflow-hidden rounded-[28px]" style={{ height: 200, minHeight: 200, maxHeight: 200 }}>
           {heroSlides.map((slide, index) => {
@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
 
-      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-4">
+      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} />
       </motion.div>
 

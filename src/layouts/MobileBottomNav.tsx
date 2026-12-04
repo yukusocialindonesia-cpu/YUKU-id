@@ -168,14 +168,17 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                     : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
                 }`}
               >
-                <span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-all duration-200 ease-out group-active:scale-90 ${
+                <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
                   selected
-                    ? 'scale-110 shadow-[0_5px_14px_rgba(112,36,201,0.28)] ring-2 ring-[#DCC7FF]'
-                    : 'scale-100 group-hover:scale-105'
+                    ? 'translate-y-[-2px] scale-[1.08] bg-[#5F17B7] shadow-[0_6px_16px_rgba(95,23,183,0.32)] ring-2 ring-[#DCC7FF]'
+                    : 'scale-100 bg-[#7024C9] group-hover:scale-105 group-hover:bg-[#6420B5]'
                 }`}>
                   {item.icon}
                 </span>
-                <span className={`max-w-full truncate leading-none transition-all duration-200 ${selected ? "font-extrabold text-[#53169D]" : ""}`}>{item.label}</span>
+                <span className={`max-w-full truncate leading-none transition-all duration-200 motion-reduce:transition-none ${selected ? "font-extrabold tracking-[0.01em] text-[#53169D]" : ""}`}>{item.label}</span>
+                <span aria-hidden="true" className={`h-[3px] rounded-full transition-all duration-200 motion-reduce:transition-none ${
+                  selected ? 'mt-0.5 w-4 bg-[#7024C9]' : 'mt-0.5 w-0 bg-transparent'
+                }`} />
               </button>
             </li>
           );

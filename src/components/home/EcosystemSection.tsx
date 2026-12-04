@@ -18,7 +18,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onKomunitasC
       <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
         <article className="group flex min-h-[132px] flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3 sm:min-h-[158px] sm:rounded-2xl sm:p-5">
           <div className="flex items-start justify-between gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><UsersRound className="h-5 w-5" /></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#7024C9] text-white"><UsersRound className="h-5 w-5" /></span>
             <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-200">Sudah tersedia</span>
           </div>
           <div className="mt-3 flex items-end justify-between gap-3 sm:mt-4">
@@ -32,7 +32,7 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({ onKomunitasC
 
         <article className="flex min-h-[132px] flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3 sm:min-h-[158px] sm:rounded-2xl sm:p-5">
           <div className="flex items-start justify-between gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><Store className="h-5 w-5" /></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#7024C9] text-white"><Store className="h-5 w-5" /></span>
             <span className="rounded-full border border-amber-200/20 bg-amber-200/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-amber-100">Partner ecosystem</span>
           </div>
           <div className="mt-3 sm:mt-4">

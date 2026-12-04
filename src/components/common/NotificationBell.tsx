@@ -282,7 +282,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
-        <Bell aria-hidden="true" className="h-6 w-6 stroke-[2.1]" />
+        <Bell aria-hidden="true" className="h-6 w-6" />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs tabular-nums">
             {unreadCount > 9 ? '9+' : unreadCount}
@@ -345,7 +345,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
               </div>
             ) : notifications.length === 0 ? (
               <div className="space-y-2 px-5 py-12 text-center">
-                <Bell className="w-7 h-7 text-slate-300 mx-auto" />
+                <Bell className="w-7 h-7 text-slate-300 mx-auto" strokeWidth={2} />
                 <p className="text-xs font-bold text-slate-700">Belum ada notifikasi baru</p>
                 <p className="text-[11px] text-slate-400">
                   Pembaruan booking, pengajuan jasa profesional, verifikasi e-KTP, dan pencairan dana akan muncul di sini.

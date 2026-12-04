@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { BriefcaseBusiness, Search, RefreshCw } from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
-import { ProfessionalServicesSection } from '../components/home/ProfessionalServicesSection';
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
@@ -287,10 +286,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-gradient-to-r from-[#7625D6] via-[#C43BCB] to-[#F47758] px-4 text-[12px] font-extrabold text-white shadow-sm transition active:scale-[0.97]">
                 Mulai Jelajah <Search className="h-3.5 w-3.5" />
               </button>
-              <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/70 bg-transparent px-3 text-[10px] font-semibold text-white transition active:scale-[0.98]">
-                <BriefcaseBusiness className="h-3 w-3" />
-                Butuh jasa profesional?
-              </button>
             </div>
           </div>
         </div>
@@ -323,8 +318,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           onViewAllClick={() => onNavigate('/talent')}
         />
       </motion.div>
-
-      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
       <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel

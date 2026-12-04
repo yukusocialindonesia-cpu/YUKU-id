@@ -1636,3 +1636,50 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     margin-bottom: 6px !important;
   }
 }
+
+
+/* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
+@media (max-width: 767px) {
+  .native-app .yuku-home-feed {
+    background: #FBF8FF !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-app-bottom-nav {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 -3px 14px rgba(79, 22, 157, .07) !important;
+  }
+}
+
+
+/* Beranda native: remove the decorative glass/wave canvas entirely.
+   Use one opaque lavender surface so sections feel like one page. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-app-home),
+  .native-app body:has(.yuku-app-home) #root,
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-home-feed {
+    background-color: #F8F4FC !important;
+    background-image: none !important;
+    background: #F8F4FC !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background-color: #F0E7F9 !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-categories, .yuku-home-featured, .yuku-home-service-mode) {
+    background: transparent !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

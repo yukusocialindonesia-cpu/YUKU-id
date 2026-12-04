@@ -586,13 +586,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-pressed={selectedActivity === 'all'}
               className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#7024C9] text-white shadow-sm shadow-purple-200' : 'border border-purple-100 bg-white text-slate-700 shadow-sm hover:bg-purple-50'}`}
             >
-              <img
-                src={iconUrl}
-                alt="YUKU"
-                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
-                
-                loading="eager"
-              />
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7024C9]">
+                <img
+                  src={iconUrl}
+                  alt="YUKU"
+                  className="h-3.5 w-3.5 shrink-0 object-contain"
+                  loading="eager"
+                />
+              </span>
               <span className="text-center text-[10px] font-extrabold leading-none tracking-wide sm:text-[11px]">YUKU</span>
             </button>
             {categories.map((cat) => (

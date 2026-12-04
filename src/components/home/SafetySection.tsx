@@ -23,9 +23,9 @@ export const SafetySection: React.FC = () => {
         {/* 3 Pillar Cards */}
         <div className="mb-3 -mx-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mb-12 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {/* Card 1: Anti-Dating & Anti-Sexual Services */}
-          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3.5 sm:w-[60vw] md:w-auto md:rounded-[22px] md:p-6">
+          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3.5 shadow-[0_3px_12px_rgba(61,17,116,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/25 hover:shadow-[0_8px_20px_rgba(61,17,116,0.09)] active:scale-[0.99] sm:w-[60vw] md:w-auto md:rounded-[22px] md:p-6">
             <div>
-              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0E5FF] text-[#6C1DC9] md:mb-4 md:h-12 md:w-12">
+              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-transform duration-200 hover:scale-105 md:mb-4 md:h-12 md:w-12">
                 <Ban className="w-5 h-5 md:w-6 md:h-6" />
               </div>
               <h3 className="mb-1.5 text-[13px] font-extrabold leading-snug text-[#28133D] md:mb-2 md:text-lg">
@@ -42,9 +42,9 @@ export const SafetySection: React.FC = () => {
           </div>
 
           {/* Card 2: 18+ & ID Verification */}
-          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3.5 sm:w-[60vw] md:w-auto md:rounded-[22px] md:p-6">
+          <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-between rounded-[18px] border border-[#6C1DC9]/10 bg-white p-3.5 shadow-[0_3px_12px_rgba(61,17,116,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/25 hover:shadow-[0_8px_20px_rgba(61,17,116,0.09)] active:scale-[0.99] sm:w-[60vw] md:w-auto md:rounded-[22px] md:p-6">
             <div>
-              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0E5FF] text-[#6C1DC9] md:mb-4 md:h-12 md:w-12">
+              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-transform duration-200 hover:scale-105 md:mb-4 md:h-12 md:w-12">
                 <FileCheck className="w-5 h-5 md:w-6 md:h-6" />
               </div>
               <h3 className="mb-1.5 text-[13px] font-extrabold leading-snug text-[#28133D] md:mb-2 md:text-lg">
@@ -61,12 +61,12 @@ export const SafetySection: React.FC = () => {
           </div>
 
           {/* Card 3: Public Spaces Only */}
-          <div className="snap-start shrink-0 w-[82vw] sm:w-[60vw] md:w-auto p-3 md:p-6 rounded-[18px] bg-white border border-[#6C1DC9]/10 flex flex-col justify-between">
+          <div className="snap-start shrink-0 w-[82vw] sm:w-[60vw] md:w-auto p-3 md:p-6 rounded-[18px] bg-white border border-[#6C1DC9]/10 shadow-[0_3px_12px_rgba(61,17,116,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6C1DC9]/25 hover:shadow-[0_8px_20px_rgba(61,17,116,0.09)] active:scale-[0.99] flex flex-col justify-between">
             <div>
-              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0E5FF] text-[#6C1DC9] md:mb-4 md:h-12 md:w-12">
+              <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white transition-transform duration-200 hover:scale-105 md:mb-4 md:h-12 md:w-12">
                 <ShieldCheck className="w-5 h-5 md:w-6 md:h-6" />
               </div>
-              <h3 className="text-base md:text-lg font-bold text-white mb-1.5 md:mb-2">
+              <h3 className="text-[13px] md:text-lg font-extrabold text-[#28133D] mb-1.5 md:mb-2">
                 Zona Publik & Pusat Bantuan
               </h3>
               <p className="text-xs md:text-xs text-slate-600 leading-relaxed mb-2 md:mb-4">

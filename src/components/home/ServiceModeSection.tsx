@@ -36,8 +36,8 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               onClick={() => onSelectMode(id)}
               className="yuku-home-service-mode-card group flex min-h-[58px] min-w-0 items-center gap-2 rounded-[17px] border border-[#E7DDF2] bg-white/95 px-2.5 py-1 text-left shadow-[0_4px_14px_rgba(79,22,157,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B99AE8] hover:shadow-[0_8px_20px_rgba(79,22,157,0.12)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
             >
-              <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#7626D0] via-[#7626D0] to-[#C34BCB] text-white shadow-[0_4px_11px_rgba(111,34,190,0.28)] ring-1 ring-white/70 sm:h-11 sm:w-11 sm:rounded-[15px]">
-                <span className="absolute inset-[1px] rounded-[12px] bg-gradient-to-br from-white/20 to-transparent sm:rounded-[14px]" />
+              <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[13px] border border-white/70 bg-gradient-to-br from-[#B79AFF] via-[#7626D0] to-[#43149B] text-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65),0_4px_11px_rgba(76,29,149,0.28)] ring-1 ring-white/70 sm:h-11 sm:w-11 sm:rounded-[15px]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-1 top-[2px] h-[35%] rounded-full bg-gradient-to-b from-white/55 to-transparent" />
                 <Icon className="relative h-[19px] w-[19px] drop-shadow-sm sm:h-5 sm:w-5" strokeWidth={2.1} />
               </span>
               <span className="min-w-0 flex-1">

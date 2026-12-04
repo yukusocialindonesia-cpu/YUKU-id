@@ -39,7 +39,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="flex flex-col justify-between rounded-3xl border border-white/80 bg-white/75 p-6 shadow-[0_18px_45px_-28px_rgba(76,29,149,0.4)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_-28px_rgba(76,29,149,0.45)]">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#EEE5FF] text-[#6C1DC9] flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
                 <Mail className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Email Resmi</h3>

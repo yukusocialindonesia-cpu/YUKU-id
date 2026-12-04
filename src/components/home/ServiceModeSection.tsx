@@ -36,7 +36,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               key={id}
               type="button"
               onClick={() => onSelectMode(id)}
-              className="yuku-home-service-mode-card group flex min-h-[80px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#EEEAE4] bg-white px-3 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9AFE6] hover:bg-[#EDE0F8] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
+              className="yuku-home-service-mode-card group flex min-h-[84px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#EEEAE4] bg-white px-3 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9AFE6] hover:bg-[#EDE0F8] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
             >
               <span className="yuku-home-service-mode-icon relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[#7024C9] text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none sm:h-12 sm:w-12 sm:rounded-[16px]">
                               <Icon className="relative h-[19px] w-[19px] transition-transform duration-200 group-hover:rotate-[-4deg] sm:h-5 sm:w-5 motion-reduce:transition-none" strokeWidth={2} />

@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type YukuIconName =
-  | 'home' | 'explore' | 'activity' | 'messages' | 'profile'
+  | 'home' | 'explore' | 'activity' | 'messages' | 'menu' | 'profile'
   | 'friends' | 'music' | 'camera' | 'game' | 'sports'
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
   | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional';
@@ -16,6 +16,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }
     explore: <><path d="M12 1.7a10.3 10.3 0 1 0 0 20.6 10.3 10.3 0 0 0 0-20.6Zm4.8 5.5-2.6 6.1-6.9 3.5 2.7-6.2 6.8-3.4Z"/><circle cx="12" cy="12" r="1.35" fill="#fff"/></>,
     activity: <><path d="M6 2.2a1.6 1.6 0 0 1 3.2 0v1h5.6v-1a1.6 1.6 0 0 1 3.2 0v1h1.2A2.8 2.8 0 0 1 22 6v13.2a2.8 2.8 0 0 1-2.8 2.8H4.8A2.8 2.8 0 0 1 2 19.2V6a2.8 2.8 0 0 1 2.8-2.8H6v-1Zm-1 7v9.8c0 .5.4.9.9.9h12.2c.5 0 .9-.4.9-.9V9.2H5Z"/><path d="m12 10 1.2 2.3 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.3 1.2.4-2.6-1.9-1.8 2.6-.4L12 10Z"/></>,
     messages: <><path d="M3 4.5A3.5 3.5 0 0 1 6.5 1h11A3.5 3.5 0 0 1 21 4.5v9a3.5 3.5 0 0 1-3.5 3.5h-7l-5.2 4.1c-.9.7-2.3.1-2.3-1V4.5Z"/><circle cx="8" cy="9" r="1.25" fill="#fff"/><circle cx="12" cy="9" r="1.25" fill="#fff"/><circle cx="16" cy="9" r="1.25" fill="#fff"/></>,
+    menu: <><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></>,
     profile: <><circle cx="12" cy="7.2" r="4.3"/><path d="M3 20.3c.5-4 4.2-6.4 9-6.4s8.5 2.4 9 6.4c.1.9-.6 1.7-1.5 1.7h-15c-.9 0-1.6-.8-1.5-1.7Z"/></>,
     friends: <><circle cx="12" cy="7" r="3.5"/><circle cx="4.5" cy="9" r="2.4"/><circle cx="19.5" cy="9" r="2.4"/><path d="M5 20c.3-3.8 2.8-6 7-6s6.7 2.2 7 6c.1.8-.5 1.4-1.3 1.4H6.3C5.5 21.4 4.9 20.8 5 20ZM.7 19c.2-2.6 1.5-4.1 3.9-4.5.7-.1 1.4 0 2 .3-1.2 1.1-2 2.6-2.2 4.4H1.8c-.7 0-1.2-.1-1.1-.2Zm22.6 0c.1.1-.4.2-1.1.2h-2.6c-.2-1.8-1-3.3-2.2-4.4.6-.3 1.3-.4 2-.3 2.4.4 3.7 1.9 3.9 4.5Z"/></>,
     music: <><path d="M14.5 2.2v12.1a3.8 3.8 0 1 1-2.8-3.7V6l9-2.1v9.1a3.8 3.8 0 1 1-2.8-3.7V1.5l-3.4.7Z"/></>,

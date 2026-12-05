@@ -51,3 +51,28 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
   };
   return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}>{!plain && <rect x="1" y="1" width="22" height="22" rx="7" fill={plain ? "#FFFFFF" : "#6C1CC9"} />}{glyphs[name]}</svg>;
 };
+
+
+export type YukuCategoryIconName =
+  | 'learning' | 'shopping' | 'gaming' | 'travel' | 'creative'
+  | 'event' | 'food' | 'sports' | 'conversation';
+
+/** Dedicated category pictograms: one solid, rounded visual family for all nine activities. */
+export const YukuCategoryIcon: React.FC<{
+  name: YukuCategoryIconName;
+  className?: string;
+  title?: string;
+}> = ({ name, className = 'h-6 w-6', title }) => {
+  const glyphs: Record<YukuCategoryIconName, React.ReactNode> = {
+    learning: <><path d="M12 5.2C9.2 3.4 5.7 3.2 2.5 4.4v13.2c3.3-1.1 6.7-.9 9.5 1.1 2.8-2 6.2-2.2 9.5-1.1V4.4C18.3 3.2 14.8 3.4 12 5.2Z"/><path d="M12 5.2v13.5M5.2 8.1c1.6-.4 3-.2 4.3.4M14.5 8.5c1.3-.6 2.7-.8 4.3-.4" fill="none" stroke="white" strokeWidth="1.4" strokeLinecap="round"/></>,
+    shopping: <><path d="M5 8h14l1.2 12.1a1.7 1.7 0 0 1-1.7 1.9h-13a1.7 1.7 0 0 1-1.7-1.9L5 8Z"/><path d="M8 9V6.8a4 4 0 0 1 8 0V9" fill="none" stroke="white" strokeWidth="1.7" strokeLinecap="round"/><path d="M9 13.2c1.7 1.5 4.3 1.5 6 0" fill="none" stroke="white" strokeWidth="1.35" strokeLinecap="round"/></>,
+    gaming: <><path d="M7.1 7.2h9.8a4.6 4.6 0 0 1 4.5 3.8l1 5.1a2.8 2.8 0 0 1-4.6 2.6l-2.1-1.8H8.3l-2.1 1.8a2.8 2.8 0 0 1-4.6-2.6l1-5.1a4.6 4.6 0 0 1 4.5-3.8Z"/><path d="M7.2 11v4M5.2 13h4" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round"/><circle cx="16.8" cy="11.8" r="1.1" fill="white"/><circle cx="18.7" cy="14.6" r="1.1" fill="white"/></>,
+    travel: <><path d="M12 22s8-7.1 8-13A8 8 0 0 0 4 9c0 5.9 8 13 8 13Z"/><circle cx="12" cy="9" r="3.2" fill="white"/></>,
+    creative: <><path d="m14.2 3.1 1.1 3.1 3.1 1.1-3.1 1.1-1.1 3.1-1.1-3.1L10 7.3l3.1-1.1 1.1-3.1ZM6.1 11.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/><path d="m13.2 14.3 2.5-2.5a1.8 1.8 0 0 1 2.5 2.5l-6.8 6.8-3.5 1 1-3.5 4.3-4.3Z"/></>,
+    event: <><path d="M4 5.2h16a1.8 1.8 0 0 1 1.8 1.8v2.2a2.8 2.8 0 0 0 0 5.6V17a1.8 1.8 0 0 1-1.8 1.8H4A1.8 1.8 0 0 1 2.2 17v-2.2a2.8 2.8 0 0 0 0-5.6V7A1.8 1.8 0 0 1 4 5.2Z"/><path d="M14.7 7.8v1.4m0 2v1.4m0 2v1.4" stroke="white" strokeWidth="1.45" strokeLinecap="round"/><circle cx="8.5" cy="12" r="2.1" fill="white"/></>,
+    food: <><path d="M4 10h13v3.5a6.5 6.5 0 0 1-13 0V10Z"/><path d="M17 11h1.1a3 3 0 0 1 0 6H17M7 4.2v3M10.5 3v4.2M14 4.2v3M5 21h13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></>,
+    sports: <><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3c4 2.2 6.1 6.6 6.7 13.9M18.7 5.3c-4 2.2-6.1 6.6-6.7 13.9" fill="none" stroke="white" strokeWidth="1.35" strokeLinecap="round"/></>,
+    conversation: <><path d="M4.1 4.2h15.8A2.1 2.1 0 0 1 22 6.3v9.1a2.1 2.1 0 0 1-2.1 2.1h-8.1l-5.1 3.3c-.9.6-2.1 0-2.1-1.1v-2.2a2.1 2.1 0 0 1-2.5-2.1V6.3a2.1 2.1 0 0 1 2-2.1Z"/><circle cx="8" cy="10.9" r="1.25" fill="white"/><circle cx="12" cy="10.9" r="1.25" fill="white"/><circle cx="16" cy="10.9" r="1.25" fill="white"/></>,
+  };
+  return <svg viewBox="0 0 24 24" className={className} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor">{glyphs[name]}</svg>;
+};

@@ -2957,3 +2957,48 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-color: rgba(112,36,201,.10) !important;
   }
 }
+
+/* =========================================================
+   YUKU APP-WIDE ICON LANGUAGE
+   Every Lucide icon across public, customer, talent and admin
+   surfaces uses the same royal-purple identity and restrained depth.
+   Preserve white glyphs on solid brand actions for contrast.
+   ========================================================= */
+svg.lucide {
+  color: #7024C9 !important;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.15;
+  shape-rendering: geometricPrecision;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.68))
+    drop-shadow(0 2px 2px rgba(82,35,135,.13));
+  transition: transform .18s ease, filter .18s ease;
+}
+
+/* Primary filled controls retain a clear white icon for accessible contrast. */
+:where(.yuku-primary-action, .bg-yuku-gradient, .bg-yuku-accent,
+  [class*="bg-[#7024C9]"], [class*="bg-[#661EC8]"],
+  [class*="bg-purple-600"], [class*="bg-purple-700"],
+  [class*="bg-violet-600"], [class*="bg-violet-700"])
+  svg.lucide {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 1px 1px rgba(45,15,82,.18));
+}
+
+/* Raised icon holders share the same soft ivory/lavender relief. */
+:where(.yuku-icon-well, .yuku-home-service-mode-icon)
+  svg.lucide {
+  color: #7024C9 !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.95))
+    drop-shadow(0 2px 2px rgba(82,35,135,.15));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:active svg.lucide,
+  a:active svg.lucide {
+    transform: translateY(1px) scale(.97);
+  }
+}

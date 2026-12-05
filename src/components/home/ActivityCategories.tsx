@@ -109,7 +109,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
+                className={`group flex min-h-[100px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
                 <motion.span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId} relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]`}

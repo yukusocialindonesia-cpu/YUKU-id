@@ -636,10 +636,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-7 sm:py-12">
+    <div className="relative isolate overflow-hidden bg-[#F7F7F8] py-7 sm:py-12">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
+        <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
           <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-2 block">
             Peluang Karier Fleksibel
           </span>
@@ -653,7 +653,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
         {/* Business Rules Spec Box (Transparent earnings) */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 mb-7">
-          <div className="rounded-2xl border border-violet-100/80 bg-white p-3.5 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Sistem Penghasilan
             </span>
@@ -663,7 +663,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-white/90 bg-white/85 p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Program Komunitas
             </span>
@@ -673,7 +673,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-white/90 bg-white/85 p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Minimal Pencairan
             </span>
@@ -685,7 +685,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-white/90 bg-white/85 p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Kepatuhan Usia
             </span>
@@ -700,7 +700,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-7 items-start">
           {/* Left Column: Requirements & Safety */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm sm:p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-slate-200/70 backdrop-blur-xl">
               <h2 className="text-lg font-bold text-slate-900 mb-4">
                 Syarat Menjadi Talent
               </h2>
@@ -743,7 +743,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
           {/* Right Column: Registration Form Mockup */}
           <div className="lg:col-span-7">
-            <div className="rounded-[1.75rem] border border-white/90 bg-white/90 p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:p-8">
+            <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8">
               <div className="mb-6">
                 <span className="text-xs font-semibold text-[#6C1DC9] block mb-0.5">
                   Formulir Pendaftaran Talent
@@ -757,7 +757,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </div>
 
               {currentSessionUser && (
-                <div className="mb-5 rounded-xl border border-violet-100 bg-violet-50/70 p-3.5">
+                <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                   <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-[#53169D]">
                     <span>PROSES PENDAFTARAN TALENT</span>
                     <span>Tahap {talentStep === 2 ? '2 dari 3' : '3 dari 3'}</span>
@@ -957,7 +957,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </>}
 
                   {/* NIK e-KTP, foto KTP, dan selfie biasa */}
-                  {talentStep === 3 && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-purple-50/60 rounded-xl border border-purple-100">
+                  {talentStep === 3 && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor Induk Kependudukan (NIK e-KTP)

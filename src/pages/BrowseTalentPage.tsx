@@ -321,12 +321,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     return Boolean(profileAllowsMode && categoryAllowsMode);
   };
 
-  const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
-    talent.activities.some((categoryId) =>
-      isCategoryModeAvailable(talent, categoryId, 'online') ||
-      isCategoryModeAvailable(talent, categoryId, 'offline')
-    );
-
   const filteredTalents = useMemo(() => {
     return talents.filter((talent) => {
       // Do not show the signed-in account's own profile in its discovery results.

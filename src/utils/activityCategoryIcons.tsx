@@ -4,7 +4,7 @@ import { YukuIcon, type YukuIconName } from '../components/common/YukuIcon';
 const categoryIdIcons: Record<string, YukuIconName> = {
   'jalan-wisata': 'travel',
   'belanja-lifestyle': 'shopping',
-  'aktivitas-sosial': 'sports',
+  'aktivitas-sosial': 'friends',
   'belajar-produktivitas': 'education',
   'kreatif-konten': 'art',
   'olahraga-hobi': 'sports',

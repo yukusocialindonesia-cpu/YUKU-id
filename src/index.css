@@ -1545,9 +1545,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background-color: #F8F4FC !important;
+    background-color: #F4F4F6 !important;
     background-image: none !important;
-    background: #F8F4FC !important;
+    background: #F4F4F6 !important;
   }
 
   .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
@@ -1571,8 +1571,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    Layout, routing, data, and desktop presentation are untouched.
    ========================================================= */
 :root {
-  --yuku-canvas: #F8F4FC;
-  --yuku-background: #F8F4FC;
+  --yuku-canvas: #F4F4F6;
+  --yuku-background: #F4F4F6;
   --yuku-panel: #FFFFFF;
   --yuku-surface: #FFFFFF;
   --yuku-line: #E8DDF1;
@@ -1582,14 +1582,14 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   html,
   body,
   #root {
-    background-color: #F8F4FC !important;
+    background-color: #F4F4F6 !important;
     background-image: none !important;
   }
   body {
-    background: #F8F4FC !important;
+    background: #F4F4F6 !important;
   }
   .yuku-app-shell {
-    background: #F8F4FC !important;
+    background: #F4F4F6 !important;
     background-image: none !important;
   }
   .yuku-app-bottom-nav,
@@ -1607,8 +1607,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-explore-filter-sticky,
   .native-app .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-explore-filter-sticky {
-    background: #F8F4FC !important;
-    background-color: #F8F4FC !important;
+    background: #F4F4F6 !important;
+    background-color: #F4F4F6 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1617,13 +1617,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-explore-filter-sticky::before,
   .native-app .yuku-explore-filter-sticky::before,
   html:not(.native-app) .yuku-explore-filter-sticky::before {
-    background: #F8F4FC !important;
+    background: #F4F4F6 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   .yuku-app-header {
-    background: #F8F4FC !important;
+    background: #FFFFFF !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1634,7 +1634,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-app-explore,
   .yuku-app-community,
   .yuku-app-profile {
-    background-color: #F8F4FC !important;
+    background-color: #F4F4F6 !important;
     background-image: none !important;
   }
   .yuku-home-feed :where(.yuku-home-service-mode-card) {

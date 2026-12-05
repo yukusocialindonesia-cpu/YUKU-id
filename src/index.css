@@ -2730,3 +2730,70 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     line-height: 1.15 !important;
   }
 }
+
+
+/* YUKU Beranda — featured talent cards: refined photo-first mobile presentation. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured .snap-x {
+    gap: 12px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    scroll-padding-inline: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 56vw !important;
+    min-width: 170px !important;
+    max-width: 210px !important;
+    padding: 1px !important;
+    border-radius: 21px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact {
+    border-radius: 20px !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    box-shadow:
+      0 7px 19px rgba(67,35,103,.10),
+      0 1px 3px rgba(67,35,103,.06) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 19px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact-content {
+    left: 9px !important;
+    right: 9px !important;
+    bottom: 10px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact-content h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact-content p {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact-content > div:last-child > span {
+    min-height: 27px !important;
+    padding: 5px 9px !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child {
+    align-items: center !important;
+    margin-bottom: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child > button {
+    min-height: 40px !important;
+    padding-inline: 13px !important;
+    border-color: #E4D8F0 !important;
+    box-shadow: 0 3px 9px rgba(72,38,108,.06) !important;
+  }
+}

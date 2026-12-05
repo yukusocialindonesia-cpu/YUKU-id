@@ -165,8 +165,8 @@
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="true"],
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
-    background: #7024C9 !important;
-    border-color: #7024C9 !important;
+    background: #6819C8 !important;
+    border-color: #6819C8 !important;
     color: #FFFFFF !important;
   }
 

@@ -546,7 +546,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             <p>{errorMsg}</p>
             <button
               onClick={loadTalentDetail}
-              className="px-4 py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white rounded-xl font-bold inline-flex items-center gap-1.5 shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer"
+              className="px-4 py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white rounded-xl font-bold inline-flex items-center gap-1.5 shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Coba Lagi</span>
@@ -568,7 +568,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           </p>
           <button
             onClick={() => onNavigate('/talent')}
-            className="px-5 py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white text-xs font-bold rounded-xl shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all"
+            className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white text-xs font-bold rounded-xl shadow-md shadow-purple-300/30 hover:-translate-y-0.5 hover:shadow-lg transition-all"
           >
             Kembali ke Katalog Talent
           </button>
@@ -652,7 +652,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         type="button"
                         onClick={handleShare}
                         aria-label="Bagikan"
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E8E4DC] bg-white px-3 text-xs font-semibold text-[#7024C9] shadow-sm"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E8E4DC] bg-white px-3 text-xs font-semibold text-[#6819C8] shadow-sm"
                       >
                         <Share2 className="h-4 w-4" />
                         Bagikan Profil
@@ -722,7 +722,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       )}
 
                       {voiceMedia.length > 0 && (
-                        <div className="rounded-2xl bg-[#7024C9] text-white pl-2 pr-4 h-12 flex items-center gap-3">
+                        <div className="rounded-2xl bg-[#6819C8] text-white pl-2 pr-4 h-12 flex items-center gap-3">
                           <button
                             type="button"
                             onClick={toggleVoice}
@@ -1321,7 +1321,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="w-full min-h-12 py-3.5 px-4 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
+                className="w-full min-h-12 py-3.5 px-4 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Cek Layanan & Harga'}</span>
@@ -1347,7 +1347,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <button
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
-            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
@@ -1388,7 +1388,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       handleCloseModal();
                       onNavigate('/login');
                     }}
-                    className="min-h-11 rounded-xl bg-[#7024C9] px-5 py-2 font-bold text-white shadow-sm transition hover:bg-[#5F17B7] cursor-pointer"
+                    className="min-h-11 rounded-xl bg-[#6819C8] px-5 py-2 font-bold text-white shadow-sm transition hover:bg-[#5F17B7] cursor-pointer"
                   >
                     Masuk Sekarang
                   </button>
@@ -1641,7 +1641,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   <button
                     type="submit"
                     disabled={isSubmittingBooking || !isPaymentCheckoutEnabled}
-                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#7024C9] px-5 py-2.5 font-bold text-white shadow-md shadow-purple-200 transition hover:bg-[#5F17B7] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-5 py-2.5 font-bold text-white shadow-md shadow-purple-200 transition hover:bg-[#5F17B7] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     {isSubmittingBooking ? (
                       <>

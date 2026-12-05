@@ -74,7 +74,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
         ) : totalSlides === 0 ? (
           <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#E7E7EB] bg-white px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
             <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-11 sm:w-11">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white sm:h-11 sm:w-11">
                 <Megaphone className="w-5 h-5" />
               </div>
               <div className="space-y-1">

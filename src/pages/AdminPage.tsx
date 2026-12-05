@@ -1597,7 +1597,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-amber-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
                 <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Talent menunggu review</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#7024C9] text-white"><Clock className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><Clock className="h-4 w-4" /></span>
                 </div>
                 <div className="text-xl sm:text-2xl font-black tracking-tight text-amber-700 tabular-nums sm:text-3xl">{talents.filter((t) => !t.is_approved).length}</div>
                 <p className="mt-1 text-[10px] leading-snug text-slate-500">Belum disetujui atau belum terverifikasi e-KTP.</p>
@@ -1605,7 +1605,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-violet-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
                 <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Antrean pencairan</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#7024C9] text-white"><CreditCard className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><CreditCard className="h-4 w-4" /></span>
                 </div>
                 <div className="text-xl sm:text-2xl font-black tracking-tight text-violet-800 tabular-nums sm:text-3xl">{payouts.filter((p) => p.payout_status === 'requested').length}</div>
                 <p className="mt-1.5 break-words text-[10px] font-semibold leading-relaxed text-violet-700">Total {formatRupiah(talentPayoutsPending)}</p>
@@ -1613,7 +1613,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-emerald-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
                 <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Pendapatan platform · 20%</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#7024C9] text-white"><TrendingUp className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><TrendingUp className="h-4 w-4" /></span>
                 </div>
                 <div className="break-words text-base sm:text-xl font-black tracking-tight text-emerald-800 tabular-nums sm:text-2xl">{formatRupiah(platformRevenueFee)}</div>
                 <p className="mt-1 text-[10px] leading-snug text-slate-500">Dari {completedBookings.length} order selesai.</p>
@@ -1621,7 +1621,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-slate-200/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
                 <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
                   <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Nilai transaksi · GMV</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#7024C9] text-white"><DollarSign className="h-4 w-4" /></span>
+                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><DollarSign className="h-4 w-4" /></span>
                 </div>
                 <div className="break-words text-base sm:text-xl font-black tracking-tight text-slate-900 tabular-nums sm:text-2xl">{formatRupiah(grossMarketplaceVolume)}</div>
                 <p className="mt-1 text-[10px] leading-snug text-slate-500">Akumulasi transaksi di sistem escrow.</p>

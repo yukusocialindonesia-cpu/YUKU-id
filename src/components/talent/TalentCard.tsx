@@ -325,7 +325,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
 
             <span
               aria-hidden="true"
-              className={`inline-flex min-h-11 items-center gap-1 px-2 sm:gap-1.5 sm:px-4 py-2.5 sm:py-2 ${showPrice ? "text-[10px] sm:text-xs shrink-0" : "w-full justify-center text-xs"} font-bold text-white bg-[#7024C9] group-hover:bg-[#5F17B7] rounded-full shadow-md shadow-purple-300/40 transition-all`}
+              className={`inline-flex min-h-11 items-center gap-1 px-2 sm:gap-1.5 sm:px-4 py-2.5 sm:py-2 ${showPrice ? "text-[10px] sm:text-xs shrink-0" : "w-full justify-center text-xs"} font-bold text-white bg-[#6819C8] group-hover:bg-[#5F17B7] rounded-full shadow-md shadow-purple-300/40 transition-all`}
             >
               Lihat Profil
               <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 transition-transform" />

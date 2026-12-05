@@ -9,12 +9,6 @@ const categoryIdIcons: Record<string, YukuIconName> = {
   'ngobrol-online': 'friends',
   'ngopi-makan': 'food',
   'hadir-acara': 'event',
-  'belajar-produktivitas': 'education',
-  'game-mabar': 'game',
-  'kreatif-konten': 'camera',
-  'menghadiri-acara': 'event',
-  'olahraga-hobi': 'sports',
-  'teman-mengobrol': 'friends',
   // Legacy IDs retained for cached devices and historical category records.
   'jalan-belanja': 'travel',
   'nonton-film': 'camera',
@@ -47,15 +41,6 @@ const iconNameAliases: Record<string, YukuIconName> = {
 };
 
 const titlePatterns: Array<[RegExp, YukuIconName]> = [
-  [/\b(belajar|produktivitas|edukasi|pendidikan)\b/, 'education'],
-  [/\b(belanja|lifestyle|shopping)\b/, 'payment'],
-  [/\b(game|mabar|gaming)\b/, 'game'],
-  [/\b(jalan|wisata|travel|liburan)\b/, 'travel'],
-  [/\b(kreatif|konten|foto|video|kamera)\b/, 'camera'],
-  [/\b(menghadiri|acara|event|konser|seminar)\b/, 'event'],
-  [/\b(ngopi|makan|kuliner|kopi)\b/, 'food'],
-  [/\b(olahraga|hobi|fitness|gym)\b/, 'sports'],
-  [/\b(teman|mengobrol|ngobrol|chat)\b/, 'friends'],
   [/\b(jalan|wisata|liburan|travel|trip|lokasi)\b/, 'travel'],
   [/\b(belanja|shopping|lifestyle|shop)\b/, 'payment'],
   [/\b(olahraga|sport|fitness|gym|hobi|badminton|jogging)\b/, 'sports'],
@@ -100,7 +85,7 @@ export const renderActivityCategoryIcon = (
 ): ReactNode => (
   <YukuIcon
     name={resolveActivityCategoryIcon(iconName, title, categoryId)}
-    className={`yuku-icon-category ${className}`}
-    variant="tile"
+    className={className}
+    variant="plain"
   />
 );

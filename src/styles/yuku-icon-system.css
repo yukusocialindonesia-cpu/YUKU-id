@@ -47,3 +47,7 @@
 /* Category tiles are native-only; preserve the website's existing icon presentation. */
 .yuku-icon-category > rect:first-child { display: none; }
 .native-app .yuku-icon-category > rect:first-child { display: block; }
+
+/* Native category cards use the complete YUKU purple tile as the icon surface. */
+.native-app .yuku-category-icon-frame { background: transparent !important; box-shadow: none !important; border: 0 !important; width: 2.5rem; height: 2.5rem; }
+.native-app .yuku-icon-category { width: 2.5rem; height: 2.5rem; }

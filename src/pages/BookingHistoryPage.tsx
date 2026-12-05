@@ -863,7 +863,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   </div>
 
                   {/* Schedule & Location */}
-                  <div className="min-w-0 space-y-2 rounded-xl border border-[#EEE5FF] bg-white/70 p-3 text-xs text-slate-600 md:col-span-5 md:border-0 md:bg-transparent md:p-0">
+                  <div className="min-w-0 space-y-2 rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-3 text-xs text-slate-600 md:col-span-5 md:border-0 md:bg-transparent md:p-0">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#6C1DC9] shrink-0" />
                       <span>

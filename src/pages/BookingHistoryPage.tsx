@@ -627,7 +627,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (isCheckingAuth) {
     return (
-      <div className="py-24 bg-[#F6F1FF] min-h-[60vh] flex items-center justify-center">
+      <div className="py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin text-[#53169D]" />
           <span>Memeriksa sesi pengguna...</span>
@@ -638,7 +638,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (!currentUser) {
     return (
-      <div className="py-16 bg-[#F6F1FF] min-h-[60vh]">
+      <div className="py-16 bg-[#F7F7F8] min-h-[60vh]">
         <div className="max-w-md mx-auto px-4 text-center bg-white p-8 rounded-3xl border border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] space-y-4">
           <div className="w-14 h-14 bg-[#7024C9] text-white rounded-full flex items-center justify-center mx-auto">
             <ShoppingBag className="w-7 h-7" />
@@ -688,7 +688,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           <button
             onClick={loadBookings}
             disabled={isLoading}
-            className="min-h-11 w-full sm:w-auto self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F6F1FF] border border-[#E5D9F5] rounded-xl text-xs font-bold text-[#53169D] hover:bg-white shadow-sm cursor-pointer disabled:opacity-50 transition-all"
+            className="min-h-11 w-full sm:w-auto self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F7F7F8] border border-[#E5D9F5] rounded-xl text-xs font-bold text-[#53169D] hover:bg-white shadow-sm cursor-pointer disabled:opacity-50 transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Muat Ulang Data</span>
@@ -723,7 +723,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               </button>
             </div>
           ) : (
-            <div className="text-xs font-bold text-purple-900 bg-purple-50 border border-[#6C1DC9]/15 px-3.5 py-2 rounded-xl">
+            <div className="text-xs font-bold text-purple-900 bg-[#F4F4F6] border border-[#6C1DC9]/15 px-3.5 py-2 rounded-xl">
               Pesanan Saya (Member)
             </div>
           )}
@@ -823,7 +823,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 {/* Top Row: Code, Date created, Status */}
                 <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 border-b border-slate-100 pb-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-purple-50 border border-[#6C1DC9]/15 px-2.5 py-1 rounded-md shrink-0">
+                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-[#F4F4F6] border border-[#6C1DC9]/15 px-2.5 py-1 rounded-md shrink-0">
                       {item.booking_code}
                     </span>
                     <span className="min-w-0 break-words text-[11px] text-slate-400">
@@ -886,7 +886,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   </div>
 
                   {/* Pricing & Escrow */}
-                  <div className="space-y-1 rounded-xl border border-[#E5D9F5] bg-[#F6F1FF] p-3 text-left md:col-span-3 md:border-0 md:bg-transparent md:p-0 md:text-right">
+                  <div className="space-y-1 rounded-xl border border-[#E5D9F5] bg-[#F7F7F8] p-3 text-left md:col-span-3 md:border-0 md:bg-transparent md:p-0 md:text-right">
                     <span className="text-[11px] text-slate-400 font-medium block">
                       Total Biaya Sesi
                     </span>
@@ -907,8 +907,8 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <div className="space-y-3 rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-white to-[#F9F5FF] p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-4">
                         <div><h3 className="text-sm font-extrabold text-[#3D1174]">Pilih Metode Pembayaran</h3><p className="mt-1 text-xs leading-relaxed text-slate-600">Pilih satu metode. Pilihan akan dikunci untuk booking ini agar instruksi pembayaran tetap konsisten.</p></div>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          {availablePaymentMethods.qris && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('claim_booking_payment_route', { p_booking_id: item.id, p_route: 'manual_qris' }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_qris' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#DCC9F5] bg-[#F6F1FF] px-4 py-3 text-center text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#EEE5FF] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Bayar dengan QRIS</button>}
-                          {availablePaymentMethods.bankTransfer && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('get_bank_transfer_instructions', { p_booking_id: item.id }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_bank_transfer' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E4D5F8] bg-white px-4 py-3 text-center text-xs font-extrabold text-slate-800 shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#F6F1FF] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Transfer Bank</button>}
+                          {availablePaymentMethods.qris && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('claim_booking_payment_route', { p_booking_id: item.id, p_route: 'manual_qris' }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_qris' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#DCC9F5] bg-[#F7F7F8] px-4 py-3 text-center text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#EEE5FF] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Bayar dengan QRIS</button>}
+                          {availablePaymentMethods.bankTransfer && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('get_bank_transfer_instructions', { p_booking_id: item.id }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_bank_transfer' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E4D5F8] bg-white px-4 py-3 text-center text-xs font-extrabold text-slate-800 shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#F7F7F8] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Transfer Bank</button>}
                           {!availablePaymentMethods.qris && !availablePaymentMethods.bankTransfer && <p className="col-span-full rounded-xl bg-amber-50 p-3 text-xs text-amber-800">{availablePaymentMethods.loading ? 'Memuat metode pembayaran...' : 'Metode pembayaran sementara belum tersedia. Silakan hubungi Bantuan YUKU.'}</p>}
                         </div>
                       </div>
@@ -1072,7 +1072,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <button
                         type="button"
                         onClick={() => setChatTarget(item)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                         <span>
@@ -1096,7 +1096,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     <button
                       type="button"
                       onClick={() => setChatTarget(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                       <span>Chat {roleFilter === 'customer' ? 'Talent' : 'Member'}</span>
@@ -1117,7 +1117,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       >
         {reviewTarget && (
           <form onSubmit={handleSubmitReview} className="space-y-5 text-xs">
-            <div className="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-[#F4F4F6]/70 border border-purple-100 flex items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] text-[#53169D] font-bold uppercase block">
                   {reviewTarget.booking_code}
@@ -1255,7 +1255,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 id="booking-report-category"
                 value={reportCategory}
                 onChange={(e) => setReportCategory(e.target.value as ReportCategory)}
-                className="w-full p-2.5 bg-[#F6F1FF] border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 font-semibold text-slate-800"
+                className="w-full p-2.5 bg-[#F7F7F8] border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 font-semibold text-slate-800"
               >
                 {REPORT_CATEGORY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>

@@ -34,14 +34,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     void loadCategories();
   }, []);
 
-  // Label beranda tetap memakai nama baru meskipun perangkat masih menyimpan cache kategori lama.
-  // ID kategori tidak diubah agar layanan Talent dan riwayat booking tetap terhubung.
-  const getHomepageCategoryTitle = (category: ActivityCategory) => {
-    if (category.id === 'jalan-wisata') return 'Jalan & Wisata';
-    if (category.id === 'ngopi-makan') return 'Ngopi & Makan';
-    if (/^game online\\s*&\\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
-    return category.title;
-  };
+  // Category names always come from Supabase so Admin edits are reflected on every surface.
+  const getHomepageCategoryTitle = (category: ActivityCategory) => category.title;
 
   // Sembilan kategori resmi Beranda: urutan dan label tidak bergantung pada urutan baris Supabase.
   // Pencocokan memakai ID lama atau judul agar cache perangkat lama tetap kompatibel.
@@ -57,12 +51,19 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
 
-  const homepageCategories = officialHomepageCategories
+  const matchedHomepageCategories = officialHomepageCategories
     .map((official) => {
       const category = categories.find(official.match);
-      return category ? { ...category, title: official.title, iconCategoryId: official.key } : null;
+      // Keep the established homepage order, but always render the live Admin title.
+      return category ? { ...category, iconCategoryId: official.key } : null;
     })
     .filter((category): category is ActivityCategory & { iconCategoryId: string } => category !== null);
+  const matchedCategoryIds = new Set(matchedHomepageCategories.map((category) => category.id));
+  const additionalHomepageCategories = categories
+    .filter((category) => !matchedCategoryIds.has(category.id))
+    .sort((a, b) => a.title.localeCompare(b.title, 'id'))
+    .map((category) => ({ ...category, iconCategoryId: 'other' }));
+  const homepageCategories = [...matchedHomepageCategories, ...additionalHomepageCategories];
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">

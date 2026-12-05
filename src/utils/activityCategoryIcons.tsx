@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { YukuCategoryIcon, type YukuCategoryIconName } from '../components/common/YukuCategoryIcon';
 import { YukuIcon, type YukuIconName } from '../components/common/YukuIcon';
 
 const categoryIdIcons: Record<string, YukuIconName> = {
@@ -84,15 +85,33 @@ export const resolveActivityCategoryIcon = (
 };
 
 /** One deterministic YUKU pictogram family shared by Home and Explore. */
+const toYukuCategoryIcon = (name: YukuIconName): YukuCategoryIconName => {
+  switch (name) {
+    case 'education': return 'education';
+    case 'shopping': return 'shopping';
+    case 'game': return 'game';
+    case 'travel': return 'travel';
+    case 'art':
+    case 'camera': return 'creative';
+    case 'event': return 'event';
+    case 'food': return 'food';
+    case 'sports': return 'sports';
+    case 'friends':
+    case 'messages': return 'friends';
+    default: return 'creative';
+  }
+};
+
+/** The same nine-icon family is used on Home and Explore. */
 export const renderActivityCategoryIcon = (
   iconName: string,
   title: string,
   className: string,
   categoryId?: string,
 ): ReactNode => (
-  <YukuIcon
-    name={resolveActivityCategoryIcon(iconName, title, categoryId)}
+  <YukuCategoryIcon
+    name={toYukuCategoryIcon(resolveActivityCategoryIcon(iconName, title, categoryId))}
     className={className}
-    variant="tile"
+    title={title}
   />
 );

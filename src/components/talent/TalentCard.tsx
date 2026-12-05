@@ -110,7 +110,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="text-4xl font-black text-white">{initialsOf(talent.name)}</span>
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#3D1174]/65 via-[#53169D]/18 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#260D3D]/95 via-[#3D1174]/72 via-55% to-transparent" />
           {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
@@ -121,7 +121,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               BARU
             </span>
           )}
-          <div className="yuku-talent-card-compact-content absolute inset-x-2 bottom-2.5 text-white">
+          <div className="yuku-talent-card-compact-content absolute inset-x-3 bottom-3 text-white">
             {activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
                 <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
@@ -133,19 +133,19 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               </div>
             )}
             <div className="flex items-center gap-1 min-w-0">
-              <h3 className="min-w-0 truncate text-[14px] font-extrabold leading-tight drop-shadow">
+              <h3 className="min-w-0 truncate text-[15px] font-extrabold leading-[1.2] tracking-[-0.02em] drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">
                 {talent.name}{talent.age ? `, ${talent.age}` : ''}
               </h3>
               {talent.isVerified === true && <VerifiedBadge />}
             </div>
             {talent.headline && (
-              <p className="mt-1 line-clamp-1 text-[12px] font-medium leading-tight text-white/90 drop-shadow">
+              <p className="mt-1.5 line-clamp-2 text-[12px] font-medium leading-[1.3] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
                 {talent.headline}
               </p>
             )}
-            <div className="mt-1.5 flex items-center justify-between gap-1">
+            <div className="mt-2 flex min-h-4 items-center justify-between gap-1.5">
               {talent.city && (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-medium text-white/85">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>
@@ -158,14 +158,14 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </span>
               )}
             </div>
-            <div className="mt-2 flex min-h-9 items-center justify-between gap-2">
+            <div className="mt-3 flex min-h-10 items-center justify-between gap-2">
               {availableToday ? (
                 <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/90">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(52,211,153,0.18)]" />
                   Siap menerima
                 </span>
               ) : <span className="min-w-0" />}
-              <span aria-hidden="true" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-white/90 bg-white px-3 text-[11px] font-extrabold text-[#53169D] shadow-[0_4px_12px_rgba(20,5,35,0.18)] transition-transform group-active:scale-[0.97]">
+              <span aria-hidden="true" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/95 bg-white px-3.5 text-[11px] font-extrabold text-[#53169D] shadow-[0_5px_15px_rgba(20,5,35,0.24)] transition-transform group-active:scale-[0.97]">
                 Lihat Profil <ArrowRight className="h-3 w-3" />
               </span>
             </div>

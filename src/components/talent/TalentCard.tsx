@@ -14,6 +14,7 @@ interface TalentCardProps {
   compact?: boolean;
   activityLabels?: string[];
   showHeadline?: boolean;
+  compactCta?: boolean;
 }
 
 // Foto stok bawaan lama dianggap "belum ada foto", supaya kartu tidak terlihat kembar.
@@ -58,7 +59,7 @@ function initialsOf(name: string): string {
   return letters.toUpperCase();
 }
 
-export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true }) => {
+export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true, compactCta = false }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const hasVoice = mediaTypes.includes('voice');
@@ -140,8 +141,8 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </h3>
                 {talent.isVerified === true && <VerifiedBadge />}
               </div>
-              <span aria-hidden="true" className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full border border-white/95 bg-white px-2 text-[10px] font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)]">
-                Lihat Profil <ArrowRight className="h-2.5 w-2.5" />
+              <span aria-hidden="true" className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-white/95 bg-white font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "min-h-8 px-2 text-[10px]" : "min-h-9 px-3 text-[11px]"}`}>
+                Lihat Profil <ArrowRight className={compactCta ? "h-2.5 w-2.5" : "h-3 w-3"} />
               </span>
             </div>
             {showHeadline && talent.headline && (

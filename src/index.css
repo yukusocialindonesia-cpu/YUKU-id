@@ -2245,9 +2245,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     line-height: 1.25 !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group {
-    height: 88px !important;
-    min-height: 88px !important;
-    padding: 8px 5px !important;
+    height: 104px !important;
+    min-height: 104px !important;
+    padding: 9px 5px !important;
     border-radius: 17px !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
@@ -2261,10 +2261,17 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     height: 19px !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
-    min-height: 30px !important;
-    height: 30px !important;
-    font-size: 10.5px !important;
-    line-height: 1.15 !important;
+    display: -webkit-box !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
   }
 }
 
@@ -2719,7 +2726,7 @@ body:has(.yuku-home-feed) #root {
   margin-inline: auto !important;
   box-sizing: border-box !important;
   transform: none !important;
-  padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
+  padding: 8px 8px 8px !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
   background: #FFFFFF !important;

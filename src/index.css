@@ -2679,3 +2679,54 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     margin-bottom: 2px !important;
   }
 }
+
+
+/* Beranda activity cards: compact, even rhythm for narrow Android screens. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 82px !important;
+    gap: 9px !important;
+    padding: 9px 10px !important;
+    border-radius: 18px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-icon {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: 13px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-icon svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group {
+    height: 88px !important;
+    min-height: 88px !important;
+    padding: 8px 5px !important;
+    border-radius: 17px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    border-radius: 11px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
+    min-height: 30px !important;
+    height: 30px !important;
+    font-size: 10.5px !important;
+    line-height: 1.15 !important;
+  }
+}

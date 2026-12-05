@@ -53,3 +53,17 @@
     transform: scale(.94);
   }
 }
+
+
+/* One-color YUKU icon rule: use the established brand purple everywhere.
+   Depth comes from the soft highlight and shadow, never from multicolor icon fills. */
+.native-app svg.lucide {
+  color: #7024C9 !important;
+}
+
+.native-app .yuku-app-bottom-nav svg.lucide,
+.native-app .yuku-app-home .yuku-home-service-mode-icon svg,
+.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
+.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
+  color: #7024C9 !important;
+}

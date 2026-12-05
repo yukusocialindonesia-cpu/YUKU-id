@@ -45,6 +45,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
+import { sortActivityCategories } from '../utils/supabaseMarketplace';
 import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
 import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
@@ -562,7 +563,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       ]);
       if (serviceError) console.warn('Gagal membaca layanan Talent:', serviceError.message);
       setTalentServices(serviceRows || []);
-      setServiceCategories(categoryRows || []);
+      setServiceCategories(sortActivityCategories(categoryRows || []));
       setIdentityChangeRequests(nameRequests || []);
       setRequestedDisplayName(profData?.display_name || '');
 

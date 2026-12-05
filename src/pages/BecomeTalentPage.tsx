@@ -1086,7 +1086,11 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                                         onChange={() => handleActivityToggle(act.id)}
                                         className="accent-purple-700 rounded"
                                       />
-                                      <span>{act.title}</span>
+                                      <span className="min-w-0 flex-1">
+                                        <span className="block">{act.title}</span>
+                                        {act.description && <span className="mt-0.5 block text-[10px] font-normal leading-snug text-slate-500">{act.description}</span>}
+                                        {act.examples.length > 0 && <span className="mt-0.5 block text-[10px] font-normal leading-snug text-slate-400">Contoh: {act.examples.join(', ')}</span>}
+                                      </span>
                                     </label>
                                   );
                                 })}

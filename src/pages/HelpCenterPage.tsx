@@ -39,7 +39,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="flex flex-col justify-between rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)]">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#6819C8] text-white flex items-center justify-center mb-3">
                 <Mail className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Email Resmi</h3>
@@ -59,7 +59,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
           <div className="flex flex-col justify-between rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)]">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#6819C8] text-white flex items-center justify-center mb-3">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Tiket Bantuan Online</h3>
@@ -74,7 +74,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
           <div className="flex flex-col justify-between rounded-3xl border border-rose-200/70 bg-rose-50/70 p-6 shadow-[0_18px_45px_-28px_rgba(190,24,93,0.35)] backdrop-blur-xl transition duration-300 hover:-translate-y-1">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#6819C8] text-white flex items-center justify-center mb-3">
                 <ShieldAlert className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm mb-1">Laporan Pelanggaran Etika</h3>

@@ -30,7 +30,7 @@ export const TalentApplicationStatusPage: React.FC<TalentApplicationStatusPagePr
   return (
     <main className="max-w-lg mx-auto px-4 py-12 sm:py-16">
       <section className="rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-sm sm:p-8">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7024C9] text-white"><Clock className="h-8 w-8"/></div>
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#6819C8] text-white"><Clock className="h-8 w-8"/></div>
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#6819C8]">Pendaftaran Talent</p>
         <h1 className="mt-2 text-2xl font-bold text-slate-900">Pengajuan sedang ditinjau</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">Data dan dokumen Anda sudah masuk ke YUKU. Tim Admin sedang memeriksa pengajuan. Profil Talent belum ditampilkan di katalog sampai disetujui.</p>

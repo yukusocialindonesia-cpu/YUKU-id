@@ -407,7 +407,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
 
             <div className="pt-2">
-              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-12 px-6 py-3.5 rounded-xl bg-[#7024C9] hover:bg-[#5F17B7] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
+              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-12 px-6 py-3.5 rounded-xl bg-[#6819C8] hover:bg-[#5F17B7] active:scale-[0.98] text-white text-sm font-bold shadow-sm transition-all disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>

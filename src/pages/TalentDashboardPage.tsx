@@ -1784,7 +1784,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <button
             onClick={() => onNavigate('/daftar-talent')}
-            className="w-full py-3.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+            className="w-full py-3.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
           >
             Ajukan Profil Talent Saya Sekarang
           </button>
@@ -1917,7 +1917,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* Approved Talent: clear next steps after Admin approval */}
         <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
               <CheckCircle2 className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -1929,7 +1929,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
               <span className="min-w-0">
@@ -1939,7 +1939,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
             <button type="button" onClick={() => setActiveTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
               </span>
               <span className="min-w-0">
@@ -1949,7 +1949,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
             <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {profileBasicsComplete ? <CheckCircle2 className="h-4 w-4" /> : <User className="h-4 w-4" />}
               </span>
               <span className="min-w-0">
@@ -2702,7 +2702,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
             <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg space-y-4">
               <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
                   <Plus className="h-4 w-4" />
                 </div>
                 <div>
@@ -3538,7 +3538,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
                 disabled={availableBalance < 100000}
-                className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
+                className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
               </button>

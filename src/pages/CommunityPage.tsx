@@ -233,7 +233,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                     </div>
                     <button type="button" onClick={() => void publishPost()}
                       disabled={!draft.trim() || isSubmitting}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7024C9] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40">
+                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40">
                       <Send className="h-3.5 w-3.5" /> {isSubmitting ? 'Mengirim...' : 'Bagikan'}
                     </button>
                   </div>
@@ -304,18 +304,18 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   {activeTopic === 'Semua' ? (
                     isAuthenticated ? (
                       <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="mt-4 rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
+                        className="mt-4 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
                         Buat cerita pertama
                       </button>
                     ) : (
                       <button type="button" onClick={() => onNavigate('/login')}
-                        className="mt-4 rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
+                        className="mt-4 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98]">
                         Login untuk mulai berbagi
                       </button>
                     )
                   ) : (
                     <button type="button" onClick={() => setActiveTopic('Semua')}
-                      className="mt-4 rounded-xl border border-[#E5DCEB] bg-[#F4F4F6] px-4 py-2.5 text-xs font-bold text-[#7024C9] transition hover:bg-[#EEE5FF] active:scale-[0.98]">
+                      className="mt-4 rounded-xl border border-[#E5DCEB] bg-[#F4F4F6] px-4 py-2.5 text-xs font-bold text-[#6819C8] transition hover:bg-[#EEE5FF] active:scale-[0.98]">
                       Lihat semua cerita
                     </button>
                   )}
@@ -407,7 +407,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                             className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6819C8]/10" />
                           <button type="button" onClick={() => void publishComment(post.id)}
                             disabled={!(commentDrafts[post.id] || '').trim() || busyCommentPostIds.includes(post.id)}
-                            className="rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:opacity-40">Kirim</button>
+                            className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:opacity-40">Kirim</button>
                         </div>
                       ) : (
                         <button type="button" onClick={() => onNavigate('/login')}
@@ -431,7 +431,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 {topics.map((topic) => (
                   <button key={topic} type="button" onClick={() => setActiveTopic(topic)}
                     className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-semibold text-slate-600 transition hover:bg-[#F4F4F6] hover:text-[#6819C8]">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7024C9] text-white"><Hash className="h-3.5 w-3.5" /></span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#6819C8] text-white"><Hash className="h-3.5 w-3.5" /></span>
                     {topic}
                     <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
                   </button>
@@ -439,7 +439,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               </div>
             </section>
             <section className="overflow-hidden rounded-[1.6rem] border border-white bg-white p-5 shadow-[0_4px_18px_rgba(50,19,79,0.05)] ring-1 ring-[#E5DCEB]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><Users className="h-5 w-5" /></div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6819C8] text-white"><Users className="h-5 w-5" /></div>
               <h3 className="mt-3 text-sm font-extrabold text-slate-900">Dari kenalan ke aktivitas</h3>
               <p className="mt-2 text-xs leading-5 text-slate-600">Temukan talent, pilih aktivitas yang kamu suka, lalu lakukan booking melalui sistem YUKU.</p>
               <button type="button" onClick={() => onNavigate('/talent')}
@@ -448,7 +448,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               </button>
             </section>
             <section className="rounded-[1.6rem] border border-white bg-gradient-to-br from-amber-50 to-white p-5 shadow-[0_14px_36px_rgba(180,83,9,0.07)] ring-1 ring-amber-100/90">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white"><ShieldCheck className="h-5 w-5" /></div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6819C8] text-white"><ShieldCheck className="h-5 w-5" /></div>
               <h3 className="mt-3 text-sm font-extrabold text-slate-900">Jaga ruang tetap positif</h3>
               <p className="mt-2 text-xs leading-5 text-slate-600">Hormati anggota lain, hindari spam, dan bagikan konten yang aman serta relevan.</p>
             </section>

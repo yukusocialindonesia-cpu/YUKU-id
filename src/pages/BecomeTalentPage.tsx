@@ -1178,7 +1178,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full min-h-12 px-4 py-3 bg-[#7024C9] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
+                    className="w-full min-h-12 px-4 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>

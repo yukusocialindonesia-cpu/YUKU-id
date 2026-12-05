@@ -136,7 +136,7 @@ export const AffiliateAdminPanel: React.FC = () => {
     <div className="space-y-4">
       <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-[#7024C9] p-2 text-white"><TrendingUp className="h-5 w-5" /></div>
+          <div className="rounded-xl bg-[#6819C8] p-2 text-white"><TrendingUp className="h-5 w-5" /></div>
           <div>
             <h3 className="font-extrabold text-slate-900">Pengaturan Affiliate Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">Talent mendapatkan komisi ketika Talent yang dia undang menyelesaikan transaksi yang valid. Berlaku satu tingkat, untuk transaksi berulang juga.</p>

@@ -413,7 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-[#7024C9] hover:bg-[#5F17B7] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-[#6819C8] hover:bg-[#5F17B7] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Daftar Sekarang</span>
@@ -495,7 +495,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/dashboard-talent')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/dashboard-talent'
-                        ? 'bg-[#7024C9] text-white shadow-sm'
+                        ? 'bg-[#6819C8] text-white shadow-sm'
                         : 'bg-[#F4F4F6] text-[#53169D] hover:bg-[#F4F4F6]'
                     }`}
                   >
@@ -615,7 +615,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </button>
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-[#7024C9] hover:bg-[#5F17B7] rounded-lg shadow-xs"
+                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-[#6819C8] hover:bg-[#5F17B7] rounded-lg shadow-xs"
                 >
                   Daftar Akun Customer
                 </button>

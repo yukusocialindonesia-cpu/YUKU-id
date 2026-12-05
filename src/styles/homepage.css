@@ -136,19 +136,19 @@
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     white-space: nowrap !important;
-    color: #7024C9 !important;
+    color: #6819C8 !important;
   }
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"] svg,
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] svg {
-    color: #7024C9 !important;
+    color: #6819C8 !important;
   }
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
-    color: #7024C9 !important;
+    color: #6819C8 !important;
     box-shadow: none !important;
   }
 
@@ -165,8 +165,8 @@
   }
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="true"] {
-    background: #7024C9 !important;
-    border-color: #7024C9 !important;
+    background: #6819C8 !important;
+    border-color: #6819C8 !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
   }
@@ -180,14 +180,14 @@
   }
 
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
-    background: #7024C9 !important;
+    background: #6819C8 !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
   }
 
   .native-app .yuku-app-explore select[aria-label="Urutkan talent"] {
     border-color: #E7E7EB !important;
-    color: #7024C9 !important;
+    color: #6819C8 !important;
     box-shadow: none !important;
   }
 }
@@ -358,7 +358,7 @@
     margin-left: 9px;
     vertical-align: middle;
     border-radius: 999px;
-    background: linear-gradient(90deg, #7024C9, #B99ADD);
+    background: linear-gradient(90deg, #6819C8, #B99ADD);
     opacity: .8;
   }
 }
@@ -949,7 +949,7 @@
 
   .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] button:active {
     background: #F2EAFE !important;
-    color: #7024C9 !important;
+    color: #6819C8 !important;
   }
 
   /* Bottom-nav clearance belongs to the scrollable main element, not this feed. */

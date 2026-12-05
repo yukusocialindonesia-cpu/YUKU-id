@@ -81,7 +81,7 @@ export function NativeUpdateNotice() {
   return (
     <div className="fixed inset-x-3 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[100] mx-auto max-w-lg" role="status" aria-live="polite">
       <div className="flex items-start gap-3 rounded-2xl border border-violet-200 bg-white p-4 shadow-[0_12px_40px_rgba(45,20,75,0.22)]">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
           <Icon size={21} />
         </div>
         <div className="min-w-0 flex-1">

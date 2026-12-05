@@ -7,7 +7,7 @@ import {
 const categoryIdIcons: Record<string, YukuCategoryIconName> = {
   'jalan-wisata': 'travel',
   'belanja-lifestyle': 'shopping',
-  'aktivitas-sosial': 'conversation',
+  'aktivitas-sosial': 'sports',
   'belajar-produktivitas': 'learning',
   'kreatif-konten': 'creative',
   'olahraga-hobi': 'sports',

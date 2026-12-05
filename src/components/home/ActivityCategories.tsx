@@ -122,13 +122,13 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 className={selectedCategoryId === cat.id ? 'group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#DCC8F4] bg-[#F2EEF7] px-1.5 py-2 text-center text-[#4F129B] shadow-[0_4px_12px_rgba(79,22,157,0.10)] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]' : 'group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E7E7EB] bg-white px-1.5 py-2 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F7F8] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]'}
               >
-                <span className={selectedCategoryId === cat.id ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#6C1CC9] text-white shadow-[0_3px_8px_rgba(108,28,201,0.22)] transition-all duration-200" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F2EEF7] text-[#6C1CC9] transition-all duration-200 group-hover:bg-[#6C1CC9] group-hover:text-white group-active:scale-95"}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F2EEF7] text-[#6819C8] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">
                   <YukuCategoryIcon name={getCategoryIconName(cat)} className="h-[21px] w-[21px] shrink-0 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none" title={cat.title} />
                 </span>
                 <span className={selectedCategoryId === cat.id ? "line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-extrabold leading-[1.15] text-[#4F129B] transition-all duration-200 sm:h-10 sm:text-xs" : "line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.15] text-[#77747F] transition-all duration-200 group-hover:font-extrabold group-hover:text-[#4F129B] sm:h-10 sm:text-xs"}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
-                <span aria-hidden="true" className="h-[3px] w-0 rounded-full bg-[#6819C8] transition-all duration-200 group-hover:w-3 group-active:w-3 motion-reduce:transition-none" />
+                <span aria-hidden="true" className={selectedCategoryId === cat.id ? "mt-0.5 h-[3px] w-3 rounded-full bg-[#6819C8] transition-all duration-200 motion-reduce:transition-none" : "mt-0.5 h-[3px] w-0 rounded-full bg-transparent transition-all duration-200 group-hover:w-3 group-active:w-3 motion-reduce:transition-none"} />
               </button>
             ))}
           </div>

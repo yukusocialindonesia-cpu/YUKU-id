@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
@@ -96,26 +97,26 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const menuLinks: { label: string; path: AppRoute; icon: React.ReactNode }[] = [
-    ...(role === 'admin' ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: <YukuUtilityIcon name="shield" className="h-4 w-4" /> }] : []),
+    ...(role === 'admin' ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />} }] : []),
     ...(accessSnapshot?.capabilities.talent?.status === 'approved' || (!accessSnapshot && role === 'talent')
-      ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> }] : []),
+      ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />} }] : []),
     ...(customerAvailable ? [
-      { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: <YukuUtilityIcon name="shopping" className="h-4 w-4" /> },
-      { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: <YukuUtilityIcon name="shield" className="h-4 w-4" /> },
+      { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} },
+      { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />} },
     ] : []),
     ...(loggedIn ? [
-      { label: accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: <YukuUtilityIcon name="store" className="h-4 w-4" /> },
-      ...(accessSnapshot?.capabilities.professionalProvider ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: <YukuUtilityIcon name="shopping" className="h-4 w-4" /> }] : []),
-      { label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: <YukuUtilityIcon name="key" className="h-4 w-4" /> },
+      { label: accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" />} },
+      ...(accessSnapshot?.capabilities.professionalProvider ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} }] : []),
+      { label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />} },
     ] : []),
-    { label: 'Jasa Profesional', path: '/jasa-profesional', icon: <YukuUtilityIcon name="shopping" className="h-4 w-4" /> },
-    { label: 'Merchant Partner', path: '/merchant-partner', icon: <YukuUtilityIcon name="store" className="h-4 w-4" /> },
-    { label: 'Cara Kerja', path: '/cara-kerja', icon: <YukuUtilityIcon name="help" className="h-4 w-4" /> },
-    { label: 'Pusat Bantuan', path: '/bantuan', icon: <YukuUtilityIcon name="help" className="h-4 w-4" /> },
-    { label: 'FAQ', path: '/faq', icon: <YukuUtilityIcon name="document" className="h-4 w-4" /> },
-    { label: 'Tentang YUKU', path: '/tentang', icon: <YukuUtilityIcon name="info" className="h-4 w-4" /> },
-    { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan', icon: <YukuUtilityIcon name="document" className="h-4 w-4" /> },
-    { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: <YukuUtilityIcon name="document" className="h-4 w-4" /> },
+    { label: 'Jasa Profesional', path: '/jasa-profesional', icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} },
+    { label: 'Merchant Partner', path: '/merchant-partner', icon: {isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" />} },
+    { label: 'Cara Kerja', path: '/cara-kerja', icon: {isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" />} },
+    { label: 'Pusat Bantuan', path: '/bantuan', icon: {isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" />} },
+    { label: 'FAQ', path: '/faq', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
+    { label: 'Tentang YUKU', path: '/tentang', icon: {isNativeApp ? <YukuUtilityIcon name="info" className="h-4 w-4" /> : <Info className="h-4 w-4" />} },
+    { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
+    { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
   ];
 
   return (
@@ -129,7 +130,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               <p className="text-base font-extrabold text-[#391071]">Menu YUKU</p>
               <p className="text-xs text-[#77747F]">{user?.user_metadata?.full_name || user?.email || 'Jelajahi layanan YUKU'}</p>
             </div>
-            <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6819C8] hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]"><YukuUtilityIcon name="close" className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6819C8] hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">{isNativeApp ? <YukuUtilityIcon name="close" className="h-5 w-5" /> : <X className="h-5 w-5" />}</button>
           </div>
           <div className="overflow-y-auto overscroll-contain p-3">
             <div className="grid grid-cols-2 gap-2">
@@ -141,7 +142,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             </div>
             <div className="mt-3 border-t border-[#E7E7EB] pt-3">
               {loggedIn ? (
-                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none"><YukuUtilityIcon name="logout" className="h-4 w-4" />Keluar dari Akun</button>
+                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#E7E7EB] bg-white text-sm font-bold text-[#4F129B] transition-all duration-200 hover:bg-[#F7F7F8] active:scale-[0.98] motion-reduce:transition-none">Masuk</button>

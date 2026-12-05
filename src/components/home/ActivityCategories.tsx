@@ -57,12 +57,19 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
 
-  const homepageCategories = officialHomepageCategories
+  const matchedHomepageCategories = officialHomepageCategories
     .map((official) => {
       const category = categories.find(official.match);
-      return category ? { ...category, title: official.title, iconCategoryId: official.key } : null;
+      // Keep the established homepage order, but always render the live Admin title.
+      return category ? { ...category, iconCategoryId: official.key } : null;
     })
     .filter((category): category is ActivityCategory & { iconCategoryId: string } => category !== null);
+  const matchedCategoryIds = new Set(matchedHomepageCategories.map((category) => category.id));
+  const additionalHomepageCategories = categories
+    .filter((category) => !matchedCategoryIds.has(category.id))
+    .sort((a, b) => a.title.localeCompare(b.title, 'id'))
+    .map((category) => ({ ...category, iconCategoryId: 'other' }));
+  const homepageCategories = [...matchedHomepageCategories, ...additionalHomepageCategories];
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">

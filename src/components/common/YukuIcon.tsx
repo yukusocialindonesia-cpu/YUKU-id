@@ -5,7 +5,9 @@ export type YukuIconName =
   | 'friends' | 'music' | 'camera' | 'game' | 'sports'
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
   | 'payment' | 'shopping' | 'settings' | 'notification' | 'favorite' | 'professional' | 'event'
-  | 'pets' | 'education' | 'vehicle';
+  | 'pets' | 'education' | 'vehicle'
+  | 'close' | 'send' | 'calendar' | 'shield' | 'check' | 'checkDouble'
+  | 'alert' | 'clock' | 'star' | 'user' | 'image' | 'video' | 'mic' | 'play' | 'pause' | 'lock';
 
 type Props = { name: YukuIconName; className?: string; title?: string; variant?: 'tile' | 'plain' };
 
@@ -48,6 +50,22 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
     education: <><path d="M2 5.5C5.8 4 9.5 4.5 12 6.5v14C9.5 18.5 5.8 18 2 19.5v-14Zm20 0c-3.8-1.5-7.5-1-10 1v14c2.5-2 6.2-2.5 10-1v-14Z"/></>,
     event: <><path d="M4 5h16v3a3 3 0 0 0 0 6v3H4v-3a3 3 0 0 0 0-6V5Z"/><path d="M14 7v8" stroke={plain ? "#FFFFFF" : "#6C1CC9"} strokeWidth="1.3" strokeDasharray="1 2"/>{dot(9, 10, 1.5)}</>,
     vehicle: <><path d="m4.2 10 1.5-4.2A2.7 2.7 0 0 1 8.2 4h7.6a2.7 2.7 0 0 1 2.5 1.8l1.5 4.2 1.3 1.1c.6.5.9 1.2.9 2v4.2c0 .9-.7 1.6-1.6 1.6h-.8v1a1.6 1.6 0 0 1-3.2 0v-1H7.6v1a1.6 1.6 0 0 1-3.2 0v-1h-.8A1.6 1.6 0 0 1 2 17.3v-4.2c0-.8.3-1.5.9-2L4.2 10Zm1.8-.3h12l-1.1-3.1a.8.8 0 0 0-.8-.6H7.9a.8.8 0 0 0-.8.6L6 9.7Z"/><circle cx="6.5" cy="14.5" r="1.3" fill={plain ? "#FFFFFF" : "#6C1CC9"}/><circle cx="17.5" cy="14.5" r="1.3" fill={plain ? "#FFFFFF" : "#6C1CC9"}/></>,
+    close: <><path d="M5 3.6 12 10.6l7-7a1.8 1.8 0 0 1 2.5 2.5l-7 7 7 7a1.8 1.8 0 0 1-2.5 2.5l-7-7-7 7a1.8 1.8 0 0 1-2.5-2.5l7-7-7-7A1.8 1.8 0 0 1 5 3.6Z"/></>,
+    send: <><path d="m2.3 3.1 19.1 8a1 1 0 0 1 0 1.8l-19.1 8a1 1 0 0 1-1.3-1.2l2-6.1 9-1.7-9-1.7-2-5.9a1 1 0 0 1 1.3-1.2Z"/></>,
+    calendar: <><path d="M6 2a1.5 1.5 0 0 1 3 0v1h6V2a1.5 1.5 0 0 1 3 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h1V2Zm-1 7v9h14V9H5Z"/><path d="m9 13 2 2 4-4" fill="none" stroke="#7024C9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></>,
+    shield: <><path d="M12 2 21 5v6c0 5.5-3.8 9.2-9 11-5.2-1.8-9-5.5-9-11V5l9-3Z"/><path d="m8 11.8 2.6 2.6 5.5-5.5" fill="none" stroke="#7024C9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
+    check: <><path d="m3 12.5 5.5 5.2L21 5.5l-2.2-2.2L8.5 13.6l-3.3-3.2L3 12.5Z"/></>,
+    checkDouble: <><path d="m1.5 12.5 4.2 4 2-2-4.2-4-2 2Zm5.2 0 2.5 2.4L20.8 3.5l-2.1-2.1L8.9 11.2l-2.2-2.1-2 2 2 1.4Zm4.1 4 2.1 2.1L23 8.5l-2.1-2.1-8 8-2.1-2.1-2 2Z"/></>,
+    alert: <><path d="M12 2 1.8 20a1.4 1.4 0 0 0 1.2 2h18a1.4 1.4 0 0 0 1.2-2L12 2Z"/><path d="M12 8v6" stroke="#7024C9" strokeWidth="2.2" strokeLinecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="#7024C9"/></>,
+    clock: <><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm1.5 5v5l3.5 2.2-1.5 2.3-5-3.2V6.5h3Z"/></>,
+    star: <><path d="m12 1.8 3.1 6.3 7 .0-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-.0L12 1.8Z"/></>,
+    user: <><circle cx="12" cy="7.2" r="4.2"/><path d="M3 20c.4-4 3.8-6.2 9-6.2s8.6 2.2 9 6.2c.1 1-.6 1.8-1.6 1.8H4.6c-1 0-1.7-.8-1.6-1.8Z"/></>,
+    image: <><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2" fill="#7024C9"/><path d="m4 18 5-5 3 3 3-4 5 6H4Z" fill="#7024C9"/></>,
+    video: <><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3v-4Z"/></>,
+    mic: <><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5Zm6 7v4h2v-4h-2Z"/></>,
+    play: <><path d="M6 3.5a1.8 1.8 0 0 1 2.7-1.6l12 8.3a2.1 2.1 0 0 1 0 3.6l-12 8.3A1.8 1.8 0 0 1 6 20.5v-17Z"/></>,
+    pause: <><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></>,
+    lock: <><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3h-2V7a2 2 0 1 0-4 0v3H8Z"/></>,
   };
   return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}>{!plain && <rect x="1" y="1" width="22" height="22" rx="7" fill={plain ? "#FFFFFF" : "#6C1CC9"} />}{glyphs[name]}</svg>;
 };

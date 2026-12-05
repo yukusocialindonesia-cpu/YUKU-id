@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {userRole === 'admin' && (
                   <button
                     onClick={() => handleLinkClick('/admin')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/admin'
                         ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs'
                         : 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100'
@@ -175,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {adminAccess?.isSuperAdmin && (
                   <button
                     onClick={() => handleLinkClick('/admin/merchant-partners')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/admin/merchant-partners'
                         ? 'bg-amber-500 text-slate-950 border-amber-500'
                         : 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100'
@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {talentWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/dashboard-talent')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/dashboard-talent'
                         ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                         : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                     currentPath === '/merchant-center'
                       ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                       : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {professionalWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/daftar-jasa-profesional'
                         ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                         : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
@@ -234,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <>
                     <button
                       onClick={() => handleLinkClick('/riwayat-booking')}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/riwayat-booking'
                           ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -247,7 +247,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                     <button
                       onClick={() => handleLinkClick('/verifikasi-ktp')}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/verifikasi-ktp'
                           ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -304,6 +304,81 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             <User className="w-3.5 h-3.5 text-[#6C1DC9]" />
                             <span>Profil Saya</span>
                           </button>
+                        )}
+                        {userRole === 'admin' && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/admin')}
+                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                          <span>Admin Panel</span>
+                        </button>
+                        )}
+                        {talentWorkspaceAvailable && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/dashboard-talent')}
+                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          <span>Dashboard Talent</span>
+                        </button>
+                        )}
+                        {customerAvailable && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/riwayat-booking')}
+                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                          <span>Pesanan Saya</span>
+                        </button>
+                        )}
+                        {adminAccess?.isSuperAdmin && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/admin/merchant-partners')}
+                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                          <span>Review Merchant</span>
+                        </button>
+                        )}
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/merchant-center')}
+                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <Store className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                          <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
+                        </button>
+                        {professionalWorkspaceAvailable && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/daftar-jasa-profesional')}
+                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                          <span>Pengajuan Profesional</span>
+                        </button>
+                        )}
+                        {customerAvailable && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick('/verifikasi-ktp')}
+                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>Verifikasi KTP</span>
+                        </button>
                         )}
                         <button
                           type="button"

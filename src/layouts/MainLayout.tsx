@@ -65,7 +65,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
   return (
     <div
-      className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24133D] ${
+      className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24212A] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >

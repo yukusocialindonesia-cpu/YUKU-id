@@ -927,6 +927,7 @@ html {
   flex: 1 1 0% !important;
   background-color: #F7F7F8 !important;
   min-height: 0 !important;
+  padding-top: 0 !important;
   overflow-x: clip !important;
   overflow-y: auto !important;
   overscroll-behavior-y: contain;

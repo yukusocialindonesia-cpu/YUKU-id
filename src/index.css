@@ -2912,7 +2912,5 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     color: #7024C9 !important;
   }
 
-  .native-app .yuku-app-home {
-    padding-bottom: max(132px, calc(env(safe-area-inset-bottom, 0px) + 112px)) !important;
-  }
+  /* Bottom-nav clearance belongs to the scrollable main element, not this feed. */
 }

@@ -85,7 +85,7 @@ export const renderActivityCategoryIcon = (
 ): ReactNode => (
   <YukuIcon
     name={resolveActivityCategoryIcon(iconName, title, categoryId)}
-    className={className}
+    className={`yuku-icon-category ${className}`}
     variant="tile"
   />
 );

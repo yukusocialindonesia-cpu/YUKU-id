@@ -122,8 +122,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] border bg-white shadow-[0_5px_12px_rgba(79,22,157,0.13)] transition-all duration-200 group-hover:-translate-y-0.5 group-active:translate-y-0 motion-reduce:transition-none ${selectedCategoryId === cat.id ? 'border-[#CDB2F0] shadow-[0_6px_14px_rgba(104,25,200,0.18)]' : 'border-[#EEE7F7]'}`}>
-                  <YukuCategoryIcon name={getCategoryIconName(cat)} variant="raised" className="h-[25px] w-[25px] shrink-0" title={cat.title} />
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] border bg-white text-[#6819C8] shadow-[0_5px_12px_rgba(79,22,157,0.13)] transition-all duration-200 group-hover:-translate-y-0.5 group-active:translate-y-0 motion-reduce:transition-none ${selectedCategoryId === cat.id ? 'border-[#CDB2F0] shadow-[0_6px_14px_rgba(104,25,200,0.18)]' : 'border-[#EEE7F7]'}`}>
+                  <YukuCategoryIcon name={getCategoryIconName(cat)} className="h-[25px] w-[25px] shrink-0" title={cat.title} />
                 </span>
                 <span className={`line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}

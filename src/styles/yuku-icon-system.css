@@ -1,20 +1,30 @@
-/* Clean YUKU icon baseline: flat, consistent, without decorative filters. */
-.native-app svg.lucide {
+/* One YUKU pictogram family across every route: solid brand-purple tile, white symbol. */
+svg.lucide {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 7px;
+  background: #7024C9 !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
   shape-rendering: geometricPrecision;
   filter: none !important;
-}
-
-.native-app .yuku-app-home .yuku-home-service-mode-icon,
-.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
-.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
   box-shadow: none !important;
-  filter: none !important;
 }
 
-.native-app .yuku-app-home .yuku-home-service-mode-icon svg,
-.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
-.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
-  filter: none !important;
+svg.lucide [fill]:not([fill="none"]) {
+  fill: #FFFFFF !important;
+}
+
+svg.lucide [stroke] {
+  stroke: #FFFFFF !important;
+}
+
+/* Original YukuIcon SVGs already render their own purple tile and white glyph. */
+svg[aria-label][viewBox="0 0 24 24"]:not(.lucide) {
+  filter: none;
 }

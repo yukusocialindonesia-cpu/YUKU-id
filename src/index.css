@@ -509,6 +509,7 @@ html, body {
 
 .native-app .yuku-app-home {
   gap: 0 !important;
+  padding-bottom: 0 !important;
 }
 
 /* Native homepage uses the document/page scroll. Do not rely on main padding
@@ -560,7 +561,7 @@ html, body {
   max-width: 190px !important;
 }
 .native-app .yuku-app-explore {
-  padding: 0 0 calc(84px + env(safe-area-inset-bottom)) !important;
+  padding-bottom: 0 !important;
 }
 .native-app .yuku-app-explore article {
   overflow: hidden;
@@ -568,7 +569,7 @@ html, body {
   box-shadow: 0 2px 9px rgba(40, 19, 61, .06) !important;
 }
 .native-app .yuku-app-community {
-  padding: 8px 0 calc(92px + env(safe-area-inset-bottom)) !important;
+  padding: 8px 0 0 !important;
 }
 .native-app .yuku-app-community section {
   border-color: #E7E7EB !important;
@@ -584,7 +585,7 @@ html, body {
   background: #FBF9FE !important;
 }
 .native-app .yuku-app-profile {
-  padding: 12px 0 calc(96px + env(safe-area-inset-bottom)) !important;
+  padding: 12px 0 0 !important;
 }
 .native-app .yuku-app-profile form {
   border-radius: 18px !important;

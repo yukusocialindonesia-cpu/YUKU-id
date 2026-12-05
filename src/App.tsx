@@ -344,7 +344,7 @@ export default function App() {
         }
       >
         <div hidden={currentPath !== '/'} aria-hidden={currentPath !== '/'}>
-          <HomePage onNavigate={handleNavigate} />
+          <HomePage onNavigate={handleNavigate} isActive={currentPath === '/'} />
         </div>
         {keepBrowseMounted && (
           <div hidden={currentPath !== '/talent'} aria-hidden={currentPath !== '/talent'}>

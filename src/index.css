@@ -2920,3 +2920,34 @@ body:has(.yuku-home-feed) #root {
     paint-order: stroke fill;
   }
 }
+
+
+/* Homepage activity icons: use the supplied glossy purple icon tiles, without an extra white tile or pulse animation. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
+    width: 52px !important;
+    height: 52px !important;
+    flex: 0 0 52px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child img {
+    display: block !important;
+    width: 52px !important;
+    height: 52px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    filter: none !important;
+  }
+}
+@media (min-width: 768px) {
+  .yuku-home-categories button.group > span:first-child img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+  }
+}

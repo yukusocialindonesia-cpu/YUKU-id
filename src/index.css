@@ -468,6 +468,9 @@ html, body {
    Scoped to Capacitor mobile only. Desktop web and data flows
    remain unchanged. Keep surfaces flat and backgrounds simple.
    ========================================================= */
+.native-app {
+  --yuku-native-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+}
 .native-app,
 .native-app body {
   min-height: 100%;
@@ -634,30 +637,18 @@ html, body {
 }
 
 
-/* Native Android/iOS: keep the home logo below the operating-system status bar. */
-.native-app .yuku-native-home-brand {
-  padding-top: calc(env(safe-area-inset-top, 24px) + 8px) !important;
-  min-height: calc(env(safe-area-inset-top, 24px) + 60px) !important;
-}
-
-
-/* Native app logo sizing: compact on phones, slightly larger on tablets. */
+ /* Native home logo size is shared across routes; tablets receive a small increase. */
 .native-app .yuku-native-home-brand img {
   width: auto !important;
-  height: clamp(48px, 12vw, 52px) !important;
-  max-height: 52px !important;
-  object-fit: contain;
+  height: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
 }
 @media (min-width: 768px) {
   .native-app .yuku-native-home-brand img {
-    height: 52px !important;
-    max-height: 52px !important;
+    height: 48px !important;
+    max-height: 48px !important;
   }
-}
-/* Keep a reliable status-bar clearance even when the WebView reports zero inset. */
-.native-app .yuku-native-home-brand {
-  padding-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 6px) !important;
-  min-height: calc(max(env(safe-area-inset-top, 0px), 24px) + 54px) !important;
 }
 
 /* Native bottom navigation: keep five tab labels compact and balanced on phones.
@@ -670,18 +661,13 @@ html, body {
    need individual offsets and never stack the inset twice.
    ========================================================= */
 .native-app .yuku-app-shell > main {
-  padding-top: max(env(safe-area-inset-top, 0px), 24px) !important;
+  padding-top: var(--yuku-native-safe-top) !important;
 }
 
-/* The shared main boundary owns status-bar clearance; keep the brand row compact
-   so the logo sits visually higher without entering the system status-bar area. */
+/* The shared main boundary owns the single Android status-bar inset. */
 .native-app .yuku-native-home-brand {
   padding-top: 0 !important;
   min-height: 48px !important;
-}
-.native-app .yuku-native-home-brand img {
-  height: 46px !important;
-  max-height: 46px !important;
 }
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
  .yuku-explore-filter-sticky {
@@ -996,10 +982,10 @@ html {
   position: absolute !important;
   z-index: -1 !important;
   pointer-events: none !important;
-  top: calc(-1 * max(env(safe-area-inset-top, 0px), 24px)) !important;
+  top: calc(-1 * var(--yuku-native-safe-top)) !important;
   left: -100vw !important;
   width: 200vw !important;
-  height: max(env(safe-area-inset-top, 0px), 24px) !important;
+  height: var(--yuku-native-safe-top) !important;
   background: #F7F7F8 !important;
   opacity: 1 !important;
 }
@@ -1268,7 +1254,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
 /* Native Beranda: keep the brand row fully below Android's clock and status icons. */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  padding-top: max(env(safe-area-inset-top, 0px), 32px) !important;
+  padding-top: var(--yuku-native-safe-top) !important;
 }
 
 
@@ -1547,7 +1533,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   /* The status-bar area and sticky search/filter block share one solid canvas. */
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
     top: 0 !important;
-    padding-top: max(env(safe-area-inset-top, 0px), 30px) !important;
+    padding-top: var(--yuku-native-safe-top) !important;
     background: #F7F7F8 !important;
     background-color: #F7F7F8 !important;
     background-image: none !important;

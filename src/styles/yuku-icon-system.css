@@ -67,3 +67,51 @@
 .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
   color: #7024C9 !important;
 }
+
+/* YUKU premium icon finish — one royal-purple family with restrained embossed depth.
+   Keep icon silhouettes intact so existing navigation and actions remain familiar. */
+.native-app svg.lucide {
+  color: #7024C9 !important;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.72))
+    drop-shadow(0 2px 2px rgba(82,35,135,.16));
+  shape-rendering: geometricPrecision;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+/* Solid purple controls need a white glyph for contrast. */
+.native-app [class*="bg-[#7024C9]"] svg.lucide,
+.native-app [class*="bg-[#6C1DC9]"] svg.lucide,
+.native-app [class*="bg-[#661EC8]"] svg.lucide,
+.native-app .yuku-app-bottom-nav .bg-\[\#7024C9\] svg.lucide {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 1px 1px rgba(45,15,82,.20));
+}
+
+/* Raised icon wells: soft ivory/lavender surface, never multicolor glyphs. */
+.native-app .yuku-app-home .yuku-home-service-mode-icon,
+.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
+.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+  border: 1px solid rgba(112,36,201,.12) !important;
+  box-shadow:
+    0 5px 12px rgba(82,35,135,.10),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(112,36,201,.04) !important;
+}
+
+.native-app .yuku-app-bottom-nav svg.lucide {
+  stroke-width: 2.3;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.8))
+    drop-shadow(0 2px 2px rgba(82,35,135,.15));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .native-app button:active svg.lucide {
+    transform: translateY(1px) scale(.96);
+  }
+}

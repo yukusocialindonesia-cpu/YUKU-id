@@ -167,7 +167,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   selected
                     ? 'bg-[#F4F4F6] text-[#53169D]'
-                    : 'text-[#6B6872] hover:bg-[#FAF7FE] hover:text-[#7024C9]'
+                    : 'text-[#6B6872] hover:bg-[#F4F4F6] hover:text-[#53169D]'
                 }`}
               >
                 <span className={`flex h-7 w-7 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>

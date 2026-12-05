@@ -44,7 +44,8 @@ const formatTime = (value: string) => {
 };
 
 export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
-  const { user, isAuthLoading, isAuthenticated } = useAuth();
+  const { user, role, accessSnapshot, isAuthLoading, isAuthenticated } = useAuth();
+  const canPublishPost = role === 'talent' && accessSnapshot?.capabilities.talent?.status === 'approved';
   const [activeTopic, setActiveTopic] = useState('Semua');
   const [draft, setDraft] = useState('');
   const [draftTopic, setDraftTopic] = useState<CommunityTopic>('Pertemanan');
@@ -216,7 +217,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               </div>
               {isAuthLoading ? (
                 <div className="mt-4 rounded-xl bg-[#F4F4F6] p-4 text-xs text-slate-500">Memeriksa akun...</div>
-              ) : isAuthenticated ? (
+              ) : canPublishPost ? (
                 <>
                   <textarea value={draft} onChange={(event) => setDraft(event.target.value)}
                     placeholder="Apa yang sedang kamu pikirkan?" rows={2} maxLength={1200}
@@ -238,6 +239,10 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                   </div>
                   <p className="mt-2 text-right text-[10px] text-slate-400">{draft.length}/1200 karakter</p>
                 </>
+              ) : isAuthenticated ? (
+                <div className="mt-4 rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 text-xs leading-5 text-[#77747F]">
+                  Hanya Talent terverifikasi yang dapat membuat postingan. Member tetap bisa menyukai dan berkomentar.
+                </div>
               ) : (
                 <button type="button" onClick={() => onNavigate('/login')}
                   className="mt-4 flex w-full items-center justify-between rounded-xl border border-[#E5DCEB] bg-[#F4F4F6] px-4 py-3 text-left text-xs font-bold text-[#6C1DC9] transition hover:bg-[#F4F4F6]">

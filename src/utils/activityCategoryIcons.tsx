@@ -46,6 +46,8 @@ const iconNameAliases: Record<string, YukuIconName> = {
 };
 
 const titlePatterns: Array<[RegExp, YukuIconName]> = [
+  [/\\b(belajar|produktivitas|kursus|skill|pendidikan)\\b/, 'education'],
+  [/\\b(kreatif|konten|content|seni|art|craft|desain|design)\\b/, 'art'],
   [/\b(jalan|wisata|liburan|travel|trip|lokasi)\b/, 'travel'],
   [/\b(belanja|shopping|lifestyle|shop)\b/, 'payment'],
   [/\b(olahraga|sport|fitness|gym|hobi|badminton|jogging)\b/, 'sports'],

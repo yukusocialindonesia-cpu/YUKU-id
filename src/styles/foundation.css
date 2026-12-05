@@ -332,13 +332,6 @@ p[class*="text-[11.5px]"] {
   border-radius: var(--yuku-radius-control);
 }
 
-.yuku-surface {
-  background: var(--yuku-surface);
-  border: 1px solid var(--yuku-primary-border);
-  border-radius: var(--yuku-radius-card);
-  box-shadow: var(--yuku-shadow-card);
-}
-
 .yuku-page-canvas {
   background: var(--yuku-background);
   color: var(--yuku-text);
@@ -389,36 +382,11 @@ main { min-width: 0; }
 }
 *::-webkit-scrollbar-track { background: transparent; }
 
-/* Shared classes are available to every page and reusable component. */
+/* Shared page canvas class remains available to reusable pages. */
 .yuku-page-canvas {
   background: var(--yuku-canvas);
   color: #24212A;
 }
-.yuku-surface {
-  background: var(--yuku-panel);
-  border: 1px solid var(--yuku-line);
-  border-radius: var(--yuku-card-radius);
-  box-shadow: var(--yuku-card-shadow);
-}
-.yuku-panel-elevated {
-  background: var(--yuku-panel);
-  border: 1px solid var(--yuku-line);
-  border-radius: var(--yuku-card-radius);
-  box-shadow: var(--yuku-panel-shadow);
-}
-.yuku-primary-action {
-  color: #fff;
-  background: linear-gradient(135deg, var(--yuku-brand-primary), var(--yuku-brand-secondary));
-  border: 1px solid transparent;
-  border-radius: var(--yuku-control-radius);
-  box-shadow: 0 5px 14px rgba(108, 29, 201, .18);
-  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
-}
-.yuku-primary-action:hover {
-  filter: brightness(1.04);
-  box-shadow: 0 8px 20px rgba(108, 29, 201, .22);
-}
-.yuku-primary-action:active { transform: translateY(1px); }
 
 /* Avoid horizontal page drift on compact phones without changing intentional carousels. */
 @media (max-width: 640px) {

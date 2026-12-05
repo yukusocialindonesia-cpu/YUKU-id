@@ -112,6 +112,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative mx-3 mt-2 h-[280px] sm:mx-6 sm:h-[280px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(108,29,201,0.12)] ring-1 ring-[#6C1DC9]/15 md:absolute md:inset-0 md:m-0 md:h-auto md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:ring-0">
         {total > 0 ? (
           slides.map((slide, index) => {
+            // Slides share one viewport-sized box; mount only the current slide
+            // and neighbors so distant lazy images do not all download on entry.
+            const isNearActive = total <= 3
+              || index === active
+              || index === (active + 1) % total
+              || index === (active - 1 + total) % total;
+            if (!isNearActive) return null;
             const isCurrent = index === active;
             const mobileImageUrl = slide.mobile_image_url || slide.image_url;
             const isMobilePopout = isTransparentPopoutUrl(mobileImageUrl);

@@ -59,7 +59,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       const category = categories.find(official.match);
       return category ? { ...category, title: official.title, iconCategoryId: official.key } : null;
     })
-    .filter((category): category is ActivityCategory => category !== null);
+    .filter((category): category is ActivityCategory & { iconCategoryId: string } => category !== null);
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">

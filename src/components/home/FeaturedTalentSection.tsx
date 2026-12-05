@@ -12,6 +12,13 @@ import {
 import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
 import { supabase } from '../../lib/supabase';
 
+type FeaturedTalentCache = { talents: TalentProfile[]; mediaTypesByTalent: Record<string, string[]>; updatedAt: number };
+
+// Keep the last Beranda result briefly so returning from a Talent detail feels instant.
+// The normal loader refreshes it after the short freshness window.
+let featuredTalentCache: FeaturedTalentCache | null = null;
+const FEATURED_TALENT_CACHE_TTL_MS = 60_000;
+
 interface FeaturedTalentSectionProps {
   onSelectTalent: (talentId: string) => void;
   onViewAllClick: () => void;
@@ -21,9 +28,12 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   onSelectTalent,
   onViewAllClick,
 }) => {
-  const [talents, setTalents] = useState<TalentProfile[]>([]);
-  const [mediaTypesByTalent, setMediaTypesByTalent] = useState<Record<string, string[]>>({});
-  const [loading, setLoading] = useState(true);
+  const cachedAtMount = featuredTalentCache && Date.now() - featuredTalentCache.updatedAt < FEATURED_TALENT_CACHE_TTL_MS
+    ? featuredTalentCache
+    : null;
+  const [talents, setTalents] = useState<TalentProfile[]>(() => cachedAtMount?.talents ?? []);
+  const [mediaTypesByTalent, setMediaTypesByTalent] = useState<Record<string, string[]>>(() => cachedAtMount?.mediaTypesByTalent ?? {});
+  const [loading, setLoading] = useState(!cachedAtMount);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
   const reduceMotion = useReducedMotion();
@@ -66,9 +76,9 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
 
       // Ambil indikator media dalam kelompok kecil agar query tetap aman untuk daftar panjang.
       const talentIds = data.map((talent) => talent.id);
+      let grouped: Record<string, string[]> = {};
       if (talentIds.length > 0) {
         try {
-          const grouped: Record<string, string[]> = {};
           for (let i = 0; i < talentIds.length; i += 100) {
             const batchIds = talentIds.slice(i, i + 100);
             const { data: mediaRows, error } = await supabase
@@ -83,14 +93,13 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
               grouped[media.talent_id] = types;
             });
           }
-          setMediaTypesByTalent(grouped);
         } catch {
           // Informasi media hanya indikator tambahan; kartu tetap tampil jika query gagal.
-          setMediaTypesByTalent({});
+          grouped = {};
         }
-      } else {
-        setMediaTypesByTalent({});
       }
+      setMediaTypesByTalent(grouped);
+      featuredTalentCache = { talents: data, mediaTypesByTalent: grouped, updatedAt: Date.now() };
     } catch (err: any) {
       setErrorMsg(err.message || 'Gagal memuat data Talent dari Supabase.');
     } finally {
@@ -101,6 +110,10 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   // Muat profil pilihan saat section mendekati layar agar request marketplace
   // tidak membebani proses awal membuka Beranda.
   useEffect(() => {
+    // Reuse a fresh result immediately when returning from Talent detail.
+    if (featuredTalentCache && Date.now() - featuredTalentCache.updatedAt < FEATURED_TALENT_CACHE_TTL_MS) {
+      return;
+    }
     let active = true;
     let requested = false;
     let observer: IntersectionObserver | null = null;

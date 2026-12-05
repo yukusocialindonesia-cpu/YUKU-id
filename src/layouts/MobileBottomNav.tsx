@@ -55,11 +55,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const items: NavEntry[] = [
     { label: 'Beranda', route: '/', icon: <YukuIcon name="home" className={icon} />, onPress: () => onNavigate('/') },
     { label: 'Jelajah', route: '/talent', icon: <YukuIcon name="explore" className={icon} />, onPress: () => onNavigate('/talent') },
-    { label: 'Komunitas', route: '/komunitas', icon: <YukuIcon name="activity" className={icon} />, onPress: () => onNavigate('/komunitas') },
+    { label: 'Komunitas', route: '/komunitas', icon: <YukuIcon name="friends" className={icon} />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
       route: null,
-      icon: <YukuIcon name="messages" className={icon} />,
+      icon: <YukuIcon name="menu" className={icon} />,
       onPress: () => setIsMenuOpen(true),
     },
     { label: 'Profil', route: profileRoute, icon: <YukuIcon name="profile" className={icon} />, onPress: openProfile },

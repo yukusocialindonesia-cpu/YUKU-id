@@ -39,14 +39,12 @@ export const resolveActivityCategoryIcon = (
   title: string,
   categoryId?: string,
 ): YukuCategoryIconName => {
-  if (categoryId && categoryIdIcons[categoryId]) return categoryIdIcons[categoryId];
-
   const normalized = title.toLowerCase().replace(/[_-]+/g, ' ');
   for (const [pattern, icon] of titlePatterns) {
     if (pattern.test(normalized)) return icon;
   }
 
-  // Legacy icon-name fallback for records whose title is not descriptive.
+  // Respect the icon configured in Admin when the title has no canonical match.
   const icon = iconName.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (['game', 'gamepad', 'gamepad2'].includes(icon)) return 'gaming';
   if (['shopping', 'shoppingbag', 'shoppingcart'].includes(icon)) return 'shopping';
@@ -55,7 +53,9 @@ export const resolveActivityCategoryIcon = (
   if (['calendar', 'calendarcheck', 'ticket', 'event'].includes(icon)) return 'event';
   if (['dumbbell', 'trophy', 'sports'].includes(icon)) return 'sports';
   if (['graduationcap', 'education', 'book'].includes(icon)) return 'learning';
-  if (['users', 'friends', 'messagesquare', 'messagecircle', 'chat'].includes(icon)) return 'conversation';
+  if (['dumbbell', 'trophy', 'sports', 'users'].includes(icon)) return 'sports';
+  if (['friends', 'messagesquare', 'messagecircle', 'chat'].includes(icon)) return 'conversation';
+  if (categoryId && categoryIdIcons[categoryId]) return categoryIdIcons[categoryId];
   return 'conversation';
 };
 

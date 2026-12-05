@@ -256,12 +256,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       >
         <div className="md:max-w-xl">
 
-          <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-white tracking-tight mb-1 md:mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
+          <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-[#3D1174] tracking-tight mb-1 md:mb-4">
             <span className="hero-slogan-enter">Cari teman</span>{' '}
-            <span className="hero-slogan-enter hero-slogan-enter-delay text-white">untuk setiap momen.</span>
+            <span className="hero-slogan-enter hero-slogan-enter-delay text-[#6C1DC9]">untuk setiap momen.</span>
           </h1>
 
-          <p className="max-w-2xl text-[14px] leading-relaxed sm:text-base md:text-lg md:leading-relaxed text-white/90">
+          <p className="max-w-2xl text-[14px] leading-relaxed sm:text-base md:text-lg md:leading-relaxed text-slate-700">
             Temukan teman aktivitas dan layanan pilihan dalam satu tempat.
           </p>
         </div>
@@ -270,10 +270,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <SearchActivityWidget onSearch={onSearch} />
           {/* HP: tiga poin keamanan dalam satu baris (huruf kecil), tombol daftar satu baris penuh di bawahnya.
               Layar sangat sempit: poin boleh turun baris. Layar lebar: satu baris seperti semula. */}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-white/90 md:justify-start md:gap-x-5 md:gap-y-1.5 md:text-xs">
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-white/80" />Ruang publik & aman</span>
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-white/80" />Bukan aplikasi kencan</span>
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-white/80" />Verifikasi 18+</span>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 md:justify-start md:gap-x-5 md:gap-y-1.5 md:text-xs">
+            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6C1DC9]/70" />Ruang publik & aman</span>
+            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6C1DC9]/70" />Bukan aplikasi kencan</span>
+            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6C1DC9]/70" />Verifikasi 18+</span>
             <button
               type="button"
               onClick={onRegisterCustomerClick}

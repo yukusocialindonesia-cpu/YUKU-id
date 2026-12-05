@@ -974,7 +974,7 @@ html {
 }
 .native-app .yuku-app-shell:has(.yuku-app-explore) > main {
   flex: 1 1 0% !important;
-  background-color: #F7F3FC !important;
+  background-color: #F7F7F8 !important;
   min-height: 0 !important;
   overflow-x: clip !important;
   overflow-y: auto !important;
@@ -1003,8 +1003,8 @@ html {
   /* Preserve the status-bar background while raising Jelajah controls. */
   margin-top: 0 !important;
   padding-top: 2px !important;
-  background: #F7F3FC !important;
-  background-color: #F7F3FC !important;
+  background: #F7F7F8 !important;
+  background-color: #F7F7F8 !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1019,7 +1019,7 @@ html {
   left: -100vw !important;
   width: 200vw !important;
   height: max(env(safe-area-inset-top, 0px), 24px) !important;
-  background: #F7F3FC !important;
+  background: #F7F7F8 !important;
   opacity: 1 !important;
 }
 
@@ -1102,44 +1102,8 @@ html {
 }
 
 
-/* Native Jelajah: reuse the exact same two-part brand canvas as Beranda:
-   the lavender base plus the YUKU wave artwork. Keep it fixed and aligned identically. */
-.native-app body:has(.yuku-app-explore) {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-.native-app body:has(.yuku-app-explore) #root,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell,
-.native-app body:has(.yuku-app-explore) .yuku-app-shell > main,
-.native-app .yuku-app-explore {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-/* Keep the sticky search/filter area fully opaque while reusing the
-   exact same fixed lavender + wave background as the Jelajah page canvas. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background: transparent !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
+/* Native Jelajah: use the shared neutral mobile canvas.
+   Sticky filter opacity and scroll behavior are defined in the responsive rules below. */
 /* WEB — shared YUKU lavender identity (native app is intentionally excluded).
    Beranda uses the existing lightweight SVG artwork; Jelajah keeps a calm
    lavender canvas and opaque filter controls. Cards remain white. */
@@ -1426,7 +1390,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 /* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
 @media (max-width: 767px) {
   .native-app .yuku-home-feed {
-    background: #FBF8FF !important;
+    background: #F7F7F8 !important;
     background-image: none !important;
   }
 
@@ -1449,13 +1413,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background-color: #F4F4F6 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
-    background: #F4F4F6 !important;
+    background: #F7F7F8 !important;
   }
 
   .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
-    background-color: #F0E7F9 !important;
+    background-color: #FFFFFF !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1479,14 +1443,14 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   html,
   body,
   #root {
-    background-color: #F4F4F6 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
   }
   body {
-    background: #F4F4F6 !important;
+    background: #F7F7F8 !important;
   }
   .yuku-app-shell {
-    background: #F4F4F6 !important;
+    background: #F7F7F8 !important;
     background-image: none !important;
   }
   .yuku-app-bottom-nav,
@@ -1504,8 +1468,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-explore-filter-sticky,
   .native-app .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-explore-filter-sticky {
-    background: #F4F4F6 !important;
-    background-color: #F4F4F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1514,7 +1478,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-explore-filter-sticky::before,
   .native-app .yuku-explore-filter-sticky::before,
   html:not(.native-app) .yuku-explore-filter-sticky::before {
-    background: #F4F4F6 !important;
+    background: #F7F7F8 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1531,11 +1495,11 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .yuku-app-explore,
   .yuku-app-community,
   .yuku-app-profile {
-    background-color: #F4F4F6 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
   }
   .yuku-home-feed :where(.yuku-home-service-mode-card) {
-    background: #F0E7F9 !important;
+    background: #FFFFFF !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1552,20 +1516,20 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-home-feed,
   .native-app body:has(.yuku-app-home),
   .native-app body:has(.yuku-app-home) #root {
-    background: #F4ECFA !important;
-    background-color: #F4ECFA !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
   }
 
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
   .native-app .yuku-app-header:has(~ main .yuku-app-home) {
-    background: #F4ECFA !important;
-    background-color: #F4ECFA !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
   }
 
   .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
-    background: #EDE1F7 !important;
+    background: #FFFFFF !important;
     border-color: #E2D1F0 !important;
   }
 }
@@ -1603,7 +1567,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-home-feed .yuku-home-service-mode-card:hover {
-    background: #F5F1EB !important;
+    background: #F7F7F8 !important;
   }
 
   .native-app .yuku-home-feed .yuku-home-categories,
@@ -1624,7 +1588,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-home-feed .yuku-home-categories button:hover {
-    background: #F0ECE6 !important;
+    background: #F7F7F8 !important;
   }
 
   .native-app .yuku-home-feed .yuku-home-categories button span:last-child {
@@ -1720,7 +1684,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] > div {
-    background: #F0ECE6 !important;
+    background: #F7F7F8 !important;
   }
 
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="false"] {
@@ -2651,7 +2615,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     min-height: 48px !important;
     border: 1px solid #EAE1F3 !important;
     border-radius: 17px !important;
-    background: linear-gradient(135deg, #FFFFFF 0%, #FBF8FF 100%) !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%) !important;
     box-shadow: 0 4px 13px rgba(73,31,119,.045), inset 0 1px 0 rgba(255,255,255,.9) !important;
   }
 

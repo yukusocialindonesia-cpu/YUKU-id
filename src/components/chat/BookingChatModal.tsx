@@ -450,7 +450,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Message List */}
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[radial-gradient(ellipse_at_top,_rgba(238,229,255,0.28),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F3FB_100%)] p-3.5 sm:p-4">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#F7F7F8] p-3.5 sm:p-4">
           {migrationMissing ? (
             <div className="space-y-1.5 rounded-2xl border border-amber-200/90 bg-amber-50/95 p-4 text-xs text-amber-900 shadow-sm">
               <div className="font-bold flex items-center gap-1.5">

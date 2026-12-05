@@ -16,13 +16,13 @@ const paths: Record<YukuCategoryIconName, React.ReactNode> = {
   friends: <><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 13.5a4.2 4.2 0 0 1 3.5 4.2V19h-3"/></>,
 };
 
-type Props = { name: YukuCategoryIconName; className?: string; title?: string };
+type Props = { name: YukuCategoryIconName; className?: string; title?: string; variant?: 'default' | 'raised' };
 
 /** One consistent nine-icon family: same rounded tile, white outline, stroke and proportions. */
-export const YukuCategoryIcon: React.FC<Props> = ({ name, className = 'h-10 w-10', title }) => (
+export const YukuCategoryIcon: React.FC<Props> = ({ name, className = 'h-10 w-10', title, variant = 'default' }) => (
   <svg viewBox="0 0 24 24" className={className} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false">
-    <rect x="0.5" y="0.5" width="23" height="23" rx="7.5" fill="#6C1CC9" />
-    <g fill="none" stroke="#FFFFFF" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    {variant === 'default' && <rect x="0.5" y="0.5" width="23" height="23" rx="7.5" fill="#6C1CC9" />}
+    <g fill="none" stroke={variant === 'raised' ? "#6819C8" : "#FFFFFF"} strokeWidth={variant === 'raised' ? 2.25 : 1.75} strokeLinecap="round" strokeLinejoin="round">
       {paths[name]}
     </g>
   </svg>

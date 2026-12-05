@@ -723,10 +723,6 @@ body {
   margin-block: 0 !important;
   scroll-margin-top: 66px;
 }
-.native-app .yuku-app-home .yuku-home-categories > section {
-  padding-top: 32px !important;
-  padding-bottom: 8px !important;
-}
 .native-app .yuku-app-home .yuku-home-featured > section {
   padding-block: 8px !important;
 }
@@ -1611,21 +1607,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-top: 4px !important;
     padding-bottom: 4px !important;
   }
-  .native-app .yuku-app-home .yuku-home-categories > section {
-    padding-top: 32px !important;
-    padding-bottom: 24px !important;
-  }
   .native-app .yuku-app-home .yuku-home-mode > section > div > div:first-child,
   .native-app .yuku-app-home .yuku-home-categories > section > div > div:first-child {
     margin-bottom: 8px !important;
-  }
-}
-
-/* Android Beranda: add breathing room above the fixed bottom navigation
-   by lifting the category block slightly; keep card dimensions unchanged. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home > .yuku-home-categories {
-    margin-top: -12px !important;
   }
 }
 

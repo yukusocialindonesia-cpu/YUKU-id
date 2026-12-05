@@ -141,8 +141,8 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </h3>
                 {talent.isVerified === true && <VerifiedBadge />}
               </div>
-              <span aria-hidden="true" className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-white/95 bg-white font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "min-h-8 px-2 text-[10px]" : "min-h-9 px-3 text-[11px]"}`}>
-                Lihat Profil <ArrowRight className={compactCta ? "h-2.5 w-2.5" : "h-3 w-3"} />
+              <span aria-hidden="true" className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-white/95 bg-white font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "min-h-7 px-1.5 text-[9px] gap-0.5" : "min-h-9 px-3 text-[11px]"}`}>
+                Lihat Profil <ArrowRight className={compactCta ? "h-2 w-2" : "h-3 w-3"} />
               </span>
             </div>
             {showHeadline && talent.headline && (

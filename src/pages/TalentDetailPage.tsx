@@ -635,6 +635,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           imageClassName="w-full h-full object-cover object-[50%_25%]"
                           lightboxImageClassName="!max-h-[78vh] !max-w-[min(88vw,420px)]"
                           referrerPolicy="no-referrer"
+                          loading="eager"
+                          fetchPriority="high"
                           onError={() => setAvatarFailed(true)}
                         />
                       ) : (
@@ -654,12 +656,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       >
                         <Share2 className="h-4 w-4" />
                         Bagikan Profil
-                        Bagikan Profil
                       </button>
                     </div>
-                    <div className="relative mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
-                    </div>
-
                     <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -746,7 +744,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           <audio
                             ref={voiceRef}
                             src={voiceMedia[0].media_url}
-                            preload="metadata"
+                            preload="none"
                             onPlay={() => setVoicePlaying(true)}
                             onPause={() => setVoicePlaying(false)}
                             onEnded={() => { setVoicePlaying(false); setVoiceTime(0); }}
@@ -912,7 +910,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </div>
                       <audio
                         controls
-                        preload="metadata"
+                        preload="none"
                         src={voice.media_url}
                         onError={(e) => handleMediaUrlError(voice, e.currentTarget)}
                         className="w-full h-9 rounded-lg"
@@ -953,7 +951,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           src={photo.media_url}
                           alt={photo.caption || `Foto ${talent.name}`}
                           className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
                           onError={(e) => {
@@ -989,7 +987,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           <video
                             controls
                             playsInline
-                            preload="metadata"
+                            preload="none"
                             src={vid.media_url}
                             onError={(e) => handleMediaUrlError(vid, e.currentTarget)}
                             className="w-full aspect-video bg-slate-950 object-cover"

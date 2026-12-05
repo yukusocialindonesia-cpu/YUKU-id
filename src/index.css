@@ -2860,13 +2860,19 @@ body:has(.yuku-home-feed) #root {
   top: 0 !important;
   z-index: 30 !important;
   box-sizing: border-box !important;
-  min-height: calc(var(--yuku-native-safe-top) + 60px) !important;
-  padding: calc(var(--yuku-native-safe-top) + 4px) 16px 4px !important;
+  min-height: calc(var(--yuku-native-safe-top) + 50px) !important;
+  padding: calc(var(--yuku-native-safe-top) + 2px) 16px 2px !important;
   background: #F7F7F8 !important;
   background-color: #F7F7F8 !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand img {
+  width: auto !important;
+  height: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
 }
 

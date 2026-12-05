@@ -33,10 +33,6 @@ html, body, #root {
 .native-app .yuku-app-shell {
   background-color: #F7F7F8 !important;
 }
-.native-app .yuku-app-header {
-  background: #FFFFFF !important;
-  border-bottom-color: #E9E9ED !important;
-}
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,
 .native-app .yuku-app-community,

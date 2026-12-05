@@ -85,9 +85,7 @@
 .native-app textarea { font-size: 16px; }
 
 @media (max-width: 380px) {
-  .native-app .yuku-app-header > div { height: 52px !important; }
   .native-app .yuku-app-home > section:first-of-type h1 { font-size: 22px !important; }
-  /* Native dock sizing is owned by its canonical rule below. */
 }
 @media (prefers-reduced-motion: reduce) {
   .native-app * { scroll-behavior: auto !important; }

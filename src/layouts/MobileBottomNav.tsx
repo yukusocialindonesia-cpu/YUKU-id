@@ -155,9 +155,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             (currentPath === item.route ||
               (item.route !== '/' && currentPath.startsWith(item.route)));
           const selected = active || (item.label === 'Menu' && isMenuOpen);
-          const iconTone = item.label === 'Menu'
-            ? 'bg-[#7024C9] text-white shadow-[0_5px_12px_rgba(112,36,201,0.22)]'
-            : 'bg-[#F2EBFB] text-[#7024C9] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_6px_rgba(112,36,201,0.09)]';
+          const iconTone = selected ? 'text-[#6C1DC9]' : 'text-[#8A8294]';
 
           return (
             <li key={item.label} className="min-w-0">
@@ -172,13 +170,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                     : 'text-[#81758E] hover:bg-[#FAF7FE] hover:text-[#7024C9]'
                 }`}
               >
-                <span className={`relative flex h-8 w-8 items-center justify-center rounded-[11px] transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
-                  iconTone
-                } ${
-                  selected
-                    ? 'z-10 -translate-y-0.5 scale-[1.04] ring-2 ring-white shadow-[0_4px_10px_rgba(65,31,97,0.12)]'
-                    : 'scale-100 group-hover:-translate-y-0.5'
-                }`}>
+                <span className={`flex h-7 w-7 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none transition-all duration-200 motion-reduce:transition-none ${selected ? "font-extrabold tracking-[0.01em] text-[#53169D]" : ""}`}>{item.label}</span>

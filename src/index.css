@@ -2647,3 +2647,35 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background: transparent !important;
   }
 }
+
+
+/* Final Beranda header-to-banner join: one compact, aligned mobile rhythm. */
+@media (max-width: 767px) {
+  .native-app .yuku-native-home-brand {
+    display: flex !important;
+    flex: 0 0 auto;
+    min-height: 68px !important;
+    align-items: center !important;
+    padding: 4px 16px 5px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-native-home-brand img {
+    width: auto !important;
+    height: 58px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+  }
+
+  .native-app .yuku-app-home > section:first-of-type {
+    padding-top: 2px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+  }
+}

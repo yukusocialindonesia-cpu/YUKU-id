@@ -59,7 +59,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
               aria-label="Alur proses YUKU: cari talent, pilih jadwal, konfirmasi aktivitas, dan beri ulasan"
             >
               {HOW_IT_WORKS_STEPS.map((item, index) => {
-                const Icon = STEP_ICONS[index % STEP_ICONS.length];
+                const icon = STEP_ICONS[index % STEP_ICONS.length];
                 return (
                   <React.Fragment key={item.step}>
                     <span

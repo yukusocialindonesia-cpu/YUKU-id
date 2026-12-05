@@ -23,15 +23,15 @@ const categoryIdIcons: Record<string, YukuCategoryIconName> = {
 };
 
 const titlePatterns: Array<[RegExp, YukuCategoryIconName]> = [
-  [/\\b(belajar|produktivitas|kursus|skill|pendidikan)\\b/, 'learning'],
-  [/\\b(kreatif|konten|content|seni|art|craft|desain|design|nonton|film|bioskop|foto|kamera|photography)\\b/, 'creative'],
-  [/\\b(jalan|wisata|liburan|travel|trip|lokasi)\\b/, 'travel'],
-  [/\\b(belanja|shopping|lifestyle|shop)\\b/, 'shopping'],
-  [/\\b(olahraga|sport|fitness|gym|hobi|badminton|jogging)\\b/, 'sports'],
-  [/\\b(game|gaming|mabar|esport)\\b/, 'gaming'],
-  [/\\b(ngobrol|mengobrol|chat|curhat|voice|diskusi|teman)\\b/, 'conversation'],
-  [/\\b(ngopi|makan|kuliner|kafe|cafe|coffee|resto|restaurant)\\b/, 'food'],
-  [/\\b(acara|event|kondangan|wisuda|gathering|seminar|konser)\\b/, 'event'],
+  [/\b(belajar|produktivitas|kursus|skill|pendidikan)\b/, 'learning'],
+  [/\b(kreatif|konten|content|seni|art|craft|desain|design|nonton|film|bioskop|foto|kamera|photography)\b/, 'creative'],
+  [/\b(jalan|wisata|liburan|travel|trip|lokasi)\b/, 'travel'],
+  [/\b(belanja|shopping|lifestyle|shop)\b/, 'shopping'],
+  [/\b(olahraga|sport|fitness|gym|hobi|badminton|jogging)\b/, 'sports'],
+  [/\b(game|gaming|mabar|esport)\b/, 'gaming'],
+  [/\b(ngobrol|mengobrol|chat|curhat|voice|diskusi|teman)\b/, 'conversation'],
+  [/\b(ngopi|makan|kuliner|kafe|cafe|coffee|resto|restaurant)\b/, 'food'],
+  [/\b(acara|event|kondangan|wisuda|gathering|seminar|konser)\b/, 'event'],
 ];
 
 export const resolveActivityCategoryIcon = (

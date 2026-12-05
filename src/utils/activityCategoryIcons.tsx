@@ -86,6 +86,6 @@ export const renderActivityCategoryIcon = (
   <YukuIcon
     name={resolveActivityCategoryIcon(iconName, title, categoryId)}
     className={className}
-    variant="plain"
+    variant="tile"
   />
 );

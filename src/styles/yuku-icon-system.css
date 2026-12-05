@@ -1,7 +1,5 @@
-/* YUKU unified icon system.
-   Applies to every YukuIcon and Lucide icon across public, customer,
-   talent and admin screens. Visual-only: no behavior or layout changes. */
-:where(svg.yuku-icon, svg.lucide) {
+/* Android APK icon system. Scoped to the native shell so the website is untouched. */
+.native-app :where(svg.yuku-icon, svg.lucide) {
   flex: 0 0 auto;
   shape-rendering: geometricPrecision;
   vector-effect: non-scaling-stroke;
@@ -14,32 +12,32 @@
     transform 160ms ease;
 }
 
-/* Keep Lucide icons in one clean outline style, regardless of page. */
-svg.lucide {
+/* Lucide remains an outline family for utility/status symbols. */
+.native-app svg.lucide {
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Keep YUKU's original solid pictograms intact. */
-svg.yuku-icon {
+/* YUKU's original solid pictograms keep their intended fills. */
+.native-app svg.yuku-icon {
   display: block;
   overflow: visible;
 }
 
-/* One restrained press response for icons inside interactive controls. */
-:where(button, a, [role="button"]):active :where(svg.yuku-icon, svg.lucide) {
+/* One restrained press response for icons in native interactive controls. */
+.native-app :where(button, a, [role="button"]):active :where(svg.yuku-icon, svg.lucide) {
   transform: scale(.96);
 }
 
-/* No glow, filter, or bounce on hover/focus. */
-:where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
+/* No glow or bounce on hover/focus. */
+.native-app :where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
   filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(svg.yuku-icon, svg.lucide) {
+  .native-app :where(svg.yuku-icon, svg.lucide) {
     transition: none !important;
     animation: none !important;
     transform: none !important;

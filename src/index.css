@@ -2,66 +2,78 @@
 
 /* YUKU Premium Purple — shared brand system for every route */
 @theme {
-  --color-purple-50: #F4F4F6;
-  --color-purple-100: #E7E7EB;
-  --color-purple-200: #D8D8DE;
-  --color-purple-300: #C5A8FF;
-  --color-purple-400: #A77BFF;
-  --color-purple-500: #8B5CF6;
-  --color-purple-600: #7C3AED;
-  --color-purple-700: #661EC8;
-  --color-purple-800: #4B188A;
-  --color-purple-900: #3B1768;
-  --color-purple-950: #260D3D;
+  /* Canonical YUKU purple palette; legacy utility families intentionally alias it. */
+  --color-purple-50: #F7F7F8;
+  --color-purple-100: #EEEEF1;
+  --color-purple-200: #DEDEE4;
+  --color-purple-300: #C7B8D9;
+  --color-purple-400: #A986D4;
+  --color-purple-500: #8A4BD2;
+  --color-purple-600: #782BCB;
+  --color-purple-700: #6819C8;
+  --color-purple-800: #4F129B;
+  --color-purple-900: #391071;
+  --color-purple-950: #260B4D;
 
-  /* Legacy blue/indigo utilities now resolve to the approved purple brand palette */
-  --color-blue-50: #F4F4F6;
-  --color-blue-100: #E7E7EB;
-  --color-blue-200: #D8D8DE;
-  --color-blue-300: #C5A8FF;
-  --color-blue-400: #A77BFF;
-  --color-blue-500: #8B5CF6;
-  --color-blue-600: #7C3AED;
-  --color-blue-700: #661EC8;
-  --color-blue-800: #4B188A;
-  --color-blue-900: #3B1768;
-  --color-blue-950: #260D3D;
+  --color-blue-50: #F7F7F8;
+  --color-blue-100: #EEEEF1;
+  --color-blue-200: #DEDEE4;
+  --color-blue-300: #C7B8D9;
+  --color-blue-400: #A986D4;
+  --color-blue-500: #8A4BD2;
+  --color-blue-600: #782BCB;
+  --color-blue-700: #6819C8;
+  --color-blue-800: #4F129B;
+  --color-blue-900: #391071;
+  --color-blue-950: #260B4D;
 
-  --color-indigo-50: #F4F4F6;
-  --color-indigo-100: #E7E7EB;
-  --color-indigo-200: #D8D8DE;
-  --color-indigo-300: #C5A8FF;
-  --color-indigo-400: #A77BFF;
-  --color-indigo-500: #8B5CF6;
-  --color-indigo-600: #7C3AED;
-  --color-indigo-700: #661EC8;
-  --color-indigo-800: #4B188A;
-  --color-indigo-900: #3B1768;
-  --color-indigo-950: #260D3D;
+  --color-indigo-50: #F7F7F8;
+  --color-indigo-100: #EEEEF1;
+  --color-indigo-200: #DEDEE4;
+  --color-indigo-300: #C7B8D9;
+  --color-indigo-400: #A986D4;
+  --color-indigo-500: #8A4BD2;
+  --color-indigo-600: #782BCB;
+  --color-indigo-700: #6819C8;
+  --color-indigo-800: #4F129B;
+  --color-indigo-900: #391071;
+  --color-indigo-950: #260B4D;
 
-  --color-violet-50: #F4F4F6;
-  --color-violet-100: #E7E7EB;
-  --color-violet-200: #D8D8DE;
-  --color-violet-300: #C5A8FF;
-  --color-violet-400: #A77BFF;
-  --color-violet-500: #8B5CF6;
-  --color-violet-600: #7C3AED;
-  --color-violet-700: #661EC8;
-  --color-violet-800: #4B188A;
-  --color-violet-900: #3B1768;
-  --color-violet-950: #260D3D;
+  --color-violet-50: #F7F7F8;
+  --color-violet-100: #EEEEF1;
+  --color-violet-200: #DEDEE4;
+  --color-violet-300: #C7B8D9;
+  --color-violet-400: #A986D4;
+  --color-violet-500: #8A4BD2;
+  --color-violet-600: #782BCB;
+  --color-violet-700: #6819C8;
+  --color-violet-800: #4F129B;
+  --color-violet-900: #391071;
+  --color-violet-950: #260B4D;
 
-  --color-fuchsia-50: #F4F4F6;
-  --color-fuchsia-100: #E7E7EB;
-  --color-fuchsia-200: #D8D8DE;
-  --color-fuchsia-300: #C5A8FF;
-  --color-fuchsia-400: #A77BFF;
-  --color-fuchsia-500: #8B5CF6;
-  --color-fuchsia-600: #7C3AED;
-  --color-fuchsia-700: #661EC8;
-  --color-fuchsia-800: #4B188A;
-  --color-fuchsia-900: #3B1768;
-  --color-fuchsia-950: #260D3D;
+  --color-fuchsia-50: #F7F7F8;
+  --color-fuchsia-100: #EEEEF1;
+  --color-fuchsia-200: #DEDEE4;
+  --color-fuchsia-300: #C7B8D9;
+  --color-fuchsia-400: #A986D4;
+  --color-fuchsia-500: #8A4BD2;
+  --color-fuchsia-600: #782BCB;
+  --color-fuchsia-700: #6819C8;
+  --color-fuchsia-800: #4F129B;
+  --color-fuchsia-900: #391071;
+  --color-fuchsia-950: #260B4D;
+
+  --color-pink-50: #F7F7F8;
+  --color-pink-100: #EEEEF1;
+  --color-pink-200: #DEDEE4;
+  --color-pink-300: #C7B8D9;
+  --color-pink-400: #A986D4;
+  --color-pink-500: #8A4BD2;
+  --color-pink-600: #782BCB;
+  --color-pink-700: #6819C8;
+  --color-pink-800: #4F129B;
+  --color-pink-900: #391071;
+  --color-pink-950: #260B4D;
 }
 
 @layer base {
@@ -434,44 +446,7 @@ main { min-width: 0; }
    Logo artwork itself remains unchanged. Semantic status colors remain
    distinct for accessibility (success, warning, danger and payment).
    ========================================================= */
-@theme {
-  --color-purple-50: #F8F3FF;
-  --color-purple-100: #F0E6FF;
-  --color-purple-200: #DFC9FF;
-  --color-purple-300: #C5A0FF;
-  --color-purple-400: #A978FF;
-  --color-purple-500: #8740F5;
-  --color-purple-600: #7024D5;
-  --color-purple-700: #661EC8;
-  --color-purple-800: #4F169D;
-  --color-purple-900: #38106F;
-  --color-purple-950: #281044;
 
-  /* Brand-accent utility families resolve to the same purple palette. */
-  --color-fuchsia-50: #F8F3FF;
-  --color-fuchsia-100: #F0E6FF;
-  --color-fuchsia-200: #DFC9FF;
-  --color-fuchsia-300: #C5A0FF;
-  --color-fuchsia-400: #A978FF;
-  --color-fuchsia-500: #8740F5;
-  --color-fuchsia-600: #7024D5;
-  --color-fuchsia-700: #661EC8;
-  --color-fuchsia-800: #4F169D;
-  --color-fuchsia-900: #38106F;
-  --color-fuchsia-950: #281044;
-
-  --color-pink-50: #F8F3FF;
-  --color-pink-100: #F0E6FF;
-  --color-pink-200: #DFC9FF;
-  --color-pink-300: #C5A0FF;
-  --color-pink-400: #A978FF;
-  --color-pink-500: #8740F5;
-  --color-pink-600: #7024D5;
-  --color-pink-700: #661EC8;
-  --color-pink-800: #4F169D;
-  --color-pink-900: #38106F;
-  --color-pink-950: #281044;
-}
 
 :root {
   --yuku-primary: #661EC8;
@@ -2867,19 +2842,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    interface white/neutral first; purple is the signature accent,
    not a page-wide lavender wash. Visual-only: no layout or logic.
    ========================================================= */
-@theme {
-  --color-purple-50: #F7F7F8;
-  --color-purple-100: #EEEEF1;
-  --color-purple-200: #DEDEE4;
-  --color-purple-300: #C7B8D9;
-  --color-purple-400: #A986D4;
-  --color-purple-500: #8A4BD2;
-  --color-purple-600: #782BCB;
-  --color-purple-700: #6819C8;
-  --color-purple-800: #4F129B;
-  --color-purple-900: #391071;
-  --color-purple-950: #260B4D;
-}
+
 :root {
   --yuku-primary: #6819C8;
   --yuku-primary-royal: #842FE0;
@@ -3020,4 +2983,18 @@ body:has(.yuku-home-feed) #root {
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
   }
+}
+
+
+/* Final native tab bar authority: keep the five-item dock visibly floating. */
+.native-app .yuku-app-bottom-nav {
+  inset-inline: 12px !important;
+  width: auto !important;
+  max-width: 560px !important;
+  margin-inline: auto !important;
+  border: 1px solid rgba(36, 33, 42, .10) !important;
+  border-radius: 22px !important;
+  background: #FFFFFF !important;
+  background-image: none !important;
+  box-shadow: 0 8px 24px rgba(27, 20, 37, .09) !important;
 }

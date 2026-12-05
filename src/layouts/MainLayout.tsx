@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Menu as MenuIcon } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Navbar } from './Navbar';
@@ -81,6 +82,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
               {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+              {showBottomNav && (
+                <button
+                  type="button"
+                  aria-label="Buka menu YUKU"
+                  aria-haspopup="dialog"
+                  onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] shadow-sm transition-colors hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]"
+                >
+                  <MenuIcon className="h-5 w-5" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         </header>

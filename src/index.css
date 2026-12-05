@@ -2830,15 +2830,15 @@ body:has(.yuku-home-feed) #root {
    All legacy native dock overrides above have been removed or web-scoped. */
 .native-app .yuku-app-bottom-nav {
   position: fixed !important;
-  left: 50% !important;
-  right: auto !important;
-  inset-inline: auto !important;
+  left: 12px !important;
+  right: 12px !important;
+  inset-inline: 12px !important;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-  width: min(560px, calc(100% - 24px)) !important;
+  width: auto !important;
   max-width: 560px !important;
-  margin: 0 !important;
+  margin-inline: auto !important;
   box-sizing: border-box !important;
-  transform: translateX(-50%) !important;
+  transform: none !important;
   padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
@@ -2880,9 +2880,6 @@ body:has(.yuku-home-feed) #root {
   white-space: nowrap;
 }
 @media (max-width: 360px) {
-  .native-app .yuku-app-bottom-nav {
-    width: calc(100% - 20px) !important;
-  }
   .native-app .yuku-app-bottom-nav button > span:last-child {
     font-size: 9px !important;
   }
@@ -2900,15 +2897,15 @@ body:has(.yuku-home-feed) #root {
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-bottom-nav {
     position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    inset-inline: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    inset-inline: 12px !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    width: min(560px, calc(100% - 24px)) !important;
+    width: auto !important;
     max-width: 560px !important;
-    margin: 0 !important;
+    margin-inline: auto !important;
     box-sizing: border-box !important;
-    transform: translateX(-50%) !important;
+    transform: none !important;
     padding: 6px 8px !important;
     border: 1px solid rgba(36, 33, 42, .10) !important;
     border-radius: 22px !important;
@@ -2954,10 +2951,6 @@ body:has(.yuku-home-feed) #root {
 }
 
 @media (max-width: 360px) {
-  html:not(.native-app) .yuku-app-bottom-nav {
-    width: calc(100% - 20px) !important;
-  }
-
   html:not(.native-app) .yuku-app-bottom-nav button > span:last-child {
     font-size: 9px !important;
   }

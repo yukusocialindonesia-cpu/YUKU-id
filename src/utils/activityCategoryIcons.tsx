@@ -39,22 +39,23 @@ export const resolveActivityCategoryIcon = (
   title: string,
   categoryId?: string,
 ): YukuCategoryIconName => {
-  const normalized = title.toLowerCase().replace(/[_-]+/g, ' ');
-  for (const [pattern, icon] of titlePatterns) {
-    if (pattern.test(normalized)) return icon;
-  }
-
-  // Respect the icon configured in Admin when the title has no canonical match.
+  // Admin's configured icon is authoritative when it maps to the YUKU pictogram set.
   const icon = iconName.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (['game', 'gamepad', 'gamepad2'].includes(icon)) return 'gaming';
   if (['shopping', 'shoppingbag', 'shoppingcart'].includes(icon)) return 'shopping';
   if (['map', 'mappin', 'mappinned', 'travel'].includes(icon)) return 'travel';
   if (['coffee', 'food', 'utensils'].includes(icon)) return 'food';
-  if (['calendar', 'calendarcheck', 'ticket', 'event'].includes(icon)) return 'event';
-  if (['dumbbell', 'trophy', 'sports'].includes(icon)) return 'sports';
-  if (['graduationcap', 'education', 'book'].includes(icon)) return 'learning';
+  if (['calendar', 'calendarcheck', 'ticket', 'event', 'sparkles'].includes(icon)) return 'event';
   if (['dumbbell', 'trophy', 'sports', 'users'].includes(icon)) return 'sports';
+  if (['graduationcap', 'education', 'book', 'bookopen'].includes(icon)) return 'learning';
+  if (['camera', 'image', 'palette', 'brush'].includes(icon)) return 'creative';
   if (['friends', 'messagesquare', 'messagecircle', 'chat'].includes(icon)) return 'conversation';
+
+  const normalized = title.toLowerCase().replace(/[_-]+/g, ' ');
+  for (const [pattern, resolvedIcon] of titlePatterns) {
+    if (pattern.test(normalized)) return resolvedIcon;
+  }
+
   if (categoryId && categoryIdIcons[categoryId]) return categoryIdIcons[categoryId];
   return 'conversation';
 };

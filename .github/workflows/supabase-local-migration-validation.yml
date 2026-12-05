@@ -57,3 +57,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_i_booking_authorization_contract.sql
+
+      - name: Run Talent onboarding retry and NIK validation contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/talent_onboarding_retry_contract.sql

@@ -291,12 +291,12 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 max-h-[min(78dvh,38rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-white/90 bg-white/95 shadow-[0_24px_70px_rgba(36,12,64,0.2)] ring-1 ring-[#DCC9F5] backdrop-blur-2xl sm:mt-3 sm:w-96">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#6C1DC9]/15 bg-[linear-gradient(135deg,rgba(250,245,255,0.98),rgba(255,255,255,0.96))] px-3.5 py-3 sm:px-4 sm:py-3.5">
+        <div className="absolute right-0 z-50 mt-2 max-h-[min(78dvh,38rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:mt-3 sm:w-96">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#EEE5FF] text-[#3D1174] text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#F4F4F6] text-[#53169D] text-[10px] font-bold">
                   {unreadCount} baru
                 </span>
               )}
@@ -337,7 +337,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
           <PushNotificationToggle />
 
-          <div className="max-h-[calc(min(78dvh,38rem)-7.5rem)] divide-y divide-[#EEE5FF] overflow-y-auto overscroll-contain bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)]">
+          <div className="max-h-[calc(min(78dvh,38rem)-7.5rem)] divide-y divide-[#E7E7EB] overflow-y-auto overscroll-contain bg-white">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6C1DC9]" />
@@ -360,7 +360,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   className={`flex min-h-[76px] w-full cursor-pointer items-start gap-2.5 px-3.5 py-3.5 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F4F4F6]/70'
-                      : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#EEE5FF]/70'
+                      : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#F4F4F6]'
                   }`}
                 >
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-10 sm:w-10 sm:rounded-2xl">
@@ -372,7 +372,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                         {item.title}
                       </p>
                       {!item.is_read && (
-                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-700 shadow-[0_0_0_3px_rgba(216,180,254,0.28)]" />
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6C1DC9] shadow-[0_0_0_3px_rgba(108,29,201,0.12)]" />
                       )}
                     </div>
                     <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">

@@ -72,13 +72,13 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
         {isLoading ? (
           <div className="h-[140px] w-full animate-pulse rounded-2xl border border-purple-100 bg-[#3D1174] sm:h-[180px] lg:h-[220px] md:mx-auto md:max-w-[1000px]" />
         ) : totalSlides === 0 ? (
-          <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#6C1DC9]/10 bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
+          <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#E7E7EB] bg-white px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
             <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7024C9] text-white sm:h-11 sm:w-11">
                 <Megaphone className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-[12px] font-extrabold text-[#3D1174] sm:text-base">
+                <h3 className="text-[12px] font-extrabold text-[#24212A] sm:text-base">
                   Etalase Poster Promosi Resmi
                 </h3>
                 <p className="text-[10px] leading-relaxed text-slate-600 sm:text-sm">
@@ -230,7 +230,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Poster sebelumnya"
-                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -238,7 +238,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                     type="button"
                     onClick={handleNext}
                     aria-label="Poster berikutnya"
-                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

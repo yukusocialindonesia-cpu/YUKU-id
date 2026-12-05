@@ -191,7 +191,7 @@ body {
 
   .yuku-home-feed {
     min-height: 100dvh;
-    padding-bottom: 88px;
+    padding-bottom: 0;
   }
 
   .yuku-home-categories > section,

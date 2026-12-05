@@ -158,12 +158,6 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </span>
               )}
             </div>
-            {showPrice && (
-              <div className="mt-1.5 inline-flex min-w-0 max-w-full items-center gap-1 rounded-lg border border-white/85 bg-white px-2.5 py-1.5 text-[12px] font-extrabold leading-tight text-[#53169D] shadow-[0_3px_10px_rgba(24,8,42,0.16)]">
-                <span className="min-w-0 truncate">{displayedRate ? formatRupiah(displayedRate) : 'Hubungi Talent'}</span>
-                {displayedRate ? <span className="shrink-0 whitespace-nowrap font-semibold text-[#765C91]">/ jam</span> : null}
-              </div>
-            )}
             <div className="mt-2 flex min-h-9 items-center justify-between gap-2">
               {availableToday ? (
                 <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/90">

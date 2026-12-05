@@ -34,14 +34,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     void loadCategories();
   }, []);
 
-  // Label beranda tetap memakai nama baru meskipun perangkat masih menyimpan cache kategori lama.
-  // ID kategori tidak diubah agar layanan Talent dan riwayat booking tetap terhubung.
-  const getHomepageCategoryTitle = (category: ActivityCategory) => {
-    if (category.id === 'jalan-wisata') return 'Jalan & Wisata';
-    if (category.id === 'ngopi-makan') return 'Ngopi & Makan';
-    if (/^game online\\s*&\\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
-    return category.title;
-  };
+  // Category names always come from Supabase so Admin edits are reflected on every surface.
+  const getHomepageCategoryTitle = (category: ActivityCategory) => category.title;
 
   // Sembilan kategori resmi Beranda: urutan dan label tidak bergantung pada urutan baris Supabase.
   // Pencocokan memakai ID lama atau judul agar cache perangkat lama tetap kompatibel.

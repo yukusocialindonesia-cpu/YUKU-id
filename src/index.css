@@ -2530,3 +2530,52 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: 0 5px 14px rgba(61,35,91,.055) !important;
   }
 }
+
+
+
+/* YUKU Beranda banner — unified ivory/purple frame and restrained wave ornament. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    isolation: isolate;
+    padding: 2px;
+    border-radius: 30px;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5px -3px -4px;
+    border-radius: 34px;
+    background:
+      radial-gradient(ellipse at 8% 92%, rgba(112,36,201,.16), transparent 42%),
+      radial-gradient(ellipse at 92% 8%, rgba(192,75,131,.11), transparent 38%),
+      linear-gradient(135deg, rgba(255,255,255,.96), rgba(232,219,248,.72));
+    box-shadow: 0 9px 24px rgba(74,38,111,.075);
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255,255,255,.88);
+    border-radius: 27px !important;
+    box-shadow:
+      0 8px 20px rgba(52,24,83,.13),
+      inset 0 1px 0 rgba(255,255,255,.24);
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(112,36,201,.0), rgba(208,180,239,.9), rgba(112,36,201,.0));
+    opacity: .72;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div > div:last-child {
+    border-radius: 999px;
+  }
+}

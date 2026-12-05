@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
-import { renderActivityCategoryIcon } from '../../utils/activityCategoryIcons';
+import { YukuCategoryIcon, type YukuCategoryIconName } from '../common/YukuCategoryIcon';
 
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
@@ -53,6 +53,18 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'olahraga-hobi', title: 'Olahraga & Hobi', match: (c: ActivityCategory) => c.id === 'olahraga-hobi' || /olahraga.*hobi|hobi.*olahraga/i.test(c.title) },
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
+  const getCategoryIconName = (category: ActivityCategory): YukuCategoryIconName => {
+    if (category.id === 'belajar-produktivitas') return 'education';
+    if (category.id === 'belanja-lifestyle') return 'shopping';
+    if (category.id === 'game-online-mabar' || category.id === 'game-mabar') return 'game';
+    if (category.id === 'jalan-wisata') return 'travel';
+    if (category.id === 'kreatif-konten') return 'creative';
+    if (category.id === 'menghadiri-acara' || category.id === 'hadir-acara') return 'event';
+    if (category.id === 'ngopi-makan') return 'food';
+    if (category.id === 'olahraga-hobi') return 'sports';
+    return 'friends';
+  };
+
   const homepageCategories = officialHomepageCategories
     .map((official) => {
       const category = categories.find(official.match);
@@ -109,7 +121,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E7E7EB] bg-white px-1.5 py-2 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-transparent text-[#6C1CC9] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
-                  {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0', cat.id)}
+                  <YukuCategoryIcon name={getCategoryIconName(cat)} className="h-10 w-10 shrink-0" title={cat.title} />
                 </span>
                 <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.15] text-[#292333] sm:h-10 sm:text-xs">
                   {getHomepageCategoryTitle(cat)}

@@ -39,7 +39,8 @@ The following merged PRs align exact legacy brand-color literals without changin
 | [#738](https://github.com/yukusocialindonesia-cpu/YUKU-id/pull/738) | Legacy primary purple `#6C1DC9` to `#6819C8` | 38 | 272 / 272 |
 | [#739](https://github.com/yukusocialindonesia-cpu/YUKU-id/pull/739) | Pictogram purple `#6C1CC9` and translucent RGB brand accents | 7 | 24 / 24 |
 | [#740](https://github.com/yukusocialindonesia-cpu/YUKU-id/pull/740) | Secondary UI/pictogram accent `#7024C9` to `#6819C8` | 22 | 61 / 61 |
-| **Total** | | **67 file changes across PRs** | **357 / 357** |
+| [#742](https://github.com/yukusocialindonesia-cpu/YUKU-id/pull/742) | Final 16 remaining primary purple references | 2 | 16 / 16 |
+| **Total** | | **69 file changes across PRs** | **373 / 373** |
 
 A file may appear in more than one PR, so 67 is the sum of per-PR changed-file counts, not a count of unique files.
 

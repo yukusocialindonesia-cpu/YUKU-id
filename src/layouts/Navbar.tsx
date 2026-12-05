@@ -51,12 +51,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
   const navLinks: { label: string; href: AppRoute }[] = [
     { label: 'Beranda', href: '/' },
-    { label: 'Jelajah', href: '/talent' },
-    { label: 'Merchant', href: '/merchant-partner' },
+    { label: 'Teman Aktivitas', href: '/talent' },
+    { label: 'Jasa Profesional', href: '/jasa-profesional' },
     { label: 'Komunitas', href: '/komunitas' },
     { label: 'Cara Kerja', href: '/cara-kerja' },
-    { label: 'Tentang Kami', href: '/tentang' },
-    { label: 'FAQ', href: '/faq' },
   ];
 
   // Public visitor menu leads with YUKU's core products, then supporting information.
@@ -98,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         aria-busy="true"
       >
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
+          <div className="flex items-center justify-between gap-3 xl:gap-5 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
             <div className="shrink-0 flex items-center">
               <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px] md:[&>img]:h-[48px] lg:[&>img]:h-[53px]" onClick={() => onNavigate('/')} />
             </div>
@@ -124,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </div>
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#81758E]">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7 text-[13px] xl:text-sm font-semibold text-[#81758E] min-w-0">
             {navLinks.map((link) => {
               const isActive =
                 currentPath === link.href ||

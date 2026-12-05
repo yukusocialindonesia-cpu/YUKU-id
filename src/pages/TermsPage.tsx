@@ -5,10 +5,10 @@ import { formatRupiah } from '../utils/formatters';
 
 export const TermsPage: React.FC = () => {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8 rounded-[2rem] border border-white/80 bg-white/70 p-6 shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-8">
+        <div className="mb-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
           <div className="flex items-center gap-2 text-xs font-bold text-[#6C1DC9] uppercase tracking-wider mb-2">
             <FileText className="w-4 h-4" />
             <span>Dokumen Ketentuan Layanan</span>
@@ -33,9 +33,9 @@ export const TermsPage: React.FC = () => {
         </div>
 
         {/* Terms Articles */}
-        <div className="space-y-8 rounded-[2rem] border border-white/80 bg-white/80 p-6 text-xs leading-relaxed text-slate-700 shadow-[0_28px_75px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-10 sm:text-sm">
+        <div className="space-y-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 text-xs leading-relaxed text-slate-700 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-10 sm:text-sm">
           {/* Pasal 1 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               1. Definisi dan Ruang Lingkup Layanan
             </h2>
@@ -48,7 +48,7 @@ export const TermsPage: React.FC = () => {
           </section>
 
           {/* Pasal 2 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               2. Kriteria Pengguna & Verifikasi Usia 18+
             </h2>
@@ -61,7 +61,7 @@ export const TermsPage: React.FC = () => {
           </section>
 
           {/* Pasal 3 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               3. Batasan Etika, Larangan Kencan & Layanan Seksual
             </h2>
@@ -77,7 +77,7 @@ export const TermsPage: React.FC = () => {
           </section>
 
           {/* Pasal 4 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               4. Ketentuan Finansial & Pencairan Pendapatan
             </h2>
@@ -99,7 +99,7 @@ export const TermsPage: React.FC = () => {
           </section>
 
           {/* Pasal 5 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               5. Pembatalan dan Pengembalian Dana
             </h2>
@@ -112,7 +112,7 @@ export const TermsPage: React.FC = () => {
           </section>
 
           {/* Pasal 6 */}
-          <section className="space-y-3 rounded-2xl border border-violet-100/80 bg-gradient-to-br from-white/90 to-violet-50/50 p-4 transition hover:border-violet-200 sm:p-5">
+          <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               6. Ketersediaan Layanan & Pembaruan Sistem
             </h2>

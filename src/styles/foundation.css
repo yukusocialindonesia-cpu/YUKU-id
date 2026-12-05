@@ -83,18 +83,6 @@
   }
 }
 
-.bg-yuku-gradient,
-.bg-yuku-accent {
-  background: linear-gradient(135deg, #661EC8 0%, #8B5CF6 100%);
-}
-
-.text-yuku-gradient {
-  background: linear-gradient(135deg, #4B188A 0%, #661EC8 55%, #8B5CF6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 html,
 body,
 #root {

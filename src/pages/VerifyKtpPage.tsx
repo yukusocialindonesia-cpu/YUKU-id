@@ -408,7 +408,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
   const isFullyVerified = ktpStatus === 'verified';
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12 sm:py-16">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F4F4F6] py-12 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Page Header */}
         <div className="mx-auto max-w-2xl space-y-2 rounded-[2rem] border border-white/85 bg-white/65 px-5 py-8 text-center shadow-[0_24px_65px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9">

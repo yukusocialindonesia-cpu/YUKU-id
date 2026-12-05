@@ -18,7 +18,14 @@ BEGIN
      OR position('v_existing.approval_status' IN lower(v_services_fn)) = 0
      OR position('v_existing.id' IN lower(v_services_fn)) = 0
      OR position('public.request_talent_service' IN lower(v_services_fn)) = 0 THEN
-    RAISE EXCEPTION 'FAIL: service onboarding RPC must authenticate Talent, lock existing rows, reuse prior submissions, and route rejected reapplications through the audited single-service RPC';
+    RAISE EXCEPTION 'FAIL: service onboarding RPC contract mismatch. auth.uid=% users=% profiles=% lock=% existing_status=% existing_id=% single_rpc=%',
+      position('auth.uid()' IN lower(v_services_fn)) > 0,
+      position('public.users' IN lower(v_services_fn)) > 0,
+      position('public.talent_profiles' IN lower(v_services_fn)) > 0,
+      position('for update' IN lower(v_services_fn)) > 0,
+      position('v_existing.approval_status' IN lower(v_services_fn)) > 0,
+      position('v_existing.id' IN lower(v_services_fn)) > 0,
+      position('public.request_talent_service' IN lower(v_services_fn)) > 0;
   END IF;
 
   IF position('rejected' IN lower(v_services_fn)) = 0

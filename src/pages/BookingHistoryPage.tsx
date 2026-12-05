@@ -669,7 +669,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F4F4F6] py-2.5 sm:py-8">
+    <div className="yuku-booking-history min-h-screen overflow-x-hidden bg-white py-2.5 sm:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col gap-2.5 rounded-[20px] border border-white bg-white/95 p-3 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-6">

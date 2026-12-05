@@ -2,7 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
-import { YukuCategoryIcon, type YukuCategoryIconName } from '../common/YukuIcon';
+const activityCategoryIconById: Record<string, string> = {
+  'belajar-produktivitas': '/activity-icons/belajar.svg',
+  'belanja-lifestyle': '/activity-icons/belanja.svg',
+  'game-online-mabar': '/activity-icons/game.svg',
+  'game-mabar': '/activity-icons/game.svg',
+  'jalan-wisata': '/activity-icons/wisata.svg',
+  'kreatif-konten': '/activity-icons/kreatif.svg',
+  'menghadiri-acara': '/activity-icons/acara.svg',
+  'hadir-acara': '/activity-icons/acara.svg',
+  'ngopi-makan': '/activity-icons/ngopi.svg',
+  'olahraga-hobi': '/activity-icons/olahraga.svg',
+  'teman-mengobrol': '/activity-icons/ngobrol.svg',
+};
 
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
@@ -54,20 +66,6 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'olahraga-hobi', title: 'Olahraga & Hobi', match: (c: ActivityCategory) => c.id === 'olahraga-hobi' || /olahraga.*hobi|hobi.*olahraga/i.test(c.title) },
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
-
-  // Custom category pictograms share the navbar's visual language without reusing its glyphs.
-  const getCategoryIconName = (category: ActivityCategory): YukuCategoryIconName => {
-    const title = category.title.toLowerCase();
-    if (title.startsWith('belajar')) return 'learning';
-    if (title.startsWith('belanja')) return 'shopping';
-    if (title.startsWith('game')) return 'gaming';
-    if (title.startsWith('jalan')) return 'travel';
-    if (title.startsWith('kreatif')) return 'creative';
-    if (title.startsWith('menghadiri')) return 'event';
-    if (title.startsWith('ngopi')) return 'food';
-    if (title.startsWith('olahraga')) return 'sports';
-    return 'conversation';
-  };
 
   const homepageCategories = officialHomepageCategories
     .map((official) => {
@@ -122,8 +120,18 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#6819C8] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:translate-y-0 motion-reduce:transition-none">
-                  <YukuCategoryIcon name={getCategoryIconName(cat)} className="yuku-category-icon h-[35px] w-[35px] shrink-0" title={cat.title} />
+                <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center bg-transparent">
+                  <img
+                    src={activityCategoryIconById[cat.id] || '/activity-icons/ngobrol.svg'}
+                    alt=""
+                    aria-hidden="true"
+                    width={52}
+                    height={52}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                    className="h-[52px] w-[52px] shrink-0 object-contain"
+                  />
                 </span>
                 <span className={`line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}

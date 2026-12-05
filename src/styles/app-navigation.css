@@ -370,3 +370,27 @@ html, body, #root {
   }
 }
 
+/* Android WebView touch-artifact guard.
+   Avoid composited scale/filter layers on the homepage category grid and bottom dock:
+   some WebView/GPU combinations can leave their pressed paint behind after touchend.
+   Keep the semantic selected-tab color and keyboard focus indicator intact. */
+.native-app :where(button, a, [role="button"], input, select, textarea, label) {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.native-app .yuku-app-home .yuku-home-categories button.group,
+.native-app .yuku-app-bottom-nav button {
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+.native-app .yuku-app-home .yuku-home-categories button.group:active,
+.native-app .yuku-app-bottom-nav button:active {
+  transform: none !important;
+  filter: none !important;
+}
+
+.native-app .yuku-app-home .yuku-home-categories button.group:focus:not(:focus-visible),
+.native-app .yuku-app-bottom-nav button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}

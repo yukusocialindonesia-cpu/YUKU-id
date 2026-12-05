@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { renderActivityCategoryIcon } from '../../utils/activityCategoryIcons';
+import '../../styles/activity-category-animations.css';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
@@ -12,6 +14,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
 
   const loadCategories = async () => {
     // Keep cached categories visible while Supabase refreshes in the background.
@@ -101,19 +104,41 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat) => (
-              <button
+              <motion.button
                 type="button"
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
-                className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
+                whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+                className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]">
+                <motion.span
+                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId} relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]`}
+                  aria-hidden="true"
+                  whileInView={reduceMotion ? undefined : (
+                    cat.iconCategoryId === 'belajar-produktivitas' ? { rotateY: [0, -16, 0], scale: [1, 1.04, 1] } :
+                    cat.iconCategoryId === 'belanja-lifestyle' ? { rotate: [-6, 6, -6] } :
+                    cat.iconCategoryId === 'game-online-mabar' ? { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] } :
+                    cat.iconCategoryId === 'jalan-wisata' ? { y: [0, -4, 0] } :
+                    cat.iconCategoryId === 'kreatif-konten' ? { rotate: [0, 12, -10, 0] } :
+                    cat.iconCategoryId === 'menghadiri-acara' ? { x: [-3, 3, 0] } :
+                    cat.iconCategoryId === 'ngopi-makan' ? { y: [0, -2, 0], scale: [1, 1.04, 1] } :
+                    cat.iconCategoryId === 'olahraga-hobi' ? { rotate: [0, 180, 360] } :
+                    { scale: [1, 1.1, 1], y: [0, -2, 0] }
+                  )}
+                  viewport={{ once: false, amount: 0.7 }}
+                  transition={{
+                    duration: cat.iconCategoryId === 'olahraga-hobi' ? 4 : 2.2,
+                    ease: 'easeInOut',
+                    repeat: Infinity,
+                    repeatDelay: 0.35,
+                  }}
+                >
                   {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
-                </span>
+                </motion.span>
                 <span className={`line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
-              </button>
+              </motion.button>
             ))}
           </div>
         )}

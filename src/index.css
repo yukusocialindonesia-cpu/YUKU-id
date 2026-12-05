@@ -494,11 +494,7 @@ html, body {
 .native-app .yuku-app-header > div {
   height: 56px !important;
 }
-.native-app .yuku-app-bottom-nav button {
-  min-height: 48px;
-  border-radius: 13px !important;
-  touch-action: manipulation;
-}
+/* Native bottom-nav item sizing is defined in the canonical dock block below. */
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,
 .native-app .yuku-app-community,
@@ -605,8 +601,7 @@ html, body {
 @media (max-width: 380px) {
   .native-app .yuku-app-header > div { height: 52px !important; }
   .native-app .yuku-app-home > section:first-of-type h1 { font-size: 22px !important; }
-  .native-app .yuku-app-bottom-nav { padding-inline: 6px; }
-  .native-app .yuku-app-bottom-nav button { min-width: 0; }
+  /* Native dock sizing is owned by its canonical rule below. */
 }
 @media (prefers-reduced-motion: reduce) {
   .native-app * { scroll-behavior: auto !important; }
@@ -669,16 +664,7 @@ html, body {
 
 /* Native bottom navigation: keep five tab labels compact and balanced on phones.
    The global text-size floor is intended for page content, not persistent tab labels. */
-.native-app .yuku-app-bottom-nav button > span:last-child {
-  font-size: 10px !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.01em;
-}
-@media (max-width: 360px) {
-  .native-app .yuku-app-bottom-nav button > span:last-child {
-    font-size: 9.5px !important;
-  }
-}
+/* Native dock typography is defined once in the canonical dock rule below. */
 
 /* =========================================================
    NATIVE APP — global status-bar safe area for every route.
@@ -798,16 +784,16 @@ html {
     padding-right: var(--yuku-mobile-gutter);
   }
 
-  .yuku-app-bottom-nav {
+  html:not(.native-app) .yuku-app-bottom-nav {
     padding-left: max(6px, env(safe-area-inset-left));
     padding-right: max(6px, env(safe-area-inset-right));
   }
 
-  .yuku-app-bottom-nav ul {
+  html:not(.native-app) .yuku-app-bottom-nav ul {
     gap: clamp(2px, 1vw, 5px);
   }
 
-  .yuku-app-bottom-nav button {
+  html:not(.native-app) .yuku-app-bottom-nav button {
     min-width: 0;
     min-height: 50px;
     padding-left: 1px;
@@ -852,7 +838,7 @@ html {
     gap: 8px;
   }
 
-  .yuku-app-bottom-nav button > span:last-child {
+  html:not(.native-app) .yuku-app-bottom-nav button > span:last-child {
     font-size: 9.5px;
     letter-spacing: -0.02em;
   }
@@ -877,7 +863,7 @@ html {
 @media (min-width: 431px) and (max-width: 767px) {
   :root { --yuku-mobile-gutter: 16px; }
 
-  .yuku-app-bottom-nav ul {
+  html:not(.native-app) .yuku-app-bottom-nav ul {
     max-width: 520px;
   }
 }
@@ -885,7 +871,7 @@ html {
 /* Landscape phones have little vertical room: keep sticky controls compact
    and let the page, not the bottom bar, own vertical scrolling. */
 @media (max-width: 900px) and (orientation: landscape) {
-  .yuku-app-bottom-nav button {
+  html:not(.native-app) .yuku-app-bottom-nav button {
     min-height: 46px;
   }
 
@@ -1025,14 +1011,7 @@ html {
 
 
 
-@media (max-width: 380px) {
-  .native-app .yuku-app-bottom-nav {
-    padding-inline: 4px !important;
-  }
-  .native-app .yuku-app-bottom-nav button {
-    min-height: 48px !important;
-  }
-}
+/* Narrow-screen native dock dimensions are handled by the canonical rule below. */
 
 
 /* Extend the native homepage lavender canvas behind the logo and Android
@@ -1394,13 +1373,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background-image: none !important;
   }
 
-  .native-app .yuku-app-bottom-nav {
-    background: #FFFFFF !important;
-    background-image: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: 0 -3px 14px rgba(79, 22, 157, .07) !important;
-  }
+  /* Native dock surface is defined once in the canonical dock rule below. */
 }
 
 
@@ -1453,8 +1426,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background: #F7F7F8 !important;
     background-image: none !important;
   }
-  .yuku-app-bottom-nav,
-  .native-app .yuku-app-bottom-nav {
+  html:not(.native-app) .yuku-app-bottom-nav {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     background-image: none !important;
@@ -2903,10 +2875,10 @@ body:has(.yuku-home-feed) #root {
 }
 
 
-/* Native app: center the floating five-item navigation dock mathematically.
-   A fixed element with max-width + auto inline margins can appear off-center;
-   use 50% positioning and a symmetric viewport-based width instead. */
+/* Native app: single source of truth for the floating five-item navigation.
+   All legacy native dock overrides above have been removed or web-scoped. */
 .native-app .yuku-app-bottom-nav {
+  position: fixed !important;
   left: 50% !important;
   right: auto !important;
   inset-inline: auto !important;
@@ -2924,6 +2896,45 @@ body:has(.yuku-home-feed) #root {
   box-shadow: 0 8px 24px rgba(27, 20, 37, .09) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  z-index: 50 !important;
+}
+.native-app .yuku-app-bottom-nav > ul {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+.native-app .yuku-app-bottom-nav li {
+  min-width: 0 !important;
+}
+.native-app .yuku-app-bottom-nav button {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 50px !important;
+  padding: 4px 1px !important;
+  border-radius: 14px !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.native-app .yuku-app-bottom-nav button > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  .native-app .yuku-app-bottom-nav {
+    width: calc(100% - 20px) !important;
+  }
+  .native-app .yuku-app-bottom-nav button > span:last-child {
+    font-size: 9px !important;
+  }
 }
 
 .native-app .yuku-app-bottom-nav button[aria-current="page"] {

@@ -45,5 +45,5 @@
 }
 
 /* Official YUKU icon palette: deep purple + near-white only. */
-.native-app .yuku-icon { color: #6C1CC9; }
+.native-app .yuku-icon { color: #6819C8; }
 .native-app .yuku-icon [fill]:not([fill="none"]) { shape-rendering: geometricPrecision; }

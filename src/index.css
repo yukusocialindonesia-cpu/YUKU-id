@@ -506,9 +506,6 @@ html, body {
 
 .native-app .yuku-app-home {
   gap: 0 !important;
-  /* Keep real scrollable space inside the page content, not outside the
-     homepage flex child, so the final cards can clear the fixed bottom nav. */
-  padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 /* Native homepage uses the document/page scroll. Do not rely on main padding
@@ -517,21 +514,22 @@ html, body {
    container. The fixed bottom tabs stay outside it, so content can move
    completely above the navigation instead of scrolling behind it. */
 .native-app .yuku-app-shell:has(.yuku-app-home) {
-  height: 100dvh;
-  padding-bottom: 0 !important;
+  height: 100dvh !important;
   min-height: 100dvh !important;
-  overflow: hidden;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
 }
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
   flex: 1 1 0% !important;
   min-height: 0 !important;
+  margin-bottom: 0 !important;
   overflow-x: clip !important;
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Reserve enough scroll space for the fixed bottom tabs and Android system area. */
-  padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), 24px));
+  /* Single scroll clearance for the fixed dock and Android system area. */
+  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
 }
 .native-app .yuku-app-home > section:first-of-type {
   padding: 10px 12px 6px !important;
@@ -927,9 +925,6 @@ html {
 /* Native homepage: keep the mode cards fully scrollable above the fixed nav.
    The clearance is placed on the page itself, only in native phone layouts. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home {
-    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
-  }
   .native-app .yuku-app-home > .yuku-home-mode {
     scroll-margin-bottom: 16px;
   }
@@ -1054,30 +1049,6 @@ html {
 .native-app .yuku-app-home::before {
   content: none !important;
   display: none !important;
-}
-
-
-/* Native Beranda: the main element is the only vertical scroll container.
-   Reserve one bottom-nav clearance here; do not add a second clearance to
-   the homepage child. This keeps the last card reachable without a huge gap. */
-.native-app .yuku-app-shell:has(.yuku-app-home) {
-  height: 100dvh !important;
-  min-height: 100dvh !important;
-  padding-bottom: 0 !important;
-  overflow: hidden !important;
-}
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  margin-bottom: 0 !important;
-  overflow-x: clip !important;
-  overflow-y: auto !important;
-  padding-bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), 24px));
-  -webkit-overflow-scrolling: touch;
-}
-.native-app .yuku-app-shell:has(.yuku-app-home) .yuku-app-home {
-  padding-bottom: 0 !important;
 }
 
 
@@ -2655,15 +2626,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 /* Beranda Android — remove stacked bottom clearance and compact the secondary footer.
    The scrollport owns the single clearance for the fixed five-tab navigation. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
-
-  .native-app .yuku-app-shell:has(.yuku-app-home) .yuku-app-home {
-    padding-bottom: 0 !important;
-  }
-
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     min-height: 86px !important;
     gap: 8px !important;

@@ -1,0 +1,513 @@
+
+/* YUKU Premium Purple — shared brand system for every route */
+@theme {
+  /* One canonical palette. Legacy color utility names resolve to YUKU purple. */
+  --color-purple-50: #F7F7F8;
+  --color-purple-100: #EEEEF1;
+  --color-purple-200: #DEDEE4;
+  --color-purple-300: #C7B8D9;
+  --color-purple-400: #A986D4;
+  --color-purple-500: #8A4BD2;
+  --color-purple-600: #782BCB;
+  --color-purple-700: #6819C8;
+  --color-purple-800: #4F129B;
+  --color-purple-900: #391071;
+  --color-purple-950: #260B4D;
+  --color-blue-50: #F7F7F8;
+  --color-blue-100: #EEEEF1;
+  --color-blue-200: #DEDEE4;
+  --color-blue-300: #C7B8D9;
+  --color-blue-400: #A986D4;
+  --color-blue-500: #8A4BD2;
+  --color-blue-600: #782BCB;
+  --color-blue-700: #6819C8;
+  --color-blue-800: #4F129B;
+  --color-blue-900: #391071;
+  --color-blue-950: #260B4D;
+  --color-indigo-50: #F7F7F8;
+  --color-indigo-100: #EEEEF1;
+  --color-indigo-200: #DEDEE4;
+  --color-indigo-300: #C7B8D9;
+  --color-indigo-400: #A986D4;
+  --color-indigo-500: #8A4BD2;
+  --color-indigo-600: #782BCB;
+  --color-indigo-700: #6819C8;
+  --color-indigo-800: #4F129B;
+  --color-indigo-900: #391071;
+  --color-indigo-950: #260B4D;
+  --color-violet-50: #F7F7F8;
+  --color-violet-100: #EEEEF1;
+  --color-violet-200: #DEDEE4;
+  --color-violet-300: #C7B8D9;
+  --color-violet-400: #A986D4;
+  --color-violet-500: #8A4BD2;
+  --color-violet-600: #782BCB;
+  --color-violet-700: #6819C8;
+  --color-violet-800: #4F129B;
+  --color-violet-900: #391071;
+  --color-violet-950: #260B4D;
+  --color-fuchsia-50: #F7F7F8;
+  --color-fuchsia-100: #EEEEF1;
+  --color-fuchsia-200: #DEDEE4;
+  --color-fuchsia-300: #C7B8D9;
+  --color-fuchsia-400: #A986D4;
+  --color-fuchsia-500: #8A4BD2;
+  --color-fuchsia-600: #782BCB;
+  --color-fuchsia-700: #6819C8;
+  --color-fuchsia-800: #4F129B;
+  --color-fuchsia-900: #391071;
+  --color-fuchsia-950: #260B4D;
+  --color-pink-50: #F7F7F8;
+  --color-pink-100: #EEEEF1;
+  --color-pink-200: #DEDEE4;
+  --color-pink-300: #C7B8D9;
+  --color-pink-400: #A986D4;
+  --color-pink-500: #8A4BD2;
+  --color-pink-600: #782BCB;
+  --color-pink-700: #6819C8;
+  --color-pink-800: #4F129B;
+  --color-pink-900: #391071;
+  --color-pink-950: #260B4D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F7F7F8;
+    color: #24133D;
+  }
+}
+
+.bg-yuku-gradient,
+.bg-yuku-accent {
+  background: linear-gradient(135deg, #661EC8 0%, #8B5CF6 100%);
+}
+
+.text-yuku-gradient {
+  background: linear-gradient(135deg, #4B188A 0%, #661EC8 55%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #F7F7F8;
+  background-image: none;
+  background-attachment: scroll;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+#root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: none;
+  background-repeat: no-repeat;
+  background-position: right 8% center;
+  background-size: clamp(220px, 34vw, 420px);
+  opacity: 0;
+}
+
+:where(#root) > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root {
+  color-scheme: light;
+  /* Single YUKU token source: premium purple, neutral surfaces and semantic states. */
+  --yuku-primary: #6819C8;
+  --yuku-primary-royal: #842FE0;
+  --yuku-primary-dark: #391071;
+  --yuku-background: #F7F7F8;
+  --yuku-surface: #FFFFFF;
+  --yuku-white: #FFFFFF;
+  --yuku-text: #24212A;
+  --yuku-muted: #77747F;
+  --yuku-online: #22C55E;
+  --yuku-primary-soft: rgba(104, 25, 200, .07);
+  --yuku-primary-border: rgba(36, 33, 42, .10);
+  --yuku-radius-card: 18px;
+  --yuku-radius-control: 12px;
+  --yuku-shadow-card: 0 5px 18px rgba(61, 17, 116, .07);
+  --yuku-font-page-title: 24px;
+  --yuku-font-section-title: 18px;
+  --yuku-font-card-title: 16px;
+  --yuku-font-body: 14px;
+  --yuku-font-control: 14px;
+  --yuku-font-label: 12px;
+  --yuku-font-meta: 12px;
+  --yuku-brand-primary: #6819C8;
+  --yuku-brand-secondary: #842FE0;
+  --yuku-brand-deep: #391071;
+  --yuku-canvas: #F7F7F8;
+  --yuku-panel: #FFFFFF;
+  --yuku-line: rgba(36, 33, 42, .10);
+  --yuku-card-radius: 18px;
+  --yuku-control-radius: 12px;
+  --yuku-card-shadow: 0 4px 16px rgba(27, 20, 37, .055);
+  --yuku-panel-shadow: 0 8px 24px rgba(27, 20, 37, .07);
+  --yuku-brand-magenta: #661EC8;
+  --yuku-brand-orange: #661EC8;
+  --yuku-mobile-gutter: clamp(12px, 3.8vw, 18px);
+  --yuku-mobile-control-height: 44px;
+}
+
+.yuku-home-feed {
+  color: var(--yuku-primary-dark);
+  background: transparent;
+}
+
+.yuku-home-feed button:focus-visible,
+.yuku-home-feed a:focus-visible {
+  outline: 2px solid var(--yuku-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  #root::before {
+    background-position: right 8px center;
+    background-size: 230px;
+    opacity: 0;
+  }
+
+  .yuku-home-feed {
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+
+  .yuku-home-categories > section,
+  .yuku-home-featured > section {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .yuku-home-featured article {
+    box-shadow: 0 4px 14px rgba(108, 29, 201, .08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Responsive guardrails: prevent intrinsic media and form controls from
+   expanding narrow phone layouts. Page-specific grids remain in control. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overscroll-behavior-x: none;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .yuku-home-feed {
+    overflow-x: clip;
+  }
+
+  .yuku-home-feed :where(h1, h2, h3, p, a, button, span) {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Use the same neutral canvas on the homepage; keep content cards white. */
+body:has(.yuku-home-feed),
+body:has(.yuku-home-feed) #root {
+  background-color: #F7F7F8;
+}
+
+
+/* YUKU typography system — shared minimums and semantic scale */
+
+
+/* Prevent legacy 9–11px utilities from making essential mobile UI unreadable.
+   Keep the existing hierarchy; only raise undersized text to the 12px floor. */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[11.5px]"],
+[class*="sm:text-[9px]"],
+[class*="sm:text-[10px]"],
+[class*="sm:text-[11px]"],
+[class*="md:text-[9px]"],
+[class*="md:text-[10px]"],
+[class*="md:text-[11px]"],
+[class*="lg:text-[9px]"],
+[class*="lg:text-[10px]"],
+[class*="lg:text-[11px]"] {
+  font-size: var(--yuku-font-label) !important;
+}
+
+@media (max-width: 640px) {
+  /* Keep form text comfortably readable and prevent iOS input auto-zoom. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* Paragraphs are reading content, not micro-labels: keep them at body size. */
+p[class*="text-[9px]"],
+p[class*="text-[10px]"],
+p[class*="text-[10.5px]"],
+p[class*="text-[11px]"],
+p[class*="text-[11.5px]"] {
+  font-size: var(--yuku-font-body) !important;
+}
+
+
+/* Shared YUKU interaction and surface rules. Page-specific layouts remain intact. */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--yuku-primary-royal);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea) {
+  border-color: var(--yuku-primary-border);
+  border-radius: var(--yuku-radius-control);
+}
+
+.yuku-surface {
+  background: var(--yuku-surface);
+  border: 1px solid var(--yuku-primary-border);
+  border-radius: var(--yuku-radius-card);
+  box-shadow: var(--yuku-shadow-card);
+}
+
+.yuku-page-canvas {
+  background: var(--yuku-background);
+  color: var(--yuku-text);
+}
+
+
+/* =========================================================
+   YUKU GLOBAL DESIGN CONTRACT — applies to every route
+   Keep brand identity and component treatment consistent
+   without changing page content, routes, or business logic.
+   ========================================================= */
+
+
+/* One consistent app canvas across public, account, dashboard and admin routes. */
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--yuku-canvas);
+  color: #24212A;
+}
+#root { background: transparent; }
+main { min-width: 0; }
+
+/* Normalize common form controls globally while preserving semantic status colors. */
+:where(input, select, textarea) {
+  border-color: var(--yuku-line);
+  border-radius: var(--yuku-control-radius);
+  color: #24212A;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--yuku-brand-secondary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .14);
+  outline: none;
+}
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--yuku-brand-secondary);
+  outline-offset: 2px;
+}
+
+/* Consistent scrollbar treatment on drawers, lists and long dashboard panels. */
+* {
+  scrollbar-color: rgba(108, 29, 201, .28) transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(108, 29, 201, .24);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Shared classes are available to every page and reusable component. */
+.yuku-page-canvas {
+  background: var(--yuku-canvas);
+  color: #24212A;
+}
+.yuku-surface {
+  background: var(--yuku-panel);
+  border: 1px solid var(--yuku-line);
+  border-radius: var(--yuku-card-radius);
+  box-shadow: var(--yuku-card-shadow);
+}
+.yuku-panel-elevated {
+  background: var(--yuku-panel);
+  border: 1px solid var(--yuku-line);
+  border-radius: var(--yuku-card-radius);
+  box-shadow: var(--yuku-panel-shadow);
+}
+.yuku-primary-action {
+  color: #fff;
+  background: linear-gradient(135deg, var(--yuku-brand-primary), var(--yuku-brand-secondary));
+  border: 1px solid transparent;
+  border-radius: var(--yuku-control-radius);
+  box-shadow: 0 5px 14px rgba(108, 29, 201, .18);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.yuku-primary-action:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 20px rgba(108, 29, 201, .22);
+}
+.yuku-primary-action:active { transform: translateY(1px); }
+
+/* Avoid horizontal page drift on compact phones without changing intentional carousels. */
+@media (max-width: 640px) {
+  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+  :where(main, section, article, form) { min-width: 0; }
+  :where(input, select, textarea, button) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   YUKU SINGLE-PURPLE BRAND SYSTEM
+   The interface uses the purple wordmark color from the supplied logo.
+   Logo artwork itself remains unchanged. Semantic status colors remain
+   distinct for accessibility (success, warning, danger and payment).
+   ========================================================= */
+
+
+
+
+html, body {
+  background-color: var(--yuku-canvas);
+  color: var(--yuku-text);
+}
+
+/* Keep route-specific utility colors and surfaces intact.
+   Global class-substring overrides previously flattened legacy gradients,
+   warning accents and page backgrounds across unrelated screens. */
+
+.yuku-brand-canvas,
+.yuku-explore-brand-bg {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+ 
+/* =========================================================
+   YUKU NATIVE APP — single source of truth
+   Scoped to Capacitor mobile only. Desktop web and data flows
+   remain unchanged. Keep surfaces flat and backgrounds simple.
+   ========================================================= */
+.native-app {
+  --yuku-native-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+}
+.native-app,
+.native-app body {
+  min-height: 100%;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+.native-app body {
+  min-height: 100dvh;
+  background: #F7F7F8 !important;
+  background-image: none !important;
+}
+.native-app #root,
+.native-app .yuku-app-shell {
+  min-height: 100dvh;
+  background: #F7F7F8 !important;
+}
+.native-app .yuku-app-header {
+  padding-top: env(safe-area-inset-top);
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E7E7EB !important;
+  box-shadow: 0 1px 5px rgba(40, 19, 61, .04) !important;
+  backdrop-filter: none !important;
+}
+.native-app .yuku-app-header > div {
+  height: 56px !important;
+}
+/* Native bottom-nav item sizing is defined in the canonical dock block below. */
+.native-app .yuku-app-home,
+.native-app .yuku-app-explore,
+.native-app .yuku-app-community,
+.native-app .yuku-app-profile {
+  min-height: calc(100dvh - 56px);
+  background: #F7F7F8 !important;
+  background-image: none !important;
+}
+
+.native-app .yuku-app-home {
+  gap: 0 !important;
+  padding-bottom: 0 !important;
+}
+

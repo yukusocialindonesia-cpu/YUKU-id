@@ -1,14 +1,15 @@
 import React from 'react';
 import { HOW_IT_WORKS_STEPS } from '../../utils/contentData';
-import { ArrowRight, Search, CalendarCheck, ClipboardCheck, Star, BadgeCheck, Lock, Headphones, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { YukuIcon, YukuIconName } from '../common/YukuIcon';
 
-const STEP_ICONS = [Search, CalendarCheck, ClipboardCheck, Star];
+const STEP_ICONS: YukuIconName[] = ['explore', 'booking', 'activity', 'favorite'];
 
-const TRUST_ITEMS = [
-  { label: 'Profil Terverifikasi', Icon: BadgeCheck },
-  { label: 'Data Aman', Icon: Lock },
-  { label: 'Dukungan Admin', Icon: Headphones },
-  { label: 'Komunitas Positif', Icon: Heart },
+const TRUST_ITEMS: { label: string; icon: YukuIconName }[] = [
+  { label: 'Profil Terverifikasi', icon: 'profile' },
+  { label: 'Data Aman', icon: 'settings' },
+  { label: 'Dukungan Admin', icon: 'professional' },
+  { label: 'Komunitas Positif', icon: 'friends' },
 ];
 
 interface HowItWorksSectionProps {
@@ -31,7 +32,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
               {HOW_IT_WORKS_STEPS.map((item, index) => {
-                const Icon = STEP_ICONS[index % STEP_ICONS.length];
+                const icon = STEP_ICONS[index % STEP_ICONS.length];
                 return (
                   <div
                     key={item.step}
@@ -39,7 +40,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                   >
                     <div className="relative mb-1.5 sm:mb-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7024C9] text-white sm:h-12 sm:w-12 sm:rounded-lg">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
+                        <YukuIcon name={icon} className="w-5 h-5 sm:w-6 sm:h-6" />
                       </span>
                       <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B5CF6] text-[9px] font-black text-white ring-2 ring-white sm:h-5 sm:w-5 sm:text-[11px]">
                         {index + 1}
@@ -65,7 +66,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
                       className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7024C9] text-white sm:h-10 sm:w-10"
                       title={item.title}
                     >
-                      <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2} aria-hidden="true" />
+                      <YukuIcon name={icon} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                     </span>
                     {index < HOW_IT_WORKS_STEPS.length - 1 && (
                       <ArrowRight className="h-4 w-4 shrink-0 text-purple-400" aria-hidden="true" />
@@ -94,10 +95,10 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onLearnMor
             </h2>
             <p className="text-sm text-slate-500 mb-4 md:mb-5">Privasi dan keamananmu adalah prioritas kami.</p>
             <div className="grid grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-3">
-              {TRUST_ITEMS.map(({ label, Icon }) => (
+              {TRUST_ITEMS.map(({ label, icon }) => (
                 <div key={label} className="flex flex-col lg:flex-row items-center lg:gap-3 text-center lg:text-left">
                   <span className="w-9 h-9 md:w-12 md:h-12 shrink-0 rounded-lg bg-[#7024C9] text-white flex items-center justify-center">
-                    <Icon className="w-5 h-5 md:w-6 md:h-6" />
+                    <YukuIcon name={icon} className="w-5 h-5 md:w-6 md:h-6" />
                   </span>
                   <span className="mt-1.5 lg:mt-0 text-xs lg:text-sm font-semibold text-slate-700 leading-tight">{label}</span>
                 </div>

@@ -2797,3 +2797,84 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: 0 3px 9px rgba(72,38,108,.06) !important;
   }
 }
+
+
+/* YUKU Beranda — professional services: calm, compact mobile cards. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-professional-services {
+    padding-top: 10px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child {
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child p {
+    max-width: 290px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child button {
+    min-height: 38px !important;
+    padding: 8px 11px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 3px 10px rgba(73,31,119,.07) !important;
+    font-size: 11px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article {
+    border-radius: 18px !important;
+    border-color: #E9E0F3 !important;
+    box-shadow: 0 4px 13px rgba(73,31,119,.055), 0 1px 3px rgba(41,35,51,.025) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 104px !important;
+    gap: 10px !important;
+    padding: 11px !important;
+    background: linear-gradient(145deg, #FFFFFF 0%, #FCFAFF 100%) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, #7024C9 0%, #8E55D0 100%) !important;
+    box-shadow: 0 4px 9px rgba(112,36,201,.18), inset 0 1px 0 rgba(255,255,255,.24) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:last-child {
+    gap: 5px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:last-child > span:first-child {
+    font-size: 11.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > div {
+    padding: 10px 11px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > div p {
+    line-height: 1.45 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-promo {
+    padding-top: 10px !important;
+    padding-bottom: 14px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-promo > div > div {
+    border-radius: 18px !important;
+  }
+}

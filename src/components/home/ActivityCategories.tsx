@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
-import { YukuCategoryIcon, type YukuCategoryIconName } from '../common/YukuCategoryIcon';
+import { YukuIcon, type YukuIconName } from '../common/YukuIcon';
 
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
@@ -36,7 +36,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const getHomepageCategoryTitle = (category: ActivityCategory) => {
     if (category.id === 'jalan-wisata') return 'Jalan & Wisata';
     if (category.id === 'ngopi-makan') return 'Ngopi & Makan';
-    if (/^game online\s*&\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
+    if (/^game online\\s*&\\s*mabar$/i.test(category.title.trim())) return 'Game & Mabar';
     return category.title;
   };
 
@@ -53,13 +53,15 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'olahraga-hobi', title: 'Olahraga & Hobi', match: (c: ActivityCategory) => c.id === 'olahraga-hobi' || /olahraga.*hobi|hobi.*olahraga/i.test(c.title) },
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
-  const getCategoryIconName = (category: ActivityCategory): YukuCategoryIconName => {
+
+  // Kategori memakai keluarga glyph YukuIcon yang sama dengan navbar Android.
+  const getCategoryIconName = (category: ActivityCategory): YukuIconName => {
     const title = category.title.toLowerCase();
     if (title.startsWith('belajar')) return 'education';
     if (title.startsWith('belanja')) return 'shopping';
     if (title.startsWith('game')) return 'game';
     if (title.startsWith('jalan')) return 'travel';
-    if (title.startsWith('kreatif')) return 'creative';
+    if (title.startsWith('kreatif')) return 'camera';
     if (title.startsWith('menghadiri')) return 'event';
     if (title.startsWith('ngopi')) return 'food';
     if (title.startsWith('olahraga')) return 'sports';
@@ -72,8 +74,6 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       return category ? { ...category, title: official.title } : null;
     })
     .filter((category): category is ActivityCategory => category !== null);
-
-
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
@@ -119,14 +119,15 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E7E7EB] bg-white px-1.5 py-2 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E7E7EB] bg-white px-1.5 py-2 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E7E7EB] hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 motion-reduce:transform-none motion-reduce:transition-none sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-transparent text-[#6C1CC9] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
-                  <YukuCategoryIcon name={getCategoryIconName(cat)} className="h-10 w-10 shrink-0" title={cat.title} />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] text-[#77747F] transition-colors duration-200 group-hover:bg-[#F2EEF7] group-hover:text-[#6819C8] group-active:text-[#6819C8] motion-reduce:transition-none">
+                  <YukuIcon name={getCategoryIconName(cat)} className="h-[22px] w-[22px] shrink-0" variant="plain" title={cat.title} />
                 </span>
-                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.15] text-[#292333] sm:h-10 sm:text-xs">
+                <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.15] text-[#77747F] transition-colors duration-200 group-hover:font-extrabold group-hover:text-[#4F129B] sm:h-10 sm:text-xs motion-reduce:transition-none">
                   {getHomepageCategoryTitle(cat)}
                 </span>
+                <span aria-hidden="true" className="h-[3px] w-0 rounded-full bg-[#6819C8] transition-all duration-200 group-hover:w-3 group-active:w-3 motion-reduce:transition-none" />
               </button>
             ))}
           </div>

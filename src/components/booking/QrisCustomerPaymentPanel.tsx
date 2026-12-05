@@ -347,7 +347,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
           )}
         </div>
       )}
-    <div className="mt-4 space-y-4 rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-white to-[#FBF8FF] p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-5">
+    <div className="mt-4 space-y-4 rounded-2xl border border-[#E7E7EB] bg-white p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-5">
       {left !== null && (
         <div className={`rounded-xl px-3 py-2 text-center text-xs font-bold ${
           left < 180
@@ -369,7 +369,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E4D5F8] bg-gradient-to-b from-white to-[#F6F1FF] p-3.5 shadow-inner sm:p-4">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-3.5 shadow-inner sm:p-4">
         <img
           src={imageUrl}
           alt="QRIS pembayaran YUKU"
@@ -408,7 +408,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
           type="button"
           disabled={busy || (left !== null && left <= 0)}
           onClick={() => fileInputRef.current?.click()}
-          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed min-h-12 border-[#BFA4E8] bg-white px-4 py-3 text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-violet-500 hover:bg-violet-50 disabled:opacity-50"
+          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed min-h-12 border-[#D9D9E0] bg-[#F7F7F8] px-4 py-3 text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#F4F4F6] disabled:opacity-50"
         >
           <Upload className="h-4 w-4" />
           {file ? 'Ganti file' : 'Ketuk untuk memilih file bukti bayar'}
@@ -432,7 +432,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
           value={reference}
           onChange={e => setReference(e.target.value)}
           maxLength={100}
-          className="mt-2 min-h-12 w-full rounded-xl border border-[#DCC9F5] bg-white px-3 py-2.5 font-normal shadow-inner outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20"
+          className="mt-2 min-h-12 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 py-2.5 font-normal shadow-inner outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20"
           placeholder="Nomor referensi dari aplikasi pembayaran"
         />
       </label>

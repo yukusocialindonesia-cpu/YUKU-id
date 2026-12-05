@@ -635,6 +635,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           imageClassName="w-full h-full object-cover object-[50%_25%]"
                           lightboxImageClassName="!max-h-[78vh] !max-w-[min(88vw,420px)]"
                           referrerPolicy="no-referrer"
+                          loading="eager"
+                          fetchPriority="high"
                           onError={() => setAvatarFailed(true)}
                         />
                       ) : (
@@ -949,7 +951,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                           src={photo.media_url}
                           alt={photo.caption || `Foto ${talent.name}`}
                           className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
                           onError={(e) => {

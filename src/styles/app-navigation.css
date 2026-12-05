@@ -10,10 +10,6 @@ html, body, #root {
   background-color: #F7F7F8;
   color: #24212A;
 }
-body:has(.yuku-home-feed),
-body:has(.yuku-home-feed) #root {
-  background-color: #F7F7F8;
-}
 .yuku-home-feed,
 .yuku-page-canvas {
   color: #24212A;

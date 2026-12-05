@@ -54,14 +54,15 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
   const getCategoryIconName = (category: ActivityCategory): YukuCategoryIconName => {
-    if (category.id === 'belajar-produktivitas') return 'education';
-    if (category.id === 'belanja-lifestyle') return 'shopping';
-    if (category.id === 'game-online-mabar' || category.id === 'game-mabar') return 'game';
-    if (category.id === 'jalan-wisata') return 'travel';
-    if (category.id === 'kreatif-konten') return 'creative';
-    if (category.id === 'menghadiri-acara' || category.id === 'hadir-acara') return 'event';
-    if (category.id === 'ngopi-makan') return 'food';
-    if (category.id === 'olahraga-hobi') return 'sports';
+    const title = category.title.toLowerCase();
+    if (title.startsWith('belajar')) return 'education';
+    if (title.startsWith('belanja')) return 'shopping';
+    if (title.startsWith('game')) return 'game';
+    if (title.startsWith('jalan')) return 'travel';
+    if (title.startsWith('kreatif')) return 'creative';
+    if (title.startsWith('menghadiri')) return 'event';
+    if (title.startsWith('ngopi')) return 'food';
+    if (title.startsWith('olahraga')) return 'sports';
     return 'friends';
   };
 

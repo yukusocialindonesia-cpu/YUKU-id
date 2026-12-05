@@ -2844,7 +2844,7 @@ body:has(.yuku-home-feed) #root {
   object-fit: contain !important;
 }
 
-/* Beranda activity icons use the same compact pale-purple tile and pictogram family as Jelajah. */
+/* Beranda activity icons: compact white tile restored, with a subtle border and purple pictogram. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
     width: 32px !important;
@@ -2852,7 +2852,8 @@ body:has(.yuku-home-feed) #root {
     flex: 0 0 32px !important;
     border: 0 !important;
     border-radius: 9px !important;
-    background: #F2EEF7 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #ECE7F2 !important;
     box-shadow: none !important;
     transform: none !important;
   }
@@ -2866,7 +2867,8 @@ body:has(.yuku-home-feed) #root {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: #F2EEF7;
+    background: #FFFFFF;
+    border: 1px solid #ECE7F2;
     box-shadow: none;
   }
 }

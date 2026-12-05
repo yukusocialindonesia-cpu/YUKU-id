@@ -6,7 +6,7 @@ const categoryIdIcons: Record<string, YukuIconName> = {
   'belanja-lifestyle': 'shopping',
   'aktivitas-sosial': 'friends',
   'belajar-produktivitas': 'education',
-  'kreatif-konten': 'art',
+  'kreatif-konten': 'camera',
   'olahraga-hobi': 'sports',
   'teman-mengobrol': 'friends',
   'menghadiri-acara': 'event',

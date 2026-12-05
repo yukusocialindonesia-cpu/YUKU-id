@@ -95,7 +95,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(104, 25, 200,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
           {hasRealPhoto ? (

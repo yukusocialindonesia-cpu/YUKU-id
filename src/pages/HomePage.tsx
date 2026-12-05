@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Search, RefreshCw } from 'lucide-react';
+import { Search, RefreshCw, Menu as MenuIcon } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -250,8 +250,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[68px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
-      <div className="yuku-web-home-brand hidden items-center justify-between gap-3 px-4"><BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />{user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}</div>
+      <div className="yuku-native-home-brand hidden items-center justify-between gap-3 px-4 pt-3 pb-1">
+        <BrandLogo size="md" showTagline={false} className="[&>img]:h-[68px]" onClick={() => onNavigate('/')} />
+        <div className="flex shrink-0 items-center gap-2">
+          {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+          <button type="button" aria-label="Buka menu YUKU" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))} className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] shadow-sm transition-colors hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">
+            <MenuIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div className="yuku-web-home-brand hidden items-center justify-between gap-3 px-4">
+        <BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
+        <div className="flex shrink-0 items-center gap-2">
+          {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+          <button type="button" aria-label="Buka menu YUKU" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))} className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] shadow-sm transition-colors hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">
+            <MenuIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />

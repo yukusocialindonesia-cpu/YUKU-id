@@ -842,7 +842,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       {(roleFilter === 'customer' ? item.talentAvatar : item.customerAvatar) ? (
                         <img
                           src={roleFilter === 'customer' ? item.talentAvatar : item.customerAvatar}
-                          alt="Avatar"
+                          alt={roleFilter === 'customer' ? 'Foto Talent' : 'Foto Member Pemesan'}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       ) : (

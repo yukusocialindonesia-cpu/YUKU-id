@@ -560,7 +560,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   if (!talent) {
     return (
       <div className="py-16 bg-[#F4F4F6]">
-        <div className="max-w-md mx-auto px-4 text-center bg-white p-7 rounded-2xl border border-[#E8DDF8] shadow-sm space-y-3">
+        <div className="max-w-md mx-auto px-4 text-center bg-white p-7 rounded-2xl border border-[#E7E7EB] shadow-sm space-y-3">
           <Users className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="font-bold text-slate-800 text-base">Talent Tidak Ditemukan</h3>
           <p className="text-xs text-slate-500">
@@ -658,7 +658,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         Bagikan Profil
                       </button>
                     </div>
-                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E8DDF8] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
+                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E7E7EB] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">
@@ -780,7 +780,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               })()}
             </div>
             {/* Header Card (desktop) */}
-            <div className="hidden lg:block bg-white rounded-[26px] border border-[#E8DDF8] p-4 sm:p-6 md:p-8 shadow-sm">
+            <div className="hidden lg:block bg-white rounded-[26px] border border-[#E7E7EB] p-4 sm:p-6 md:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                 {/* Avatar */}
                 <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[26px] overflow-hidden bg-[#F4F4F6] shrink-0 border-2 border-white shadow-[0_14px_32px_rgba(61,17,116,0.18)] ring-1 ring-[#E7E7EB] relative flex items-center justify-center">
@@ -830,7 +830,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-3">
                     {!(reviews.length > 0 || (talent.reviewCount ?? 0) > 0) && (
-                      <span className="inline-flex items-center rounded-full bg-purple-50 border border-purple-200 px-2.5 py-0.5 text-[11px] font-bold text-[#6C1DC9]">Talent Baru</span>
+                      <span className="inline-flex items-center rounded-full bg-[#F4F4F6] border border-[#E7E7EB] px-2.5 py-0.5 text-[11px] font-bold text-[#6C1DC9]">Talent Baru</span>
                     )}
                   </div>
 
@@ -923,7 +923,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
             {/* Galeri Foto & Video Card */}
             {(photoMedia.length > 0 || videoMedia.length > 0) ? (
-              <div className="rounded-2xl border border-[#E8DDF8] bg-white p-3 sm:rounded-[24px] sm:p-6 md:p-8 shadow-sm space-y-4 sm:space-y-6">
+              <div className="rounded-2xl border border-[#E7E7EB] bg-white p-3 sm:rounded-[24px] sm:p-6 md:p-8 shadow-sm space-y-4 sm:space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="w-5 h-5 text-[#6C1DC9]" />
@@ -945,7 +945,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         key={photo.id}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F4F4F6] border border-[#E8DDF8] text-left cursor-pointer shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2"
+                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F4F4F6] border border-[#E7E7EB] text-left cursor-pointer shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2"
                       >
                         <img
                           src={photo.media_url}
@@ -1004,7 +1004,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 )}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-purple-200 bg-purple-50/50 px-4 py-5 text-center sm:rounded-[24px]">
+              <div className="rounded-2xl border border-dashed border-[#E7E7EB] bg-[#F7F7F8] px-4 py-5 text-center sm:rounded-[24px]">
                 <ImageIcon className="mx-auto mb-2 h-6 w-6 text-purple-500" />
                 <p className="text-sm font-semibold text-slate-700">Galeri belum tersedia</p>
                 <p className="mt-1 text-xs text-slate-500">Talent ini belum mengunggah foto atau video tambahan.</p>
@@ -1012,7 +1012,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             )}
 
             {/* About & Bio Card */}
-            <div className="rounded-2xl border border-[#E8DDF8] bg-white p-4 shadow-[0_8px_24px_rgba(61,17,116,0.05)] sm:rounded-[24px] sm:p-6">
+            <div className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-[0_6px_20px_rgba(36,33,42,0.05)] sm:rounded-[24px] sm:p-6">
               <h2 className="flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 mb-2">
                 <UserIcon className="w-5 h-5 text-[#6C1DC9] lg:hidden" />
                 <span className="lg:hidden">Tentang Talent</span>
@@ -1058,7 +1058,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       return (
                         <div
                           key={actId}
-                          className="min-w-0 px-3 py-2.5 rounded-xl bg-purple-50/70 border border-purple-100 text-xs font-semibold text-purple-900"
+                          className="min-w-0 px-3 py-2.5 rounded-xl bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-semibold text-purple-900"
                         >
                           {cat.title}
                         </div>
@@ -1075,7 +1075,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     {talent.serviceOffers.map((offer) => {
                       const category = categories.find((item) => item.id === offer.categoryId);
                       return (
-                        <div key={offer.id} className="rounded-xl border border-purple-100 bg-white p-3">
+                        <div key={offer.id} className="rounded-xl border border-[#E7E7EB] bg-white p-3">
                           <div className="text-xs font-bold text-slate-900">{offer.title}</div>
                           <div className="mt-0.5 text-[10px] font-semibold text-[#6C1DC9]">{category?.title || 'Social Experience'}</div>
                           {offer.description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{offer.description}</p>}
@@ -1122,7 +1122,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                               return (
                                 <div
                                   key={dayOpt.value}
-                                  className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#F6F1FF] to-white border border-[#E8DDF8] flex items-center justify-between gap-2"
+                                  className="px-3 py-2.5 rounded-xl bg-[#F7F7F8] border border-[#E7E7EB] flex items-center justify-between gap-2"
                                 >
                                   <span className="font-bold text-slate-800">{dayOpt.label}</span>
                                   <span className="font-mono text-purple-900 font-semibold">
@@ -1207,7 +1207,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   {reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-br from-white to-[#FBF9FF] border border-[#E8DDF8] shadow-[0_4px_14px_rgba(61,17,116,0.04)] space-y-2"
+                      className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#E7E7EB] shadow-[0_4px_14px_rgba(61,17,116,0.04)] space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -1276,7 +1276,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
           {/* Right Column: Booking Widget Card */}
           <div className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="relative overflow-hidden bg-white rounded-[24px] border border-[#E8DDF8] shadow-[0_18px_45px_rgba(61,17,116,0.10)] p-5 sm:p-6 space-y-5">
+            <div className="relative overflow-hidden bg-white rounded-[24px] border border-[#E7E7EB] shadow-[0_18px_45px_rgba(61,17,116,0.10)] p-5 sm:p-6 space-y-5">
               <div className="-mx-5 -mt-5 mb-1 rounded-t-[24px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 pb-5 pt-6 text-white sm:-mx-6 sm:-mt-6 sm:px-6">
                 <span className="block text-xs font-semibold text-violet-100">Tarif Layanan</span>
                 <div className="mt-1 text-2xl font-black tabular-nums text-white">
@@ -1336,7 +1336,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       </div>
 
       {/* Mobile Sticky Bottom Booking CTA Bar */}
-      <div className="yuku-talent-mobile-cta lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E8DDF8] px-3 min-[360px]:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
+      <div className="yuku-talent-mobile-cta lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xl border-t border-[#E7E7EB] px-3 min-[360px]:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(61,17,116,0.10)]">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between min-[390px]:gap-3">
           <div className="min-w-0 w-full min-[360px]:w-auto">
             <div className="text-lg min-[360px]:text-xl font-black text-[#1E0938] tabular-nums truncate">
@@ -1436,7 +1436,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-[#F6F1FF] to-white p-4 leading-relaxed text-[#53169D] shadow-sm">
+                <div className="rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 leading-relaxed text-[#53169D] shadow-sm">
                   <strong>Ketentuan Layanan YUKU:</strong>{' '}
                   {bookingMode === 'offline'
                     ? 'Pertemuan tatap muka wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
@@ -1466,7 +1466,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         );
                         setSelectedBookingMode(nextCanBookOnline ? 'online' : 'offline');
                       }}
-                      className="w-full min-h-12 p-3 bg-white border border-[#DCC9F5] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E7E7EB] rounded-xl outline-none transition focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {(talent.serviceOffers || []).map((offer) => {
                         const cat = categories.find((c) => c.id === offer.categoryId);
@@ -1488,7 +1488,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       disabled={!(canBookOnline && canBookOffline)}
                       onChange={(event) => setSelectedBookingMode(event.target.value as 'offline' | 'online')}
                       aria-describedby="booking-mode-hint"
-                      className="w-full min-h-12 rounded-xl border border-[#DCC9F5] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      className="w-full min-h-12 rounded-xl border border-[#E7E7EB] bg-slate-50 p-3 text-base text-slate-700 outline-none sm:min-h-11 sm:p-2.5 sm:text-xs"
                     >
                       {canBookOnline && <option value="online">Online Companion / Video Chat</option>}
                       {canBookOffline && <option value="offline">Offline (IRL) — Bertemu langsung di tempat publik</option>}
@@ -1587,7 +1587,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Perkiraan Total Biaya
                     </label>
-                    <div className="flex min-h-12 items-center rounded-xl border border-[#DCC9F5] bg-gradient-to-r from-[#F6F1FF] to-white p-3 text-sm font-black text-[#53169D] shadow-inner sm:min-h-11 sm:p-2.5">
+                    <div className="flex min-h-12 items-center rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-3 text-sm font-black text-[#53169D] shadow-inner sm:min-h-11 sm:p-2.5">
                       {formatRupiah((selectedHourlyRate || 0) * durationHours)}
                     </div>
                   </div>
@@ -1629,7 +1629,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="sticky bottom-0 -mx-0.5 flex flex-col-reverse gap-2 border-t border-[#EEE5FF] bg-white/95 px-0.5 pt-3 pb-1 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-end sm:border-0 sm:bg-transparent sm:pt-3 sm:pb-0">
+                <div className="sticky bottom-0 -mx-0.5 flex flex-col-reverse gap-2 border-t border-[#E7E7EB] bg-white/95 px-0.5 pt-3 pb-1 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-end sm:border-0 sm:bg-transparent sm:pt-3 sm:pb-0">
                   <button
                     type="button"
                     onClick={handleCloseModal}
@@ -1665,7 +1665,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               Permintaan Booking Berhasil Dibuat
             </h4>
             
-            <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[#E4D5F8] bg-gradient-to-br from-[#F6F1FF] to-white p-4 text-left shadow-sm">
+            <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 text-left shadow-sm">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-500">Kode Booking Resmi:</span>
                 <span className="font-mono font-bold text-purple-900 bg-[#F4F4F6] px-2 py-0.5 rounded">

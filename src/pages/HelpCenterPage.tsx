@@ -21,9 +21,9 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-white/80 bg-white/65 px-6 py-8 text-center shadow-[0_24px_70px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10">
+        <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-[#E7E7EB] bg-white px-6 py-8 text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:px-10">
           <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-1 block">
             Dukungan Pengguna
           </span>
@@ -37,7 +37,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
         {/* 3 Channels */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="flex flex-col justify-between rounded-3xl border border-white/80 bg-white/75 p-6 shadow-[0_18px_45px_-28px_rgba(76,29,149,0.4)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_-28px_rgba(76,29,149,0.45)]">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)]">
             <div>
               <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
                 <Mail className="w-5 h-5" />
@@ -57,7 +57,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
             </a>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-white/80 bg-white/75 p-6 shadow-[0_18px_45px_-28px_rgba(76,29,149,0.4)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_-28px_rgba(76,29,149,0.45)]">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)]">
             <div>
               <div className="w-10 h-10 rounded-xl bg-[#7024C9] text-white flex items-center justify-center mb-3">
                 <MessageSquare className="w-5 h-5" />
@@ -92,7 +92,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Quick Guidance Box */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-3xl border border-white/80 bg-white/75 p-6 shadow-[0_18px_45px_-28px_rgba(76,29,149,0.4)] backdrop-blur-xl">
+            <div className="rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl">
               <h3 className="font-bold text-sm text-slate-900 mb-3">
                 Topik Bantuan Populer
               </h3>

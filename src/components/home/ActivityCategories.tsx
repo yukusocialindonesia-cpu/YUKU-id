@@ -88,7 +88,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div key={i} className="h-[90px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[90px]" />
+              <div key={i} className="h-[94px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[94px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -120,7 +120,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
-                className={selectedCategoryId === cat.id ? 'group flex min-h-[90px] h-auto w-full flex-col items-center justify-start gap-1 rounded-[17px] border border-[#DCC8F4] bg-[#F2EEF7] px-2 py-1.5 text-center text-[#4F129B] shadow-[0_4px_12px_rgba(79,22,157,0.10)] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[90px] sm:min-h-[90px] sm:rounded-[20px]' : 'group flex min-h-[90px] h-auto w-full flex-col items-center justify-start gap-1 rounded-[17px] border border-[#E7E7EB] bg-white px-2 py-1.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F7F8] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[90px] sm:min-h-[90px] sm:rounded-[20px]'}
+                className={selectedCategoryId === cat.id ? 'group flex min-h-[94px] h-auto w-full flex-col items-center justify-start gap-1 rounded-[17px] border border-[#DCC8F4] bg-[#F2EEF7] px-2 py-1.5 text-center text-[#4F129B] shadow-[0_4px_12px_rgba(79,22,157,0.10)] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[94px] sm:min-h-[94px] sm:rounded-[20px]' : 'group flex min-h-[94px] h-auto w-full flex-col items-center justify-start gap-1 rounded-[17px] border border-[#E7E7EB] bg-white px-2 py-1.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F7F8] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 sm:h-[94px] sm:min-h-[94px] sm:rounded-[20px]'}
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F2EEF7] text-[#6819C8] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">
                   <YukuCategoryIcon name={getCategoryIconName(cat)} className="h-[21px] w-[21px] shrink-0 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none" title={cat.title} />
@@ -128,7 +128,6 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <span className={selectedCategoryId === cat.id ? "line-clamp-2 flex min-h-7 h-auto w-full items-center justify-center break-words text-[11px] font-extrabold leading-[1.25] text-[#4F129B] transition-all duration-200 sm:h-9 sm:text-xs" : "line-clamp-2 flex min-h-7 h-auto w-full items-center justify-center break-words text-[11px] font-bold tracking-[-0.02em] leading-[1.25] text-[#292333] transition-all duration-200 group-hover:font-extrabold group-hover:text-[#4F129B] sm:h-9 sm:text-xs"}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
-                <span aria-hidden="true" className={selectedCategoryId === cat.id ? "mt-auto h-[3px] w-3 rounded-full bg-[#6819C8] transition-all duration-200 motion-reduce:transition-none" : "mt-auto h-[3px] w-0 rounded-full bg-transparent transition-all duration-200 group-hover:w-3 group-active:w-3 motion-reduce:transition-none"} />
               </button>
             ))}
           </div>

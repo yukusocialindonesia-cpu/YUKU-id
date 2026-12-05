@@ -50,7 +50,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             placeholder="Cari pertanyaan (contoh: kencan, talent, 18 tahun, pembayaran)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3.5 bg-white/85 border border-white rounded-2xl text-xs sm:text-sm shadow-[0_14px_35px_-24px_rgba(76,29,149,0.28)] ring-1 ring-purple-100/80 backdrop-blur-xl focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100 transition-all"
+            className="w-full pl-10 pr-4 py-3.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm shadow-sm ring-0 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-100 transition-all"
           />
         </div>
 
@@ -77,7 +77,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             filteredFaqs.map((item, idx) => (
               <div
                 key={item.q}
-                className="bg-white/85 rounded-[1.35rem] border border-white shadow-[0_16px_42px_-30px_rgba(76,29,149,0.35)] ring-1 ring-purple-100/70 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:shadow-[0_20px_48px_-28px_rgba(76,29,149,0.38)]"
+                className="bg-white rounded-[1.35rem] border border-slate-200 shadow-sm ring-0 overflow-hidden transition-all duration-300 hover:shadow-[0_20px_48px_-28px_rgba(76,29,149,0.38)]"
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
@@ -98,14 +98,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               </div>
             ))
           ) : (
-            <div className="text-center py-12 bg-white/85 rounded-[1.5rem] border border-white ring-1 ring-purple-100 p-6 text-xs text-slate-500 shadow-lg shadow-purple-950/[0.04] backdrop-blur-xl">
+            <div className="text-center py-12 bg-white rounded-[1.5rem] border border-slate-200 ring-0 p-6 text-xs text-slate-500 shadow-lg shadow-purple-950/[0.04] backdrop-blur-xl">
               Tidak ada pertanyaan yang sesuai dengan kata kunci "{searchQuery}".
             </div>
           )}
         </div>
 
         {/* Still have questions card */}
-        <div className="bg-gradient-to-br from-[#F6F1FF] to-[#EEE5FF] rounded-[1.75rem] border border-white ring-1 ring-purple-100 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_22px_55px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl">
+        <div className="bg-slate-50 rounded-[1.75rem] border border-slate-200 ring-0 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_22px_55px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl">
           <div>
             <h3 className="font-bold text-sm text-purple-950">
               Masih Memiliki Pertanyaan Lain?

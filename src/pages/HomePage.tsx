@@ -244,7 +244,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
   return (
     <div
-      className="yuku-app-home yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-36 bg-[#F8F4FC] text-[#6C1DC9]"
+      className="yuku-app-home yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip pb-36 bg-[#F4F4F6] text-[#24212A]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -260,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       )}
       {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#EDE1FA]" style={{ aspectRatio: "1.32", background: "#3B1768" }}>
+          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#3B1768]" style={{ aspectRatio: "1.32", background: "#3B1768" }}>
           {heroSlides.map((slide, index) => {
             // Only keep the active slide and its neighbors mounted; all slides share
             // the same viewport-sized box, so lazy images for every slide can load at once.

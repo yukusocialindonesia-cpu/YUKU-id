@@ -490,7 +490,7 @@ html, body {
 .native-app .yuku-app-header {
   padding-top: env(safe-area-inset-top);
   background: #FFFFFF !important;
-  border-bottom: 1px solid #EDE5F7 !important;
+  border-bottom: 1px solid #E7E7EB !important;
   box-shadow: 0 1px 5px rgba(40, 19, 61, .04) !important;
   backdrop-filter: none !important;
 }
@@ -534,9 +534,7 @@ html, body {
   padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
 }
-.native-app .yuku-app-home > section:first-of-type {
-  padding: 10px 12px 6px !important;
-}
+
 .native-app .yuku-app-home > section:first-of-type > div {
   border: 0 !important;
   border-radius: 20px !important;
@@ -619,22 +617,18 @@ html, body {
 .native-app .yuku-app-profile {
   min-height: 100dvh !important;
 }
-.native-app .yuku-app-home > section:first-of-type {
-  padding-top: 14px !important;
-}
+
 
 
 /* Native app: show the brand directly in the home feed, not in a persistent header. */
 .native-app .yuku-native-home-brand {
   display: flex !important;
-  align-items: center;
-  min-height: 48px;
-  padding-top: 8px !important;
-  padding-bottom: 4px !important;
+  align-items: center !important;
+  min-height: 48px !important;
+  padding: 0 16px 0 !important;
+  background: transparent !important;
 }
-.native-app .yuku-app-home > section:first-of-type {
-  padding-top: 6px !important;
-}
+
 
 
  /* Native home logo size is shared across routes; tablets receive a small increase. */
@@ -665,10 +659,7 @@ html, body {
 }
 
 /* The shared main boundary owns the single Android status-bar inset. */
-.native-app .yuku-native-home-brand {
-  padding-top: 0 !important;
-  min-height: 48px !important;
-}
+
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
  .yuku-explore-filter-sticky {
   background: #F7F7F8 !important;
@@ -727,15 +718,7 @@ html, body {
 }
 
 /* Native home brand: make the YUKU logo and its embedded tagline readable on phones. */
-.native-app .yuku-native-home-brand img {
-  height: 46px !important;
-  max-height: 48px !important;
-  width: auto !important;
-  object-fit: contain;
-}
-@media (min-width: 768px) {
-  .native-app .yuku-native-home-brand img { height: 48px !important; }
-}
+
 
 
 
@@ -1007,9 +990,7 @@ html {
     #F7F7F8 100%
   ) !important;
 }
-.native-app .yuku-native-home-brand {
-  background: transparent !important;
-}
+
 
 
 /* Native Beranda background — single source of truth.
@@ -1300,10 +1281,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    clears the fixed bottom navigation. Preserve logo/banner/card dimensions
    and keep desktop + mobile web untouched. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home > section:first-of-type {
-    padding-top: 4px !important;
-    padding-bottom: 2px !important;
-  }
   .native-app .yuku-app-home .yuku-home-section > section {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
@@ -1559,7 +1536,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     background-color: #FFFFFF !important;
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #292333 !important;
     box-shadow: none !important;
   }
@@ -1937,18 +1914,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-home-featured {
     padding-top: 12px !important;
   }
-  .native-app .yuku-native-home-brand {
-    min-height: 68px !important;
-    align-items: center !important;
-    padding: 4px 16px 5px !important;
-    background: transparent !important;
-  }
-  .native-app .yuku-native-home-brand img {
-    width: auto !important;
-    height: 58px !important;
-    max-height: 58px !important;
-    object-fit: contain !important;
-  }
   .native-app .yuku-home-mobile-hero { padding-top: 2px !important; }
   .native-app .yuku-home-mobile-hero > div { border-radius: 24px !important; }
 }
@@ -2008,18 +1973,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
 /* Beranda final consistency pass: real component selectors, balanced brand and lower cards. */
 @media (max-width: 767px) {
-  .native-app .yuku-native-home-brand {
-    min-height: 68px !important;
-    align-items: center !important;
-    padding: 4px 16px 5px !important;
-    background: transparent !important;
-  }
-  .native-app .yuku-native-home-brand img {
-    width: auto !important;
-    height: 58px !important;
-    max-height: 58px !important;
-    object-fit: contain !important;
-  }
   .native-app .yuku-app-home .yuku-home-professional-services h2,
   .native-app .yuku-app-home .yuku-home-featured h2 {
     color: #292333 !important;

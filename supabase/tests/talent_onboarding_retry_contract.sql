@@ -15,6 +15,7 @@ BEGIN
      OR position('public.users' IN lower(v_services_fn)) = 0
      OR position('public.talent_profiles' IN lower(v_services_fn)) = 0
      OR position('for update' IN lower(v_services_fn)) = 0
+     OR position('pg_advisory_xact_lock' IN lower(v_services_fn)) = 0
      OR position('v_existing.approval_status' IN lower(v_services_fn)) = 0
      OR position('v_existing.id' IN lower(v_services_fn)) = 0
      OR position('public.request_talent_service' IN lower(v_services_fn)) = 0 THEN
@@ -57,8 +58,10 @@ BEGIN
     RAISE EXCEPTION 'FAIL: identity verification guard must enforce a 16-digit NIK and owner-matched KTP/selfie objects';
   END IF;
 
-  IF position('new.ktp_number is distinct from old.ktp_number' IN lower(v_identity_guard)) = 0 THEN
-    RAISE EXCEPTION 'FAIL: changing a verified NIK must trigger identity revalidation';
+  IF position('new.ktp_number is distinct from old.ktp_number' IN lower(v_identity_guard)) = 0
+     OR position('new.full_legal_name is distinct from old.full_legal_name' IN lower(v_identity_guard)) = 0
+     OR position('new.date_of_birth is distinct from old.date_of_birth' IN lower(v_identity_guard)) = 0 THEN
+    RAISE EXCEPTION 'FAIL: changing verified legal identity fields must trigger revalidation';
   END IF;
 
   SELECT EXISTS (

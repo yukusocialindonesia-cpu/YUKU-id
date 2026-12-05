@@ -74,5 +74,5 @@ export const YukuCategoryIcon: React.FC<{
     sports: <><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3c4 2.2 6.1 6.6 6.7 13.9M18.7 5.3c-4 2.2-6.1 6.6-6.7 13.9" fill="none" stroke="white" strokeWidth="1.35" strokeLinecap="round"/></>,
     conversation: <><path d="M4.1 4.2h15.8A2.1 2.1 0 0 1 22 6.3v9.1a2.1 2.1 0 0 1-2.1 2.1h-8.1l-5.1 3.3c-.9.6-2.1 0-2.1-1.1v-2.2a2.1 2.1 0 0 1-2.5-2.1V6.3a2.1 2.1 0 0 1 2-2.1Z"/><circle cx="8" cy="10.9" r="1.25" fill="white"/><circle cx="12" cy="10.9" r="1.25" fill="white"/><circle cx="16" cy="10.9" r="1.25" fill="white"/></>,
   };
-  return <svg viewBox="0 0 24 24" className={className} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor">{glyphs[name]}</svg>;
+  return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor">{glyphs[name]}</svg>;
 };

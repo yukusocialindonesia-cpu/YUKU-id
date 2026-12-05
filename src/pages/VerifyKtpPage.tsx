@@ -363,7 +363,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
 
   if (isCheckingAuth || (currentUser && isLoadingData && !identity && !errorMessage)) {
     return (
-      <div className="py-24 bg-[#F6F1FF] min-h-[60vh] flex items-center justify-center">
+      <div className="py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin text-[#6C1DC9]" />
           <span>Memeriksa status verifikasi KTP Anda...</span>
@@ -374,8 +374,8 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
 
   if (!currentUser) {
     return (
-      <div className="py-16 bg-[#F6F1FF] min-h-[60vh]">
-        <div className="mx-auto max-w-md space-y-4 rounded-[2rem] border border-white/90 bg-white/90 px-8 py-9 text-center shadow-[0_24px_60px_-34px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/70 backdrop-blur-xl">
+      <div className="py-16 bg-[#F7F7F8] min-h-[60vh]">
+        <div className="mx-auto max-w-md space-y-4 rounded-[2rem] border border-white/90 bg-white/90 px-8 py-9 text-center shadow-[0_24px_60px_-34px_rgba(76,29,149,0.35)] ring-1 ring-[#E7E7EB] backdrop-blur-xl">
           <div className="w-14 h-14 bg-purple-100 text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
@@ -674,7 +674,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Upload Foto KTP */}
-                  <div className="p-4 bg-[#F6F1FF] border border-violet-200 rounded-2xl space-y-2.5">
+                  <div className="p-4 bg-[#F7F7F8] border border-violet-200 rounded-2xl space-y-2.5">
                     <label className="block font-bold text-slate-800">
                       Unggah Foto e-KTP Asli *
                     </label>
@@ -698,7 +698,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         <img
                           src={ktpPreviewUrl}
                           alt="Pratinjau foto e-KTP"
-                          className="w-full h-32 object-cover rounded-xl border border-purple-200 bg-white"
+                          className="w-full h-32 object-cover rounded-xl border border-[#E7E7EB] bg-white"
                         />
                         <p className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1 truncate">
                           <FileCheck className="w-3.5 h-3.5 shrink-0" />
@@ -711,7 +711,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                   </div>
 
                   {/* Upload Swafoto dengan KTP */}
-                  <div className="p-4 bg-purple-50/70 border border-purple-200 rounded-2xl space-y-2.5">
+                  <div className="p-4 bg-[#F4F4F6] border border-[#E7E7EB] rounded-2xl space-y-2.5">
                     <label className="block font-bold text-slate-800">
                       Unggah Foto Selfie Wajah *
                     </label>
@@ -740,7 +740,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         <img
                           src={selfiePreviewUrl}
                           alt="Pratinjau foto selfie"
-                          className="w-full h-32 object-cover rounded-xl border border-purple-200 bg-white"
+                          className="w-full h-32 object-cover rounded-xl border border-[#E7E7EB] bg-white"
                         />
                         <p className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1 truncate">
                           <FileCheck className="w-3.5 h-3.5 shrink-0" />

@@ -659,6 +659,14 @@ html, body {
   padding-top: var(--yuku-native-safe-top) !important;
 }
 
+/* Talent detail owns its small content gap; the shell already owns the
+   Android status-bar inset, so do not repeat the inset in the page padding. */
+@media (max-width: 639px) {
+  .native-app .yuku-talent-detail {
+    padding-top: 0.5rem !important;
+  }
+}
+
 /* The shared main boundary owns the single Android status-bar inset. */
 
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */

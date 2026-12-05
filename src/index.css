@@ -1227,19 +1227,25 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-home-service-mode-icon {
     width: 28px !important;
     height: 28px !important;
-    margin-bottom: 6px !important;
+    flex: 0 0 28px !important;
+    margin-bottom: 0 !important;
     border-radius: 9px !important;
   }
 
-  html:not(.native-app) .yuku-home-service-mode-title {
+  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
     font-size: 11px !important;
     line-height: 1.2 !important;
   }
 
-  html:not(.native-app) .yuku-home-service-mode-action {
-    padding-top: 4px !important;
-    font-size: 8px !important;
+  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    padding-top: 3px !important;
+    font-size: 9px !important;
     line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-card > svg {
+    width: 13px !important;
+    height: 13px !important;
   }
 }
 

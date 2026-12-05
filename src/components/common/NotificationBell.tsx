@@ -372,7 +372,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                         {item.title}
                       </p>
                       {!item.is_read && (
-                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6C1DC9] shadow-[0_0_0_3px_rgba(108,29,201,0.12)]" />
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6C1DC9] shadow-[0_0_0_3px_rgba(104, 25, 200,0.12)]" />
                       )}
                     </div>
                     <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">

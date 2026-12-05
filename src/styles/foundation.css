@@ -168,7 +168,7 @@ body {
   }
 
   .yuku-home-featured article {
-    box-shadow: 0 4px 14px rgba(108, 29, 201, .08);
+    box-shadow: 0 4px 14px rgba(104, 25, 200, .08);
   }
 }
 
@@ -340,12 +340,12 @@ main { min-width: 0; }
 
 /* Consistent scrollbar treatment on drawers, lists and long dashboard panels. */
 * {
-  scrollbar-color: rgba(108, 29, 201, .28) transparent;
+  scrollbar-color: rgba(104, 25, 200, .28) transparent;
   scrollbar-width: thin;
 }
 *::-webkit-scrollbar { width: 7px; height: 7px; }
 *::-webkit-scrollbar-thumb {
-  background: rgba(108, 29, 201, .24);
+  background: rgba(104, 25, 200, .24);
   border-radius: 999px;
 }
 *::-webkit-scrollbar-track { background: transparent; }

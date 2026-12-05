@@ -443,10 +443,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {isMobileMenuOpen && (
         <div
           id="yuku-mobile-navigation"
-          className="lg:hidden border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(108,29,201,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
+          className="lg:hidden border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(104, 25, 200,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {currentUser && (
-            <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-[0_10px_25px_-18px_rgba(108,29,201,0.14)]">
+            <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-[0_10px_25px_-18px_rgba(104, 25, 200,0.14)]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#6819C8] text-white flex items-center justify-center text-xs font-bold">
                   {displayName.charAt(0).toUpperCase()}

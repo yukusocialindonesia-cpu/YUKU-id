@@ -693,7 +693,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {loading && talents.length === 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(108,29,201,0.08)] animate-pulse" />
+              <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse" />
             ))}
           </div>
         ) : errorMsg ? (

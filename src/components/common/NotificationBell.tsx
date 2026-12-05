@@ -278,7 +278,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           setIsOpen(next);
           if (next) loadNotifications();
         }}
-        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-2xl border-0 bg-transparent p-2.5 text-[#6C1DC9] shadow-none transition hover:bg-[#F4F4F6] hover:text-[#53169D] cursor-pointer"
+        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-2xl border-0 bg-transparent p-2.5 text-[#6819C8] shadow-none transition hover:bg-[#F4F4F6] hover:text-[#53169D] cursor-pointer"
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
@@ -327,7 +327,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={isMarkingAll}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-[#6C1DC9] transition-colors hover:bg-[#F4F4F6] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-[#6819C8] transition-colors hover:bg-[#F4F4F6] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Tandai semua dibaca</span>
@@ -340,7 +340,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           <div className="max-h-[calc(min(78dvh,38rem)-7.5rem)] divide-y divide-[#E7E7EB] overflow-y-auto overscroll-contain bg-white">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#6C1DC9]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#6819C8]" />
                 <span>Memuat notifikasi...</span>
               </div>
             ) : notifications.length === 0 ? (
@@ -360,7 +360,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   className={`flex min-h-[76px] w-full cursor-pointer items-start gap-2.5 px-3.5 py-3.5 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F4F4F6]/70'
-                      : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6C1DC9] hover:bg-[#F4F4F6]'
+                      : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6819C8] hover:bg-[#F4F4F6]'
                   }`}
                 >
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white sm:h-10 sm:w-10 sm:rounded-2xl">
@@ -372,7 +372,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                         {item.title}
                       </p>
                       {!item.is_read && (
-                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6C1DC9] shadow-[0_0_0_3px_rgba(104, 25, 200,0.12)]" />
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6819C8] shadow-[0_0_0_3px_rgba(104, 25, 200,0.12)]" />
                       )}
                     </div>
                     <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">

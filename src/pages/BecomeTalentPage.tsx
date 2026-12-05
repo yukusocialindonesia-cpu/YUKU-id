@@ -640,7 +640,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
-          <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-2 block">
+          <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
             Peluang Karier Fleksibel
           </span>
           <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
@@ -657,7 +657,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
               Sistem Penghasilan
             </span>
-            <div className="text-xl font-black text-[#6C1DC9]">Adil & Transparan</div>
+            <div className="text-xl font-black text-[#6819C8]">Adil & Transparan</div>
             <p className="text-xs text-slate-600 mt-1">
               Dapatkan penghasilan dari setiap sesi aktivitas.
             </p>
@@ -745,7 +745,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           <div className="lg:col-span-7">
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8">
               <div className="mb-6">
-                <span className="text-xs font-semibold text-[#6C1DC9] block mb-0.5">
+                <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -763,13 +763,13 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     <span>Tahap {talentStep === 2 ? '2 dari 3' : '3 dari 3'}</span>
                   </div>
                   <div className="mb-3 flex gap-1.5" aria-label="Progres pendaftaran">
-                    <span className="h-1.5 flex-1 rounded-full bg-[#6C1DC9]" />
-                    <span className="h-1.5 flex-1 rounded-full bg-[#6C1DC9]" />
-                    <span className={`h-1.5 flex-1 rounded-full ${talentStep === 3 ? 'bg-[#6C1DC9]' : 'bg-violet-200'}`} />
+                    <span className="h-1.5 flex-1 rounded-full bg-[#6819C8]" />
+                    <span className="h-1.5 flex-1 rounded-full bg-[#6819C8]" />
+                    <span className={`h-1.5 flex-1 rounded-full ${talentStep === 3 ? 'bg-[#6819C8]' : 'bg-violet-200'}`} />
                   </div>
                   <p className="text-xs font-semibold text-slate-800">{talentStep === 2 ? 'Lengkapi profil Talent' : 'Verifikasi identitas'}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{talentStep === 2 ? 'Lengkapi profil, lalu lanjutkan verifikasi identitas.' : 'Siapkan NIK, foto e-KTP, dan selfie untuk verifikasi Admin.'}</p>
-                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6C1DC9] underline">Kembali ke profil</button>}
+                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline">Kembali ke profil</button>}
                 </div>
               )}
 
@@ -783,7 +783,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               {currentSessionUser && (
                 <div className="mb-5 p-3 rounded-xl bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-[#6C1DC9]" />
+                    <User className="w-4 h-4 text-[#6819C8]" />
                     <span>
                       Terhubung dengan akun: <strong>{currentSessionUser.email}</strong>
                     </span>
@@ -1076,7 +1076,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                                       key={act.id}
                                       className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
                                         isChecked
-                                          ? 'bg-[#F4F4F6] border-[#6C1DC9] text-[#53169D] font-semibold'
+                                          ? 'bg-[#F4F4F6] border-[#6819C8] text-[#53169D] font-semibold'
                                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                                       }`}
                                     >
@@ -1229,7 +1229,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   ) : (
                     <div className="p-4 bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
                       <div className="font-bold flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-[#6C1DC9]" />
+                        <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
                         <span>Tahap Kurasi & Verifikasi Identitas</span>
                       </div>
                       <p className="text-[11px] text-[#53169D] leading-relaxed">
@@ -1254,7 +1254,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
                       onClick={() => onNavigate('/talent')}
-                      className="px-5 py-2.5 bg-[#6C1DC9] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
+                      className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
                     >
                       Lihat Katalog Talent
                     </button>

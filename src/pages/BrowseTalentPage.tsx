@@ -720,6 +720,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   showPrice={false}
                   compact
                   showHeadline={false}
+                  compactCta
                   activityLabels={categories.filter((category) =>
                     talent.activities.includes(category.id) &&
                     (selectedMode === 'all'

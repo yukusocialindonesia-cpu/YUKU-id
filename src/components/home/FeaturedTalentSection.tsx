@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, AlertCircle, RefreshCw, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { YukuIcon } from '../common/YukuIcon';
 import { motion, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';
 import { TalentCard } from '../talent/TalentCard';
@@ -200,7 +201,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </div>
         ) : talents.length === 0 ? (
           <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-xs text-slate-500">
-            <Users className="w-8 h-8 text-slate-400 mx-auto mb-2" strokeWidth={2} />
+            <YukuIcon name="friends" className="w-8 h-8 text-slate-400 mx-auto mb-2" />
             <p>Belum ada profil Talent aktif yang terdaftar di Supabase.</p>
           </div>
         ) : visibleTalents.length === 0 ? (

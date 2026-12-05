@@ -1,0 +1,906 @@
+/* Native homepage uses the document/page scroll. Do not rely on main padding
+   for clearance because the fixed bottom navigation overlays the viewport. */
+/* Native app: make the shared main area the actual vertical scroll
+   container. The fixed bottom tabs stay outside it, so content can move
+   completely above the navigation instead of scrolling behind it. */
+.native-app .yuku-app-shell:has(.yuku-app-home) {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Single scroll clearance for the fixed dock and Android system area. */
+  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+}
+
+.native-app .yuku-app-home > section:first-of-type > div {
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 14px rgba(40, 19, 61, .08) !important;
+}
+.native-app .yuku-app-home > section:first-of-type h1 {
+  font-size: clamp(22px, 6vw, 27px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em !important;
+}
+.native-app .yuku-app-home .yuku-home-categories,
+.native-app .yuku-app-home .yuku-home-featured,
+.native-app .yuku-app-home .yuku-home-section {
+  margin-block: 0 !important;
+  scroll-margin-top: 66px;
+}
+.native-app .yuku-app-home .yuku-home-featured > section {
+  padding-block: 8px !important;
+}
+.native-app .yuku-app-home .yuku-home-featured [class*="w-[44vw]"] {
+  width: 58vw !important;
+  min-width: 154px !important;
+  max-width: 190px !important;
+}
+.native-app .yuku-app-explore {
+  padding-bottom: 0 !important;
+}
+.native-app .yuku-app-explore article {
+  overflow: hidden;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 9px rgba(40, 19, 61, .06) !important;
+}
+.native-app .yuku-app-community {
+  padding: 8px 0 0 !important;
+}
+.native-app .yuku-app-community section {
+  border-color: #E7E7EB !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 9px rgba(40, 19, 61, .045) !important;
+  backdrop-filter: none !important;
+}
+.native-app .yuku-app-community input,
+.native-app .yuku-app-community textarea,
+.native-app .yuku-app-community select {
+  border-radius: 11px !important;
+  background: #FBF9FE !important;
+}
+.native-app .yuku-app-profile {
+  padding: 12px 0 0 !important;
+}
+.native-app .yuku-app-profile form {
+  border-radius: 18px !important;
+  border-color: #E7E7EB !important;
+  box-shadow: 0 3px 12px rgba(40, 19, 61, .05) !important;
+  backdrop-filter: none !important;
+}
+.native-app :where(button, a) { touch-action: manipulation; }
+.native-app input,
+.native-app select,
+.native-app textarea { font-size: 16px; }
+
+@media (max-width: 380px) {
+  .native-app .yuku-app-header > div { height: 52px !important; }
+  .native-app .yuku-app-home > section:first-of-type h1 { font-size: 22px !important; }
+  /* Native dock sizing is owned by its canonical rule below. */
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-app * { scroll-behavior: auto !important; }
+}
+
+
+/* Native app: remove the website-style top header entirely. Keep mobile web unchanged. */
+.native-app .yuku-app-header {
+  display: none !important;
+}
+.native-app .yuku-app-home,
+.native-app .yuku-app-explore,
+.native-app .yuku-app-community,
+.native-app .yuku-app-profile {
+  min-height: 100dvh !important;
+}
+
+
+
+/* Native app: show the brand directly in the home feed, not in a persistent header. */
+.native-app .yuku-native-home-brand {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 48px !important;
+  padding: 0 16px 0 !important;
+  background: transparent !important;
+}
+
+
+
+ /* Native home logo size is shared across routes; tablets receive a small increase. */
+.native-app .yuku-native-home-brand img {
+  width: auto !important;
+  height: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+}
+@media (min-width: 768px) {
+  .native-app .yuku-native-home-brand img {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+}
+
+/* Native bottom navigation: keep five tab labels compact and balanced on phones.
+   The global text-size floor is intended for page content, not persistent tab labels. */
+/* Native dock typography is defined once in the canonical dock rule below. */
+
+/* =========================================================
+   NATIVE APP — global status-bar safe area for every route.
+   Apply once at the shared content boundary so pages do not
+   need individual offsets and never stack the inset twice.
+   ========================================================= */
+.native-app .yuku-app-shell > main {
+  padding-top: var(--yuku-native-safe-top) !important;
+}
+
+/* Talent detail owns its small content gap; the shell already owns the
+   Android status-bar inset, so do not repeat the inset in the page padding. */
+@media (max-width: 639px) {
+  .native-app .yuku-talent-detail {
+    padding-top: 0.5rem !important;
+  }
+}
+
+/* The shared main boundary owns the single Android status-bar inset. */
+
+/* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
+ .yuku-explore-filter-sticky {
+  background: #F7F7F8 !important;
+  background-color: #F7F7F8 !important;
+  border-bottom: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+/* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */
+@media (max-width: 400px) {
+  .yuku-explore-filter-sticky > section[aria-label="Pilih jenis aktivitas"] button {
+    min-height: 32px !important;
+  }
+  .yuku-explore-filter-sticky > div[aria-label="Filter mode layanan"] button {
+    min-height: 32px !important;
+  }
+  .yuku-talent-card-compact {
+    border-radius: 14px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content {
+    left: 7px !important;
+    right: 7px !important;
+    bottom: 7px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content h3 {
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content p {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content > div:first-child {
+    margin-bottom: 4px !important;
+  }
+  .yuku-talent-card-compact .yuku-talent-card-compact-content > div:first-child span {
+    font-size: 8px !important;
+    padding-inline: 6px !important;
+  }
+}
+
+
+/* YUKU brand sizing: consistent responsive logo scale across phone, tablet and desktop. */
+.yuku-app-header img {
+  height: 36px !important;
+  width: auto !important;
+  max-height: 48px;
+  object-fit: contain;
+}
+@media (min-width: 390px) {
+  .yuku-app-header img { height: 40px !important; }
+}
+@media (min-width: 431px) {
+  .yuku-app-header:not(.native-app *) img { height: 42px !important; }
+}
+
+/* Native home brand: make the YUKU logo and its embedded tagline readable on phones. */
+
+
+
+
+/* =========================================================
+   MOBILE COMFORT PASS — small phones through large phones.
+   Keep content inside the visual viewport, preserve readable
+   controls, and reserve room for the fixed bottom navigation.
+   ========================================================= */
+
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.yuku-app-shell,
+.yuku-app-shell > main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .yuku-app-shell > main {
+    min-height: 0;
+  }
+
+  .yuku-app-header {
+    padding-left: var(--yuku-mobile-gutter);
+    padding-right: var(--yuku-mobile-gutter);
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav {
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav ul {
+    gap: clamp(2px, 1vw, 5px);
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button {
+    min-width: 0;
+    min-height: 50px;
+    padding-left: 1px;
+    padding-right: 1px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent long labels, cards and form rows from widening the viewport. */
+  .yuku-app-shell > main :where(section, article, form, nav, aside) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .yuku-app-shell > main :where(img, video, iframe, canvas) {
+    max-width: 100%;
+  }
+
+  .yuku-app-shell > main :where(input, select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Comfortable touch targets for common form actions, without enlarging
+     compact icon-only controls or category chips. */
+  .yuku-app-shell > main :where(input:not([type="checkbox"]):not([type="radio"]), select) {
+    min-height: var(--yuku-mobile-control-height);
+  }
+
+  .yuku-app-shell > main :where(textarea) {
+    min-height: 88px;
+  }
+
+  .yuku-app-shell > main :where(button, a) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  :root { --yuku-mobile-gutter: 12px; }
+
+  .yuku-app-header > div {
+    gap: 8px;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button > span:last-child {
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tighten only page gutters; retain the card's internal breathing room. */
+  .yuku-app-community > div,
+  .yuku-app-explore > div {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .yuku-home-feed .yuku-home-categories > section {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 430px) {
+  :root { --yuku-mobile-gutter: 14px; }
+}
+
+@media (min-width: 431px) and (max-width: 767px) {
+  :root { --yuku-mobile-gutter: 16px; }
+
+  html:not(.native-app) .yuku-app-bottom-nav ul {
+    max-width: 520px;
+  }
+}
+
+/* Landscape phones have little vertical room: keep sticky controls compact
+   and let the page, not the bottom bar, own vertical scrolling. */
+@media (max-width: 900px) and (orientation: landscape) {
+  html:not(.native-app) .yuku-app-bottom-nav button {
+    min-height: 46px;
+  }
+
+  .yuku-app-shell > main {
+    min-height: 0;
+  }
+}
+
+@supports (height: 100dvh) {
+  .yuku-app-shell {
+    min-height: 100dvh;
+  }
+}
+
+
+/* Visitor-facing YUKU slogan: clean, modern typography. */
+.yuku-brand-slogan {
+  display: inline-block;
+  color: #661EC8;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  letter-spacing: -0.015em;
+}
+@media (max-width: 380px) {
+  .yuku-brand-slogan { font-size: 10.5px; letter-spacing: -0.025em; }
+}
+
+
+/* YUKU home spacing rhythm — native mobile only.
+   Keep the OS status-bar safe area owned by the shared app shell;
+   normalize the vertical rhythm between homepage sections without
+   changing card sizes, content order, or desktop/mobile-web layouts. */
+.native-app .yuku-app-home > section:first-of-type {
+  padding: 8px 12px 6px !important;
+}
+.native-app .yuku-app-home .yuku-home-section > section {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.native-app .yuku-app-home .yuku-home-categories > section {
+  padding-top: 8px !important;
+  padding-bottom: 24px !important;
+}
+.native-app .yuku-app-home .yuku-home-featured > section {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+
+/* Native homepage: keep the mode cards fully scrollable above the fixed nav.
+   The clearance is placed on the page itself, only in native phone layouts. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home > .yuku-home-mode {
+    scroll-margin-bottom: 16px;
+  }
+}
+
+
+/* Native mobile app: hide the visual scrollbar only; scrolling remains enabled. */
+@media (max-width: 767px) {
+  .native-app,
+  .native-app * {
+    scrollbar-width: none !important;
+  }
+  .native-app *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+
+/* Native Jelajah: make its own main element the scrollport so the two filter
+   rows remain sticky while the title and talent catalogue scroll underneath. */
+.native-app .yuku-app-shell:has(.yuku-app-explore) {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) > main {
+  flex: 1 1 0% !important;
+  background-color: #F7F7F8 !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 0 !important;
+  /* Reserve only the actual native tab-bar height so the final pledge
+     can scroll fully above it without leaving an oversized blank tail. */
+  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-top: 0;
+  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px));
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-app-explore {
+  padding-bottom: 0 !important;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  position: sticky !important;
+  display: flow-root !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  /* Preserve the status-bar background while raising Jelajah controls. */
+  margin-top: 0 !important;
+  padding-top: 2px !important;
+  background: #F7F7F8 !important;
+  background-color: #F7F7F8 !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate;
+}
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  top: calc(-1 * var(--yuku-native-safe-top)) !important;
+  left: -100vw !important;
+  width: 200vw !important;
+  height: var(--yuku-native-safe-top) !important;
+  background: #F7F7F8 !important;
+  opacity: 1 !important;
+}
+
+
+
+/* Narrow-screen native dock dimensions are handled by the canonical rule below. */
+
+
+/* Extend the native homepage lavender canvas behind the logo and Android
+   status-bar safe area. Keep this scoped to native app only. */
+.native-app body,
+.native-app .yuku-app-shell {
+  background-color: #F7F7F8 !important;
+  background-image: linear-gradient(
+    180deg,
+    #F7F7F8 0%,
+    #F7F7F8 58%,
+    #F7F7F8 100%
+  ) !important;
+}
+
+
+
+/* Native Beranda background — single source of truth.
+   The SVG supplies its own gradient, wave layers and soft blur.
+   Keep the shell/content transparent so this artwork shows through.
+   Cards and bottom navigation retain their own white surfaces. */
+.native-app body:has(.yuku-app-home) {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+.native-app body:has(.yuku-app-home) #root,
+.native-app body:has(.yuku-app-home) .yuku-app-shell,
+.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
+.native-app .yuku-app-home {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.native-app .yuku-app-home::before {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* Native Jelajah: use the shared neutral mobile canvas.
+   Sticky filter opacity and scroll behavior are defined in the responsive rules below. */
+/* WEB — shared YUKU lavender identity (native app is intentionally excluded).
+   Beranda uses the existing lightweight SVG artwork; Jelajah keeps a calm
+   lavender canvas and opaque filter controls. Cards remain white. */
+html:not(.native-app) body:has(.yuku-app-home) {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html:not(.native-app) body:has(.yuku-app-home) #root,
+html:not(.native-app) body:has(.yuku-app-home) #root > div,
+html:not(.native-app) .yuku-app-home {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Web Jelajah mirrors the native Android canvas and sticky filter background. */
+html:not(.native-app) body:has(.yuku-app-explore) {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html:not(.native-app) body:has(.yuku-app-explore) #root,
+html:not(.native-app) body:has(.yuku-app-explore) #root > div,
+html:not(.native-app) .yuku-app-explore {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html:not(.native-app) .yuku-explore-filter-sticky {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:not(.native-app) .yuku-explore-filter-sticky::before {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+
+/* WEB Jelajah mobile: remove the extra web-only header so the page starts
+   at the same top edge as native Android. The filter becomes the top sticky row.
+   Desktop navigation and all native-app rules remain unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) body:has(.yuku-app-explore) .yuku-app-header {
+    display: none !important;
+  }
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    top: 0 !important;
+  }
+}
+
+/* WEB MOBILE Beranda: mirror Android's in-feed brand, canvas and scroll model.
+   Scoped to phone widths and the homepage route only; desktop and native stay untouched. */
+@media (max-width: 767px) {
+  /* Match the final Android brand-row geometry: 48px row, no extra top
+     padding, and a 46px logo. Browser chrome already sits outside the page. */
+  html:not(.native-app) .yuku-web-home-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    background: transparent !important;
+  }
+
+  html:not(.native-app) .yuku-web-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  html:not(.native-app) body:has(.yuku-app-home) {
+    background-color: #F7F7F8 !important;
+    background-image: none !important;
+    background-position: center -50px !important;
+    background-size: 100vw 1600px !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home > section:first-of-type {
+    padding-top: 6px !important;
+  }
+
+  /* The browser shows a horizontal scroll track under the talent quick filters;
+     Android hides scrollbars globally. Hide only the visual track, not scrolling. */
+  html:not(.native-app) .yuku-home-featured,
+  html:not(.native-app) .yuku-home-featured * {
+    scrollbar-width: none !important;
+  }
+  html:not(.native-app) .yuku-home-featured *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  /* Keep both rows of homepage activity categories clear of the fixed mobile nav.
+     The browser's own address/tool bars reduce the visible page height, so make
+     a small web-only vertical compaction while preserving font sizes and card sizes. */
+  html:not(.native-app) .yuku-app-home > section:first-of-type {
+    padding-top: 4px !important;
+    padding-bottom: 0 !important;
+  }
+  html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
+    padding: 10px !important;
+  }
+  html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(2) {
+    margin-top: 8px !important;
+  }
+  html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(3) {
+    margin-top: 4px !important;
+  }
+  html:not(.native-app) .yuku-home-categories > section {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* Match Android's clean banner edges on mobile web only:
+     no border/ring and almost no floating-card shadow. */
+  html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child {
+    border: 0 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 2px 8px rgba(40, 19, 61, .04) !important;
+  }
+
+  /* Hide only the page-level purple scrollbar seen at the right edge.
+     Scrolling stays enabled; inner horizontal carousels keep their behavior. */
+  html:not(.native-app),
+  html:not(.native-app) body,
+  html:not(.native-app) #root,
+  html:not(.native-app) .yuku-app-shell > main {
+    scrollbar-width: none !important;
+  }
+  html:not(.native-app)::-webkit-scrollbar,
+  html:not(.native-app) body::-webkit-scrollbar,
+  html:not(.native-app) #root::-webkit-scrollbar,
+  html:not(.native-app) .yuku-app-shell > main::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+
+/* Compact only the two service-mode cards on mobile web.
+   Native Android and desktop retain their existing dimensions. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-home-service-mode-card {
+    min-height: 88px !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-icon {
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+    margin-bottom: 0 !important;
+    border-radius: 9px !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    padding-top: 3px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-home-service-mode-card > svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+/* Native Beranda: keep the brand row fully below Android's clock and status icons. */
+.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+  padding-top: var(--yuku-native-safe-top) !important;
+}
+
+
+/* FINAL JELAJAH SURFACE — opaque, but visually continuous with the page artwork.
+   Reuse the same fixed SVG canvas so the sticky filter does not become a plain box
+   and scrolling content cannot show through the surface. */
+.yuku-explore-filter-sticky,
+.native-app .yuku-explore-filter-sticky,
+html:not(.native-app) .yuku-explore-filter-sticky,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  isolation: isolate !important;
+}
+.yuku-explore-filter-sticky::before,
+.native-app .yuku-explore-filter-sticky::before,
+html:not(.native-app) .yuku-explore-filter-sticky::before,
+.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+  background-position: center -50px !important;
+  background-size: 100vw 1600px !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+
+
+.yuku-home-mobile-hero-popout { isolation: isolate; }
+
+
+/* Android Beranda: lift the full homepage stack so the last category row
+   clears the fixed bottom navigation. Preserve logo/banner/card dimensions
+   and keep desktop + mobile web untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-section > section {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .native-app .yuku-app-home .yuku-home-mode > section > div > div:first-child,
+  .native-app .yuku-app-home .yuku-home-categories > section > div > div:first-child {
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Android Beranda: add a small, controlled gap after the banner only.
+   Leave the Offline/Online and Pilih Aktivitas spacing unchanged. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    margin-bottom: 6px !important;
+  }
+}
+
+
+/* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
+@media (max-width: 767px) {
+  .native-app .yuku-home-feed {
+    background: #F7F7F8 !important;
+    background-image: none !important;
+  }
+
+  /* Native dock surface is defined once in the canonical dock rule below. */
+}
+
+
+/* Beranda native: remove the decorative glass/wave canvas entirely.
+   Use one opaque lavender surface so sections feel like one page. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-app-home),
+  .native-app body:has(.yuku-app-home) #root,
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-home-feed {
+    background-color: #F7F7F8 !important;
+    background-image: none !important;
+    background: #F7F7F8 !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-home-feed :where(.yuku-home-categories, .yuku-home-featured, .yuku-home-service-mode) {
+    background: transparent !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* =========================================================
+   YUKU MOBILE VISUAL AUTHORITY
+   One opaque canvas and solid surfaces across every mobile route.
+   Layout, routing, data, and desktop presentation are untouched.
+   ========================================================= */
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    background-color: #F7F7F8 !important;
+    background-image: none !important;
+  }
+  body {
+    background: #F7F7F8 !important;
+  }
+  .yuku-app-shell {
+    background: #F7F7F8 !important;
+    background-image: none !important;
+  }
+  .yuku-explore-filter-sticky,
+  .native-app .yuku-explore-filter-sticky,
+  html:not(.native-app) .yuku-explore-filter-sticky {
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .yuku-explore-filter-sticky::before,
+  .native-app .yuku-explore-filter-sticky::before,
+  html:not(.native-app) .yuku-explore-filter-sticky::before {
+    background: #F7F7F8 !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .yuku-app-header {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .yuku-home-feed,
+  .yuku-app-home,
+  .yuku-app-explore,
+  .yuku-app-community,
+  .yuku-app-profile {
+    background-color: #F7F7F8 !important;
+    background-image: none !important;
+  }
+  .yuku-home-feed :where(.yuku-home-service-mode-card) {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+

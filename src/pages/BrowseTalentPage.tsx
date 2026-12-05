@@ -719,6 +719,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   talent={talent}
                   showPrice={false}
                   compact
+                  showHeadline={false}
                   activityLabels={categories.filter((category) =>
                     talent.activities.includes(category.id) &&
                     (selectedMode === 'all'

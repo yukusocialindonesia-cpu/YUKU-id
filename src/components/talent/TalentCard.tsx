@@ -110,7 +110,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="text-4xl font-black text-white">{initialsOf(talent.name)}</span>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#260D3D]/95 via-[#3D1174]/72 via-55% to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[76%] bg-gradient-to-t from-[#1B082C]/[0.99] via-[#32104F]/[0.90] via-60% to-transparent" />
           {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
@@ -139,13 +139,13 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               {talent.isVerified === true && <VerifiedBadge />}
             </div>
             {talent.headline && (
-              <p className="mt-1.5 line-clamp-2 text-[12px] font-medium leading-[1.3] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
+              <p className="mt-1 line-clamp-1 text-[12px] font-medium leading-[1.25] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
                 {talent.headline}
               </p>
             )}
-            <div className="mt-2 flex min-h-4 items-center justify-between gap-1.5">
+            <div className="mt-2 flex min-h-5 items-center justify-between gap-1.5">
               {talent.city && (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>
@@ -158,9 +158,9 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </span>
               )}
             </div>
-            <div className="mt-3 flex min-h-10 items-center justify-between gap-2">
+            <div className="mt-2.5 flex min-h-10 items-center justify-end gap-2">
               {availableToday ? (
-                <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/90">
+                <span className="mr-auto inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/95">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(52,211,153,0.18)]" />
                   Siap menerima
                 </span>

@@ -10,6 +10,8 @@ interface PhotoLightboxProps {
   lightboxImageClassName?: string;
   onError?: React.ReactEventHandler<HTMLImageElement>;
   referrerPolicy?: React.HTMLAttributeReferrerPolicy;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
@@ -20,6 +22,8 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   lightboxImageClassName = '',
   onError,
   referrerPolicy,
+  loading = 'lazy',
+  fetchPriority = 'auto',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -40,7 +44,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
         aria-label={`Lihat foto: ${alt}`}
         className={`block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 ${className}`}
       >
-        <img src={src} alt={alt} className={imageClassName} onError={onError} referrerPolicy={referrerPolicy} />
+        <img src={src} alt={alt} className={imageClassName} onError={onError} referrerPolicy={referrerPolicy} loading={loading} fetchPriority={fetchPriority} decoding="async" />
       </button>
       {isOpen && createPortal(
         <div
@@ -63,6 +67,9 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
             alt={alt}
             onClick={(event) => event.stopPropagation()}
             className={`max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl ${lightboxImageClassName}`}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>,
         document.body

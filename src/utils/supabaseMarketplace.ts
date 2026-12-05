@@ -206,6 +206,8 @@ export interface MarketplaceTalentFilters {
   gender?: 'Semua' | 'Pria' | 'Wanita';
   mode?: 'all' | 'online' | 'offline';
   sortBy?: 'popular' | 'rating' | 'newest';
+  /** Include every approved profile in Jelajah, even when not currently bookable. */
+  includeAllApproved?: boolean;
 }
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
@@ -244,8 +246,11 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
-    .eq('is_accepting_bookings', true)
     .order('is_approved', { ascending: false });
+
+  if (!filters.includeAllApproved) {
+    query = query.eq('is_accepting_bookings', true);
+  }
 
   if (filters.sortBy === 'newest') {
     query = query

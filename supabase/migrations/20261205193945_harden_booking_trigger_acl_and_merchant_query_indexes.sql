@@ -1,7 +1,13 @@
 -- A trigger function is invoked by its trigger; it is not a public RPC.
-REVOKE ALL ON FUNCTION public.assign_booking_talent_snapshot() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.assign_booking_talent_snapshot() FROM anon;
-REVOKE ALL ON FUNCTION public.assign_booking_talent_snapshot() FROM authenticated;
+-- This helper exists in production, but older clean migration histories may not
+-- define it. Keep replay deterministic while hardening it wherever it exists.
+DO $
+BEGIN
+  IF to_regprocedure('public.assign_booking_talent_snapshot()') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.assign_booking_talent_snapshot() FROM PUBLIC, anon, authenticated';
+  END IF;
+END
+$;
 
 -- Cover foreign keys introduced with Merchant Partner and provider review.
 CREATE INDEX IF NOT EXISTS merchant_business_review_history_actor_user_id_idx

@@ -103,7 +103,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6"
             aria-label="Pilihan aktivitas"
           >
-            {homepageCategories.map((cat) => (
+            {homepageCategories.map((cat, index) => (
               <motion.button
                 type="button"
                 key={cat.id}
@@ -114,6 +114,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <motion.span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId} relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]`}
                   aria-hidden="true"
+                  style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
                   whileInView={reduceMotion ? undefined : (
                     cat.iconCategoryId === 'belajar-produktivitas' ? { rotateY: [0, -16, 0], scale: [1, 1.04, 1] } :
                     cat.iconCategoryId === 'belanja-lifestyle' ? { rotate: [-6, 6, -6] } :
@@ -127,10 +128,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   )}
                   viewport={{ once: false, amount: 0.7 }}
                   transition={{
-                    duration: cat.iconCategoryId === 'olahraga-hobi' ? 4 : 2.2,
+                    // Offset each category and vary its cycle so the grid never moves in sync.
+                    delay: index * 0.42,
+                    duration: [1.8, 2.35, 1.65, 2.8, 2.05, 1.9, 2.6, 4.2, 2.25][index] ?? 2.2,
                     ease: 'easeInOut',
                     repeat: Infinity,
-                    repeatDelay: 0.35,
+                    repeatDelay: [0.9, 1.35, 0.65, 1.1, 1.55, 0.8, 1.25, 0.7, 1.4][index] ?? 1,
                   }}
                 >
                   {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}

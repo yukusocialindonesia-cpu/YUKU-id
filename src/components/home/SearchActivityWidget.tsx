@@ -79,7 +79,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
     >
       <div className="grid grid-cols-2 items-center gap-2 sm:gap-2.5 md:grid-cols-12 md:gap-3">
         {/* Aktivitas Selector */}
-        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-5 md:min-h-[60px] md:bg-white md:py-3">
+        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-2.5 py-2 transition-colors hover:bg-[#F4F4F6] sm:gap-3 sm:px-3 md:col-span-5 md:min-h-[60px] md:bg-white md:py-3">
           <Coffee className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
             <label htmlFor="search-activity" className="block text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500 sm:text-[10px] md:text-xs">
@@ -106,7 +106,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         </div>
 
         {/* Kota Selector */}
-        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#6C1DC9]/12 bg-[#FBF9FF] px-2.5 py-2 transition-colors hover:bg-[#F6F1FF] sm:gap-3 sm:px-3 md:col-span-4 md:min-h-[60px] md:bg-white md:py-3">
+        <div className="flex min-h-[54px] min-w-0 items-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-2.5 py-2 transition-colors hover:bg-[#F4F4F6] sm:gap-3 sm:px-3 md:col-span-4 md:min-h-[60px] md:bg-white md:py-3">
           <MapPin className="hidden md:block w-5 h-5 text-[#6C1DC9] shrink-0" />
           <div className="flex-1 min-w-0 text-left">
             <label htmlFor="search-city" className="block text-[11px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">

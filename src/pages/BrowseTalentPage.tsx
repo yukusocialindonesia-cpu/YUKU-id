@@ -526,7 +526,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}
         <div className="hidden lg:block relative mt-2 rounded-2xl border border-[#E7E7EB] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:rounded-[22px] sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E7EB] bg-white/90 px-2 py-1.5 sm:px-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E7EB] bg-white px-2 py-1.5 sm:px-3">
             <button type="button" onClick={handleUseMyLocation} disabled={gpsLoading} aria-label="Gunakan lokasi GPS saya" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60">
               <MapPin className="h-4 w-4 shrink-0" />
               {gpsLoading ? 'Mencari lokasi...' : customerLocation ? 'Lokasi Saya Aktif' : 'Gunakan Lokasi Saya'}
@@ -550,8 +550,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     aria-pressed={selectedGender === gender}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedGender === gender
-                        ? 'bg-white text-purple-900 shadow-md ring-1 ring-purple-100 font-bold'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#6C1DC9] text-white shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-[#53169D]'
                     }`}
                   >
                     {gender}
@@ -584,7 +584,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#7024C9] text-white shadow-sm shadow-purple-200' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-purple-50'}`}
+              className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#6C1DC9] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
             >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7024C9]">
                 <img
@@ -603,9 +603,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#7024C9] text-white shadow-sm shadow-purple-200' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-purple-50'}`}
+                className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6C1DC9] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
               >
-                <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white sm:h-8 sm:w-8">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-3.5 w-3.5 sm:h-4 sm:w-4')}</span>
+                <span className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-lg sm:h-8 sm:w-8 ${selectedActivity === cat.id ? "bg-white/15 text-white" : "bg-[#F4F4F6] text-[#6C1DC9]"}`}>{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-3.5 w-3.5 sm:h-4 sm:w-4')}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}
@@ -613,7 +613,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </section>
         <div className="mt-1 flex items-center gap-3 px-1 pt-1 sm:mt-2 sm:pt-2 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl bg-[#F7F3FC] p-1 sm:flex-none">
+          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-1 sm:flex-none">
             {[
               { id: 'all', label: 'Semua' },
               { id: 'offline', label: 'Offline' },

@@ -182,7 +182,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       role="button"
       tabIndex={0}
       aria-label={`Lihat profil ${talent.name}`}
-      className="group relative h-full min-w-0 bg-white/95 rounded-xl sm:rounded-[26px] overflow-hidden border border-white shadow-[0_8px_24px_rgba(108,29,201,0.09)] hover:shadow-[0_18px_38px_rgba(108,29,201,0.15)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#E7E7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+      className="group relative h-full min-w-0 bg-white rounded-xl sm:rounded-[26px] overflow-hidden border border-[#E7E7EB] shadow-[0_5px_18px_rgba(36,33,42,0.06)] hover:shadow-[0_14px_30px_rgba(36,33,42,0.10)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#E7E7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
     >
       {/* Media */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
@@ -236,7 +236,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       {(availableToday || hasVoice || hasVideo || hasPhoto) && (
         <div className="px-2.5 pt-1 sm:px-5 sm:pt-3 flex flex-wrap gap-1.5">
           {availableToday && (
-            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F6F1FF] border border-[#E7E7EB] text-[#53169D] text-[10.5px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[#4B286D] text-[10.5px] font-semibold">
               <span className="relative flex shrink-0 w-1.5 h-1.5">
                 <span className="absolute inset-0 rounded-full bg-[#8B5CF6] opacity-40 animate-ping motion-reduce:animate-none" />
                 <span className="relative w-1.5 h-1.5 rounded-full bg-[#6C1DC9]" />
@@ -245,7 +245,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {hasVoice && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F6F1FF] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
               <Mic className="w-3 h-3" /> Voice
             </span>
           )}
@@ -255,7 +255,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {hasPhoto && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F6F1FF] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
               <ImageIcon className="w-3 h-3" /> Foto
             </span>
           )}
@@ -301,7 +301,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         )}
 
         <div className="mt-auto pt-3 max-sm:mt-auto max-sm:pt-1">
-          <div className="pt-3 max-sm:pt-1 border-t border-purple-100 flex items-center justify-between gap-3">
+          <div className="pt-3 max-sm:pt-1 border-t border-[#E7E7EB] flex items-center justify-between gap-3">
             {showPrice && <div>
               <span className="text-[11px] text-slate-400 block font-medium">Mulai dari</span>
               <div className="text-sm sm:text-base font-black text-[#3D1174] tabular-nums leading-tight">

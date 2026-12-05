@@ -49,7 +49,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center sm:mb-5">
-          <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#48118A] sm:text-2xl">
+          <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#24212A] sm:text-2xl">
             Pilih Aktivitas
           </h2>
         </div>
@@ -57,11 +57,11 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div key={i} className="h-[86px] animate-pulse rounded-2xl border border-[#DCD3EA] bg-white sm:h-[100px]" />
+              <div key={i} className="h-[86px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]" />
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#661EC8]/15 bg-white p-4 text-xs text-[#661EC8]">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#E7E7EB] bg-white p-4 text-xs text-[#661EC8]">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMsg}</span>
@@ -76,7 +76,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             </button>
           </div>
         ) : homepageCategories.length === 0 ? (
-          <div className="rounded-2xl border border-[#661EC8]/15 bg-white px-4 py-5 text-center text-xs text-slate-600">
+          <div className="rounded-2xl border border-[#E7E7EB] bg-white px-4 py-5 text-center text-xs text-slate-600">
             Kategori teman belum tersedia.
           </div>
         ) : (
@@ -89,9 +89,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 type="button"
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E9E0F3] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
+                className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E7E7EB] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F2EAFB] text-[#6C1DC9] transition-colors duration-200 group-hover:bg-[#EBDDFA] group-active:scale-95 sm:h-9 sm:w-9 sm:rounded-xl">
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F4F4F6] text-[#6C1DC9] transition-colors duration-200 group-hover:bg-[#ECECF0] group-active:scale-95 sm:h-9 sm:w-9 sm:rounded-xl">
                   {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-[19px] w-[19px] shrink-0 sm:h-5 sm:w-5')}
                 </span>
                 <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.15] text-[#292333] sm:h-10 sm:text-xs">

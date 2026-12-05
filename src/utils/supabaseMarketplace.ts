@@ -55,6 +55,33 @@ export function mapSupabaseCategory(row: any): ActivityCategory {
   };
 }
 
+/** Keep category order consistent across homepage, marketplace, registration, and Talent dashboard. */
+const ACTIVITY_CATEGORY_ORDER = [
+  'belajar-produktivitas',
+  'belanja-lifestyle',
+  'game-online-mabar',
+  'jalan-wisata',
+  'kreatif-konten',
+  'hadir-acara',
+  'ngopi-makan',
+  'aktivitas-sosial',
+  'ngobrol-online',
+] as const;
+
+export function sortActivityCategories<T extends { id: string; title: string }>(categories: T[]): T[] {
+  const priority = new Map<string, number>(ACTIVITY_CATEGORY_ORDER.map((id, index) => [id, index]));
+  return [...categories].sort((a, b) => {
+    const aPriority = priority.get(a.id);
+    const bPriority = priority.get(b.id);
+    if (aPriority !== undefined || bPriority !== undefined) {
+      if (aPriority === undefined) return 1;
+      if (bPriority === undefined) return -1;
+      return aPriority - bPriority;
+    }
+    return a.title.localeCompare(b.title, 'id');
+  });
+}
+
 /**
  * Fetch all active activity categories from Supabase activity_categories table via SELECT.
  * Throws errors explicitly on failure without disguising query failures as empty state.
@@ -141,7 +168,7 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
           throw fetchError;
         }
 
-        const categories = (data || []).map(mapSupabaseCategory);
+        const categories = sortActivityCategories((data || []).map(mapSupabaseCategory));
         cachedActivityCategories = categories;
         return categories;
       } catch (err: unknown) {

@@ -2872,3 +2872,37 @@ body:has(.yuku-home-feed) #root {
     box-shadow: none;
   }
 }
+
+
+/* Beranda Android — activity icon tiles use the exact glossy finish of Jasa Profesional.
+   Keep each category pictogram unique; only unify the tile finish and highlight. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
+    background: #6125A0 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,.20) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 4px 9px rgba(63,25,103,.14) !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
+    fill: #FFFFFF !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg [fill="white"],
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg [stroke="white"] {
+    fill: #6125A0 !important;
+    stroke: #6125A0 !important;
+  }
+}
+@media (min-width: 768px) {
+  .yuku-home-categories button.group > span:first-child {
+    background: #6125A0;
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,.20);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 4px 9px rgba(63,25,103,.14);
+  }
+  .yuku-home-categories button.group > span:first-child svg { fill: #FFFFFF; }
+  .yuku-home-categories button.group > span:first-child svg [fill="white"],
+  .yuku-home-categories button.group > span:first-child svg [stroke="white"] {
+    fill: #6125A0;
+    stroke: #6125A0;
+  }
+}

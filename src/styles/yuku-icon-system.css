@@ -12,15 +12,15 @@
     transform 160ms ease;
 }
 
-/* Lucide remains an outline family for utility/status symbols. */
+/* Legacy Lucide symbols retain one restrained stroke when still used by third-party UI. */
 .native-app svg.lucide {
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* YUKU's original solid pictograms keep their intended fills. */
+/* All first-party YUKU pictograms share solid geometry and the official brand purple. */
 .native-app svg.yuku-icon {
   display: block;
   overflow: visible;
@@ -43,3 +43,7 @@
     transform: none !important;
   }
 }
+
+/* Official YUKU icon palette: deep purple + near-white only. */
+.native-app .yuku-icon { color: #6C1CC9; }
+.native-app .yuku-icon [fill]:not([fill="none"]) { shape-rendering: geometricPrecision; }

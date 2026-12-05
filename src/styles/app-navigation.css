@@ -15,17 +15,6 @@ html, body, #root {
   color: #24212A;
   background-color: #F7F7F8;
 }
-.yuku-surface,
-.yuku-panel-elevated {
-  background: #FFFFFF;
-  border-color: rgba(36, 33, 42, .09);
-  box-shadow: 0 4px 16px rgba(27, 20, 37, .055);
-}
-.yuku-primary-action {
-  background: linear-gradient(135deg, #6819C8 0%, #842FE0 100%);
-  box-shadow: 0 5px 14px rgba(104, 25, 200, .18);
-}
-
 /* Native app shell: neutral canvas and white navigation; retain the
    existing purple hero/banner and all semantic status colors. */
 .native-app body,
@@ -162,7 +151,7 @@ html, body, #root {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .native-app :where(button, a, [role="button"], article, .yuku-surface, .yuku-panel-elevated) {
+  .native-app :where(button, a, [role="button"], article) {
     transition: none !important;
     animation: none !important;
     transform: none !important;

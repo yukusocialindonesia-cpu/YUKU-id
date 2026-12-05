@@ -237,14 +237,14 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
       </div>
 
       <div className="mx-auto max-w-6xl px-3 sm:px-4">
-        <div className="-mt-3 rounded-2xl border border-violet-100/80 bg-white p-3 shadow-sm sm:p-4">
+        <div className="-mt-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-sm sm:p-4">
           <label className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3">
             <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari jasa, contoh: tour guide, perawat, driver..." className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 sm:text-sm" />
           </label>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6C1DC9] text-white' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6C1DC9] text-white' : 'bg-slate-100 text-slate-600 hover:bg-[#F4F4F6]'}`}>
                 {value === 'all' ? 'Semua layanan' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
@@ -252,9 +252,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         </div>
 
         <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          <button onClick={() => setSelectedGroup('all')} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === 'all' ? 'border-violet-700 bg-violet-50 text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>Semua kategori</button>
+          <button onClick={() => setSelectedGroup('all')} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === 'all' ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>Semua kategori</button>
           {groups.map((group) => (
-            <button key={group.id} onClick={() => setSelectedGroup(group.id)} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === group.id ? 'border-violet-700 bg-violet-50 text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>{group.title}</button>
+            <button key={group.id} onClick={() => setSelectedGroup(group.id)} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === group.id ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>{group.title}</button>
           ))}
         </div>
 
@@ -283,7 +283,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {group.professional_service_subcategories.map((item) => (
-                    <article key={item.id} className="rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm">
+                    <article key={item.id} className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <h3 className="text-[13px] font-bold text-slate-900">{item.title}</h3>
@@ -293,7 +293,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                       </div>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}
-                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-1 text-[9px] font-semibold text-violet-700"><ShieldCheck className="h-3 w-3" />{verificationLabel[item.verification_level] || 'Verifikasi layanan'}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-2 py-1 text-[9px] font-semibold text-violet-700"><ShieldCheck className="h-3 w-3" />{verificationLabel[item.verification_level] || 'Verifikasi layanan'}</span>
                       </div>
                     </article>
                   ))}
@@ -311,7 +311,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         )}
 
         {visibleProviders.length === 0 && !loading && !providerError && (
-          <div className="mt-6 rounded-2xl border border-dashed border-violet-200 bg-white p-5 text-center">
+          <div className="mt-6 rounded-2xl border border-dashed border-[#E7E7EB] bg-white p-5 text-center">
             <BriefcaseBusiness className="mx-auto h-7 w-7 text-violet-400" />
             <p className="mt-2 text-sm font-extrabold text-slate-800">
               {providers.length < providerCount
@@ -348,7 +348,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                   type="button"
                   onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })}
                   aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`}
-                  className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-violet-100/80 bg-white p-3 text-left shadow-sm transition hover:border-violet-300 hover:shadow-[0_8px_22px_rgba(36,16,95,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 text-left shadow-sm transition hover:border-violet-300 hover:shadow-[0_8px_22px_rgba(36,16,95,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
                 >
                   {item.provider.avatar_url ? (
                     <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-cover" />
@@ -382,7 +382,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         {providers.length < providerCount && !providerError && (
           <div className="mt-4 flex flex-col items-center gap-2">
             <p className="text-[10px] text-slate-500">Memuat {providers.length} dari {providerCount} layanan penyedia</p>
-            <button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-violet-200 bg-white px-5 py-2.5 text-[11px] font-bold text-violet-800 disabled:opacity-50">
+            <button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-[#E7E7EB] bg-white px-5 py-2.5 text-[11px] font-bold text-violet-800 disabled:opacity-50">
               {loadingMoreProviders ? 'Memuat...' : 'Muat penyedia lainnya'}
             </button>
           </div>
@@ -391,7 +391,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           <div className="mt-3 text-center"><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="text-[11px] font-bold text-violet-700">Coba muat penyedia lainnya</button></div>
         )}
 
-        <div className="mt-7 rounded-2xl border border-violet-100 bg-violet-50 p-4 sm:p-5">
+        <div className="mt-7 rounded-2xl border border-violet-100 bg-[#F4F4F6] p-4 sm:p-5">
           <p className="text-xs font-extrabold text-violet-950">Layanan sedang dipersiapkan dengan standar keamanan YUKU.</p>
           <p className="mt-1 text-[11px] leading-relaxed text-violet-800">Kategori dan profil penyedia yang telah disetujui dapat dilihat. Fitur pemesanan, jadwal, transaksi, dan pembayaran jasa profesional belum dibuka sampai integrasi serta perlindungan pengguna selesai.</p>
         </div>

@@ -21,5 +21,5 @@ export const renderActivityCategoryIcon = (
   else if (/shop|belanja|shopping|gift|hadiah|surprise/.test(key)) name = 'payment';
   else if (/date|romantic|love|pasangan/.test(key)) name = 'favorite';
   else if (/pet|hewan|anjing|kucing|bike|sepeda|cycling|party|pesta|event|acara|sparkle|beauty|cantik|makeup|salon/.test(key)) name = 'activity';
-  return <YukuIcon name={name} className={className} />;
+  return <YukuIcon name={name} className={className} variant="plain" />;
 };

@@ -50,6 +50,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }
     mic: <><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5Zm6 7v4h2v-4h-2Z"/></>,
     play: <><path d="M6 3.5a1.8 1.8 0 0 1 2.7-1.6l12 8.3a2.1 2.1 0 0 1 0 3.6l-12 8.3A1.8 1.8 0 0 1 6 20.5v-17Z"/></>,
     pause: <><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></>,
+    lock: <><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3h-2V7a2 2 0 1 0-4 0v3H8Z"/></>,
   };
   return <svg viewBox="0 0 24 24" className={className} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}>{glyphs[name]}</svg>;
 };

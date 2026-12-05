@@ -3,9 +3,9 @@
 Status: **belum production-ready**. Centang hanya setelah diverifikasi sendiri.
 
 ## A. Kode & build
-- [ ] `npm install` (hasilkan `package-lock.json`, lalu commit) lalu `npm run typecheck` dan `npm run build` bersih tanpa error.
+- [ ] `npm ci`, `npm run lint` (TypeScript `--noEmit`), dan `npm run build` bersih tanpa error.
 - [ ] Tidak ada folder internal di hasil build: `dist/` tidak berisi `assets/aistudio`, `.aistudio`, `.agents`, atau berkas CSV/skema.
-- [ ] Hosting memakai fallback SPA (`vercel.json` / `public/_redirects` sudah disediakan). Uji refresh pada `/admin` dan `/talent/<id>`.
+- [ ] Hosting Production memakai Cloudflare Workers melalui `wrangler.toml` dengan `not_found_handling = "single-page-application"`. Uji refresh langsung pada `/admin` dan `/talent/<id>` di domain Production.
 
 ## B. Database (staging dulu)
 - [ ] Buat proyek Supabase staging KOSONG. Terapkan migrasi `01` s/d `23` berurutan.

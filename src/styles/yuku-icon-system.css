@@ -1,9 +1,11 @@
-/* YUKU unified icon and micro-interaction system.
-   Shared by original YukuIcon SVGs and Lucide SVGs; visual-only rules. */
+/* YUKU unified icon system.
+   Applies to every YukuIcon and Lucide icon across public, customer,
+   talent and admin screens. Visual-only: no behavior or layout changes. */
 :where(svg.yuku-icon, svg.lucide) {
   flex: 0 0 auto;
   shape-rendering: geometricPrecision;
   vector-effect: non-scaling-stroke;
+  filter: none;
   transition:
     color 160ms ease,
     fill 160ms ease,
@@ -12,29 +14,31 @@
     transform 160ms ease;
 }
 
-:where(button, a, [role="button"]):where(:hover, :focus-visible) > :where(svg.yuku-icon, svg.lucide),
-:where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
-  /* No glow, filter, or bounce: keep the YUKU icon crisp and calm. */
-  filter: none;
+/* Keep Lucide icons in one clean outline style, regardless of page. */
+svg.lucide {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-:where(button, a, [role="button"]):active > :where(svg.yuku-icon, svg.lucide),
-:where(button, a, [role="button"]):active :where(svg.yuku-icon, svg.lucide) {
-  transform: scale(.96);
-}
-
+/* Keep YUKU's original solid pictograms intact. */
 svg.yuku-icon {
   display: block;
   overflow: visible;
 }
 
-svg.lucide {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
+/* One restrained press response for icons inside interactive controls. */
+:where(button, a, [role="button"]):active :where(svg.yuku-icon, svg.lucide) {
+  transform: scale(.96);
 }
 
-/* One restrained motion curve for icon-level interaction. */
+/* No glow, filter, or bounce on hover/focus. */
+:where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :where(svg.yuku-icon, svg.lucide) {
     transition: none !important;

@@ -2854,3 +2854,45 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-color: rgba(112,36,201,.10) !important;
   }
 }
+
+
+/* Beranda Android — remove stacked bottom clearance and compact the secondary footer.
+   The scrollport owns the single clearance for the fixed five-tab navigation. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-home) .yuku-app-home {
+    padding-bottom: 0 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 86px !important;
+    gap: 8px !important;
+    padding: 9px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+
+  .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] {
+    min-height: 0 !important;
+    margin: 8px 12px 10px !important;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] button {
+    min-height: 30px !important;
+    padding: 5px 2px !important;
+    font-size: 9.5px !important;
+  }
+}

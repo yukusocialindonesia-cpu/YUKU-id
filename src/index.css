@@ -2579,3 +2579,58 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-radius: 999px;
   }
 }
+
+
+
+/* Final Beranda rhythm: consistent ivory canvas and deliberate section spacing. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home.yuku-home-feed {
+    background: #FAF9F6 !important;
+    background-image:
+      radial-gradient(ellipse at 96% 7%, rgba(112,36,201,.055), transparent 31%),
+      radial-gradient(ellipse at 4% 42%, rgba(192,75,131,.035), transparent 28%) !important;
+  }
+
+  .native-app .yuku-app-home > .yuku-home-mode,
+  .native-app .yuku-app-home > .yuku-home-categories,
+  .native-app .yuku-app-home > .yuku-home-featured,
+  .native-app .yuku-app-home > .yuku-home-section {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .native-app .yuku-app-home > .yuku-home-mode {
+    padding-top: 10px !important;
+  }
+
+  .native-app .yuku-app-home > .yuku-home-categories {
+    padding-top: 2px !important;
+  }
+
+  .native-app .yuku-app-home > .yuku-home-featured,
+  .native-app .yuku-app-home > .yuku-home-section {
+    padding-top: 10px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-section > section {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode > section,
+  .native-app .yuku-app-home .yuku-home-categories > section {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode h2,
+  .native-app .yuku-app-home .yuku-home-categories h2,
+  .native-app .yuku-app-home .yuku-home-featured h2,
+  .native-app .yuku-app-home .yuku-home-professional-services h2 {
+    letter-spacing: -.04em !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    margin-bottom: 2px !important;
+  }
+}

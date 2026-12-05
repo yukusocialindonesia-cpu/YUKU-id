@@ -41,7 +41,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <p>
               YUKU hadir untuk menjembatani kebutuhan tersebut. Kami percaya bahwa setiap orang berhak menikmati momen sosial berkualitas tanpa harus merasa canggung atau terkekang oleh komitmen romantis.
             </p>
-            <div className="p-5 rounded-2xl bg-purple-50/90 border border-purple-200/80 text-purple-950 font-medium shadow-inner shadow-purple-950/[0.025]">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium shadow-inner shadow-purple-950/[0.025]">
               "Kami bukan aplikasi perjodohan, dan bukan penyedia layanan seksual. YUKU adalah panggung interaksi sosial sehat di mana waktu dan kebersamaan dihargai secara profesional."
             </div>
           </div>
@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {CORE_VALUES.map((val) => (
               <div
                 key={val.title}
-                className="bg-white p-4 sm:p-5 rounded-2xl border border-white shadow-[0_18px_45px_-32px_rgba(76,29,149,0.35)] ring-1 ring-purple-100/70 backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(76,29,149,0.38)]"
+                className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm ring-0 backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(76,29,149,0.38)]"
               >
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
@@ -110,7 +110,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </button>
             <button
               onClick={() => onNavigate('/register')}
-              className="min-h-11 px-5 py-3 bg-white/90 hover:bg-purple-50 text-slate-800 font-bold text-xs sm:text-sm rounded-2xl border border-purple-100 shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm rounded-2xl border border-purple-100 shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               Daftar Akun Customer
             </button>

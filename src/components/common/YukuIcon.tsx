@@ -9,8 +9,9 @@ export type YukuIconName =
 type Props = { name: YukuIconName; className?: string; title?: string; variant?: 'tile' | 'plain' };
 
 /** Original YUKU pictograms: a unified family of rounded, solid vector shapes. */
-export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }) => {
-  const common = { fill: '#FFFFFF' as const };
+export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, variant = 'tile' }) => {
+  const plain = variant === 'plain';
+  const common = { fill: plain ? 'currentColor' as const : '#FFFFFF' as const };
   const glyphs: Record<YukuIconName, React.ReactNode> = {
     home: <><path d="M2.8 10.6 11 3.8a1.6 1.6 0 0 1 2 0l8.2 6.8a1.4 1.4 0 0 1-1.8 2.1l-.9-.7v7.1a1.7 1.7 0 0 1-1.7 1.7h-3.2v-5.5H10v5.5H6.8a1.7 1.7 0 0 1-1.7-1.7V12l-.5.6a1.4 1.4 0 1 1-1.8-2Z"/></>,
     explore: <><path d="M12 1.7a10.3 10.3 0 1 0 0 20.6 10.3 10.3 0 0 0 0-20.6Zm4.8 5.5-2.6 6.1-6.9 3.5 2.7-6.2 6.8-3.4Z"/><circle cx="12" cy="12" r="1.35" fill={plain ? "#F2EAFB" : "#7024C9"}/></>,

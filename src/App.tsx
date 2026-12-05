@@ -4,7 +4,6 @@
  */
 
 import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
-import './styles/yuku-icon-system.css';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 

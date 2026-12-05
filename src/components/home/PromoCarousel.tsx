@@ -90,7 +90,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/talent')}
-              className="min-h-9 w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 py-2 text-[10px] font-extrabold text-white transition-colors hover:from-[#3D1174] hover:to-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] sm:min-h-11 sm:w-auto sm:text-xs"
+              className="min-h-9 w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-[#53169D] to-[#6819C8] px-4 py-2 text-[10px] font-extrabold text-white transition-colors hover:from-[#3D1174] hover:to-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] sm:min-h-11 sm:w-auto sm:text-xs"
             >
               Jelajahi Talent
             </button>
@@ -139,7 +139,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                 const slideBody = (
                   <div className="relative w-full h-full">
                     {isBroken ? (
-                      <div className="w-full h-full bg-gradient-to-br from-[#3D1174] via-[#6C1DC9] to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white">
+                      <div className="w-full h-full bg-gradient-to-br from-[#3D1174] via-[#6819C8] to-slate-900 flex flex-col items-center justify-center p-6 text-center text-white">
                         <Megaphone className="w-8 h-8 text-purple-200 mb-2" />
                         <p className="text-sm sm:text-base font-bold">{promo.title}</p>
                       </div>
@@ -179,7 +179,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={isCurrent ? 0 : -1}
-                        className="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6C1DC9]"
+                        className="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6819C8]"
                         aria-label={promo.title}
                       >
                         {slideBody}
@@ -189,7 +189,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                         type="button"
                         onClick={() => handlePosterClick(promo)}
                         tabIndex={isCurrent ? 0 : -1}
-                        className="block w-full h-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6C1DC9]"
+                        className="block w-full h-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6819C8]"
                         aria-label={promo.title}
                       >
                         {slideBody}
@@ -215,7 +215,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                           aria-selected={isCurrent}
                           aria-label={`Tampilkan poster ${index + 1}: ${promo.title}`}
                           onClick={() => setActiveIndex(index)}
-                          className="flex min-h-9 min-w-7 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+                          className="flex min-h-9 min-w-7 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
                         >
                           <span
                             className={`block h-2 rounded-full transition-all duration-200 ${
@@ -230,7 +230,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Poster sebelumnya"
-                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -238,7 +238,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
                     type="button"
                     onClick={handleNext}
                     aria-label="Poster berikutnya"
-                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+                    className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#24212A] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

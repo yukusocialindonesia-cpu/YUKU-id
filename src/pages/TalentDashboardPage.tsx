@@ -1685,7 +1685,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   if (isCheckingAuth) {
     return (
       <div className="py-24 text-center space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#6C1DC9] mx-auto" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#6819C8] mx-auto" />
         <p className="text-xs text-slate-500 font-medium">Memverifikasi sesi akun Talent...</p>
       </div>
     );
@@ -1696,7 +1696,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     return (
       <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
-          <div className="w-14 h-14 bg-[#F7F7F8] text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 bg-[#F7F7F8] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
             <User className="w-7 h-7" />
           </div>
           <div>
@@ -1708,7 +1708,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="pt-2 flex flex-col gap-2.5">
             <button
               onClick={() => onNavigate('/login')}
-              className="w-full py-3 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer transition-colors"
+              className="w-full py-3 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer transition-colors"
             >
               Masuk Sekarang
             </button>
@@ -1743,7 +1743,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <button
             type="button"
             onClick={() => onNavigate(role === 'admin' ? '/admin' : customerWorkspaceAvailable ? '/profil-saya' : accessSnapshot?.capabilities.professionalProvider ? '/daftar-jasa-profesional' : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active') ? '/merchant-center' : '/')}
-            className="w-full py-3 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer transition-colors"
+            className="w-full py-3 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer transition-colors"
           >
             {role === 'admin' ? 'Buka Admin' : customerWorkspaceAvailable ? 'Buka Profil Saya' : accessSnapshot?.capabilities.professionalProvider ? 'Buka Pengajuan Profesional' : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active') ? 'Buka Merchant Center' : 'Kembali ke Beranda'}
           </button>
@@ -1761,7 +1761,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <Sparkles className="w-8 h-8" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#6C1DC9] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#6819C8] uppercase tracking-wider block mb-1">
               Akun Member Terdeteksi
             </span>
             <h1 className="text-2xl font-black text-slate-900">
@@ -1773,7 +1773,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
           <div className="p-4 bg-purple-50 rounded-xl text-left text-xs text-purple-900 border border-purple-100 space-y-1.5">
             <div className="font-bold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#6C1DC9]" />
+              <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
               <span>Keuntungan Menjadi Talent YUKU</span>
             </div>
             <ul className="text-[11px] text-[#53169D] space-y-1 list-disc list-inside">
@@ -1868,7 +1868,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 )}
               </div>
 
-              <p className="text-xs text-[#6C1DC9] font-semibold line-clamp-1 mb-2">
+              <p className="text-xs text-[#6819C8] font-semibold line-clamp-1 mb-2">
                 {profile?.headline || 'Teman pendamping ramah & menyenangkan'}
               </p>
               <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -1876,7 +1876,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   {profile?.is_accepting_bookings ? '● Tersedia menerima booking' : '○ Tidak menerima booking'}
                 </span>
                 <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile}
-                  className={`min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6C1DC9] hover:bg-[#53169D]'}`}>
+                  className={`min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}>
                   {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Penerimaan Booking'}
                 </button>
               </div>
@@ -1909,7 +1909,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               className="min-w-11 min-h-11 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-colors cursor-pointer"
               title="Perbarui data"
             >
-              <RefreshCw className={`w-4 h-4 ${isLoadingData ? 'animate-spin text-[#6C1DC9]' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isLoadingData ? 'animate-spin text-[#6819C8]' : ''}`} />
             </button>
           </div>
         </div>
@@ -1967,7 +1967,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* 4 Financial & Operational Metric Cards */}
         <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
+          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
               <DollarSign className="w-4 h-4 text-amber-400" />
@@ -2027,7 +2027,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 setActiveTab('bookings');
                 setBookingFilter('paid_held_in_escrow');
               }}
-              className="mt-3 text-xs text-[#6C1DC9] font-bold hover:underline inline-flex items-center gap-1"
+              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
               <span>Tinjau pesanan masuk</span>
               <ArrowRight className="w-3 h-3" />
@@ -2038,7 +2038,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Jadwal Terkonfirmasi</span>
-              <Calendar className="w-4 h-4 text-[#6C1DC9]" />
+              <Calendar className="w-4 h-4 text-[#6819C8]" />
             </div>
             <div className="text-xl sm:text-2xl font-black text-purple-900 tabular-nums">
               {bookings.filter((b) => b.status === 'confirmed_by_talent').length}
@@ -2051,7 +2051,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 setActiveTab('bookings');
                 setBookingFilter('confirmed_by_talent');
               }}
-              className="mt-3 text-xs text-[#6C1DC9] font-bold hover:underline inline-flex items-center gap-1"
+              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
               <span>Lihat jadwal aktif</span>
               <ArrowRight className="w-3 h-3" />
@@ -2069,7 +2069,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
-                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold transition-colors sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6C1DC9] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold transition-colors sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
                 {item.icon}<span>{item.label}</span>
               </button>
             ))}
@@ -2095,7 +2095,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="mt-3 min-h-11 w-full rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Ubah Data Profil</button>
+            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="mt-3 min-h-11 w-full rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Ubah Data Profil</button>
           </section>
         )}
 
@@ -2121,7 +2121,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {serviceLocation ? <>Status: <strong className={serviceLocation.is_active ? 'text-emerald-700' : 'text-slate-600'}>{serviceLocation.is_active ? 'GPS Aktif' : 'GPS Nonaktif'}</strong><span className="block mt-1">Radius tersimpan: {serviceLocation.radius_km} km</span></> : 'Belum ada titik layanan yang disimpan.'}
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
-              <button type="button" onClick={handleSaveServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{isSavingLocation ? 'Memproses...' : 'Gunakan Lokasi Saya & Aktifkan'}</button>
+              <button type="button" onClick={handleSaveServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{isSavingLocation ? 'Memproses...' : 'Gunakan Lokasi Saya & Aktifkan'}</button>
               {serviceLocation && <button type="button" onClick={handleToggleServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-50">{serviceLocation.is_active ? 'Nonaktifkan GPS' : 'Aktifkan GPS'}</button>}
             </div>
             {locationStatusMessage && <p role="status" aria-live="polite" className="text-xs text-slate-600">{locationStatusMessage}</p>}
@@ -2153,7 +2153,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   onClick={() => setBookingFilter(f.val as BookingStatusFilter)}
                   className={`px-3.5 py-2 rounded-full border text-xs font-semibold cursor-pointer transition-all duration-200 ${
                     bookingFilter === f.val
-                      ? 'bg-[#6C1DC9] text-white border-purple-700 font-bold shadow-[0_6px_16px_-8px_rgba(76,29,149,0.55)]'
+                      ? 'bg-[#6819C8] text-white border-purple-700 font-bold shadow-[0_6px_16px_-8px_rgba(76,29,149,0.55)]'
                       : 'bg-white/85 text-slate-600 border-white shadow-[0_4px_14px_-10px_rgba(30,9,56,0.28)] hover:bg-white hover:border-purple-100'
                   }`}
                 >
@@ -2164,7 +2164,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
             {isLoadingData ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2">
-                <Loader2 className="w-6 h-6 animate-spin text-[#6C1DC9] mx-auto" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#6819C8] mx-auto" />
                 <p className="text-xs text-slate-500">Memuat daftar pesanan dari database Supabase...</p>
               </div>
             ) : filteredBookings.length === 0 ? (
@@ -2269,7 +2269,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         <div className="space-y-1">
                           <span className="text-slate-400 font-semibold block text-[11px]">Member:</span>
                           <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                            <User className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                            <User className="w-3.5 h-3.5 text-[#6819C8]" />
                             <span>{b.customer_name}</span>
                           </div>
                         </div>
@@ -2316,7 +2316,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               onClick={() => setChatTargetBooking(b)}
                               className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F7F7F8] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
-                              <MessageSquare className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                              <MessageSquare className="w-3.5 h-3.5 text-[#6819C8]" />
                               <span>Chat Member</span>
                             </button>
                           )}
@@ -2327,7 +2327,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             )}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="min-h-11 text-[11px] text-[#6C1DC9] font-semibold hover:underline flex items-center gap-2"
+                            className="min-h-11 text-[11px] text-[#6819C8] font-semibold hover:underline flex items-center gap-2"
                           >
                             <ExternalLink className="w-3 h-3" />
                             <span>Buka Peta Lokasi di Google Maps</span>
@@ -2365,7 +2365,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 <button
                                   onClick={() => handleAcceptBooking(b.id)}
                                   disabled={isSubmittingAction}
-                                  className="min-h-11 px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                  className="min-h-11 px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                                 >
                                   <CheckCircle2 className="w-3.5 h-3.5" />
                                   <span>Terima & Konfirmasi</span>
@@ -2393,7 +2393,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 <button
                                   onClick={() => handleStartBooking(b)}
                                   disabled={isSubmittingAction}
-                                  className="px-4 py-1.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                                  className="px-4 py-1.5 bg-[#6819C8] hover:bg-[#53169D] text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                                 >
                                   <Clock className="w-3.5 h-3.5" />
                                   <span>Mulai Sesi</span>
@@ -2581,7 +2581,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <button
                   type="submit"
                   disabled={isSubmittingAction}
-                  className="w-full py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold rounded-xl shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Simpan Slot Jadwal</span>
@@ -2674,7 +2674,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="space-y-4 sm:space-y-5">
             <div className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6C1DC9]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6819C8]">
                   <Settings className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -2752,7 +2752,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <button
                 type="submit"
                 disabled={isSubmittingAction || !newServiceCategoryId || newServiceTitle.trim().length < 3 || newServiceDescription.trim().length < 10}
-                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6C1DC9] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#53169D] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#53169D] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmittingAction ? <><Loader2 className="h-4 w-4 animate-spin" /> Mengirim pengajuan...</> : <><Plus className="h-4 w-4" /> Kirim untuk persetujuan Admin</>}
               </button>
@@ -2789,7 +2789,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
-                        {service.custom_title && <p className="mt-1 text-[11px] font-medium text-[#6C1DC9]">{category?.title || service.activity_category_id}</p>}
+                        {service.custom_title && <p className="mt-1 text-[11px] font-medium text-[#6819C8]">{category?.title || service.activity_category_id}</p>}
                         {service.custom_description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{service.custom_description}</p>}
                       </div>
                       <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold leading-tight ${statusClass}`}>{statusLabel}</span>
@@ -2823,7 +2823,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input required minLength={2} maxLength={60} value={requestedDisplayName} onChange={(e) => setRequestedDisplayName(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100" placeholder="Nama tampilan yang diinginkan" />
-                <button disabled={isSubmittingAction || identityChangeRequests.some((r) => r.status === 'pending')} className="min-h-11 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">Ajukan perubahan</button>
+                <button disabled={isSubmittingAction || identityChangeRequests.some((r) => r.status === 'pending')} className="min-h-11 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">Ajukan perubahan</button>
               </div>
               {identityChangeRequests.slice(0,3).map((r) => (
                 <div key={r.id} className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
@@ -2905,7 +2905,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                         }`}
                       >
                         <div className={`flex items-center gap-2 text-xs font-bold ${active ? 'text-purple-900' : 'text-slate-800'}`}>
-                          <Icon className={`w-4 h-4 ${active ? 'text-[#6C1DC9]' : 'text-slate-400'}`} />
+                          <Icon className={`w-4 h-4 ${active ? 'text-[#6819C8]' : 'text-slate-400'}`} />
                           <span>{opt.label}</span>
                         </div>
                         <p className="text-[11px] text-slate-500 mt-1 hidden sm:block">{opt.hint}</p>
@@ -2921,7 +2921,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                           <div className="text-xs font-bold text-purple-950 flex items-center gap-1.5">
-                            <Mic className="w-4 h-4 text-[#6C1DC9]" />
+                            <Mic className="w-4 h-4 text-[#6819C8]" />
                             <span>Rekam Sapaan Suara Langsung (Maks 60 Detik)</span>
                           </div>
                           <p className="text-[11px] text-[#53169D]/80 mt-0.5">
@@ -2934,7 +2934,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             <button
                               type="button"
                               onClick={handleStartVoiceRecording}
-                              className="px-3.5 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                              className="px-3.5 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
                             >
                               <Mic className="w-3.5 h-3.5" />
                               <span>{recordedVoiceUrl ? 'Rekam Ulang' : 'Mulai Rekam Suara'}</span>
@@ -3033,7 +3033,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <button
                       type="submit"
                       disabled={isUploadingMedia || isRecordingVoice}
-                      className="px-5 py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isUploadingMedia ? (
                         <>
@@ -3062,7 +3062,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <Mic className="w-4 h-4 text-[#6C1DC9]" />
+                    <Mic className="w-4 h-4 text-[#6819C8]" />
                     <span>Voice Intro ({voiceItems.length})</span>
                   </h4>
                 </div>
@@ -3121,7 +3121,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {/* Photo Gallery Grid */}
               <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
                 <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-[#6C1DC9]" />
+                  <ImageIcon className="w-4 h-4 text-[#6819C8]" />
                   <span>Galeri Foto ({photoItems.length})</span>
                 </h4>
                 {photoItems.length === 0 ? (
@@ -3187,7 +3187,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {/* Video Gallery Grid */}
               <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
                 <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Video className="w-4 h-4 text-[#6C1DC9]" />
+                  <Video className="w-4 h-4 text-[#6819C8]" />
                   <span>Video Perkenalan ({videoItems.length})</span>
                 </h4>
                 {videoItems.length === 0 ? (
@@ -3333,7 +3333,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-slate-500 uppercase">Talent Terundang</span>
-                    <Users className="w-4 h-4 text-[#6C1DC9]" />
+                    <Users className="w-4 h-4 text-[#6819C8]" />
                   </div>
                   <div className="text-2xl font-black text-slate-900 tabular-nums">
                     {referrals.length} Talent
@@ -3415,7 +3415,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       <button
                         type="submit"
                         disabled={isSubmittingReferral || !referralInputCode.trim()}
-                        className="w-full sm:w-auto px-4 py-2 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold rounded-xl cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                        className="w-full sm:w-auto px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold rounded-xl cursor-pointer disabled:opacity-50 whitespace-nowrap"
                       >
                         {isSubmittingReferral ? 'Menautkan...' : 'Tautkan Kode'}
                       </button>
@@ -3633,7 +3633,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {activeTab === 'safety' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-2xl border border-purple-200 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 text-[#6C1DC9] font-bold text-sm">
+              <div className="flex items-center gap-2 text-[#6819C8] font-bold text-sm">
                 <ShieldCheck className="w-5 h-5" />
                 <span>PANDUAN KESELAMATAN TALENT YUKU</span>
               </div>
@@ -3771,7 +3771,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="submit"
               disabled={isSubmittingAction || availableBalance < 100000}
-              className="min-h-11 w-full sm:w-auto justify-center px-5 py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="min-h-11 w-full sm:w-auto justify-center px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               {isSubmittingAction ? (
                 <>
@@ -3907,7 +3907,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="submit"
               disabled={isSubmittingAction}
-              className="px-5 py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               {isSubmittingAction ? (
                 <>

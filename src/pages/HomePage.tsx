@@ -266,7 +266,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </div>
       {(pullOffset > 0 || refreshing) && (
-        <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6C1DC9] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
+        <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
@@ -303,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           })}
             {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#24103F]/80 via-[#24103F]/30 to-transparent" />}
             <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
-              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white px-6 text-[12px] font-extrabold text-[#53169D] shadow-[0_5px_16px_rgba(28,10,48,0.22)] transition hover:bg-[#F7F0FF] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9] focus-visible:ring-offset-2">
+              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white px-6 text-[12px] font-extrabold text-[#53169D] shadow-[0_5px_16px_rgba(28,10,48,0.22)] transition hover:bg-[#F7F0FF] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
                 Mulai Jelajah <Search className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -350,10 +350,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </motion.div>
 
       <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
-        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6C1DC9]">Mitra</button>
-        <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6C1DC9]">Cara Kerja</button>
-        <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6C1DC9]">Bantuan</button>
-        <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6C1DC9]">Jadi Talent</button>
+        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Mitra</button>
+        <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6819C8]">Cara Kerja</button>
+        <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6819C8]">Bantuan</button>
+        <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6819C8]">Jadi Talent</button>
       </motion.nav>
     </div>
   );

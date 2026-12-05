@@ -14,7 +14,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
         <div className="text-center mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#6C1DC9] text-xs font-bold rounded-full mb-5 border border-slate-200 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#6819C8] text-xs font-bold rounded-full mb-5 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-purple-700" />
             <span>Kisah & Visi Kami</span>
           </div>
@@ -104,7 +104,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => onNavigate('/talent')}
-              className="min-h-11 px-5 py-3 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-xl transition-all cursor-pointer"
             >
               Jelajahi Talent
             </button>

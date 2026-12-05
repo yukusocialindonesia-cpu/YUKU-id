@@ -176,7 +176,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/lupa-sandi')}
-              className="min-h-12 w-full py-3.5 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
+              className="min-h-12 w-full py-3.5 bg-gradient-to-r from-[#6819C8] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6819C8] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
             >
               <span>Minta Tautan Reset Baru</span>
               <ArrowRight className="w-4 h-4" />
@@ -200,7 +200,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('/login')}
-                  className="min-h-12 w-full py-3 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-12 w-full py-3 bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6819C8] text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Masuk ke Akun</span>
                   <ArrowRight className="w-4 h-4" />
@@ -263,7 +263,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
+                  className="w-full py-3.5 bg-gradient-to-r from-[#6819C8] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6819C8] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
                 >
                   <span>{loading ? 'Menyimpan...' : 'Simpan Kata Sandi Baru'}</span>
                   <ArrowRight className="w-4 h-4" />

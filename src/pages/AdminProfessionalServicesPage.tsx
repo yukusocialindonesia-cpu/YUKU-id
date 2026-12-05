@@ -166,7 +166,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   };
 
   if (isAuthLoading || authorized === null) return <div className="min-h-[50vh] p-8 text-center text-sm text-slate-500">Memeriksa akses admin...</div>;
-  if (!authorized) return <div className="min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
+  if (!authorized) return <div className="min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
 
   const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
 
@@ -178,7 +178,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       </div></header>
       <div className="mx-auto max-w-5xl px-4">
         <div className="-mt-4 flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-          {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-[10px] font-bold ${filter === value ? 'bg-[#6C1DC9] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
+          {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-[10px] font-bold ${filter === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
         </div>
         {error && <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
         {loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat pengajuan...</div> : rows.length === 0 ? <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-10 text-center"><FileText className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada pengajuan</p></div> : (

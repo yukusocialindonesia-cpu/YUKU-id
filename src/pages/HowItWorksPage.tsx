@@ -77,7 +77,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               onClick={() => setActiveRole('customer')}
               className={`min-h-11 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeRole === 'customer'
-                  ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-900/15'
+                  ? 'bg-gradient-to-r from-[#53169D] to-[#6819C8] text-white shadow-md shadow-purple-900/15'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
@@ -104,7 +104,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               className="flex flex-col justify-between rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm sm:p-5 shadow-[0_20px_48px_-32px_rgba(76,29,149,0.38)] ring-1 ring-violet-100/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_55px_-30px_rgba(76,29,149,0.42)]"
             >
               <div>
-                <span className="text-2xl font-black text-[#6C1DC9] block mb-3 font-mono">
+                <span className="text-2xl font-black text-[#6819C8] block mb-3 font-mono">
                   {step.num}
                 </span>
                 <h3 className="font-bold text-base text-slate-900 mb-2">
@@ -167,7 +167,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Action Banner */}
-        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] p-5 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
+        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-5 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
             Siap Memulai Pengalaman Sosial yang Menyenangkan?
           </h2>

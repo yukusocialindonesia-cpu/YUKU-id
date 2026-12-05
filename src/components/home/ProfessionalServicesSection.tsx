@@ -103,11 +103,11 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
           <div>
-            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6C1DC9] sm:text-xs">LAYANAN PROFESIONAL</span>
+            <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6819C8] sm:text-xs">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#24212A] sm:text-2xl">Jasa Profesional</h2>
             <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Jelajahi kategori layanan untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#FFFFFF", color: "#6C1DC9", border: "1px solid #E7E7EB" }} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm"><span className="!bg-transparent" style={{ color: "#6C1DC9" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
+          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#FFFFFF", color: "#6819C8", border: "1px solid #E7E7EB" }} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm"><span className="!bg-transparent" style={{ color: "#6819C8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
         </div>
 
         {!loaded ? (
@@ -117,10 +117,10 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
         ) : categories.length === 0 ? (
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#E7E7EB] bg-white p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
             <span className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#F0E5FF] text-[#6C1DC9] ring-1 ring-[#E8D9FA]"><YukuIcon name="professional" className="h-6 w-6" variant="plain" /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#F0E5FF] text-[#6819C8] ring-1 ring-[#E8D9FA]"><YukuIcon name="professional" className="h-6 w-6" variant="plain" /></span>
               <span className="min-w-0"><span className="block text-sm font-extrabold text-[#24212A]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Lihat kategori layanan yang sedang disiapkan di YUKU.</span></span>
             </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-[#6C1DC9] transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-5 w-5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1" />
           </button>
         ) : (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -136,7 +136,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                   onClick={() => setExpandedId(expanded ? null : category.id)}
                   className="flex min-h-[100px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F4F4F6] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[116px] sm:gap-3.5 sm:p-4"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6C1DC9] ring-1 ring-[#E8D9FA] transition-colors duration-200 group-hover:bg-[#EAD8FF] group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#F0E5FF] text-[#6819C8] ring-1 ring-[#E8D9FA] transition-colors duration-200 group-hover:bg-[#EAD8FF] group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
                     <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
@@ -150,9 +150,9 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                     <ul className="space-y-2">
                       {(category.professional_service_subcategories || []).map((service) => (
                         <li key={service.id} className="border-t border-[#E7E7EB] pt-2 first:border-0 first:pt-0">
-                          <p className="text-xs font-semibold text-[#6C1DC9]">{service.title}</p>
+                          <p className="text-xs font-semibold text-[#6819C8]">{service.title}</p>
                           <p className="mt-0.5 text-[10px] leading-relaxed text-slate-500">{service.description}</p>
-                          <p className="mt-1 text-[10px] font-medium text-[#6C1DC9]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
+                          <p className="mt-1 text-[10px] font-medium text-[#6819C8]">{verificationLabels[service.verification_level] || 'Verifikasi sesuai layanan'}</p>
                         </li>
                       ))}
                     </ul>

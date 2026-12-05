@@ -362,7 +362,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         className="flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-[1.6rem] border border-white/80 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)] shadow-[0_28px_90px_rgba(30,9,56,0.28)] sm:h-[680px] sm:max-h-[90dvh] sm:max-w-xl sm:rounded-[1.8rem] sm:ring-1 sm:ring-white/50"
       >
         {/* Top Chat Header */}
-        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:py-4">
+        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/15 shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
               {partnerAvatar ? (
@@ -414,13 +414,13 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Booking Context Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6C1DC9]/15 bg-white/90 px-4 py-2.5 text-[11px] text-slate-700 backdrop-blur-xl sm:py-3">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6819C8]/15 bg-white/90 px-4 py-2.5 text-[11px] text-slate-700 backdrop-blur-xl sm:py-3">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="font-mono font-extrabold text-[#3D1174] bg-white border border-purple-200 px-2 py-0.5 rounded">
               {booking.booking_code}
             </span>
             <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-              <YukuIcon name="calendar" className="w-3.5 h-3.5 text-[#6C1DC9] shrink-0" variant="plain" />
+              <YukuIcon name="calendar" className="w-3.5 h-3.5 text-[#6819C8] shrink-0" variant="plain" />
               <span>{scheduleText} ({booking.duration_hours}j)</span>
             </span>
             <span className="inline-flex min-w-0 max-w-full items-start gap-1 text-slate-600 sm:max-w-[240px]">
@@ -454,12 +454,12 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
             </div>
           ) : isLoadingMessages ? (
             <div className="h-full flex flex-col items-center justify-center text-xs text-slate-500 gap-2 py-12">
-              <Loader2 className="w-6 h-6 animate-spin text-[#6C1DC9]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#6819C8]" />
               <span>Memuat percakapan...</span>
             </div>
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-4 py-8 space-y-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-[#6C1DC9] shadow-[0_12px_28px_rgba(76,29,149,0.12)] ring-1 ring-purple-100">
+              <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-[#6819C8] shadow-[0_12px_28px_rgba(76,29,149,0.12)] ring-1 ring-purple-100">
                 <YukuIcon name="messages" className="w-6 h-6" variant="plain" />
               </div>
               <div className="space-y-1 max-w-xs">
@@ -499,8 +499,8 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                   <div
                     className={`max-w-[82%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs shadow-2xs space-y-1 ${
                       isMine
-                        ? 'bg-gradient-to-br from-[#53169D] to-[#6C1DC9] text-white rounded-br-sm shadow-[0_8px_22px_rgba(76,29,149,0.2)]'
-                        : 'bg-white/95 text-slate-800 border border-[#6C1DC9]/15 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
+                        ? 'bg-gradient-to-br from-[#53169D] to-[#6819C8] text-white rounded-br-sm shadow-[0_8px_22px_rgba(76,29,149,0.2)]'
+                        : 'bg-white/95 text-slate-800 border border-[#6819C8]/15 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
                     }`}
                   >
                     <p className="whitespace-pre-wrap break-words leading-relaxed">
@@ -551,7 +551,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         {/* Message Input Bar */}
         <form
           onSubmit={handleSendMessage}
-          className="flex shrink-0 items-end gap-2 border-t border-[#6C1DC9]/15 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl"
+          className="flex shrink-0 items-end gap-2 border-t border-[#6819C8]/15 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl"
         >
           <textarea
             rows={1}
@@ -575,7 +575,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
             type="submit"
             disabled={isSending || !draft.trim() || migrationMissing || isReadOnlyChat}
             aria-label="Kirim pesan"
-            className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#53169D] to-[#6C1DC9] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(76,29,149,0.22)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#53169D] to-[#6819C8] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(76,29,149,0.22)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isSending ? (
               <Loader2 className="w-4 h-4 animate-spin" />

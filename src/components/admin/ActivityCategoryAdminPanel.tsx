@@ -193,7 +193,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
             <p className="text-[11px] text-slate-500">Pilih Online, Offline, atau keduanya. Talent dan Member hanya akan melihat mode yang tersedia.</p>
           </fieldset>
           <div className="flex flex-wrap gap-2 sm:col-span-2">
-            <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6C1DC9] px-4 text-xs font-bold text-white disabled:opacity-50">
+            <button type="submit" disabled={saving} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6819C8] px-4 text-xs font-bold text-white disabled:opacity-50">
               {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
               {editingId ? 'Simpan perubahan' : 'Tambah kategori'}
             </button>

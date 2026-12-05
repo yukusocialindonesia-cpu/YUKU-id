@@ -79,22 +79,22 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               onClick={() => setRole('customer')}
               className={`rounded-2xl border p-4 text-left transition-all ${
                 role === 'customer'
-                  ? 'border-[#6C1DC9] bg-white ring-2 ring-[#6C1DC9]/10'
+                  ? 'border-[#6819C8] bg-white ring-2 ring-[#6819C8]/10'
                   : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
               <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Member</span>
               <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Buat akun untuk mencari Talent, menjelajahi aktivitas, dan melakukan pemesanan.</span>
-              <span className="mt-2 block text-[11px] font-bold text-[#6C1DC9]">Pendaftaran akun sederhana · sekitar 1 menit</span>
+              <span className="mt-2 block text-[11px] font-bold text-[#6819C8]">Pendaftaran akun sederhana · sekitar 1 menit</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/daftar-talent')}
-              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#6C1DC9] hover:bg-slate-50"
+              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#6819C8] hover:bg-slate-50"
             >
               <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Talent</span>
               <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia teman aktivitas. Kamu perlu membuat akun, melengkapi profil, lalu verifikasi identitas.</span>
-              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6C1DC9]">Lanjut ke pendaftaran Talent <ArrowRight className="h-3.5 w-3.5" /></span>
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6819C8]">Lanjut ke pendaftaran Talent <ArrowRight className="h-3.5 w-3.5" /></span>
             </button>
           </div>
         </div>
@@ -120,7 +120,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="Nama Lengkap"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-[#6C1DC9] focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
+                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-[#6819C8] focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                  className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="08123456789"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                 />
               </div>
             </div>
@@ -172,7 +172,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="Minimal 8 karakter"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   required
                   checked={agreeAge}
                   onChange={(e) => setAgreeAge(e.target.checked)}
-                  className="accent-[#6C1DC9] rounded mt-0.5"
+                  className="accent-[#6819C8] rounded mt-0.5"
                 />
                 <span>
                   Saya menyatakan telah <strong>berusia minimal 18 tahun</strong> dan bersedia
@@ -199,7 +199,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   required
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="accent-[#6C1DC9] rounded mt-0.5"
+                  className="accent-[#6819C8] rounded mt-0.5"
                 />
                 <span>
                   Saya memahami YUKU <strong>bukan platform kencan/seksual</strong> dan menyetujui
@@ -211,7 +211,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-gradient-to-r from-[#53169D] via-[#6C1DC9] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
+              className="w-full py-3.5 bg-gradient-to-r from-[#53169D] via-[#6819C8] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
               <span>{loading ? 'Memproses...' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -232,7 +232,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <ResendConfirmation email={email} startCooldown />
             <button
               onClick={() => onNavigate('/login')}
-              className="px-5 py-2.5 bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white text-xs font-semibold rounded-xl shadow-md shadow-[#53169D]/15 hover:-translate-y-0.5 hover:shadow-lg transition-all"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#53169D] to-[#6819C8] text-white text-xs font-semibold rounded-xl shadow-md shadow-[#53169D]/15 hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
               Masuk ke Halaman Login
             </button>
@@ -244,7 +244,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           Sudah memiliki akun?{' '}
           <button
             onClick={() => onNavigate('/login')}
-            className="text-[#6C1DC9] font-bold hover:text-[#53169D] hover:underline transition-colors"
+            className="text-[#6819C8] font-bold hover:text-[#53169D] hover:underline transition-colors"
           >
             Masuk di Sini
           </button>

@@ -91,14 +91,14 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         <AlertCircle className="mx-auto h-8 w-8 text-amber-500"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Profil belum tersedia</h1>
         <p className="mt-2 text-sm text-slate-500">{error}</p>
-        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Jelajahi Jasa</button>
+        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Jelajahi Jasa</button>
       </div>
     </div>
   );
 
   return (
     <div className="min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
-      <div className="bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-3 pb-12 pt-4 text-white sm:px-4 sm:pb-16 sm:pt-5">
+      <div className="bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-12 pt-4 text-white sm:px-4 sm:pb-16 sm:pt-5">
         <div className="mx-auto max-w-4xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke jasa profesional</button>
           <div className="flex items-center gap-3 sm:gap-4">
@@ -135,7 +135,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             <article key={service.id} className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#6C1DC9]">{service.subcategory?.category?.title || 'Jasa profesional'}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#6819C8]">{service.subcategory?.category?.title || 'Jasa profesional'}</p>
                   <h3 className="mt-1 text-base font-extrabold text-slate-900">{service.subcategory?.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">{service.service_description || service.subcategory?.description}</p>
                 </div>

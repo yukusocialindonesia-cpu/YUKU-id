@@ -520,14 +520,14 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         );
       case 'paid_held_in_escrow':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-[#6C1DC9]/15">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-[#6819C8]/15">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Dibayar (Dana di Escrow)</span>
           </span>
         );
       case 'confirmed_by_talent':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-[#6C1DC9]/15">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-[#6819C8]/15">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Terkonfirmasi Talent</span>
           </span>
@@ -723,7 +723,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               </button>
             </div>
           ) : (
-            <div className="text-xs font-bold text-purple-900 bg-[#F4F4F6] border border-[#6C1DC9]/15 px-3.5 py-2 rounded-xl">
+            <div className="text-xs font-bold text-purple-900 bg-[#F4F4F6] border border-[#6819C8]/15 px-3.5 py-2 rounded-xl">
               Pesanan Saya (Member)
             </div>
           )}
@@ -823,7 +823,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 {/* Top Row: Code, Date created, Status */}
                 <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 border-b border-slate-100 pb-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-[#F4F4F6] border border-[#6C1DC9]/15 px-2.5 py-1 rounded-md shrink-0">
+                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-[#F4F4F6] border border-[#6819C8]/15 px-2.5 py-1 rounded-md shrink-0">
                       {item.booking_code}
                     </span>
                     <span className="min-w-0 break-words text-[11px] text-slate-400">
@@ -867,7 +867,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   {/* Schedule & Location */}
                   <div className="min-w-0 space-y-2 rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-3 text-xs text-slate-600 md:col-span-5 md:border-0 md:bg-transparent md:p-0">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#6C1DC9] shrink-0" />
+                      <Calendar className="w-4 h-4 text-[#6819C8] shrink-0" />
                       <span>
                         <strong>Jadwal:</strong> {formatDateTime(item.start_time)} ({item.duration_hours} Jam)
                       </span>
@@ -1074,7 +1074,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <button
                         type="button"
                         onClick={() => setChatTarget(item)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                         <span>
@@ -1098,7 +1098,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     <button
                       type="button"
                       onClick={() => setChatTarget(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6C1DC9]/15 text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                       <span>Chat {roleFilter === 'customer' ? 'Talent' : 'Member'}</span>
@@ -1176,7 +1176,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <div className="space-y-1.5">
               <label htmlFor="review-text-input" className="flex items-center justify-between font-bold text-slate-800">
                 <span className="inline-flex items-center gap-1.5">
-                  <MessageSquare className="w-3.5 h-3.5 text-[#6C1DC9]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#6819C8]" />
                   <span>Ceritakan Pengalaman Anda (Opsional)</span>
                 </span>
                 <span className="text-[11px] font-normal text-slate-400">

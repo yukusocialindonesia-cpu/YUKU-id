@@ -62,7 +62,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-gradient-to-r from-[#53169D] to-[#6C1DC9] text-white shadow-md shadow-purple-900/15 ring-1 ring-white/20'
+                  ? 'bg-gradient-to-r from-[#53169D] to-[#6819C8] text-white shadow-md shadow-purple-900/15 ring-1 ring-white/20'
                   : 'bg-white/75 text-slate-600 border border-white shadow-sm hover:bg-white hover:-translate-y-0.5 hover:shadow-md'
               }`}
             >
@@ -116,7 +116,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
           </div>
           <button
             onClick={() => onNavigate('/bantuan')}
-            className="px-5 py-3 bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-xs rounded-xl shadow-md shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-lg transition-all shrink-0"
+            className="px-5 py-3 bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6819C8] text-white font-bold text-xs rounded-xl shadow-md shadow-purple-900/15 hover:-translate-y-0.5 hover:shadow-lg transition-all shrink-0"
           >
             Buka Pusat Bantuan
           </button>

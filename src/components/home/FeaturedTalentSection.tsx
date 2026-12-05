@@ -55,7 +55,12 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
       const isMobileWeb = typeof window !== 'undefined'
         && window.matchMedia('(max-width: 767px)').matches
         && !document.querySelector('.native-app');
-      let data: TalentProfile[];
+      // Reserve one homepage slot for the newest approved, bookable Talent.
+      // Popularity remains the default ranking for the rest of the carousel.
+      const newestPage = await fetchTalentPageFromSupabase(1, 0, '', { sortBy: 'newest' });
+      const newestTalent = newestPage.talents[0];
+
+      let popularTalents: TalentProfile[];
 
       if (isMobileWeb) {
         const pageSize = 50;
@@ -69,10 +74,16 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           offset = page.nextOffset;
         }
 
-        data = allTalents;
+        popularTalents = allTalents;
       } else {
-        data = await fetchTalentsFromSupabase(10);
+        popularTalents = await fetchTalentsFromSupabase(10);
       }
+
+      // De-duplicate by profile ID so a newest Talent already ranked by popularity
+      // does not occupy two carousel slots.
+      const data = newestTalent
+        ? [newestTalent, ...popularTalents.filter((talent) => talent.id !== newestTalent.id)]
+        : popularTalents;
       setTalents(data);
 
       // Ambil indikator media dalam kelompok kecil agar query tetap aman untuk daftar panjang.

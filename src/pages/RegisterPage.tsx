@@ -57,8 +57,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/85 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:p-8 space-y-6">
+    <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
@@ -79,8 +79,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               onClick={() => setRole('customer')}
               className={`rounded-2xl border p-4 text-left transition-all ${
                 role === 'customer'
-                  ? 'border-[#8B5CF6] bg-violet-50 ring-2 ring-[#8B5CF6]/15'
-                  : 'border-slate-200 bg-white hover:border-violet-200'
+                  ? 'border-[#6C1DC9] bg-white ring-2 ring-[#6C1DC9]/10'
+                  : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
               <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Member</span>
@@ -90,7 +90,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/daftar-talent')}
-              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#8B5CF6] hover:bg-violet-50"
+              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#6C1DC9] hover:bg-slate-50"
             >
               <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Talent</span>
               <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia teman aktivitas. Kamu perlu membuat akun, melengkapi profil, lalu verifikasi identitas.</span>

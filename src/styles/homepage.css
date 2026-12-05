@@ -681,11 +681,10 @@
 
 /* Final Beranda rhythm: consistent ivory canvas and deliberate section spacing. */
 @media (max-width: 767px) {
+  /* Keep the full homepage canvas neutral; purple stays on the hero and accents. */
   .native-app .yuku-app-home.yuku-home-feed {
     background: #F7F7F8 !important;
-    background-image:
-      radial-gradient(ellipse at 96% 7%, rgba(112,36,201,.055), transparent 31%),
-      radial-gradient(ellipse at 4% 42%, rgba(192,75,131,.035), transparent 28%) !important;
+    background-image: none !important;
   }
 
   .native-app .yuku-app-home > .yuku-home-mode,

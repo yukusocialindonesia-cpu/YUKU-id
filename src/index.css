@@ -138,21 +138,40 @@ body {
 
 :root {
   color-scheme: light;
-  /* Approved brand system: two brand colors, white as the neutral surface. */
-  --yuku-primary: #661EC8;
-  --yuku-primary-royal: #8B5CF6;
-  --yuku-primary-dark: #3B1768;
+  /* YUKU single source of truth: purple identity, neutral surfaces, semantic status colors. */
+  --yuku-primary: #6819C8;
+  --yuku-primary-royal: #842FE0;
+  --yuku-primary-dark: #391071;
   --yuku-background: #F7F7F8;
+  --yuku-canvas: #F7F7F8;
   --yuku-surface: #FFFFFF;
+  --yuku-panel: #FFFFFF;
   --yuku-white: #FFFFFF;
   --yuku-text: #24212A;
-  --yuku-muted: #6B6872;
+  --yuku-muted: #77747F;
   --yuku-online: #22C55E;
-  --yuku-primary-soft: rgba(108, 29, 201, .08);
-  --yuku-primary-border: #E7E7EB;
+  --yuku-primary-soft: rgba(104, 25, 200, .07);
+  --yuku-primary-border: rgba(36, 33, 42, .10);
+  --yuku-line: rgba(36, 33, 42, .10);
   --yuku-radius-card: 18px;
+  --yuku-card-radius: 18px;
   --yuku-radius-control: 12px;
-  --yuku-shadow-card: 0 5px 18px rgba(61, 17, 116, .07);
+  --yuku-control-radius: 12px;
+  --yuku-shadow-card: 0 4px 16px rgba(27, 20, 37, .055);
+  --yuku-card-shadow: 0 4px 16px rgba(27, 20, 37, .055);
+  --yuku-panel-shadow: 0 8px 24px rgba(27, 20, 37, .07);
+  --yuku-brand-primary: #6819C8;
+  --yuku-brand-secondary: #842FE0;
+  --yuku-brand-deep: #391071;
+  --yuku-brand-magenta: #6819C8;
+  --yuku-brand-orange: #842FE0;
+  --yuku-font-page-title: 24px;
+  --yuku-font-section-title: 18px;
+  --yuku-font-card-title: 16px;
+  --yuku-font-body: 14px;
+  --yuku-font-control: 14px;
+  --yuku-font-label: 12px;
+  --yuku-font-meta: 12px;
 }
 
 .yuku-home-feed {

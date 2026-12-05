@@ -3556,7 +3556,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="bg-white/90 backdrop-blur-xl rounded-[28px] border border-white overflow-hidden shadow-[0_20px_48px_-24px_rgba(76,29,149,0.32)] ring-1 ring-violet-100/80">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gradient-to-r from-[#F6F1FF] via-white to-[#F6F1FF] border-b border-[#E5D9F5] text-slate-600 font-bold">
+                    <thead className="bg-[#F7F7F8] border-b border-[#E7E7EB] text-slate-600 font-bold">
                       <tr>
                         <th className="p-3.5">Nomor Payout</th>
                         <th className="p-3.5">Tanggal Pengajuan</th>

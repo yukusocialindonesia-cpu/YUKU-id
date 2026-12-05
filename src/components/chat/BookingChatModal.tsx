@@ -487,7 +487,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                     key={prompt}
                     type="button"
                     onClick={() => setDraft(prompt)}
-                    className="px-3 py-1.5 bg-white hover:bg-[#F6F1FF] text-[#3D1174] border border-purple-200 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-white hover:bg-[#F4F4F6] text-[#3D1174] border border-[#E7E7EB] rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -580,7 +580,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               }
             }}
             placeholder={`Tulis pesan ke ${partnerName}...`}
-            className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-[#DCC9F5] bg-[#FAF8FC] px-3.5 py-3 text-sm shadow-inner shadow-purple-950/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30 disabled:opacity-50"
+            className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] px-3.5 py-3 text-sm shadow-inner shadow-slate-900/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30 disabled:opacity-50"
           />
           <button
             type="submit"

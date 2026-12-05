@@ -167,7 +167,7 @@ body {
   --yuku-panel-shadow: 0 8px 24px rgba(27, 20, 37, .07);
   --yuku-brand-magenta: #661EC8;
   --yuku-brand-orange: #661EC8;
-  --yuku-mobile-gutter: 16px;
+  --yuku-mobile-gutter: clamp(12px, 3.8vw, 18px);
   --yuku-mobile-control-height: 44px;
 }
 
@@ -860,7 +860,7 @@ html {
 }
 
 @media (max-width: 380px) {
-  
+  :root { --yuku-mobile-gutter: 12px; }
 
   .yuku-app-header > div {
     gap: 8px;
@@ -885,11 +885,11 @@ html {
 }
 
 @media (min-width: 381px) and (max-width: 430px) {
-  
+  :root { --yuku-mobile-gutter: 14px; }
 }
 
 @media (min-width: 431px) and (max-width: 767px) {
-  
+  :root { --yuku-mobile-gutter: 16px; }
 
   .yuku-app-bottom-nav ul {
     max-width: 520px;

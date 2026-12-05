@@ -165,7 +165,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </div>
           <button
             onClick={onViewAllClick}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E6D8F3] bg-white px-3 text-[12px] font-bold text-[#6C1DC9] transition-colors hover:bg-white hover:text-[#53169D] md:text-sm"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E6D8F3] bg-white px-3 text-[12px] font-bold text-[#6819C8] transition-colors hover:bg-white hover:text-[#53169D] md:text-sm"
           >
             <span className="md:hidden">Lihat Semua</span>
             <span className="hidden md:inline">Lihat Semua</span>

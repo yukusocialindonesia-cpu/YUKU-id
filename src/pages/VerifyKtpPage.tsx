@@ -365,7 +365,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
     return (
       <div className="py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Loader2 className="w-5 h-5 animate-spin text-[#6C1DC9]" />
+          <Loader2 className="w-5 h-5 animate-spin text-[#6819C8]" />
           <span>Memeriksa status verifikasi KTP Anda...</span>
         </div>
       </div>
@@ -376,7 +376,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
     return (
       <div className="py-16 bg-[#F7F7F8] min-h-[60vh]">
         <div className="mx-auto max-w-md space-y-4 rounded-[2rem] border border-white/90 bg-white/90 px-8 py-9 text-center shadow-[0_24px_60px_-34px_rgba(76,29,149,0.35)] ring-1 ring-[#E7E7EB] backdrop-blur-xl">
-          <div className="w-14 h-14 bg-purple-100 text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 bg-purple-100 text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
           <h1 className="text-xl font-bold text-slate-900">
@@ -388,7 +388,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
           <div className="pt-2 flex flex-col gap-2.5">
             <button
               onClick={() => onNavigate('/login')}
-              className="w-full py-3 bg-[#6C1DC9] text-white font-bold text-xs rounded-xl hover:bg-[#53169D] shadow-xs cursor-pointer"
+              className="w-full py-3 bg-[#6819C8] text-white font-bold text-xs rounded-xl hover:bg-[#53169D] shadow-xs cursor-pointer"
             >
               Masuk ke Akun
             </button>
@@ -412,7 +412,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Page Header */}
         <div className="mx-auto max-w-2xl space-y-2 rounded-[2rem] border border-white/85 bg-white/65 px-5 py-8 text-center shadow-[0_24px_65px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9">
-          <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase block">
+          <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase block">
             Keamanan & Perlindungan Komunitas 18+
           </span>
           <h1 className="text-2xl sm:text-4xl font-black text-[#1E0938] tracking-tight">
@@ -457,7 +457,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
               </div>
               <button
                 onClick={() => onNavigate('/talent')}
-                className="px-5 py-2.5 bg-[#6C1DC9] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <span>Jelajahi Talent & Booking</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -565,7 +565,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
 
               <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-[#6C1DC9]" />
+                  <ShieldCheck className="w-5 h-5 text-[#6819C8]" />
                   <span>Panduan Foto e-KTP yang Valid</span>
                 </h2>
                 <ul className="space-y-2.5 text-xs text-slate-600">
@@ -611,7 +611,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       placeholder="Contoh: Budi Santoso"
                       value={fullLegalName}
                       onChange={(e) => setFullLegalName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                     />
                   </div>
                 </div>
@@ -629,7 +629,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         max={maxDobString}
                         value={dateOfBirth}
                         onChange={(e) => setDateOfBirth(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                        className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                       />
                     </div>
                   </div>
@@ -646,7 +646,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         placeholder="08123456789"
                         value={emergencyPhone}
                         onChange={(e) => setEmergencyPhone(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                        className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                       />
                     </div>
                   </div>
@@ -667,7 +667,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       placeholder="Masukkan 16 digit NIK sesuai e-KTP"
                       value={ktpNumber}
                       onChange={(e) => setKtpNumber(e.target.value.replace(/\D/g, ''))}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs font-mono"
+                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -682,7 +682,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       JPG / PNG / WEBP, maks. 5 MB. Pastikan NIK & nama terbaca jelas.
                     </p>
                     <div className="flex items-center gap-2">
-                      <Upload className="w-4 h-4 text-[#6C1DC9] shrink-0" />
+                      <Upload className="w-4 h-4 text-[#6819C8] shrink-0" />
                       <input
                         type="file"
                         required
@@ -690,7 +690,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                         onChange={(e) =>
                           validateAndSelectImage(e, 'Foto e-KTP', setKtpFile, setKtpPreviewUrl)
                         }
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#6C1DC9] text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-[#53169D] hover:file:bg-violet-200 cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#6819C8] text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-[#53169D] hover:file:bg-violet-200 cursor-pointer"
                       />
                     </div>
                     {ktpPreviewUrl && ktpFile && (
@@ -719,7 +719,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       Unggah foto wajah Anda sendiri dengan pencahayaan yang jelas. Tidak perlu memegang KTP.
                     </p>
                     <div className="flex items-center gap-2">
-                      <Camera className="w-4 h-4 text-[#6C1DC9] shrink-0" />
+                      <Camera className="w-4 h-4 text-[#6819C8] shrink-0" />
                       <input
                         type="file"
                         required
@@ -732,7 +732,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                             setSelfiePreviewUrl
                           )
                         }
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#6C1DC9] text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#6819C8] text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
                       />
                     </div>
                     {selfiePreviewUrl && selfieFile && (
@@ -759,7 +759,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                     required
                     checked={agreeStatement}
                     onChange={(e) => setAgreeStatement(e.target.checked)}
-                    className="accent-[#6C1DC9] rounded mt-0.5"
+                    className="accent-[#6819C8] rounded mt-0.5"
                   />
                   <span className="leading-relaxed">
                     Saya menyatakan bahwa data dan foto e-KTP yang diunggah adalah asli milik saya sendiri, saya berusia minimal 18 tahun, dan data ini hanya digunakan untuk verifikasi keamanan YUKU.
@@ -769,7 +769,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-4 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6C1DC9] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 px-4 bg-gradient-to-r from-[#6819C8] via-[#7C35D6] to-[#8B5CF6] hover:from-[#53169D] hover:to-[#6819C8] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>

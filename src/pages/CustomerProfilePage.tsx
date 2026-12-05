@@ -303,7 +303,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
     <div className="yuku-app-profile yuku-brand-canvas min-h-[65vh] px-3 py-4 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-bold text-[#6C1DC9]">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-bold text-[#6819C8]">
             <UserRound className="w-3.5 h-3.5" />
             Akun Member
           </div>
@@ -392,7 +392,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
             <div className="rounded-2xl border border-[#E7E7EB] bg-[#F8F8F9] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6C1DC9] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6819C8] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -400,7 +400,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                   <p className="text-xs text-slate-500 mt-0.5">Perbarui kata sandi untuk menjaga akun tetap aman.</p>
                 </div>
               </div>
-              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6C1DC9] hover:text-white">
+              <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#53169D] ring-1 ring-purple-200 shadow-sm transition hover:bg-[#6819C8] hover:text-white">
                 Ganti Sandi
                 <ChevronRight className="h-4 w-4" />
               </button>

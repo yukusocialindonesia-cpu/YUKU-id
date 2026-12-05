@@ -21,7 +21,7 @@ const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ 
       <div
         role="img"
         aria-label={`Gambar promosi ${title} tidak tersedia`}
-        className="flex h-full min-h-0 w-full items-center justify-center bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6C1DC9] px-5 py-6 text-center text-white"
+        className="flex h-full min-h-0 w-full items-center justify-center bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-5 py-6 text-center text-white"
       >
         <div>
           <p className="text-sm font-extrabold tracking-wide">YUKU</p>
@@ -475,7 +475,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
-            {hasAdvancedFilters && <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#6C1DC9] ring-2 ring-purple-50" />}
+            {hasAdvancedFilters && <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#6819C8] ring-2 ring-purple-50" />}
           </button>
           </div>
 
@@ -550,7 +550,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     aria-pressed={selectedGender === gender}
                     className={`min-h-11 sm:min-h-0 px-3 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                       selectedGender === gender
-                        ? 'bg-[#6C1DC9] text-white shadow-sm font-bold'
+                        ? 'bg-[#6819C8] text-white shadow-sm font-bold'
                         : 'text-slate-600 hover:text-[#53169D]'
                     }`}
                   >
@@ -584,7 +584,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#6C1DC9] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
+              className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
             >
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#7024C9]">
                 <img
@@ -603,7 +603,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 onClick={() => setSelectedActivity(cat.id)}
                 aria-pressed={selectedActivity === cat.id}
                 title={cat.title}
-                className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6C1DC9] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
+                className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
               >
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ECE7F2] bg-white text-[#6819C8]">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5', cat.id)}</span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>

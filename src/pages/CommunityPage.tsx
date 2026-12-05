@@ -205,7 +205,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
           <main className="min-w-0">
             <section className="rounded-2xl border border-white bg-white/95 px-3.5 py-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/10 sm:px-5 sm:py-4 sm:shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6C1DC9] text-xs font-black text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6819C8] text-xs font-black text-white">
                   {user?.email?.slice(0, 1).toUpperCase() || 'YK'}
                 </div>
                 <div className="min-w-0">
@@ -221,13 +221,13 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 <>
                   <textarea value={draft} onChange={(event) => setDraft(event.target.value)}
                     placeholder="Apa yang sedang kamu pikirkan?" rows={2} maxLength={1200}
-                    className="mt-3 w-full resize-none rounded-xl border border-[#E7E1EA] bg-[#F4F4F6] p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#6C1DC9] focus:ring-2 focus:ring-[#6C1DC9]/10" />
+                    className="mt-3 w-full resize-none rounded-xl border border-[#E7E1EA] bg-[#F4F4F6] p-3 text-sm leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#6819C8] focus:ring-2 focus:ring-[#6819C8]/10" />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="text-[11px] font-bold text-slate-500" htmlFor="community-topic">Topik</label>
                       <select id="community-topic" value={draftTopic}
                         onChange={(event) => setDraftTopic(event.target.value as CommunityTopic)}
-                        className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6C1DC9]/10">
+                        className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6819C8]/10">
                         {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
                       </select>
                     </div>
@@ -245,11 +245,11 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 </div>
               ) : (
                 <button type="button" onClick={() => onNavigate('/login')}
-                  className="mt-4 flex w-full items-center justify-between rounded-xl border border-[#E5DCEB] bg-[#F4F4F6] px-4 py-3 text-left text-xs font-bold text-[#6C1DC9] transition hover:bg-[#F4F4F6]">
+                  className="mt-4 flex w-full items-center justify-between rounded-xl border border-[#E5DCEB] bg-[#F4F4F6] px-4 py-3 text-left text-xs font-bold text-[#6819C8] transition hover:bg-[#F4F4F6]">
                   Login untuk membuat postingan <ArrowRight className="h-4 w-4" />
                 </button>
               )}
-              {notice && <p className="mt-3 rounded-lg bg-[#F4F4F6] px-3 py-2 text-[11px] text-[#6C1DC9]">{notice}</p>}
+              {notice && <p className="mt-3 rounded-lg bg-[#F4F4F6] px-3 py-2 text-[11px] text-[#6819C8]">{notice}</p>}
             </section>
 
             <div className="mt-5 flex flex-wrap items-end justify-between gap-3 px-1 sm:px-0">
@@ -259,7 +259,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">Temukan cerita, teman, dan aktivitas.</p>
               </div>
               <button type="button" onClick={() => onNavigate('/talent')}
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#6C1DC9] transition hover:text-[#6C1DC9]">
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#6819C8] transition hover:text-[#6819C8]">
                 Cari teman <Search className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -269,8 +269,8 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 const active = activeTopic === topic;
                 return <button key={topic} type="button" onClick={() => setActiveTopic(topic)}
                   className={`min-h-9 shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-bold shadow-sm transition ${active
-                    ? 'border-[#6C1DC9] bg-[#6C1DC9] text-white shadow-sm'
-                    : 'border-[#E5DCEB] bg-white text-slate-600 hover:border-[#E5DCEB] hover:text-[#6C1DC9]'}`}>
+                    ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-sm'
+                    : 'border-[#E5DCEB] bg-white text-slate-600 hover:border-[#E5DCEB] hover:text-[#6819C8]'}`}>
                   {topic}
                 </button>;
               })}
@@ -290,7 +290,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 <div className="rounded-2xl border border-slate-100 bg-white p-8 text-center text-xs text-slate-500">Memuat cerita komunitas...</div>
               ) : errorMessage ? null : visiblePosts.length === 0 ? (
                 <div className="rounded-[1.7rem] border border-dashed border-[#E5DCEB]/90 bg-white/85 px-5 py-9 text-center shadow-[0_4px_18px_rgba(50,19,79,0.05)] ring-1 ring-white backdrop-blur-lg">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F4F6] text-[#6C1DC9]">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F4F6] text-[#6819C8]">
                     <MessageCircle className="h-6 w-6" />
                   </div>
                   <h3 className="mt-3 text-sm font-extrabold text-slate-900">
@@ -323,24 +323,24 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               ) : visiblePosts.map((post) => (
                 <article key={post.id} className="min-w-0 rounded-2xl border border-white bg-white/95 px-3.5 py-3.5 shadow-[0_12px_30px_-24px_rgba(76,29,149,0.28)] ring-1 ring-[#8B5CF6]/10 sm:p-5 sm:shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6C1DC9] text-xs font-bold text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6819C8] text-xs font-bold text-white">
                       {post.author_display_name.slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-extrabold text-slate-900">{post.author_display_name}</p>
                       <p className="mt-0.5 truncate text-[10px] text-slate-500">{formatTime(post.created_at)}</p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[10px] font-semibold text-[#6C1DC9]">{post.topic}</span>
+                    <span className="shrink-0 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[10px] font-semibold text-[#6819C8]">{post.topic}</span>
                   </div>
                   <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{post.body}</p>
                   <div className="mt-3 flex items-center gap-3 border-t border-[#E7E1EA] pt-2.5 sm:mt-4 sm:gap-5 sm:pt-3">
                     <button type="button" onClick={() => void handleLike(post)} disabled={busyLikeIds.includes(post.id)} aria-pressed={post.likedByMe}
-                      className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6C1DC9]' : 'text-slate-500 hover:text-[#6C1DC9]'}`}>
+                      className={`inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold transition ${post.likedByMe ? 'text-[#6819C8]' : 'text-slate-500 hover:text-[#6819C8]'}`}>
                       <Heart className={`h-4 w-4 ${post.likedByMe ? 'fill-current' : ''}`} /> {post.likes_count} Suka
                     </button>
                     <button type="button" onClick={() => setOpenComments((current) => current === post.id ? null : post.id)}
                       aria-expanded={openComments === post.id}
-                      className="inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold text-slate-500 transition hover:text-[#6C1DC9]">
+                      className="inline-flex min-h-11 items-center gap-2 pr-2 text-xs font-bold text-slate-500 transition hover:text-[#6819C8]">
                       <MessageCircle className="h-4 w-4" /> {post.comments_count} Komentar
                     </button>
                     <button type="button" onClick={() => {
@@ -404,14 +404,14 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                             onChange={(event) => setCommentDrafts((current) => ({ ...current, [post.id]: event.target.value }))}
                             onKeyDown={(event) => { if (event.key === 'Enter') void publishComment(post.id); }}
                             maxLength={600} placeholder="Tulis komentar..."
-                            className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6C1DC9]/10" />
+                            className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-xs outline-none focus:border-[#E5DCEB] focus:ring-2 focus:ring-[#6819C8]/10" />
                           <button type="button" onClick={() => void publishComment(post.id)}
                             disabled={!(commentDrafts[post.id] || '').trim() || busyCommentPostIds.includes(post.id)}
                             className="rounded-xl bg-[#7024C9] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#5F17B7] active:scale-[0.98] disabled:opacity-40">Kirim</button>
                         </div>
                       ) : (
                         <button type="button" onClick={() => onNavigate('/login')}
-                          className="mt-3 text-xs font-bold text-[#6C1DC9]">Login untuk berkomentar</button>
+                          className="mt-3 text-xs font-bold text-[#6819C8]">Login untuk berkomentar</button>
                       )}
                     </div>
                   )}
@@ -424,13 +424,13 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
             <section className="rounded-[1.6rem] border border-white bg-white/85 p-5 shadow-[0_4px_18px_rgba(50,19,79,0.05)] ring-1 ring-[#E5DCEB] backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-extrabold text-slate-900">Jelajahi topik</h3>
-                <Hash className="h-4 w-4 text-[#6C1DC9]" />
+                <Hash className="h-4 w-4 text-[#6819C8]" />
               </div>
               <p className="mt-1 text-xs leading-5 text-slate-500">Pilih ruang obrolan sesuai minatmu.</p>
               <div className="mt-3 space-y-1">
                 {topics.map((topic) => (
                   <button key={topic} type="button" onClick={() => setActiveTopic(topic)}
-                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-semibold text-slate-600 transition hover:bg-[#F4F4F6] hover:text-[#6C1DC9]">
+                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs font-semibold text-slate-600 transition hover:bg-[#F4F4F6] hover:text-[#6819C8]">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7024C9] text-white"><Hash className="h-3.5 w-3.5" /></span>
                     {topic}
                     <ArrowRight className="ml-auto h-3.5 w-3.5 text-slate-300" />
@@ -443,7 +443,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
               <h3 className="mt-3 text-sm font-extrabold text-slate-900">Dari kenalan ke aktivitas</h3>
               <p className="mt-2 text-xs leading-5 text-slate-600">Temukan talent, pilih aktivitas yang kamu suka, lalu lakukan booking melalui sistem YUKU.</p>
               <button type="button" onClick={() => onNavigate('/talent')}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
                 Lihat talent <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </section>

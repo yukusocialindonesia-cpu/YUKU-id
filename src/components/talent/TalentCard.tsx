@@ -22,9 +22,9 @@ interface TalentCardProps {
 const PLACEHOLDER_PHOTO_MARKER = 'photo-1534528741775-53994a69daeb';
 
 const GRADIENTS = [
-  'from-[#3D1174] via-[#6C1DC9] to-[#A77BFF]',
+  'from-[#3D1174] via-[#6819C8] to-[#A77BFF]',
   'from-[#53169D] via-[#7C3AED] to-[#C5A8FF]',
-  'from-[#3D1174] via-[#8B5CF6] to-[#6C1DC9]',
+  'from-[#3D1174] via-[#8B5CF6] to-[#6819C8]',
   'from-[#260D3D] via-[#53169D] to-[#8B5CF6]',
 ];
 
@@ -95,7 +95,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(108,29,201,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
           {hasRealPhoto ? (
@@ -120,7 +120,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {isNew && (
-            <span className="absolute right-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0 text-[8px] font-extrabold leading-tight tracking-wide text-[#6C1DC9] shadow-sm">
+            <span className="absolute right-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0 text-[8px] font-extrabold leading-tight tracking-wide text-[#6819C8] shadow-sm">
               BARU
             </span>
           )}
@@ -193,7 +193,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       role="button"
       tabIndex={0}
       aria-label={`Lihat profil ${talent.name}`}
-      className="group relative h-full min-w-0 bg-white rounded-xl sm:rounded-[26px] overflow-hidden border border-[#E7E7EB] shadow-[0_5px_18px_rgba(36,33,42,0.06)] hover:shadow-[0_14px_30px_rgba(36,33,42,0.10)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#E7E7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C1DC9]"
+      className="group relative h-full min-w-0 bg-white rounded-xl sm:rounded-[26px] overflow-hidden border border-[#E7E7EB] shadow-[0_5px_18px_rgba(36,33,42,0.06)] hover:shadow-[0_14px_30px_rgba(36,33,42,0.10)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#E7E7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
     >
       {/* Media */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
@@ -250,7 +250,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[#4B286D] text-[10.5px] font-semibold">
               <span className="relative flex shrink-0 w-1.5 h-1.5">
                 <span className="absolute inset-0 rounded-full bg-[#8B5CF6] opacity-40 animate-ping motion-reduce:animate-none" />
-                <span className="relative w-1.5 h-1.5 rounded-full bg-[#6C1DC9]" />
+                <span className="relative w-1.5 h-1.5 rounded-full bg-[#6819C8]" />
               </span>
               Tersedia hari ini
             </span>
@@ -276,7 +276,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       {/* Isi */}
       <div className="p-3.5 pt-3 max-sm:p-2.5 max-sm:pt-2 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
-          <h3 className="font-extrabold text-[#3D1174] text-[14px] sm:text-lg leading-tight group-hover:text-[#6C1DC9] transition-colors break-words min-w-0">
+          <h3 className="font-extrabold text-[#3D1174] text-[14px] sm:text-lg leading-tight group-hover:text-[#6819C8] transition-colors break-words min-w-0">
             {talent.name}
             {talent.isVerified === true && <VerifiedBadge className="ml-1.5 -mt-0.5" />}
             {talent.age ? <span className="font-semibold text-slate-500">, {talent.age}</span> : null}

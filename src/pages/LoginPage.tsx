@@ -150,7 +150,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 placeholder="nama@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-[#6C1DC9] focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
+                className="min-h-11 w-full pl-9 pr-3 py-3 bg-white/80 border border-slate-200/80 rounded-2xl shadow-inner shadow-purple-950/[0.025] focus:outline-none focus:border-[#6819C8] focus:ring-4 focus:ring-[#8B5CF6]/15 text-xs transition-all"
               />
             </div>
           </div>
@@ -167,14 +167,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C1DC9] text-xs"
+                className="min-h-11 w-full pl-9 pr-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
               />
             </div>
             <div className="flex justify-end mt-1.5">
               <button
                 type="button"
                 onClick={() => onNavigate('/lupa-sandi')}
-                className="min-h-11 inline-flex items-center text-[11px] font-bold text-[#6C1DC9] hover:text-[#53169D] hover:underline transition-colors cursor-pointer"
+                className="min-h-11 inline-flex items-center text-[11px] font-bold text-[#6819C8] hover:text-[#53169D] hover:underline transition-colors cursor-pointer"
               >
                 Lupa kata sandi?
               </button>
@@ -183,7 +183,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
 
           <div className="flex items-center justify-between text-[11px] text-slate-600">
             <label className="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" className="accent-[#6C1DC9] rounded" />
+              <input type="checkbox" className="accent-[#6819C8] rounded" />
               <span>Ingat saya</span>
             </label>
             <span className="text-slate-400">Verifikasi 18+</span>
@@ -192,7 +192,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-[#6C1DC9] via-[#7C35D6] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
+            className="w-full py-3.5 bg-gradient-to-r from-[#6819C8] via-[#7C35D6] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
           >
             <span>{loading ? 'Memproses...' : 'Masuk Akun'}</span>
             <ArrowRight className="w-4 h-4" />
@@ -204,7 +204,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           Belum punya akun YUKU?{' '}
           <button
             onClick={() => onNavigate('/register')}
-            className="text-[#6C1DC9] font-bold hover:text-[#53169D] hover:underline transition-colors"
+            className="text-[#6819C8] font-bold hover:text-[#53169D] hover:underline transition-colors"
           >
             Daftar Sekarang
           </button>

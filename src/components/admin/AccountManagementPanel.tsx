@@ -234,7 +234,7 @@ export const AccountManagementPanel: React.FC = () => {
     <section className="space-y-4">
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-2.5">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6C1DC9]" />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6819C8]" />
           <div>
             <h3 className="text-sm font-black text-slate-900">Manajemen Akun Member & Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">

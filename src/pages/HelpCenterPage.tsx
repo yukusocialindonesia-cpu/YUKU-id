@@ -24,7 +24,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
     <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-[#E7E7EB] bg-white px-6 py-8 text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:px-10">
-          <span className="text-xs font-bold text-[#6C1DC9] tracking-wider uppercase mb-1 block">
+          <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-1 block">
             Dukungan Pengguna
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#1E0938] tracking-tight mb-2">
@@ -51,7 +51,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               href="https://mail.google.com/mail/?view=cm&fs=1&to=yukufriends@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-[#6C1DC9] hover:text-purple-900"
+              className="text-xs font-bold text-[#6819C8] hover:text-purple-900"
             >
               yukufriends@gmail.com
             </a>
@@ -202,7 +202,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
 
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] py-3 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] py-3 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     <Send className="w-4 h-4" />
                     <span>Kirim Pesan Bantuan</span>
@@ -221,7 +221,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="rounded-xl bg-gradient-to-r from-[#6C1DC9] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
+                    className="rounded-xl bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
                   >
                     Kirim Pesan Lain
                   </button>

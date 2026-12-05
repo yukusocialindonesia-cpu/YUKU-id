@@ -127,17 +127,17 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           <div className="yuku-talent-card-compact-content absolute inset-x-3 bottom-3 text-white">
             {!servicesAfterName && activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
                 {activityLabels.length > 1 && (
-                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
+                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[8.5px] font-semibold text-white">+{activityLabels.length - 1}</span>
                 )}
               </div>
             )}
             <div className="flex min-w-0 items-center justify-between gap-2">
               <div className="flex min-w-0 flex-1 items-center gap-1">
-                <h3 className="min-w-0 truncate text-[14px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
+                <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
                   {talent.name}{talent.age ? `, ${talent.age}` : ''}
                 </h3>
                 {talent.isVerified === true && <VerifiedBadge />}
@@ -148,11 +148,11 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </div>
             {servicesAfterName && activityLabels.length > 0 && (
               <div className="mt-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
                 {activityLabels.length > 1 && (
-                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
+                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[8.5px] font-semibold text-white">+{activityLabels.length - 1}</span>
                 )}
               </div>
             )}
@@ -163,13 +163,13 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             )}
             <div className="mt-1.5 flex min-w-0 items-center justify-between gap-2">
               {talent.city ? (
-                <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
+                <p className="flex min-w-0 items-center gap-1 truncate text-[10px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>
               ) : <span />}
               {(talent.reviewCount ?? 0) > 0 && talent.rating !== undefined && (
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold drop-shadow">
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold drop-shadow">
                   <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                   {talent.rating.toFixed(1)}
                 </span>

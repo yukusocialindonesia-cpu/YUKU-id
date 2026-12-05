@@ -268,43 +268,21 @@
     letter-spacing: -.03em;
   }
 
-  /* Hero: deep purple field with two restrained curved ribbon ornaments. */
+  /* Keep the hero image on the same neutral canvas as the rest of the homepage. */
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative !important;
     isolation: isolate;
     overflow: hidden !important;
-    border: 1px solid rgba(255,255,255,.24) !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 22px !important;
-    background-color: #4A1687 !important;
-    background-image:
-      radial-gradient(ellipse at 84% 8%, rgba(255,255,255,.22), transparent 34%),
-      radial-gradient(ellipse at 6% 100%, rgba(190,151,244,.25), transparent 42%),
-      linear-gradient(128deg, #35105F 0%, #7024C9 58%, #4B168A 100%) !important;
-    box-shadow: 0 12px 28px rgba(83,35,139,.18), 0 3px 8px rgba(83,35,139,.08) !important;
+    background: #F7F7F8 !important;
+    background-image: none !important;
+    box-shadow: 0 8px 20px rgba(41,35,51,.07) !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::before,
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    border: 1px solid rgba(255,255,255,.20);
-    border-radius: 52%;
-  }
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::before {
-    width: 245px;
-    height: 150px;
-    right: -92px;
-    bottom: -66px;
-    transform: rotate(-24deg);
-    box-shadow: 0 0 0 10px rgba(255,255,255,.05), 0 0 0 25px rgba(255,255,255,.03);
-  }
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
-    width: 116px;
-    height: 116px;
-    left: -64px;
-    bottom: -78px;
-    box-shadow: 0 0 0 13px rgba(255,255,255,.04), 0 0 0 27px rgba(255,255,255,.022);
+    content: none !important;
+    display: none !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero img {
     position: absolute !important;
@@ -639,16 +617,8 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -5px -3px -4px;
-    border-radius: 34px;
-    background:
-      radial-gradient(ellipse at 8% 92%, rgba(112,36,201,.16), transparent 42%),
-      radial-gradient(ellipse at 92% 8%, rgba(192,75,131,.11), transparent 38%),
-      linear-gradient(135deg, rgba(255,255,255,.96), rgba(232,219,248,.72));
-    box-shadow: 0 9px 24px rgba(74,38,111,.075);
+    content: none !important;
+    display: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
@@ -662,14 +632,8 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    z-index: 5;
-    inset: auto 0 0;
-    height: 3px;
-    background: linear-gradient(90deg, rgba(112,36,201,.0), rgba(208,180,239,.9), rgba(112,36,201,.0));
-    opacity: .72;
+    content: none !important;
+    display: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero > div > div:last-child {

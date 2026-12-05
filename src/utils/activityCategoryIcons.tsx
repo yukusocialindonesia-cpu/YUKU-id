@@ -3,7 +3,7 @@ import { YukuIcon, type YukuIconName } from '../components/common/YukuIcon';
 
 const categoryIdIcons: Record<string, YukuIconName> = {
   'jalan-wisata': 'travel',
-  'belanja-lifestyle': 'payment',
+  'belanja-lifestyle': 'shopping',
   'aktivitas-sosial': 'sports',
   'belajar-produktivitas': 'education',
   'kreatif-konten': 'art',
@@ -23,8 +23,8 @@ const iconNameAliases: Record<string, YukuIconName> = {
   mappin: 'travel',
   mappinned: 'travel',
   map: 'travel',
-  shoppingbag: 'payment',
-  shoppingcart: 'payment',
+  shoppingbag: 'shopping',
+  shoppingcart: 'shopping',
   users: 'friends',
   userround: 'friends',
   gamepad: 'game',

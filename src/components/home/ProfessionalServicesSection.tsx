@@ -21,9 +21,13 @@ interface ServiceCategory {
 
 const iconMap: Record<string, YukuIconName> = {
   MapPinned: 'location', HeartHandshake: 'friends', UserRound: 'profile',
-  CarFront: 'travel', House: 'home', BriefcaseBusiness: 'professional',
+  CarFront: 'vehicle', House: 'home', BriefcaseBusiness: 'professional',
   Palette: 'art', CalendarDays: 'booking', Sparkles: 'favorite',
-  PawPrint: 'friends', Wrench: 'settings', GraduationCap: 'professional',
+  PawPrint: 'pets', Wrench: 'settings', GraduationCap: 'education',
+  mappinned: 'location', heartshake: 'friends', userround: 'profile',
+  carfront: 'vehicle', house: 'home', briefcasebusiness: 'professional',
+  palette: 'art', calendardays: 'booking', sparkles: 'favorite',
+  pawprint: 'pets', wrench: 'settings', graduationcap: 'education',
 };
 
 const verificationLabels: Record<string, string> = {
@@ -116,7 +120,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
         ) : (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {categories.map((category) => {
-            const iconName = iconMap[category.icon_name] || 'professional';
+            const iconName = iconMap[category.icon_name] || iconMap[category.icon_name.toLowerCase()] || 'professional';
             const expanded = expandedId === category.id;
             return (
               <article key={category.id} className={`group h-fit overflow-hidden rounded-[17px] border bg-white transition-all duration-200 active:scale-[0.99] motion-reduce:transition-none ${expanded ? 'border-[#CDB5E5] shadow-md shadow-[#24212A]/[0.06]' : 'border-[#E7E7EB] shadow-[0_4px_14px_rgba(36,33,42,0.045)]'}`}>

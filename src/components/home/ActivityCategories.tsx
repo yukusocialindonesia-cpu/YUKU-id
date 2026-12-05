@@ -57,7 +57,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const homepageCategories = officialHomepageCategories
     .map((official) => {
       const category = categories.find(official.match);
-      return category ? { ...category, title: official.title } : null;
+      return category ? { ...category, title: official.title, iconCategoryId: official.key } : null;
     })
     .filter((category): category is ActivityCategory => category !== null);
 
@@ -108,7 +108,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]">
-                  {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.id)}
+                  {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
                 </span>
                 <span className={`line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}

@@ -46,6 +46,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const [fallbackOk, setFallbackOk] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(min-width: 768px)');
+    const listener = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(media.matches);
+    media.addEventListener('change', listener);
+    return () => media.removeEventListener('change', listener);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -137,6 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <>
                   {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 md:hidden bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88]" />}
                   {isDesktopPopout && <div aria-hidden="true" className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#35105F] via-[#6C1DC9] to-[#F45B88]" />}
+                  {!isDesktop && (
                   <img
                     src={mobileImageUrl}
                     alt={slide.title}
@@ -147,6 +163,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
                     className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : 'absolute inset-0 h-full w-full object-contain object-center md:hidden'}
                   />
+                  )}
+                  {isDesktop && (
                   <img
                     src={slide.image_url}
                     alt={slide.title}
@@ -157,6 +175,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
                     className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:block' : 'hidden h-full w-full object-cover object-[70%_20%] md:block'}
                   />
+                  )}
                   </>
                 )}
               </div>

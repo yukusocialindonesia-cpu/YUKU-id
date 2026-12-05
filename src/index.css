@@ -2962,3 +2962,62 @@ body:has(.yuku-home-feed) #root {
   border-color: rgba(36, 33, 42, .09) !important;
   box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
 }
+
+/* YUKU native mobile — align Explore, Community and Profile surfaces.
+   Neutral white/gray panels; purple remains reserved for active actions. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky {
+    background: #F7F7F8 !important;
+    border-bottom-color: #E7E7EB !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] > div {
+    background: #EEEEF1 !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+  }
+
+  .native-app .yuku-app-explore article {
+    background-color: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    box-shadow: 0 2px 9px rgba(27, 20, 37, .055) !important;
+  }
+
+  .native-app .yuku-app-community section {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    box-shadow: 0 2px 9px rgba(27, 20, 37, .045) !important;
+  }
+
+  .native-app .yuku-app-community input,
+  .native-app .yuku-app-community textarea,
+  .native-app .yuku-app-community select {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+  }
+
+  .native-app .yuku-app-profile form {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    box-shadow: 0 3px 12px rgba(27, 20, 37, .05) !important;
+  }
+
+  .native-app .yuku-app-profile input,
+  .native-app .yuku-app-profile textarea,
+  .native-app .yuku-app-profile select {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+  }
+}

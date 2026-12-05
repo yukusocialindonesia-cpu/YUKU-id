@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Loader2 } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { BookingMessageRow } from '../../types/database';

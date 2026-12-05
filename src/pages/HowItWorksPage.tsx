@@ -57,10 +57,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
   ];
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white py-12">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 p-4 shadow-sm text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:p-8">
+        <div className="mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-[#E7E7EB] bg-white p-4 shadow-sm text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
           <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-2 block">
             Panduan Lengkap
           </span>
@@ -72,7 +72,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           </p>
 
           {/* Role Toggle */}
-          <div className="mt-5 grid w-full max-w-lg grid-cols-2 gap-1 rounded-2xl border border-white/80 bg-white/70 p-1.5 shadow-inner shadow-violet-900/5 backdrop-blur-xl">
+          <div className="mt-5 grid w-full max-w-lg grid-cols-2 gap-1 rounded-2xl border border-[#E7E7EB] bg-white p-1.5 shadow-inner shadow-violet-900/5 backdrop-blur-xl">
             <button
               onClick={() => setActiveRole('customer')}
               className={`min-h-11 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
@@ -119,7 +119,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Ethical Boundaries & Safety Protocol */}
-        <div className="mb-8 sm:mb-12 rounded-2xl border border-white/90 bg-white/90 p-4 shadow-sm shadow-[0_28px_70px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-8">
+        <div className="mb-8 sm:mb-12 rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm shadow-[0_28px_70px_-38px_rgba(76,29,149,0.4)] backdrop-blur-xl sm:p-8">
           <div className="max-w-3xl mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-50 text-red-700 text-xs font-bold rounded-full mb-3 border border-red-200">
               <Ban className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
-            <div className="space-y-2 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/80 p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>1. Wajib Ruang Publik</span>
@@ -144,7 +144,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               </p>
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/80 p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>2. Nol Toleransi Seksual</span>
@@ -154,7 +154,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               </p>
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/80 p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>3. Verifikasi Usia 18+</span>
@@ -177,7 +177,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('/talent')}
-              className="min-h-11 px-5 py-3 bg-white text-purple-900 font-bold text-xs sm:text-sm rounded-xl shadow-md hover:bg-purple-50 transition-colors cursor-pointer"
+              className="min-h-11 px-5 py-3 bg-white text-purple-900 font-bold text-xs sm:text-sm rounded-xl shadow-md hover:bg-[#F4F4F6] transition-colors cursor-pointer"
             >
               Jelajahi Talent
             </button>

@@ -292,7 +292,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.interests.slice(0, 3).map((item) => (
               <span
                 key={item}
-                className="text-[11px] max-sm:text-[10.5px] font-medium text-[#53169D] bg-[#F6F1FF] border border-[#E7E7EB] px-2 max-sm:px-1.5 py-0.5 rounded-full"
+                className="text-[11px] max-sm:text-[10.5px] font-medium text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 max-sm:px-1.5 py-0.5 rounded-full"
               >
                 {item}
               </span>

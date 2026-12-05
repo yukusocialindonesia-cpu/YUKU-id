@@ -97,26 +97,26 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const menuLinks: { label: string; path: AppRoute; icon: React.ReactNode }[] = [
-    ...(role === 'admin' ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />} }] : []),
+    ...(role === 'admin' ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> }] : []),
     ...(accessSnapshot?.capabilities.talent?.status === 'approved' || (!accessSnapshot && role === 'talent')
-      ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />} }] : []),
+      ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
     ...(customerAvailable ? [
-      { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} },
-      { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />} },
+      { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
+      { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> },
     ] : []),
     ...(loggedIn ? [
-      { label: accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" />} },
-      ...(accessSnapshot?.capabilities.professionalProvider ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} }] : []),
-      { label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: {isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />} },
+      { label: accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> },
+      ...(accessSnapshot?.capabilities.professionalProvider ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> }] : []),
+      { label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" /> },
     ] : []),
-    { label: 'Jasa Profesional', path: '/jasa-profesional', icon: {isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />} },
-    { label: 'Merchant Partner', path: '/merchant-partner', icon: {isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" />} },
-    { label: 'Cara Kerja', path: '/cara-kerja', icon: {isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" />} },
-    { label: 'Pusat Bantuan', path: '/bantuan', icon: {isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" />} },
-    { label: 'FAQ', path: '/faq', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
-    { label: 'Tentang YUKU', path: '/tentang', icon: {isNativeApp ? <YukuUtilityIcon name="info" className="h-4 w-4" /> : <Info className="h-4 w-4" />} },
-    { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
-    { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: {isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" />} },
+    { label: 'Jasa Profesional', path: '/jasa-profesional', icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
+    { label: 'Merchant Partner', path: '/merchant-partner', icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> },
+    { label: 'Cara Kerja', path: '/cara-kerja', icon: isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" /> },
+    { label: 'Pusat Bantuan', path: '/bantuan', icon: isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" /> },
+    { label: 'FAQ', path: '/faq', icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
+    { label: 'Tentang YUKU', path: '/tentang', icon: isNativeApp ? <YukuUtilityIcon name="info" className="h-4 w-4" /> : <Info className="h-4 w-4" /> },
+    { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan', icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
+    { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
   ];
 
   return (

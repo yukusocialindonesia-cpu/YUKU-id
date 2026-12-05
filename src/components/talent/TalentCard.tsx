@@ -132,42 +132,35 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 )}
               </div>
             )}
-            <div className="flex items-center gap-1 min-w-0">
-              <h3 className="min-w-0 truncate text-[15px] font-extrabold leading-[1.2] tracking-[-0.02em] drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">
-                {talent.name}{talent.age ? `, ${talent.age}` : ''}
-              </h3>
-              {talent.isVerified === true && <VerifiedBadge />}
+            <div className="flex min-w-0 items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-1">
+                <h3 className="min-w-0 truncate text-[14px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
+                  {talent.name}{talent.age ? `, ${talent.age}` : ''}
+                </h3>
+                {talent.isVerified === true && <VerifiedBadge />}
+              </div>
+              <span aria-hidden="true" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-white/95 bg-white px-3 text-[11px] font-extrabold text-[#53169D] shadow-[0_4px_12px_rgba(20,5,35,0.22)]">
+                Lihat Profil <ArrowRight className="h-3 w-3" />
+              </span>
             </div>
             {talent.headline && (
-              <p className="mt-1 line-clamp-1 text-[12px] font-medium leading-[1.25] text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+              <p className="mt-1.5 line-clamp-1 text-[12px] font-medium leading-tight text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
                 {talent.headline}
               </p>
             )}
-            <div className="mt-2 flex min-h-5 items-center justify-between gap-1.5">
-              {talent.city && (
+            <div className="mt-1.5 flex min-w-0 items-center justify-between gap-2">
+              {talent.city ? (
                 <p className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{talent.city}</span>
                 </p>
-              )}
+              ) : <span />}
               {(talent.reviewCount ?? 0) > 0 && talent.rating !== undefined && (
                 <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold drop-shadow">
                   <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                   {talent.rating.toFixed(1)}
-                  <span className="text-[9px] font-semibold text-white/85">({talent.reviewCount} ulasan)</span>
                 </span>
               )}
-            </div>
-            <div className="mt-2.5 flex min-h-10 items-center justify-end gap-2">
-              {availableToday ? (
-                <span className="mr-auto inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/95">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(52,211,153,0.18)]" />
-                  Siap menerima
-                </span>
-              ) : <span className="min-w-0" />}
-              <span aria-hidden="true" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/95 bg-white px-3.5 text-[11px] font-extrabold text-[#53169D] shadow-[0_5px_15px_rgba(20,5,35,0.24)] transition-transform group-active:scale-[0.97]">
-                Lihat Profil <ArrowRight className="h-3 w-3" />
-              </span>
             </div>
           </div>
         </div>

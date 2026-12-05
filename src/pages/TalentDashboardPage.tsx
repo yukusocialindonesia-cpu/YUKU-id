@@ -1694,7 +1694,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Not Logged In View
   if (!currentUser) {
     return (
-      <div className="py-20 bg-[#F6F1FF]">
+      <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="w-14 h-14 bg-[#F6F1FF] text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
             <User className="w-7 h-7" />
@@ -1727,7 +1727,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Capability Talent yang disetujui memberi akses meski legacy role utama adalah Customer.
   if (!talentWorkspaceAvailable) {
     return (
-      <div className="py-20 bg-[#F6F1FF]">
+      <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
             <ShieldCheck className="w-7 h-7" />
@@ -1755,7 +1755,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Logged in user without talent profile
   if (!isLoadingProfile && !profile) {
     return (
-      <div className="py-20 bg-[#F6F1FF]">
+      <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-lg mx-auto px-4 text-center space-y-6 bg-white p-8 rounded-2xl border border-purple-200 shadow-sm">
           <div className="w-16 h-16 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
             <Sparkles className="w-8 h-8" />

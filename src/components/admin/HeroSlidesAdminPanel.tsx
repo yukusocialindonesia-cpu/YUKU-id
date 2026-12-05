@@ -242,7 +242,7 @@ export const HeroSlidesAdminPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-violet-200 bg-violet-50/60 p-4 space-y-3">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <div>
           <h3 className="font-extrabold text-slate-900">Tampilan Hero Homepage</h3>
           <p className="text-xs text-slate-600">Pilih satu tampilan utama. Saat Slide Hero dipilih, kotak hero homepage versi lama di HP otomatis dimatikan, sehingga tidak ada dua kotak bertumpuk.</p>

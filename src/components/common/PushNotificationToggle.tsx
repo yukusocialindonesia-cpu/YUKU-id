@@ -53,7 +53,7 @@ export const PushNotificationToggle: React.FC = () => {
   if (isAuthLoading || !isAuthenticated) return null;
 
   return (
-    <div className="mx-3 my-3 rounded-2xl border border-white/90 bg-[linear-gradient(135deg,rgba(250,245,255,0.96),rgba(255,255,255,0.92))] p-3.5 shadow-[0_12px_30px_-22px_rgba(76,29,149,0.4)] ring-1 ring-purple-100/80 backdrop-blur-xl">
+    <div className="mx-3 my-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_12px_30px_-22px_rgba(76,29,149,0.4)] ring-1 ring-slate-200/70 backdrop-blur-xl">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-bold text-slate-900">Notifikasi di HP</p>

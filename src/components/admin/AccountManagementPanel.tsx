@@ -232,12 +232,12 @@ export const AccountManagementPanel: React.FC = () => {
 
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-2.5">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-violet-700" />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6C1DC9]" />
           <div>
-            <h3 className="text-sm font-black text-violet-950">Manajemen Akun Member & Talent</h3>
-            <p className="mt-1 text-xs leading-relaxed text-violet-900">
+            <h3 className="text-sm font-black text-slate-900">Manajemen Akun Member & Talent</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
               Menu ini hanya tersedia untuk Super Admin. Menonaktifkan akun memblokir login baru dan perpanjangan sesi; sesi yang sedang aktif berakhir saat access token kedaluwarsa. Talent tidak lagi tampil di katalog. Riwayat transaksi tidak dihapus.
             </p>
           </div>

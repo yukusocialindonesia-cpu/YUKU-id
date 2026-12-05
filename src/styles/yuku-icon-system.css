@@ -54,6 +54,6 @@
 
 /* Keep website artwork unchanged; swap to the new integrated pictograms only in the native app. */
 .yuku-native-glyph { display: none; }
-.yuku-legacy-glyph { display: contents; }
+.yuku-legacy-glyph { display: inline; }
 .native-app .yuku-legacy-glyph { display: none; }
-.native-app .yuku-native-glyph { display: contents; }
+.native-app .yuku-native-glyph { display: inline; }

@@ -1154,7 +1154,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   // Not Authorized View
   if (!currentUser || !isAdminAuthorized) {
     return (
-      <div className="py-20 bg-[#F6F1FF]">
+      <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-6 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />

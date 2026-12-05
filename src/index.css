@@ -2357,15 +2357,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     min-height: 104px !important;
     gap: 10px !important;
     padding: 11px !important;
-    background: linear-gradient(145deg, #FFFFFF 0%, #FCFAFF 100%) !important;
+    background: #FFFFFF !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
     width: 38px !important;
     height: 38px !important;
     border-radius: 13px !important;
-    background: linear-gradient(145deg, #7024C9 0%, #8E55D0 100%) !important;
-    box-shadow: 0 4px 9px rgba(112,36,201,.18), inset 0 1px 0 rgba(255,255,255,.24) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { YukuCategoryIcon, type YukuCategoryIconName } from '../components/common/YukuCategoryIcon';
-import { YukuIcon, type YukuIconName } from '../components/common/YukuIcon';
+import { YukuCategoryIcon, type YukuCategoryIconName } from '../components/common/YukuIcon';
+import type { YukuIconName } from '../components/common/YukuIcon';
 
 const categoryIdIcons: Record<string, YukuIconName> = {
   'jalan-wisata': 'travel',
@@ -87,9 +87,9 @@ export const resolveActivityCategoryIcon = (
 /** One deterministic YUKU pictogram family shared by Home and Explore. */
 const toYukuCategoryIcon = (name: YukuIconName): YukuCategoryIconName => {
   switch (name) {
-    case 'education': return 'education';
+    case 'education': return 'learning';
     case 'shopping': return 'shopping';
-    case 'game': return 'game';
+    case 'game': return 'gaming';
     case 'travel': return 'travel';
     case 'art':
     case 'camera': return 'creative';
@@ -97,7 +97,7 @@ const toYukuCategoryIcon = (name: YukuIconName): YukuCategoryIconName => {
     case 'food': return 'food';
     case 'sports': return 'sports';
     case 'friends':
-    case 'messages': return 'friends';
+    case 'messages': return 'conversation';
     default: return 'creative';
   }
 };

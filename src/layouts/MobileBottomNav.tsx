@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
@@ -24,6 +24,13 @@ type NavEntry = {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const openMobileMenu = () => setIsMenuOpen(true);
+    window.addEventListener('yuku:open-mobile-menu', openMobileMenu);
+    return () => window.removeEventListener('yuku:open-mobile-menu', openMobileMenu);
+  }, []);
+
   const loggedIn = Boolean(user);
   const icon = 'block h-[22px] w-[22px] shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');

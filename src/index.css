@@ -2242,7 +2242,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     font-size: 11px !important;
   }
   .native-app .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
-    font-size: 9px !important;
+    font-size: 10.5px !important;
     line-height: 1.25 !important;
   }
   .native-app .yuku-home-categories {

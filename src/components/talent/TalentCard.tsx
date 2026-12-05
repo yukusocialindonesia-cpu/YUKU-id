@@ -125,17 +125,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           <div className="yuku-talent-card-compact-content absolute inset-x-3 bottom-3 text-white">
-            {!servicesAfterName && (
-                          {activityLabels.length > 0 && (
-                            <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                              <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
-                                {activityLabels[0]}
-                              </span>
-                              {activityLabels.length > 1 && (
-                                <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
-                              )}
-                            </div>
-                          )}
+            {!servicesAfterName && activityLabels.length > 0 && (
+              <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                  {activityLabels[0]}
+                </span>
+                {activityLabels.length > 1 && (
+                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
+                )}
+              </div>
             )}
             <div className="flex min-w-0 items-center justify-between gap-2">
               <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -148,17 +146,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 {compactCta ? <ArrowUpRight className="h-4 w-4" /> : <>Lihat Profil <ArrowRight className="h-3 w-3" /></>}
               </span>
             </div>
-            {servicesAfterName && (
-                          {activityLabels.length > 0 && (
-                            <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                              <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
-                                {activityLabels[0]}
-                              </span>
-                              {activityLabels.length > 1 && (
-                                <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
-                              )}
-                            </div>
-                          )}
+            {servicesAfterName && activityLabels.length > 0 && (
+              <div className="mt-1.5 flex max-w-full items-center gap-1 overflow-hidden">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/95 backdrop-blur">
+                  {activityLabels[0]}
+                </span>
+                {activityLabels.length > 1 && (
+                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[9px] font-semibold text-white">+{activityLabels.length - 1}</span>
+                )}
+              </div>
             )}
             {showHeadline && talent.headline && (
               <p className="mt-1.5 line-clamp-1 text-[12px] font-medium leading-tight text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">

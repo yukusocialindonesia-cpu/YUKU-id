@@ -69,27 +69,42 @@ async function keepServicesCompatibleWithTalentMode(
   if (categoryIds.length === 0) return [];
   const { data: categoryRows, error } = await supabase
     .from('activity_categories')
-    .select('id,is_online_available,is_offline_available,is_active')
+    .select('id,title,description,is_online_available,is_offline_available,is_active')
     .in('id', categoryIds);
   if (error) {
     throw new Error(`Gagal memeriksa mode kategori layanan: ${error.message} (${error.code || 'UNKNOWN'})`);
   }
   const categoryMode = new Map((categoryRows || []).map((category) => [
     category.id,
-    { online: Boolean(category.is_online_available), offline: Boolean(category.is_offline_available), active: category.is_active === true },
+    {
+      online: Boolean(category.is_online_available),
+      offline: Boolean(category.is_offline_available),
+      active: category.is_active === true,
+      title: category.title || category.id,
+      description: category.description || '',
+    },
   ]));
   const talentMode = new Map(talents.map((talent) => [talent.id, talent.service_mode || '']));
-  return services.filter((service) => {
-    if (service.approval_status !== 'approved' || service.is_active !== true) return false;
-    const category = categoryMode.get(service.activity_category_id);
-    if (!category?.active) return false;
-    const mode = talentMode.get(service.talent_id);
-    // A Talent offering both modes must still respect the category's own mode flags.
-    if (mode === 'Offline & Online') return category.online || category.offline;
-    if (mode === 'Online Only') return category.online;
-    if (mode === 'Offline Only') return category.offline;
-    return false;
-  });
+  return services
+    .filter((service) => {
+      if (service.approval_status !== 'approved' || service.is_active !== true) return false;
+      const category = categoryMode.get(service.activity_category_id);
+      if (!category?.active) return false;
+      const mode = talentMode.get(service.talent_id);
+      // A Talent offering both modes must still respect the category's own mode flags.
+      if (mode === 'Offline & Online') return category.online || category.offline;
+      if (mode === 'Online Only') return category.online;
+      if (mode === 'Offline Only') return category.offline;
+      return false;
+    })
+    .map((service) => {
+      const category = categoryMode.get(service.activity_category_id);
+      return {
+        ...service,
+        categoryTitle: category?.title || service.activity_category_id,
+        categoryDescription: category?.description || '',
+      };
+    });
 }
 
 let categoriesRequest: Promise<ActivityCategory[]> | null = null;
@@ -282,11 +297,15 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     const existing = servicesMap.get(service.talent_id) || [];
     existing.push(service.activity_category_id);
     servicesMap.set(service.talent_id, existing);
-    if (service.custom_title) {
-      const offers = offersMap.get(service.talent_id) || [];
-      offers.push({ id: service.id, categoryId: service.activity_category_id, title: service.custom_title, description: service.custom_description || '' });
-      offersMap.set(service.talent_id, offers);
-    }
+    const offers = offersMap.get(service.talent_id) || [];
+    offers.push({
+      id: service.id,
+      categoryId: service.activity_category_id,
+      // Older category-only submissions use the current category label as their offer title.
+      title: service.custom_title?.trim() || service.categoryTitle || service.activity_category_id,
+      description: service.custom_description?.trim() || service.categoryDescription || '',
+    });
+    offersMap.set(service.talent_id, offers);
   });
 
   return {
@@ -434,11 +453,15 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
     const existing = servicesMap.get(service.talent_id) || [];
     existing.push(service.activity_category_id);
     servicesMap.set(service.talent_id, existing);
-    if (service.custom_title) {
-      const offers = offersMap.get(service.talent_id) || [];
-      offers.push({ id: service.id, categoryId: service.activity_category_id, title: service.custom_title, description: service.custom_description || '' });
-      offersMap.set(service.talent_id, offers);
-    }
+    const offers = offersMap.get(service.talent_id) || [];
+    offers.push({
+      id: service.id,
+      categoryId: service.activity_category_id,
+      // Older category-only submissions use the current category label as their offer title.
+      title: service.custom_title?.trim() || service.categoryTitle || service.activity_category_id,
+      description: service.custom_description?.trim() || service.categoryDescription || '',
+    });
+    offersMap.set(service.talent_id, offers);
   });
 
   const talentById = new Map(talentsData.map((row) => [
@@ -485,11 +508,11 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
 
   const approvedServices = await keepServicesCompatibleWithTalentMode([data], servicesData || []);
   const categoryIds = approvedServices.map((s) => s.activity_category_id);
-  const offers = approvedServices.filter((s) => s.custom_title).map((s) => ({
-    id: s.id,
-    categoryId: s.activity_category_id,
-    title: s.custom_title || '',
-    description: s.custom_description || '',
+  const offers = approvedServices.map((service) => ({
+    id: service.id,
+    categoryId: service.activity_category_id,
+    title: service.custom_title?.trim() || service.categoryTitle || service.activity_category_id,
+    description: service.custom_description?.trim() || service.categoryDescription || '',
   }));
 
   return mapSupabaseTalent(data, categoryIds, offers);

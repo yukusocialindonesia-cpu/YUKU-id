@@ -1,21 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
+import { renderActivityCategoryIcon } from '../../utils/activityCategoryIcons';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
-const activityCategoryIconById: Record<string, string> = {
-  'belajar-produktivitas': '/activity-icons/belajar.svg',
-  'belanja-lifestyle': '/activity-icons/belanja.svg',
-  'game-online-mabar': '/activity-icons/game.svg',
-  'game-mabar': '/activity-icons/game.svg',
-  'jalan-wisata': '/activity-icons/wisata.svg',
-  'kreatif-konten': '/activity-icons/kreatif.svg',
-  'menghadiri-acara': '/activity-icons/acara.svg',
-  'hadir-acara': '/activity-icons/acara.svg',
-  'ngopi-makan': '/activity-icons/ngopi.svg',
-  'olahraga-hobi': '/activity-icons/olahraga.svg',
-  'teman-mengobrol': '/activity-icons/ngobrol.svg',
-};
-
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
 }
@@ -120,18 +107,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 className={`group flex min-h-[82px] w-full flex-col items-center justify-start gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
-                <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center bg-transparent">
-                  <img
-                    src={activityCategoryIconById[cat.id] || '/activity-icons/ngobrol.svg'}
-                    alt=""
-                    aria-hidden="true"
-                    width={52}
-                    height={52}
-                    loading="eager"
-                    decoding="async"
-                    draggable={false}
-                    className="h-[52px] w-[52px] shrink-0 object-contain"
-                  />
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F2EEF7] text-[#6819C8]">
+                  {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-5 w-5', cat.id)}
                 </span>
                 <span className={`line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}

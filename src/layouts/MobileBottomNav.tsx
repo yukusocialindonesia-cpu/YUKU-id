@@ -66,8 +66,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E8DDF1] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5'
-    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E8DDF1] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5';
+    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E7E7EB] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5'
+    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E7E7EB] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5';
 
   if (isAuthLoading) {
     return (
@@ -116,30 +116,30 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     {isMenuOpen && (
       <div className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
         <button type="button" aria-label="Tutup menu" onClick={() => setIsMenuOpen(false)} className="absolute inset-0 h-full w-full bg-[#1B1028]/40" />
-        <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E9DFFF] bg-[#FBF8FF] shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
-          <div className="flex items-center justify-between border-b border-[#E9DFFF] px-4 py-3">
+        <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E7E7EB] bg-white shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
+          <div className="flex items-center justify-between border-b border-[#E7E7EB] px-4 py-3">
             <div>
               <p className="text-base font-extrabold text-[#35105F]">Menu YUKU</p>
-              <p className="text-xs text-[#81758E]">{user?.user_metadata?.full_name || user?.email || 'Jelajahi layanan YUKU'}</p>
+              <p className="text-xs text-[#6B6872]">{user?.user_metadata?.full_name || user?.email || 'Jelajahi layanan YUKU'}</p>
             </div>
-            <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6C1DC9] hover:bg-[#EEE5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"><X className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6C1DC9] hover:bg-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"><X className="h-5 w-5" /></button>
           </div>
           <div className="overflow-y-auto overscroll-contain p-3">
             <div className="grid grid-cols-2 gap-2">
               {menuLinks.map((link) => (
-                <button key={link.path} type="button" onClick={() => go(link.path)} className="group flex min-h-12 items-center gap-2 rounded-xl border border-[#E9DFFF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4B286D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CDB2F5] hover:bg-[#F7F1FF] hover:shadow-[0_4px_12px_rgba(79,22,157,0.08)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">{link.icon}</span><span>{link.label}</span>
+                <button key={link.path} type="button" onClick={() => go(link.path)} className="group flex min-h-12 items-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4B286D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CDB2F5] hover:bg-[#F4F4F6] hover:shadow-[0_4px_12px_rgba(79,22,157,0.08)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F6] text-[#6C1DC9] ring-1 ring-[#E7E7EB] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">{link.icon}</span><span>{link.label}</span>
                 </button>
               ))}
             </div>
-            <div className="mt-3 border-t border-[#E9DFFF] pt-3">
+            <div className="mt-3 border-t border-[#E7E7EB] pt-3">
               {loggedIn ? (
                 <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none"><LogOut className="h-4 w-4" />Keluar dari Akun</button>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#DCCAF5] bg-white text-sm font-bold text-[#53169D] transition-all duration-200 hover:bg-[#F7F1FF] active:scale-[0.98] motion-reduce:transition-none">Masuk</button>
+                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#DCCAF5] bg-white text-sm font-bold text-[#53169D] transition-all duration-200 hover:bg-[#F4F4F6] active:scale-[0.98] motion-reduce:transition-none">Masuk</button>
                   <button type="button" onClick={() => go('/register')} className="min-h-12 rounded-xl bg-[#6C1DC9] text-sm font-bold text-white transition-all duration-200 hover:bg-[#5F17B7] hover:shadow-[0_4px_12px_rgba(95,23,183,0.2)] active:scale-[0.98] motion-reduce:transition-none">Daftar</button>
-                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#EEE5FF] text-sm font-semibold text-[#53169D] transition-all duration-200 hover:bg-[#E5D7FF] active:scale-[0.98] motion-reduce:transition-none">Gabung sebagai Talent</button>
+                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#F4F4F6] text-sm font-semibold text-[#53169D] transition-all duration-200 hover:bg-[#E5D7FF] active:scale-[0.98] motion-reduce:transition-none">Gabung sebagai Talent</button>
                 </div>
               )}
             </div>
@@ -166,8 +166,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-current={active ? 'page' : undefined}
                 className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   selected
-                    ? 'bg-[#F7F2FC] text-[#53169D]'
-                    : 'text-[#81758E] hover:bg-[#FAF7FE] hover:text-[#7024C9]'
+                    ? 'bg-[#F4F4F6] text-[#53169D]'
+                    : 'text-[#6B6872] hover:bg-[#FAF7FE] hover:text-[#7024C9]'
                 }`}
               >
                 <span className={`flex h-7 w-7 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>

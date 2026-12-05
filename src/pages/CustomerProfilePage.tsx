@@ -303,7 +303,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
     <div className="yuku-app-profile yuku-brand-canvas min-h-[65vh] px-3 py-4 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-xs font-bold text-purple-800">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-bold text-[#6C1DC9]">
             <UserRound className="w-3.5 h-3.5" />
             Akun Member
           </div>
@@ -311,10 +311,10 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-[28px] border border-violet-100 bg-white shadow-[0_16px_42px_-26px_rgba(76,29,149,0.28)] ring-1 ring-purple-100/80 overflow-hidden">
-          <div className="p-4 sm:p-7 border-b border-[#E5D9F5] bg-gradient-to-br from-white via-[#F6F1FF] to-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
+        <form onSubmit={handleSave} className="bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-[28px] border border-[#E7E7EB] bg-white shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)] ring-0 overflow-hidden">
+          <div className="p-4 sm:p-7 border-b border-[#E7E7EB] bg-white flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-4">
             <div className="relative shrink-0">
-              <div className="w-24 h-24 rounded-full bg-purple-100 border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
+              <div className="w-24 h-24 rounded-full bg-[#F4F4F6] border-[5px] border-white shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
                   <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" />
                 ) : (
@@ -349,21 +349,21 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
             <div>
               <label htmlFor="customer-display-name" className="block text-sm font-bold text-slate-700 mb-1.5">Nama Tampilan</label>
-              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Nama yang ingin ditampilkan" />
+              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E7E7EB] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Nama yang ingin ditampilkan" />
             </div>
 
             <div>
               <label htmlFor="customer-city" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <MapPin className="inline w-4 h-4 mr-1 text-slate-400" />Kota
               </label>
-              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Contoh: Bogor" />
+              <input id="customer-city" type="text" maxLength={100} value={city} onChange={(e) => setCity(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E7E7EB] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm" placeholder="Contoh: Bogor" />
             </div>
 
             <div>
               <label htmlFor="customer-gender" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <VenusAndMars className="inline w-4 h-4 mr-1 text-slate-400" />Jenis Kelamin
               </label>
-              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E5D9F5] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm">
+              <select id="customer-gender" value={gender} onChange={(e) => setGender(e.target.value as GenderType | '')} className="min-h-12 w-full min-w-0 rounded-xl border border-[#E7E7EB] bg-white px-4 py-3 text-base shadow-inner transition-all focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15 sm:text-sm">
                 <option value="">Belum dipilih</option>
                 {GENDER_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
@@ -373,24 +373,24 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <label htmlFor="customer-bio" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <FileText className="inline w-4 h-4 mr-1 text-slate-400" />Tentang Saya
               </label>
-              <textarea id="customer-bio" rows={4} maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-purple-100 bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 resize-y" placeholder="Ceritakan sedikit tentang diri Anda (opsional)." />
+              <textarea id="customer-bio" rows={4} maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full min-w-0 px-4 py-3 rounded-2xl border border-[#E7E7EB] bg-white/90 shadow-inner text-sm transition-all focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 resize-y" placeholder="Ceritakan sedikit tentang diri Anda (opsional)." />
               <p className="text-right text-xs text-slate-400 mt-1">{bio.length}/500</p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 sm:gap-4">
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-purple-50/70 border border-purple-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
+              <div className="p-4 rounded-2xl bg-[#F8F8F9] border border-[#E7E7EB]/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Mail className="inline w-3.5 h-3.5 mr-1" />Email Akun</p>
                 <p className="text-sm text-slate-700 break-all">{user.email || 'Tidak tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Hubungi bantuan YUKU untuk mengubah email.</p>
               </div>
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-white to-purple-50/70 border border-purple-100/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
+              <div className="p-4 rounded-2xl bg-[#F8F8F9] border border-[#E7E7EB]/80 shadow-[0_8px_22px_-18px_rgba(76,29,149,0.3)] min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Phone className="inline w-3.5 h-3.5 mr-1" />Nomor WhatsApp</p>
                 <p className="text-sm text-slate-700 break-words">{phoneNumber || 'Belum tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Informasi kontak tidak diubah dari halaman ini.</p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E5D9F5] bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEE5FF]/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="rounded-2xl border border-[#E7E7EB] bg-[#F8F8F9] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="h-10 w-10 shrink-0 rounded-xl bg-white text-[#6C1DC9] ring-1 ring-purple-100 flex items-center justify-center shadow-sm">
                   <KeyRound className="h-4 w-4" />

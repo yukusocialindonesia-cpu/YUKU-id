@@ -490,7 +490,7 @@ html, body {
 .native-app .yuku-app-header {
   padding-top: env(safe-area-inset-top);
   background: #FFFFFF !important;
-  border-bottom: 1px solid #EDE5F7 !important;
+  border-bottom: 1px solid #E7E7EB !important;
   box-shadow: 0 1px 5px rgba(40, 19, 61, .04) !important;
   backdrop-filter: none !important;
 }
@@ -573,7 +573,7 @@ html, body {
   padding: 8px 0 calc(92px + env(safe-area-inset-bottom)) !important;
 }
 .native-app .yuku-app-community section {
-  border-color: #EDE5F7 !important;
+  border-color: #E7E7EB !important;
   border-radius: 16px !important;
   background: #FFFFFF !important;
   box-shadow: 0 2px 9px rgba(40, 19, 61, .045) !important;
@@ -590,7 +590,7 @@ html, body {
 }
 .native-app .yuku-app-profile form {
   border-radius: 18px !important;
-  border-color: #EDE5F7 !important;
+  border-color: #E7E7EB !important;
   box-shadow: 0 3px 12px rgba(40, 19, 61, .05) !important;
   backdrop-filter: none !important;
 }
@@ -1559,7 +1559,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     background-color: #FFFFFF !important;
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #292333 !important;
     box-shadow: none !important;
   }
@@ -1577,7 +1577,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
     background: #FFFFFF !important;
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #7024C9 !important;
     box-shadow: none !important;
   }
@@ -1589,7 +1589,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
     background: #FFFFFF !important;
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #4B4650 !important;
     box-shadow: none !important;
   }
@@ -1616,7 +1616,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-app-explore select[aria-label="Urutkan talent"] {
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #7024C9 !important;
     box-shadow: none !important;
   }
@@ -2062,50 +2062,16 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* Beranda icon palette — bright, logo-inspired accents on soft tinted tiles.
-   Native mobile only; preserves icon glyphs, actions, and desktop styling. */
+/* One YUKU icon tile language across activity and professional-service cards. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-service-mode-icon,
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
     background: #F0E8FC !important;
-    color: #7024C9 !important;
+    color: #6819C8 !important;
     border: 1px solid #E4D5F5 !important;
-    box-shadow: 0 2px 7px rgba(112,36,201,.07) !important;
+    box-shadow: 0 3px 8px rgba(104,25,200,.09) !important;
   }
-
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 1) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 1) button > span:first-child {
-    background: #EAF1FF !important; color: #3974D6 !important; border-color: #DCE7FC !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 2) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 2) button > span:first-child {
-    background: #F1EAFE !important; color: #7543C6 !important; border-color: #E6DDF8 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 3) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 3) button > span:first-child {
-    background: #FCEAF2 !important; color: #C04B83 !important; border-color: #F6DDE9 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 4) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 4) button > span:first-child {
-    background: #FFF1E5 !important; color: #C9782C !important; border-color: #F7E4D2 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 5) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 5) button > span:first-child {
-    background: #E7F6F3 !important; color: #238B80 !important; border-color: #D8EEE9 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 6) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 6) button > span:first-child {
-    background: #FCEDE8 !important; color: #C75D43 !important; border-color: #F5DED6 !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-service-mode-card:first-child .yuku-home-service-mode-icon {
-    background: #EEE8FF !important; color: #7040C8 !important; border-color: #E1D7FA !important;
-  }
-  .native-app .yuku-app-home .yuku-home-service-mode-card:last-child .yuku-home-service-mode-icon {
-    background: #E8F2FF !important; color: #3974D6 !important; border-color: #DCE8FA !important;
-  }
-
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
@@ -2129,46 +2095,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
       inset 0 1px 0 rgba(255,255,255,.92),
       inset 0 -2px 3px rgba(65,35,99,.06) !important;
     transform: translateY(-1px);
-  }
-
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 1) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 1) button > span:first-child {
-    background: linear-gradient(145deg, #F4F7FF 0%, #DFE9FF 100%) !important;
-    color: #3974D6 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 2) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 2) button > span:first-child {
-    background: linear-gradient(145deg, #F7F2FF 0%, #E9DDFB 100%) !important;
-    color: #7543C6 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 3) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 3) button > span:first-child {
-    background: linear-gradient(145deg, #FFF4F8 0%, #F8DDE9 100%) !important;
-    color: #C04B83 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 4) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 4) button > span:first-child {
-    background: linear-gradient(145deg, #FFF8F0 0%, #FCE6D2 100%) !important;
-    color: #C9782C !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 5) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 5) button > span:first-child {
-    background: linear-gradient(145deg, #F1FBF9 0%, #D9F0EA 100%) !important;
-    color: #238B80 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:nth-child(6n + 6) > span:first-child,
-  .native-app .yuku-app-home .yuku-home-professional-services article:nth-child(6n + 6) button > span:first-child {
-    background: linear-gradient(145deg, #FFF5F1 0%, #F7E0D8 100%) !important;
-    color: #C75D43 !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-service-mode-card:first-child .yuku-home-service-mode-icon {
-    background: linear-gradient(145deg, #F5F1FF 0%, #E6DDFB 100%) !important;
-    color: #7040C8 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-service-mode-card:last-child .yuku-home-service-mode-icon {
-    background: linear-gradient(145deg, #F2F7FF 0%, #DCE9FF 100%) !important;
-    color: #3974D6 !important;
   }
 
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,

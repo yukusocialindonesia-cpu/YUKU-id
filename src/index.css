@@ -494,24 +494,10 @@ html, body {
 .native-app .yuku-app-header > div {
   height: 56px !important;
 }
-.native-app .yuku-app-bottom-nav {
-  /* Keep the panel flush to the screen while lifting tab icons and labels
-     above Android's bottom system-navigation area, even when WebView reports zero inset. */
-  padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E9DFFF !important;
-  border-radius: 18px !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-}
 .native-app .yuku-app-bottom-nav button {
   min-height: 48px;
   border-radius: 13px !important;
   touch-action: manipulation;
-}
-.native-app .yuku-app-bottom-nav button[aria-current="page"] {
-  color: #661EC8 !important;
-  background: #F1E9FC !important;
 }
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,
@@ -1037,29 +1023,6 @@ html {
   opacity: 1 !important;
 }
 
-/* The filter card stays at 100% of the sticky layer's padded content width,
-   matching the 12px side gutters used by the Talent grid. */
-
-
-
-/* =========================================================
-   NATIVE APP — final responsive authority
-   Keep the native shell compact and avoid stacked safe-area
-   / bottom-navigation clearance from older overrides.
-   ========================================================= */
-.native-app .yuku-app-bottom-nav {
-  inset-inline: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
-  border-radius: 18px 18px 0 0 !important;
-  border-left: 0 !important;
-  border-right: 0 !important;
-  border-bottom: 0 !important;
-  padding-top: 8px !important;
-  padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 24px) + 8px) !important;
-  background: #FFFFFF !important;
-  box-shadow: none !important;
-}
 
 
 @media (max-width: 380px) {
@@ -2838,14 +2801,6 @@ body:has(.yuku-home-feed) #root {
   background: #FFFFFF !important;
   border-bottom-color: #E9E9ED !important;
 }
-.native-app .yuku-app-bottom-nav {
-  background: #FFFFFF !important;
-  border-color: #E9E9ED !important;
-}
-.native-app .yuku-app-bottom-nav button[aria-current="page"] {
-  color: #6819C8 !important;
-  background: #F2EEF7 !important;
-}
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,
 .native-app .yuku-app-community,
@@ -2968,9 +2923,6 @@ body:has(.yuku-home-feed) #root {
   transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
-.native-app .yuku-app-bottom-nav button[aria-current="page"] {
-  box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07);
-}
 
 .native-app :where(button, a, [role="button"]):focus-visible {
   outline: 2px solid #842FE0;
@@ -2987,15 +2939,24 @@ body:has(.yuku-home-feed) #root {
 }
 
 
-/* Native app: consistent floating five-item navigation dock. */
+/* Native app: one source of truth for the floating five-item navigation dock. */
 .native-app .yuku-app-bottom-nav {
   inset-inline: 12px !important;
   width: auto !important;
   max-width: 560px !important;
   margin-inline: auto !important;
+  padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
   background: #FFFFFF !important;
   background-image: none !important;
   box-shadow: 0 8px 24px rgba(27, 20, 37, .09) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.native-app .yuku-app-bottom-nav button[aria-current="page"] {
+  color: #6819C8 !important;
+  background: #F2EEF7 !important;
+  box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07);
 }

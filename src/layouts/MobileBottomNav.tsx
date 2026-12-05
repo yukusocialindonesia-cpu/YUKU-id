@@ -65,8 +65,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] z-50 mx-auto w-auto max-w-xl rounded-[24px] border border-[#E8DDF1] bg-gradient-to-b from-white via-white to-[#FBF8FF] shadow-[0_10px_32px_rgba(65,31,97,0.18),inset_0_1px_0_rgba(255,255,255,0.98)] px-2 pt-2 pb-2'
-    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] z-50 mx-auto w-auto max-w-xl rounded-[24px] border border-[#E8DDF1] bg-gradient-to-b from-white via-white to-[#FBF8FF] shadow-[0_10px_32px_rgba(65,31,97,0.18),inset_0_1px_0_rgba(255,255,255,0.98)] px-2 pt-1.5 pb-1.5';
+    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E8DDF1] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5'
+    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E8DDF1] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5';
 
   if (isAuthLoading) {
     return (
@@ -154,15 +154,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             (currentPath === item.route ||
               (item.route !== '/' && currentPath.startsWith(item.route)));
           const selected = active || (item.label === 'Menu' && isMenuOpen);
-          const iconTone = item.label === 'Beranda'
-            ? 'bg-gradient-to-br from-[#F1E8FF] to-[#E4D4FF] text-[#7024C9] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(112,36,201,0.14)]'
-            : item.label === 'Jelajah'
-              ? 'bg-gradient-to-br from-[#EAF3FF] to-[#D7E8FF] text-[#3974D6] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(57,116,214,0.14)]'
-              : item.label === 'Komunitas'
-                ? 'bg-gradient-to-br from-[#E5F7F3] to-[#CDEFE8] text-[#238B80] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(35,139,128,0.14)]'
-                : item.label === 'Profil'
-                  ? 'bg-gradient-to-br from-[#FCEAF2] to-[#F8D6E6] text-[#C04B83] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_9px_rgba(192,75,131,0.14)]'
-                  : 'bg-gradient-to-br from-[#8B4DE2] to-[#5F17B7] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_13px_rgba(95,23,183,0.28)]';
+          const iconTone = item.label === 'Menu'
+            ? 'bg-[#7024C9] text-white shadow-[0_5px_12px_rgba(112,36,201,0.22)]'
+            : 'bg-[#F2EBFB] text-[#7024C9] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_6px_rgba(112,36,201,0.09)]';
 
           return (
             <li key={item.label} className="min-w-0">
@@ -171,24 +165,24 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[50px] w-full flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-all duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
+                className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-1 ${
                   selected
-                    ? 'bg-[#EEE5FF] text-[#4F169D]'
-                    : 'text-[#81758E] hover:bg-[#F6F1FF] hover:text-[#8B5CF6]'
+                    ? 'bg-[#F7F2FC] text-[#53169D]'
+                    : 'text-[#81758E] hover:bg-[#FAF7FE] hover:text-[#7024C9]'
                 }`}
               >
-                <span className={`relative flex h-9 w-9 items-center justify-center rounded-[13px] transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
+                <span className={`relative flex h-8 w-8 items-center justify-center rounded-[11px] transition-all duration-200 ease-out motion-reduce:transition-none group-active:scale-90 ${
                   iconTone
                 } ${
                   selected
-                    ? 'z-10 -translate-y-1 scale-[1.08] ring-2 ring-white shadow-[0_8px_16px_rgba(65,31,97,0.18)]'
-                    : 'scale-100 group-hover:-translate-y-0.5 group-hover:scale-105'
+                    ? 'z-10 -translate-y-0.5 scale-[1.04] ring-2 ring-white shadow-[0_4px_10px_rgba(65,31,97,0.12)]'
+                    : 'scale-100 group-hover:-translate-y-0.5'
                 }`}>
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none transition-all duration-200 motion-reduce:transition-none ${selected ? "font-extrabold tracking-[0.01em] text-[#53169D]" : ""}`}>{item.label}</span>
                 <span aria-hidden="true" className={`h-[3px] rounded-full transition-all duration-200 motion-reduce:transition-none ${
-                  selected ? 'mt-0.5 w-4 bg-[#7024C9]' : 'mt-0.5 w-0 bg-transparent'
+                  selected ? 'mt-0.5 w-3 bg-[#7024C9]' : 'mt-0.5 w-0 bg-transparent'
                 }`} />
               </button>
             </li>

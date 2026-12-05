@@ -370,8 +370,7 @@ html, body, #root {
 /* Beranda activity icons — preserve the white tile and unique pictograms;
    match only the restrained glossy/raised finish used by Jasa Profesional. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    background: #FFFFFF !important;
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {;
     color: #6819C8 !important;
     border: 1px solid rgba(255,255,255,.82) !important;
     box-shadow:

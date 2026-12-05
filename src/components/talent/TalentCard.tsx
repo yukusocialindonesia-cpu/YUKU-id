@@ -159,11 +159,22 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               )}
             </div>
             {showPrice && (
-              <div className="mt-1.5 inline-flex min-w-0 max-w-full items-center gap-1 rounded-lg border border-white/80 bg-white/95 px-2 py-1 text-[12px] font-extrabold leading-tight text-[#53169D] shadow-sm">
+              <div className="mt-1.5 inline-flex min-w-0 max-w-full items-center gap-1 rounded-lg border border-white/85 bg-white px-2.5 py-1.5 text-[12px] font-extrabold leading-tight text-[#53169D] shadow-[0_3px_10px_rgba(24,8,42,0.16)]">
                 <span className="min-w-0 truncate">{displayedRate ? formatRupiah(displayedRate) : 'Hubungi Talent'}</span>
                 {displayedRate ? <span className="shrink-0 whitespace-nowrap font-semibold text-[#765C91]">/ jam</span> : null}
               </div>
             )}
+            <div className="mt-2 flex min-h-9 items-center justify-between gap-2">
+              {availableToday ? (
+                <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-white/90">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(52,211,153,0.18)]" />
+                  Siap menerima
+                </span>
+              ) : <span className="min-w-0" />}
+              <span aria-hidden="true" className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-white/90 bg-white px-3 text-[11px] font-extrabold text-[#53169D] shadow-[0_4px_12px_rgba(20,5,35,0.18)] transition-transform group-active:scale-[0.97]">
+                Lihat Profil <ArrowRight className="h-3 w-3" />
+              </span>
+            </div>
           </div>
         </div>
       </article>

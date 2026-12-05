@@ -2877,3 +2877,46 @@ body:has(.yuku-home-feed) #root {
     line-height: 1.2 !important; text-align: center !important;
   }
 }
+
+/* YUKU activity categories — solid purple icons with a restrained raised finish.
+   No white tile, circle, or heavy drop shadow: the depth comes from the icon bevel. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg.yuku-category-icon {
+    width: 35px !important;
+    height: 35px !important;
+    fill: currentColor !important;
+    stroke: rgba(255,255,255,.16);
+    stroke-width: .28px;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 1px 0 rgba(75,24,135,.22));
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
+    color: #292333 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
+}
+@media (min-width: 768px) {
+  .yuku-home-categories button.group > span:first-child {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .yuku-home-categories button.group > span:first-child svg.yuku-category-icon {
+    filter: drop-shadow(0 1px 0 rgba(75,24,135,.22));
+    stroke: rgba(255,255,255,.16);
+    stroke-width: .28px;
+    paint-order: stroke fill;
+  }
+}

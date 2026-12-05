@@ -2704,7 +2704,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     line-height: 1.15 !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
-    font-size: 9px !important;
+    font-size: 10.5px !important;
     line-height: 1.25 !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group {

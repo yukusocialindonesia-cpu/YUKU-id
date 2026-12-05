@@ -107,7 +107,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
+    <div className="yuku-auth-page yuku-login-page relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-white">
       <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">

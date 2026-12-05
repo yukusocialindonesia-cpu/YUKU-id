@@ -21,12 +21,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const professionalWorkspaceAvailable = Boolean(accessSnapshot?.capabilities.professionalProvider);
 
   useEffect(() => {
-    const openMenu = () => setIsMobileMenuOpen(true);
-    window.addEventListener('yuku:open-menu', openMenu);
-    return () => window.removeEventListener('yuku:open-menu', openMenu);
-  }, []);
-
-  useEffect(() => {
     if (!isMobileMenuOpen) return;
 
     const handleEscape = (event: KeyboardEvent) => {

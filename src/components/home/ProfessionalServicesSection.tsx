@@ -18,7 +18,7 @@ interface ServiceCategory {
   professional_service_subcategories: ServiceSubcategory[];
 }
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   MapPinned, HeartHandshake, UserRound, CarFront, House, BriefcaseBusiness,
   Palette, CalendarDays, Sparkles, PawPrint, Wrench, GraduationCap,
 };

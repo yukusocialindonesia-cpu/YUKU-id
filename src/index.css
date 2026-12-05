@@ -2511,35 +2511,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* Beranda top canvas: carry the same ivory/purple wave behind Android's
-   transparent status bar, without shifting the logo or page content. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home) {
-    background-color: #F7F7F8 !important;
-  }
-
-  .native-app .yuku-app-shell:has(.yuku-app-home)::before {
-    top: calc(-1 * max(env(safe-area-inset-top, 24px), 24px));
-    height: calc(250px + max(env(safe-area-inset-top, 24px), 24px));
-    background:
-      radial-gradient(ellipse 62% 54% at 12% 0%, rgba(112,36,201,.16), transparent 74%),
-      radial-gradient(ellipse 54% 48% at 88% 4%, rgba(192,75,131,.08), transparent 76%),
-      linear-gradient(180deg, #F0E8F8 0%, rgba(250,249,246,.94) 64%, rgba(250,249,246,0) 100%);
-  }
-
-  .native-app .yuku-app-home.yuku-home-feed {
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-
-  .native-app .yuku-native-home-brand {
-    position: relative;
-    z-index: 1;
-    background: transparent !important;
-  }
-}
-
-
 /* Final Beranda header-to-banner join: one compact, aligned mobile rhythm. */
 @media (max-width: 767px) {
   .native-app .yuku-native-home-brand {
@@ -2807,45 +2778,43 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* YUKU Beranda — unified purple-wave canvas inspired by the approved visual direction.
-   Keep the center content surfaces light; the purple is a framing atmosphere, not a full-page wash. */
+/* YUKU Beranda — single neutral mobile canvas.
+   Keep the existing hero artwork; remove stacked decorative waves and lavender page washes. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home) {
-    background: #F7F7F8 !important;
+    position: relative;
     isolation: isolate;
+    background: #F7F7F8 !important;
   }
 
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
-    top: calc(-1 * max(env(safe-area-inset-top, 24px), 24px)) !important;
-    height: calc(300px + max(env(safe-area-inset-top, 24px), 24px)) !important;
-    background:
-      radial-gradient(ellipse at 16% 0%, rgba(255,255,255,.17), transparent 38%),
-      radial-gradient(ellipse at 88% 18%, rgba(235,170,255,.24), transparent 35%),
-      linear-gradient(125deg, #4B0DA8 0%, #7017D2 48%, #8C28E8 100%) !important;
-    clip-path: ellipse(112% 100% at 50% 0%);
-    opacity: 1 !important;
+    content: none !important;
+    display: none !important;
   }
 
   .native-app .yuku-app-home.yuku-home-feed {
-    position: relative;
-    background-color: transparent !important;
-    background-image:
-      radial-gradient(ellipse 110% 250px at 50% 0%, rgba(112,36,201,.08), transparent 74%),
-      radial-gradient(ellipse 95% 180px at 50% 100%, rgba(112,36,201,.11), transparent 75%),
-      linear-gradient(180deg, rgba(250,249,246,0) 0, #F7F7F8 245px, #FFFFFF 58%, #F7F1FF 100%) !important;
+    background: #F7F7F8 !important;
+    background-image: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero {
-    border-color: rgba(255,255,255,.92) !important;
-    box-shadow: 0 10px 26px rgba(75,13,168,.12) !important;
+    isolation: auto;
+    padding: 0;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero::before {
+    content: none !important;
+    display: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-service-mode-card,
   .native-app .yuku-app-home .yuku-home-categories button.group,
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
   .native-app .yuku-app-home .yuku-home-professional-services article {
-    background-color: rgba(255,255,255,.96) !important;
-    border-color: rgba(112,36,201,.10) !important;
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
   }
 }
 

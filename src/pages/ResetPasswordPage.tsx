@@ -142,7 +142,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
 
   if (isCheckingSession) {
     return (
-      <div className="relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_rgba(237,233,254,0.85),_transparent_48%),linear-gradient(180deg,#F6F1FF_0%,#EEE5FF_100%)]">
+      <div className="relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
         <div className="text-xs font-semibold text-slate-500">Memverifikasi tautan reset kata sandi...</div>
       </div>
     );
@@ -150,10 +150,10 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
 
   return (
     <div className="relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[#F7F7F8]">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_24px_64px_-30px_rgba(76,29,149,0.32)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#F6F1FF] to-[#EEE5FF] border border-purple-100/90 text-[11px] font-bold text-purple-800 shadow-sm">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[11px] font-bold text-purple-800 shadow-sm">
             <KeyRound className="w-3.5 h-3.5" />
             <span>Pemulihan Akun</span>
           </div>
@@ -226,7 +226,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowNewPassword((prev) => !prev)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-slate-400 hover:bg-purple-50 hover:text-purple-700 transition-colors cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-slate-400 hover:bg-[#F4F4F6] hover:text-purple-700 transition-colors cursor-pointer"
                       aria-label={showNewPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
                     >
                       {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -252,7 +252,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword((prev) => !prev)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-slate-400 hover:bg-purple-50 hover:text-purple-700 transition-colors cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl text-slate-400 hover:bg-[#F4F4F6] hover:text-purple-700 transition-colors cursor-pointer"
                       aria-label={showConfirmPassword ? 'Sembunyikan konfirmasi kata sandi' : 'Lihat konfirmasi kata sandi'}
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

@@ -5,6 +5,11 @@ const categoryIdIcons: Record<string, YukuIconName> = {
   'jalan-wisata': 'travel',
   'belanja-lifestyle': 'payment',
   'aktivitas-sosial': 'sports',
+  'belajar-produktivitas': 'education',
+  'kreatif-konten': 'art',
+  'olahraga-hobi': 'sports',
+  'teman-mengobrol': 'friends',
+  'menghadiri-acara': 'event',
   'game-online-mabar': 'game',
   'ngobrol-online': 'friends',
   'ngopi-makan': 'food',
@@ -86,6 +91,6 @@ export const renderActivityCategoryIcon = (
   <YukuIcon
     name={resolveActivityCategoryIcon(iconName, title, categoryId)}
     className={className}
-    variant="plain"
+    variant="tile"
   />
 );

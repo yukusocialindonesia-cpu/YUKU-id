@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/dashboard-talent'
                         ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
-                        : 'bg-[#F6F1FF] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                        : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
                     }`}
                     title="Buka Dashboard Talent"
                   >
@@ -209,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
                     currentPath === '/merchant-center'
                       ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
-                      : 'bg-[#F6F1FF] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                      : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
                   }`}
                   title="Kelola atau daftarkan bisnis Merchant Partner"
                 >
@@ -223,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/daftar-jasa-profesional'
                         ? 'bg-[#6C1DC9] text-white border-[#6C1DC9] shadow-xs'
-                        : 'bg-[#F6F1FF] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                        : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
                     }`}
                     title="Lihat status dan riwayat pengajuan jasa profesional"
                   >
@@ -266,7 +266,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => setIsAccountMenuOpen((prev) => !prev)}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-purple-50 hover:bg-purple-100/80 border border-purple-200 rounded-lg transition-colors cursor-pointer"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-[#F4F4F6] hover:bg-purple-100/80 border border-[#E7E7EB] rounded-lg transition-colors cursor-pointer"
                     aria-expanded={isAccountMenuOpen}
                     aria-haspopup="menu"
                   >
@@ -300,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             role="menuitem"
                             onClick={() => handleLinkClick('/profil-saya')}
                             className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-                              currentPath === '/profil-saya' ? 'bg-purple-50 text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'
+                              currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
                             <User className="w-3.5 h-3.5 text-[#6C1DC9]" />
@@ -313,7 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/ganti-sandi')}
                           className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                             currentPath === '/ganti-sandi'
-                              ? 'bg-purple-50 text-[#53169D] font-bold'
+                              ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
                               : 'text-slate-700 hover:bg-slate-50'
                           }`}
                         >
@@ -360,7 +360,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-lg border-0 bg-transparent text-[#6C1DC9] shadow-none hover:bg-[#F6F1FF] hover:text-[#53169D] transition-all"
+              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-lg border-0 bg-transparent text-[#6C1DC9] shadow-none hover:bg-[#F4F4F6] hover:text-[#53169D] transition-all"
               aria-label={isMobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="yuku-mobile-navigation"
@@ -429,7 +429,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/dashboard-talent'
                         ? 'bg-[#7024C9] text-white shadow-sm'
-                        : 'bg-purple-50 text-[#53169D] hover:bg-purple-100'
+                        : 'bg-[#F4F4F6] text-[#53169D] hover:bg-purple-100'
                     }`}
                   >
                     <Sparkles className="w-4 h-4 text-amber-500" />
@@ -520,7 +520,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}
                 className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                   currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                    ? 'bg-purple-50 text-[#53169D] font-bold'
+                    ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
                     : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >

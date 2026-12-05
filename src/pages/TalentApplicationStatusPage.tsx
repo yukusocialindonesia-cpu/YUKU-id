@@ -34,7 +34,7 @@ export const TalentApplicationStatusPage: React.FC<TalentApplicationStatusPagePr
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#6C1DC9]">Pendaftaran Talent</p>
         <h1 className="mt-2 text-2xl font-bold text-slate-900">Pengajuan sedang ditinjau</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">Data dan dokumen Anda sudah masuk ke YUKU. Tim Admin sedang memeriksa pengajuan. Profil Talent belum ditampilkan di katalog sampai disetujui.</p>
-        <div className="mt-6 rounded-2xl bg-purple-50 p-4 text-left"><p className="text-sm font-semibold text-purple-950">Status saat ini</p><p className="mt-1 text-sm text-purple-800">Menunggu pemeriksaan Admin</p></div>
+        <div className="mt-6 rounded-2xl bg-[#F4F4F6] p-4 text-left"><p className="text-sm font-semibold text-[#24212A]">Status saat ini</p><p className="mt-1 text-sm text-[#6C1DC9]">Menunggu pemeriksaan Admin</p></div>
         <p className="mt-5 text-xs text-slate-500">Gunakan akun ini untuk masuk kembali dan memeriksa status pengajuan.</p>
         <div className="mt-6 flex flex-col gap-2">
           <button onClick={() => onNavigate('/')} className="rounded-xl bg-[#6C1DC9] px-5 py-3 text-sm font-bold text-white">Kembali ke Beranda</button>

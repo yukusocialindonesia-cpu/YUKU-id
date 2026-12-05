@@ -124,11 +124,11 @@ export const AdminInviteSetupPage: React.FC<AdminInviteSetupPageProps> = ({ onNa
   };
 
   return (
-    <div className="relative isolate min-h-[65vh] overflow-hidden py-12 px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_rgba(237,233,254,0.85),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F7F5FB_100%)]">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/90 bg-white/80 p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.34)] ring-1 ring-violet-100/80 backdrop-blur-2xl sm:p-8 space-y-6">
+    <div className="relative isolate min-h-[65vh] overflow-hidden py-12 px-4 flex items-center justify-center bg-[#F7F7F8]">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:p-8 space-y-6">
         <div className="text-center space-y-3">
           <BrandLogo size="md" showTagline={false} />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-100 text-[11px] font-bold text-purple-800">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[11px] font-bold text-purple-800">
             Aktivasi Admin YUKU
           </div>
           <h1 className="text-2xl font-black text-[#1E0938] tracking-tight">Buat Kata Sandi</h1>

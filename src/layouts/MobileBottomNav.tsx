@@ -18,7 +18,7 @@ type NavEntry = {
 };
 
 /**
- * Navigasi bawah yang menempel penuh pada tepi layar HP.
+ * Navigasi bawah floating dengan jarak aman dari tepi layar HP.
  * Tujuan menu mengikuti capability snapshot, dengan fallback ke role lama.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {

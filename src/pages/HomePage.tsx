@@ -254,9 +254,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         <BrandLogo size="md" showTagline={false} className="[&>img]:h-[68px]" onClick={() => onNavigate('/')} />
         <div className="flex shrink-0 items-center gap-2">
           {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
-          <button type="button" aria-label="Buka menu YUKU" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))} className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] shadow-sm transition-colors hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">
-            <MenuIcon className="h-5 w-5" aria-hidden="true" />
-          </button>
         </div>
       </div>
       <div className="yuku-web-home-brand hidden items-center justify-between gap-3 px-4">

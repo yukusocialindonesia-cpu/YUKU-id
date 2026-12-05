@@ -2829,3 +2829,30 @@ body:has(.yuku-home-feed) #root {
     font-size: 9px !important;
   }
 }
+
+
+/* =========================================================
+   ANDROID/NATIVE BERANDA — logo permanen tanpa header.
+   Tidak ada bar header: hanya logo (dan lonceng notifikasi) yang menempel
+   di atas layar saat scroll, memakai warna kanvas yang sama dengan halaman.
+   Pola sama dengan filter Jelajah: main tanpa padding atas, baris logo
+   sendiri yang menanggung jarak status bar. Hanya berlaku di .native-app.
+   Menu tersedia di tab "Menu" pada bar bawah.
+   ========================================================= */
+.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+  padding-top: 0 !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  box-sizing: border-box !important;
+  min-height: calc(var(--yuku-native-safe-top) + 60px) !important;
+  padding: calc(var(--yuku-native-safe-top) + 4px) 16px 4px !important;
+  background: #F7F7F8 !important;
+  background-color: #F7F7F8 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

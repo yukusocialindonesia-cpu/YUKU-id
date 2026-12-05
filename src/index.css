@@ -284,15 +284,7 @@ body:has(.yuku-home-feed) #root {
 
 
 /* YUKU typography system — shared minimums and semantic scale */
-:root {
-  --yuku-font-page-title: 24px;
-  --yuku-font-section-title: 18px;
-  --yuku-font-card-title: 16px;
-  --yuku-font-body: 14px;
-  --yuku-font-control: 14px;
-  --yuku-font-label: 12px;
-  --yuku-font-meta: 12px;
-}
+
 
 /* Prevent legacy 9–11px utilities from making essential mobile UI unreadable.
    Keep the existing hierarchy; only raise undersized text to the 12px floor. */
@@ -362,18 +354,7 @@ p[class*="text-[11.5px]"] {
    Keep brand identity and component treatment consistent
    without changing page content, routes, or business logic.
    ========================================================= */
-:root {
-  --yuku-brand-primary: #661EC8;
-  --yuku-brand-secondary: #8B5CF6;
-  --yuku-brand-deep: #3B1768;
-  --yuku-canvas: #F7F7F8;
-  --yuku-panel: #FFFFFF;
-  --yuku-line: #E7E7EB;
-  --yuku-card-radius: 18px;
-  --yuku-control-radius: 12px;
-  --yuku-card-shadow: 0 5px 18px rgba(61, 17, 116, .07);
-  --yuku-panel-shadow: 0 10px 28px rgba(61, 17, 116, .08);
-}
+
 
 /* One consistent app canvas across public, account, dashboard and admin routes. */
 html, body, #root { min-height: 100%; }
@@ -467,29 +448,7 @@ main { min-width: 0; }
    ========================================================= */
 
 
-:root {
-  --yuku-primary: #661EC8;
-  --yuku-primary-royal: #661EC8;
-  --yuku-primary-dark: #4F169D;
-  --yuku-background: #FBF8FF;
-  --yuku-surface: #FFFFFF;
-  --yuku-white: #FFFFFF;
-  --yuku-text: #24212A;
-  --yuku-muted: #6B6872;
-  --yuku-primary-soft: rgba(102, 30, 200, .08);
-  --yuku-primary-border: rgba(102, 30, 200, .15);
 
-  --yuku-brand-primary: #661EC8;
-  --yuku-brand-secondary: #661EC8;
-  --yuku-brand-deep: #4F169D;
-  --yuku-brand-magenta: #661EC8;
-  --yuku-brand-orange: #661EC8;
-  --yuku-canvas: #FBF8FF;
-  --yuku-panel: #FFFFFF;
-  --yuku-line: rgba(102, 30, 200, .14);
-  --yuku-card-shadow: 0 5px 18px rgba(79, 22, 157, .07);
-  --yuku-panel-shadow: 0 10px 28px rgba(79, 22, 157, .08);
-}
 
 html, body {
   background-color: var(--yuku-canvas);
@@ -1564,14 +1523,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    One opaque canvas and solid surfaces across every mobile route.
    Layout, routing, data, and desktop presentation are untouched.
    ========================================================= */
-:root {
-  --yuku-canvas: #F4F4F6;
-  --yuku-background: #F4F4F6;
-  --yuku-panel: #FFFFFF;
-  --yuku-surface: #FFFFFF;
-  --yuku-line: #E8DDF1;
-  --yuku-primary: #7024C9;
-}
+
 @media (max-width: 767px) {
   html,
   body,
@@ -2862,26 +2814,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    not a page-wide lavender wash. Visual-only: no layout or logic.
    ========================================================= */
 
-:root {
-  --yuku-primary: #6819C8;
-  --yuku-primary-royal: #842FE0;
-  --yuku-primary-dark: #391071;
-  --yuku-background: #F7F7F8;
-  --yuku-surface: #FFFFFF;
-  --yuku-white: #FFFFFF;
-  --yuku-text: #24212A;
-  --yuku-muted: #77747F;
-  --yuku-primary-soft: rgba(104, 25, 200, .07);
-  --yuku-primary-border: rgba(36, 33, 42, .10);
-  --yuku-brand-primary: #6819C8;
-  --yuku-brand-secondary: #842FE0;
-  --yuku-brand-deep: #391071;
-  --yuku-canvas: #F7F7F8;
-  --yuku-panel: #FFFFFF;
-  --yuku-line: rgba(36, 33, 42, .10);
-  --yuku-card-shadow: 0 4px 16px rgba(27, 20, 37, .055);
-  --yuku-panel-shadow: 0 8px 24px rgba(27, 20, 37, .07);
-}
+
 html, body, #root {
   background-color: #F7F7F8;
   color: #24212A;

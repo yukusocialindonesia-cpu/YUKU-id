@@ -10,7 +10,6 @@ const categoryIdIcons: Record<string, YukuIconName> = {
   'ngopi-makan': 'food',
   'hadir-acara': 'event',
   'belajar-produktivitas': 'education',
-  'belanja-lifestyle': 'payment',
   'game-mabar': 'game',
   'kreatif-konten': 'camera',
   'menghadiri-acara': 'event',

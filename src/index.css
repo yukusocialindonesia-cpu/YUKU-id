@@ -16,9 +16,7 @@
   .native-app .yuku-booking-history,
   .native-app .yuku-app-profile {
     background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse at 7% 5%, rgba(112, 36, 201, .075), transparent 34%),
-      radial-gradient(ellipse at 96% 45%, rgba(177, 132, 220, .065), transparent 31%) !important;
+    background-image: none !important;
     color: #292333 !important;
   }
 
@@ -76,9 +74,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-app-community {
     background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse at 4% 3%, rgba(112, 36, 201, .075), transparent 34%),
-      radial-gradient(ellipse at 98% 48%, rgba(177, 132, 220, .07), transparent 31%) !important;
+    background-image: none !important;
     color: #292333 !important;
   }
 
@@ -134,9 +130,7 @@
   .native-app .yuku-app-explore,
   .native-app .yuku-talent-detail {
     background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse at 8% 8%, rgba(126, 63, 190, .075), transparent 34%),
-      radial-gradient(ellipse at 96% 42%, rgba(177, 132, 220, .065), transparent 30%) !important;
+    background-image: none !important;
     color: #292333 !important;
   }
 
@@ -145,9 +139,7 @@
   .native-app body:has(.yuku-app-explore),
   .native-app body:has(.yuku-app-explore) #root {
     background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse at 8% 8%, rgba(126, 63, 190, .075), transparent 34%),
-      radial-gradient(ellipse at 96% 42%, rgba(177, 132, 220, .065), transparent 30%) !important;
+    background-image: none !important;
   }
 
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
@@ -301,14 +293,11 @@
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-talent-dashboard) > main {
     background-color: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse 78% 20% at 0% 0%, rgba(112,36,201,.085), transparent 76%),
-      radial-gradient(ellipse 60% 16% at 100% 45%, rgba(157,112,218,.055), transparent 78%),
-      linear-gradient(180deg,#FFFFFF 0%,#FDFBFF 55%,#FFFFFF 100%) !important;
+    background-image: none !important;
   }
   .native-app .yuku-talent-dashboard {
     background-color: transparent !important;
-    background-image: radial-gradient(ellipse at 100% 0%,rgba(112,36,201,.055),transparent 65%) !important;
+    background-image: none !important;
     color: #292333 !important;
   }
   .native-app .yuku-talent-dashboard [class*="bg-purple-50"],

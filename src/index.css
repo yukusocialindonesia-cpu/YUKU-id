@@ -2903,12 +2903,19 @@ body:has(.yuku-home-feed) #root {
 }
 
 
-/* Native app: one source of truth for the floating five-item navigation dock. */
+/* Native app: center the floating five-item navigation dock mathematically.
+   A fixed element with max-width + auto inline margins can appear off-center;
+   use 50% positioning and a symmetric viewport-based width instead. */
 .native-app .yuku-app-bottom-nav {
-  inset-inline: 12px !important;
-  width: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  inset-inline: auto !important;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+  width: min(560px, calc(100% - 24px)) !important;
   max-width: 560px !important;
-  margin-inline: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  transform: translateX(-50%) !important;
   padding: 8px 8px calc(max(env(safe-area-inset-bottom, 0px), 24px) + 12px) !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;

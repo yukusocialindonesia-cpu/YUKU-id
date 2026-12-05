@@ -149,8 +149,8 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
   }
 
   return (
-    <div className="relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#EEE5FF] via-[#F6F1FF] to-white">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-white/90 bg-white/90 p-5 sm:p-8 shadow-[0_24px_64px_-30px_rgba(76,29,149,0.32)] ring-1 ring-purple-100/80 backdrop-blur-2xl space-y-5 sm:space-y-6">
+    <div className="relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[#F7F7F8]">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_24px_64px_-30px_rgba(76,29,149,0.32)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#F6F1FF] to-[#EEE5FF] border border-purple-100/90 text-[11px] font-bold text-purple-800 shadow-sm">

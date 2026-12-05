@@ -2896,3 +2896,106 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     font-size: 9.5px !important;
   }
 }
+
+
+/* =========================================================
+   YUKU PREMIUM PURPLE + NEUTRAL SURFACES
+   Brand color sampled from the supplied YUKU logo. Keep the
+   interface white/neutral first; purple is the signature accent,
+   not a page-wide lavender wash. Visual-only: no layout or logic.
+   ========================================================= */
+@theme {
+  --color-purple-50: #F7F7F8;
+  --color-purple-100: #EEEEF1;
+  --color-purple-200: #DEDEE4;
+  --color-purple-300: #C7B8D9;
+  --color-purple-400: #A986D4;
+  --color-purple-500: #8A4BD2;
+  --color-purple-600: #782BCB;
+  --color-purple-700: #6819C8;
+  --color-purple-800: #4F129B;
+  --color-purple-900: #391071;
+  --color-purple-950: #260B4D;
+}
+:root {
+  --yuku-primary: #6819C8;
+  --yuku-primary-royal: #842FE0;
+  --yuku-primary-dark: #391071;
+  --yuku-background: #F7F7F8;
+  --yuku-surface: #FFFFFF;
+  --yuku-white: #FFFFFF;
+  --yuku-text: #24212A;
+  --yuku-muted: #77747F;
+  --yuku-primary-soft: rgba(104, 25, 200, .07);
+  --yuku-primary-border: rgba(36, 33, 42, .10);
+  --yuku-brand-primary: #6819C8;
+  --yuku-brand-secondary: #842FE0;
+  --yuku-brand-deep: #391071;
+  --yuku-canvas: #F7F7F8;
+  --yuku-panel: #FFFFFF;
+  --yuku-line: rgba(36, 33, 42, .10);
+  --yuku-card-shadow: 0 4px 16px rgba(27, 20, 37, .055);
+  --yuku-panel-shadow: 0 8px 24px rgba(27, 20, 37, .07);
+}
+html, body, #root {
+  background-color: #F7F7F8;
+  color: #24212A;
+}
+body:has(.yuku-home-feed),
+body:has(.yuku-home-feed) #root {
+  background-color: #F7F7F8;
+}
+.yuku-home-feed,
+.yuku-page-canvas {
+  color: #24212A;
+  background-color: #F7F7F8;
+}
+.yuku-surface,
+.yuku-panel-elevated {
+  background: #FFFFFF;
+  border-color: rgba(36, 33, 42, .09);
+  box-shadow: 0 4px 16px rgba(27, 20, 37, .055);
+}
+.yuku-primary-action {
+  background: linear-gradient(135deg, #6819C8 0%, #842FE0 100%);
+  box-shadow: 0 5px 14px rgba(104, 25, 200, .18);
+}
+
+/* Native app shell: neutral canvas and white navigation; retain the
+   existing purple hero/banner and all semantic status colors. */
+.native-app body,
+.native-app #root,
+.native-app .yuku-app-shell {
+  background-color: #F7F7F8 !important;
+}
+.native-app .yuku-app-header {
+  background: #FFFFFF !important;
+  border-bottom-color: #E9E9ED !important;
+}
+.native-app .yuku-app-bottom-nav {
+  background: #FFFFFF !important;
+  border-color: #E9E9ED !important;
+}
+.native-app .yuku-app-bottom-nav button[aria-current="page"] {
+  color: #6819C8 !important;
+  background: #F2EEF7 !important;
+}
+.native-app .yuku-app-home,
+.native-app .yuku-app-explore,
+.native-app .yuku-app-community,
+.native-app .yuku-app-profile {
+  background-color: #F7F7F8 !important;
+  background-image: none !important;
+}
+.native-app .yuku-app-home.yuku-home-feed {
+  background-image: none !important;
+  background-color: #F7F7F8 !important;
+}
+.native-app .yuku-app-home .yuku-home-service-mode-card,
+.native-app .yuku-app-home .yuku-home-categories button.group,
+.native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
+.native-app .yuku-app-home .yuku-home-professional-services article {
+  background-color: #FFFFFF !important;
+  border-color: rgba(36, 33, 42, .09) !important;
+  box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+}

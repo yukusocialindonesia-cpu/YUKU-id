@@ -4,7 +4,9 @@ export type YukuIconName =
   | 'home' | 'explore' | 'activity' | 'messages' | 'menu' | 'profile'
   | 'friends' | 'music' | 'camera' | 'game' | 'sports'
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
-  | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional';
+  | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional'
+  | 'close' | 'send' | 'calendar' | 'shield' | 'check' | 'checkDouble'
+  | 'alert' | 'clock' | 'star' | 'user' | 'image' | 'video' | 'mic' | 'play' | 'pause' | 'lock';
 
 type Props = { name: YukuIconName; className?: string; title?: string };
 
@@ -33,6 +35,21 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }
     notification: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM9.5 21h5a2.5 2.5 0 0 1-5 0Z"/></>,
     favorite: <><path d="M12 21s-9.5-5.8-9.5-12A5.2 5.2 0 0 1 12 5.8 5.2 5.2 0 0 1 21.5 9c0 6.2-9.5 12-9.5 12Z"/></>,
     professional: <><path d="M8 3h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2Zm1 4h6V5h-6v2Z"/><path d="M2 11h20v3H2z" fill="#fff"/></>,
+    close: <><path d="M5 3.6 12 10.6l7-7a1.8 1.8 0 0 1 2.5 2.5l-7 7 7 7a1.8 1.8 0 0 1-2.5 2.5l-7-7-7 7a1.8 1.8 0 0 1-2.5-2.5l7-7-7-7A1.8 1.8 0 0 1 5 3.6Z"/></>,
+    send: <><path d="m2.3 3.1 19.1 8a1 1 0 0 1 0 1.8l-19.1 8a1 1 0 0 1-1.3-1.2l2-6.1 9-1.7-9-1.7-2-5.9a1 1 0 0 1 1.3-1.2Z"/></>,
+    calendar: <><path d="M6 2a1.5 1.5 0 0 1 3 0v1h6V2a1.5 1.5 0 0 1 3 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h1V2Zm-1 7v9h14V9H5Z"/><path d="m9 13 2 2 4-4" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></>,
+    shield: <><path d="M12 2 21 5v6c0 5.5-3.8 9.2-9 11-5.2-1.8-9-5.5-9-11V5l9-3Z"/><path d="m8 11.8 2.6 2.6 5.5-5.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
+    check: <><path d="m3 12.5 5.5 5.2L21 5.5l-2.2-2.2L8.5 13.6l-3.3-3.2L3 12.5Z"/></>,
+    checkDouble: <><path d="m1.5 12.5 4.2 4 2-2-4.2-4-2 2Zm5.2 0 2.5 2.4L20.8 3.5l-2.1-2.1L8.9 11.2l-2.2-2.1-2 2 2 1.4Zm4.1 4 2.1 2.1L23 8.5l-2.1-2.1-8 8-2.1-2.1-2 2Z"/></>,
+    alert: <><path d="M12 2 1.8 20a1.4 1.4 0 0 0 1.2 2h18a1.4 1.4 0 0 0 1.2-2L12 2Z"/><path d="M12 8v6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="#fff"/></>,
+    clock: <><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm1.5 5v5l3.5 2.2-1.5 2.3-5-3.2V6.5h3Z"/></>,
+    star: <><path d="m12 1.8 3.1 6.3 7 .0-5 4.9 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-4.9 7-.0L12 1.8Z"/></>,
+    user: <><circle cx="12" cy="7.2" r="4.2"/><path d="M3 20c.4-4 3.8-6.2 9-6.2s8.6 2.2 9 6.2c.1 1-.6 1.8-1.6 1.8H4.6c-1 0-1.7-.8-1.6-1.8Z"/></>,
+    image: <><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2" fill="#fff"/><path d="m4 18 5-5 3 3 3-4 5 6H4Z" fill="#fff"/></>,
+    video: <><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3v-4Z"/></>,
+    mic: <><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0H5Zm6 7v4h2v-4h-2Z"/></>,
+    play: <><path d="M6 3.5a1.8 1.8 0 0 1 2.7-1.6l12 8.3a2.1 2.1 0 0 1 0 3.6l-12 8.3A1.8 1.8 0 0 1 6 20.5v-17Z"/></>,
+    pause: <><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></>,
   };
   return <svg viewBox="0 0 24 24" className={className} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}>{glyphs[name]}</svg>;
 };

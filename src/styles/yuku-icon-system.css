@@ -43,3 +43,7 @@
     transform: none !important;
   }
 }
+
+/* Category tiles are native-only; preserve the website's existing icon presentation. */
+.yuku-icon-category > rect:first-child { display: none; }
+.native-app .yuku-icon-category > rect:first-child { display: block; }

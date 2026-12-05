@@ -20,14 +20,19 @@ interface ServiceCategory {
 }
 
 const iconMap: Record<string, YukuIconName> = {
-  MapPinned: 'location', HeartHandshake: 'friends', UserRound: 'profile',
-  CarFront: 'vehicle', House: 'home', BriefcaseBusiness: 'professional',
-  Palette: 'art', CalendarDays: 'booking', Sparkles: 'favorite',
-  PawPrint: 'pets', Wrench: 'settings', GraduationCap: 'education',
-  mappinned: 'location', heartshake: 'friends', userround: 'profile',
-  carfront: 'vehicle', house: 'home', briefcasebusiness: 'professional',
-  palette: 'art', calendardays: 'booking', sparkles: 'favorite',
-  pawprint: 'pets', wrench: 'settings', graduationcap: 'education',
+  mappinned: 'location',
+  heartshake: 'friends',
+  hearthandshake: 'friends',
+  userround: 'profile',
+  carfront: 'vehicle',
+  house: 'home',
+  briefcasebusiness: 'professional',
+  palette: 'art',
+  calendardays: 'booking',
+  sparkles: 'favorite',
+  pawprint: 'pets',
+  wrench: 'settings',
+  graduationcap: 'education',
 };
 
 const verificationLabels: Record<string, string> = {
@@ -120,7 +125,8 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
         ) : (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {categories.map((category) => {
-            const iconName = iconMap[category.icon_name] || iconMap[category.icon_name.toLowerCase()] || 'professional';
+            const normalizedIconName = category.icon_name.toLowerCase().replace(/[^a-z]/g, '');
+            const iconName = iconMap[normalizedIconName] || 'professional';
             const expanded = expandedId === category.id;
             return (
               <article key={category.id} className={`group h-fit overflow-hidden rounded-[17px] border bg-white transition-all duration-200 active:scale-[0.99] motion-reduce:transition-none ${expanded ? 'border-[#CDB5E5] shadow-md shadow-[#24212A]/[0.06]' : 'border-[#E7E7EB] shadow-[0_4px_14px_rgba(36,33,42,0.045)]'}`}>
@@ -131,7 +137,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
                   className="flex min-h-[100px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F4F4F6] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[116px] sm:gap-3.5 sm:p-4"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#F4F4F6] text-[#6C1DC9] ring-1 ring-[#E7E7EB] transition-colors duration-200 group-hover:bg-[#ECECF0] group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
-                    <YukuIcon name={iconName} className="h-[19px] w-[19px]" variant="plain" />
+                    <YukuIcon name={iconName} className="h-5 w-5" variant="plain" />
                   </span>
                   <span className="flex w-full items-center justify-between gap-2">
                     <span className="min-w-0 text-[12px] font-extrabold leading-snug text-[#24212A] sm:text-sm">{category.title}</span>

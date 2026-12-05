@@ -169,6 +169,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
     sortBy,
+    includeAllApproved: true,
   });
 
   const loadMarketplaceData = async (searchTerm = searchQuery) => {
@@ -320,20 +321,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     return Boolean(profileAllowsMode && categoryAllowsMode);
   };
 
-  const hasAnyDiscoverableCategory = (talent: TalentProfile) =>
-    talent.activities.some((categoryId) =>
-      isCategoryModeAvailable(talent, categoryId, 'online') ||
-      isCategoryModeAvailable(talent, categoryId, 'offline')
-    );
-
   const filteredTalents = useMemo(() => {
     return talents.filter((talent) => {
       // Do not show the signed-in account's own profile in its discovery results.
       if (user?.id && talent.id === user.id) return false;
 
-      // A Talent appears only in categories that can actually be booked in at least one supported mode.
-      if (!hasAnyDiscoverableCategory(talent)) return false;
-
+      // Jelajah includes every approved profile by default, even if it has no currently bookable service.
+      // Explicit activity/mode filters below still require a compatible approved service.
       // Activity filter
       if (selectedActivity !== 'all') {
         const requestedMode = selectedMode === 'all'

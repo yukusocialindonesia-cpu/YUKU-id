@@ -51,3 +51,9 @@
 /* Native category cards use the complete YUKU purple tile as the icon surface. */
 .native-app .yuku-category-icon-frame { background: transparent !important; box-shadow: none !important; border: 0 !important; width: 2.5rem; height: 2.5rem; }
 .native-app .yuku-icon-category { width: 2.5rem; height: 2.5rem; }
+
+/* Keep website artwork unchanged; swap to the new integrated pictograms only in the native app. */
+.yuku-native-glyph { display: none; }
+.yuku-legacy-glyph { display: inline; }
+.native-app .yuku-legacy-glyph { display: none; }
+.native-app .yuku-native-glyph { display: inline; }

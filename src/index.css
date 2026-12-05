@@ -2914,3 +2914,46 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   /* Bottom-nav clearance belongs to the scrollable main element, not this feed. */
 }
+
+
+/* YUKU Beranda — unified purple-wave canvas inspired by the approved visual direction.
+   Keep the center content surfaces light; the purple is a framing atmosphere, not a full-page wash. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-home) {
+    background: #FAF9F6 !important;
+    isolation: isolate;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-home)::before {
+    top: calc(-1 * max(env(safe-area-inset-top, 24px), 24px)) !important;
+    height: calc(300px + max(env(safe-area-inset-top, 24px), 24px)) !important;
+    background:
+      radial-gradient(ellipse at 16% 0%, rgba(255,255,255,.17), transparent 38%),
+      radial-gradient(ellipse at 88% 18%, rgba(235,170,255,.24), transparent 35%),
+      linear-gradient(125deg, #4B0DA8 0%, #7017D2 48%, #8C28E8 100%) !important;
+    clip-path: ellipse(112% 100% at 50% 0%);
+    opacity: 1 !important;
+  }
+
+  .native-app .yuku-app-home.yuku-home-feed {
+    position: relative;
+    background-color: transparent !important;
+    background-image:
+      radial-gradient(ellipse 110% 250px at 50% 0%, rgba(112,36,201,.08), transparent 74%),
+      radial-gradient(ellipse 95% 180px at 50% 100%, rgba(112,36,201,.11), transparent 75%),
+      linear-gradient(180deg, rgba(250,249,246,0) 0, #FAF9F6 245px, #FFFFFF 58%, #F7F1FF 100%) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mobile-hero {
+    border-color: rgba(255,255,255,.92) !important;
+    box-shadow: 0 10px 26px rgba(75,13,168,.12) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode-card,
+  .native-app .yuku-app-home .yuku-home-categories button.group,
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
+  .native-app .yuku-app-home .yuku-home-professional-services article {
+    background-color: rgba(255,255,255,.96) !important;
+    border-color: rgba(112,36,201,.10) !important;
+  }
+}

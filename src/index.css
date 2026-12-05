@@ -2223,6 +2223,66 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background-image: none !important;
     gap: 0 !important;
   }
+  .native-app .yuku-app-header:has(+ main .yuku-app-home),
+  .native-app .yuku-app-header:has(~ main .yuku-app-home) {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(112,36,201,.08) !important;
+    box-shadow: none !important;
+  }
+  .native-app .yuku-home-service-mode {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+  .native-app .yuku-home-service-mode h2,
+  .native-app .yuku-home-categories h2,
+  .native-app .yuku-home-featured h2 {
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.035em !important;
+  }
+  .native-app .yuku-home-service-mode-card {
+    min-height: 82px !important;
+    padding: 9px !important;
+    gap: 8px !important;
+    border-radius: 17px !important;
+  }
+  .native-app .yuku-home-service-mode-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+  }
+  .native-app .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    font-size: 11px !important;
+  }
+  .native-app .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+  .native-app .yuku-home-categories {
+    padding-top: 8px !important;
+    padding-bottom: 12px !important;
+  }
+  .native-app .yuku-home-categories button.group {
+    height: 90px !important;
+    min-height: 90px !important;
+    padding: 8px 5px !important;
+    border-radius: 16px !important;
+  }
+  .native-app .yuku-home-categories button.group > span:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+  }
+  .native-app .yuku-home-categories button.group > span:last-child {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+  .native-app .yuku-home-featured {
+    padding-top: 12px !important;
+  }
   .native-app .yuku-native-home-brand {
     min-height: 68px !important;
     align-items: center !important;

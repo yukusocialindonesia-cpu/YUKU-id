@@ -2878,3 +2878,41 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-radius: 18px !important;
   }
 }
+
+
+/* YUKU Beranda — understated footer links and safe breathing room above navbar. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    margin: 8px 12px 18px !important;
+    padding: 5px 7px !important;
+    min-height: 48px !important;
+    border: 1px solid #EAE1F3 !important;
+    border-radius: 17px !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FBF8FF 100%) !important;
+    box-shadow: 0 4px 13px rgba(73,31,119,.045), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  }
+
+  .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] button {
+    min-height: 36px !important;
+    flex: 1 1 0 !important;
+    padding: 7px 3px !important;
+    border-radius: 10px !important;
+    color: #765C91 !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] button:active {
+    background: #F2EAFE !important;
+    color: #7024C9 !important;
+  }
+
+  .native-app .yuku-app-home {
+    padding-bottom: max(132px, calc(env(safe-area-inset-bottom, 0px) + 112px)) !important;
+  }
+}

@@ -1696,7 +1696,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     return (
       <div className="py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
-          <div className="w-14 h-14 bg-[#F6F1FF] text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 bg-[#F7F7F8] text-[#6C1DC9] rounded-full flex items-center justify-center mx-auto">
             <User className="w-7 h-7" />
           </div>
           <div>
@@ -1832,7 +1832,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* Talent Profile Header Card */}
         <div className="relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F6F1FF] shadow-[0_6px_18px_rgba(76,29,149,0.12)] sm:h-20 sm:w-20">
+            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-[0_6px_18px_rgba(76,29,149,0.12)] sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
                 <img
                   src={profile.avatar_url}
@@ -1857,7 +1857,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
                 {/* KTP is a separate identity check, not the Talent application approval. */}
                 {isKtpVerified ? (
-                  <span className="px-2.5 py-0.5 bg-[#F6F1FF] text-purple-900 text-[11px] font-bold rounded-full flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 bg-[#F7F7F8] text-purple-900 text-[11px] font-bold rounded-full flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     <span>KTP Terverifikasi 18+</span>
                   </span>
@@ -1981,7 +1981,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               onClick={() => setIsPayoutModalOpen(true)}
               disabled={availableBalance < 100000}
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F6F1FF] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
             >
               <CreditCard className="w-3.5 h-3.5" />
               <span>Tarik Saldo (Min. Rp100k)</span>
@@ -2060,7 +2060,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Navigasi utama disederhanakan: empat menu, fitur pendukung di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 z-20 rounded-2xl border border-purple-100 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="grid grid-cols-4 gap-1">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
@@ -2077,7 +2077,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </nav>
 
         {activeTab === 'profile' && (
-          <section className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <h2 className="text-sm font-extrabold text-slate-900">Pengaturan Profil</h2>
             <p className="mt-1 text-xs text-slate-500">Kelola informasi dan fitur pendukung akun Talent dari satu tempat.</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -2100,7 +2100,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {activeTab === 'location' && (
-          <section className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-6 shadow-sm space-y-4">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
             <div>
               <h3 className="text-base font-bold text-slate-900">Lokasi Layanan & GPS</h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">Tentukan titik layanan atau area pertemuan publik, bukan alamat rumah pribadi. Member hanya akan melihat perkiraan jarak, bukan koordinat Anda.</p>
@@ -2186,7 +2186,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   return (
                     <div
                       key={b.id}
-                      className="bg-white/95 rounded-[26px] border border-white p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(76,29,149,0.13)] space-y-4"
+                      className="bg-white/95 rounded-[26px] border border-white p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(76,29,149,0.13)] space-y-4"
                     >
                       {/* Top Row: Code, Status & Compensation */}
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -2221,12 +2221,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               <span>Dibayar (Menunggu Konfirmasi)</span>
                             </span>
                           ) : b.status === 'confirmed_by_talent' ? (
-                            <span className="px-2.5 py-1 bg-[#F6F1FF] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
+                            <span className="px-2.5 py-1 bg-[#F7F7F8] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Terkonfirmasi</span>
                             </span>
                           ) : b.status === 'in_progress' ? (
-                            <span className="px-2.5 py-1 bg-[#F6F1FF] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
+                            <span className="px-2.5 py-1 bg-[#F7F7F8] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5" />
                               <span>Sedang Berlangsung</span>
                             </span>
@@ -2314,7 +2314,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             <button
                               type="button"
                               onClick={() => setChatTargetBooking(b)}
-                              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F6F1FF] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
+                              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F7F7F8] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
                               <MessageSquare className="w-3.5 h-3.5 text-[#6C1DC9]" />
                               <span>Chat Member</span>
@@ -2449,7 +2449,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {activeTab === 'availability' && (
           <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-12 lg:gap-6">
             {/* Form Add Schedule */}
-            <div className="lg:col-span-5 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 space-y-4">
+            <div className="lg:col-span-5 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Tambah Slot Ketersediaan
@@ -2590,7 +2590,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             {/* Existing Slots List */}
-            <div className="lg:col-span-7 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 space-y-4">
+            <div className="lg:col-span-7 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
@@ -2629,7 +2629,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 })
                               : `Setiap Hari ${getDayOfWeekLabel(slot.day_of_week)}`}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-[#F6F1FF] text-purple-900 font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded-md bg-[#F7F7F8] text-purple-900 font-bold text-[10px]">
                             {slot.specific_date ? 'Tanggal Khusus' : 'Rutin Mingguan'}
                           </span>
                         </div>
@@ -2672,9 +2672,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB: GALERI FOTO, VIDEO & VOICE INTRO */}
         {activeTab === 'services' && (
           <div className="space-y-4 sm:space-y-5">
-            <div className="rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 to-white p-4 sm:p-5">
+            <div className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F6F1FF] text-[#6C1DC9]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6C1DC9]">
                   <Settings className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -2700,7 +2700,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
-            <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 backdrop-blur-lg space-y-4">
+            <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg space-y-4">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white">
                   <Plus className="h-4 w-4" />
@@ -2785,7 +2785,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     ? 'bg-rose-50 text-rose-700'
                     : 'bg-amber-50 text-amber-700';
                 return (
-                  <div key={service.id} className="rounded-[24px] border border-white bg-white/95 p-4 shadow-[0_10px_26px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70">
+                  <div key={service.id} className="rounded-[24px] border border-white bg-white/95 p-4 shadow-[0_10px_26px_rgba(76,29,149,0.08)] ring-1 ring-slate-200/80">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
@@ -3004,7 +3004,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             handleClearRecordedVoice();
                           }
                         }}
-                        className="w-full min-w-0 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#F6F1FF] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
+                        className="w-full min-w-0 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#F7F7F8] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
                       />
                     </div>
 
@@ -3525,7 +3525,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 3: PAYOUT HISTORY */}
         {activeTab === 'payouts' && (
           <div className="space-y-4">
-            <div className="bg-white/95 p-5 rounded-[26px] border border-white shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-purple-100/70 backdrop-blur-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-white/95 p-5 rounded-[26px] border border-white shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Riwayat Pencairan Penghasilan (Payout Requests)
@@ -3602,7 +3602,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 Berhasil Ditransfer
                               </span>
                             ) : p.payout_status === 'processing' ? (
-                              <span className="px-2 py-0.5 rounded-full bg-[#F6F1FF] text-purple-900 text-[11px] font-bold">
+                              <span className="px-2 py-0.5 rounded-full bg-[#F7F7F8] text-purple-900 text-[11px] font-bold">
                                 Sedang Diproses Bank
                               </span>
                             ) : p.payout_status === 'rejected' ? (
@@ -3687,7 +3687,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         title="Ajukan Penarikan Saldo Penghasilan"
       >
         <form onSubmit={handlePayoutSubmit} className="space-y-4 text-xs">
-          <div className="p-4 bg-gradient-to-br from-violet-50 via-white to-indigo-50 border border-violet-100 rounded-2xl shadow-inner text-purple-950">
+          <div className="p-4 bg-slate-50 border border-violet-100 rounded-2xl shadow-inner text-purple-950">
             <span className="text-slate-500 block text-[11px]">Saldo Tersedia Anda:</span>
             <span className="text-xl font-black text-purple-900 tabular-nums">
               {formatRupiah(availableBalance)}

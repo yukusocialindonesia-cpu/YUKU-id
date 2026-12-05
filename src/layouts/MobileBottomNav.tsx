@@ -33,7 +33,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   }, []);
 
   const loggedIn = Boolean(user);
-  const icon = 'block h-[22px] w-[22px] shrink-0';
+  const icon = 'block h-5 w-5 shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -74,8 +74,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   ];
 
   const navShell = isNativeApp
-    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E7E7EB] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5'
-    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+10px)] z-50 mx-auto w-auto max-w-xl rounded-[22px] border border-[#E7E7EB] bg-white shadow-[0_8px_24px_rgba(65,31,97,0.14),inset_0_1px_0_rgba(255,255,255,1)] px-2 py-1.5';
+    ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+4px)] z-50 mx-auto w-auto max-w-xl rounded-[19px] border border-[#E7E7EB] bg-white shadow-[0_6px_18px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,1)] px-1.5 py-0.5'
+    : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+4px)] z-50 mx-auto w-auto max-w-xl rounded-[19px] border border-[#E7E7EB] bg-white shadow-[0_6px_18px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,1)] px-1.5 py-0.5';
 
   if (isAuthLoading) {
     return (
@@ -172,13 +172,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[48px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${
+                className={`group relative flex min-h-[42px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${
                   selected
                     ? 'bg-[#F2EEF7] text-[#4F129B]'
                     : 'text-[#77747F] hover:bg-[#F7F7F8] hover:text-[#4F129B]'
                 }`}
               >
-                <span className={`flex h-7 w-7 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>
+                <span className={`flex h-6 w-6 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none transition-all duration-200 motion-reduce:transition-none ${selected ? "font-extrabold tracking-[0.01em] text-[#4F129B]" : ""}`}>{item.label}</span>

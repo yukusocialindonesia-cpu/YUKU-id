@@ -121,7 +121,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label="Filter lokasi kota"
-          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-sm sm:text-sm bg-white border border-[#DDCBEF] rounded-xl text-left shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-[12px] sm:text-sm bg-white border border-[#DDCBEF] rounded-xl text-left shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
             isOpen
               ? 'border-purple-400 bg-[#F8F5FC]'
               : selectedCity !== 'Semua Kota'
@@ -171,7 +171,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
                 value={citySearch}
                 onChange={(e) => setCitySearch(e.target.value)}
                 placeholder="Cari kota (misal: Jaksel, Bandung, Bali)..."
-                className="w-full min-h-11 sm:min-h-0 pl-8 pr-7 py-2.5 text-base sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                className="w-full min-h-11 sm:min-h-0 pl-8 pr-7 py-2.5 text-sm sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
               />
               {citySearch && (
                 <button
@@ -187,7 +187,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           </div>
 
           <div style={{ maxHeight: `${listMaxHeight}px` }}
-            className="overflow-y-auto overscroll-contain p-2 space-y-1 text-sm">
+            className="overflow-y-auto overscroll-contain p-2 space-y-1 text-[13px] sm:text-sm">
             {/* All Cities Option */}
             <button
               type="button"

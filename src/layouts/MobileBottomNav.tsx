@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Home, Search, MoreHorizontal, User, Users, X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
+import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
+import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 
@@ -52,16 +53,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const items: NavEntry[] = [
-    { label: 'Beranda', route: '/', icon: <Home className={icon} strokeWidth={2} />, onPress: () => onNavigate('/') },
-    { label: 'Jelajah', route: '/talent', icon: <Search className={icon} strokeWidth={2} />, onPress: () => onNavigate('/talent') },
-    { label: 'Komunitas', route: '/komunitas', icon: <Users className={icon} strokeWidth={2} />, onPress: () => onNavigate('/komunitas') },
+    { label: 'Beranda', route: '/', icon: <YukuIcon name="home" className={icon} />, onPress: () => onNavigate('/') },
+    { label: 'Jelajah', route: '/talent', icon: <YukuIcon name="explore" className={icon} />, onPress: () => onNavigate('/talent') },
+    { label: 'Komunitas', route: '/komunitas', icon: <YukuIcon name="activity" className={icon} />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
       route: null,
-      icon: <MoreHorizontal className={icon} strokeWidth={2} />,
+      icon: <YukuIcon name="messages" className={icon} />,
       onPress: () => setIsMenuOpen(true),
     },
-    { label: 'Profil', route: profileRoute, icon: <User className={icon} strokeWidth={2} />, onPress: openProfile },
+    { label: 'Profil', route: profileRoute, icon: <YukuIcon name="profile" className={icon} />, onPress: openProfile },
   ];
 
   const navShell = isNativeApp

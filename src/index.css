@@ -2844,110 +2844,29 @@ body:has(.yuku-home-feed) #root {
   object-fit: contain !important;
 }
 
-
-
-
-/* Canonical native Beranda activity category styling.
-   Buttons remain transparent; only the icon has a raised white tile. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group {
-    min-height: 0 !important; height: auto !important;
-    padding: 2px 1px 4px !important; gap: 6px !important;
-    border: 0 !important; border-radius: 0 !important;
-    background: transparent !important; box-shadow: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group:hover,
-  .native-app .yuku-app-home .yuku-home-categories button.group:active {
-    background: transparent !important; box-shadow: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 44px !important; height: 44px !important; flex: 0 0 44px !important;
-    border: 1px solid #E7DDF3 !important; border-radius: 14px !important;
-    background: #FFFFFF !important; color: #6819C8 !important;
-    box-shadow: 0 4px 9px rgba(65,35,99,.12), 0 1px 2px rgba(65,35,99,.07), inset 0 1px 0 rgba(255,255,255,.95) !important;
-    transform: translateY(-1px);
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 24px !important; height: 24px !important; stroke-width: 2.2 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
-    min-height: 30px !important; height: auto !important; max-height: none !important;
-    overflow: visible !important; color: #292333 !important;
-    font-size: 11px !important; font-weight: 700 !important;
-    line-height: 1.2 !important; text-align: center !important;
-  }
-}
-
-/* YUKU activity categories — solid purple icons with a restrained raised finish.
-   No white tile, circle, or heavy drop shadow: the depth comes from the icon bevel. */
+/* Beranda activity icons use the same compact pale-purple tile and pictogram family as Jelajah. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 44px !important;
-    height: 44px !important;
-    flex: 0 0 44px !important;
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
     border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
+    border-radius: 9px !important;
+    background: #F2EEF7 !important;
     box-shadow: none !important;
     transform: none !important;
   }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg.yuku-category-icon {
-    width: 35px !important;
-    height: 35px !important;
-    fill: currentColor !important;
-    stroke: rgba(255,255,255,.16);
-    stroke-width: .28px;
-    paint-order: stroke fill;
-    filter: drop-shadow(0 1px 0 rgba(75,24,135,.22));
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
-    color: #292333 !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
+    width: 20px !important;
+    height: 20px !important;
   }
 }
 @media (min-width: 768px) {
   .yuku-home-categories button.group > span:first-child {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .yuku-home-categories button.group > span:first-child svg.yuku-category-icon {
-    filter: drop-shadow(0 1px 0 rgba(75,24,135,.22));
-    stroke: rgba(255,255,255,.16);
-    stroke-width: .28px;
-    paint-order: stroke fill;
-  }
-}
-
-
-/* Homepage activity icons: use the supplied glossy purple icon tiles, without an extra white tile or pulse animation. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 52px !important;
-    height: 52px !important;
-    flex: 0 0 52px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child img {
-    display: block !important;
-    width: 52px !important;
-    height: 52px !important;
-    max-width: none !important;
-    object-fit: contain !important;
-    filter: none !important;
-  }
-}
-@media (min-width: 768px) {
-  .yuku-home-categories button.group > span:first-child img {
-    display: block;
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #F2EEF7;
+    box-shadow: none;
   }
 }

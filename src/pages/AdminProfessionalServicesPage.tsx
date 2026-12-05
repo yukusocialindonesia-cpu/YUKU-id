@@ -166,7 +166,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   };
 
   if (isAuthLoading || authorized === null) return <div className="min-h-[50vh] p-8 text-center text-sm text-slate-500">Memeriksa akses admin...</div>;
-  if (!authorized) return <div className="min-h-[60vh] bg-[#F6F1FF] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
+  if (!authorized) return <div className="min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 rounded-xl bg-[#6C1DC9] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
 
   const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
 

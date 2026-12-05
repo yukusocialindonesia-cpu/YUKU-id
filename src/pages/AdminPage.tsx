@@ -1186,7 +1186,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="relative isolate py-2 sm:py-8 bg-[radial-gradient(ellipse_at_top,_rgba(233,213,255,0.34),_transparent_48%),linear-gradient(180deg,#FAF8FC_0%,#F6F3FA_100%)] min-h-screen overflow-x-hidden">
+    <div className="relative isolate py-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
         {errorMessage && (

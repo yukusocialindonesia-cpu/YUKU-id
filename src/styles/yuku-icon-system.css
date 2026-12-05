@@ -1,20 +1,45 @@
-/* Clean YUKU icon baseline: flat, consistent, without decorative filters. */
+/* Android APK icon system. Scoped to the native shell so the website is untouched. */
+.native-app :where(svg.yuku-icon, svg.lucide) {
+  flex: 0 0 auto;
+  shape-rendering: geometricPrecision;
+  vector-effect: non-scaling-stroke;
+  filter: none;
+  transition:
+    color 160ms ease,
+    fill 160ms ease,
+    stroke 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+/* Lucide remains an outline family for utility/status symbols. */
 .native-app svg.lucide {
+  stroke: currentColor;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  shape-rendering: geometricPrecision;
-  filter: none !important;
 }
 
-.native-app .yuku-app-home .yuku-home-service-mode-icon,
-.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
-.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
-  box-shadow: none !important;
-  filter: none !important;
+/* YUKU's original solid pictograms keep their intended fills. */
+.native-app svg.yuku-icon {
+  display: block;
+  overflow: visible;
 }
 
-.native-app .yuku-app-home .yuku-home-service-mode-icon svg,
-.native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
-.native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
-  filter: none !important;
+/* One restrained press response for icons in native interactive controls. */
+.native-app :where(button, a, [role="button"]):active :where(svg.yuku-icon, svg.lucide) {
+  transform: scale(.96);
+}
+
+/* No glow or bounce on hover/focus. */
+.native-app :where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-app :where(svg.yuku-icon, svg.lucide) {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
 }

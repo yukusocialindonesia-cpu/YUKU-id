@@ -526,13 +526,13 @@ html, body {
 }
 .native-app body {
   min-height: 100dvh;
-  background: #FAF9F6 !important;
+  background: #F7F7F8 !important;
   background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #FAF9F6 !important;
+  background: #F7F7F8 !important;
 }
 .native-app .yuku-app-header {
   padding-top: env(safe-area-inset-top);
@@ -568,7 +568,7 @@ html, body {
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
   min-height: calc(100dvh - 56px);
-  background: #FAF9F6 !important;
+  background: #F7F7F8 !important;
   background-image: none !important;
 }
 
@@ -765,8 +765,8 @@ html, body {
 }
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
  .yuku-explore-filter-sticky {
-  background: #FAF9F6 !important;
-  background-color: #FAF9F6 !important;
+  background: #F7F7F8 !important;
+  background-color: #F7F7F8 !important;
   border-bottom: 0;
   box-shadow: none;
   isolation: isolate;
@@ -1683,24 +1683,24 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
     color: #292333 !important;
   }
 
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
   .native-app .yuku-app-header:has(~ main .yuku-app-home) {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
-    border-bottom-color: #EEEAE4 !important;
+    border-bottom-color: #E7E7EB !important;
   }
 
   .native-app .yuku-home-feed .yuku-home-service-mode-card {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    border-color: #EEEAE4 !important;
+    border-color: #E7E7EB !important;
     color: #292333 !important;
     box-shadow: 0 2px 10px rgba(41, 35, 51, .045) !important;
   }
@@ -1745,8 +1745,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-explore),
   .native-app .yuku-app-shell:has(.yuku-app-explore) > main,
   .native-app .yuku-app-explore {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
     color: #292333 !important;
   }
@@ -1755,11 +1755,11 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
     top: 0 !important;
     padding-top: max(env(safe-area-inset-top, 0px), 30px) !important;
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
     border: 0 !important;
-    border-bottom: 1px solid #EEEAE4 !important;
+    border-bottom: 1px solid #E7E7EB !important;
     box-shadow: none !important;
     opacity: 1 !important;
     isolation: isolate !important;
@@ -1770,7 +1770,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
     content: none !important;
     display: none !important;
-    background: #FAF9F6 !important;
+    background: #F7F7F8 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1847,8 +1847,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 /* YUKU premium Talent profile — native mobile only */
 @media (max-width: 767px) {
   .native-app .yuku-talent-detail {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #F7F7F8 !important;
+    background-color: #F7F7F8 !important;
     background-image: none !important;
     color: #292333 !important;
   }
@@ -1856,13 +1856,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
   .native-app .yuku-talent-detail [class*="border-purple-100"],
   .native-app .yuku-talent-detail [class*="border-slate-100"] {
-    border-color: #EEEAE4 !important;
+    border-color: #E7E7EB !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-[#F6F1FF]"],
   .native-app .yuku-talent-detail [class*="bg-purple-50"],
   .native-app .yuku-talent-detail [class*="bg-purple-50/"] {
-    background: #F4F0E9 !important;
+    background: #F4F4F6 !important;
     background-image: none !important;
   }
 
@@ -1878,7 +1878,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-talent-detail [class*="bg-gradient-to-r"][class*="border-[#E8DDF8]"] {
-    background: #F4F0E9 !important;
+    background: #F4F4F6 !important;
     background-image: none !important;
   }
 
@@ -1898,7 +1898,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-talent-mobile-cta {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    border-top: 1px solid #EEEAE4 !important;
+    border-top: 1px solid #E7E7EB !important;
     box-shadow: 0 -6px 20px rgba(41, 35, 51, 0.08) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1909,13 +1909,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    Native mobile only. Decorative layers never intercept input; desktop untouched. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
-    background: #FFFFFF !important;
-    background-image:
-      radial-gradient(ellipse 76% 17% at 0% 5%, rgba(112,36,201,.10), transparent 76%),
-      radial-gradient(ellipse 62% 16% at 100% 30%, rgba(157,112,218,.075), transparent 78%),
-      radial-gradient(ellipse 68% 18% at 0% 72%, rgba(112,36,201,.045), transparent 78%),
-      linear-gradient(180deg, #FFFFFF 0%, #FDFBFF 52%, #FFFFFF 100%) !important;
-    color: #292333 !important;
+    background: #F7F7F8 !important;
+    background-image: none !important;
+    color: #24212A !important;
   }
 
   .native-app .yuku-app-home h2 {
@@ -1977,7 +1973,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-home .yuku-home-featured article,
   .native-app .yuku-app-home .yuku-home-professional-services article {
     background: #FFFFFF !important;
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     box-shadow: 0 4px 13px rgba(73,31,119,.055), 0 1px 3px rgba(41,35,51,.025) !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-card,
@@ -2011,23 +2007,21 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     color: #292333 !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
-    color: #81758E !important;
+    color: #6B6872 !important;
   }
 
   /* Section-edge ornaments stay faint, so content remains the focus. */
   .native-app .yuku-app-home .yuku-home-categories,
   .native-app .yuku-app-home .yuku-home-featured,
   .native-app .yuku-app-home .yuku-home-professional-services {
-    background-image:
-      radial-gradient(ellipse 180px 52px at 100% 0%, rgba(112,36,201,.045), transparent 78%),
-      radial-gradient(ellipse 150px 42px at 0% 100%, rgba(157,112,218,.035), transparent 78%) !important;
+    background-image: none !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F8F5FC !important;
-    border-color: #EEE7F5 !important;
+    background: #F4F4F6 !important;
+    border-color: #E7E7EB !important;
   }
   .native-app .yuku-app-home .yuku-home-promo > div > div:has(> div:first-child) {
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     box-shadow: 0 7px 18px rgba(73,31,119,.06) !important;
   }
   .native-app .yuku-app-home [class*="backdrop-blur"] {
@@ -2057,17 +2051,17 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 }
 
-/* YUKU BERANDA — unified premium canvas (native mobile)
-   One continuous surface from the safe-area header through the full feed.
-   The Android status bar remains solid ivory; the wave begins directly below it. */
+/* YUKU BERANDA — unified neutral canvas (native mobile)
+   One continuous white/neutral surface from the safe-area header through the full feed. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home) {
     position: relative;
-    background: #FAF9F6 !important;
+    background: #F7F7F8 !important;
     isolation: isolate;
   }
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
-    content: "";
+    content: none;
+    display: none;
     position: absolute;
     z-index: 0;
     pointer-events: none;
@@ -2087,7 +2081,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     z-index: 1;
     background: transparent !important;
     background-image: none !important;
-    border-bottom-color: rgba(112,36,201,.08) !important;
+    border-bottom-color: #E7E7EB !important;
     box-shadow: none !important;
   }
   .native-app .yuku-app-shell:has(.yuku-app-home) > main {
@@ -2188,11 +2182,11 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 12px !important;
   }
   .native-app .yuku-app-home .yuku-home-promo > div > div:not([class*="absolute"]) {
-    border-color: #E9E0F3 !important;
+    border-color: #E7E7EB !important;
   }
   .native-app .yuku-app-home .yuku-home-promo [class*="bg-gradient-to-r"][class*="from-[#F6F1FF]"] {
     background: #FFFFFF !important;
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     box-shadow: 0 5px 16px rgba(73,31,119,.05) !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services {
@@ -2200,7 +2194,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 12px !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article {
-    border-color: #E9E0F3 !important;
+    border-color: #E7E7EB !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 13px rgba(73,31,119,.05) !important;
@@ -2218,7 +2212,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div > article {
     overflow: hidden !important;
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 5px 16px rgba(73,31,119,.07) !important;
@@ -2255,7 +2249,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     letter-spacing: -.035em !important;
   }
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact {
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 5px 16px rgba(73,31,119,.07) !important;
@@ -2271,7 +2265,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-color: #EEE6F5 !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article {
-    border-color: #E9E0F3 !important;
+    border-color: #E7E7EB !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 14px rgba(73,31,119,.055) !important;
   }
@@ -2282,7 +2276,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-home .yuku-home-promo [class*="promotion-poster"],
   .native-app .yuku-app-home .yuku-home-promo > div > div.relative {
     overflow: hidden !important;
-    border: 1px solid #E9E0F3 !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 18px !important;
     box-shadow: 0 6px 18px rgba(73,31,119,.07) !important;
   }
@@ -2466,7 +2460,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 /* Final Beranda rhythm: consistent ivory canvas and deliberate section spacing. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home.yuku-home-feed {
-    background: #FAF9F6 !important;
+    background: #F7F7F8 !important;
     background-image:
       radial-gradient(ellipse at 96% 7%, rgba(112,36,201,.055), transparent 31%),
       radial-gradient(ellipse at 4% 42%, rgba(192,75,131,.035), transparent 28%) !important;
@@ -2521,7 +2515,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    transparent status bar, without shifting the logo or page content. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home) {
-    background-color: #FAF9F6 !important;
+    background-color: #F7F7F8 !important;
   }
 
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
@@ -2725,7 +2719,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   .native-app .yuku-app-home .yuku-home-professional-services article {
     border-radius: 18px !important;
-    border-color: #E9E0F3 !important;
+    border-color: #E7E7EB !important;
     box-shadow: 0 4px 13px rgba(73,31,119,.055), 0 1px 3px rgba(41,35,51,.025) !important;
   }
 
@@ -2817,7 +2811,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    Keep the center content surfaces light; the purple is a framing atmosphere, not a full-page wash. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home) {
-    background: #FAF9F6 !important;
+    background: #F7F7F8 !important;
     isolation: isolate;
   }
 
@@ -2838,7 +2832,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background-image:
       radial-gradient(ellipse 110% 250px at 50% 0%, rgba(112,36,201,.08), transparent 74%),
       radial-gradient(ellipse 95% 180px at 50% 100%, rgba(112,36,201,.11), transparent 75%),
-      linear-gradient(180deg, rgba(250,249,246,0) 0, #FAF9F6 245px, #FFFFFF 58%, #F7F1FF 100%) !important;
+      linear-gradient(180deg, rgba(250,249,246,0) 0, #F7F7F8 245px, #FFFFFF 58%, #F7F1FF 100%) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero {

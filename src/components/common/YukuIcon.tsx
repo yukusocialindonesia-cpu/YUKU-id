@@ -34,5 +34,5 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }
     favorite: <><path d="M12 21s-9.5-5.8-9.5-12A5.2 5.2 0 0 1 12 5.8 5.2 5.2 0 0 1 21.5 9c0 6.2-9.5 12-9.5 12Z"/></>,
     professional: <><path d="M8 3h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2Zm1 4h6V5h-6v2Z"/><path d="M2 11h20v3H2z" fill="#7024C9"/></>,
   };
-  return <svg viewBox="0 0 24 24" className={className} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}><rect x="1" y="1" width="22" height="22" rx="7" fill="#7024C9" />{glyphs[name]}</svg>;
+  return <svg viewBox="0 0 24 24" className={className} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false"><rect x="1" y="1" width="22" height="22" rx="7" fill="#7024C9" />{glyphs[name]}</svg>;
 };

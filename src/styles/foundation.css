@@ -486,16 +486,6 @@ html, body {
   min-height: 100dvh;
   background: #F7F7F8 !important;
 }
-.native-app .yuku-app-header {
-  padding-top: env(safe-area-inset-top);
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #E7E7EB !important;
-  box-shadow: 0 1px 5px rgba(40, 19, 61, .04) !important;
-  backdrop-filter: none !important;
-}
-.native-app .yuku-app-header > div {
-  height: 56px !important;
-}
 /* Native bottom-nav item sizing is defined in the canonical dock block below. */
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,

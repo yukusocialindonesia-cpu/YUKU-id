@@ -1,5 +1,6 @@
 import React from 'react';
-import { Users, MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { YukuIcon } from '../common/YukuIcon';
 
 interface ServiceModeSectionProps {
   onSelectMode: (mode: 'offline' | 'online') => void;
@@ -11,13 +12,13 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
       id: 'offline' as const,
       title: 'Teman Offline',
       description: 'Jalan, makan, atau beraktivitas bareng',
-      Icon: Users,
+      icon: 'friends' as const,
     },
     {
       id: 'online' as const,
       title: 'Teman Online',
       description: 'Ngobrol dan temani aktivitas secara online',
-      Icon: MessageCircle,
+      icon: 'messages' as const,
     },
   ];
 
@@ -31,7 +32,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-          {modes.map(({ id, title, description, Icon }) => (
+          {modes.map(({ id, title, description, icon }) => (
             <button
               key={id}
               type="button"
@@ -39,7 +40,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               className="yuku-home-service-mode-card group flex min-h-[84px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E9E0F3] bg-white px-3 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9AFE6] hover:bg-[#EDE0F8] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
             >
               <span className="yuku-home-service-mode-icon relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] bg-[#7024C9] text-white transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none sm:h-12 sm:w-12 sm:rounded-[16px]">
-                              <Icon className="relative h-[19px] w-[19px] transition-transform duration-200 group-hover:rotate-[-4deg] sm:h-5 sm:w-5 motion-reduce:transition-none" strokeWidth={2} />
+                              <YukuIcon name={icon} className="relative h-[22px] w-[22px] transition-transform duration-200 group-hover:rotate-[-4deg] sm:h-6 sm:w-6 motion-reduce:transition-none" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-extrabold leading-tight text-[#3D1768] sm:text-sm">{title}</span>

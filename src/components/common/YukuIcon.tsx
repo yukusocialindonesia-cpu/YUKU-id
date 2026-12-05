@@ -4,7 +4,7 @@ export type YukuIconName =
   | 'home' | 'explore' | 'activity' | 'messages' | 'menu' | 'profile'
   | 'friends' | 'music' | 'camera' | 'game' | 'sports'
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
-  | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional' | 'event'
+  | 'payment' | 'shopping' | 'settings' | 'notification' | 'favorite' | 'professional' | 'event'
   | 'pets' | 'education' | 'vehicle';
 
 type Props = { name: YukuIconName; className?: string; title?: string; variant?: 'tile' | 'plain' };
@@ -31,6 +31,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
     location: <><path d="M12 22s8-7.3 8-13A8 8 0 0 0 4 9c0 5.7 8 13 8 13Z"/><circle cx="12" cy="9" r="2.8" fill={plain ? "#FFFFFF" : "#6C1CC9"}/></>,
     booking: <><path d="M6 2a1.5 1.5 0 0 1 3 0v1h6V2a1.5 1.5 0 0 1 3 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h1V2Zm-1 7v9h14V9H5Z"/><path d="m9 13 2 2 4-4" fill="none" stroke="#6C1CC9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
     payment: <><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20a2 2 0 0 1 2 2v2H6a3 3 0 0 0 0 6h16v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5.5Z"/><path d="M6 9h15v3H6a1.5 1.5 0 0 1 0-3Z"/><circle cx="17" cy="15.5" r="1.2" fill={plain ? "#FFFFFF" : "#6C1CC9"}/></>,
+    shopping: <><path d="M5 8h14l1.3 12H3.7L5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke={plain ? "#FFFFFF" : "#6C1CC9"} strokeWidth="2" strokeLinecap="round"/></>,
     settings: <><path d="m10 2-.5 2.1a8 8 0 0 0-1.7 1L5.7 4.2 3.5 8l1.7 1.5a8 8 0 0 0 0 2L3.5 13l2.2 3.8 2.1-.9a8 8 0 0 0 1.7 1L10 19h4l.5-2.1a8 8 0 0 0 1.7-1l2.1.9 2.2-3.8-1.7-1.5a8 8 0 0 0 0-2L20.5 8l-2.2-3.8-2.1.9a8 8 0 0 0-1.7-1L14 2h-4Z"/><circle cx="12" cy="10.5" r="3" fill={plain ? "#FFFFFF" : "#6C1CC9"}/></>,
     notification: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM9.5 21h5a2.5 2.5 0 0 1-5 0Z"/></>,
     favorite: <><path d="M12 21s-9.5-5.8-9.5-12A5.2 5.2 0 0 1 12 5.8 5.2 5.2 0 0 1 21.5 9c0 6.2-9.5 12-9.5 12Z"/></>,

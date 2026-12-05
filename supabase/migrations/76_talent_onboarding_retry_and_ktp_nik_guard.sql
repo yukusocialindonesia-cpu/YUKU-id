@@ -58,6 +58,12 @@ BEGIN
     RAISE EXCEPTION 'Tarif khusus minimal Rp50.000';
   END IF;
 
+  -- Serialize retries for this Talent so simultaneous requests cannot create
+  -- duplicate service rows when a category has not been submitted yet.
+  PERFORM pg_advisory_xact_lock(
+    hashtextextended(auth.uid()::text || ':talent_services', 0)
+  );
+
   FOREACH v_category_id IN ARRAY p_activity_category_ids LOOP
     IF v_category_id IS NULL OR trim(v_category_id) = '' THEN
       RAISE EXCEPTION 'Kategori layanan wajib dipilih';
@@ -132,6 +138,8 @@ BEGIN
   ELSE
     v_must_validate :=
       OLD.ktp_verification_status IS DISTINCT FROM 'verified'::public.ktp_status_type
+      OR NEW.full_legal_name IS DISTINCT FROM OLD.full_legal_name
+      OR NEW.date_of_birth IS DISTINCT FROM OLD.date_of_birth
       OR NEW.ktp_number IS DISTINCT FROM OLD.ktp_number
       OR NEW.ktp_storage_path IS DISTINCT FROM OLD.ktp_storage_path
       OR NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path;

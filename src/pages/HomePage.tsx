@@ -18,6 +18,7 @@ import { supabase } from '../lib/supabase';
 
 interface HomePageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
+  isActive?: boolean;
 }
 
 const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
@@ -65,7 +66,7 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
   }
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   // Track viewport changes so only the hero variant for the current device is mounted.
@@ -136,12 +137,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   }, [mobileHeroActive, mobileHeroTotal]);
 
   useEffect(() => {
-    if (!isMobileViewport || heroMode !== 'homepage' || mobileHeroTotal <= 1 || reduceMotion) return;
+    if (!isActive || !isMobileViewport || heroMode !== 'homepage' || mobileHeroTotal <= 1 || reduceMotion) return;
     const timer = window.setInterval(() => {
       setMobileHeroActive((current) => (current + 1) % mobileHeroTotal);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [mobileHeroTotal, reduceMotion, isMobileViewport, heroMode]);
+  }, [isActive, mobileHeroTotal, reduceMotion, isMobileViewport, heroMode]);
 
   useEffect(() => {
     let isMounted = true;

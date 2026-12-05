@@ -91,8 +91,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex h-[90px] min-h-[90px] w-full flex-col items-center justify-between rounded-[17px] border border-[#E9E0F3] bg-white px-1.5 py-2.5 text-center text-[#292333] shadow-[0_2px_9px_rgba(41,35,51,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDFCFB] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7024C9]/35 sm:h-[100px] sm:min-h-[100px] sm:rounded-[20px]"
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7024C9] text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-[#6420B5] group-active:scale-95 sm:h-9 sm:w-9">
-                  {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5 shrink-0 sm:h-6 sm:w-6')}
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#F2EAFB] text-[#6C1DC9] transition-colors duration-200 group-hover:bg-[#EBDDFA] group-active:scale-95 sm:h-9 sm:w-9 sm:rounded-xl">
+                  {renderActivityCategoryIcon(cat.iconName, cat.title, 'h-[19px] w-[19px] shrink-0 sm:h-5 sm:w-5')}
                 </span>
                 <span className="line-clamp-2 flex h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.15] text-[#292333] sm:h-10 sm:text-xs">
                   {getHomepageCategoryTitle(cat)}

@@ -19,11 +19,12 @@ BEGIN
      OR position('v_existing.approval_status' IN lower(v_services_fn)) = 0
      OR position('v_existing.id' IN lower(v_services_fn)) = 0
      OR position('public.request_talent_service' IN lower(v_services_fn)) = 0 THEN
-    RAISE EXCEPTION 'FAIL: service onboarding RPC contract mismatch. auth.uid=% users=% profiles=% lock=% existing_status=% existing_id=% single_rpc=%',
+    RAISE EXCEPTION 'FAIL: service onboarding RPC contract mismatch. auth.uid=% users=% profiles=% lock=% advisory_lock=% existing_status=% existing_id=% single_rpc=%',
       position('auth.uid()' IN lower(v_services_fn)) > 0,
       position('public.users' IN lower(v_services_fn)) > 0,
       position('public.talent_profiles' IN lower(v_services_fn)) > 0,
       position('for update' IN lower(v_services_fn)) > 0,
+      position('pg_advisory_xact_lock' IN lower(v_services_fn)) > 0,
       position('v_existing.approval_status' IN lower(v_services_fn)) > 0,
       position('v_existing.id' IN lower(v_services_fn)) > 0,
       position('public.request_talent_service' IN lower(v_services_fn)) > 0;

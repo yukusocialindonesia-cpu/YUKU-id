@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, AlertCircle, RefreshCw, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, AlertCircle, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';
 import { TalentCard } from '../talent/TalentCard';
@@ -11,6 +11,7 @@ import {
 } from '../talent/TalentQuickFilter';
 import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
 import { supabase } from '../../lib/supabase';
+import { YukuIcon } from '../common/YukuIcon';
 
 type FeaturedTalentCache = { talents: TalentProfile[]; mediaTypesByTalent: Record<string, string[]>; updatedAt: number };
 
@@ -200,7 +201,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </div>
         ) : talents.length === 0 ? (
           <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-xs text-slate-500">
-            <Users className="w-8 h-8 text-slate-400 mx-auto mb-2" strokeWidth={2} />
+            <YukuIcon name="friends" className="mx-auto mb-2 h-8 w-8 text-[#8A93A6]" variant="plain" />
             <p>Belum ada profil Talent aktif yang terdaftar di Supabase.</p>
           </div>
         ) : visibleTalents.length === 0 ? (

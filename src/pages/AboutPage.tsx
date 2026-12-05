@@ -14,7 +14,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
         <div className="text-center mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 text-purple-800 text-xs font-bold rounded-full mb-5 shadow-sm ring-1 ring-purple-100">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#6C1DC9] text-xs font-bold rounded-full mb-5 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-purple-700" />
             <span>Kisah & Visi Kami</span>
           </div>
@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Call to action */}
-        <div className="bg-white rounded-2xl border border-violet-100/80 p-5 sm:rounded-[2rem] sm:p-10 text-center max-w-4xl mx-auto shadow-[0_28px_70px_-38px_rgba(76,29,149,0.38)] ring-1 ring-purple-100 backdrop-blur-2xl">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:rounded-[2rem] sm:p-10 text-center max-w-4xl mx-auto shadow-sm">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
             Ingin Mengalami Momen Nyata Bersama Teman Baru?
           </h2>

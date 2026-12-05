@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { YukuIcon } from './YukuIcon';
 
 interface PhotoLightboxProps {
   src: string;
@@ -60,7 +60,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
             aria-label="Tutup foto"
             className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
           >
-            <X className="h-5 w-5" />
+            <YukuIcon name="close" className="h-5 w-5" />
           </button>
           <img
             src={src}

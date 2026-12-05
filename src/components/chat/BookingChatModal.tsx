@@ -1,17 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import {
-  X,
-  Send,
-  Loader2,
-  AlertCircle,
-  Calendar,
-  MapPin,
-  ShieldCheck,
-  Check,
-  CheckCheck,
-  MessageSquare,
-  User,
-} from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { BookingMessageRow } from '../../types/database';
 
@@ -384,7 +373,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <User className="w-5 h-5 text-purple-200" />
+                <YukuIcon name="user" className="w-5 h-5 text-purple-200" />
               )}
               {isPartnerOnline && (
                 <span
@@ -420,7 +409,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
             aria-label="Tutup jendela chat"
             className="p-2 rounded-xl text-purple-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5" />
+            <YukuIcon name="close" className="w-5 h-5" />
           </button>
         </div>
 
@@ -431,11 +420,11 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               {booking.booking_code}
             </span>
             <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-              <Calendar className="w-3.5 h-3.5 text-[#6C1DC9] shrink-0" />
+              <YukuIcon name="calendar" className="w-3.5 h-3.5 text-[#6C1DC9] shrink-0" />
               <span>{scheduleText} ({booking.duration_hours}j)</span>
             </span>
             <span className="inline-flex min-w-0 max-w-full items-start gap-1 text-slate-600 sm:max-w-[240px]">
-              <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <YukuIcon name="location" className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span className="min-w-0 whitespace-normal break-words leading-relaxed">{booking.meeting_location_name}</span>
             </span>
           </div>
@@ -443,7 +432,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
 
         {/* Safety Strip */}
         <div className="flex shrink-0 items-start gap-1.5 border-b border-amber-100/80 bg-amber-50/90 px-4 py-2 text-[10px] leading-relaxed text-amber-900 sm:py-2.5 sm:text-[11px]">
-          <ShieldCheck className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+          <YukuIcon name="shield" className="w-3.5 h-3.5 text-amber-700 shrink-0" />
           <span className="truncate">
             Bahas detail sesi &amp; titik temu di ruang publik. Hindari transaksi di luar platform YUKU.
           </span>
@@ -454,7 +443,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
           {migrationMissing ? (
             <div className="space-y-1.5 rounded-2xl border border-amber-200/90 bg-amber-50/95 p-4 text-xs text-amber-900 shadow-sm">
               <div className="font-bold flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <YukuIcon name="alert" className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Tabel Chat Belum Diaktifkan di Supabase</span>
               </div>
               <p className="text-amber-800 leading-relaxed">
@@ -471,7 +460,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-4 py-8 space-y-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-[#6C1DC9] shadow-[0_12px_28px_rgba(76,29,149,0.12)] ring-1 ring-purple-100">
-                <MessageSquare className="w-6 h-6" />
+                <YukuIcon name="messages" className="w-6 h-6" />
               </div>
               <div className="space-y-1 max-w-xs">
                 <p className="text-sm font-bold text-slate-800">
@@ -525,9 +514,9 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                       <span>{msg.pending ? 'Mengirim...' : timeStr}</span>
                       {isMine && !msg.pending && (
                         msg.is_read ? (
-                          <CheckCheck className="w-3.5 h-3.5 text-amber-300" />
+                          <YukuIcon name="checkDouble" className="w-3.5 h-3.5 text-amber-300" />
                         ) : (
-                          <Check className="w-3.5 h-3.5 text-purple-200" />
+                          <YukuIcon name="check" className="w-3.5 h-3.5 text-purple-200" />
                         )
                       )}
                     </div>
@@ -592,7 +581,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <>
-                <Send className="w-4 h-4" />
+                <YukuIcon name="send" className="w-4 h-4" />
                 <span className="hidden sm:inline">Kirim</span>
               </>
             )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarCheck, MapPin, MessageCircle } from 'lucide-react';
+import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { TalentProfile } from '../../types/talent';
 import { TalentAvailabilityRow } from '../../types/database';
@@ -140,10 +140,10 @@ export const TalentQuickFilter: React.FC<TalentQuickFilterProps> = ({ value, onC
   const options: { id: QuickFilter; label: string; icon?: React.ReactNode }[] = [
     { id: 'all', label: 'Semua' },
     ...(showToday
-      ? [{ id: 'today' as QuickFilter, label: 'Hari ini', icon: <CalendarCheck className="w-3.5 h-3.5" /> }]
+      ? [{ id: 'today' as QuickFilter, label: 'Hari ini', icon: <YukuIcon name="activity" className="w-3.5 h-3.5" /> }]
       : []),
-    { id: 'offline', label: 'Tatap muka', icon: <MapPin className="w-3.5 h-3.5" /> },
-    { id: 'online', label: 'Online', icon: <MessageCircle className="w-3.5 h-3.5" /> },
+    { id: 'offline', label: 'Tatap muka', icon: <YukuIcon name="location" className="w-3.5 h-3.5" /> },
+    { id: 'online', label: 'Online', icon: <YukuIcon name="messages" className="w-3.5 h-3.5" /> },
   ];
 
   return (

@@ -4,7 +4,7 @@ export type YukuIconName =
   | 'home' | 'explore' | 'activity' | 'messages' | 'menu' | 'profile'
   | 'friends' | 'music' | 'camera' | 'game' | 'sports'
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
-  | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional'
+  | 'payment' | 'settings' | 'notification' | 'favorite' | 'professional' | 'event'
   | 'pets' | 'education' | 'vehicle';
 
 type Props = { name: YukuIconName; className?: string; title?: string; variant?: 'tile' | 'plain' };
@@ -37,6 +37,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
     professional: <><path d="M8 3h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2Zm1 4h6V5h-6v2Z"/><path d="M2 11h20v3H2z" fill={plain ? "#FFFFFF" : "#7024C9"}/></>,
     pets: <><path d="M7 10.5c1.5 0 2.5-1.7 2.2-3.7C9 4.8 7.8 3.2 6.3 3.2S3.8 5 4.1 7c.3 2 1.4 3.5 2.9 3.5Zm10 0c1.5 0 2.6-1.5 2.9-3.5.3-2-.7-3.8-2.2-3.8s-2.7 1.6-2.9 3.6c-.3 2  .7 3.7 2.2 3.7ZM3.2 14.2c1.2-.9 2.7-.5 3.7.7l1.4 1.7c1 1.2 1.6 1.4 3.7 1.4s2.7-.2 3.7-1.4l1.4-1.7c1-1.2 2.5-1.6 3.7-.7 1.5 1.1 1.6 3.4.4 5-1 1.3-2.7 2-4.8 1.5-1.5-.3-2.8-.5-4.4-.5s-2.9.2-4.4.5c-2.1.5-3.8-.2-4.8-1.5-1.2-1.6-1.1-3.9.4-5Z"/></>,
     education: <><path d="m1.5 8.5 10-5 11 5-11 5-10-5Z"/><path d="M5 11v5.2c3.8 3 10.2 3 14 0V11l-7 3.2L5 11Z"/><path d="M21 9v6" fill="none" stroke={plain ? "#FFFFFF" : "#7024C9"} strokeWidth="1.8" strokeLinecap="round"/></>,
+    event: <><path d="M6 2.5a1.5 1.5 0 0 1 3 0V4h6V2.5a1.5 1.5 0 0 1 3 0V4h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V2.5ZM5 9v9.5h14V9H5Z"/><path d="m12 10.5 1.1 2.2 2.4.4-1.8 1.7.4 2.4-2.1-1.1-2.1 1.1.4-2.4-1.8-1.7 2.4-.4 1.1-2.2Z" fill={plain ? "#FFFFFF" : "#7024C9"}/></>,
     vehicle: <><path d="m4.2 10 1.5-4.2A2.7 2.7 0 0 1 8.2 4h7.6a2.7 2.7 0 0 1 2.5 1.8l1.5 4.2 1.3 1.1c.6.5.9 1.2.9 2v4.2c0 .9-.7 1.6-1.6 1.6h-.8v1a1.6 1.6 0 0 1-3.2 0v-1H7.6v1a1.6 1.6 0 0 1-3.2 0v-1h-.8A1.6 1.6 0 0 1 2 17.3v-4.2c0-.8.3-1.5.9-2L4.2 10Zm1.8-.3h12l-1.1-3.1a.8.8 0 0 0-.8-.6H7.9a.8.8 0 0 0-.8.6L6 9.7Z"/><circle cx="6.5" cy="14.5" r="1.3" fill={plain ? "#FFFFFF" : "#7024C9"}/><circle cx="17.5" cy="14.5" r="1.3" fill={plain ? "#FFFFFF" : "#7024C9"}/></>,
   };
   return <svg viewBox="0 0 24 24" className={className} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title} focusable="false" {...common}>{!plain && <rect x="1" y="1" width="22" height="22" rx="7" fill={plain ? "#FFFFFF" : "#7024C9"} />}{glyphs[name]}</svg>;

@@ -377,21 +377,10 @@
     background: #F7F7F8 !important;
     isolation: isolate;
   }
+  /* Legacy decorative wave is intentionally disabled; keep the neutral canvas clean. */
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
     content: none;
     display: none;
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    top: 0;
-    left: -12%;
-    width: 124%;
-    height: 250px;
-    background:
-      radial-gradient(ellipse 62% 54% at 12% 0%, rgba(112,36,201,.20), transparent 74%),
-      radial-gradient(ellipse 54% 48% at 88% 4%, rgba(112,36,201,.12), transparent 76%),
-      linear-gradient(180deg, rgba(237,226,250,.92) 0%, rgba(250,249,246,.78) 64%, rgba(250,249,246,0) 100%);
-    border-radius: 0 0 48% 18% / 0 0 18% 8%;
   }
   .native-app .yuku-app-shell:has(.yuku-app-home) > header,
   .native-app .yuku-app-shell:has(.yuku-app-home) > .yuku-app-header {

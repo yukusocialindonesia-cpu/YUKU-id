@@ -1340,3 +1340,50 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     z-index: 60 !important;
   }
 }
+
+
+/* WEB BERANDA — match the supplied Android reference at phone widths.
+   The previous 112px activity tiles and 232px bottom clearance made the
+   web layout taller than the Android screen. Keep service cards roomy,
+   restore compact activity tiles, and use the same dock clearance as native. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
+    min-height: 92px !important;
+    height: 92px !important;
+    padding: 8px 5px !important;
+    gap: 5px !important;
+    justify-content: center !important;
+    border-radius: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    flex: 0 0 36px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
+    min-height: 30px !important;
+    height: auto !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
+    padding-bottom: 16px !important;
+    scroll-margin-bottom: 84px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
+    padding-bottom: 8px !important;
+  }
+
+  /* The shell already reserves room for the floating five-tab dock.
+     Match the native 84px + safe-area scroll clearance instead of stacking
+     another oversized 232px blank area below the page. */
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+}

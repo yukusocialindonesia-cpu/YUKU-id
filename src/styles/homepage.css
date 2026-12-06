@@ -288,7 +288,6 @@
   }
 
   /* Small brand marker under section headings, not a decorative divider everywhere. */
-  .native-app .yuku-app-home .yuku-home-categories h2::after,
   .native-app .yuku-app-home .yuku-home-featured h2::after,
   .native-app .yuku-app-home .yuku-home-professional-services h2::after {
     content: "";

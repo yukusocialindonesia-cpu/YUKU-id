@@ -167,7 +167,7 @@ html, body, #root {
   margin-inline: auto !important;
   box-sizing: border-box !important;
   transform: none !important;
-  padding: 8px 8px 8px !important;
+  padding: 6px 8px 6px !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
   background: #FFFFFF !important;
@@ -192,7 +192,7 @@ html, body, #root {
   display: flex !important;
   width: 100% !important;
   min-width: 0 !important;
-  min-height: 50px !important;
+  min-height: 46px !important;
   padding: 4px 1px !important;
   border-radius: 14px !important;
   touch-action: manipulation;
@@ -385,4 +385,14 @@ html, body, #root {
 .native-app .yuku-app-bottom-nav button:focus:not(:focus-visible) {
   outline: none !important;
   box-shadow: none !important;
+}
+
+
+/* Final Android Beranda polish: compact dock and clearer activity tiles. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group {
+    border: 1px solid #E7E7EB !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(61, 35, 91, .045) !important;
+  }
 }

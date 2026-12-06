@@ -73,10 +73,10 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const homepageCategories = [...matchedHomepageCategories, ...additionalHomepageCategories];
 
   return (
-    <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center sm:mb-5">
-          <h2 className="text-[18px] font-extrabold tracking-[-0.035em] text-[#24212A] sm:text-2xl">
+    <section className={`yuku-home-activity-categories relative w-full pt-2 pb-4 sm:py-8 ${isAndroidNative ? "bg-[#6C1CC9]" : "bg-transparent"}`}>
+      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "px-0" : "px-3 sm:px-6 lg:px-8"}`}>
+        <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-5 pt-2" : ""}`}>
+          <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#24212A]"}`}>
             Pilih Aktivitas
           </h2>
         </div>
@@ -108,7 +108,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className={`grid grid-cols-3 gap-x-2 gap-y-4 rounded-2xl sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? 'bg-[#6C1CC9] p-2' : ''}`}
+            className={`grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "px-3 pb-3" : "gap-y-4"}`}
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat, index) => (

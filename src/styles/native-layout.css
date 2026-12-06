@@ -1138,3 +1138,105 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 12px !important;
   }
 }
+
+
+/* FINAL MOBILE WEB HOMEPAGE POLISH — fix card text width and dock overlap.
+   Scoped to browser mobile only; native Android and desktop remain unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) 16px !important;
+    align-items: center !important;
+    column-gap: 9px !important;
+    min-height: 116px !important;
+    height: auto !important;
+    padding: 12px 10px !important;
+    overflow: hidden !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > .yuku-home-service-mode-icon {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex: none !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-self: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    display: block !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    display: -webkit-box !important;
+    overflow: hidden !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    padding-top: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > svg {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
+    min-height: 92px !important;
+    height: 92px !important;
+    padding: 8px 5px !important;
+    gap: 5px !important;
+    justify-content: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
+    min-height: 30px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
+    padding-top: 0 !important;
+    padding-bottom: 10px !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(184px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(184px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
+    padding-bottom: 24px !important;
+    scroll-margin-bottom: 184px !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav {
+    z-index: 60 !important;
+  }
+}

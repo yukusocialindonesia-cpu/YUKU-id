@@ -30,7 +30,7 @@
                 <data
                     android:scheme="yuku"
                     android:host="auth"
-                    android:path="/callback" />
+                    android:pathPrefix="/callback" />
             </intent-filter>
 
         </activity>

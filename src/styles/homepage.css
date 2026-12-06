@@ -1622,3 +1622,31 @@
     transition: none !important;
   }
 }
+
+
+/* Android Beranda category icon size lock.
+   Older generic homepage rules set category glyphs to 34px; mascot icons must stay 72px. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span.yuku-activity-icon--mascot {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    flex: 0 0 72px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span.yuku-activity-icon--mascot > svg {
+    display: block !important;
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+  }
+}

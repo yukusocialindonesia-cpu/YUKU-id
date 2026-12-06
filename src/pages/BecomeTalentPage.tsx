@@ -25,7 +25,6 @@ import { ActivityCategory } from '../types/talent';
 import { fetchCategoriesFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
 import { getEmailConfirmationRedirect } from '../lib/authRedirect';
-import { getEmailConfirmationRedirect } from '../lib/authRedirect';
 import { useAuth } from '../contexts/AuthContext';
 import { INDONESIA_REGENCY_CITIES } from '../utils/indonesiaRegencies';
 import { PhotoCropEditor } from '../components/common/PhotoCropEditor';

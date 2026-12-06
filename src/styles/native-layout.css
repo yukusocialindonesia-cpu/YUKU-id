@@ -513,10 +513,6 @@ html:not(.native-app) .yuku-app-home {
 html:not(.native-app) body:has(.yuku-app-explore) {
   background-color: #F7F7F8 !important;
   background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
 }
 html:not(.native-app) body:has(.yuku-app-explore) #root,
 html:not(.native-app) body:has(.yuku-app-explore) #root > div,

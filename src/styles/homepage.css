@@ -1641,3 +1641,23 @@
     border-color: #E7E7EB !important;
   }
 }
+
+
+/* Beranda icon color contract: keep solid YUKU purple icons from being
+   overwritten by legacy white-tile treatments later in this stylesheet. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-service-mode-icon,
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
+    background: #6418B8 !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
+    color: #FFFFFF !important;
+    stroke: currentColor !important;
+    filter: none !important;
+  }
+}

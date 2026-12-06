@@ -234,10 +234,11 @@
   /* Keep the hero image on the same neutral canvas as the rest of the homepage. */
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative !important;
+    z-index: 1;
     isolation: isolate;
     overflow: hidden !important;
     border: 1px solid #E7E7EB !important;
-    border-radius: 22px !important;
+    border-radius: 27px !important;
     background: #F7F7F8 !important;
     box-shadow: 0 8px 20px rgba(41,35,51,.07) !important;
   }
@@ -545,18 +546,8 @@
 
 
 
-/* YUKU Beranda banner — unified ivory/purple frame and restrained wave ornament. */
+/* Keep the hero's inner pagination pill rounded. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
-    position: relative;
-    z-index: 1;
-    border: 1px solid rgba(255,255,255,.88);
-    border-radius: 27px !important;
-    box-shadow:
-      0 8px 20px rgba(52,24,83,.13),
-      inset 0 1px 0 rgba(255,255,255,.24);
-  }
-
   .native-app .yuku-app-home .yuku-home-mobile-hero > div > div:last-child {
     border-radius: 999px;
   }

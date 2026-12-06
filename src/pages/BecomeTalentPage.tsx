@@ -112,14 +112,30 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       // pulihkan draf aman dari metadata akun yang dibuat saat sign-up.
       const raw = localStorage.getItem(TALENT_DRAFT_KEY);
       const metadataDraft = currentSessionUser.user_metadata?.talent_registration_draft;
-      const draft = (raw ? JSON.parse(raw) : metadataDraft) as Record<string, unknown> | null;
+      const accountEmail = (currentSessionUser.email || '').trim().toLowerCase();
+      let draft = metadataDraft as Record<string, unknown> | null;
+
+      // Draf lokal hanya dipakai untuk akun yang sama. Jika berasal dari akun
+      // lain atau rusak, bersihkan lalu tetap coba draf aman dari metadata akun.
+      if (raw) {
+        try {
+          const localDraft = JSON.parse(raw) as Record<string, unknown> | null;
+          const localEmail = typeof localDraft?.email === 'string'
+            ? localDraft.email.trim().toLowerCase()
+            : '';
+          if (localDraft && typeof localDraft === 'object' && localEmail && localEmail === accountEmail) {
+            draft = localDraft;
+          } else {
+            localStorage.removeItem(TALENT_DRAFT_KEY);
+          }
+        } catch {
+          localStorage.removeItem(TALENT_DRAFT_KEY);
+        }
+      }
+
       if (!draft || typeof draft !== 'object') return;
       const draftEmail = typeof draft.email === 'string' ? draft.email.trim().toLowerCase() : '';
-      const accountEmail = (currentSessionUser.email || '').trim().toLowerCase();
-      if (!draftEmail || !accountEmail || draftEmail !== accountEmail) {
-        localStorage.removeItem(TALENT_DRAFT_KEY);
-        return;
-      }
+      if (!draftEmail || !accountEmail || draftEmail !== accountEmail) return;
       setFormData((prev) => ({
         ...prev,
         fullName: typeof draft.fullName === 'string' ? draft.fullName : prev.fullName,
@@ -426,7 +442,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             }
           }
           try {
-            const { password: _pw, ktpNumber: _ktp, agreeTerms: _t, agreeAge18: _a, ...safeDraft } = formData;
+            const {
+              password: _pw,
+              ktpNumber: _ktp,
+              dateOfBirth: _dob,
+              agreeTerms: _t,
+              agreeAge18: _a,
+              ...safeDraft
+            } = formData;
             localStorage.setItem(TALENT_DRAFT_KEY, JSON.stringify(safeDraft));
           } catch {
             // Abaikan jika penyimpanan browser tidak tersedia

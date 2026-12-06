@@ -93,7 +93,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         alt="YUKU — Real Friends. Real Moments."
         className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
         loading="eager"
-        onError={logoFallback}
+        onError={hideBrokenImage}
       />
     </div>
   );

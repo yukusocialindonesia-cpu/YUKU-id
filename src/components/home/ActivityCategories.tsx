@@ -108,7 +108,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6"
+            className={`grid grid-cols-3 gap-x-2 gap-y-4 rounded-2xl sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? 'bg-[#6C1CC9] p-2' : ''}`}
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat, index) => (
@@ -117,7 +117,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[100px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'bg-[#5A16B0] text-white shadow-md' : 'bg-[#6C1CC9] text-white shadow-sm') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
+                className={`group flex min-h-[100px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'bg-white/15 text-white' : 'bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
                 <motion.span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[72px] w-[72px] drop-shadow-[0_4px_5px_rgba(70,25,120,0.24)]' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative top-[3px] flex shrink-0 items-center justify-center`}
@@ -150,7 +150,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
                 </motion.span>
-                <span className={`relative top-[3px] line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
+                <span className={`relative top-[3px] line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-white' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
               </motion.button>

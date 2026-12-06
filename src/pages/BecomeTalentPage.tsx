@@ -168,7 +168,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     const safeDraft = {
       fullName: formData.fullName,
       email: accountEmail,
-      phone: formData.phone,
       city: formData.city,
       gender: formData.gender,
       headline: formData.headline,

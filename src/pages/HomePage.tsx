@@ -299,6 +299,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
               />
             );
           })}
+            {!mobileHeroHasVisibleImage && heroSlidesLoaded && (
+              <div className="absolute inset-0 z-10 flex flex-col justify-between bg-gradient-to-br from-[#35105F] via-[#6418B8] to-[#8B35D8] p-5 text-white">
+                <div>
+                  <p className="mb-2 text-[9px] font-black tracking-[0.2em] text-white/75">YUKU SOCIAL</p>
+                  <h2 className="max-w-[270px] text-[clamp(23px,6vw,30px)] font-black leading-[1.08] tracking-[-0.045em]">Cari teman untuk setiap momen.</h2>
+                  <p className="mt-2 max-w-[250px] text-[11px] leading-relaxed text-white/85">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
+                </div>
+                <span className="self-end rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9px] font-bold tracking-wide text-white/85">REAL FRIENDS. REAL MOMENTS.</span>
+              </div>
+            )}
             {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-[#24103F]/80 via-[#24103F]/30 to-transparent" />}
             <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
               <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white px-6 text-[12px] font-extrabold text-[#53169D] shadow-[0_5px_16px_rgba(28,10,48,0.22)] transition hover:bg-[#F7F0FF] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">

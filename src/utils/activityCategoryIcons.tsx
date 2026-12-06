@@ -60,6 +60,44 @@ export const resolveActivityCategoryIcon = (
   return 'conversation';
 };
 
+// Sembilan kategori resmi Beranda yang memiliki maskot. Nama berkas di
+// public/activity-icons/maskot/{64,128,256}/<kunci>.png sama dengan kunci ini.
+const MASCOT_CATEGORY_KEYS = new Set<string>([
+  'belajar-produktivitas',
+  'belanja-lifestyle',
+  'game-online-mabar',
+  'jalan-wisata',
+  'kreatif-konten',
+  'menghadiri-acara',
+  'ngopi-makan',
+  'olahraga-hobi',
+  'teman-mengobrol',
+]);
+
+export const hasActivityCategoryMascot = (categoryKey?: string): boolean =>
+  !!categoryKey && MASCOT_CATEGORY_KEYS.has(categoryKey);
+
+/** Maskot YUKU untuk kategori resmi. Gambar dekoratif: nama kategori sudah tampil sebagai teks. */
+export const renderActivityCategoryMascot = (
+  categoryKey: string,
+  className: string,
+): ReactNode => {
+  const base = '/activity-icons/maskot';
+  return (
+    <img
+      src={`${base}/128/${categoryKey}.png`}
+      srcSet={`${base}/64/${categoryKey}.png 1x, ${base}/128/${categoryKey}.png 2x, ${base}/256/${categoryKey}.png 3x`}
+      alt=""
+      width={56}
+      height={56}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className={className}
+    />
+  );
+};
+
 /** Activity categories use the same solid YUKU pictogram family and purple treatment. */
 export const renderActivityCategoryIcon = (
   iconName: string,

@@ -76,6 +76,12 @@
   45%, 75% { opacity: .9; transform: translateY(-1px); }
 }
 
+/* Maskot sudah membawa propnya sendiri; hiasan ::after di atas dimatikan agar tidak tumpang tindih. */
+.yuku-activity-icon--mascot::after {
+  content: none;
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .yuku-activity-icon::after { animation: none !important; }
 }

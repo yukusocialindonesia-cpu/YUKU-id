@@ -75,6 +75,7 @@ const release = await fetch(`${projectUrl}/rest/v1/yuku_ota_releases`, {
   },
   body: JSON.stringify({
     app_id: "yuku.app",
+    platform: "shared",
     version,
     bundle_path: bundlePath,
     checksum: finalChecksum,

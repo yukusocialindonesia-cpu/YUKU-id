@@ -903,6 +903,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <label className="block font-bold text-slate-700 mb-1">
                           Lokasi Layanan *
                         </label>
+                        <p className="text-[10px] text-slate-500 mb-1">Pilih kabupaten/kota tempat Anda menyediakan layanan.</p>
                         <div className="relative">
                           <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
@@ -992,6 +993,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         onChange={(e) => setFormData({ ...formData, ktpNumber: e.target.value.replace(/\D/g, '') })}
                         className="w-full p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
                       />
+                      <p className="text-[10px] text-slate-500 mt-1">Masukkan 16 digit NIK sesuai e-KTP. Angka tidak ditampilkan saat diketik.</p>
                     </div>
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
@@ -1007,8 +1009,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         }}
                         className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
-                      <span className="text-[10px] text-slate-400 mt-1 block">
-                        *Tersimpan di bucket storage privat terisolasi (hanya diverifikasi oleh Admin YUKU).
+                      <span className="text-[10px] text-slate-500 mt-1 block">
+                        Pastikan seluruh bagian KTP terlihat dan tulisan terbaca jelas, tidak silau atau tertutup. Dokumen disimpan secara privat dan hanya diperiksa Admin YUKU.
                       </span>
                     </div>
                     <div>
@@ -1021,8 +1023,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
                         className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
-                      <span className="text-[10px] text-slate-400 mt-1 block">
-                        *Selfie wajah biasa, tidak perlu memegang KTP. Hanya Admin berwenang yang dapat memeriksa.
+                      <span className="text-[10px] text-slate-500 mt-1 block">
+                        Ambil foto wajah dengan pencahayaan cukup dan wajah terlihat jelas. Tidak perlu memegang KTP. Foto bersifat privat dan hanya diperiksa Admin berwenang.
                       </span>
                     </div>
                   </div>}
@@ -1057,6 +1059,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
                         />
                       </div>
+                      <p className="text-[10px] text-slate-500 mt-1">Gunakan foto yang jelas agar calon pengguna mudah mengenali profil Anda.</p>
                       {avatarFile && (
                         <p className="text-[11px] text-emerald-700 mt-1">Dipilih: {avatarFile.name}</p>
                       )}
@@ -1065,9 +1068,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
                   {/* Activity Checkboxes */}
                   <div>
-                    <label className="block font-bold text-slate-700 mb-2">
+                    <label className="block font-bold text-slate-700 mb-1">
                       Pilih Aktivitas yang Ingin Kamu Temani:
                     </label>
+                    <p className="text-[10px] text-slate-500 mb-2">Pilih aktivitas yang sesuai dengan minat Anda. Contoh pada tiap kategori dapat membantu memberi gambaran layanan.</p>
                     {isLoadingCategories ? (
                       <div className="flex items-center gap-2 p-4 text-xs text-slate-500 bg-slate-50 rounded-lg">
                         <Loader2 className="w-4 h-4 animate-spin text-purple-600" />

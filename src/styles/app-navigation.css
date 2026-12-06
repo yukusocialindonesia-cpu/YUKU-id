@@ -318,7 +318,7 @@ html, body, #root {
   box-sizing: border-box !important;
   min-height: calc(var(--yuku-native-safe-top) + 50px) !important;
   padding: calc(var(--yuku-native-safe-top) + 2px) 16px 2px !important;
-  background: #F7F7F8 !important;
+  background: #FFFFFF !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -331,23 +331,7 @@ html, body, #root {
   object-fit: contain !important;
 }
 
-/* Beranda activity icons: compact white tile restored, with a subtle border and purple pictogram. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 32px !important;
-    height: 32px !important;
-    flex: 0 0 32px !important;
-    border-radius: 9px !important;
-    background: #FFFFFF !important;
-    border: 1px solid #ECE7F2 !important;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 20px !important;
-    height: 20px !important;
-  }
-}
+/* Native Beranda category icons are governed by the dedicated 72px purple-panel rules in homepage.css. */
 @media (min-width: 768px) {
   .yuku-home-categories button.group > span:first-child {
     width: 32px;
@@ -360,23 +344,6 @@ html, body, #root {
 }
 
 
-/* Beranda activity icons — preserve the white tile and unique pictograms;
-   match only the restrained glossy/raised finish used by Jasa Profesional. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    color: #6819C8 !important;
-    border: 1px solid rgba(255,255,255,.82) !important;
-    box-shadow:
-      0 4px 9px rgba(65,35,99,.12),
-      0 1px 2px rgba(65,35,99,.08),
-      inset 0 1px 0 rgba(255,255,255,.92),
-      inset 0 -2px 3px rgba(65,35,99,.06) !important;
-    transform: translateY(-1px);
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    filter: drop-shadow(0 1px 0 rgba(255,255,255,.78));
-  }
-}
 
 /* Android WebView touch-artifact guard.
    Avoid composited scale/filter layers on the homepage category grid and bottom dock:

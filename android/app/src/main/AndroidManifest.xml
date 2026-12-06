@@ -33,17 +33,6 @@
                     android:path="/callback" />
             </intent-filter>
 
-            <!-- Supabase email confirmation callback: yuku://auth/callback -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="yuku"
-                    android:host="auth"
-                    android:path="/callback" />
-            </intent-filter>
-
         </activity>
 
         <provider

@@ -256,6 +256,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
         </div>
       </div>
+
+      <section className="yuku-home-welcome" aria-label="Selamat datang di YUKU">
+        <p>REAL FRIENDS. REAL MOMENTS.</p>
+        <h1>Ada momen apa <span>hari ini?</span></h1>
+        <div>Temukan teman untuk melakukan hal yang kamu suka.</div>
+      </section>
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />

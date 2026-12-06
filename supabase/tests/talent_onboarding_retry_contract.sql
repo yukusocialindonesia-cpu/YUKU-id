@@ -69,7 +69,7 @@ BEGIN
     SELECT 1
     FROM pg_trigger t
     WHERE t.tgrelid = 'public.user_identities'::regclass
-      AND t.tgname = 'a_guard_ktp_verified_requires_valid_identity'
+      AND t.tgfoid = 'public.guard_ktp_verified_requires_valid_identity()'::regprocedure
       AND NOT t.tgisinternal
   ) INTO v_trigger_exists;
 

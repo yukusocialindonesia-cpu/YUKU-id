@@ -252,7 +252,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             {visibleTalents.map((talent, i) => (
               <motion.div
                 key={talent.id}
-                className="flex w-[54vw] min-w-[164px] max-w-[204px] shrink-0 snap-start rounded-[18px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
+                className="flex w-[58vw] min-w-[188px] max-w-[220px] shrink-0 snap-start rounded-[20px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
                 whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
@@ -266,6 +266,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
                   mediaTypes={mediaTypesByTalent[talent.id] ?? []}
                   showPrice={true}
                   compact={true}
+                  compactCta={true}
                 />
               </motion.div>
             ))}

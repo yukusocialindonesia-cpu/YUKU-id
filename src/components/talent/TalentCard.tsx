@@ -119,10 +119,20 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
             </span>
           )}
-          {isNew && (
-            <span className="absolute right-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-0 text-[8px] font-extrabold leading-tight tracking-wide text-[#6819C8] shadow-sm">
-              BARU
-            </span>
+          {(availableToday || isNew) && (
+            <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
+              {availableToday && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-[#123C2C]/90 px-2 py-1 text-[8px] font-extrabold leading-none tracking-wide text-white shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#8EF0B2]" />
+                  TERSEDIA
+                </span>
+              )}
+              {isNew && (
+                <span className="inline-flex items-center rounded-full bg-white/95 px-1.5 py-1 text-[8px] font-extrabold leading-none tracking-wide text-[#6819C8] shadow-sm">
+                  BARU
+                </span>
+              )}
+            </div>
           )}
           <div className="yuku-talent-card-compact-content absolute inset-x-3 bottom-3 text-white">
             {!servicesAfterName && activityLabels.length > 0 && (

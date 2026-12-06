@@ -33,6 +33,22 @@ html, body, #root {
   background-image: none !important;
   background-color: #F7F7F8 !important;
 }
+
+/* Beranda owns a pure-white canvas; keep the shared app shell from tinting it gray.
+   This rule lives after the generic native canvas rules because app-navigation.css
+   is imported last in index.css. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-app-home),
+  .native-app #root:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home),
+  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-home,
+  .native-app .yuku-app-home.yuku-home-feed {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+}
 .native-app .yuku-app-home .yuku-home-service-mode-card,
 .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
 .native-app .yuku-app-home .yuku-home-professional-services article {

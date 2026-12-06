@@ -74,7 +74,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
-      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[24px] bg-[#54158F] py-4 shadow-[0_10px_24px_rgba(54,16,94,0.18)]" : "px-3 sm:px-6 lg:px-8"}`}>
+      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[24px] bg-[#6C1CC9] py-4 shadow-[0_10px_24px_rgba(70,25,120,0.16)]" : "px-3 sm:px-6 lg:px-8"}`}>
         <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-5 pt-1" : ""}`}>
           <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#24212A]"}`}>
             Pilih Aktivitas
@@ -88,7 +88,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             ))}
           </div>
         ) : errorMsg ? (
-          <div className={`flex items-center justify-between gap-4 rounded-2xl p-4 text-xs ${isAndroidNative ? "bg-white text-[#54158F]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
+          <div className={`flex items-center justify-between gap-4 rounded-2xl p-4 text-xs ${isAndroidNative ? "bg-white text-[#6C1CC9]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMsg}</span>

@@ -54,6 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
 
       - name: Install dependencies
         run: npm ci
@@ -78,7 +79,7 @@ jobs:
           set -euo pipefail
           for attempt in 1 2 3 4; do
             echo "Android build attempt ${attempt}/4"
-            if ./gradlew assembleDebug --no-daemon --max-workers=2; then
+            if ./gradlew assembleDebug --no-daemon --build-cache --parallel --max-workers=2; then
               exit 0
             fi
             if [ "$attempt" -lt 4 ]; then

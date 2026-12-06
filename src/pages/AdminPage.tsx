@@ -81,6 +81,8 @@ interface TalentCurationItem {
   is_verified_18?: boolean;
 }
 
+type AdminServiceRef = { talent_id: string; activity_category_id: string };
+
 interface AdminPayoutItem {
   id: string;
   payout_number: string;
@@ -358,15 +360,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setApprovedTalentServices(approvedServices || []);
         setTalentServiceHistory(serviceHistory || []);
 
-        const serviceTalentIds = Array.from(new Set((serviceRequests || []).map((r) => r.talent_id)));
-        const serviceCategoryIds = Array.from(new Set((serviceRequests || []).map((r) => r.activity_category_id)));
+        const serviceTalentIds = Array.from(new Set((serviceRequests || []).map((r: AdminServiceRef) => r.talent_id)));
+        const serviceCategoryIds = Array.from(new Set((serviceRequests || []).map((r: AdminServiceRef) => r.activity_category_id)));
         const [{ data: serviceTalentProfiles }, { data: serviceCategoryRows }] = await Promise.all([
           serviceTalentIds.length ? supabase.from('talent_profiles').select('id,display_name,city').in('id', serviceTalentIds) : Promise.resolve({ data: [] as any[] }),
           serviceCategoryIds.length ? supabase.from('activity_categories').select('id,title').in('id', serviceCategoryIds) : Promise.resolve({ data: [] as any[] }),
         ]);
         const serviceTalentMap = new Map((serviceTalentProfiles || []).map((t) => [t.id, t]));
         const serviceCategoryMap = new Map((serviceCategoryRows || []).map((c) => [c.id, c.title]));
-        setPendingTalentServices((serviceRequests || []).map((r) => ({
+        setPendingTalentServices((serviceRequests || []).map((r: AdminServiceRef) => ({
           ...r,
           talent_name: serviceTalentMap.get(r.talent_id)?.display_name || 'Talent',
           talent_city: serviceTalentMap.get(r.talent_id)?.city || '-',
@@ -374,22 +376,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         })));
 
         const allServiceTalentIds = Array.from(new Set([
-          ...(approvedServices || []).map((r) => r.talent_id),
-          ...(serviceHistory || []).map((r) => r.talent_id),
+          ...(approvedServices || []).map((r: AdminServiceRef) => r.talent_id),
+          ...(serviceHistory || []).map((r: AdminServiceRef) => r.talent_id),
         ]));
-        const allServiceCategoryIds = Array.from(new Set((approvedServices || []).map((r) => r.activity_category_id)));
+        const allServiceCategoryIds = Array.from(new Set((approvedServices || []).map((r: AdminServiceRef) => r.activity_category_id)));
         const [{ data: allTalentProfiles }, { data: allCategories }] = await Promise.all([
           allServiceTalentIds.length ? supabase.from('talent_profiles').select('id,display_name').in('id', allServiceTalentIds) : Promise.resolve({ data: [] as any[] }),
           allServiceCategoryIds.length ? supabase.from('activity_categories').select('id,title').in('id', allServiceCategoryIds) : Promise.resolve({ data: [] as any[] }),
         ]);
         const allTalentMap = new Map((allTalentProfiles || []).map((t) => [t.id, t.display_name]));
         const allCategoryMap = new Map((allCategories || []).map((c) => [c.id, c.title]));
-        setApprovedTalentServices((approvedServices || []).map((r) => ({
+        setApprovedTalentServices((approvedServices || []).map((r: AdminServiceRef) => ({
           ...r,
           talent_name: allTalentMap.get(r.talent_id) || 'Talent',
           category_title: allCategoryMap.get(r.activity_category_id) || r.activity_category_id,
         })));
-        setTalentServiceHistory((serviceHistory || []).map((r) => ({
+        setTalentServiceHistory((serviceHistory || []).map((r: AdminServiceRef) => ({
           ...r,
           talent_name: allTalentMap.get(r.talent_id) || 'Talent',
         })));

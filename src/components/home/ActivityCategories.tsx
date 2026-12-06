@@ -73,7 +73,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const homepageCategories = [...matchedHomepageCategories, ...additionalHomepageCategories];
 
   return (
-    <section className={`yuku-home-activity-categories relative w-full pt-2 pb-4 sm:py-8 ${isAndroidNative ? "bg-[#6C1CC9]" : "bg-transparent"}`}>
+    <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
       <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[24px] border border-[#6C1CC9]/15 bg-white py-3 shadow-[0_4px_16px_rgba(70,25,120,0.06)]" : "px-3 sm:px-6 lg:px-8"}`}>
         <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-5 pt-1" : ""}`}>
           <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#54158F]" : "text-[#24212A]"}`}>

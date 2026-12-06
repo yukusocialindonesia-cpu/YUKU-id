@@ -1050,3 +1050,27 @@
     border-radius: 15px !important;
   }
 }
+
+
+/* Jelajah Android — only compact the promotion banner and service-mode selector. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
+    height: 112px !important;
+    min-height: 112px !important;
+    border-radius: 16px !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] > div {
+    min-height: 46px !important;
+    padding: 4px !important;
+    align-items: stretch !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.1 !important;
+  }
+}

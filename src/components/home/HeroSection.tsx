@@ -44,7 +44,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
-  const [fallbackOk, setFallbackOk] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
@@ -186,18 +185,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             aria-hidden="true"
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
-        ) : fallbackOk ? (
-          <div className="absolute top-0 right-0 h-full w-full md:w-[60%]">
-            <img
-              src="/hero-home.jpg"
-              alt=""
-              aria-hidden="true"
-              onError={() => setFallbackOk(false)}
-              className="w-full h-full object-cover object-[60%_18%] md:[mask-image:linear-gradient(to_left,black_72%,transparent)]"
-            />
-          </div>
         ) : (
-          <div className="absolute top-0 right-0 h-full w-full md:w-[60%] bg-[#3D1174] opacity-90 md:rounded-l-[8rem]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#F7F4FB] via-[#F0E8FC] to-[#6418B8] md:rounded-l-[8rem]" />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

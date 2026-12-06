@@ -156,7 +156,6 @@
 /* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
  .yuku-explore-filter-sticky {
   background: #F7F7F8 !important;
-  background-color: #F7F7F8 !important;
   border-bottom: 0;
   box-shadow: none;
   isolation: isolate;
@@ -434,7 +433,6 @@ html {
   margin-top: 0 !important;
   padding-top: 2px !important;
   background: #F7F7F8 !important;
-  background-color: #F7F7F8 !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -482,7 +480,6 @@ html {
 .native-app body:has(.yuku-app-home) .yuku-app-shell > main,
 .native-app .yuku-app-home {
   background: transparent !important;
-  background-color: transparent !important;
   background-image: none !important;
 }
 /* Legacy homepage decoration stays disabled in the current solid-canvas design. */
@@ -611,7 +608,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     min-height: 0 !important;
     padding-bottom: 0 !important;
     background: transparent !important;
-    background-color: transparent !important;
     background-image: none !important;
   }
 
@@ -834,7 +830,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-explore-filter-sticky {
     background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -1556,7 +1551,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   /* Same neutral page canvas and the same framed banner as native Android. */
   html:not(.native-app) .yuku-app-home {
     background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
     background-image: none !important;
   }
 

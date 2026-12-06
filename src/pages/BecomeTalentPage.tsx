@@ -517,43 +517,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         }
       }
 
-      // 5. Upload KTP to storage bucket ktp-documents if provided (using user folder prefix as required by RLS)
-      let uploadedKtpPath: string | null = null;
-
-      if (ktpFile) {
-        const fileExt = ktpFile.name.split('.').pop() || 'jpg';
-        const storagePath = `${activeUserId}/ktp_${Date.now()}.${fileExt}`;
-        const { data: uploadData, error: uploadError } = await supabase.storage
-          .from('ktp-documents')
-          .upload(storagePath, ktpFile, {
-            upsert: false,
-          });
-
-        if (uploadError || !uploadData) {
-          throw new Error(`Gagal mengunggah dokumen KTP: ${uploadError?.message || 'Upload gagal'}`);
-        }
-
-        uploadedKtpPath = storagePath;
-      }
-
-      // 6. Upload selfie biasa ke bucket privat untuk ditinjau Admin.
-      let uploadedSelfiePath: string | null = null;
-      if (selfieFile) {
-        const selfieExt = selfieFile.name.split('.').pop() || 'jpg';
-        const selfiePath = `${activeUserId}/selfie_${Date.now()}.${selfieExt}`;
-        const { data: selfieUploadData, error: selfieUploadError } = await supabase.storage
-          .from('ktp-documents')
-          .upload(selfiePath, selfieFile, { upsert: false });
-        if (selfieUploadError || !selfieUploadData) {
-          throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
-        }
-        uploadedSelfiePath = selfiePath;
-      }
-
-      // 6. Save public.user_identities (trigger moves complete evidence to pending_review).
+      // 5. Read identity state before uploading evidence. If the previous attempt
+      // already committed the identity application, do not upload duplicate files
+      // or mutate legal data that is now locked for Admin review.
       const { data: existingIdentity, error: identityLookupError } = await supabase
         .from('user_identities')
-        .select('id')
+        .select('id, ktp_verification_status')
         .eq('id', activeUserId)
         .maybeSingle();
 
@@ -561,28 +530,64 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         throw new Error(`Gagal memeriksa data identitas: ${identityLookupError.message}`);
       }
 
-      const identityFields: Record<string, any> = {
-        full_legal_name: formData.fullName.trim(),
-        date_of_birth: formData.dateOfBirth,
-        emergency_contact_phone: formData.phone.trim(),
-      };
+      const identityAlreadySubmitted = Boolean(
+        existingIdentity &&
+        ['pending_review', 'verified'].includes(existingIdentity.ktp_verification_status)
+      );
 
-      if (formData.ktpNumber.trim()) {
-        identityFields.ktp_number = formData.ktpNumber.trim();
-      }
-      if (uploadedKtpPath) {
-        identityFields.ktp_storage_path = uploadedKtpPath;
-      }
-      if (uploadedSelfiePath) {
-        identityFields.selfie_storage_path = uploadedSelfiePath;
-      }
+      if (!identityAlreadySubmitted) {
+        // Upload KTP and selfie only while identity evidence is still editable.
+        let uploadedKtpPath: string | null = null;
+        if (ktpFile) {
+          const fileExt = ktpFile.name.split('.').pop() || 'jpg';
+          const storagePath = `${activeUserId}/ktp_${Date.now()}.${fileExt}`;
+          const { data: uploadData, error: uploadError } = await supabase.storage
+            .from('ktp-documents')
+            .upload(storagePath, ktpFile, { upsert: false });
 
-      const { error: identityError } = existingIdentity
-        ? await supabase.from('user_identities').update(identityFields).eq('id', activeUserId)
-        : await supabase.from('user_identities').insert({ id: activeUserId, ...identityFields });
+          if (uploadError || !uploadData) {
+            throw new Error(`Gagal mengunggah dokumen KTP: ${uploadError?.message || 'Upload gagal'}`);
+          }
+          uploadedKtpPath = storagePath;
+        }
 
-      if (identityError) {
-        throw new Error(`Gagal menyimpan data identitas legal: ${identityError.message}`);
+        let uploadedSelfiePath: string | null = null;
+        if (selfieFile) {
+          const selfieExt = selfieFile.name.split('.').pop() || 'jpg';
+          const selfiePath = `${activeUserId}/selfie_${Date.now()}.${selfieExt}`;
+          const { data: selfieUploadData, error: selfieUploadError } = await supabase.storage
+            .from('ktp-documents')
+            .upload(selfiePath, selfieFile, { upsert: false });
+
+          if (selfieUploadError || !selfieUploadData) {
+            throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
+          }
+          uploadedSelfiePath = selfiePath;
+        }
+
+        const identityFields: Record<string, any> = {
+          full_legal_name: formData.fullName.trim(),
+          date_of_birth: formData.dateOfBirth,
+          emergency_contact_phone: formData.phone.trim(),
+        };
+
+        if (formData.ktpNumber.trim()) {
+          identityFields.ktp_number = formData.ktpNumber.trim();
+        }
+        if (uploadedKtpPath) {
+          identityFields.ktp_storage_path = uploadedKtpPath;
+        }
+        if (uploadedSelfiePath) {
+          identityFields.selfie_storage_path = uploadedSelfiePath;
+        }
+
+        const { error: identityError } = existingIdentity
+          ? await supabase.from('user_identities').update(identityFields).eq('id', activeUserId)
+          : await supabase.from('user_identities').insert({ id: activeUserId, ...identityFields });
+
+        if (identityError) {
+          throw new Error(`Gagal menyimpan data identitas legal: ${identityError.message}`);
+        }
       }
 
       // 7. Apply optional referral code (1-tier permanent, anti self-referral)

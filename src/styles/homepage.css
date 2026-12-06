@@ -1112,3 +1112,11 @@
     margin: 0 !important;
   }
 }
+
+
+/* Jelajah Android: remove only the divider above the page heading. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    border-bottom: 0 !important;
+  }
+}

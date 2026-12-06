@@ -182,25 +182,27 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         {loading ? (
           <div className="flex gap-2 overflow-hidden rounded-[20px] p-1 sm:gap-3 sm:rounded-[30px]">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="aspect-[4/5] w-[54vw] min-w-[164px] max-w-[204px] shrink-0 rounded-[18px] bg-white/80 ring-1 ring-[#DDCCFF] animate-pulse sm:h-80 sm:aspect-auto sm:w-[260px] sm:rounded-[28px]" />
+              <div key={i} className="aspect-[4/5] w-[54vw] min-w-[164px] max-w-[204px] shrink-0 overflow-hidden rounded-[18px] border border-[#E7E1ED] bg-white shadow-[0_4px_13px_rgba(42,24,61,0.045)] animate-pulse sm:h-80 sm:aspect-auto sm:w-[260px] sm:rounded-[28px]"><div className="h-[72%] bg-[#EEEAF2]" /><div className="space-y-2 p-3"><div className="h-3 w-3/5 rounded-full bg-[#EEEAF2]" /><div className="h-2.5 w-2/5 rounded-full bg-[#F2EFF5]" /></div></div>
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="p-6 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
-              <span>{errorMsg}</span>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E7E1ED] bg-white p-4 text-xs text-[#51465D] shadow-[0_4px_13px_rgba(42,24,61,0.045)]">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0E8FC] text-[#6819C8]">
+                <AlertCircle className="h-4 w-4" />
+              </span>
+              <span className="min-w-0 leading-relaxed">{errorMsg}</span>
             </div>
             <button
               onClick={loadFeaturedTalents}
-              className="px-3 py-1.5 bg-rose-600 text-white rounded-lg font-bold flex items-center gap-1 hover:bg-rose-700 cursor-pointer"
+              className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#6819C8] px-3 py-2 font-bold text-white transition hover:bg-[#53169D] active:scale-95"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="h-3.5 w-3.5" />
               <span>Coba Lagi</span>
             </button>
           </div>
         ) : talents.length === 0 ? (
-          <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-xs text-slate-500">
+          <div className="rounded-2xl border border-[#E7E1ED] bg-white p-7 text-center text-xs text-[#6B6872] shadow-[0_4px_13px_rgba(42,24,61,0.04)]">
             <YukuIcon name="friends" className="mx-auto mb-2 h-8 w-8 text-[#8A93A6]" variant="plain" />
             <p>Belum ada profil Talent aktif yang terdaftar di Supabase.</p>
           </div>
@@ -210,7 +212,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             <button
               type="button"
               onClick={() => setQuickFilter('all')}
-              className="px-4 py-2 bg-purple-700 text-white font-semibold rounded-lg hover:bg-purple-800 transition-colors cursor-pointer"
+              className="rounded-full bg-[#6819C8] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#53169D] cursor-pointer"
             >
               Tampilkan semua
             </button>

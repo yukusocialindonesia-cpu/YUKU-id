@@ -38,6 +38,7 @@ jobs:
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      YUKU_OTA_PLATFORM: android
       YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_number) }}
     steps:
       - uses: actions/checkout@v4

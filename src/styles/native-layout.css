@@ -410,7 +410,7 @@ html {
   overflow-x: clip !important;
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;;
+  -webkit-overflow-scrolling: touch;
   /* Reserve only the actual native tab-bar height so the final pledge
      can scroll fully above it without leaving an oversized blank tail. */
   padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;

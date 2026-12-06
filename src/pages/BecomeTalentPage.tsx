@@ -762,19 +762,33 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </div>
 
               {currentSessionUser && (
-                <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-[#53169D]">
-                    <span>PROSES PENDAFTARAN TALENT</span>
-                    <span>Tahap {talentStep === 2 ? '2 dari 3' : '3 dari 3'}</span>
+                <div className="mb-5 rounded-2xl border border-violet-100 bg-violet-50/60 p-4">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-extrabold tracking-wide text-[#53169D]">PENDAFTARAN TALENT</span>
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#6819C8]">
+                      {talentStep === 2 ? 'Langkah 1 dari 2' : 'Langkah 2 dari 2'}
+                    </span>
                   </div>
-                  <div className="mb-3 flex gap-1.5" aria-label="Progres pendaftaran">
-                    <span className="h-1.5 flex-1 rounded-full bg-[#6819C8]" />
-                    <span className="h-1.5 flex-1 rounded-full bg-[#6819C8]" />
-                    <span className={`h-1.5 flex-1 rounded-full ${talentStep === 3 ? 'bg-[#6819C8]' : 'bg-violet-200'}`} />
+                  <div className="mb-3 grid grid-cols-2 gap-2" aria-label="Progres pendaftaran">
+                    <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#6819C8] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
+                      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-emerald-700">
+                        <CheckCircle2 className="h-3.5 w-3.5" /> LANGKAH 1
+                      </div>
+                      <p className="text-xs font-bold text-slate-800">Profil & layanan</p>
+                    </div>
+                    <div className={`rounded-xl border p-3 ${talentStep === 3 ? 'border-[#6819C8] bg-white' : 'border-slate-200 bg-white/70'}`}>
+                      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-[#6819C8]">
+                        <ShieldCheck className="h-3.5 w-3.5" /> LANGKAH 2
+                      </div>
+                      <p className="text-xs font-bold text-slate-800">Verifikasi identitas</p>
+                    </div>
                   </div>
-                  <p className="text-xs font-semibold text-slate-800">{talentStep === 2 ? 'Lengkapi profil Talent' : 'Verifikasi identitas'}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{talentStep === 2 ? 'Lengkapi profil, lalu lanjutkan verifikasi identitas.' : 'Siapkan NIK, foto e-KTP, dan selfie untuk verifikasi Admin.'}</p>
-                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline">Kembali ke profil</button>}
+                  <p className="text-[11px] leading-relaxed text-slate-600">
+                    {talentStep === 2
+                      ? 'Isi informasi profil dan layanan terlebih dahulu. Setelah itu, lanjutkan ke verifikasi identitas.'
+                      : 'Masukkan NIK dan unggah e-KTP serta selfie. Dokumen ini bersifat privat dan hanya digunakan untuk pemeriksaan Admin.'}
+                  </p>
+                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline underline-offset-2">← Kembali ke profil</button>}
                 </div>
               )}
 

@@ -1,27 +1,11 @@
-/* Beranda and Jelajah native-mobile surface rules.
-   Preserve the current neutral canvas, white panels and purple accents. */
+/* Native homepage header surface; the page canvas and card surfaces
+   are defined in the consolidated rules immediately below. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home),
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
-  .native-app .yuku-app-home,
-  .native-app .yuku-home-feed,
-  .native-app body:has(.yuku-app-home),
-  .native-app body:has(.yuku-app-home) #root {
-    background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
-    background-image: none !important;
-  }
-
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
   .native-app .yuku-app-header:has(~ main .yuku-app-home) {
     background: #F7F7F8 !important;
     background-color: #F7F7F8 !important;
     background-image: none !important;
-  }
-
-  .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
-    background: #FFFFFF !important;
-    border-color: #E2D1F0 !important;
   }
 }
 

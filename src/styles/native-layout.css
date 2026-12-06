@@ -1461,3 +1461,22 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     line-height: 1.25 !important;
   }
 }
+
+
+/* Final color parity: web-mobile service icons match the native Android lavender tiles.
+   Scoped to browser phones only; APK Android and desktop styles remain untouched. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
+    background: #F0E8FC !important;
+    background-color: #F0E8FC !important;
+    color: #6819C8 !important;
+    border: 1px solid #E4D5F5 !important;
+    box-shadow: 0 3px 8px rgba(104, 25, 200, .09) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon svg {
+    color: #6819C8 !important;
+    stroke: currentColor !important;
+    stroke-width: 2.1 !important;
+  }
+}

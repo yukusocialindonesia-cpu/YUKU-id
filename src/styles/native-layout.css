@@ -816,7 +816,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .yuku-app-shell {
     background: #F7F7F8 !important;
-    background-image: none !important;
   }
   .yuku-explore-filter-sticky,
   .native-app .yuku-explore-filter-sticky,
@@ -837,7 +836,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .yuku-app-header {
     background: #FFFFFF !important;
-    background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: none !important;
@@ -852,7 +850,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .yuku-home-feed :where(.yuku-home-service-mode-card) {
     background: #FFFFFF !important;
-    background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }

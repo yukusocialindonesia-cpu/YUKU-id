@@ -13,7 +13,9 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-const BRANDING_CACHE_KEY = 'yuku_branding_cache_v1';
+// Bump this key whenever the canonical brand assets change.
+// This prevents devices from briefly rendering a logo saved by an older app build.
+const BRANDING_CACHE_KEY = 'yuku_branding_cache_v2';
 
 function readCachedBranding(): Branding | null {
   try {
@@ -57,8 +59,10 @@ export async function refreshBranding(): Promise<void> {
     }
     listeners.forEach((listener) => listener(current, true));
   } catch {
-    // Jika jaringan gagal, pertahankan logo terakhir yang tersimpan; jangan tampilkan logo lama.
+    // Jika jaringan gagal, pertahankan branding yang valid; jangan tampilkan cache versi lama.
     if (loaded) listeners.forEach((listener) => listener(current, true));
+  } finally {
+    inflight = null;
   }
 }
 

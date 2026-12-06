@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "src/**"
+      - "worker.js"
       - "supabase/migrations/**"
       - "public/**"
       - "index.html"
@@ -22,6 +23,7 @@ on:
       - design/beranda-premium-compact
     paths:
       - "src/**"
+      - "worker.js"
       - "supabase/migrations/**"
       - "supabase/tests/**"
       - "public/**"

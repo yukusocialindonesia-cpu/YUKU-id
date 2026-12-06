@@ -378,8 +378,7 @@
     padding-bottom: 5px !important;
   }
   .native-app .yuku-home-service-mode h2,
-  .native-app .yuku-home-categories h2,
-  .native-app .yuku-home-featured h2 {
+  .native-app .yuku-home-categories h2 {
     font-size: 18px !important;
     line-height: 1.2 !important;
     letter-spacing: -.035em !important;

@@ -171,7 +171,6 @@ html, body, #root {
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
   background: #FFFFFF !important;
-  background-image: none !important;
   box-shadow: 0 8px 24px rgba(27, 20, 37, .09) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -239,7 +238,6 @@ html, body, #root {
     border: 1px solid rgba(36, 33, 42, .10) !important;
     border-radius: 22px !important;
     background: #FFFFFF !important;
-    background-image: none !important;
     box-shadow: 0 8px 24px rgba(27, 20, 37, .09) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -305,7 +303,6 @@ html, body, #root {
   min-height: calc(var(--yuku-native-safe-top) + 50px) !important;
   padding: calc(var(--yuku-native-safe-top) + 2px) 16px 2px !important;
   background: #F7F7F8 !important;
-  background-color: #F7F7F8 !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;

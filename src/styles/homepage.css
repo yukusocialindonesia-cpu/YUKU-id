@@ -212,7 +212,7 @@
    Native mobile only. Decorative layers never intercept input; desktop untouched. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
     color: #24212A !important;
   }
 
@@ -229,7 +229,7 @@
     overflow: hidden !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 27px !important;
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
     box-shadow: 0 8px 20px rgba(41,35,51,.07) !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::before,

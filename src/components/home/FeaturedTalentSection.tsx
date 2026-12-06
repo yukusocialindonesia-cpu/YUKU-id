@@ -192,7 +192,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         {loading ? (
           <div className="flex gap-2 overflow-hidden rounded-[20px] p-1 sm:gap-3 sm:rounded-[30px]">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="aspect-[4/5] w-[54vw] min-w-[164px] max-w-[204px] shrink-0 overflow-hidden rounded-[18px] border border-[#E7E1ED] bg-white shadow-[0_4px_13px_rgba(42,24,61,0.045)] animate-pulse sm:h-80 sm:aspect-auto sm:w-[260px] sm:rounded-[28px]"><div className="h-[72%] bg-[#F1F1F3]" /><div className="space-y-2 p-3"><div className="h-3 w-3/5 rounded-full bg-[#EEEAF2]" /><div className="h-2.5 w-2/5 rounded-full bg-[#E7E7EB]" /></div></div>
+              <div key={i} className="aspect-[4/5] w-[54vw] min-w-[164px] max-w-[204px] shrink-0 overflow-hidden rounded-[18px] border border-[#E7E1ED] bg-white shadow-[0_4px_13px_rgba(42,24,61,0.045)] animate-pulse sm:h-80 sm:aspect-auto sm:w-[260px] sm:rounded-[28px]"><div className="h-[72%] bg-[#F1F1F3]" /><div className="space-y-2 p-3"><div className="h-3 w-3/5 rounded-full bg-[#F1F1F3]" /><div className="h-2.5 w-2/5 rounded-full bg-[#E7E7EB]" /></div></div>
             ))}
           </div>
         ) : errorMsg ? (

@@ -4,8 +4,6 @@
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
   .native-app .yuku-app-header:has(~ main .yuku-app-home) {
     background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
-    background-image: none !important;
   }
 }
 
@@ -173,8 +171,6 @@
 @media (max-width: 767px) {
   .native-app .yuku-talent-detail {
     background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
-    background-image: none !important;
     color: #292333 !important;
   }
 
@@ -222,7 +218,6 @@
 
   .native-app .yuku-talent-mobile-cta {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     border-top: 1px solid #E7E7EB !important;
     box-shadow: 0 -6px 20px rgba(41, 35, 51, 0.08) !important;
     -webkit-backdrop-filter: none !important;

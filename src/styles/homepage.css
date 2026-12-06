@@ -195,7 +195,6 @@
 
   .native-app .yuku-talent-detail [class*="bg-gradient-to-r"][class*="border-[#E8DDF8]"] {
     background: #F4F4F6 !important;
-    background-image: none !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-gradient-to-br"][class*="border-[#E8DDF8]"] {
@@ -224,7 +223,6 @@
 @media (max-width: 767px) {
   .native-app .yuku-app-home {
     background: #F7F7F8 !important;
-    background-image: none !important;
     color: #24212A !important;
   }
 
@@ -241,7 +239,6 @@
     border: 1px solid #E7E7EB !important;
     border-radius: 22px !important;
     background: #F7F7F8 !important;
-    background-image: none !important;
     box-shadow: 0 8px 20px rgba(41,35,51,.07) !important;
   }
   .native-app .yuku-app-home .yuku-home-mobile-hero > div::before,
@@ -352,7 +349,6 @@
     position: relative;
     z-index: 1;
     background: transparent !important;
-    background-image: none !important;
     border-bottom-color: #E7E7EB !important;
     box-shadow: none !important;
   }
@@ -600,7 +596,6 @@
   /* Keep the full homepage canvas neutral; purple stays on the hero and accents. */
   .native-app .yuku-app-home.yuku-home-feed {
     background: #F7F7F8 !important;
-    background-image: none !important;
   }
 
   .native-app .yuku-app-home > .yuku-home-mode,

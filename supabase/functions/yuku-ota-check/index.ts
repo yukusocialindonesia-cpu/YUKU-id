@@ -67,6 +67,7 @@ Deno.serve(async (request) => {
     .from("yuku_ota_releases")
     .select("version,bundle_path,checksum")
     .eq("app_id", APP_ID)
+    .eq("platform", String(appInfo.platform))
     .eq("active", true)
     .order("created_at", { ascending: false })
     .limit(1)

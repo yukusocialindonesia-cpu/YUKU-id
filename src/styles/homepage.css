@@ -483,7 +483,6 @@
 /* One YUKU icon tile language across activity and professional-service cards. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-service-mode-icon,
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
     background: #FFFFFF !important;
     color: #6819C8 !important;
@@ -491,7 +490,6 @@
     box-shadow: 0 3px 8px rgba(104,25,200,.09) !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
     stroke-width: 2.1 !important;
   }
@@ -502,7 +500,6 @@
    Keep each existing icon and action; refine only the mobile visual treatment. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-service-mode-icon,
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
     position: relative;
     overflow: visible;
@@ -516,7 +513,6 @@
   }
 
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
     stroke-width: 2.15 !important;
     filter: drop-shadow(0 1px 0 rgba(255,255,255,.78));
@@ -648,16 +644,6 @@
   .native-app .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
     font-size: 10.5px !important;
     line-height: 1.25 !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 34px !important;
-    height: 34px !important;
-    flex: 0 0 34px !important;
-    border-radius: 11px !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 19px !important;
-    height: 19px !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:last-child {
     display: -webkit-box !important;
@@ -1614,6 +1600,25 @@
   }
 }
 
+
+/* Android Beranda: all nine activity pictograms stay full-size on the continuous purple panel. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
+    width: 72px !important;
+    height: 72px !important;
+    flex: 0 0 72px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
+    width: 72px !important;
+    height: 72px !important;
+    filter: none !important;
+  }
+}
 
 /* Final YUKU Beranda palette pass: no lavender or decorative gradients. */
 @media (max-width: 767px) {

@@ -1421,3 +1421,59 @@
     flex: 0 0 62vw !important;
   }
 }
+
+
+/* Android Beranda category panel — final cascade guard.
+   Target the real ActivityCategories markup so older 34px/gray rules cannot override it. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-activity-categories > div {
+    background: #6C1CC9 !important;
+    border: 1px solid #7A2BCF !important;
+    border-radius: 26px !important;
+    box-shadow: 0 8px 20px rgba(55,18,94,.14), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories h2 {
+    color: #FFFFFF !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories button {
+    min-height: 116px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories button:active,
+  .native-app .yuku-app-home .yuku-home-activity-categories button:focus-visible {
+    background: rgba(255,255,255,.12) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories button > span.yuku-activity-icon--mascot {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    flex: 0 0 72px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories button > span:last-child {
+    min-height: 32px !important;
+    height: auto !important;
+    max-height: none !important;
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories button:hover {
+    background: transparent !important;
+  }
+}

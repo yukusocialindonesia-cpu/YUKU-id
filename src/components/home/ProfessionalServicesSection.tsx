@@ -134,15 +134,17 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex min-h-[100px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F1F1F3] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[116px] sm:gap-3.5 sm:p-4"
+                  className="flex min-h-[88px] w-full items-center gap-2.5 p-3 text-left transition-colors duration-200 hover:bg-[#FAFAFB] active:bg-[#F1F1F3] motion-reduce:transition-none sm:min-h-[100px] sm:gap-3 sm:p-3.5"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB] transition-colors duration-200 group-hover:bg-white group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
-                    <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#6418B8] text-white sm:h-11 sm:w-11 sm:rounded-[14px]">
+                    <YukuIcon name={iconName} className="h-5 w-5 sm:h-6 sm:w-6" variant="plain" />
                   </span>
-                  <span className="flex w-full items-center justify-between gap-2">
-                    <span className="min-w-0 text-[12px] font-extrabold leading-snug text-[#24212A] sm:text-sm">{category.title}</span>
-                    <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-extrabold leading-snug text-[#24212A] sm:text-sm">{category.title}</span>
+                    <span className="mt-1 block text-[9px] leading-snug text-[#77727E] line-clamp-2 sm:text-[11px]">{category.description}</span>
+                    <span className="mt-1.5 block text-[9px] font-bold text-[#6819C8]">{(category.professional_service_subcategories || []).length} jenis layanan</span>
                   </span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-[#6819C8] transition-transform ${expanded ? 'rotate-180' : ''}`} />
                 </button>
                 {expanded && (
                   <div className="border-t border-[#E7E7EB] bg-white px-3 py-3 sm:px-4">

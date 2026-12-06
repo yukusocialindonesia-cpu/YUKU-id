@@ -33,7 +33,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   }, []);
 
   const loggedIn = Boolean(user);
-  const icon = 'block h-9 w-9 shrink-0 object-contain';
+  const icon = 'h-7 w-7 shrink-0';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -61,16 +61,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const items: NavEntry[] = [
-    { label: 'Beranda', route: '/', icon: <img src="/images/yuku-nav/03-beranda.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/') },
-    { label: 'Jelajah', route: '/talent', icon: <img src="/images/yuku-nav/02-jelajah.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/talent') },
-    { label: 'Komunitas', route: '/komunitas', icon: <img src="/images/yuku-nav/04-komunitas.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/komunitas') },
+    { label: 'Beranda', route: '/', icon: <YukuIcon name="home" className={icon} />, onPress: () => onNavigate('/') },
+    { label: 'Jelajah', route: '/talent', icon: <YukuIcon name="explore" className={icon} />, onPress: () => onNavigate('/talent') },
+    { label: 'Komunitas', route: '/komunitas', icon: <YukuIcon name="friends" className={icon} />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
       route: null,
-      icon: <img src="/images/yuku-nav/01-menu.webp" alt="" className={icon} decoding="async" />,
+      icon: <YukuIcon name="menu" className={icon} />,
       onPress: () => setIsMenuOpen(true),
     },
-    { label: 'Profil', route: profileRoute, icon: <img src="/images/yuku-nav/05-profil.webp" alt="" className={icon} decoding="async" />, onPress: openProfile },
+    { label: 'Profil', route: profileRoute, icon: <YukuIcon name="profile" className={icon} />, onPress: openProfile },
   ];
 
   const navShell = isNativeApp

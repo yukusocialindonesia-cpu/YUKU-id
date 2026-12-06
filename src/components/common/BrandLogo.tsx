@@ -29,7 +29,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const { logoUrl, iconUrl, isLoaded } = useBranding();
   const logoFallback = useFallbackImage(DEFAULT_LOGO);
   const iconFallback = useFallbackImage(DEFAULT_ICON);
-  // Render logo cache/default langsung; konfigurasi admin menggantikannya saat tersedia.
+  // Keep the logo area reserved, but do not flash a stale cached/default logo.
   const heightClasses = {
     sm: 'h-8',
     md: 'h-14',
@@ -96,7 +96,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         src={logoUrl}
         alt="YUKU — Real Friends. Real Moments."
-        className={`${heightClasses[size]} w-auto object-contain block`}
+        className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
         loading="eager"
         onError={logoFallback}
       />

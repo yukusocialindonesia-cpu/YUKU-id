@@ -410,7 +410,6 @@
     padding-top: 12px !important;
   }
   .native-app .yuku-home-mobile-hero { padding-top: 2px !important; }
-  .native-app .yuku-home-mobile-hero > div { border-radius: 24px !important; }
 }
 
 
@@ -558,17 +557,6 @@
 
 /* YUKU Beranda banner — unified ivory/purple frame and restrained wave ornament. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-mobile-hero {
-    isolation: isolate;
-    padding: 2px;
-    border-radius: 30px;
-  }
-
-  .native-app .yuku-app-home .yuku-home-mobile-hero::before {
-    content: none !important;
-    display: none !important;
-  }
-
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative;
     z-index: 1;
@@ -577,11 +565,6 @@
     box-shadow:
       0 8px 20px rgba(52,24,83,.13),
       inset 0 1px 0 rgba(255,255,255,.24);
-  }
-
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div::after {
-    content: none !important;
-    display: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero > div > div:last-child {
@@ -877,10 +860,6 @@
     margin: 8px 12px 18px !important;
     padding: 5px 7px !important;
     min-height: 48px !important;
-    border: 1px solid #EAE1F3 !important;
-    border-radius: 17px !important;
-    background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%) !important;
-    box-shadow: 0 4px 13px rgba(73,31,119,.045), inset 0 1px 0 rgba(255,255,255,.9) !important;
   }
 
   .native-app .yuku-app-home > nav[aria-label="Informasi lainnya"] button {

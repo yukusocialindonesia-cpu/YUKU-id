@@ -473,17 +473,9 @@ html {
 
 
 
-/* Native Beranda background — single source of truth.
-   The SVG supplies its own gradient, wave layers and soft blur.
-   Keep the shell/content transparent so this artwork shows through.
-   Cards and bottom navigation retain their own white surfaces. */
+/* Native Beranda uses the neutral canvas; content layers stay transparent. */
 .native-app body:has(.yuku-app-home) {
-  background-color: #F7F7F8 !important;
   background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
 }
 .native-app body:has(.yuku-app-home) #root,
 .native-app body:has(.yuku-app-home) .yuku-app-shell,
@@ -493,6 +485,7 @@ html {
   background-color: transparent !important;
   background-image: none !important;
 }
+/* Legacy homepage decoration stays disabled in the current solid-canvas design. */
 .native-app .yuku-app-home::before {
   content: none !important;
   display: none !important;

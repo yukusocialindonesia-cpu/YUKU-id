@@ -918,4 +918,23 @@
   }
 }
 
+/* Beranda mobile — bingkai U dua warna, solid (tanpa gradien).
+   Lapisan dekoratif berada di belakang konten dan tidak menangkap sentuhan. */
+@media (max-width: 767px) {
+  .yuku-app-home.yuku-home-feed {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .yuku-app-home.yuku-home-feed::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 7px 0;
+    border-inline: 7px solid #E6D7F5;
+    border-bottom: 7px solid #E6D7F5;
+    border-radius: 0 0 26px 26px;
+  }
+}
 

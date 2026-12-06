@@ -1,12 +1,12 @@
 import { Capacitor } from '@capacitor/core';
 
 /**
- * Native email confirmations return to the Android app through its registered
- * URL scheme. Web sign-ups intentionally omit this override and keep the
- * Supabase project's normal web Site URL.
+ * Android email confirmations return to the YUKU APK through its registered
+ * URL scheme. Web sign-ups keep the configured Supabase Site URL behavior.
+ * iOS is intentionally unchanged until its own URL scheme is configured.
  */
 export function getEmailConfirmationRedirect(nextPath: string): string | undefined {
-  if (!Capacitor.isNativePlatform()) return undefined;
+  if (Capacitor.getPlatform() !== 'android') return undefined;
 
   const callback = new URL('yuku://auth/callback');
   callback.searchParams.set('next', nextPath);

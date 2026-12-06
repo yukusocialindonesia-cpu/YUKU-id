@@ -65,12 +65,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       return category ? { ...category, iconCategoryId: official.key } : null;
     })
     .filter((category): category is ActivityCategory & { iconCategoryId: string } => category !== null);
-  const matchedCategoryIds = new Set(matchedHomepageCategories.map((category) => category.id));
-  const additionalHomepageCategories = categories
-    .filter((category) => !matchedCategoryIds.has(category.id))
-    .sort((a, b) => a.title.localeCompare(b.title, 'id'))
-    .map((category) => ({ ...category, iconCategoryId: 'other' }));
-  const homepageCategories = [...matchedHomepageCategories, ...additionalHomepageCategories];
+  // Beranda hanya menampilkan sembilan kategori resmi; kategori tambahan dari
+  // konfigurasi Admin tetap tersedia di halaman Jelajahi, bukan ditumpuk di Beranda.
+  const homepageCategories = matchedHomepageCategories;
 
   return (
     <section className="yuku-home-activity-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">

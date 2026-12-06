@@ -347,9 +347,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           { data: approvedServices },
           { data: serviceHistory },
         ] = await Promise.all([
-          supabase.from('talent_services').select('id,talent_id,activity_category_id,custom_title,custom_description,custom_rate_override,approval_status,created_at').eq('approval_status', 'pending').order('created_at', { ascending: true }),
+          supabase.rpc('admin_list_talent_services', { p_status: 'pending', p_limit: null }),
           supabase.from('talent_identity_change_requests').select('id,talent_id,field_name,old_value,requested_value,created_at').eq('status', 'pending').order('created_at', { ascending: true }),
-          supabase.from('talent_services').select('id,talent_id,activity_category_id,custom_title,custom_description,custom_rate_override,approval_status,is_active,updated_at').eq('approval_status', 'approved').order('updated_at', { ascending: false }).limit(100),
+          supabase.rpc('admin_list_talent_services', { p_status: 'approved', p_limit: 100 }),
           supabase.from('talent_service_change_log').select('id,talent_id,change_type,old_value,new_value,created_at').order('created_at', { ascending: false }).limit(30),
         ]);
         setServiceQueueError(serviceRequestError?.message || null);

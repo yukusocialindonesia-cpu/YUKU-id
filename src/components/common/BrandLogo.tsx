@@ -1,6 +1,5 @@
 import React from 'react';
 import { useBranding } from '../../utils/branding';
-import { DEFAULT_ICON, DEFAULT_LOGO } from '../../utils/branding';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -11,11 +10,9 @@ interface BrandLogoProps {
   onClick?: () => void;
 }
 
-const useFallbackImage = (fallback: string) => (event: React.SyntheticEvent<HTMLImageElement>) => {
-  const image = event.currentTarget;
-  if (image.dataset.fallbackApplied === 'true') return;
-  image.dataset.fallbackApplied = 'true';
-  image.src = fallback;
+const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+  // Never replace a failed current brand asset with an obsolete bundled logo.
+  event.currentTarget.style.visibility = 'hidden';
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -27,8 +24,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   onClick,
 }) => {
   const { logoUrl, iconUrl, isLoaded } = useBranding();
-  const logoFallback = useFallbackImage(DEFAULT_LOGO);
-  const iconFallback = useFallbackImage(DEFAULT_ICON);
   // Keep the logo area reserved, but do not flash a stale cached/default logo.
   const heightClasses = {
     sm: 'h-8',
@@ -57,7 +52,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           alt="YUKU"
           className={`${iconSizes[size]} object-contain transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
           loading="eager"
-          onError={iconFallback}
+          onError={hideBrokenImage}
         />
       </div>
     );
@@ -79,7 +74,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             alt="YUKU — Real Friends. Real Moments."
             className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
             loading="eager"
-            onError={logoFallback}
+            onError={hideBrokenImage}
           />
         </div>
       </div>

@@ -32,7 +32,7 @@
   line-height: 1.12 !important;
   letter-spacing: -.035em !important;
 }
-.native-app .yuku-app-home .yuku-home-categories,
+.native-app .yuku-app-home .yuku-home-activity-categories,
 .native-app .yuku-app-home .yuku-home-featured,
 .native-app .yuku-app-home .yuku-home-section {
   margin-block: 0 !important;
@@ -310,7 +310,7 @@ html {
     padding-right: 10px;
   }
 
-  .yuku-home-feed .yuku-home-categories > section {
+  .yuku-home-feed .yuku-home-activity-categories > section {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
   }
@@ -361,7 +361,7 @@ html {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
-.native-app .yuku-app-home .yuku-home-categories > section {
+.native-app .yuku-app-home .yuku-home-activity-categories > section {
   padding-top: 8px !important;
   padding-bottom: 24px !important;
 }
@@ -653,7 +653,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(3) {
     margin-top: 4px !important;
   }
-  html:not(.native-app) .yuku-home-categories > section {
+  html:not(.native-app) .yuku-home-activity-categories > section {
     padding-top: 2px !important;
     padding-bottom: 2px !important;
   }
@@ -772,7 +772,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 4px !important;
   }
   .native-app .yuku-app-home .yuku-home-mode > section > div > div:first-child,
-  .native-app .yuku-app-home .yuku-home-categories > section > div > div:first-child {
+  .native-app .yuku-app-home .yuku-home-activity-categories > section > div > div:first-child {
     margin-bottom: 8px !important;
   }
 }
@@ -818,7 +818,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 
-  .native-app .yuku-home-feed :where(.yuku-home-categories, .yuku-home-featured, .yuku-home-service-mode) {
+  .native-app .yuku-home-feed :where(.yuku-home-activity-categories, .yuku-home-featured, .yuku-home-service-mode) {
     background: transparent !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
@@ -931,7 +931,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   /* Android shows each activity in its own soft white tile, not as a
      floating icon on the page canvas. Preserve the existing 3-column grid. */
-  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
     min-height: 100px !important;
     padding: 10px 6px !important;
     gap: 7px !important;
@@ -941,7 +941,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: 0 3px 12px rgba(27, 20, 37, .035) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group > span:first-child {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
     width: 36px !important;
     height: 36px !important;
     flex: 0 0 36px !important;
@@ -953,12 +953,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     transform: none !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child svg {
     width: 21px !important;
     height: 21px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group > span:last-child {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
     top: 0 !important;
     min-height: 32px !important;
     font-size: 12px !important;
@@ -1047,7 +1047,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     stroke-width: 1.9 !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group:active {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group:active {
     transform: none !important;
     filter: none !important;
   }
@@ -1129,12 +1129,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     scroll-padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
     padding-bottom: 16px !important;
     scroll-margin-bottom: 156px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-categories > section {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
     padding-bottom: 12px !important;
   }
 }

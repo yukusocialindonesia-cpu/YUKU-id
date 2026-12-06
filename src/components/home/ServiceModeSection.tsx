@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 
 interface ServiceModeSectionProps {
@@ -7,6 +8,7 @@ interface ServiceModeSectionProps {
 }
 
 export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelectMode }) => {
+  const isAndroidNative = Capacitor.getPlatform() === 'android';
   const modes = [
     {
       id: 'offline' as const,
@@ -23,21 +25,24 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
   ];
 
   return (
-    <section className="yuku-home-service-mode relative w-full bg-transparent pt-0 pb-1 sm:py-6">
+    <section className={`yuku-home-service-mode relative w-full bg-transparent pt-0 pb-1 sm:py-6 ${isAndroidNative ? 'yuku-home-mode-editorial' : ''}`}>
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
-          <h2 className="text-[20px] font-extrabold tracking-[-0.045em] text-[#24212A] sm:text-2xl">
-            Offline atau Online?
-          </h2>
+          <div>
+            {isAndroidNative && <p className="yuku-home-mode-kicker">MULAI DARI SINI</p>}
+            <h2 className="text-[20px] font-extrabold tracking-[-0.045em] text-[#24212A] sm:text-2xl">
+              Offline atau Online?
+            </h2>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+        <div className={`grid grid-cols-2 gap-2.5 sm:gap-4 ${isAndroidNative ? 'yuku-home-mode-joined' : ''}`}>
           {modes.map(({ id, title, description, iconName }) => (
             <button
               key={id}
               type="button"
               onClick={() => onSelectMode(id)}
-              className="yuku-home-service-mode-card group flex min-h-[112px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E7E7EB] bg-white px-3 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
+              className={`yuku-home-service-mode-card yuku-home-mode-option yuku-home-mode-option--${id} group flex min-h-[112px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E7E7EB] bg-white px-3 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3`}
             >
               <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F0E8FC] text-[#6819C8] ring-1 ring-[#E4D5F5] transition-colors duration-200 group-hover:bg-[#EAD8FF] group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[15px]">
                 <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
@@ -46,7 +51,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
                 <span className="block text-[12px] font-extrabold leading-tight text-[#24212A] sm:text-sm">{title}</span>
                 <span className="mt-1 block text-[11px] leading-[1.3] text-[#6B6872] sm:text-xs">{description}</span>
               </span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+              {isAndroidNative ? <ArrowUpRight className="h-4 w-4 shrink-0" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />}
             </button>
           ))}
         </div>

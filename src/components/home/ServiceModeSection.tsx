@@ -11,13 +11,13 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
     {
       id: 'offline' as const,
       title: 'Teman Offline',
-      description: 'Jalan, makan, atau beraktivitas bareng',
+      description: 'Jalan, makan, dan aktivitas bareng',
       iconName: 'friends' as const,
     },
     {
       id: 'online' as const,
       title: 'Teman Online',
-      description: 'Ngobrol dan temani aktivitas secara online',
+      description: 'Ngobrol dan temani aktivitas online',
       iconName: 'messages' as const,
     },
   ];
@@ -37,14 +37,14 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               key={id}
               type="button"
               onClick={() => onSelectMode(id)}
-              className="yuku-home-service-mode-card group flex min-h-[84px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E7E7EB] bg-white px-3 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
+              className="yuku-home-service-mode-card group flex min-h-[112px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E7E7EB] bg-white px-3 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3"
             >
               <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F0E5FF] text-[#6819C8] ring-1 ring-[#E8D9FA] transition-colors duration-200 group-hover:bg-[#EAD8FF] group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[15px]">
                 <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-extrabold leading-tight text-[#24212A] sm:text-sm">{title}</span>
-                <span className="mt-1 block text-[10px] leading-snug text-[#6B6872] sm:text-xs">{description}</span>
+                <span className="mt-1 block text-[11px] leading-[1.3] text-[#6B6872] sm:text-xs">{description}</span>
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </button>

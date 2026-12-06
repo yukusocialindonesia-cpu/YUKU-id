@@ -1351,16 +1351,16 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 9px 3px !important;
+    gap: 6px 3px !important;
     padding: 0 2px 2px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 112px !important;
-    gap: 4px !important;
-    padding: 3px 1px 5px !important;
+    min-height: 96px !important;
+    gap: 3px !important;
+    padding: 2px 1px 3px !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1378,11 +1378,11 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     display: flex !important;
-    width: 56px !important;
-    height: 56px !important;
-    min-width: 56px !important;
-    min-height: 56px !important;
-    flex: 0 0 56px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    flex: 0 0 48px !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
@@ -1398,18 +1398,18 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     display: block !important;
-    width: 56px !important;
-    height: 56px !important;
-    max-width: 56px !important;
-    max-height: 56px !important;
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
     object-fit: contain !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     display: -webkit-box !important;
     width: 100% !important;
-    min-height: 30px !important;
-    max-height: 32px !important;
+    min-height: 28px !important;
+    max-height: 30px !important;
     overflow: hidden !important;
     color: #FFFFFF !important;
     font-size: 10.5px !important;
@@ -1604,9 +1604,9 @@
 /* Android Beranda: all nine activity pictograms stay full-size on the continuous purple panel. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 56px !important;
-    height: 56px !important;
-    flex: 0 0 56px !important;
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -1614,8 +1614,8 @@
     transform: none !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 56px !important;
-    height: 56px !important;
+    width: 48px !important;
+    height: 48px !important;
     filter: none !important;
   }
 }

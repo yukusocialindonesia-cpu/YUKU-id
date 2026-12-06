@@ -108,7 +108,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </div>
         ) : (
           <div
-            className={`grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "px-2 pb-1 gap-x-1 gap-y-2" : "gap-y-4"}`}
+            className={`grid grid-cols-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "gap-x-1 gap-y-2 px-2 pb-1" : "gap-x-2 gap-y-4"}`}
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat, index) => (

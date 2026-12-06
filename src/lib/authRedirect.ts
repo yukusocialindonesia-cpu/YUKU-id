@@ -8,7 +8,6 @@ import { Capacitor } from '@capacitor/core';
 export function getEmailConfirmationRedirect(nextPath: string): string | undefined {
   if (Capacitor.getPlatform() !== 'android') return undefined;
 
-  const callback = new URL('yuku://auth/callback');
-  callback.searchParams.set('next', nextPath);
-  return callback.toString();
+  const callbackPath = nextPath === '/daftar-talent' ? '/callback/talent' : '/callback';
+  return `yuku://auth${callbackPath}`;
 }

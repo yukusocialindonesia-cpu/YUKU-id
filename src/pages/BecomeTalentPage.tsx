@@ -46,6 +46,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3>(2);
+  const [draftSaveStatus, setDraftSaveStatus] = useState('');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
     talentId: string;
@@ -156,6 +157,35 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSessionUserId]);
+
+  // Simpan otomatis hanya data profil non-sensitif untuk akun yang sedang login.
+  // Kata sandi, tanggal lahir, NIK, persetujuan, dan berkas identitas tidak pernah
+  // ditulis ke localStorage. Email dipakai untuk mencegah draf lintas akun tertukar.
+  useEffect(() => {
+    const accountEmail = (currentSessionUser?.email || '').trim().toLowerCase();
+    if (!currentSessionUserId || !accountEmail || formData.email.trim().toLowerCase() !== accountEmail) return;
+
+    const safeDraft = {
+      fullName: formData.fullName,
+      email: accountEmail,
+      phone: formData.phone,
+      city: formData.city,
+      gender: formData.gender,
+      headline: formData.headline,
+      avatarUrl: formData.avatarUrl,
+      bio: formData.bio,
+      hourlyRate: formData.hourlyRate,
+      referralCode: formData.referralCode,
+      selectedActivities: formData.selectedActivities,
+    };
+
+    try {
+      localStorage.setItem(TALENT_DRAFT_KEY, JSON.stringify(safeDraft));
+      setDraftSaveStatus('Draf profil tersimpan otomatis di perangkat ini.');
+    } catch {
+      setDraftSaveStatus('Penyimpanan otomatis tidak tersedia di perangkat ini.');
+    }
+  }, [currentSessionUserId, currentSessionUser?.email, formData]);
 
   useEffect(() => {
     let isMounted = true;
@@ -783,6 +813,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       <p className="text-xs font-bold text-slate-800">Verifikasi identitas</p>
                     </div>
                   </div>
+                  {draftSaveStatus && <p className="mb-2 text-[10px] font-medium text-slate-500" role="status">{draftSaveStatus}</p>}
                   <p className="text-[11px] leading-relaxed text-slate-600">
                     {talentStep === 2
                       ? 'Isi informasi profil dan layanan terlebih dahulu. Setelah itu, lanjutkan ke verifikasi identitas.'

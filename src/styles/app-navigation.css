@@ -139,11 +139,6 @@ html, body, #root {
   filter: brightness(.985);
 }
 
-.native-app .yuku-app-bottom-nav button {
-  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
-}
-
-
 .native-app :where(button, a, [role="button"]):focus-visible {
   outline: 2px solid #842FE0;
   outline-offset: 3px;
@@ -194,6 +189,7 @@ html, body, #root {
   min-width: 0 !important;
 }
 .native-app .yuku-app-bottom-nav button {
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
   display: flex !important;
   width: 100% !important;
   min-width: 0 !important;

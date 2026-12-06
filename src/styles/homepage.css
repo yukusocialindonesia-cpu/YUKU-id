@@ -1313,3 +1313,53 @@
     flex-basis: 29px !important;
   }
 }
+
+
+/* YUKU Android Beranda — authoritative activity-panel finish.
+   One continuous purple field; no individual tile cards or lavender icon plates. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories > div:first-child {
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+    width: auto !important;
+    border: 0 !important;
+    border-radius: 25px !important;
+    background: #6C1CC9 !important;
+    box-shadow: 0 8px 20px rgba(55,18,94,.14) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories h2 {
+    color: #FFFFFF !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories button.group {
+    min-height: 118px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories button.group > .yuku-activity-icon--mascot {
+    display: flex !important;
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    flex: 0 0 72px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 3px 4px rgba(25,8,50,.2)) !important;
+    transform: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories button.group > span:last-child {
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+  }
+}

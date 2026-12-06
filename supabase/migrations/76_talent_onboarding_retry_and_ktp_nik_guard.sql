@@ -199,3 +199,13 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
+
+-- Keep the production identity guard represented in migration history too.
+-- It complements the review-transition trigger with revalidation of already
+-- verified identity data when legal fields or evidence paths are changed.
+DROP TRIGGER IF EXISTS a_guard_ktp_verified_requires_valid_identity
+  ON public.user_identities;
+CREATE TRIGGER a_guard_ktp_verified_requires_valid_identity
+BEFORE INSERT OR UPDATE ON public.user_identities
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_ktp_verified_requires_valid_identity();

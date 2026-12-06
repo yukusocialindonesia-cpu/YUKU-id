@@ -70,7 +70,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
     <section aria-label="Ruang Promosi YUKU" className="yuku-home-promo relative bg-transparent py-4 sm:py-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="flex h-[140px] w-full animate-pulse flex-col justify-end gap-3 overflow-hidden rounded-2xl border border-[#E7E1ED] bg-white p-4 shadow-[0_5px_16px_rgba(42,24,61,0.045)] sm:h-[180px] sm:p-5 lg:h-[220px] md:mx-auto md:max-w-[1000px]" aria-label="Memuat poster promosi"><div className="h-2.5 w-24 rounded-full bg-[#EEEAF2]" /><div className="h-3.5 w-2/5 rounded-full bg-[#E8E1EF]" /><div className="h-8 w-28 rounded-full bg-[#F0E8FC]" /></div>
+          <div className="flex h-[140px] w-full animate-pulse flex-col justify-end gap-3 overflow-hidden rounded-2xl border border-[#E7E1ED] bg-white p-4 shadow-[0_5px_16px_rgba(42,24,61,0.045)] sm:h-[180px] sm:p-5 lg:h-[220px] md:mx-auto md:max-w-[1000px]" aria-label="Memuat poster promosi"><div className="h-2.5 w-24 rounded-full bg-[#F1F1F3]" /><div className="h-3.5 w-2/5 rounded-full bg-[#E7E7EB]" /><div className="h-8 w-28 rounded-full bg-[#F1F1F3]" /></div>
         ) : totalSlides === 0 ? (
           <div className="flex min-h-[104px] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] border border-[#E7E7EB] bg-white px-3 py-3.5 sm:aspect-[21/6] sm:flex-row sm:items-center sm:gap-4 sm:rounded-2xl sm:px-6 sm:py-8">
             <div className="flex max-w-2xl items-start gap-2.5 sm:gap-4">

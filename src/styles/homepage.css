@@ -543,8 +543,8 @@
 /* Final Beranda rhythm: consistent ivory canvas and deliberate section spacing. */
 @media (max-width: 767px) {
   /* Keep the full homepage canvas neutral; purple stays on the hero and accents. */
-  .native-app .yuku-app-home.yuku-home-feed {
-    background: #F7F7F8 !important;
+   .native-app .yuku-app-home.yuku-home-feed {
+    background: #FFFFFF !important;
   }
 
   .native-app .yuku-app-home > .yuku-home-mode,
@@ -1127,10 +1127,10 @@
    mobile web, iOS, data loading, navigation and category behavior intact.
    ========================================================= */
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home) {
+   .native-app .yuku-app-shell:has(.yuku-app-home) {
     position: relative;
     isolation: isolate;
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
   }
 
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
@@ -1142,7 +1142,7 @@
   .native-app .yuku-app-shell:has(.yuku-app-home) > .yuku-app-header {
     position: relative;
     z-index: 2;
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
     border-bottom: 1px solid #E8E3ED !important;
     box-shadow: none !important;
   }
@@ -1151,7 +1151,7 @@
   .native-app .yuku-app-home {
     position: relative;
     z-index: 1;
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -1631,8 +1631,8 @@
     box-shadow: 0 3px 8px rgba(41,35,51,.07) !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F7F7F8 !important;
+   .native-app .yuku-app-home .yuku-home-professional-services article > div {
+    background: #FFFFFF !important;
     border-color: #E7E7EB !important;
   }
 }

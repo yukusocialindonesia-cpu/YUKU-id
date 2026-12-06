@@ -12,9 +12,10 @@ import '../../styles/activity-category-animations.css';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
 interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
+  refreshKey?: number;
 }
 
-export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory }) => {
+export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0 }) => {
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   useEffect(() => {
     void loadCategories();
-  }, []);
+  }, [refreshKey]);
 
   // Category names always come from Supabase so Admin edits are reflected on every surface.
   const getHomepageCategoryTitle = (category: ActivityCategory) => category.title;

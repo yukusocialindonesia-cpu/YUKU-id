@@ -82,6 +82,7 @@ interface TalentCurationItem {
 }
 
 type AdminServiceRef = { talent_id: string; activity_category_id: string };
+type AdminTalentRef = { talent_id: string };
 
 interface AdminPayoutItem {
   id: string;
@@ -377,7 +378,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         const allServiceTalentIds = Array.from(new Set([
           ...(approvedServices || []).map((r: AdminServiceRef) => r.talent_id),
-          ...(serviceHistory || []).map((r: AdminServiceRef) => r.talent_id),
+          ...(serviceHistory || []).map((r: AdminTalentRef) => r.talent_id),
         ]));
         const allServiceCategoryIds = Array.from(new Set((approvedServices || []).map((r: AdminServiceRef) => r.activity_category_id)));
         const [{ data: allTalentProfiles }, { data: allCategories }] = await Promise.all([

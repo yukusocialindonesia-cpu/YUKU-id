@@ -288,10 +288,6 @@
   .native-app .yuku-app-home .yuku-home-professional-services {
     background-image: none !important;
   }
-  .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F4F4F6 !important;
-    border-color: #E7E7EB !important;
-  }
   .native-app .yuku-app-home .yuku-home-promo > div > div:has(> div:first-child) {
     border: 1px solid #E7E7EB !important;
     box-shadow: 0 7px 18px rgba(73,31,119,.06) !important;

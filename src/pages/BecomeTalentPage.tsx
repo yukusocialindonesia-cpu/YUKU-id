@@ -1075,7 +1075,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     {isLoadingCategories ? (
                       <div className="flex items-center gap-2 p-4 text-xs text-slate-500 bg-slate-50 rounded-lg">
                         <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
-                        <span>Memuat kategori dari Supabase...</span>
+                        <span>Memuat pilihan aktivitas...</span>
                       </div>
                     ) : categoryError ? (
                       <div className="p-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg">

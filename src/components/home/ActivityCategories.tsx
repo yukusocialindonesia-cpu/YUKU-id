@@ -120,7 +120,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 className={`group flex min-h-[100px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
                 <motion.span
-                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[46px] w-[46px]' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative top-[3px] flex shrink-0 items-center justify-center`}
+                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[52px] w-[52px]' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative top-[3px] flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
                   style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
                   whileInView={reduceMotion ? undefined : (

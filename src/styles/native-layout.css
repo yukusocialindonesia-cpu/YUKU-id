@@ -1064,3 +1064,31 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     stroke-width: 2.4 !important;
   }
 }
+
+
+/* WEB MOBILE BERANDA — use the exact in-feed brand row used by Android.
+   Remove the web-only menu/header row; keep the native-style logo row. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+}

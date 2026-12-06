@@ -976,3 +976,91 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     background: linear-gradient(90deg, #6819C8, #C58AF4) !important;
   }
 }
+
+
+/* WEB MOBILE BERANDA — finish the Android visual pass.
+   Keep the web-only menu control; mirror the native brand row, hero surface,
+   purple service icons and selected dock treatment without changing behavior. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 50px !important;
+    padding: 2px 16px !important;
+    background: #F7F7F8 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  /* Android's mobile hero is a single framed banner with a quiet shadow. */
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    border: 1px solid #E7E7EB !important;
+    border-radius: 22px !important;
+    background: #F7F7F8 !important;
+    box-shadow: 0 8px 20px rgba(41, 35, 51, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::before,
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero img {
+    position: absolute !important;
+    z-index: 1 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero button {
+    position: relative !important;
+    z-index: 3 !important;
+    box-shadow: 0 6px 16px rgba(24, 9, 42, .18) !important;
+  }
+
+  /* Match Android's solid purple icon containers on the service-mode cards. */
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
+    background: #6125A0 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, .20) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 4px 9px rgba(63, 25, 103, .14) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon svg {
+    stroke-width: 1.9 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-categories button.group:active {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Android dock's active destination is visibly stronger than inactive items. */
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
+    color: #6819C8 !important;
+    background: #F2EEF7 !important;
+    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
+    color: #6819C8 !important;
+    stroke-width: 2.4 !important;
+  }
+}

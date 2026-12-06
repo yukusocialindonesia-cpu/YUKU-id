@@ -392,7 +392,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           talent_name: allTalentMap.get(r.talent_id) || 'Talent',
           category_title: allCategoryMap.get(r.activity_category_id) || r.activity_category_id,
         })));
-        setTalentServiceHistory((serviceHistory || []).map((r: AdminServiceRef) => ({
+        setTalentServiceHistory((serviceHistory || []).map((r: AdminTalentRef) => ({
           ...r,
           talent_name: allTalentMap.get(r.talent_id) || 'Talent',
         })));

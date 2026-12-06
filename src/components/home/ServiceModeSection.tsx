@@ -1,6 +1,6 @@
 import React from 'react';
 import { Capacitor } from '@capacitor/core';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 
 interface ServiceModeSectionProps {
@@ -51,7 +51,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
                 <span className="block text-[12px] font-extrabold leading-tight text-[#24212A] sm:text-sm">{title}</span>
                 <span className="mt-1 block text-[11px] leading-[1.3] text-[#6B6872] sm:text-xs">{description}</span>
               </span>
-              {isAndroidNative ? <ArrowUpRight className="h-4 w-4 shrink-0" /> : <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />}
+              {isAndroidNative ? <ArrowUpRight className="h-4 w-4 shrink-0" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />}
             </button>
           ))}
         </div>

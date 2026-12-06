@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
-import { renderActivityCategoryIcon } from '../../utils/activityCategoryIcons';
+import {
+  hasActivityCategoryMascot,
+  renderActivityCategoryIcon,
+  renderActivityCategoryMascot,
+} from '../../utils/activityCategoryIcons';
 import '../../styles/activity-category-animations.css';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
 interface ActivityCategoriesProps {
@@ -77,7 +81,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         {loading ? (
           <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6" aria-label="Memuat kategori teman">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div key={i} className="h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]" />
+              <div key={i} className="h-[110px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[110px]" />
             ))}
           </div>
         ) : errorMsg ? (
@@ -110,10 +114,10 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[100px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
+                className={`group flex min-h-[110px] w-full flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-1 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]'}`}
               >
                 <motion.span
-                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId} relative top-[3px] flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]`}
+                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${hasActivityCategoryMascot(cat.iconCategoryId) ? ' yuku-activity-icon--mascot h-14 w-14' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative top-[3px] flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
                   style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
                   whileInView={reduceMotion ? undefined : (
@@ -124,7 +128,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     cat.iconCategoryId === 'kreatif-konten' ? { rotate: [0, 12, -10, 0] } :
                     cat.iconCategoryId === 'menghadiri-acara' ? { x: [-3, 3, 0] } :
                     cat.iconCategoryId === 'ngopi-makan' ? { y: [0, -2, 0], scale: [1, 1.04, 1] } :
-                    cat.iconCategoryId === 'olahraga-hobi' ? { rotate: [0, 180, 360] } :
+                    cat.iconCategoryId === 'olahraga-hobi' ? (hasActivityCategoryMascot(cat.iconCategoryId) ? { y: [0, -6, 0] } : { rotate: [0, 180, 360] }) :
                     { scale: [1, 1.1, 1], y: [0, -2, 0] }
                   )}
                   viewport={{ once: false, amount: 0.7 }}
@@ -137,7 +141,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     repeatDelay: [0.9, 1.35, 0.65, 1.1, 1.55, 0.8, 1.25, 0.7, 1.4][index] ?? 1,
                   }}
                 >
-                  {renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
+                  {hasActivityCategoryMascot(cat.iconCategoryId)
+                    ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
+                    : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
                 </motion.span>
                 <span className={`relative top-[3px] line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}

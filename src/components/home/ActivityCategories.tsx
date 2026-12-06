@@ -79,9 +79,27 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6" aria-label="Memuat kategori teman">
+          <div
+            className={isAndroidNative
+              ? "grid grid-cols-3 gap-x-1 gap-y-2 px-2 pb-1"
+              : "grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6"}
+            aria-label="Memuat kategori teman"
+          >
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div key={i} className="h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]" />
+              <div
+                key={i}
+                className={isAndroidNative
+                  ? "flex min-h-[116px] animate-pulse flex-col items-center justify-center gap-2 px-1 py-2"
+                  : "h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]"}
+              >
+                {isAndroidNative && (
+                  <>
+                    <span className="h-[72px] w-[72px] rounded-[22px] bg-white/20" />
+                    <span className="h-2 w-3/4 rounded-full bg-white/25" />
+                    <span className="h-2 w-1/2 rounded-full bg-white/25" />
+                  </>
+                )}
+              </div>
             ))}
           </div>
         ) : errorMsg ? (

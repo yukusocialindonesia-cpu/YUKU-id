@@ -42,7 +42,7 @@ const verificationLabels: Record<string, string> = {
   license: 'Pemeriksaan izin profesi',
 };
 
-export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = ({ onViewAll }) => {
+export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refreshKey?: number }> = ({ onViewAll, refreshKey = 0 }) => {
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -96,7 +96,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void }> = 
       active = false;
       observer?.disconnect();
     };
-  }, []);
+  }, [refreshKey]);
 
   return (
     <section ref={sectionRef} className="yuku-home-professional-services bg-transparent py-3 sm:py-8">

@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Versi OTA baru, contoh 2.0.1"
+        description: "Versi OTA baru, contoh 2.0.983"
         required: true
+        type: string
+      ref:
+        description: "Branch atau commit sumber bundle Android"
+        required: true
+        default: "main"
         type: string
 
 permissions:
@@ -20,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout main
+      - name: Checkout requested source
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -48,6 +53,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          YUKU_OTA_PLATFORM: android
           YUKU_OTA_VERSION: ${{ inputs.version }}
         run: |
           test -n "$SUPABASE_URL" || { echo "::error::Missing SUPABASE_URL"; exit 1; }

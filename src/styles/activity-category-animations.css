@@ -76,29 +76,10 @@
   45%, 75% { opacity: .9; transform: translateY(-1px); }
 }
 
-/* Maskot membawa prop sendiri; hanya kilau kecil yang ditambahkan pada Android. */
+/* Maskot membawa prop sendiri; dekorasi ::after tidak digunakan agar visual tetap bersih. */
 .yuku-activity-icon--mascot::after {
   content: none;
   display: none;
-}
-
-.yuku-activity-icon--mascot-live::after {
-  content: '✦';
-  display: block;
-  top: -3px;
-  right: -3px;
-  color: #A66AEF;
-  font-size: 10px;
-  line-height: 1;
-  opacity: 0;
-  animation: yuku-activity-mascot-sparkle 2.8s ease-in-out infinite;
-  animation-delay: var(--yuku-activity-delay, 0s);
-}
-
-@keyframes yuku-activity-mascot-sparkle {
-  0%, 72%, 100% { opacity: 0; transform: scale(.55) rotate(-18deg); }
-  80% { opacity: .85; transform: scale(1) rotate(12deg); }
-  88% { opacity: .25; transform: scale(.75) rotate(25deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

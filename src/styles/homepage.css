@@ -1477,3 +1477,148 @@
     background: transparent !important;
   }
 }
+
+
+/* YUKU Beranda art direction — final mobile cascade.
+   A single confident purple activity field; large mascot artwork; no pastel tiles or gradients. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories {
+    padding: 8px 0 14px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories {
+    padding: 0 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories > div {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 12px !important;
+    padding: 16px 9px 13px !important;
+    border: 1px solid #7629D0 !important;
+    border-radius: 23px !important;
+    background: #6418B8 !important;
+    box-shadow: 0 9px 22px rgba(69, 20, 125, .20), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories h2 {
+    padding: 0 7px !important;
+    margin-bottom: 12px !important;
+    color: #FFFFFF !important;
+    font-size: 18px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px 3px !important;
+    padding: 0 2px 2px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    min-width: 0 !important;
+    min-height: 112px !important;
+    padding: 3px 1px 5px !important;
+    gap: 4px !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
+    background: rgba(255,255,255,.10) !important;
+    transform: scale(.97) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
+    display: flex !important;
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    flex: 0 0 72px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 5px 5px rgba(24, 5, 52, .22)) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+    object-fit: contain !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+    display: -webkit-box !important;
+    width: 100% !important;
+    min-height: 30px !important;
+    height: auto !important;
+    max-height: 32px !important;
+    overflow: hidden !important;
+    color: #FFFFFF !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.01em !important;
+    text-align: center !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 2px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode {
+    padding: 8px 0 5px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 86px !important;
+    padding: 10px 9px !important;
+    border: 1px solid #E1D7EC !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(49, 24, 76, .07) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode-icon {
+    background: #6819C8 !important;
+    border: 0 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode-icon svg {
+    stroke-width: 2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories h2::after,
+  .native-app .yuku-app-home .yuku-home-featured h2::after,
+  .native-app .yuku-app-home .yuku-home-professional-services h2::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-activity-categories * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

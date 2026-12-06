@@ -149,7 +149,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="w-full h-full bg-[#3D1174]" />
                 ) : (
                   <>
-                  {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 md:hidden bg-gradient-to-r from-[#35105F] via-[#6819C8] to-[#F45B88]" />}
+                  {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 md:hidden bg-[#6418B8]" />}
                   {isDesktopPopout && <div aria-hidden="true" className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#35105F] via-[#6819C8] to-[#F45B88]" />}
                   {!isDesktop && (
                   <img
@@ -186,7 +186,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#F7F4FB] via-[#F0E8FC] to-[#6418B8] md:rounded-l-[8rem]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[#6418B8] md:rounded-l-[8rem]" />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

@@ -6,12 +6,8 @@ import { resolve } from "node:path";
 const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const version = process.env.YUKU_OTA_VERSION?.trim();
-const platform = process.env.YUKU_OTA_PLATFORM?.trim();
-if (!projectUrl || !serviceKey || !version || !platform) {
-  throw new Error("Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, YUKU_OTA_VERSION, and YUKU_OTA_PLATFORM before publishing.");
-}
-if (!["android", "ios"].includes(platform)) {
-  throw new Error("YUKU_OTA_PLATFORM must be android or ios.");
+if (!projectUrl || !serviceKey || !version) {
+  throw new Error("Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and YUKU_OTA_VERSION before publishing.");
 }
 if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
   throw new Error("YUKU_OTA_VERSION must use semantic versioning, e.g. 2.0.1.");
@@ -79,7 +75,7 @@ const release = await fetch(`${projectUrl}/rest/v1/yuku_ota_releases`, {
   },
   body: JSON.stringify({
     app_id: "yuku.app",
-    platform,
+    platform: "shared",
     version,
     bundle_path: bundlePath,
     checksum: finalChecksum,
@@ -91,7 +87,7 @@ if (!release.ok) {
 }
 
 const retire = await fetch(
-  `${projectUrl}/rest/v1/yuku_ota_releases?app_id=eq.yuku.app&platform=eq.${platform}&active=eq.true&version=neq.${encodeURIComponent(version)}`,
+  `${projectUrl}/rest/v1/yuku_ota_releases?app_id=eq.yuku.app&active=eq.true&version=neq.${encodeURIComponent(version)}`,
   {
     method: "PATCH",
     headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },

@@ -33,7 +33,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   }, []);
 
   const loggedIn = Boolean(user);
-  const icon = 'block h-5 w-5 shrink-0';
+  const icon = 'block h-9 w-9 shrink-0 object-contain';
   const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -61,16 +61,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const items: NavEntry[] = [
-    { label: 'Beranda', route: '/', icon: <YukuIcon name="home" className={icon} variant="plain" />, onPress: () => onNavigate('/') },
-    { label: 'Jelajah', route: '/talent', icon: <YukuIcon name="explore" className={icon} variant="plain" />, onPress: () => onNavigate('/talent') },
-    { label: 'Komunitas', route: '/komunitas', icon: <YukuIcon name="friends" className={icon} variant="plain" />, onPress: () => onNavigate('/komunitas') },
+    { label: 'Beranda', route: '/', icon: <img src="/images/yuku-nav/03-beranda.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/') },
+    { label: 'Jelajah', route: '/talent', icon: <img src="/images/yuku-nav/02-jelajah.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/talent') },
+    { label: 'Komunitas', route: '/komunitas', icon: <img src="/images/yuku-nav/04-komunitas.webp" alt="" className={icon} decoding="async" />, onPress: () => onNavigate('/komunitas') },
     {
       label: 'Menu',
       route: null,
-      icon: <YukuIcon name="menu" className={icon} variant="plain" />,
+      icon: <img src="/images/yuku-nav/01-menu.webp" alt="" className={icon} decoding="async" />,
       onPress: () => setIsMenuOpen(true),
     },
-    { label: 'Profil', route: profileRoute, icon: <YukuIcon name="profile" className={icon} variant="plain" />, onPress: openProfile },
+    { label: 'Profil', route: profileRoute, icon: <img src="/images/yuku-nav/05-profil.webp" alt="" className={icon} decoding="async" />, onPress: openProfile },
   ];
 
   const navShell = isNativeApp
@@ -172,13 +172,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 aria-label={item.label === 'Menu' ? 'Buka menu lainnya' : item.label}
                 onClick={item.onPress}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex min-h-[42px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${
+                className={`group relative flex min-h-[58px] w-full flex-col items-center justify-center gap-0.5 rounded-[15px] px-0.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-colors duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${
                   selected
                     ? 'bg-[#F2EEF7] text-[#4F129B]'
                     : 'text-[#77747F] hover:bg-[#F7F7F8] hover:text-[#4F129B]'
                 }`}
               >
-                <span className={`flex h-6 w-6 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>
+                <span className={`flex h-9 w-9 items-center justify-center transition-colors duration-200 motion-reduce:transition-none ${iconTone}`}>
                   {item.icon}
                 </span>
                 <span className={`max-w-full truncate leading-none transition-all duration-200 motion-reduce:transition-none ${selected ? "font-extrabold tracking-[0.01em] text-[#4F129B]" : ""}`}>{item.label}</span>

@@ -1353,7 +1353,6 @@
     background: transparent !important;
     box-shadow: none !important;
     filter: drop-shadow(0 3px 4px rgba(25,8,50,.2)) !important;
-    transform: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-categories .yuku-home-activity-categories button.group > span:last-child {

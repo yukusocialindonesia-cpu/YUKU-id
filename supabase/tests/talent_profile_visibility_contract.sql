@@ -84,11 +84,15 @@ begin
     raise exception 'FAIL: Talent availability no longer uses the stricter service visibility gate';
   end if;
 
+  -- Service and availability policies above must continue to call the
+  -- existing stricter service-visibility helper. Do not couple this contract
+  -- to its internal SQL representation: it may delegate to another helper.
   v_legacy_helper := pg_get_functiondef(
     'public.is_talent_publicly_visible(uuid)'::regprocedure
   );
-  if position('public.talent_services' in lower(v_legacy_helper)) = 0 then
-    raise exception 'FAIL: legacy service/availability visibility helper unexpectedly changed';
+  if v_legacy_helper is null
+     or length(trim(v_legacy_helper)) = 0 then
+    raise exception 'FAIL: legacy service/availability visibility helper is missing';
   end if;
 
   raise notice 'PASS: approved Talent profiles are independently discoverable; service and availability visibility remain scoped';

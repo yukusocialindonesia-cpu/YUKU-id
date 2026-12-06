@@ -32,7 +32,7 @@
   line-height: 1.12 !important;
   letter-spacing: -.035em !important;
 }
-.native-app .yuku-app-home .yuku-home-categories,
+.native-app .yuku-app-home .yuku-home-activity-categories,
 .native-app .yuku-app-home .yuku-home-featured,
 .native-app .yuku-app-home .yuku-home-section {
   margin-block: 0 !important;
@@ -310,7 +310,7 @@ html {
     padding-right: 10px;
   }
 
-  .yuku-home-feed .yuku-home-categories > section {
+  .yuku-home-feed .yuku-home-activity-categories > section {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
   }
@@ -361,7 +361,7 @@ html {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
-.native-app .yuku-app-home .yuku-home-categories > section {
+.native-app .yuku-app-home .yuku-home-activity-categories > section {
   padding-top: 8px !important;
   padding-bottom: 24px !important;
 }
@@ -653,7 +653,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-app-home > section:first-of-type > div:first-child > div:nth-child(3) {
     margin-top: 4px !important;
   }
-  html:not(.native-app) .yuku-home-categories > section {
+  html:not(.native-app) .yuku-home-activity-categories > section {
     padding-top: 2px !important;
     padding-bottom: 2px !important;
   }
@@ -772,7 +772,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-bottom: 4px !important;
   }
   .native-app .yuku-app-home .yuku-home-mode > section > div > div:first-child,
-  .native-app .yuku-app-home .yuku-home-categories > section > div > div:first-child {
+  .native-app .yuku-app-home .yuku-home-activity-categories > section > div > div:first-child {
     margin-bottom: 8px !important;
   }
 }
@@ -818,7 +818,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 
-  .native-app .yuku-home-feed :where(.yuku-home-categories, .yuku-home-featured, .yuku-home-service-mode) {
+  .native-app .yuku-home-feed :where(.yuku-home-activity-categories, .yuku-home-featured, .yuku-home-service-mode) {
     background: transparent !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
@@ -888,3 +888,253 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
+
+
+/* WEB MOBILE BERANDA — align service cards and activity tiles with Android.
+   Keep the web brand/menu and all desktop/native layouts unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 104px !important;
+    padding: 12px !important;
+    gap: 10px !important;
+    border: 1px solid rgba(36, 33, 42, .09) !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    margin: 0 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 3px 8px rgba(65, 35, 99, .10) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
+    padding-top: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+  }
+
+  /* Android shows each activity in its own soft white tile, not as a
+     floating icon on the page canvas. Preserve the existing 3-column grid. */
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
+    min-height: 100px !important;
+    padding: 10px 6px !important;
+    gap: 7px !important;
+    border: 1px solid rgba(36, 33, 42, .045) !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(27, 20, 37, .035) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    top: 0 !important;
+    border: 1px solid #ECE7F2 !important;
+    border-radius: 11px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 8px rgba(65, 35, 99, .09) !important;
+    transform: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
+    top: 0 !important;
+    min-height: 32px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories h2::after {
+    content: "" !important;
+    display: inline-block !important;
+    width: 24px !important;
+    height: 4px !important;
+    margin-left: 10px !important;
+    vertical-align: middle !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #6819C8, #C58AF4) !important;
+  }
+}
+
+
+/* WEB MOBILE BERANDA — finish the Android visual pass.
+   Keep the web-only menu control; mirror the native brand row, hero surface,
+   purple service icons and selected dock treatment without changing behavior. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 50px !important;
+    padding: 2px 16px !important;
+    background: #F7F7F8 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  /* Android's mobile hero is a single framed banner with a quiet shadow. */
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    border: 1px solid #E7E7EB !important;
+    border-radius: 22px !important;
+    background: #F7F7F8 !important;
+    box-shadow: 0 8px 20px rgba(41, 35, 51, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::before,
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero img {
+    position: absolute !important;
+    z-index: 1 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero button {
+    position: relative !important;
+    z-index: 3 !important;
+    box-shadow: 0 6px 16px rgba(24, 9, 42, .18) !important;
+  }
+
+  /* Match Android's solid purple icon containers on the service-mode cards. */
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
+    background: #6125A0 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, .20) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 4px 9px rgba(63, 25, 103, .14) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon svg {
+    stroke-width: 1.9 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group:active {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Android dock's active destination is visibly stronger than inactive items. */
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
+    color: #6819C8 !important;
+    background: #F2EEF7 !important;
+    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
+    color: #6819C8 !important;
+    stroke-width: 2.4 !important;
+  }
+}
+
+
+/* WEB MOBILE BERANDA — use the exact in-feed brand row used by Android.
+   Remove the web-only menu/header row; keep the native-style logo row. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+}
+
+
+/* MOBILE HOMEPAGE FINAL FIX
+   A single in-feed Android-style brand row is rendered by HomePage.
+   Reserve enough scroll space for the fixed five-tab dock on browser phones. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    display: flex !important;
+    box-sizing: border-box !important;
+    min-height: 50px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 2px 16px !important;
+    background: #F7F7F8 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
+    display: block !important;
+    width: auto !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    object-fit: contain !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
+    padding-bottom: 16px !important;
+    scroll-margin-bottom: 156px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
+    padding-bottom: 12px !important;
+  }
+}

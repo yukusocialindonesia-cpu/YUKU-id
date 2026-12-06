@@ -754,10 +754,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  Lengkapi Profil Talent
+                  {currentSessionUser ? (talentStep === 2 ? 'Lengkapi Profil Talent' : 'Verifikasi Identitas') : 'Buat Akun Talent'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Isi data untuk memulai proses pendaftaran.
+                  {currentSessionUser
+                    ? (talentStep === 2 ? 'Lengkapi informasi profil dan layanan Anda. Data akan dikirim setelah verifikasi identitas.' : 'Masukkan data identitas dan unggah dokumen untuk menyelesaikan pendaftaran.')
+                    : 'Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda login, lengkapi profil serta data Talent.'}
                 </p>
               </div>
 
@@ -771,8 +773,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </div>
                   <div className="mb-3 grid grid-cols-2 gap-2" aria-label="Progres pendaftaran">
                     <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#6819C8] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
-                      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-emerald-700">
-                        <CheckCircle2 className="h-3.5 w-3.5" /> LANGKAH 1
+                      <div className={`mb-1 flex items-center gap-1.5 text-[10px] font-bold ${talentStep === 3 ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
+                        {talentStep === 3 ? <CheckCircle2 className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />} LANGKAH 1
                       </div>
                       <p className="text-xs font-bold text-slate-800">Profil & layanan</p>
                     </div>
@@ -793,7 +795,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               )}
 
               {submitError && (
-                <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2.5">
+                <div role="alert" aria-live="assertive" className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <p className="leading-relaxed font-medium">{submitError}</p>
                 </div>

@@ -36,7 +36,11 @@ function NativeAuthDeepLinkHandler() {
     const handleAuthUrl = async (rawUrl: string) => {
       try {
         const url = new URL(rawUrl);
-        if (url.protocol !== 'yuku:' || url.hostname !== 'auth' || url.pathname !== '/callback') return;
+        if (
+          url.protocol !== 'yuku:' ||
+          url.hostname !== 'auth' ||
+          (url.pathname !== '/callback' && url.pathname !== '/callback/talent')
+        ) return;
 
         const query = url.searchParams;
         const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
@@ -70,10 +74,7 @@ function NativeAuthDeepLinkHandler() {
           return;
         }
 
-        const requestedPath = query.get('next') || '/';
-        const nextPath = requestedPath.startsWith('/') && !requestedPath.startsWith('//') && !requestedPath.includes('\\')
-          ? requestedPath
-          : '/';
+        const nextPath = url.pathname === '/callback/talent' ? '/daftar-talent' : '/';
         window.history.replaceState(null, '', nextPath);
         window.dispatchEvent(new PopStateEvent('popstate'));
       } catch (error) {

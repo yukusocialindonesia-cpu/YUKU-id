@@ -1639,7 +1639,6 @@
     background: transparent !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
-    transform: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span.yuku-activity-icon--mascot > svg {

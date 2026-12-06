@@ -1,5 +1,6 @@
 import React from 'react';
 import { useBranding } from '../../utils/branding';
+import { DEFAULT_ICON, DEFAULT_LOGO } from '../../utils/branding';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -10,6 +11,13 @@ interface BrandLogoProps {
   onClick?: () => void;
 }
 
+const useFallbackImage = (fallback: string) => (event: React.SyntheticEvent<HTMLImageElement>) => {
+  const image = event.currentTarget;
+  if (image.dataset.fallbackApplied === 'true') return;
+  image.dataset.fallbackApplied = 'true';
+  image.src = fallback;
+};
+
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showTagline = true,
@@ -19,6 +27,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   onClick,
 }) => {
   const { logoUrl, iconUrl } = useBranding();
+  const logoFallback = useFallbackImage(DEFAULT_LOGO);
+  const iconFallback = useFallbackImage(DEFAULT_ICON);
   // Render logo cache/default langsung; konfigurasi admin menggantikannya saat tersedia.
   const heightClasses = {
     sm: 'h-8',
@@ -47,6 +57,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           alt="YUKU"
           className={`${iconSizes[size]} object-contain`}
           loading="eager"
+          onError={iconFallback}
         />
       </div>
     );
@@ -68,6 +79,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             alt="YUKU — Real Friends. Real Moments."
             className={`${heightClasses[size]} w-auto object-contain block`}
             loading="eager"
+            onError={logoFallback}
           />
         </div>
       </div>
@@ -86,6 +98,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         alt="YUKU — Real Friends. Real Moments."
         className={`${heightClasses[size]} w-auto object-contain block`}
         loading="eager"
+        onError={logoFallback}
       />
     </div>
   );

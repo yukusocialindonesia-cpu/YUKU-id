@@ -414,8 +414,8 @@
     box-shadow: 0 4px 13px rgba(73,31,119,.05) !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article [class*="border-t"] {
-    border-color: #EEE6F5 !important;
-    background: #F9F6FC !important;
+    border-color: #E7E7EB !important;
+    background: #FFFFFF !important;
   }
   .native-app .yuku-app-home .yuku-home-featured {
     padding-top: 12px !important;
@@ -460,8 +460,8 @@
     background: #FFFFFF !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    background: #F8F5FC !important;
-    border-color: #EEE6F5 !important;
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article {
     box-shadow: 0 4px 14px rgba(73,31,119,.055) !important;
@@ -485,9 +485,9 @@
   .native-app .yuku-app-home .yuku-home-service-mode-icon,
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child,
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
-    background: #F0E8FC !important;
+    background: #FFFFFF !important;
     color: #6819C8 !important;
-    border: 1px solid #E4D5F5 !important;
+    border: 1px solid #E7E7EB !important;
     box-shadow: 0 3px 8px rgba(104,25,200,.09) !important;
   }
   .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
@@ -1526,9 +1526,9 @@
   .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
     width: 39px !important;
     height: 39px !important;
-    border: 1px solid #E4D5F5 !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 12px !important;
-    background: #F0E8FC !important;
+    background: #FFFFFF !important;
     color: #6819C8 !important;
     box-shadow: none !important;
   }
@@ -1538,8 +1538,8 @@
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    border-color: #EEE6F5 !important;
-    background: #F8F5FC !important;
+    border-color: #E7E7EB !important;
+    background: #FFFFFF !important;
   }
 
   /* Promo area closes the feed with the same border and corner language. */

@@ -134,7 +134,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className="flex min-h-[100px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F4F4F6] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[116px] sm:gap-3.5 sm:p-4"
+                  className="flex min-h-[100px] w-full flex-col items-start justify-between gap-3 p-3.5 text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F1F1F3] active:scale-[0.99] motion-reduce:transition-none sm:min-h-[116px] sm:gap-3.5 sm:p-4"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB] transition-colors duration-200 group-hover:bg-white group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
                     <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
@@ -145,7 +145,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                   </span>
                 </button>
                 {expanded && (
-                  <div className="border-t border-[#E7E7EB] bg-[#F7F7F8] px-3 py-3 sm:px-4">
+                  <div className="border-t border-[#E7E7EB] bg-white px-3 py-3 sm:px-4">
                     <p className="mb-2 text-[11px] leading-relaxed text-slate-600">{category.description}</p>
                     <ul className="space-y-2">
                       {(category.professional_service_subcategories || []).map((service) => (

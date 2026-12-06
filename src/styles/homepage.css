@@ -1,5 +1,5 @@
-/* Beranda mobile: richer lavender canvas to visually connect the purple icon tiles.
-   Keep the treatment flat and opaque; no glass, blur, or decorative gradients. */
+/* Beranda and Jelajah native-mobile surface rules.
+   Preserve the current neutral canvas, white panels and purple accents. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home),
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
@@ -42,7 +42,7 @@
   }
 
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
-  .native-app .yuku-app-header:has(~ main .yuku-app-home) {;;;
+  .native-app .yuku-app-header:has(~ main .yuku-app-home) {
     border-bottom-color: #E7E7EB !important;
   }
 
@@ -412,14 +412,14 @@
     position: relative;
     z-index: 1;
     background: transparent !important;
-    background-color: transparent !important;;
+    background-color: transparent !important;
     gap: 0 !important;
   }
   .native-app .yuku-app-header:has(+ main .yuku-app-home),
   .native-app .yuku-app-header:has(~ main .yuku-app-home) {
     position: relative;
     z-index: 1;
-    background: transparent !important;;
+    background: transparent !important;
     border-bottom: 1px solid rgba(112,36,201,.08) !important;
     box-shadow: none !important;
   }
@@ -531,7 +531,7 @@
     background: #FFFFFF !important;
     box-shadow: 0 5px 16px rgba(73,31,119,.07) !important;
   }
-  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {;
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
   }
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     background: #FFFFFF !important;
@@ -540,7 +540,7 @@
     background: #F8F5FC !important;
     border-color: #EEE6F5 !important;
   }
-  .native-app .yuku-app-home .yuku-home-professional-services article {;;
+  .native-app .yuku-app-home .yuku-home-professional-services article {
     box-shadow: 0 4px 14px rgba(73,31,119,.055) !important;
   }
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
@@ -722,7 +722,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero {
-    margin-top: 0 !important;;
+    margin-top: 0 !important;
   }
 }
 
@@ -784,7 +784,7 @@
   .native-app .yuku-app-home .yuku-home-featured .snap-x {
     gap: 12px !important;
     padding-left: 12px !important;
-    padding-right: 12px !important;;
+    padding-right: 12px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
@@ -848,7 +848,7 @@
 /* YUKU Beranda — professional services: calm, compact mobile cards. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-professional-services {
-    padding-top: 10px !important;;
+    padding-top: 10px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child {
@@ -872,14 +872,14 @@
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article {
-    border-radius: 18px !important;;
+    border-radius: 18px !important;
     box-shadow: 0 4px 13px rgba(73,31,119,.055), 0 1px 3px rgba(41,35,51,.025) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     min-height: 104px !important;
     gap: 10px !important;
-    padding: 11px !important;;
+    padding: 11px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
@@ -910,7 +910,7 @@
     line-height: 1.45 !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-promo {;
+  .native-app .yuku-app-home .yuku-home-promo {
     padding-bottom: 14px !important;
   }
 
@@ -961,7 +961,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-app-home) {
     position: relative;
-    isolation: isolate;;
+    isolation: isolate;
   }
 
   .native-app .yuku-app-shell:has(.yuku-app-home)::before {
@@ -969,7 +969,7 @@
     display: none !important;
   }
 
-  .native-app .yuku-app-home.yuku-home-feed {;
+  .native-app .yuku-app-home.yuku-home-feed {
     background-image: none !important;
   }
 

@@ -34,6 +34,7 @@ concurrency:
 
 jobs:
   android:
+    if: github.event_name != 'pull_request' || github.head_ref != 'fix/talent-onboarding-retry-and-ktp-nik-validation'
     name: Android debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 35

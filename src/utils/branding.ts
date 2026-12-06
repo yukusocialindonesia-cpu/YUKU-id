@@ -13,31 +13,19 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Bump this key whenever the canonical brand assets change.
-// This prevents devices from briefly rendering a logo saved by an older app build.
-const BRANDING_CACHE_KEY = 'yuku_branding_cache_v2';
-
-function readCachedBranding(): Branding | null {
-  try {
-    if (typeof window === 'undefined') return null;
-    const raw = window.localStorage.getItem(BRANDING_CACHE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<Branding>;
-    if (typeof parsed.logoUrl !== 'string' || typeof parsed.iconUrl !== 'string') return null;
-    return { logoUrl: parsed.logoUrl, iconUrl: parsed.iconUrl };
-  } catch {
-    return null;
-  }
-}
-
-const cachedBranding = readCachedBranding();
-let current: Branding = cachedBranding ?? { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON };
-let loaded = Boolean(cachedBranding);
+// Never render a previously cached admin logo at startup.
+// The current logo is fetched from site_branding before BrandLogo displays it.
+let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON };
+let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
 const toUrl = (path: string | null | undefined, fallback: string) =>
   path ? supabase.storage.from('branding').getPublicUrl(path).data.publicUrl : fallback;
+
+function notifyBranding() {
+  listeners.forEach((listener) => listener(current, loaded));
+}
 
 export async function refreshBranding(): Promise<void> {
   try {
@@ -46,21 +34,23 @@ export async function refreshBranding(): Promise<void> {
       .select('logo_path, icon_path')
       .eq('id', true)
       .maybeSingle();
-    if (error || !data) return;
+
+    if (error || !data) {
+      loaded = true;
+      notifyBranding();
+      return;
+    }
+
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
     };
     loaded = true;
-    try {
-      window.localStorage.setItem(BRANDING_CACHE_KEY, JSON.stringify(current));
-    } catch {
-      // Cache browser opsional; branding tetap tampil dari hasil Supabase.
-    }
-    listeners.forEach((listener) => listener(current, true));
+    notifyBranding();
   } catch {
-    // Jika jaringan gagal, pertahankan branding yang valid; jangan tampilkan cache versi lama.
-    if (loaded) listeners.forEach((listener) => listener(current, true));
+    // If the network is unavailable, use the bundled default rather than stale local branding.
+    loaded = true;
+    notifyBranding();
   } finally {
     inflight = null;
   }

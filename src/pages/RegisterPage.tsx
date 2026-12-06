@@ -3,6 +3,7 @@ import { BrandLogo } from '../components/common/BrandLogo';
 import { User, Mail, Lock, Phone, ArrowRight, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
 import { AppRoute } from '../types/navigation';
 import { supabase } from '../lib/supabase';
+import { getEmailConfirmationRedirect } from '../lib/authRedirect';
 import { translateAuthError } from '../lib/authErrors';
 import { ResendConfirmation } from '../components/auth/ResendConfirmation';
 
@@ -41,6 +42,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             phone_number: phone,
             user_role: role,
           },
+          emailRedirectTo: getEmailConfirmationRedirect('/'),
         },
       });
 

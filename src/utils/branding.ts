@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
-export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
+// No legacy bundled fallback: show only the active logo/icon configured in site_branding.
+export const DEFAULT_LOGO = '';
+export const DEFAULT_ICON = '';
 
 export interface Branding {
   logoUrl: string;
@@ -15,7 +16,7 @@ export interface BrandingState extends Branding {
 
 // Never render a previously cached admin logo at startup.
 // The current logo is fetched from site_branding before BrandLogo displays it.
-let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON };
+let current: Branding = { logoUrl: '', iconUrl: '' };
 let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();

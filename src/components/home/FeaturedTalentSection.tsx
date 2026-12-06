@@ -204,7 +204,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
               <span className="min-w-0 leading-relaxed">{errorMsg}</span>
             </div>
             <button
-              onClick={loadFeaturedTalents}
+              onClick={() => void loadFeaturedTalents()}
               className="flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-[#6819C8] px-3 py-2 font-bold text-white transition hover:bg-[#53169D] active:scale-95"
             >
               <RefreshCw className="h-3.5 w-3.5" />

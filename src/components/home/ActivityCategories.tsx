@@ -88,7 +88,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           </h2>
         </div>
 
-        {loading ? (
+        {loading && categories.length === 0 ? (
           <div
             className={isAndroidNative
               ? "grid grid-cols-3 gap-x-1 gap-y-2 px-2 pb-1"
@@ -112,26 +112,25 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               </div>
             ))}
           </div>
-        ) : errorMsg ? (
-          <div className={`flex items-center justify-between gap-4 rounded-2xl p-4 text-xs ${isAndroidNative ? "bg-white text-[#6C1CC9]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 shrink-0" />
-              <span>{errorMsg}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => void loadCategories()}
-              className="flex shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-[#661EC8] px-3 py-1.5 font-bold text-white"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>Coba Lagi</span>
-            </button>
-          </div>
-        ) : homepageCategories.length === 0 ? (
-          <div className={`rounded-2xl px-4 py-5 text-center text-xs ${isAndroidNative ? "bg-white/10 text-white" : "border border-[#E7E7EB] bg-white text-slate-600"}`}>
-            Kategori teman belum tersedia.
-          </div>
+
         ) : (
+          <>
+            {errorMsg && (
+              <div className={`mb-3 flex items-center justify-between gap-3 rounded-xl p-3 text-xs ${isAndroidNative ? "bg-white text-[#6C1CC9]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>{errorMsg}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadCategories()}
+                  className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#661EC8] px-3 py-2 font-bold text-white"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>Coba Lagi</span>
+                </button>
+              </div>
+            )}
           <div
             className={`grid grid-cols-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "gap-x-1 gap-y-2 px-2 pb-1" : "gap-x-2 gap-y-4"}`}
             aria-label="Pilihan aktivitas"
@@ -181,6 +180,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               </motion.button>
             ))}
           </div>
+          </>
         )}
       </div>
     </section>

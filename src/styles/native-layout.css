@@ -1431,34 +1431,37 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
-    min-height: 100px !important;
-    padding: 4px 2px !important;
-    gap: 6px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    min-height: 136px !important;
+    padding: 12px 7px !important;
+    gap: 8px !important;
+    border: 1px solid #F0EFF2 !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(45, 35, 58, .045) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
-    width: 32px !important;
-    height: 32px !important;
-    flex: 0 0 32px !important;
+    width: 52px !important;
+    height: 52px !important;
+    flex: 0 0 52px !important;
     border: 1px solid #ECE7F2 !important;
-    border-radius: 9px !important;
+    border-radius: 14px !important;
     background: #FFFFFF !important;
+    color: #6819C8 !important;
     box-shadow: 0 4px 9px rgba(65, 35, 99, .12), 0 1px 2px rgba(65, 35, 99, .08), inset 0 1px 0 rgba(255, 255, 255, .92), inset 0 -2px 3px rgba(65, 35, 99, .06) !important;
     transform: translateY(-1px) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child svg {
-    width: 20px !important;
-    height: 20px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
-    font-size: 11px !important;
+    min-height: 38px !important;
+    font-size: 15px !important;
     line-height: 1.25 !important;
+    font-weight: 600 !important;
   }
 }
 

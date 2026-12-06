@@ -120,7 +120,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[72px] w-[72px] drop-shadow-[0_4px_5px_rgba(70,25,120,0.24)]' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
                   style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
-                  whileInView={reduceMotion || isAndroidNative ? undefined : (
+                  whileInView={reduceMotion ? undefined : (
                     isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
                       ? { y: [0, -3, 0], rotate: [0, -1.5, 0, 1.5, 0] }
                       : cat.iconCategoryId === 'belajar-produktivitas' ? { rotateY: [0, -16, 0], scale: [1, 1.04, 1] } :

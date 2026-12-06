@@ -1226,7 +1226,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <h3 className="text-xl font-bold text-slate-900">
                     {successInfo.emailNeedsConfirmation
                       ? 'Akun Berhasil Dibuat. Tinggal Satu Langkah Lagi!'
-                      : 'Pendaftaran Talent Berhasil Tercatat di Supabase!'}
+                      : 'Pendaftaran Talent Berhasil Dikirim'}
                   </h3>
                   <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                     {successInfo.emailNeedsConfirmation ? (
@@ -1235,7 +1235,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       </>
                     ) : (
                       <>
-                        Data akun Talent Anda (ID: <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-purple-900">{successInfo.talentId.slice(0, 8)}...</code>) telah berhasil tersimpan di sistem backend Supabase YUKU.
+                        Data pendaftaran Talent Anda sudah kami terima. Tim YUKU akan meninjau profil dan dokumen identitas Anda sebelum profil ditampilkan di katalog publik.
                       </>
                     )}
                   </p>
@@ -1258,7 +1258,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Tahap Kurasi & Verifikasi Identitas</span>
                       </div>
                       <p className="text-[11px] text-[#53169D] leading-relaxed">
-                        Profil Anda saat ini berstatus <span className="font-semibold underline">pending_verification</span> demi menjamin keamanan pengguna YUKU. Tim YUKU akan meninjau kelengkapan identitas resmi sebelum profil Anda tayang di katalog publik.
+                        Pendaftaran Anda sedang menunggu pemeriksaan. Tim YUKU akan meninjau kelengkapan identitas resmi sebelum profil ditampilkan di katalog publik.
                       </p>
                     </div>
                   )}

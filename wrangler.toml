@@ -1,8 +1,9 @@
 name = "yuku-friends"
+main = "./worker.js"
 compatibility_date = "2026-11-25"
 preview_urls = false
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
-

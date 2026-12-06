@@ -180,7 +180,6 @@
   .native-app .yuku-talent-detail [class*="bg-purple-50"],
   .native-app .yuku-talent-detail [class*="bg-purple-50/"] {
     background: #F8F3FC !important;
-    background-image: none !important;
   }
 
   .native-app .yuku-talent-detail [class*="backdrop-blur"] {
@@ -202,7 +201,6 @@
   .native-app .yuku-app-profile {
     background: #FAF9F6 !important;
     background-color: #FAF9F6 !important;
-    background-image: none !important;
     color: #292333 !important;
   }
   .native-app .yuku-app-profile form {
@@ -215,7 +213,6 @@
   }
   .native-app .yuku-app-profile form > div:first-child {
     background: #F4F0E9 !important;
-    background-image: none !important;
     border-color: #EEEAE4 !important;
   }
   .native-app .yuku-app-profile [class*="bg-purple-50"],
@@ -223,14 +220,12 @@
   .native-app .yuku-app-profile [class*="bg-[#F6F1FF]"],
   .native-app .yuku-app-profile [class*="bg-[#EEE5FF]"] {
     background: #F4F0E9 !important;
-    background-image: none !important;
   }
   .native-app .yuku-app-profile [class*="bg-white/"],
   .native-app .yuku-app-profile input,
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
     background: #FFFFFF !important;
-    background-image: none !important;
     border-color: #E8E4DC !important;
     color: #292333 !important;
     box-shadow: none !important;
@@ -258,7 +253,6 @@
   .native-app .yuku-talent-dashboard {
     background: #FAF9F6 !important;
     background-color: #FAF9F6 !important;
-    background-image: none !important;
     color: #292333 !important;
   }
   .native-app .yuku-app-shell:has(.yuku-talent-dashboard) > main {
@@ -270,7 +264,6 @@
   .native-app .yuku-talent-dashboard [class*="bg-[#F6F1FF]"],
   .native-app .yuku-talent-dashboard [class*="bg-[#EEE5FF]"] {
     background: #F4F0E9 !important;
-    background-image: none !important;
   }
   .native-app .yuku-talent-dashboard [class*="border-purple-100"],
   .native-app .yuku-talent-dashboard [class*="border-purple-200"],
@@ -305,7 +298,6 @@
   .native-app .yuku-talent-dashboard [class*="bg-[#F6F1FF]"],
   .native-app .yuku-talent-dashboard [class*="bg-[#EEE5FF]"] {
     background: #F7F2FC !important;
-    background-image: none !important;
   }
   .native-app .yuku-talent-dashboard [class*="border-purple-100"],
   .native-app .yuku-talent-dashboard [class*="border-purple-200"],

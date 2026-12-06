@@ -344,6 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
+          refreshKey={refreshKey}
         />
       </motion.div>
 

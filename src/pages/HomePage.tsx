@@ -337,7 +337,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </motion.div>
 
       <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
-        <ActivityCategories onSelectCategory={handleSelectCategory} />
+        <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} />
       </motion.div>
 
       <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
@@ -348,7 +348,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         />
       </motion.div>
 
-      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
+      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
 
       <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel

@@ -324,7 +324,6 @@ html, body, #root {
     width: 32px !important;
     height: 32px !important;
     flex: 0 0 32px !important;
-    border: 0 !important;
     border-radius: 9px !important;
     background: #FFFFFF !important;
     border: 1px solid #ECE7F2 !important;

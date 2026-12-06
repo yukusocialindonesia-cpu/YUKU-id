@@ -7,7 +7,7 @@
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background: #F7F7F8 !important;
+    background: #FFFFFF !important;
     color: #292333 !important;
   }
 

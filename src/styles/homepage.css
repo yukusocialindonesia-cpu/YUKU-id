@@ -1112,3 +1112,13 @@
     margin: 0 !important;
   }
 }
+
+
+/* Jelajah Android: blend the filter area into the page background. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    background: #F7F7F8 !important;
+  }
+}

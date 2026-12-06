@@ -271,15 +271,6 @@
     transform: scale(.98) !important;
   }
 
-  /* Consistent purple icon tiles; preserve each icon's original glyph and meaning. */
-  .native-app .yuku-app-home .yuku-home-service-mode-icon,
-  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
-    background: #6125A0 !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(255,255,255,.20) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 4px 9px rgba(63,25,103,.14) !important;
-  }
-  .native-app .yuku-app-home .yuku-home-service-mode-icon svg,
   .native-app .yuku-app-home .yuku-home-professional-services article svg {
     stroke-width: 1.9 !important;
   }

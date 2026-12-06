@@ -1378,11 +1378,11 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     display: flex !important;
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px !important;
-    min-height: 72px !important;
-    flex: 0 0 72px !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    flex: 0 0 56px !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
@@ -1398,10 +1398,10 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     display: block !important;
-    width: 72px !important;
-    height: 72px !important;
-    max-width: 72px !important;
-    max-height: 72px !important;
+    width: 56px !important;
+    height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
     object-fit: contain !important;
   }
 
@@ -1604,9 +1604,9 @@
 /* Android Beranda: all nine activity pictograms stay full-size on the continuous purple panel. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 72px !important;
-    height: 72px !important;
-    flex: 0 0 72px !important;
+    width: 56px !important;
+    height: 56px !important;
+    flex: 0 0 56px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -1614,8 +1614,8 @@
     transform: none !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 72px !important;
-    height: 72px !important;
+    width: 56px !important;
+    height: 56px !important;
     filter: none !important;
   }
 }

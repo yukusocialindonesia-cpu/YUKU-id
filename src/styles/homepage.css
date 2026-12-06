@@ -1613,3 +1613,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Final YUKU Beranda palette pass: no lavender or decorative gradients. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured h2::after,
+  .native-app .yuku-app-home .yuku-home-professional-services h2::after {
+    background: #6819C8 !important;
+    opacity: 1 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-service-mode-icon,
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    color: #6819C8 !important;
+    box-shadow: 0 3px 8px rgba(41,35,51,.07) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > div {
+    background: #F7F7F8 !important;
+    border-color: #E7E7EB !important;
+  }
+}

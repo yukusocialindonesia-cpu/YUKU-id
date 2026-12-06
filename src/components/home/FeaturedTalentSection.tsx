@@ -23,11 +23,13 @@ const FEATURED_TALENT_CACHE_TTL_MS = 60_000;
 interface FeaturedTalentSectionProps {
   onSelectTalent: (talentId: string) => void;
   onViewAllClick: () => void;
+  refreshKey?: number;
 }
 
 export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   onSelectTalent,
   onViewAllClick,
+  refreshKey = 0,
 }) => {
   const cachedAtMount = featuredTalentCache && Date.now() - featuredTalentCache.updatedAt < FEATURED_TALENT_CACHE_TTL_MS
     ? featuredTalentCache
@@ -46,8 +48,8 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   };
   const { availableTodayIds, todayReady } = useAvailableTodayIds(talents);
 
-  const loadFeaturedTalents = async () => {
-    setLoading(true);
+  const loadFeaturedTalents = async (showLoading = true) => {
+    if (showLoading) setLoading(true);
     setErrorMsg(null);
     try {
       // Web HP memuat seluruh halaman kandidat agar filter tidak terbatas pada 10 profil awal.
@@ -146,6 +148,14 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
       observer?.disconnect();
     };
   }, []);
+
+  // Pull-to-refresh Beranda must also refresh this lazily loaded section.
+  // Keep existing cards visible while the fresh result is being fetched.
+  useEffect(() => {
+    if (refreshKey > 0) {
+      void loadFeaturedTalents(false);
+    }
+  }, [refreshKey]);
 
   // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);

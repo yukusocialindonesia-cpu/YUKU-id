@@ -718,19 +718,14 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
-/* FINAL JELAJAH SURFACE — opaque, but visually continuous with the page artwork.
-   Reuse the same fixed SVG canvas so the sticky filter does not become a plain box
-   and scrolling content cannot show through the surface. */
+/* Jelajah sticky filter stays opaque on the neutral canvas.
+   Background-image is disabled, so no image-positioning rules are needed. */
 .yuku-explore-filter-sticky,
 .native-app .yuku-explore-filter-sticky,
 html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #F7F7F8 !important;
   background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
   opacity: 1 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -742,10 +737,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
   background-color: #F7F7F8 !important;
   background-image: none !important;
-  background-position: center -50px !important;
-  background-size: 100vw 1600px !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
   opacity: 1 !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;

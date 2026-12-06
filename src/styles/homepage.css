@@ -889,8 +889,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-service-mode-card,
-  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
-  .native-app .yuku-app-home .yuku-home-professional-services article {
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact {
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
   }

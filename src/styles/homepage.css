@@ -1363,3 +1363,61 @@
     line-height: 1.2 !important;
   }
 }
+
+
+/* YUKU Android Beranda — featured profiles get room to breathe.
+   Home-only styling: preserves TalentCard data, actions and marketplace surfaces. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child {
+    align-items: center !important;
+    margin-bottom: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child span {
+    color: #6819C8 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .15em !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured h2 {
+    color: #24212A !important;
+    font-size: 21px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.045em !important;
+    line-height: 1.12 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div.relative > div[ref],
+  .native-app .yuku-app-home .yuku-home-featured > div > div.relative > div.flex {
+    gap: 12px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    scroll-padding-left: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact {
+    border-radius: 20px !important;
+    border: 1px solid #E7E1ED !important;
+    box-shadow: 0 5px 16px rgba(42, 24, 61, .12) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
+    aspect-ratio: 4 / 5 !important;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 62vw !important;
+    min-width: 190px !important;
+    max-width: 232px !important;
+    flex: 0 0 62vw !important;
+  }
+}

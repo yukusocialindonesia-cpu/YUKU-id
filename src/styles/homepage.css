@@ -1411,3 +1411,13 @@
     aspect-ratio: 4 / 5 !important;
   }
 }
+
+
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 62vw !important;
+    min-width: 190px !important;
+    max-width: 232px !important;
+    flex: 0 0 62vw !important;
+  }
+}

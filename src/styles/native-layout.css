@@ -774,8 +774,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-shell:has(.yuku-app-home) > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background-color: #F7F7F8 !important;
-    background: #F7F7F8 !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
   }
 
   .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {

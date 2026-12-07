@@ -481,6 +481,13 @@ html, body, #root {
     color: #FFFFFF !important;
   }
 
+  /* Keep the notification tap target accessible, but reduce the bell glyph
+     so it is visually balanced with the YUKU logo. */
+  .native-android .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
   /* Hero typography and controls: explicit white-on-purple contrast. */
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;

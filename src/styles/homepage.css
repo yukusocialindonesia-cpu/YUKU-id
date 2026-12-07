@@ -1775,3 +1775,30 @@
     line-height: 1.35 !important;
   }
 }
+
+
+/* Android activity grid: preserve the 40px icon slot, but give the pictogram
+   breathing room so the nine-category panel reads cleanly at a glance. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories button.group > span.yuku-activity-icon {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    overflow: visible !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories button.group > span.yuku-activity-icon svg {
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories button.group > span.yuku-activity-icon img {
+    width: 35px !important;
+    height: 35px !important;
+    max-width: 35px !important;
+    max-height: 35px !important;
+    object-fit: contain !important;
+  }
+}

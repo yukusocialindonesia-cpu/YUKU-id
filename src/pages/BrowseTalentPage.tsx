@@ -602,7 +602,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 title={cat.title}
                 className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
               >
-                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center ${isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)) ? '' : 'rounded-lg border border-[#ECE7F2] bg-white text-[#6819C8]'}`}>
+                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center ${isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)) ? (selectedActivity === cat.id ? 'text-[#4F129B]' : 'text-[#292333]') : 'rounded-lg border border-[#ECE7F2] bg-white text-[#6819C8]'}`}>
                   {isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title))
                     ? renderActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)!, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5', resolveOfficialActivityCategoryKey(cat.id, cat.title) ?? cat.id)}

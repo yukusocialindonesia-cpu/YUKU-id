@@ -143,8 +143,6 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                   </span>
                   <span className={isAndroidNative ? "min-w-0 flex-1" : "flex w-full items-center justify-between gap-2"}>
                     <span className={isAndroidNative ? "block text-[11px] font-extrabold leading-snug text-[#24212A] sm:text-sm" : "min-w-0 text-[12px] font-extrabold leading-snug text-[#24212A] sm:text-sm"}>{category.title}</span>
-                    {isAndroidNative && <span className="mt-1 block text-[9px] leading-snug text-[#77727E] line-clamp-2 sm:text-[11px]">{category.description}</span>}
-                    {isAndroidNative && <span className="mt-1.5 block text-[9px] font-bold text-[#6819C8]">{(category.professional_service_subcategories || []).length} jenis layanan</span>}
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${isAndroidNative ? "text-[#6819C8]" : "text-slate-400"} ${expanded ? 'rotate-180' : ''}`} />
                 </button>

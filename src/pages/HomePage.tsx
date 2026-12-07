@@ -114,6 +114,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
   const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': `${homeAppearance.home_bg_zoom}%` } as React.CSSProperties;
+  const [isHomeHeaderScrolled, setIsHomeHeaderScrolled] = useState(false);
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return;
+    const scrollPort = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
+    if (!scrollPort) return;
+    const updateHeader = () => setIsHomeHeaderScrolled(scrollPort.scrollTop > 8);
+    updateHeader();
+    scrollPort.addEventListener('scroll', updateHeader, { passive: true });
+    return () => scrollPort.removeEventListener('scroll', updateHeader);
+  }, []);
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
@@ -311,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4" style={homeBackgroundStyle}>
+      <div className={`yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4 ${Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled ? 'yuku-home-brand-scrolled' : ''}`} style={homeBackgroundStyle}>
         <BrandLogo
           size="md"
           showTagline={false}

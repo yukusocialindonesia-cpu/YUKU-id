@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// No legacy bundled fallback: show only the active logo/icon configured in site_branding.
+// Bundled brand assets render immediately; Admin branding may override them when available.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 
@@ -15,8 +15,7 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Never render a previously cached admin logo at startup.
-// The current logo is fetched from site_branding before BrandLogo displays it.
+// Render the bundled logo immediately, then refresh optional Admin branding in the background.
 let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON, androidHeaderLogoUrl: DEFAULT_LOGO };
 let loaded = true;
 let inflight: Promise<void> | null = null;
@@ -74,7 +73,7 @@ export function useBranding(): BrandingState {
     };
     listeners.add(listener);
     setState({ ...current, isLoaded: loaded });
-    if (!loaded && !inflight) inflight = refreshBranding();
+    if (!inflight) inflight = refreshBranding();
     return () => {
       listeners.delete(listener);
     };

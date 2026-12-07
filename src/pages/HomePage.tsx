@@ -349,7 +349,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchCancel={handleTouchEnd}
     >
       <HomeHeader
-        user={user}
+        userId={user?.id ?? null}
         userRole={role}
         onNavigate={onNavigate}
         scrolled={Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled}

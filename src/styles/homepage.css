@@ -641,11 +641,11 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     display: flex !important;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    flex: 0 0 36px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex: 0 0 34px !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
@@ -660,19 +660,19 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     display: block !important;
-    width: 23px !important;
-    height: 23px !important;
-    max-width: 23px !important;
-    max-height: 23px !important;
+    width: 21px !important;
+    height: 21px !important;
+    max-width: 21px !important;
+    max-height: 21px !important;
     object-fit: contain !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
     display: block !important;
-    width: 30px !important;
-    height: 30px !important;
-    max-width: 30px !important;
-    max-height: 30px !important;
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
     object-fit: contain !important;
   }
 

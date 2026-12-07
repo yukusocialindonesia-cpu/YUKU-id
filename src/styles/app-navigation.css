@@ -397,12 +397,12 @@ html, body, #root {
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
     margin-top: calc(-1 * (var(--yuku-native-safe-top) + 40px)) !important;
+    padding: 0 !important;
     padding-top: calc(var(--yuku-native-safe-top) + 40px) !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
-    padding: 0 !important;
     background: var(--yuku-home-background, #6819C8) !important;
     background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;

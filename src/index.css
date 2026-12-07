@@ -123,51 +123,12 @@
 }
 
 
-/* Ported mobile identity rules from legacy PR #616 onto current main. */
-/* YUKU shared white-purple identity — Explore and Talent detail, mobile only.
-   Keep content structure, controls, data, booking/payment flows and desktop untouched. */
+/* Native mobile identity for Talent detail. Jelajah styling is owned by homepage.css. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-explore,
   .native-app .yuku-talent-detail {
     background-color: #FFFFFF !important;
     background-image: none !important;
     color: #292333 !important;
-  }
-
-  .native-app .yuku-app-shell:has(.yuku-app-explore),
-  .native-app .yuku-app-shell:has(.yuku-app-explore) > main,
-  .native-app body:has(.yuku-app-explore),
-  .native-app body:has(.yuku-app-explore) #root {
-    background-color: #FFFFFF !important;
-    background-image: none !important;
-  }
-
-  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-    background: rgba(255, 255, 255, .98) !important;
-    background-color: #FFFFFF !important;
-    border-bottom: 0 !important;
-    box-shadow: none !important;
-  }
-
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"],
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Buka filter lainnya"],
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label*="filter lainnya"] {
-    border-color: #E8DDF1 !important;
-    box-shadow: 0 2px 8px rgba(75, 35, 110, .035) !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
-    background: #FFFFFF !important;
-    border-color: #E8DDF1 !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="true"],
-  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
-    background: #6819C8 !important;
-    border-color: #6819C8 !important;
-    color: #FFFFFF !important;
   }
 
   .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
@@ -193,7 +154,6 @@
     box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
   }
 }
-
 
 /* Ported mobile identity rules from legacy PR #614 onto current main. */
 /* YUKU Member profile — premium warm ivory mobile treatment. */

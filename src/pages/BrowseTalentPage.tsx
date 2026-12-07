@@ -582,7 +582,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-white/20 bg-gradient-to-b from-[#8D45DF] to-[#7026C2] p-0 text-white shadow-[0_3px_0_rgba(48,12,88,0.75),0_5px_9px_rgba(35,8,70,0.28)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(48,12,88,0.75),0_7px_12px_rgba(35,8,70,0.32)] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(48,12,88,0.75),0_2px_4px_rgba(35,8,70,0.22)] ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center">
                   <img src={iconUrl} alt="YUKU" className="h-9 w-9 object-contain" loading="eager" />
@@ -598,7 +598,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                    className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-white/20 bg-gradient-to-b from-[#8D45DF] to-[#7026C2] p-0 text-white shadow-[0_3px_0_rgba(48,12,88,0.75),0_5px_9px_rgba(35,8,70,0.28)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(48,12,88,0.75),0_7px_12px_rgba(35,8,70,0.32)] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(48,12,88,0.75),0_2px_4px_rgba(35,8,70,0.22)] ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)

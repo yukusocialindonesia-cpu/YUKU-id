@@ -141,7 +141,7 @@ async function bootstrapYuku() {
     }
   }
 
-  createRoot(rootElement).render(
+  createRoot(rootElement!).render(
     <>
       <NativeUpdateReady />
       <NativeAuthDeepLinkHandler />

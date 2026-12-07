@@ -577,7 +577,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
           <div className="w-full overflow-hidden rounded-[20px] border border-[#7629D0] bg-[#6418B8] px-1.5 py-1.5 shadow-[0_7px_17px_rgba(69,20,125,0.15)]">
-            <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain px-1 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}

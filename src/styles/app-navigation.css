@@ -379,7 +379,7 @@ html, body, #root {
     /* One background image belongs to the hero stage; the fixed brand row
        overlays it transparently, so the photo is rendered only once. */
     margin: 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 40px) 0 0 !important;
+    padding: calc(var(--yuku-native-safe-top) + 44px) 0 0 !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;

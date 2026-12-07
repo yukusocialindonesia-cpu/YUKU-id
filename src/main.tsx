@@ -24,6 +24,13 @@ if (Capacitor.isNativePlatform()) {
 if (Capacitor.getPlatform() === 'android') {
   document.documentElement.classList.add('native-android');
   document.body.classList.add('native-android');
+
+  // Keep the WebView canvas purple before React replaces the static loading
+  // surface. The website's gray body utility otherwise flashes through the
+  // native launch-to-first-frame handoff.
+  document.documentElement.style.backgroundColor = '#6819C8';
+  document.body.style.backgroundColor = '#6819C8';
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', '#6819C8');
 }
 
 const rootElement = document.getElementById('root');

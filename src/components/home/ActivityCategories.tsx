@@ -144,37 +144,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
                 className={`group flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
-                <motion.span
+                <span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
-                  style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
-                  whileInView={reduceMotion ? undefined : (
-                    isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
-                      ? { y: [0, -3, 0], rotate: [0, -1.5, 0, 1.5, 0] }
-                      : cat.iconCategoryId === 'belajar-produktivitas' ? { rotateY: [0, -16, 0], scale: [1, 1.04, 1] } :
-                        cat.iconCategoryId === 'belanja-lifestyle' ? { rotate: [-6, 6, -6] } :
-                        cat.iconCategoryId === 'game-online-mabar' ? { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] } :
-                        cat.iconCategoryId === 'jalan-wisata' ? { y: [0, -4, 0] } :
-                        cat.iconCategoryId === 'kreatif-konten' ? { rotate: [0, 12, -10, 0] } :
-                        cat.iconCategoryId === 'menghadiri-acara' ? { x: [-3, 3, 0] } :
-                        cat.iconCategoryId === 'ngopi-makan' ? { y: [0, -2, 0], scale: [1, 1.04, 1] } :
-                        cat.iconCategoryId === 'olahraga-hobi' ? { rotate: [0, 180, 360] } :
-                        { scale: [1, 1.1, 1], y: [0, -2, 0] }
-                  )}
-                  viewport={{ once: false, amount: 0.7 }}
-                  transition={{
-                    // Android mascots float gently with a small stagger; other icons retain their motion.
-                    delay: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? index * 0.16 : index * 0.42,
-                    duration: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? 3.4 : ([1.8, 2.35, 1.65, 2.8, 2.05, 1.9, 2.6, 4.2, 2.25][index] ?? 2.2),
-                    ease: 'easeInOut',
-                    repeat: Infinity,
-                    repeatDelay: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? 0.45 : ([0.9, 1.35, 0.65, 1.1, 1.55, 0.8, 1.25, 0.7, 1.4][index] ?? 1),
-                  }}
                 >
                   {isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
                     ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
-                </motion.span>
+                </span>  </motion.span>
                 <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-white' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>

@@ -445,7 +445,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="-mx-3 rounded-b-[30px] bg-gradient-to-b from-[#8F3DD0] via-[#7D2FC1] to-[#6920A9] px-3 pb-4 shadow-[0_5px_14px_rgba(78,25,120,0.12)] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="-mx-3 rounded-b-[30px] bg-gradient-to-b from-[#A85BE8] via-[#9141D8] to-[#7B2BC2] px-3 pb-4 shadow-[0_5px_14px_rgba(78,25,120,0.12)] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-transparent pb-2 pt-1 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">

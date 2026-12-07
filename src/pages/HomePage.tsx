@@ -11,6 +11,7 @@ import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection'
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { useBranding } from '../utils/branding';
 import { NotificationBell } from '../components/common/NotificationBell';
 import { useAuth } from '../contexts/AuthContext';
 import { HeroSlideRow, PromotionRow } from '../types/database';
@@ -70,6 +71,7 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
+  const { androidHeaderLogoUrl } = useBranding();
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
@@ -258,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           showTagline={false}
           inverted
           instant
-          srcOverride="/yuku-logo-transparent.png"
+          srcOverride={androidHeaderLogoUrl || "/yuku-logo-transparent.png"}
           className="[&>div]:!rounded-full [&>div]:!bg-white [&>div]:!backdrop-blur-none [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
           onClick={() => onNavigate('/')}
 />

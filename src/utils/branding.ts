@@ -8,6 +8,7 @@ export const DEFAULT_ICON = '';
 export interface Branding {
   logoUrl: string;
   iconUrl: string;
+  androidHeaderLogoUrl: string;
 }
 
 export interface BrandingState extends Branding {
@@ -16,7 +17,7 @@ export interface BrandingState extends Branding {
 
 // Never render a previously cached admin logo at startup.
 // The current logo is fetched from site_branding before BrandLogo displays it.
-let current: Branding = { logoUrl: '', iconUrl: '' };
+let current: Branding = { logoUrl: '', iconUrl: '', androidHeaderLogoUrl: '' };
 let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
@@ -32,7 +33,7 @@ export async function refreshBranding(): Promise<void> {
   try {
     const { data, error } = await (supabase as any)
       .from('site_branding')
-      .select('logo_path, icon_path')
+      .select('logo_path, icon_path, android_header_logo_path')
       .eq('id', true)
       .maybeSingle();
 
@@ -45,6 +46,7 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
+      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, '/yuku-logo-transparent.png'),
     };
     loaded = true;
     notifyBranding();

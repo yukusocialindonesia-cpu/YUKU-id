@@ -53,14 +53,20 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Draw the WebView behind Android's status bar so the homepage canvas
-    // can continue naturally underneath the clock and system icons.
+    // Keep the Android system icons legible against the current page surface.
+    const isHome = currentPath === '/';
+    const statusColor = isHome ? '#6819C8' : '#FFFFFF';
+    const statusStyle = isHome ? Style.Light : Style.Dark;
+
     void StatusBar.setOverlaysWebView({ overlay: true })
-      .then(() => StatusBar.setStyle({ style: Style.Light }))
+      .then(async () => {
+        await StatusBar.setBackgroundColor({ color: statusColor });
+        await StatusBar.setStyle({ style: statusStyle });
+      })
       .catch((error) => {
-        console.warn('YUKU: status bar edge-to-edge mode could not be enabled.', error);
+        console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
       });
-  }, []);
+  }, [currentPath]);
 
   const { user, role } = useAuth();
 

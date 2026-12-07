@@ -934,6 +934,7 @@
     height: 62px !important;
     border-radius: 48% 52% 0 0 / 62% 82% 0 0 !important;
     background: #FFFFFF !important;
+    filter: drop-shadow(0 -5px 9px rgba(84,37,141,.045));
     pointer-events: none !important;
   }
 
@@ -945,6 +946,11 @@
     box-shadow: none !important;
   }
   .native-app .yuku-app-home .yuku-home-activity-categories h2 { color: #292333 !important; }
+  .native-app .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon:not(.yuku-activity-icon--mascot) {
+    border-color: #E6D9F2 !important;
+    background: #F4ECFC !important;
+    color: #6819C8 !important;
+  }
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button,
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     color: #292333 !important;

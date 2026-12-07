@@ -598,10 +598,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     title={cat.title}
                     className={`flex min-h-[88px] w-[148px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
                   >
-                    <span className={`flex ${isAndroidNative ? "h-8 w-8" : "h-9 w-9"} shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current`}>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)
-                        ? renderActivityCategoryMascot(categoryKey!)
-                        : renderActivityCategoryIcon(cat.iconName, cat.title, isAndroidNative ? 'h-5 w-5 text-white fill-white' : 'h-9 w-9 text-white fill-white', categoryKey ?? cat.id)}
+                        ? renderActivityCategoryMascot(categoryKey!, 'h-9 w-9 text-white')
+                        : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-9 w-9 text-white fill-white', categoryKey ?? cat.id)}
                     </span>
                     <span className="line-clamp-2 w-full text-center text-[11px] font-bold leading-tight text-white">{cat.title}</span>
                   </button>

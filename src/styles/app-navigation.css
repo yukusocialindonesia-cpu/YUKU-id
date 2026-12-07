@@ -592,8 +592,8 @@ html, body, #root {
 
   /* Preserve the fixed five-tab dock; only give the scrollport room beneath it. */
   .native-android .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 
   .native-android .yuku-app-bottom-nav {

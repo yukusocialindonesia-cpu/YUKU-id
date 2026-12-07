@@ -491,3 +491,54 @@ html, body, #root {
     line-height: 1.15 !important;
   }
 }
+
+
+/* Android Beranda final correction:
+   use a foreground white SVG cutout for the U edge instead of a stretched
+   background image (which was being overridden by homepage.css). */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    isolation: isolate !important;
+    background: #6819C8 !important;
+    background-color: #6819C8 !important;
+    background-image: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline: 0 !important;
+    bottom: -1px !important;
+    z-index: 0 !important;
+    display: block !important;
+    height: clamp(76px, 14vw, 104px) !important;
+    pointer-events: none !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0 0C170 70 330 110 500 110C670 110 830 70 1000 0V120H0Z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+    background-size: 100% 100% !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand,
+  .native-android .yuku-app-home .yuku-android-home-hero {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-hero {
+    padding-bottom: 82px !important;
+  }
+
+  /* Keep every category reachable above the unchanged fixed five-tab dock. */
+  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+
+  .native-android .yuku-app-home > .yuku-home-section.yuku-home-categories {
+    padding-bottom: 20px !important;
+  }
+}

@@ -151,7 +151,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   {isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
                     ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
-                </span>  </motion.span>
+                </span>
                 <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-white' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>

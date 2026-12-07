@@ -582,7 +582,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`flex min-h-[88px] w-[132px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                className={`flex min-h-[88px] w-[148px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
               >
                 <img src={iconUrl} alt="YUKU" className="h-8 w-8 shrink-0 object-contain" loading="eager" />
                 <span className="text-center text-[11px] font-bold leading-tight text-white">YUKU</span>

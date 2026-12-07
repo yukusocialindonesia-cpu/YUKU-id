@@ -621,7 +621,7 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 88px !important;
+    min-height: 80px !important;
     gap: 3px !important;
     padding: 2px 1px 3px !important;
     flex-direction: column !important;

@@ -377,9 +377,9 @@ html, body, #root {
   }
 }
 
-
-/* Android Beranda follow-up: the sticky brand row must share the purple hero,
-   and the native top safe-area must not expose the white page canvas. */
+/* Android Beranda — single source of truth.
+   Keep the purple hero, native safe area, compact category grid and fixed dock
+   consistent without stacking successive corrective overrides. */
 @media (max-width: 767px) {
   .native-android body:has(.yuku-app-home),
   .native-android #root:has(.yuku-app-home),
@@ -396,16 +396,32 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
+    display: block !important;
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
+    padding: 0 !important;
     background: #6819C8 !important;
+    background-image: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline: 0 !important;
+    bottom: -1px !important;
+    z-index: 0 !important;
+    display: block !important;
+    height: clamp(76px, 14vw, 104px) !important;
+    pointer-events: none !important;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0 0C170 70 330 110 500 110C670 110 830 70 1000 0V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand {
     position: relative !important;
     top: auto !important;
-    z-index: 2 !important;
+    z-index: 1 !important;
+    box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 58px) !important;
     padding: calc(var(--yuku-native-safe-top) + 4px) 20px 8px !important;
     background: #6819C8 !important;
@@ -421,44 +437,11 @@ html, body, #root {
     color: #FFFFFF !important;
   }
 
-  /* Let the U-shaped hero close before the white content begins. */
-  .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    z-index: 0 !important;
-  }
-
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 1 !important;
     padding-top: 20px !important;
-    padding-bottom: 54px !important;
-  }
-
-  /* The five-tab dock remains unchanged. Give its scrollport enough clearance
-     so the next category row and Android system navigation cannot collide. */
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(176px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(176px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
-
-  .native-android .yuku-app-bottom-nav {
-    bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
-  }
-}
-
-
-/* Android Beranda visual finish: organic U-shaped purple edge and compact
-   activity tiles that remain readable above the fixed five-tab dock. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    background-color: #FFFFFF !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%236819C8' d='M0 0H1000V780C850 930 650 1000 500 1000C350 1000 150 930 0 780Z'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: top center !important;
-    background-size: 100% 100% !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    padding-bottom: 28px !important;
+    padding-bottom: 82px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-mode {
@@ -468,6 +451,7 @@ html, body, #root {
 
   .native-android .yuku-app-home .yuku-home-categories {
     padding-top: 4px !important;
+    padding-bottom: 20px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
@@ -490,55 +474,14 @@ html, body, #root {
     font-size: 9.5px !important;
     line-height: 1.15 !important;
   }
-}
 
-
-/* Android Beranda final correction:
-   use a foreground white SVG cutout for the U edge instead of a stretched
-   background image (which was being overridden by homepage.css). */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    position: relative !important;
-    isolation: isolate !important;
-    background: #6819C8 !important;
-    background-color: #6819C8 !important;
-    background-image: none !important;
-    padding-bottom: 0 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    content: "" !important;
-    position: absolute !important;
-    inset-inline: 0 !important;
-    bottom: -1px !important;
-    z-index: 0 !important;
-    display: block !important;
-    height: clamp(76px, 14vw, 104px) !important;
-    pointer-events: none !important;
-    background-color: transparent !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0 0C170 70 330 110 500 110C670 110 830 70 1000 0V120H0Z'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: center bottom !important;
-    background-size: 100% 100% !important;
-  }
-
-  .native-android .yuku-app-home .yuku-native-home-brand,
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    position: relative !important;
-    z-index: 1 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    padding-bottom: 82px !important;
-  }
-
-  /* Keep every category reachable above the unchanged fixed five-tab dock. */
+  /* Preserve the fixed five-tab dock; only give the scrollport room beneath it. */
   .native-android .yuku-app-shell:has(.yuku-app-home) > main {
     padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 
-  .native-android .yuku-app-home > .yuku-home-section.yuku-home-categories {
-    padding-bottom: 20px !important;
+  .native-android .yuku-app-bottom-nav {
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   }
 }

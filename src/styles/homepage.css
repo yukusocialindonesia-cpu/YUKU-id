@@ -1,3 +1,6 @@
+/* Jelajah visual source of truth: keep page canvas, sticky filter, and controls here.
+   native-layout.css owns native scrolling/positioning; app-navigation.css owns shared navigation.
+   Mobile-only treatment; preserve web and desktop behavior. */
 /* YUKU premium Jelajah refresh — mobile only.
    Match Beranda's warm ivory canvas and keep the sticky controls fully opaque.
    Preserve search, GPS, city, category, sorting, cards, and desktop behavior. */

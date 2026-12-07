@@ -364,7 +364,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </div>
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
-      {Capacitor.getPlatform() === 'android' && (
+      {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (
         <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color }}>
           <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
           <h1>{homeAppearance.home_title}</h1>
@@ -465,7 +465,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </motion.section>}
 
-      {Capacitor.getPlatform() !== 'android' && (!isMobileViewport || heroMode === 'slide') && (
+      {(Capacitor.getPlatform() === 'android' ? heroMode === 'slide' : (!isMobileViewport || heroMode === 'slide')) && (
         <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
           <HeroSection
             onExploreClick={() => onNavigate('/talent')}

@@ -864,6 +864,7 @@
   .native-app .yuku-app-home { background: #FFFFFF !important; }
 
   .native-app .yuku-app-home .yuku-home-purple-stage {
+    display: block !important;
     position: relative !important;
     isolation: isolate !important;
     background-color: #FFFFFF !important;

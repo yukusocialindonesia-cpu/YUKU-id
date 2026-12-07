@@ -438,11 +438,88 @@ html, body, #root {
     color: #FFFFFF !important;
   }
 
+  /* Hero typography and controls: explicit white-on-purple contrast. */
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 1 !important;
-    padding-top: 20px !important;
-    padding-bottom: 82px !important;
+    padding: 14px 18px 62px !important;
+    color: #FFFFFF !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-eyebrow {
+    margin: 0 0 7px !important;
+    color: rgba(255,255,255,.82) !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    line-height: 1.25 !important;
+    letter-spacing: .15em !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-hero h1 {
+    margin: 0 0 8px !important;
+    color: #FFFFFF !important;
+    font-size: clamp(27px, 7.2vw, 33px) !important;
+    font-weight: 850 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-description {
+    margin: 0 0 12px !important;
+    color: rgba(255,255,255,.9) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-search {
+    display: flex !important;
+    min-height: 46px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 0 13px !important;
+    border: 1px solid rgba(255,255,255,.72) !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    color: #6819C8 !important;
+    box-shadow: 0 4px 12px rgba(36,10,66,.12) !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-search input {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #292333 !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-search input::placeholder {
+    color: #77727E !important;
+    opacity: 1 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-cta {
+    display: inline-flex !important;
+    min-height: 38px !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-top: 9px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    height: clamp(62px, 12vw, 84px) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-mode {
@@ -469,11 +546,27 @@ html, body, #root {
     flex-basis: 28px !important;
   }
 
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
+    width: 25px !important;
+    height: 25px !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     min-height: 22px !important;
     max-height: 24px !important;
+    color: #FFFFFF !important;
     font-size: 9.5px !important;
+    font-weight: 800 !important;
     line-height: 1.15 !important;
+    opacity: 1 !important;
   }
 
   /* Preserve the fixed five-tab dock; only give the scrollport room beneath it. */

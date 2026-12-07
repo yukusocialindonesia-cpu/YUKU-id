@@ -76,6 +76,29 @@ const MASCOT_CATEGORY_KEYS = new Set<string>([
 export const hasActivityCategoryMascot = (categoryKey?: string): boolean =>
   !!categoryKey && MASCOT_CATEGORY_KEYS.has(categoryKey);
 
+/** Normalize legacy/category aliases to the same official icon keys used on Beranda. */
+export const resolveOfficialActivityCategoryKey = (
+  categoryId: string,
+  title: string,
+): string | undefined => {
+  const normalizedTitle = title.toLowerCase();
+  const matches: Array<[string, (id: string) => boolean, RegExp]> = [
+    ['belajar-produktivitas', (id) => id === 'belajar-produktivitas', /belajar.*produktivitas|produktivitas.*belajar/i],
+    ['belanja-lifestyle', (id) => id === 'belanja-lifestyle', /belanja.*lifestyle|lifestyle.*belanja/i],
+    ['game-online-mabar', (id) => ['game-online-mabar', 'game-mabar'].includes(id), /game.*mabar|mabar.*game/i],
+    ['jalan-wisata', (id) => id === 'jalan-wisata', /jalan.*wisata|wisata.*jalan/i],
+    ['kreatif-konten', (id) => id === 'kreatif-konten', /kreatif.*konten|konten.*kreatif/i],
+    ['menghadiri-acara', (id) => ['menghadiri-acara', 'hadir-acara'].includes(id), /menghadiri acara|hadir acara/i],
+    ['ngopi-makan', (id) => id === 'ngopi-makan', /ngopi.*makan|makan.*ngopi/i],
+    ['olahraga-hobi', (id) => ['olahraga-hobi', 'aktivitas-sosial'].includes(id), /olahraga.*hobi|hobi.*olahraga/i],
+    ['teman-mengobrol', (id) => id === 'teman-mengobrol', /teman mengobrol|teman ngobrol/i],
+  ];
+
+  return matches.find(([key, matchesId, titlePattern]) =>
+    matchesId(categoryId) || titlePattern.test(normalizedTitle)
+  )?.[0];
+};
+
 /** Android Beranda now uses one crisp vector pictogram family for all nine categories.
  * Legacy PNG files remain in place for compatibility with older references.
  */

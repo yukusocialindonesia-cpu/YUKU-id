@@ -5,7 +5,7 @@ import { DEFAULT_ICON, DEFAULT_LOGO, refreshBranding } from '../../utils/brandin
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
-type Kind = 'logo' | 'icon';
+type Kind = 'logo' | 'icon' | 'androidHeader';
 
 interface SlotProps {
   title: string;
@@ -75,7 +75,7 @@ const Slot: React.FC<SlotProps> = ({ title, hint, currentUrl, isCustom, busy, on
 
 export const BrandingAdminPanel: React.FC = () => {
   const loadRequestIdRef = useRef(0);
-  const [paths, setPaths] = useState<{ logo: string | null; icon: string | null }>({ logo: null, icon: null });
+  const [paths, setPaths] = useState<{ logo: string | null; icon: string | null; androidHeader: string | null }>({ logo: null, icon: null, androidHeader: null });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -84,11 +84,11 @@ export const BrandingAdminPanel: React.FC = () => {
     const requestId = ++loadRequestIdRef.current;
     const { data } = await (supabase as any)
       .from('site_branding')
-      .select('logo_path, icon_path')
+      .select('logo_path, icon_path, android_header_logo_path')
       .eq('id', true)
       .maybeSingle();
     if (requestId !== loadRequestIdRef.current) return;
-    setPaths({ logo: data?.logo_path ?? null, icon: data?.icon_path ?? null });
+    setPaths({ logo: data?.logo_path ?? null, icon: data?.icon_path ?? null, androidHeader: data?.android_header_logo_path ?? null });
   }, []);
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export const BrandingAdminPanel: React.FC = () => {
 
   const writePath = async (kind: Kind, path: string | null) => {
     const { data: auth } = await supabase.auth.getUser();
-    const column = kind === 'logo' ? 'logo_path' : 'icon_path';
+    const column = kind === 'logo' ? 'logo_path' : kind === 'icon' ? 'icon_path' : 'android_header_logo_path';
     const { data, error: updErr } = await (supabase as any)
       .from('site_branding')
       .update({ [column]: path, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() })
@@ -141,23 +141,23 @@ export const BrandingAdminPanel: React.FC = () => {
         if (cleanupError) console.warn('YUKU: file branding baru gagal dibersihkan', cleanupError);
         throw writeError;
       }
-      const otherPath = paths[kind === 'logo' ? 'icon' : 'logo'];
-      if (previousPath && previousPath !== path && previousPath !== otherPath) {
+      const otherPaths = Object.entries(paths).filter(([key]) => key !== kind).map(([, value]) => value);
+      if (previousPath && previousPath !== path && !otherPaths.includes(previousPath)) {
         const { error: cleanupError } = await supabase.storage.from('branding').remove([previousPath]);
         if (cleanupError) console.warn('YUKU: file branding lama belum berhasil dibersihkan', cleanupError);
       }
-    }, kind === 'logo' ? 'Logo berhasil diganti.' : 'Ikon berhasil diganti.');
+    }, kind === 'logo' ? 'Logo utama berhasil diganti.' : kind === 'icon' ? 'Ikon berhasil diganti.' : 'Logo Header Android berhasil diganti.');
 
   const handleReset = (kind: Kind) => () =>
     run(async () => {
       const previousPath = paths[kind];
-      const otherPath = paths[kind === 'logo' ? 'icon' : 'logo'];
+      const otherPaths = Object.entries(paths).filter(([key]) => key !== kind).map(([, value]) => value);
       await writePath(kind, null);
-      if (previousPath && previousPath !== otherPath) {
+      if (previousPath && !otherPaths.includes(previousPath)) {
         const { error: cleanupError } = await supabase.storage.from('branding').remove([previousPath]);
         if (cleanupError) console.warn('YUKU: file branding lama belum berhasil dibersihkan', cleanupError);
       }
-    }, 'Dikembalikan ke gambar bawaan.');
+    }, kind === 'androidHeader' ? 'Logo Header Android dikembalikan ke bawaan.' : 'Dikembalikan ke gambar bawaan.');
 
   const urlOf = (p: string | null, fallback: string) =>
     p ? supabase.storage.from('branding').getPublicUrl(p).data.publicUrl : fallback;
@@ -172,6 +172,15 @@ export const BrandingAdminPanel: React.FC = () => {
         busy={busy}
         onSave={handleSave('logo')}
         onReset={handleReset('logo')}
+      />
+      <Slot
+        title="Logo Header Android"
+        hint="Khusus logo di bagian atas aplikasi Android. Tidak mengubah logo website atau ikon aplikasi. Jika dikosongkan, memakai logo bawaan. PNG transparan disarankan, maks. 5 MB."
+        currentUrl={urlOf(paths.androidHeader, '/yuku-logo-transparent.png')}
+        isCustom={!!paths.androidHeader}
+        busy={busy}
+        onSave={handleSave('androidHeader')}
+        onReset={handleReset('androidHeader')}
       />
       <Slot
         title="Ikon Kecil"

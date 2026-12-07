@@ -279,7 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             role="search"
             onSubmit={(event) => {
               event.preventDefault();
-              handleSearch(androidSearchQuery.trim(), '');
+              onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {});
             }}
           >
             <Search className="h-5 w-5 shrink-0" aria-hidden="true" />

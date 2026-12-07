@@ -82,7 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
-  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': `${homeAppearance.home_bg_zoom}%` } as React.CSSProperties;
+  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': `${homeAppearance.home_bg_zoom}%` } as React.CSSProperties;
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches

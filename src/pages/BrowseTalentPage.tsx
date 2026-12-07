@@ -600,7 +600,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)
-                        ? renderActivityCategoryMascot(categoryKey!, 'h-9 w-9 text-white fill-white')
+                        ? renderActivityCategoryMascot(categoryKey!, 'h-9 w-9 text-white')
                         : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-9 w-9 text-white fill-white', categoryKey ?? cat.id)}
                     </span>
                     <span className="line-clamp-2 w-full text-center text-[11px] font-bold leading-tight text-white">{cat.title}</span>

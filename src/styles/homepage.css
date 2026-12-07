@@ -675,9 +675,9 @@
     aspect-ratio: 4 / 5 !important;
   }
 
-  /* Professional services remain secondary and compact. */
+  /* Professional services: readable two-column cards with consistent spacing. */
   .native-app .yuku-app-home .yuku-home-professional-services {
-    padding: 13px 0 12px !important;
+    padding: 13px 0 14px !important;
     background: #FFFFFF !important;
   }
 
@@ -690,6 +690,7 @@
 
   .native-app .yuku-app-home .yuku-home-professional-services article {
     height: fit-content !important;
+    min-width: 0 !important;
     overflow: hidden !important;
     border: 1px solid #E7E1ED !important;
     border-radius: 15px !important;
@@ -698,14 +699,23 @@
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
-    min-height: 88px !important;
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 92px !important;
+    gap: 10px !important;
     padding: 10px !important;
+    align-items: center !important;
     background: #FFFFFF !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+    display: flex !important;
     width: 36px !important;
     height: 36px !important;
+    min-width: 36px !important;
+    flex: 0 0 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 11px !important;
     background: #FFFFFF !important;
@@ -713,8 +723,48 @@
     box-shadow: none !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
+    width: 20px !important;
+    height: 20px !important;
     stroke-width: 2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:first-child {
+    display: block !important;
+    overflow-wrap: anywhere !important;
+    color: #292333 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:nth-child(2) {
+    display: -webkit-box !important;
+    overflow: hidden !important;
+    color: #77727E !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:nth-child(3) {
+    display: block !important;
+    color: #6819C8 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex: 0 0 14px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
@@ -749,6 +799,27 @@
 }
 
 @media (max-width: 380px) {
+  .native-app .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 88px !important;
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex-basis: 32px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:first-child {
+    font-size: 11px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:nth-child(2) {
+    font-size: 9px !important;
+  }
+
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
     gap: 5px !important;
     padding: 8px 6px !important;

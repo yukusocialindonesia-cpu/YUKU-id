@@ -326,8 +326,8 @@ html, body, #root {
 }
 .native-app .yuku-app-home .yuku-native-home-brand img {
   width: auto !important;
-  height: 46px !important;
-  max-height: 46px !important;
+  height: 34px !important;
+  max-height: 34px !important;
   object-fit: contain !important;
 }
 
@@ -423,13 +423,20 @@ html, body, #root {
     z-index: 40 !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
-    min-height: calc(var(--yuku-native-safe-top) + 58px) !important;
-    padding: calc(var(--yuku-native-safe-top) + 4px) 20px 8px !important;
+    min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
+    padding: var(--yuku-native-safe-top) 16px 2px !important;
     background: #6819C8 !important;
     border: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand img {
+    width: auto !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand button {

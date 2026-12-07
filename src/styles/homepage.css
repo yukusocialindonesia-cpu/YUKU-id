@@ -1260,15 +1260,22 @@
     transform: none !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--offline {
-    background: #6819C8 !important;
-    color: #FFFFFF !important;
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--offline,
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
+    background: #FFFFFF !important;
+    color: #292333 !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
-    background: #FFFFFF !important;
-    color: #6819C8 !important;
     border-left: 1px solid #E7E1ED !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option > svg {
+    color: #6819C8 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option:active {
+    background: #F8F4FC !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {

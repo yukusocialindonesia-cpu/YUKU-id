@@ -38,6 +38,12 @@ export async function refreshBranding(): Promise<void> {
       .maybeSingle();
 
     if (error || !data) {
+      // Never reuse an old Admin upload. If branding cannot be read, show the
+      // current bundled YUKU mark in the Android header instead of a blank capsule.
+      current = {
+        ...current,
+        androidHeaderLogoUrl: '/yuku-logo-transparent.png',
+      };
       loaded = true;
       notifyBranding();
       return;
@@ -52,6 +58,10 @@ export async function refreshBranding(): Promise<void> {
     notifyBranding();
   } catch {
     // If the network is unavailable, use the bundled default rather than stale local branding.
+    current = {
+      ...current,
+      androidHeaderLogoUrl: '/yuku-logo-transparent.png',
+    };
     loaded = true;
     notifyBranding();
   } finally {

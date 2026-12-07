@@ -15,6 +15,7 @@ interface TalentCardProps {
   activityLabels?: string[];
   showHeadline?: boolean;
   compactCta?: boolean;
+  showAvailabilityBadge?: boolean;
   servicesAfterName?: boolean;
 }
 
@@ -60,7 +61,7 @@ function initialsOf(name: string): string {
   return letters.toUpperCase();
 }
 
-export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true, compactCta = false, servicesAfterName = false }) => {
+export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true, compactCta = false, showAvailabilityBadge = true, servicesAfterName = false }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const hasVoice = mediaTypes.includes('voice');
@@ -119,9 +120,9 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
             </span>
           )}
-          {(availableToday || isNew) && (
+          {((showAvailabilityBadge && availableToday) || isNew) && (
             <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
-              {availableToday && (
+              {showAvailabilityBadge && availableToday && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-[#123C2C]/90 px-2 py-1 text-[8px] font-extrabold leading-none tracking-wide text-white shadow-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#8EF0B2]" />
                   TERSEDIA

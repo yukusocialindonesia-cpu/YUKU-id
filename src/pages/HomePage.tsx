@@ -310,7 +310,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
               </div>
             )}
             {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-[#24103F]/55" />}
-            {mobileHeroTotal > 1 && (
+            {Capacitor.getPlatform() === 'android' && mobileHeroTotal > 1 && (
               <div className="absolute inset-x-0 bottom-[58px] z-20 flex items-center justify-center gap-1.5" role="group" aria-label="Pilih banner Beranda">
                 {heroSlides.map((slide, index) => (
                   <button

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { ArrowRight, AlertCircle, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';
@@ -40,6 +41,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
   const reduceMotion = useReducedMotion();
+  const isAndroidNative = Capacitor.getPlatform() === 'android';
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollByCards = (dir: 1 | -1) => {
     const el = scrollRef.current;
@@ -252,7 +254,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             {visibleTalents.map((talent, i) => (
               <motion.div
                 key={talent.id}
-                className="flex w-[58vw] min-w-[188px] max-w-[220px] shrink-0 snap-start rounded-[20px] p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)]"
+                className={`flex shrink-0 snap-start p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)] ${isAndroidNative ? "w-[58vw] min-w-[188px] max-w-[220px] rounded-[20px]" : "w-[54vw] min-w-[164px] max-w-[204px] rounded-[18px]"}`}
                 whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 initial={reduceMotion ? false : { opacity: 0, y: 16 }}
@@ -266,7 +268,8 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
                   mediaTypes={mediaTypesByTalent[talent.id] ?? []}
                   showPrice={true}
                   compact={true}
-                  compactCta={true}
+                  compactCta={isAndroidNative}
+                  showAvailabilityBadge={isAndroidNative}
                 />
               </motion.div>
             ))}

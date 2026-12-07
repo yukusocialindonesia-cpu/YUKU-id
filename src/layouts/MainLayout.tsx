@@ -56,7 +56,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     // Draw the WebView behind Android's status bar so the homepage canvas
     // can continue naturally underneath the clock and system icons.
     void StatusBar.setOverlaysWebView({ overlay: true })
-      .then(() => StatusBar.setStyle({ style: Style.Dark }))
+      .then(() => StatusBar.setStyle({ style: Style.Light }))
       .catch((error) => {
         console.warn('YUKU: status bar edge-to-edge mode could not be enabled.', error);
       });

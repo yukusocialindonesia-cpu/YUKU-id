@@ -445,6 +445,36 @@ html, body, #root {
     object-fit: contain !important;
   }
 
+  .native-android .yuku-app-home .yuku-home-header-logo {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions > * {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-action-placeholder {
+    display: block !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
   .native-android .yuku-app-home .yuku-native-home-brand button {
     border-color: rgba(255,255,255,.28) !important;
     background: rgba(255,255,255,.16) !important;

@@ -1,0 +1,237 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ImagePlus, Loader2, RotateCcw, Save, Upload } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+
+const MAX_BYTES = 5 * 1024 * 1024;
+const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
+const DEFAULTS = {
+  home_bg_mode: 'color',
+  home_bg_color: '#6819C8',
+  home_bg_image_path: null as string | null,
+  home_bg_overlay: 48,
+  home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
+  home_title: 'Cari teman untuk setiap momen.',
+  home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
+  home_cta_text: 'Mulai jelajah Teman Aktivitas',
+  home_text_color: '#FFFFFF',
+};
+type Settings = typeof DEFAULTS;
+
+const fieldClass = 'mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100';
+const labelClass = 'block text-xs font-bold text-slate-700';
+
+export const HomeAppearanceAdminPanel: React.FC = () => {
+  const [settings, setSettings] = useState<Settings>(DEFAULTS);
+  const [savedSettings, setSavedSettings] = useState<Settings>(DEFAULTS);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState('');
+  const [savedImageUrl, setSavedImageUrl] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  const imageUrl = useMemo(() => {
+    if (imagePreview) return imagePreview;
+    if (settings.home_bg_image_path) {
+      return supabase.storage.from('branding').getPublicUrl(settings.home_bg_image_path).data.publicUrl;
+    }
+    return '';
+  }, [imagePreview, settings.home_bg_image_path]);
+
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreview('');
+      return;
+    }
+    const url = URL.createObjectURL(imageFile);
+    setImagePreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile]);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const { data, error: loadError } = await (supabase as any)
+      .from('site_branding')
+      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_text_color')
+      .eq('id', true)
+      .maybeSingle();
+    if (loadError) {
+      setError(loadError.message.includes('home_bg_') || loadError.message.includes('home_title')
+        ? 'Pengaturan belum tersedia. Jalankan migrasi database terbaru terlebih dahulu.'
+        : loadError.message);
+    } else {
+      const next = { ...DEFAULTS, ...(data || {}) } as Settings;
+      setSettings(next);
+      setSavedSettings(next);
+      setSavedImageUrl(next.home_bg_image_path
+        ? supabase.storage.from('branding').getPublicUrl(next.home_bg_image_path).data.publicUrl
+        : '');
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const update = <K extends keyof Settings>(key: K, value: Settings[K]) =>
+    setSettings((current) => ({ ...current, [key]: value }));
+
+  const save = async () => {
+    setBusy(true);
+    setError('');
+    setMessage('');
+    let uploadedPath: string | null = null;
+    try {
+      let next = { ...settings };
+      if (imageFile) {
+        if (!ALLOWED.includes(imageFile.type)) throw new Error('Pilih gambar PNG, JPG, atau WebP.');
+        if (imageFile.size > MAX_BYTES) throw new Error('Ukuran foto maksimal 5 MB.');
+        const ext = (imageFile.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        uploadedPath = `homeBackground/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+        const { error: uploadError } = await supabase.storage.from('branding').upload(uploadedPath, imageFile, {
+          upsert: false, contentType: imageFile.type,
+        });
+        if (uploadError) throw uploadError;
+        next = { ...next, home_bg_mode: 'image', home_bg_image_path: uploadedPath };
+      }
+      const { data: auth } = await supabase.auth.getUser();
+      const { data, error: saveError } = await (supabase as any)
+        .from('site_branding')
+        .upsert({ id: true, ...next, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() }, { onConflict: 'id' })
+        .select('id');
+      if (saveError) throw saveError;
+      if (!data?.length) throw new Error('Tidak ada izin menyimpan pengaturan. Pastikan akun Super Admin.');
+      const previousPath = savedSettings.home_bg_image_path;
+      if (previousPath && previousPath !== next.home_bg_image_path) {
+        const { error: cleanupError } = await supabase.storage.from('branding').remove([previousPath]);
+        if (cleanupError) console.warn('YUKU: foto background lama belum terhapus', cleanupError);
+      }
+      setSettings(next);
+      setSavedSettings(next);
+      setSavedImageUrl(next.home_bg_image_path
+        ? supabase.storage.from('branding').getPublicUrl(next.home_bg_image_path).data.publicUrl
+        : '');
+      setImageFile(null);
+      setMessage('Tampilan Beranda berhasil disimpan.');
+    } catch (e: any) {
+      if (uploadedPath) {
+        const { error: cleanupError } = await supabase.storage.from('branding').remove([uploadedPath]);
+        if (cleanupError) console.warn('YUKU: foto background baru belum terhapus', cleanupError);
+      }
+      setError(e?.message || 'Gagal menyimpan tampilan Beranda.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reset = async () => {
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      const { data, error: resetError } = await (supabase as any)
+        .upsert({ id: true, ...DEFAULTS, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() }, { onConflict: 'id' })
+        .select('id');
+      if (resetError) throw resetError;
+      if (!data?.length) throw new Error('Tidak ada izin mengembalikan tampilan bawaan.');
+      const oldPath = savedSettings.home_bg_image_path;
+      if (oldPath) {
+        const { error: cleanupError } = await supabase.storage.from('branding').remove([oldPath]);
+        if (cleanupError) console.warn('YUKU: foto background lama belum terhapus', cleanupError);
+      }
+      setSettings(DEFAULTS);
+      setSavedSettings(DEFAULTS);
+      setSavedImageUrl('');
+      setImageFile(null);
+      setMessage('Tampilan Beranda dikembalikan ke bawaan YUKU.');
+    } catch (e: any) {
+      setError(e?.message || 'Gagal mengembalikan tampilan bawaan.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const previewBackground = settings.home_bg_mode === 'image' && imageUrl
+    ? `linear-gradient(rgba(20, 5, 40, ${settings.home_bg_overlay / 100}), rgba(20, 5, 40, ${settings.home_bg_overlay / 100})), url("${imageUrl}")`
+    : settings.home_bg_color;
+
+  return (
+    <div className="space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
+        <div>
+          <h3 className="font-extrabold text-slate-900">Foto dan Warna Background</h3>
+          <p className="mt-1 text-xs text-slate-500">Khusus area ungu besar di Beranda Android. Tidak mengubah banner, logo, kapsul putih, atau navbar.</p>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button type="button" onClick={() => update('home_bg_mode', 'color')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'color' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Warna / gradasi bawaan</button>
+          <button type="button" onClick={() => update('home_bg_mode', 'image')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'image' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Foto dari galeri</button>
+        </div>
+        {settings.home_bg_mode === 'color' ? (
+          <label className={labelClass}>Pilih warna background
+            <div className="mt-2 flex items-center gap-3">
+              <input type="color" value={settings.home_bg_color} onChange={(e) => update('home_bg_color', e.target.value)} className="h-11 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" />
+              <span className="text-xs font-mono text-slate-500">{settings.home_bg_color}</span>
+            </div>
+          </label>
+        ) : (
+          <div className="space-y-3">
+            <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
+              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
+            </label>
+            <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
+              <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+            </label>
+          </div>
+        )}
+        <label className={labelClass}>Warna tulisan
+          <div className="mt-2 flex items-center gap-3">
+            <input type="color" value={settings.home_text_color} onChange={(e) => update('home_text_color', e.target.value)} className="h-11 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" />
+            <span className="text-xs font-mono text-slate-500">{settings.home_text_color}</span>
+          </div>
+        </label>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <h3 className="font-extrabold text-slate-900">Edit Tulisan Beranda</h3>
+        <label className={labelClass}>Tulisan kecil di atas judul
+          <input className={fieldClass} maxLength={70} value={settings.home_eyebrow} onChange={(e) => update('home_eyebrow', e.target.value)} />
+        </label>
+        <label className={labelClass}>Judul utama
+          <textarea className={fieldClass} rows={2} maxLength={100} value={settings.home_title} onChange={(e) => update('home_title', e.target.value)} />
+        </label>
+        <label className={labelClass}>Deskripsi
+          <textarea className={fieldClass} rows={2} maxLength={180} value={settings.home_description} onChange={(e) => update('home_description', e.target.value)} />
+        </label>
+        <label className={labelClass}>Tulisan tombol
+          <input className={fieldClass} maxLength={60} value={settings.home_cta_text} onChange={(e) => update('home_cta_text', e.target.value)} />
+        </label>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-extrabold text-slate-900">Pratinjau Beranda</h3>
+          <span className="text-[10px] font-semibold text-slate-500">Belum tayang sampai disimpan</span>
+        </div>
+        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: 'cover', backgroundPosition: 'center', color: settings.home_text_color }}>
+          <p className="mb-2 text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow || ' '}</p>
+          <p className="text-2xl font-black leading-tight">{settings.home_title || ' '}</p>
+          <p className="mt-2 text-xs leading-relaxed">{settings.home_description || ' '}</p>
+          <span className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-xs font-extrabold text-purple-800">{settings.home_cta_text || ' '}</span>
+        </div>
+      </section>
+
+      {loading && <p className="text-xs text-slate-500">Memuat pengaturan…</p>}
+      {message && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{message}</p>}
+      {error && <p className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={busy || loading} onClick={() => void save()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Simpan Tampilan
+        </button>
+        <button type="button" disabled={busy || loading} onClick={() => void reset()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">
+          <RotateCcw className="h-4 w-4" /> Kembali ke Bawaan
+        </button>
+      </div>
+    </div>
+  );
+};

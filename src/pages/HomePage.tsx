@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { motion, useReducedMotion } from 'motion/react';
-import { Search, RefreshCw, Menu as MenuIcon } from 'lucide-react';
+import { Search, RefreshCw, MoreVertical } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -262,7 +262,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] shadow-sm transition-colors hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]"
           >
-            <MenuIcon className="h-5 w-5" aria-hidden="true" />
+            <MoreVertical className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>

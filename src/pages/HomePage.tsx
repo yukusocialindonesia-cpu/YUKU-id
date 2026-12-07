@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     home_bg_overlay: 48, home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
     home_title: 'Cari teman untuk setiap momen.',
     home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
-    home_cta_text: 'Mulai jelajah Teman Aktivitas', home_text_color: '#FFFFFF',
+    home_cta_text: 'Mulai jelajah Teman Aktivitas', home_search_placeholder: 'Cari aktivitas atau kota', home_text_color: '#FFFFFF',
   });
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     let isMounted = true;
     const loadHomeAppearance = async () => {
       const { data, error } = await (supabase as any).from('site_branding')
-        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_text_color')
+        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
         .eq('id', true).maybeSingle();
       if (!isMounted || error || !data) return;
       setHomeAppearance((current) => ({ ...current, ...data }));
@@ -311,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
               type="search"
               value={androidSearchQuery}
               onChange={(event) => setAndroidSearchQuery(event.target.value)}
-              placeholder="Cari aktivitas atau kota"
+              placeholder={homeAppearance.home_search_placeholder}
               aria-label="Cari aktivitas atau kota"
             />
           </form>

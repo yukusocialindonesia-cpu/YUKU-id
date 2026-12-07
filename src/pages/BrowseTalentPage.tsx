@@ -577,12 +577,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
           <div className="overflow-hidden rounded-[22px] bg-[#6819C8] py-3 shadow-[0_8px_22px_rgba(104,25,200,0.18)]">
-            <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`flex min-h-[88px] w-[112px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                className={`flex min-h-[88px] w-[calc((100%_-_6px)_/_3)] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
               >
                 <img src={iconUrl} alt="YUKU" className="h-8 w-8 shrink-0 object-contain" loading="eager" />
                 <span className="text-center text-[11px] font-bold leading-tight text-white">YUKU</span>
@@ -596,7 +596,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`flex min-h-[88px] w-[112px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                    className={`flex min-h-[88px] w-[calc((100%_-_6px)_/_3)] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)

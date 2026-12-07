@@ -2,6 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { supabase } from './lib/supabase';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
@@ -126,12 +127,29 @@ function NativeUpdateReady() {
   return null;
 }
 
-createRoot(rootElement).render(
-  <>
-    <NativeUpdateReady />
-    <NativeAuthDeepLinkHandler />
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </>,
-);
+async function bootstrapYuku() {
+  // Configure Android system-bar geometry before React paints the first frame.
+  // This prevents the WebView viewport from jumping when the overlay mode changes.
+  if (Capacitor.getPlatform() === 'android') {
+    const isHome = window.location.pathname === '/';
+    try {
+      await StatusBar.setOverlaysWebView({ overlay: true });
+      await StatusBar.setBackgroundColor({ color: isHome ? '#6819C8' : '#FFFFFF' });
+      await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
+    } catch (error) {
+      console.warn('YUKU: konfigurasi awal status bar Android gagal.', error);
+    }
+  }
+
+  createRoot(rootElement).render(
+    <>
+      <NativeUpdateReady />
+      <NativeAuthDeepLinkHandler />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </>,
+  );
+}
+
+void bootstrapYuku();

@@ -1402,13 +1402,21 @@
     filter: drop-shadow(0 4px 5px rgba(24, 5, 52, .22)) !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     display: block !important;
-    width: 40px !important;
-    height: 40px !important;
-    max-width: 40px !important;
-    max-height: 40px !important;
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
+    object-fit: contain !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
+    display: block !important;
+    width: 35px !important;
+    height: 35px !important;
+    max-width: 35px !important;
+    max-height: 35px !important;
     object-fit: contain !important;
   }
 
@@ -1607,25 +1615,6 @@
   }
 }
 
-
-/* Android Beranda: all nine activity pictograms use compact sizing on the continuous purple panel. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 40px !important;
-    height: 40px !important;
-    flex: 0 0 40px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-  .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 40px !important;
-    height: 40px !important;
-    filter: none !important;
-  }
-}
 
 /* Final YUKU Beranda palette pass: no lavender or decorative gradients. */
 @media (max-width: 767px) {

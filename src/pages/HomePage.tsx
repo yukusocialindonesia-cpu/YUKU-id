@@ -83,6 +83,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
   const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-text-color': homeAppearance.home_text_color } as React.CSSProperties;
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return;
+    const statusBarColor = homeAppearance.home_bg_mode === 'color' ? homeAppearance.home_bg_color : '#6819C8';
+    void import('@capacitor/status-bar').then(({ StatusBar }) =>
+      StatusBar.setBackgroundColor({ color: statusBarColor })
+    ).catch((error) => console.warn('YUKU: warna status bar Beranda tidak dapat diperbarui.', error));
+  }, [homeAppearance.home_bg_mode, homeAppearance.home_bg_color]);
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches

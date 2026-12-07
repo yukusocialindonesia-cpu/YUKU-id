@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, RotateCcw, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
@@ -76,6 +76,49 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
 
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     setSettings((current) => ({ ...current, [key]: value }));
+
+  // Direct-manipulation editor: one finger pans, two fingers pinch to zoom.
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const pinchRef = useRef<{ distance: number; zoom: number } | null>(null);
+  const updatePointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    const rect = editorRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const previous = pointersRef.current.get(event.pointerId);
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const points = [...pointersRef.current.values()];
+    if (points.length >= 2) {
+      const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      if (!pinchRef.current) pinchRef.current = { distance, zoom: settings.home_bg_zoom };
+      if (pinchRef.current.distance > 0) {
+        update('home_bg_zoom', Math.max(100, Math.min(200,
+          Math.round(pinchRef.current.zoom * distance / pinchRef.current.distance))));
+      }
+      return;
+    }
+    if (previous) {
+      update('home_bg_x', Math.max(0, Math.min(100,
+        Math.round(settings.home_bg_x - (event.clientX - previous.x) / rect.width * 100))));
+      update('home_bg_y', Math.max(0, Math.min(100,
+        Math.round(settings.home_bg_y - (event.clientY - previous.y) / rect.height * 100))));
+    }
+  };
+  const startPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointersRef.current.size === 2) {
+      const points = [...pointersRef.current.values()];
+      pinchRef.current = {
+        distance: Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y),
+        zoom: settings.home_bg_zoom,
+      };
+    }
+  };
+  const endPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(event.pointerId);
+    pinchRef.current = null;
+  };
 
   const save = async () => {
     setBusy(true);
@@ -184,21 +227,43 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
             </label>
-            <div className="space-y-4 rounded-xl border border-purple-100 bg-purple-50/60 p-3">
+            <div className="space-y-3 rounded-xl border border-purple-100 bg-purple-50/60 p-3">
               <div>
-                <p className="text-sm font-extrabold text-slate-900">Atur posisi foto</p>
-                <p className="mt-1 text-xs text-slate-600">Geser titik fokus dengan pengatur horizontal dan vertikal. Lihat pratinjau sebelum menyimpan.</p>
+                <p className="text-sm font-extrabold text-slate-900">Atur foto langsung</p>
+                <p className="mt-1 text-xs text-slate-600">Geser foto dengan satu jari. Cubit atau renggangkan dua jari untuk mengatur ukuran.</p>
               </div>
-              <label className={labelClass}>Geser kiri ↔ kanan: {settings.home_bg_x}%
-                <input type="range" min="0" max="100" value={settings.home_bg_x} onChange={(e) => update('home_bg_x', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+              <div
+                ref={editorRef}
+                role="application"
+                aria-label="Editor posisi foto background"
+                onPointerDown={startPointer}
+                onPointerMove={updatePointer}
+                onPointerUp={endPointer}
+                onPointerCancel={endPointer}
+                className="relative h-56 w-full select-none overflow-hidden rounded-xl border-2 border-white bg-slate-200 shadow-inner"
+                style={{
+                  touchAction: 'none',
+                  backgroundImage: previewBackground,
+                  backgroundSize: `100% 100%, max(100%, ${settings.home_bg_zoom}%) auto`,
+                  backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`,
+                  color: settings.home_text_color,
+                }}
+              >
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-center bg-black/10 px-5">
+                  <span className="text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow}</span>
+                  <span className="mt-2 text-2xl font-black leading-tight">{settings.home_title}</span>
+                  <span className="mt-2 text-xs">{settings.home_description}</span>
+                  <span className="mt-3 w-fit rounded-full bg-white px-4 py-2 text-xs font-extrabold text-purple-800">{settings.home_cta_text}</span>
+                </div>
+                {!imageUrl && <span className="absolute inset-0 grid place-items-center text-sm font-bold text-white">Pilih foto terlebih dahulu</span>}
+              </div>
+              <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
+                <span>Zoom {settings.home_bg_zoom}%</span>
+                <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="min-h-10 rounded-lg border border-purple-200 bg-white px-3 font-bold text-purple-800">Atur ulang</button>
+              </div>
+              <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
+                <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
               </label>
-              <label className={labelClass}>Geser atas ↕ bawah: {settings.home_bg_y}%
-                <input type="range" min="0" max="100" value={settings.home_bg_y} onChange={(e) => update('home_bg_y', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-              </label>
-              <label className={labelClass}>Perbesar / perkecil: {settings.home_bg_zoom}%
-                <input type="range" min="100" max="200" step="1" value={settings.home_bg_zoom} onChange={(e) => update('home_bg_zoom', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-              </label>
-              <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="min-h-10 rounded-lg border border-purple-200 bg-white px-3 text-xs font-bold text-purple-800">Atur ulang posisi & ukuran</button>
             </div>
             <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
               <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />

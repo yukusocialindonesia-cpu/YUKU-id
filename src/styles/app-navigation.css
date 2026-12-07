@@ -396,9 +396,11 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    margin-top: calc(-1 * (var(--yuku-native-safe-top) + 40px)) !important;
+    /* Extend the hero backdrop through the Android status-bar safe area
+       without moving the hero content down from its current position. */
+    margin-top: calc(-1 * (2 * var(--yuku-native-safe-top) + 40px)) !important;
     padding: 0 !important;
-    padding-top: calc(var(--yuku-native-safe-top) + 40px) !important;
+    padding-top: calc(2 * var(--yuku-native-safe-top) + 40px) !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;

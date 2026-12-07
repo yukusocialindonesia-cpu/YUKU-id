@@ -251,6 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
+      <div className="yuku-home-purple-stage">
       <div className="yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4">
         <BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
         <div className="flex shrink-0 items-center gap-2">
@@ -358,6 +359,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
+      </div>
 
       <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} />

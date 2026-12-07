@@ -570,46 +570,42 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         </div>
-        {/* Kategori dan mode layanan berada di alur halaman, bukan ikut menempel saat scroll. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-2 pt-2 sm:mt-3 sm:pt-3">
+        {/* Kategori Jelajah mengikuti panel Pilih Aktivitas di Beranda: satu bidang ungu, pictogram putih tanpa tile kecil. */}
+        <section aria-label="Pilih jenis aktivitas" className="mt-3 pt-2 sm:mt-4 sm:pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
-          <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-0.5 pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:gap-2 sm:pb-0 lg:grid-cols-6">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-4 rounded-[22px] bg-[#6819C8] px-3 py-4 text-white shadow-[0_8px_22px_rgba(104,25,200,0.18)] sm:grid-cols-4 sm:gap-4 sm:px-5 sm:py-5">
             <button
               type="button"
               onClick={() => setSelectedActivity('all')}
               aria-pressed={selectedActivity === 'all'}
-              className={`flex min-h-[56px] min-w-[80px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-none transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === 'all' ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
+              className={`flex min-h-[76px] flex-col items-center justify-center gap-2 rounded-xl px-1 py-2 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#6819C8]">
-                <img
-                  src={iconUrl}
-                  alt="YUKU"
-                  className="h-3.5 w-3.5 shrink-0 object-contain"
-                  loading="eager"
-                />
-              </span>
-              <span className="text-center text-[10px] font-extrabold leading-none tracking-wide sm:text-[11px]">YUKU</span>
+              <img src={iconUrl} alt="YUKU" className="h-8 w-8 shrink-0 object-contain" loading="eager" />
+              <span className="text-center text-[11px] font-bold leading-tight">YUKU</span>
             </button>
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedActivity(cat.id)}
-                aria-pressed={selectedActivity === cat.id}
-                title={cat.title}
-                className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
-              >
-                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white ${isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)) ? '' : 'border border-[#6819C8]'}`}>
-                  {isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title))
-                    ? renderActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)!, 'h-full w-full object-contain')
-                    : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5', resolveOfficialActivityCategoryKey(cat.id, cat.title) ?? cat.id)}
-                </span>
-                <span className="line-clamp-2 w-full text-center">{cat.title}</span>
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedActivity(cat.id)}
+                  aria-pressed={selectedActivity === cat.id}
+                  title={cat.title}
+                  className={`flex min-h-[76px] flex-col items-center justify-center gap-2 rounded-xl px-1 py-2 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
+                    {isAndroidNative && hasActivityCategoryMascot(categoryKey)
+                      ? renderActivityCategoryMascot(categoryKey!, 'h-8 w-8 text-white')
+                      : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-8 w-8 text-white', categoryKey ?? cat.id)}
+                  </span>
+                  <span className="line-clamp-2 w-full text-center text-[11px] font-bold leading-tight text-white">{cat.title}</span>
+                </button>
+              );
+            })}
           </div>
         </section>
         <div className="mt-1 flex items-center gap-3 px-1 pt-1 sm:mt-2 sm:pt-2 sm:block" aria-label="Filter mode layanan">

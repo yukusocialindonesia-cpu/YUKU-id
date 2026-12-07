@@ -8,6 +8,7 @@ const DEFAULTS = {
   home_bg_mode: 'color',
   home_bg_color: '#6819C8',
   home_bg_image_path: null as string | null,
+  home_bg_position: 'center',
   home_bg_overlay: 48,
   home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
   home_title: 'Cari teman untuk setiap momen.',
@@ -53,7 +54,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setLoading(true);
     const { data, error: loadError } = await (supabase as any)
       .from('site_branding')
-      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
       .eq('id', true)
       .maybeSingle();
     if (loadError) {
@@ -180,6 +181,13 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
             </label>
+            <label className={labelClass}>Posisi foto
+              <select className={fieldClass} value={settings.home_bg_position} onChange={(e) => update('home_bg_position', e.target.value)}>
+                <option value="top">Atas</option>
+                <option value="center">Tengah</option>
+                <option value="bottom">Bawah</option>
+              </select>
+            </label>
             <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
               <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
             </label>
@@ -217,7 +225,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           <h3 className="font-extrabold text-slate-900">Pratinjau Beranda</h3>
           <span className="text-[10px] font-semibold text-slate-500">Belum tayang sampai disimpan</span>
         </div>
-        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: 'cover', backgroundPosition: 'center', color: settings.home_text_color }}>
+        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: 'cover', backgroundPosition: settings.home_bg_position === 'top' ? 'center top' : settings.home_bg_position === 'bottom' ? 'center bottom' : 'center center', color: settings.home_text_color }}>
           <p className="mb-2 text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow || ' '}</p>
           <p className="text-2xl font-black leading-tight">{settings.home_title || ' '}</p>
           <p className="mt-2 text-xs leading-relaxed">{settings.home_description || ' '}</p>

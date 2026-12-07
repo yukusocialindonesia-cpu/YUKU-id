@@ -55,14 +55,15 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     // Overlay geometry is initialized once before the first React paint in main.tsx.
     // Route changes only update appearance; they must not resize the WebView again.
     const isHome = currentPath === '/';
-    void Promise.all([
-      import('@capacitor/status-bar').then(({ StatusBar }) =>
-        StatusBar.setBackgroundColor({ color: isHome ? '#6819C8' : '#FFFFFF' })
-      ),
-      import('@capacitor/status-bar').then(({ StatusBar, Style }) =>
-        StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark })
-      ),
-    ]).catch((error) => {
+    void import('@capacitor/status-bar').then(async ({ StatusBar, Style }) => {
+      // Beranda draws its own hero background behind the Android status bar.
+      // Other routes keep the normal, non-overlay status bar and safe-area layout.
+      await StatusBar.setOverlaysWebView({ overlay: isHome });
+      if (!isHome) {
+        await StatusBar.setBackgroundColor({ color: '#FFFFFF' });
+      }
+      await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
+    }).catch((error) => {
       console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
     });
   }, [currentPath]);

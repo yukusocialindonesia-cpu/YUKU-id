@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
-import { StatusBar, Style } from '@capacitor/status-bar';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -53,19 +52,19 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Keep the Android system icons legible against the current page surface.
+    // Overlay geometry is initialized once before the first React paint in main.tsx.
+    // Route changes only update appearance; they must not resize the WebView again.
     const isHome = currentPath === '/';
-    const statusColor = isHome ? '#6819C8' : '#FFFFFF';
-    const statusStyle = isHome ? Style.Light : Style.Dark;
-
-    void StatusBar.setOverlaysWebView({ overlay: true })
-      .then(async () => {
-        await StatusBar.setBackgroundColor({ color: statusColor });
-        await StatusBar.setStyle({ style: statusStyle });
-      })
-      .catch((error) => {
-        console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
-      });
+    void Promise.all([
+      import('@capacitor/status-bar').then(({ StatusBar }) =>
+        StatusBar.setBackgroundColor({ color: isHome ? '#6819C8' : '#FFFFFF' })
+      ),
+      import('@capacitor/status-bar').then(({ StatusBar, Style }) =>
+        StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark })
+      ),
+    ]).catch((error) => {
+      console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
+    });
   }, [currentPath]);
 
   const { user, role } = useAuth();

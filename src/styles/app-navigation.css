@@ -628,10 +628,19 @@ html, body, #root {
 
 
 /* Android Beranda: photo shows behind the sticky brand row at the top;
-   after scrolling, restore an opaque brand-colored surface for legibility. */
+   after scrolling, use a clean white surface with purple controls for contrast. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
-    background: var(--yuku-home-header-background, #6819C8) !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     background-image: none !important;
+    border-bottom: 1px solid rgba(36, 33, 42, .08) !important;
+    box-shadow: 0 2px 10px rgba(27, 20, 37, .055) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button {
+    border-color: rgba(104, 25, 200, .14) !important;
+    background: #F7F3FC !important;
+    color: #6819C8 !important;
   }
 }

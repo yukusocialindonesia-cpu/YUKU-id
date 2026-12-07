@@ -24,6 +24,44 @@ interface HomePageProps {
 }
 
 const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
+const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
+
+const DEFAULT_HOME_APPEARANCE = {
+  home_bg_mode: 'color',
+  home_bg_color: '#6819C8',
+  home_bg_image_path: null as string | null,
+  home_bg_overlay: 48,
+  home_bg_position: 'center',
+  home_bg_x: 50,
+  home_bg_y: 50,
+  home_bg_zoom: 100,
+  home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
+  home_title: 'Cari teman untuk setiap momen.',
+  home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
+  home_cta_text: 'Mulai jelajah Teman Aktivitas',
+  home_search_placeholder: 'Cari aktivitas atau kota',
+  home_text_color: '#FFFFFF',
+};
+
+function readHomeAppearanceCache() {
+  try {
+    const raw = window.localStorage.getItem(HOME_APPEARANCE_CACHE_KEY);
+    if (!raw) return DEFAULT_HOME_APPEARANCE;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return DEFAULT_HOME_APPEARANCE;
+    return { ...DEFAULT_HOME_APPEARANCE, ...parsed };
+  } catch {
+    return DEFAULT_HOME_APPEARANCE;
+  }
+}
+
+function writeHomeAppearanceCache(value: typeof DEFAULT_HOME_APPEARANCE) {
+  try {
+    window.localStorage.setItem(HOME_APPEARANCE_CACHE_KEY, JSON.stringify(value));
+  } catch {
+    // Cache is optional; the live Supabase settings remain the source of truth.
+  }
+}
 
 /** Uploads marked by the admin only when the PNG really contains transparent pixels. */
 function isTransparentPopoutUrl(value: string | null | undefined): boolean {
@@ -72,13 +110,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   const { androidHeaderLogoUrl } = useBranding();
-  const [homeAppearance, setHomeAppearance] = useState({
-    home_bg_mode: 'color', home_bg_color: '#6819C8', home_bg_image_path: null as string | null,
-    home_bg_overlay: 48, home_bg_position: 'center', home_bg_x: 50, home_bg_y: 50, home_bg_zoom: 100, home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
-    home_title: 'Cari teman untuk setiap momen.',
-    home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
-    home_cta_text: 'Mulai jelajah Teman Aktivitas', home_search_placeholder: 'Cari aktivitas atau kota', home_text_color: '#FFFFFF',
-  });
+  const [homeAppearance, setHomeAppearance] = useState(readHomeAppearanceCache);
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
@@ -166,7 +198,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
         .eq('id', true).maybeSingle();
       if (!isMounted || error || !data) return;
-      setHomeAppearance((current) => ({ ...current, ...data }));
+      const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
+      setHomeAppearance(nextAppearance);
+      writeHomeAppearanceCache(nextAppearance);
     };
     void loadHomeAppearance();
     return () => { isMounted = false; };

@@ -396,8 +396,8 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    /* The sticky brand row owns the status-bar backdrop; the hero follows it
-       in normal document flow, without negative-margin/safe-area compensation. */
+    /* One background image belongs to the hero stage; the fixed brand row
+       overlays it transparently, so the photo is rendered only once. */
     margin: 0 !important;
     padding: calc(var(--yuku-native-safe-top) + 40px) 0 0 !important;
     display: block !important;
@@ -432,12 +432,10 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    /* Render the same hero surface in the status-bar/header region.
-       This removes the need to pull the hero upward with negative margins. */
-    background: var(--yuku-home-background, #6819C8) !important;
-    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
-    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
-    background-repeat: no-repeat !important;
+    /* Transparent overlay: the single hero-stage background remains visible
+       behind the status bar and logo without creating a second cropped photo. */
+    background: transparent !important;
+    background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
     outline: 0 !important;

@@ -74,7 +74,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const { androidHeaderLogoUrl } = useBranding();
   const [homeAppearance, setHomeAppearance] = useState({
     home_bg_mode: 'color', home_bg_color: '#6819C8', home_bg_image_path: null as string | null,
-    home_bg_overlay: 48, home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
+    home_bg_overlay: 48, home_bg_position: 'center', home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
     home_title: 'Cari teman untuk setiap momen.',
     home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
     home_cta_text: 'Mulai jelajah Teman Aktivitas', home_search_placeholder: 'Cari aktivitas atau kota', home_text_color: '#FFFFFF',
@@ -82,7 +82,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
-  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-text-color': homeAppearance.home_text_color } as React.CSSProperties;
+  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': homeAppearance.home_bg_position === 'top' ? 'center top' : homeAppearance.home_bg_position === 'bottom' ? 'center bottom' : 'center center' } as React.CSSProperties;
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     let isMounted = true;
     const loadHomeAppearance = async () => {
       const { data, error } = await (supabase as any).from('site_branding')
-        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
         .eq('id', true).maybeSingle();
       if (!isMounted || error || !data) return;
       setHomeAppearance((current) => ({ ...current, ...data }));

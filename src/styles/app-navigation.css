@@ -396,11 +396,10 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    /* Extend the hero backdrop through the Android status-bar safe area
-       without moving the hero content down from its current position. */
-    margin-top: calc(-1 * (2 * var(--yuku-native-safe-top) + 40px)) !important;
+    /* The sticky brand row owns the status-bar backdrop; the hero follows it
+       in normal document flow, without negative-margin/safe-area compensation. */
+    margin: 0 !important;
     padding: 0 !important;
-    padding-top: calc(2 * var(--yuku-native-safe-top) + 40px) !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -430,9 +429,12 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    /* The hero background continues behind this sticky row at scroll top. */
-    background: transparent !important;
-    background-image: none !important;
+    /* Render the same hero surface in the status-bar/header region.
+       This removes the need to pull the hero upward with negative margins. */
+    background: var(--yuku-home-background, #6819C8) !important;
+    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
+    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
+    background-repeat: no-repeat !important;
     border: 0 !important;
     box-shadow: none !important;
     outline: 0 !important;

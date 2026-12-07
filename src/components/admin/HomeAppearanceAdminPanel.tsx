@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ImagePlus, Loader2, RotateCcw, Save, Upload } from 'lucide-react';
+import { Loader2, RotateCcw, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -25,7 +25,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
   const [savedSettings, setSavedSettings] = useState<Settings>(DEFAULTS);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState('');
-  const [savedImageUrl, setSavedImageUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
@@ -64,9 +63,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       const next = { ...DEFAULTS, ...(data || {}) } as Settings;
       setSettings(next);
       setSavedSettings(next);
-      setSavedImageUrl(next.home_bg_image_path
-        ? supabase.storage.from('branding').getPublicUrl(next.home_bg_image_path).data.publicUrl
-        : '');
     }
     setLoading(false);
   }, []);
@@ -94,6 +90,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         if (uploadError) throw uploadError;
         next = { ...next, home_bg_mode: 'image', home_bg_image_path: uploadedPath };
       }
+      if (next.home_bg_mode === 'image' && !next.home_bg_image_path) throw new Error('Pilih foto background terlebih dahulu.');
+      if (next.home_bg_mode === 'color') next.home_bg_image_path = null;
       const { data: auth } = await supabase.auth.getUser();
       const { data, error: saveError } = await (supabase as any)
         .from('site_branding')
@@ -108,9 +106,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       }
       setSettings(next);
       setSavedSettings(next);
-      setSavedImageUrl(next.home_bg_image_path
-        ? supabase.storage.from('branding').getPublicUrl(next.home_bg_image_path).data.publicUrl
-        : '');
       setImageFile(null);
       setMessage('Tampilan Beranda berhasil disimpan.');
     } catch (e: any) {
@@ -131,6 +126,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     try {
       const { data: auth } = await supabase.auth.getUser();
       const { data, error: resetError } = await (supabase as any)
+        .from('site_branding')
         .upsert({ id: true, ...DEFAULTS, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() }, { onConflict: 'id' })
         .select('id');
       if (resetError) throw resetError;
@@ -142,7 +138,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       }
       setSettings(DEFAULTS);
       setSavedSettings(DEFAULTS);
-      setSavedImageUrl('');
       setImageFile(null);
       setMessage('Tampilan Beranda dikembalikan ke bawaan YUKU.');
     } catch (e: any) {

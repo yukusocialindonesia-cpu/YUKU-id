@@ -29,8 +29,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
       <BrandLogo
         size="md"
         showTagline={false}
-        inverted
-        className="[&>div]:!rounded-full [&>div]:!bg-white [&>div]:!backdrop-blur-none [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
+        className="[&>img]:!h-[36px]"
         onClick={() => onNavigate('/')}
       />
     </div>

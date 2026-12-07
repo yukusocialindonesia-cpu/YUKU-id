@@ -105,6 +105,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const [refreshing, setRefreshing] = useState(false);
   const [pullOffset, setPullOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [androidSearchQuery, setAndroidSearchQuery] = useState('');
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
     if (getHomeScrollTop() > 0 || refreshing) {
@@ -268,18 +269,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </div>
 
-      {Capacitor.getPlatform() === 'android' && <section className="yuku-home-welcome" aria-label="Selamat datang di YUKU">
-        <p>REAL FRIENDS. REAL MOMENTS.</p>
-        <h1>Ada momen apa <span>hari ini?</span></h1>
-        <div>Temukan teman untuk melakukan hal yang kamu suka.</div>
-      </section>}
+      {Capacitor.getPlatform() === 'android' && (
+        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas">
+          <p className="yuku-android-home-eyebrow">REAL FRIENDS. REAL MOMENTS.</p>
+          <h1>Cari teman untuk<br />setiap momen.</h1>
+          <p className="yuku-android-home-description">Aktivitas offline dan online, dengan teman pilihan.</p>
+          <form
+            className="yuku-android-home-search"
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSearch(androidSearchQuery.trim(), '');
+            }}
+          >
+            <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <input
+              type="search"
+              value={androidSearchQuery}
+              onChange={(event) => setAndroidSearchQuery(event.target.value)}
+              placeholder="Cari aktivitas atau kota"
+              aria-label="Cari aktivitas atau kota"
+            />
+          </form>
+          <button
+            type="button"
+            className="yuku-android-home-cta"
+            onClick={() => handleSearch(androidSearchQuery.trim(), '')}
+          >
+            Mulai jelajah Teman Aktivitas <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      )}
       {(pullOffset > 0 || refreshing) && (
         <div className="pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100" style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
+      {Capacitor.getPlatform() !== 'android' && isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
           <div className="relative w-full overflow-hidden rounded-[28px] bg-[#3B1768]" style={{ background: "#FFFFFF" }}>
           {heroSlides.map((slide, index) => {
@@ -343,7 +370,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </motion.section>}
 
-      {(!isMobileViewport || heroMode === 'slide') && (
+      {Capacitor.getPlatform() !== 'android' && (!isMobileViewport || heroMode === 'slide') && (
         <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
           <HeroSection
             onExploreClick={() => onNavigate('/talent')}

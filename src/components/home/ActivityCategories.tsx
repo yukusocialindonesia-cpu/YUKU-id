@@ -82,8 +82,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
-      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[28px] border border-[#7A2BCF] bg-[#6C1CC9] px-1.5 py-4 shadow-[0_8px_20px_rgba(55,18,94,0.14),inset_0_1px_0_rgba(255,255,255,0.12)]" : "px-3 sm:px-6 lg:px-8"}`}>
-        <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-4 pt-1" : ""}`}>
+      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[24px] border border-[#7A2BCF] bg-[#6C1CC9] px-1.5 py-3 shadow-[0_8px_20px_rgba(55,18,94,0.14),inset_0_1px_0_rgba(255,255,255,0.12)]" : "px-3 sm:px-6 lg:px-8"}`}>
+        <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-4 pt-0.5" : ""}`}>
           <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#24212A]"}`}>
             Pilih Aktivitas
           </h2>
@@ -100,7 +100,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               <div
                 key={i}
                 className={isAndroidNative
-                  ? "flex min-h-[88px] animate-pulse flex-col items-center justify-center gap-2 px-1 py-2"
+                  ? "flex min-h-[80px] animate-pulse flex-col items-center justify-center gap-1.5 px-1 py-1.5"
                   : "h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]"}
               >
                 {isAndroidNative && (
@@ -133,7 +133,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               </div>
             )}
           <div
-            className={`grid grid-cols-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "gap-x-1 gap-y-2 px-2 pb-1" : "gap-x-2 gap-y-4"}`}
+            className={`grid grid-cols-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "gap-x-1 gap-y-1.5 px-2 pb-0.5" : "gap-x-2 gap-y-4"}`}
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat, index) => (
@@ -142,7 +142,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
+                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
                 <span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}

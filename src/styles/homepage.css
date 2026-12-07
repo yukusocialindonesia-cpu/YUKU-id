@@ -1193,16 +1193,17 @@
 
   /* Campaign banner: contained image, stable corners and one CTA. */
   .native-app .yuku-app-home .yuku-home-mobile-hero {
-    margin: 0 0 7px !important;
-    padding: 0 12px !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative !important;
     z-index: 1;
     isolation: isolate;
-    height: clamp(196px, 58vw, 224px) !important;
-    min-height: 196px !important;
+    height: auto !important;
+    aspect-ratio: 1.65 !important;
+    min-height: 0 !important;
     overflow: hidden !important;
     border: 1px solid #E7E1ED !important;
     border-radius: 22px !important;

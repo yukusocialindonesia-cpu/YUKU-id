@@ -10,9 +10,7 @@ import { ProfessionalServicesSection } from '../components/home/ProfessionalServ
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
-import { BrandLogo } from '../components/common/BrandLogo';
-import { useBranding } from '../utils/branding';
-import { NotificationBell } from '../components/common/NotificationBell';
+import { HomeHeader } from '../components/home/HomeHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { HeroSlideRow, PromotionRow } from '../types/database';
 import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
@@ -350,18 +348,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className={`yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4 ${Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled ? 'yuku-home-brand-scrolled' : ''}`}>
-        <BrandLogo
-          size="md"
-          showTagline={false}
-          inverted
-          className="[&>div]:!rounded-full [&>div]:!bg-white [&>div]:!backdrop-blur-none [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
-          onClick={() => onNavigate('/')}
-/>
-        <div className="flex shrink-0 items-center gap-2">
-          {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
-        </div>
-      </div>
+      <HomeHeader
+        user={user}
+        userRole={role}
+        onNavigate={onNavigate}
+        scrolled={Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled}
+      />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (

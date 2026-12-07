@@ -21,6 +21,10 @@ if (Capacitor.isNativePlatform()) {
   document.documentElement.classList.add('native-app');
   document.body.classList.add('native-app');
 }
+if (Capacitor.getPlatform() === 'android') {
+  document.documentElement.classList.add('native-android');
+  document.body.classList.add('native-android');
+}
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root tidak ditemukan');

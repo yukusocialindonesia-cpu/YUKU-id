@@ -144,24 +144,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
                 className={`group flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
-                <motion.span
+                <span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
-                  style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
-                  whileInView={reduceMotion ? undefined : { opacity: [0, 1], y: [5, 0], scale: [0.94, 1] }}
-                  viewport={{ once: true, amount: 0.7 }}
-                  transition={{
-                    // A short, consistent entrance keeps the grid calm and avoids delayed icons.
-                    delay: index * 0.035,
-                    duration: 0.32,
-                    ease: 'easeOut',
-                    repeat: 0,
-                  }}
                 >
                   {isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
                     ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
-                </motion.span>
+                </span>  </motion.span>
                 <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-white' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>

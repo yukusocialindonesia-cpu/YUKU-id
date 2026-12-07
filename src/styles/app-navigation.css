@@ -376,3 +376,71 @@ html, body, #root {
     box-shadow: 0 3px 10px rgba(61, 35, 91, .045) !important;
   }
 }
+
+
+/* Android Beranda follow-up: the sticky brand row must share the purple hero,
+   and the native top safe-area must not expose the white page canvas. */
+@media (max-width: 767px) {
+  .native-android body:has(.yuku-app-home),
+  .native-android #root:has(.yuku-app-home),
+  .native-android .yuku-app-shell:has(.yuku-app-home),
+  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+    background: #6819C8 !important;
+    background-color: #6819C8 !important;
+    background-image: none !important;
+  }
+
+  .native-android .yuku-app-home {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+    background: #6819C8 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand {
+    position: relative !important;
+    top: auto !important;
+    z-index: 2 !important;
+    min-height: calc(var(--yuku-native-safe-top) + 58px) !important;
+    padding: calc(var(--yuku-native-safe-top) + 4px) 20px 8px !important;
+    background: #6819C8 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand button {
+    border-color: rgba(255,255,255,.28) !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Let the U-shaped hero close before the white content begins. */
+  .native-android .yuku-app-home .yuku-home-purple-stage::before {
+    z-index: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-hero {
+    position: relative !important;
+    z-index: 1 !important;
+    padding-top: 20px !important;
+    padding-bottom: 54px !important;
+  }
+
+  /* The five-tab dock remains unchanged. Give its scrollport enough clearance
+     so the next category row and Android system navigation cannot collide. */
+  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(176px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(176px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+
+  .native-android .yuku-app-bottom-nav {
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
+  }
+}

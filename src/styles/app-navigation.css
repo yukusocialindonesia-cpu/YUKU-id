@@ -46,7 +46,6 @@ html, body, #root {
   .native-app .yuku-app-home.yuku-home-feed {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    background-image: none !important;
   }
 }
 .native-app .yuku-app-home .yuku-home-service-mode-card,

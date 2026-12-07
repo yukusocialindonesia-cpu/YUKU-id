@@ -51,15 +51,15 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Sembilan kategori resmi Beranda: urutan dan label tidak bergantung pada urutan baris Supabase.
   // Pencocokan memakai ID lama atau judul agar cache perangkat lama tetap kompatibel.
   const officialHomepageCategories = [
-    { key: 'belajar-produktivitas', title: 'Belajar & Produktivitas', match: (c: ActivityCategory) => c.id === 'belajar-produktivitas' || /belajar.*produktivitas|produktivitas.*belajar/i.test(c.title) },
-    { key: 'belanja-lifestyle', title: 'Belanja & Lifestyle', match: (c: ActivityCategory) => c.id === 'belanja-lifestyle' || /belanja.*lifestyle|lifestyle.*belanja/i.test(c.title) },
-    { key: 'game-online-mabar', title: 'Game & Mabar', match: (c: ActivityCategory) => ['game-online-mabar', 'game-mabar'].includes(c.id) || /game.*mabar|mabar.*game/i.test(c.title) },
-    { key: 'jalan-wisata', title: 'Jalan & Wisata', match: (c: ActivityCategory) => c.id === 'jalan-wisata' || /jalan.*wisata|wisata.*jalan/i.test(c.title) },
-    { key: 'kreatif-konten', title: 'Kreatif & Konten', match: (c: ActivityCategory) => c.id === 'kreatif-konten' || /kreatif.*konten|konten.*kreatif/i.test(c.title) },
-    { key: 'menghadiri-acara', title: 'Menghadiri Acara', match: (c: ActivityCategory) => ['menghadiri-acara', 'hadir-acara'].includes(c.id) || /menghadiri acara|hadir acara/i.test(c.title) },
-    { key: 'ngopi-makan', title: 'Ngopi & Makan', match: (c: ActivityCategory) => c.id === 'ngopi-makan' || /ngopi.*makan|makan.*ngopi/i.test(c.title) },
-    { key: 'olahraga-hobi', title: 'Olahraga & Hobi', match: (c: ActivityCategory) => ['olahraga-hobi', 'aktivitas-sosial'].includes(c.id) || /olahraga.*hobi|hobi.*olahraga/i.test(c.title) },
-    { key: 'teman-mengobrol', title: 'Teman Mengobrol', match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
+    { key: 'belajar-produktivitas', title: 'Belajar & Produktivitas', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belajar-produktivitas' || /belajar.*produktivitas|produktivitas.*belajar/i.test(c.title) },
+    { key: 'belanja-lifestyle', title: 'Belanja & Lifestyle', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belanja-lifestyle' || /belanja.*lifestyle|lifestyle.*belanja/i.test(c.title) },
+    { key: 'game-online-mabar', title: 'Game & Mabar', isOnlineAvailable: true, isOfflineAvailable: false, match: (c: ActivityCategory) => ['game-online-mabar', 'game-mabar'].includes(c.id) || /game.*mabar|mabar.*game/i.test(c.title) },
+    { key: 'jalan-wisata', title: 'Jalan & Wisata', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'jalan-wisata' || /jalan.*wisata|wisata.*jalan/i.test(c.title) },
+    { key: 'kreatif-konten', title: 'Kreatif & Konten', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'kreatif-konten' || /kreatif.*konten|konten.*kreatif/i.test(c.title) },
+    { key: 'menghadiri-acara', title: 'Menghadiri Acara', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => ['menghadiri-acara', 'hadir-acara'].includes(c.id) || /menghadiri acara|hadir acara/i.test(c.title) },
+    { key: 'ngopi-makan', title: 'Ngopi & Makan', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'ngopi-makan' || /ngopi.*makan|makan.*ngopi/i.test(c.title) },
+    { key: 'olahraga-hobi', title: 'Olahraga & Hobi', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => ['olahraga-hobi', 'aktivitas-sosial'].includes(c.id) || /olahraga.*hobi|hobi.*olahraga/i.test(c.title) },
+    { key: 'teman-mengobrol', title: 'Teman Mengobrol', isOnlineAvailable: true, isOfflineAvailable: false, match: (c: ActivityCategory) => c.id === 'teman-mengobrol' || /teman mengobrol|teman ngobrol/i.test(c.title) },
   ];
 
   const homepageCategories = officialHomepageCategories.map((official) => {
@@ -75,8 +75,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           description: '',
           iconName: official.key,
           examples: [],
-          isOnlineAvailable: true,
-          isOfflineAvailable: true,
+          isOnlineAvailable: official.isOnlineAvailable,
+          isOfflineAvailable: official.isOfflineAvailable,
           iconCategoryId: official.key,
         };
   });

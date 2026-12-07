@@ -13,6 +13,7 @@ const DEFAULTS = {
   home_title: 'Cari teman untuk setiap momen.',
   home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
+  home_search_placeholder: 'Cari aktivitas atau kota',
   home_text_color: '#FFFFFF',
 };
 type Settings = typeof DEFAULTS;
@@ -52,7 +53,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setLoading(true);
     const { data, error: loadError } = await (supabase as any)
       .from('site_branding')
-      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_text_color')
+      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
       .eq('id', true)
       .maybeSingle();
     if (loadError) {
@@ -200,6 +201,9 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         </label>
         <label className={labelClass}>Tulisan tombol
           <input className={fieldClass} maxLength={60} value={settings.home_cta_text} onChange={(e) => update('home_cta_text', e.target.value)} />
+        </label>
+        <label className={labelClass}>Placeholder kolom pencarian
+          <input className={fieldClass} maxLength={60} value={settings.home_search_placeholder} onChange={(e) => update('home_search_placeholder', e.target.value)} />
         </label>
       </section>
 

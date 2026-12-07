@@ -25,12 +25,14 @@ interface FeaturedTalentSectionProps {
   onSelectTalent: (talentId: string) => void;
   onViewAllClick: () => void;
   refreshKey?: number;
+  onRefreshComplete?: (task: string, key: number) => void;
 }
 
 export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   onSelectTalent,
   onViewAllClick,
   refreshKey = 0,
+  onRefreshComplete,
 }) => {
   const cachedAtMount = featuredTalentCache && Date.now() - featuredTalentCache.updatedAt < FEATURED_TALENT_CACHE_TTL_MS
     ? featuredTalentCache
@@ -155,9 +157,9 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   // Keep existing cards visible while the fresh result is being fetched.
   useEffect(() => {
     if (refreshKey > 0) {
-      void loadFeaturedTalents(false);
+      void loadFeaturedTalents(false).finally(() => onRefreshComplete?.('talents', refreshKey));
     }
-  }, [refreshKey]);
+  }, [refreshKey, onRefreshComplete]);
 
   // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);

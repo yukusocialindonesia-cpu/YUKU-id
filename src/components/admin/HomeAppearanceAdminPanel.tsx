@@ -9,6 +9,9 @@ const DEFAULTS = {
   home_bg_color: '#6819C8',
   home_bg_image_path: null as string | null,
   home_bg_position: 'center',
+  home_bg_x: 50,
+  home_bg_y: 50,
+  home_bg_zoom: 100,
   home_bg_overlay: 48,
   home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
   home_title: 'Cari teman untuk setiap momen.',
@@ -54,7 +57,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setLoading(true);
     const { data, error: loadError } = await (supabase as any)
       .from('site_branding')
-      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
       .eq('id', true)
       .maybeSingle();
     if (loadError) {
@@ -181,13 +184,22 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
             </label>
-            <label className={labelClass}>Posisi foto
-              <select className={fieldClass} value={settings.home_bg_position} onChange={(e) => update('home_bg_position', e.target.value)}>
-                <option value="top">Atas</option>
-                <option value="center">Tengah</option>
-                <option value="bottom">Bawah</option>
-              </select>
-            </label>
+            <div className="space-y-4 rounded-xl border border-purple-100 bg-purple-50/60 p-3">
+              <div>
+                <p className="text-sm font-extrabold text-slate-900">Atur posisi foto</p>
+                <p className="mt-1 text-xs text-slate-600">Geser titik fokus dengan pengatur horizontal dan vertikal. Lihat pratinjau sebelum menyimpan.</p>
+              </div>
+              <label className={labelClass}>Geser kiri ↔ kanan: {settings.home_bg_x}%
+                <input type="range" min="0" max="100" value={settings.home_bg_x} onChange={(e) => update('home_bg_x', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+              </label>
+              <label className={labelClass}>Geser atas ↕ bawah: {settings.home_bg_y}%
+                <input type="range" min="0" max="100" value={settings.home_bg_y} onChange={(e) => update('home_bg_y', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+              </label>
+              <label className={labelClass}>Perbesar / perkecil: {settings.home_bg_zoom}%
+                <input type="range" min="100" max="200" step="1" value={settings.home_bg_zoom} onChange={(e) => update('home_bg_zoom', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+              </label>
+              <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="min-h-10 rounded-lg border border-purple-200 bg-white px-3 text-xs font-bold text-purple-800">Atur ulang posisi & ukuran</button>
+            </div>
             <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
               <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
             </label>
@@ -225,7 +237,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           <h3 className="font-extrabold text-slate-900">Pratinjau Beranda</h3>
           <span className="text-[10px] font-semibold text-slate-500">Belum tayang sampai disimpan</span>
         </div>
-        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: 'cover', backgroundPosition: settings.home_bg_position === 'top' ? 'center top' : settings.home_bg_position === 'bottom' ? 'center bottom' : 'center center', color: settings.home_text_color }}>
+        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: `100% 100%, max(100%, ${settings.home_bg_zoom}%) auto`, backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`, color: settings.home_text_color }}>
           <p className="mb-2 text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow || ' '}</p>
           <p className="text-2xl font-black leading-tight">{settings.home_title || ' '}</p>
           <p className="mt-2 text-xs leading-relaxed">{settings.home_description || ' '}</p>

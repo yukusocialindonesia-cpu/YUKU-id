@@ -356,10 +356,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </motion.div>
       )}
 
+      </div>
+
       <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </motion.div>
-      </div>
 
       <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} />

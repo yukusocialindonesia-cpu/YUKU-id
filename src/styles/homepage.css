@@ -1668,3 +1668,59 @@
     filter: none !important;
   }
 }
+
+
+/* Beranda finishing pass: give featured talent more visual weight and
+   tighten the professional-service grid on compact Android screens. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured {
+    padding-top: 17px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 64vw !important;
+    min-width: 198px !important;
+    max-width: 236px !important;
+    flex: 0 0 64vw !important;
+    border-radius: 18px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div > article {
+    border-radius: 18px !important;
+    box-shadow: 0 4px 13px rgba(42, 24, 61, .075) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 92px !important;
+    gap: 9px !important;
+    padding: 10px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+    border-radius: 11px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services article button > span:first-child svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 68vw !important;
+    min-width: 190px !important;
+    max-width: 224px !important;
+    flex-basis: 68vw !important;
+  }
+}

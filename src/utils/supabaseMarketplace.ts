@@ -145,7 +145,7 @@ export function getCachedActivityCategories(): ActivityCategory[] {
 export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
   if (categoriesRequest) return categoriesRequest;
 
-  const request = (async () => {
+  const operation = (async () => {
     let lastError: unknown;
 
     // Retry once only for browser-level network failures (for example, "Failed to fetch").
@@ -186,6 +186,18 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
       ? lastError
       : new Error('Gagal membaca kategori dari Supabase: kegagalan jaringan (UNKNOWN)');
   })();
+
+  // Do not leave the Android home screen in skeleton state forever when the
+  // network stalls. The caller can render its official local category fallback.
+  let timeoutId: number | undefined;
+  const timeout = new Promise<ActivityCategory[]>((_, reject) => {
+    timeoutId = window.setTimeout(() => {
+      reject(new Error('Waktu tunggu kategori habis. Periksa koneksi lalu coba lagi.'));
+    }, 8000);
+  });
+  const request = Promise.race([operation, timeout]).finally(() => {
+    if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+  });
 
   categoriesRequest = request;
   const clearRequest = () => {

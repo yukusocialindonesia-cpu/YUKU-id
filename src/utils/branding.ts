@@ -38,12 +38,8 @@ export async function refreshBranding(): Promise<void> {
       .maybeSingle();
 
     if (error || !data) {
-      // Never reuse an old Admin upload. If branding cannot be read, show the
-      // current bundled YUKU mark in the Android header instead of a blank capsule.
-      current = {
-        ...current,
-        androidHeaderLogoUrl: '/yuku-logo-transparent.png',
-      };
+      // No bundled fallback: keep the header logo empty until Admin branding is available.
+      current = { ...current, androidHeaderLogoUrl: '' };
       loaded = true;
       notifyBranding();
       return;
@@ -52,16 +48,13 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, '/yuku-logo-transparent.png'),
+      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, ''),
     };
     loaded = true;
     notifyBranding();
   } catch {
-    // If the network is unavailable, use the bundled default rather than stale local branding.
-    current = {
-      ...current,
-      androidHeaderLogoUrl: '/yuku-logo-transparent.png',
-    };
+    // No bundled fallback: keep the header logo empty if branding cannot be fetched.
+    current = { ...current, androidHeaderLogoUrl: '' };
     loaded = true;
     notifyBranding();
   } finally {

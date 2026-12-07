@@ -426,9 +426,18 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    background: var(--yuku-home-background, #6819C8) !important;
-    background-size: cover !important;
-    background-position: center !important;
+    /* Show the selected hero background only in the system status-bar strip.
+       Keep the sticky header body solid purple while the page scrolls. */
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent var(--yuku-native-safe-top),
+      #6819C8 var(--yuku-native-safe-top),
+      #6819C8 100%
+    ), var(--yuku-home-background, #6819C8) !important;
+    background-size: 100% 100%, cover !important;
+    background-position: top left, center !important;
+    background-repeat: no-repeat !important;
     border: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;

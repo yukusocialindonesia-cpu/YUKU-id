@@ -691,12 +691,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 }
 
-/* Native Beranda: keep the brand row fully below Android's clock and status icons. */
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
-  padding-top: var(--yuku-native-safe-top) !important;
-}
-
-
 /* Jelajah sticky filter stays opaque on the neutral canvas.
    Background-image is disabled, so no image-positioning rules are needed. */
 .yuku-explore-filter-sticky,
@@ -1503,10 +1497,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
-    color: #6819C8 !important;
-    stroke-width: 2.4 !important;
-  }
 
   /* Same neutral page canvas and the same framed banner as native Android. */
   html:not(.native-app) .yuku-app-home {

@@ -1802,3 +1802,17 @@
     object-fit: contain !important;
   }
 }
+
+/* Android Beranda activity panel: keep its white-on-purple contrast after
+   reconnecting the component to the legacy category style hooks. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-categories h2,
+  .native-app .yuku-app-home .yuku-home-categories button.group {
+    color: #FFFFFF !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-categories button.group:hover,
+  .native-app .yuku-app-home .yuku-home-categories button.group:active {
+    background: transparent !important;
+  }
+}

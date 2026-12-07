@@ -148,24 +148,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
                   style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
-                  whileInView={reduceMotion ? undefined : (
-                    isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)
-                      ? { y: [0, -3, 0], rotate: [0, -1.5, 0, 1.5, 0] }
-                      : cat.iconCategoryId === 'belajar-produktivitas' ? { rotateY: [0, -16, 0], scale: [1, 1.04, 1] } :
-                        cat.iconCategoryId === 'belanja-lifestyle' ? { rotate: [-6, 6, -6] } :
-                        cat.iconCategoryId === 'game-online-mabar' ? { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] } :
-                        cat.iconCategoryId === 'jalan-wisata' ? { y: [0, -4, 0] } :
-                        cat.iconCategoryId === 'kreatif-konten' ? { rotate: [0, 12, -10, 0] } :
-                        cat.iconCategoryId === 'menghadiri-acara' ? { x: [-3, 3, 0] } :
-                        cat.iconCategoryId === 'ngopi-makan' ? { y: [0, -2, 0], scale: [1, 1.04, 1] } :
-                        cat.iconCategoryId === 'olahraga-hobi' ? { rotate: [0, 180, 360] } :
-                        { scale: [1, 1.1, 1], y: [0, -2, 0] }
-                  )}
+                  whileInView={reduceMotion ? undefined : { opacity: [0, 1], y: [5, 0], scale: [0.94, 1] }}
                   viewport={{ once: true, amount: 0.7 }}
                   transition={{
-                    // Android mascots float gently with a small stagger; other icons retain their motion.
-                    delay: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? index * 0.16 : index * 0.42,
-                    duration: 0.48,
+                    // A short, consistent entrance keeps the grid calm and avoids delayed icons.
+                    delay: index * 0.035,
+                    duration: 0.32,
                     ease: 'easeOut',
                     repeat: 0,
                   }}

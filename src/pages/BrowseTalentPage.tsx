@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
@@ -9,7 +10,7 @@ import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
-import { renderActivityCategoryIcon, resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIcons';
+import { hasActivityCategoryMascot, renderActivityCategoryIcon, renderActivityCategoryMascot, resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIcons';
 import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 import { useBranding } from '../utils/branding';
 
@@ -61,6 +62,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   onNavigate,
 }) => {
   const { user } = useAuth();
+  // Keep Android Jelajah category artwork identical to the Android Beranda pictograms.
+  const isAndroidNative = Capacitor.getPlatform() === 'android';
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
@@ -599,7 +602,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 title={cat.title}
                 className={`flex min-h-[56px] min-w-[96px] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[10px] font-semibold leading-tight transition-all sm:min-h-[68px] sm:min-w-0 sm:gap-1.5 sm:px-2 sm:py-2 sm:text-[11px] sm:w-full sm:rounded-lg ${selectedActivity === cat.id ? 'bg-[#6819C8] text-white shadow-sm' : 'border border-[#E7E7EB] bg-white text-slate-700 shadow-sm hover:bg-[#F4F4F6]'}`}
               >
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ECE7F2] bg-white text-[#6819C8]">{renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5', resolveOfficialActivityCategoryKey(cat.id, cat.title) ?? cat.id)}</span>
+                <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center ${isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)) ? '' : 'rounded-lg border border-[#ECE7F2] bg-white text-[#6819C8]'}`}>
+                  {isAndroidNative && hasActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title))
+                    ? renderActivityCategoryMascot(resolveOfficialActivityCategoryKey(cat.id, cat.title)!, 'h-full w-full object-contain')
+                    : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-5 w-5', resolveOfficialActivityCategoryKey(cat.id, cat.title) ?? cat.id)}
+                </span>
                 <span className="line-clamp-2 w-full text-center">{cat.title}</span>
               </button>
             ))}

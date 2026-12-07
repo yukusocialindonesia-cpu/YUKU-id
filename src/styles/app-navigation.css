@@ -418,9 +418,10 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand {
-    position: relative !important;
-    top: auto !important;
-    z-index: 1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    align-self: stretch !important;
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 58px) !important;
     padding: calc(var(--yuku-native-safe-top) + 4px) 20px 8px !important;

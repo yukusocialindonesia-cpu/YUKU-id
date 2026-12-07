@@ -445,8 +445,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="-mx-3 rounded-b-[30px] bg-gradient-to-b from-[#A85BE8] via-[#9141D8] to-[#7B2BC2] px-3 pb-4 shadow-[0_5px_14px_rgba(78,25,120,0.12)] sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-transparent pb-2 pt-1 sm:pb-0 sm:pt-0">
+        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-[#F4F4F6] pb-2 pt-1 sm:pb-0 sm:pt-0">
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
@@ -518,8 +517,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         <div className="mb-1 flex items-center justify-between gap-2 sm:mb-2">
           <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-tight text-white sm:text-xl">Temukan Teman Aktivitasmu</h1>
-            <p className="text-[11px] leading-tight text-white/80 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
+            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
           </div>
         </div>
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}
@@ -574,8 +573,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Keep Jelajah's horizontal category carousel; match Beranda's pictograms and purple surface. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-3 pt-2 sm:mt-4 sm:pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
-            <p className="text-xs font-bold tracking-wide text-white">Kategori aktivitas</p>
-            <span className="text-[10px] font-medium text-white/75">Geser untuk melihat</span>
+            <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
+            <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
           <div className="w-full overflow-hidden rounded-[20px] border border-[#C18AF0] bg-gradient-to-b from-[#A85BE8] via-[#9141D8] to-[#7B2BC2] px-1.5 pt-1.5 pb-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_0_#6D269F,0_5px_8px_rgba(78,25,120,0.18)]">
             <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain px-3 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -613,7 +612,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
         </section>
-        </div>
         <div className="mt-1 flex items-center gap-3 px-1 pt-1 sm:mt-2 sm:pt-2 sm:block" aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-1 sm:flex-none">

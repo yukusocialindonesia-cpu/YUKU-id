@@ -610,3 +610,64 @@ html, body, #root {
     background-image: none !important;
   }
 }
+
+
+/* Canonical Android Beranda brand row: guest and signed-in states share
+   identical geometry. The notification control is constrained to the same
+   fixed row and cannot increase the row height or move the logo. */
+.native-app .yuku-app-home .yuku-native-home-brand {
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: calc(var(--yuku-native-safe-top) + 50px) !important;
+  min-height: calc(var(--yuku-native-safe-top) + 50px) !important;
+  max-height: calc(var(--yuku-native-safe-top) + 50px) !important;
+  padding: var(--yuku-native-safe-top) 16px 0 !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  overflow: visible !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand > :first-child {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  height: 40px !important;
+  transform: none !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand > :first-child > div {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 40px !important;
+  transform: none !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand > :first-child img {
+  display: block !important;
+  width: auto !important;
+  height: 36px !important;
+  max-height: 36px !important;
+  object-fit: contain !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand > :last-child {
+  display: flex !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.native-app .yuku-app-home .yuku-native-home-brand > :last-child > div,
+.native-app .yuku-app-home .yuku-native-home-brand > :last-child button {
+  box-sizing: border-box !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

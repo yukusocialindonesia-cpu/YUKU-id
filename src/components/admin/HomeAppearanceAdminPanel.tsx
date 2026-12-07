@@ -240,22 +240,27 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
                 onPointerMove={updatePointer}
                 onPointerUp={endPointer}
                 onPointerCancel={endPointer}
-                className="relative h-56 w-full select-none overflow-hidden rounded-xl border-2 border-white bg-slate-200 shadow-inner"
+                className="relative w-full select-none overflow-hidden rounded-xl border-2 border-white bg-slate-200 shadow-inner"
                 style={{
                   touchAction: 'none',
                   backgroundImage: previewBackground,
                   backgroundSize: `100% 100%, max(100%, ${settings.home_bg_zoom}%) auto`,
                   backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`,
                   color: settings.home_text_color,
+                  padding: '14px 18px 62px',
                 }}
               >
-                <div className="pointer-events-none absolute inset-0 flex flex-col justify-center bg-black/10 px-5">
-                  <span className="text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow}</span>
-                  <span className="mt-2 text-2xl font-black leading-tight">{settings.home_title}</span>
-                  <span className="mt-2 text-xs">{settings.home_description}</span>
-                  <span className="mt-3 w-fit rounded-full bg-white px-4 py-2 text-xs font-extrabold text-purple-800">{settings.home_cta_text}</span>
+                <div className="pointer-events-none relative z-10">
+                  <p className="mb-[7px] text-[10px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
+                  <h2 className="m-0 mb-2 text-[clamp(27px,7.2vw,33px)] font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit">{settings.home_title}</h2>
+                  <p className="mb-3 text-xs font-medium leading-[1.4] opacity-90">{settings.home_description}</p>
+                  <div className="flex min-h-[46px] items-center gap-[10px] rounded-[14px] border border-white/70 bg-white px-[13px] text-purple-800 shadow-sm">
+                    <span aria-hidden="true" className="text-lg">⌕</span>
+                    <span className="text-xs text-slate-500">{settings.home_search_placeholder}</span>
+                  </div>
+                  <p className="mt-[9px] inline-flex min-h-[38px] items-center gap-[7px] text-xs font-extrabold">{settings.home_cta_text} <span aria-hidden="true">→</span></p>
                 </div>
-                {!imageUrl && <span className="absolute inset-0 grid place-items-center text-sm font-bold text-white">Pilih foto terlebih dahulu</span>}
+                {!imageUrl && <span className="absolute inset-0 z-20 grid place-items-center bg-purple-700/50 text-sm font-bold text-white">Pilih foto terlebih dahulu</span>}
               </div>
               <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
                 <span>Zoom {settings.home_bg_zoom}%</span>
@@ -292,19 +297,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         <label className={labelClass}>Placeholder kolom pencarian
           <input className={fieldClass} maxLength={60} value={settings.home_search_placeholder} onChange={(e) => update('home_search_placeholder', e.target.value)} />
         </label>
-      </section>
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-extrabold text-slate-900">Pratinjau Beranda</h3>
-          <span className="text-[10px] font-semibold text-slate-500">Belum tayang sampai disimpan</span>
-        </div>
-        <div className="overflow-hidden rounded-2xl p-5 text-white shadow-inner" style={{ background: previewBackground, backgroundSize: `100% 100%, max(100%, ${settings.home_bg_zoom}%) auto`, backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`, color: settings.home_text_color }}>
-          <p className="mb-2 text-[9px] font-black tracking-[0.16em]">{settings.home_eyebrow || ' '}</p>
-          <p className="text-2xl font-black leading-tight">{settings.home_title || ' '}</p>
-          <p className="mt-2 text-xs leading-relaxed">{settings.home_description || ' '}</p>
-          <span className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-xs font-extrabold text-purple-800">{settings.home_cta_text || ' '}</span>
-        </div>
       </section>
 
       {loading && <p className="text-xs text-slate-500">Memuat pengaturan…</p>}

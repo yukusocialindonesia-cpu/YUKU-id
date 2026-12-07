@@ -282,7 +282,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >
-        <Bell aria-hidden="true" className="h-6 w-6" />
+        <Bell aria-hidden="true" className="h-5 w-5" />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-xs tabular-nums">
             {unreadCount > 9 ? '9+' : unreadCount}

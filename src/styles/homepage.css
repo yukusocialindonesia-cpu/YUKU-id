@@ -1724,3 +1724,54 @@
     flex-basis: 68vw !important;
   }
 }
+
+
+/* Beranda section hierarchy: align Talent and Professional Services headers
+   to one clear YUKU editorial system on Android. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child,
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child {
+    align-items: flex-end !important;
+    margin-bottom: 11px !important;
+    gap: 10px !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child > div > span,
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child > div > span {
+    margin-bottom: 4px !important;
+    color: #6418B8 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .13em !important;
+    line-height: 1.2 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured h2,
+  .native-app .yuku-app-home .yuku-home-professional-services h2 {
+    color: #292333 !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-featured > div > div:first-child > button,
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child > button {
+    min-height: 36px !important;
+    padding: 0 11px !important;
+    border-color: #E5DDED !important;
+    border-radius: 999px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-professional-services > div > div:first-child p {
+    max-width: 260px !important;
+    margin-top: 5px !important;
+    color: #706B78 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+}

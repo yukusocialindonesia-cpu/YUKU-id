@@ -114,13 +114,13 @@ const mascotIconNames: Record<string, YukuCategoryIconName> = {
   'teman-mengobrol': 'conversation',
 };
 
-// One canonical SVG size is shared by Android Beranda and Jelajah.
-export const ACTIVITY_CATEGORY_PICTOGRAM_CLASS = 'h-5 w-5';
-
-export const renderActivityCategoryMascot = (categoryKey: string): ReactNode => (
+export const renderActivityCategoryMascot = (
+  categoryKey: string,
+  className: string,
+): ReactNode => (
   <YukuCategoryIcon
     name={mascotIconNames[categoryKey] ?? 'conversation'}
-    className={ACTIVITY_CATEGORY_PICTOGRAM_CLASS}
+    className={className}
   />
 );
 

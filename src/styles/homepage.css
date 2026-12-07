@@ -580,7 +580,7 @@
     transform: scale(.97) !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button.border-\\[\\#D9C2F0\\] {
+  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button[class~="border-[#D9C2F0]"] {
     border-color: #D9C2F0 !important;
     background: #F8F4FC !important;
     box-shadow: 0 2px 7px rgba(104, 25, 200, .10) !important;

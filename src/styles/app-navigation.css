@@ -424,12 +424,19 @@ html, body, #root {
     align-self: stretch !important;
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
-    padding: var(--yuku-native-safe-top) 16px 1px !important;
+    padding: var(--yuku-native-safe-top) 16px 2px !important;
     background: #6819C8 !important;
     border: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand img {
+    width: auto !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand button {

@@ -321,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className={`yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4 ${Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled ? 'yuku-home-brand-scrolled' : ''}`} style={homeBackgroundStyle}>
+      <div className={`yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4 ${Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled ? 'yuku-home-brand-scrolled' : ''}`}>
         <BrandLogo
           size="md"
           showTagline={false}

@@ -100,14 +100,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               <div
                 key={i}
                 className={isAndroidNative
-                  ? "flex min-h-[80px] animate-pulse flex-col items-center justify-center gap-1.5 px-1 py-1.5"
+                  ? "flex min-h-[68px] animate-pulse flex-col items-center justify-center gap-1.5 px-1 py-1.5"
                   : "h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]"}
               >
                 {isAndroidNative && (
                   <>
-                    <span className="h-[40px] w-[40px] rounded-[22px] bg-white/20" />
-                    <span className="h-2 w-3/4 rounded-full bg-white/25" />
-                    <span className="h-2 w-1/2 rounded-full bg-white/25" />
+                    <span className="h-[32px] w-[32px] rounded-full bg-[#F3EAFB]" />
+                    <span className="h-2 w-3/4 rounded-full bg-[#EAE5EF]" />
+                    <span className="h-2 w-1/2 rounded-full bg-[#EAE5EF]" />
                   </>
                 )}
               </div>

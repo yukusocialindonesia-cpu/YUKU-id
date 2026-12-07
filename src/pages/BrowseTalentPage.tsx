@@ -582,7 +582,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex h-[64px] min-h-[64px] w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                className={`box-border flex h-[58px] min-h-[58px] w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center">
                   <img src={iconUrl} alt="YUKU" className="h-9 w-9 object-contain" loading="eager" />
@@ -598,7 +598,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex h-[64px] min-h-[64px] w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                    className={`box-border flex h-[58px] min-h-[58px] w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl p-0 text-white transition-colors ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)

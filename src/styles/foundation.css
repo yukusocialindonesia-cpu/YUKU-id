@@ -357,9 +357,6 @@ main { min-width: 0; }
    distinct for accessibility (success, warning, danger and payment).
    ========================================================= */
 
-
-
-
 html, body {
   background-color: var(--yuku-canvas);
   color: var(--yuku-text);

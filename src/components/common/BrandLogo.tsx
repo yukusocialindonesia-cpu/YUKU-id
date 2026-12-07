@@ -6,6 +6,7 @@ interface BrandLogoProps {
   showTagline?: boolean;
   variant?: 'full' | 'icon';
   inverted?: boolean;
+  instant?: boolean;
   className?: string;
   onClick?: () => void;
 }
@@ -20,6 +21,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   showTagline = true,
   variant = 'full',
   inverted = false,
+  instant = false,
   className = '',
   onClick,
 }) => {
@@ -72,7 +74,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <img
             src={logoUrl}
             alt="YUKU — Real Friends. Real Moments."
-            className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
             loading="eager"
             onError={hideBrokenImage}
           />

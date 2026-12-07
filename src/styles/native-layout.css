@@ -108,8 +108,12 @@
    one canonical rule set instead of competing declarations. */
 @media (min-width: 768px) {
   .native-app .yuku-native-home-brand {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
     display: flex !important;
     align-items: center !important;
+    box-sizing: border-box !important;
     min-height: 48px !important;
     padding: 0 16px !important;
     background: transparent !important;

@@ -145,8 +145,8 @@
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
     background: rgba(255, 255, 255, .98) !important;
     background-color: #FFFFFF !important;
-    border-bottom: 1px solid #E9DDF3 !important;
-    box-shadow: 0 5px 16px rgba(75, 35, 110, .045) !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
   }
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
@@ -277,10 +277,3 @@
   }
 }
 
-/* Jelajah: hilangkan garis pemisah di bawah filter pada tampilan mobile. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-    border-bottom: 0 !important;
-    box-shadow: none !important;
-  }
-}

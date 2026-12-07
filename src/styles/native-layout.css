@@ -909,31 +909,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    Keep the web-only menu control; mirror the native brand row, hero surface,
    purple service icons and selected dock treatment without changing behavior. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 30 !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    min-height: 50px !important;
-    padding: 2px 16px !important;
-    background: #F7F7F8 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-web-home-brand img {
-    width: auto !important;
-    height: 46px !important;
-    max-height: 46px !important;
-    object-fit: contain !important;
-  }
-
   /* Android's mobile hero is a single framed banner with a quiet shadow. */
   html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
     position: relative !important;

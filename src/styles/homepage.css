@@ -1811,3 +1811,11 @@
     background: transparent !important;
   }
 }
+
+
+/* Android Beranda: shorten the mobile hero without changing mobile web. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
+    aspect-ratio: 1.65 !important;
+  }
+}

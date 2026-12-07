@@ -276,3 +276,11 @@
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
 }
+
+/* Jelajah: hilangkan garis pemisah di bawah filter pada tampilan mobile. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+  }
+}

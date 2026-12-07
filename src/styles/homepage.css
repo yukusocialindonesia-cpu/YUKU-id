@@ -864,7 +864,7 @@
     position: relative !important;
     isolation: isolate !important;
     background-color: #FFFFFF !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 900' preserveAspectRatio='none'%3E%3Cpath fill='%2354258D' d='M0 0H1000V690C900 735 820 750 710 724C575 692 500 670 365 700C225 732 115 765 0 740Z'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2354258D' d='M0 0H1000V900C900 935 820 945 710 925C575 900 500 890 365 915C225 940 115 955 0 930Z'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
     background-position: top center !important;
     background-size: 100% 100% !important;

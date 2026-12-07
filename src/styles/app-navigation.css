@@ -586,3 +586,24 @@ html, body, #root {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   }
 }
+/* Android Beranda: remove the faint separator/artifact under the sticky brand bar. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-native-home-brand {
+    border: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    outline: 0 !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand::before,
+  .native-android .yuku-app-home .yuku-native-home-brand::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+}

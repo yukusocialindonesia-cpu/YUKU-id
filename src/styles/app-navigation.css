@@ -403,7 +403,7 @@ html, body, #root {
     padding: 0 !important;
     background: var(--yuku-home-background, #6819C8) !important;
     background-size: cover !important;
-    background-position: center !important;
+    background-position: var(--yuku-home-background-position, center) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage::after {
@@ -436,7 +436,7 @@ html, body, #root {
       #6819C8 100%
     ), var(--yuku-home-background, #6819C8) !important;
     background-size: 100% 100%, cover !important;
-    background-position: top left, center !important;
+    background-position: top left, var(--yuku-home-background-position, center) !important;
     background-repeat: no-repeat !important;
     border: 0 !important;
     box-shadow: none !important;

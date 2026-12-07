@@ -159,6 +159,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const [refreshing, setRefreshing] = useState(false);
   const [pullOffset, setPullOffset] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
+  const refreshPendingRef = useRef<{ key: number; pending: Set<string> } | null>(null);
+  const completeRefreshTask = useCallback((task: string, key: number) => {
+    const current = refreshPendingRef.current;
+    if (!current || current.key !== key) return;
+    current.pending.delete(task);
+    if (current.pending.size === 0) {
+      refreshPendingRef.current = null;
+      setRefreshing(false);
+    }
+  }, []);
   const [androidSearchQuery, setAndroidSearchQuery] = useState('');
 
   const handleTouchStart = useCallback((event: React.TouchEvent<HTMLDivElement>) => {
@@ -183,10 +193,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     pullDistance.current = 0;
     setPullOffset(0);
     if (!shouldRefresh) return;
+    const nextKey = refreshKey + 1;
+    refreshPendingRef.current = {
+      key: nextKey,
+      pending: new Set(['appearance', 'heroMode', 'heroSlides', 'categories', 'talents']),
+    };
     setRefreshing(true);
-    setRefreshKey((key) => key + 1);
-    window.setTimeout(() => setRefreshing(false), 900);
-  }, [refreshing]);
+    setRefreshKey(nextKey);
+  }, [refreshKey, refreshing]);
 
   useEffect(() => {
     if (mobileHeroActive >= mobileHeroTotal) setMobileHeroActive(0);
@@ -203,27 +217,39 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   useEffect(() => {
     let isMounted = true;
     const loadHomeAppearance = async () => {
-      const { data, error } = await (supabase as any).from('site_branding')
-        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
-        .eq('id', true).maybeSingle();
-      if (!isMounted || error || !data) return;
-      const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
-      setHomeAppearance(nextAppearance);
-      writeHomeAppearanceCache(nextAppearance);
+      try {
+        const { data, error } = await (supabase as any).from('site_branding')
+          .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+          .eq('id', true).maybeSingle();
+        if (!isMounted || error || !data) return;
+        const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
+        setHomeAppearance(nextAppearance);
+        writeHomeAppearanceCache(nextAppearance);
+      } catch (error) {
+        console.warn('YUKU: gagal memperbarui tampilan Beranda.', error);
+      } finally {
+        if (isMounted && refreshKey > 0) completeRefreshTask('appearance', refreshKey);
+      }
     };
     void loadHomeAppearance();
     return () => { isMounted = false; };
-  }, [refreshKey]);
+  }, [completeRefreshTask, refreshKey]);
 
   useEffect(() => {
     let isMounted = true;
     const loadHeroMode = async () => {
-      const { data, error } = await (supabase as any).from('site_branding').select('hero_mode').eq('id', true).maybeSingle();
-      if (isMounted && !error && data?.hero_mode) setHeroMode(data.hero_mode === 'slide' ? 'slide' : 'homepage');
+      try {
+        const { data, error } = await (supabase as any).from('site_branding').select('hero_mode').eq('id', true).maybeSingle();
+        if (isMounted && !error && data?.hero_mode) setHeroMode(data.hero_mode === 'slide' ? 'slide' : 'homepage');
+      } catch (error) {
+        console.warn('YUKU: gagal memperbarui mode banner Beranda.', error);
+      } finally {
+        if (isMounted && refreshKey > 0) completeRefreshTask('heroMode', refreshKey);
+      }
     };
     void loadHeroMode();
     return () => { isMounted = false; };
-  }, [refreshKey]);
+  }, [completeRefreshTask, refreshKey]);
 
   useEffect(() => {
     let isMounted = true;
@@ -246,7 +272,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         console.warn('YUKU: gagal memuat banner Beranda; memakai cache.', error);
       } finally {
         requestInFlight = false;
-        if (isMounted) setHeroSlidesLoaded(true);
+        if (isMounted) {
+          setHeroSlidesLoaded(true);
+          if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
+        }
       }
     };
 
@@ -256,7 +285,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, [refreshKey]);
+  }, [completeRefreshTask, refreshKey]);
 
   useEffect(() => {
     setIsLoadingPromotions(true);
@@ -456,7 +485,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </motion.div>
 
       <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
-        <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} />
+        <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} />
       </motion.div>
 
       <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
@@ -464,6 +493,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
           refreshKey={refreshKey}
+          onRefreshComplete={completeRefreshTask}
         />
       </motion.div>
 

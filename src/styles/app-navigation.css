@@ -433,8 +433,18 @@ html, body, #root {
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
+    outline: 0 !important;
+    filter: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand::before,
+  .native-android .yuku-app-home .yuku-native-home-brand::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand img {
@@ -533,10 +543,6 @@ html, body, #root {
     line-height: 1.25 !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    height: clamp(62px, 12vw, 84px) !important;
-  }
-
   .native-android .yuku-app-home .yuku-home-mode {
     padding-top: 12px !important;
     padding-bottom: 8px !important;
@@ -559,9 +565,6 @@ html, body, #root {
     min-width: 28px !important;
     min-height: 28px !important;
     flex-basis: 28px !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     color: #FFFFFF !important;
     opacity: 1 !important;
   }
@@ -592,25 +595,5 @@ html, body, #root {
 
   .native-android .yuku-app-bottom-nav {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
-  }
-}
-/* Android Beranda: remove the faint separator/artifact under the sticky brand bar. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-native-home-brand {
-    border: 0 !important;
-    border-bottom: 0 !important;
-    box-shadow: none !important;
-    outline: 0 !important;
-    filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  .native-android .yuku-app-home .yuku-native-home-brand::before,
-  .native-android .yuku-app-home .yuku-native-home-brand::after {
-    content: none !important;
-    display: none !important;
-    box-shadow: none !important;
-    border: 0 !important;
   }
 }

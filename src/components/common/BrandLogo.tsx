@@ -7,6 +7,7 @@ interface BrandLogoProps {
   variant?: 'full' | 'icon';
   inverted?: boolean;
   instant?: boolean;
+  srcOverride?: string;
   className?: string;
   onClick?: () => void;
 }
@@ -22,6 +23,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'full',
   inverted = false,
   instant = false,
+  srcOverride,
   className = '',
   onClick,
 }) => {
@@ -72,7 +74,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       >
         <div className="bg-white/95 rounded-2xl px-3.5 py-2 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.38)] ring-1 ring-white/70 inline-flex items-center border border-white/80 backdrop-blur-xl">
           <img
-            src={logoUrl}
+            src={srcOverride || logoUrl}
             alt="YUKU — Real Friends. Real Moments."
             className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
             loading="eager"

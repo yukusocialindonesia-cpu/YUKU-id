@@ -418,42 +418,15 @@
   }
 
   /* Intro: one compact message before the campaign banner. */
-  .native-app .yuku-app-home .yuku-home-welcome {
-    display: block !important;
-    margin: 0 !important;
-    padding: 10px 16px 12px !important;
-    background: #FFFFFF !important;
-  }
 
-  .native-app .yuku-app-home .yuku-home-welcome > p {
-    margin: 0 0 5px !important;
-    color: #6819C8 !important;
-    font-size: 9px !important;
-    font-weight: 900 !important;
-    line-height: 1.2 !important;
-    letter-spacing: .17em !important;
-  }
 
-  .native-app .yuku-app-home .yuku-home-welcome h1 {
-    margin: 0 !important;
-    color: #292333 !important;
-    font-size: clamp(24px, 6.5vw, 29px) !important;
-    font-weight: 900 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -.05em !important;
-  }
 
-  .native-app .yuku-app-home .yuku-home-welcome h1 span {
-    color: #6819C8 !important;
-  }
 
-  .native-app .yuku-app-home .yuku-home-welcome > div {
-    margin-top: 6px !important;
-    color: #6B6872 !important;
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-    font-weight: 500 !important;
-  }
+
+
+
+
+
 
   /* Banner geometry is owned here, not duplicated in JSX inline styles. */
   .native-app .yuku-app-home .yuku-home-mobile-hero {

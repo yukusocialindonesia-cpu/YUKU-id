@@ -854,25 +854,32 @@
   }
 }
 
-/* Android Beranda: one continuous purple canvas with a broad, soft white sweep. */
+/* Android native Beranda: a single SVG-shaped background surface.
+   Purple and white are one continuous canvas; the wave is the edge of the
+   purple artwork itself, not a white overlay or a second decorative panel. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home),
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main {
-    background: #FFFFFF !important;
+  .native-app .yuku-app-home { background: #FFFFFF !important; }
+
+  .native-app .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    isolation: isolate !important;
+    background-color: #FFFFFF !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2354258D' d='M0 0H1000V900C900 935 820 945 710 925C575 900 500 890 365 915C225 940 115 955 0 930Z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: top center !important;
+    background-size: 100% 100% !important;
+    padding-bottom: 18px !important;
   }
 
   .native-app .yuku-app-home .yuku-native-home-brand,
   .native-app .yuku-app-home .yuku-home-welcome,
-  .native-app .yuku-app-home > section:has(.yuku-home-mobile-hero),
-  .native-app .yuku-app-home .yuku-home-mode {
-    background: #54258D !important;
-  }
+  .native-app .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero),
+  .native-app .yuku-app-home .yuku-home-mode { background: transparent !important; }
 
   .native-app .yuku-app-home .yuku-native-home-brand {
     min-height: 56px !important;
     padding-top: 7px !important;
   }
-
   .native-app .yuku-app-home .yuku-native-home-brand > :first-child {
     display: inline-flex !important;
     align-items: center !important;
@@ -880,24 +887,21 @@
     border-radius: 11px !important;
     background: #FFFFFF !important;
   }
-
   .native-app .yuku-app-home .yuku-native-home-brand button {
     border-color: rgba(255,255,255,.32) !important;
     background: rgba(255,255,255,.13) !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
   }
-
-  .native-app .yuku-app-home .yuku-home-welcome {
-    padding: 13px 16px 14px !important;
-  }
-
+  .native-app .yuku-app-home .yuku-home-welcome { padding: 13px 16px 14px !important; }
   .native-app .yuku-app-home .yuku-home-welcome > p { color: #E8D9F8 !important; }
   .native-app .yuku-app-home .yuku-home-welcome h1,
   .native-app .yuku-app-home .yuku-home-welcome h1 span,
   .native-app .yuku-app-home .yuku-home-welcome > div { color: #FFFFFF !important; }
 
-  .native-app .yuku-app-home > section:has(.yuku-home-mobile-hero) { padding-bottom: 5px !important; }
+  .native-app .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero) {
+    padding-bottom: 5px !important;
+  }
   .native-app .yuku-app-home .yuku-home-mobile-hero > div {
     border-color: rgba(255,255,255,.28) !important;
     box-shadow: 0 9px 22px rgba(24,8,42,.20) !important;
@@ -905,7 +909,7 @@
 
   .native-app .yuku-app-home .yuku-home-mode {
     padding-top: 9px !important;
-    padding-bottom: 26px !important;
+    padding-bottom: 8px !important;
   }
   .native-app .yuku-app-home .yuku-home-mode-editorial h2 { color: #FFFFFF !important; }
   .native-app .yuku-app-home .yuku-home-mode-editorial .yuku-home-mode-kicker { color: #E8D9F8 !important; }
@@ -915,29 +919,17 @@
     box-shadow: 0 6px 18px rgba(24,8,42,.16) !important;
   }
 
-  /* The curve belongs to the outer section exactly once, not both nested wrappers. */
   .native-app .yuku-app-home > .yuku-home-section.yuku-home-categories {
     position: relative !important;
     z-index: 1 !important;
-    margin-top: -1px !important;
-    padding-top: 24px !important;
+    margin-top: 0 !important;
+    padding-top: 18px !important;
     background: #FFFFFF !important;
-    isolation: isolate;
   }
   .native-app .yuku-app-home > .yuku-home-section.yuku-home-categories::before {
-    content: "" !important;
-    position: absolute !important;
-    z-index: -1 !important;
-    top: -30px !important;
-    left: -12% !important;
-    width: 124% !important;
-    height: 62px !important;
-    border-radius: 48% 52% 0 0 / 62% 82% 0 0 !important;
-    background: #FFFFFF !important;
-    filter: drop-shadow(0 -5px 9px rgba(84,37,141,.045));
-    pointer-events: none !important;
+    content: none !important;
+    display: none !important;
   }
-
   .native-app .yuku-app-home .yuku-home-activity-categories > div {
     padding: 3px 2px 7px !important;
     border: 0 !important;

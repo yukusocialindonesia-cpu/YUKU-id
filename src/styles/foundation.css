@@ -83,12 +83,6 @@
   }
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
 body {
   background-color: #F7F7F8;
   background-image: none;
@@ -290,22 +284,6 @@ p[class*="text-[11.5px]"] {
 
 
 /* Shared YUKU interaction and surface rules. Page-specific layouts remain intact. */
-:where(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid var(--yuku-primary-royal);
-  outline-offset: 2px;
-}
-
-:where(input, select, textarea) {
-  border-color: var(--yuku-primary-border);
-  border-radius: var(--yuku-radius-control);
-}
-
-.yuku-page-canvas {
-  background: var(--yuku-background);
-  color: var(--yuku-text);
-}
-
-
 /* =========================================================
    YUKU GLOBAL DESIGN CONTRACT — applies to every route
    Keep brand identity and component treatment consistent

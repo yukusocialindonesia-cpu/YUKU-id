@@ -265,9 +265,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
                 <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
               </label>
             </div>
-            <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
-              <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-            </label>
           </div>
         )}
         <label className={labelClass}>Warna tulisan

@@ -367,7 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </section>
       )}
       {(pullOffset > 0 || refreshing) && (
-        <div className={`pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100 ${Capacitor.getPlatform() === 'android' ? 'absolute inset-x-0 bottom-0 z-10' : ''}`} style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
+        <div className={`pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100 ${Capacitor.getPlatform() === 'android' ? 'absolute left-1/2 top-1/2 z-30 w-max max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/70 bg-white/90 px-4 shadow-lg backdrop-blur-sm' : ''}`} style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>

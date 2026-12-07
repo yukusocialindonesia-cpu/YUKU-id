@@ -294,7 +294,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           <button
             type="button"
             className="yuku-android-home-cta"
-            onClick={() => handleSearch(androidSearchQuery.trim(), '')}
+            onClick={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
           >
             Mulai jelajah Teman Aktivitas <span aria-hidden="true">→</span>
           </button>

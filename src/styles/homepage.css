@@ -431,12 +431,12 @@
   .native-app .yuku-app-home .yuku-home-mode-joined {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0 !important;
-    overflow: hidden !important;
-    border: 1px solid #E6D9F2 !important;
-    border-radius: 17px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 4px 13px rgba(55, 18, 94, .07) !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
@@ -446,10 +446,12 @@
     gap: 7px !important;
     padding: 9px 8px !important;
     align-items: center !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    border: 1px solid #E7E1ED !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(42, 24, 61, .10), 0 1px 3px rgba(42, 24, 61, .06) !important;
     transform: none !important;
+    transition: box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--offline,
@@ -459,7 +461,18 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
-    border-left: 1px solid #EAE5EF !important;
+    border-left: 1px solid #E7E1ED !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option:active {
+    background: #F8F4FC !important;
+    border-color: #D6C6E6 !important;
+    box-shadow: 0 2px 6px rgba(42, 24, 61, .09) !important;
+  }
+
+  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option:focus-visible {
+    outline: 2px solid #6819C8 !important;
+    outline-offset: 2px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {

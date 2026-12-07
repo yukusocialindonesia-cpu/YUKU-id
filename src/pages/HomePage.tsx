@@ -257,7 +257,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           size="md"
           showTagline={false}
           inverted
-          className="[&>div]:!rounded-full [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
+          className="[&>div]:!rounded-full [&>div]:!bg-white [&>div]:!backdrop-blur-none [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
           onClick={() => onNavigate('/')}
 />
         <div className="flex shrink-0 items-center gap-2">

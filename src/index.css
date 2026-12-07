@@ -247,41 +247,6 @@
 }
 
 
-/* Ported mobile identity rules from legacy PR #613 onto current main. */
-/* YUKU Talent dashboard — warm ivory mobile surface, data/actions unchanged. */
-@media (max-width: 767px) {
-  .native-app .yuku-talent-dashboard {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
-    color: #292333 !important;
-  }
-  .native-app .yuku-app-shell:has(.yuku-talent-dashboard) > main {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
-  }
-  .native-app .yuku-talent-dashboard [class*="bg-purple-50"],
-  .native-app .yuku-talent-dashboard [class*="bg-purple-50/"],
-  .native-app .yuku-talent-dashboard [class*="bg-[#F6F1FF]"],
-  .native-app .yuku-talent-dashboard [class*="bg-[#EEE5FF]"] {
-    background: #F4F0E9 !important;
-  }
-  .native-app .yuku-talent-dashboard [class*="border-purple-100"],
-  .native-app .yuku-talent-dashboard [class*="border-purple-200"],
-  .native-app .yuku-talent-dashboard [class*="border-slate-200"] {
-    border-color: #EEEAE4 !important;
-  }
-  .native-app .yuku-talent-dashboard h1,
-  .native-app .yuku-talent-dashboard h2,
-  .native-app .yuku-talent-dashboard h3 {
-    color: #292333 !important;
-  }
-  .native-app .yuku-talent-dashboard [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-
 /* Shared YUKU white + signature-purple language — Talent dashboard, mobile only. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-talent-dashboard) > main {

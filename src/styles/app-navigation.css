@@ -467,6 +467,7 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-android-home-hero h1 {
+    white-space: pre-line !important;
     margin: 0 0 8px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     font-size: clamp(27px, 7.2vw, 33px) !important;

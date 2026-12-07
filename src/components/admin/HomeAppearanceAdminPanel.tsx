@@ -81,12 +81,17 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     try {
       let next = { ...settings };
       if (settings.home_bg_mode === 'image' && imageFile) {
-        if (!ALLOWED.includes(imageFile.type)) throw new Error('Pilih gambar PNG, JPG, atau WebP.');
-        if (imageFile.size > MAX_BYTES) throw new Error('Ukuran foto maksimal 5 MB.');
         const ext = (imageFile.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        const validExtension = ['png', 'jpg', 'jpeg', 'webp'].includes(ext);
+        const validMime = !imageFile.type || ALLOWED.includes(imageFile.type) || imageFile.type === 'application/octet-stream';
+        if (!validExtension || !validMime) throw new Error('Pilih gambar PNG, JPG, atau WebP.');
+        if (imageFile.size > MAX_BYTES) throw new Error('Ukuran foto maksimal 5 MB.');
+        const contentType = ALLOWED.includes(imageFile.type)
+          ? imageFile.type
+          : ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
         uploadedPath = `homeBackground/${Date.now()}-${crypto.randomUUID()}.${ext}`;
         const { error: uploadError } = await supabase.storage.from('branding').upload(uploadedPath, imageFile, {
-          upsert: false, contentType: imageFile.type,
+          upsert: false, contentType,
         });
         if (uploadError) throw uploadError;
         next = { ...next, home_bg_mode: 'image', home_bg_image_path: uploadedPath };

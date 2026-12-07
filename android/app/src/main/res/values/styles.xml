@@ -27,13 +27,13 @@
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">#6819C8</item>
         <item name="android:windowBackground">#6819C8</item>
-        <!-- Android 12+ platform splash attributes: explicitly set the system-owned launch screen. -->
+        <!-- Keep the native launch surface, but do not animate the launcher logo in the center. -->
         <item name="android:windowSplashScreenBackground">#6819C8</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/transparent_splash_icon</item>
         <item name="android:windowSplashScreenIconBackgroundColor">#6819C8</item>
-        <!-- AndroidX compatibility attributes for pre-12 devices and SplashScreen compat. -->
+        <!-- AndroidX compatibility attributes for older Android versions. -->
         <item name="windowSplashScreenBackground">#6819C8</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/transparent_splash_icon</item>
         <item name="windowSplashScreenIconBackgroundColor">#6819C8</item>
         <item name="android:statusBarColor">#6819C8</item>
         <item name="android:windowLightStatusBar">false</item>

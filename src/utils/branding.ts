@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// No legacy bundled fallback: show only the active logo/icon configured in site_branding.
-export const DEFAULT_LOGO = '';
-export const DEFAULT_ICON = '';
+// Bundled brand assets render immediately; Admin branding may override them when available.
+export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
+export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 
 export interface Branding {
   logoUrl: string;
@@ -15,10 +15,9 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Never render a previously cached admin logo at startup.
-// The current logo is fetched from site_branding before BrandLogo displays it.
-let current: Branding = { logoUrl: '', iconUrl: '', androidHeaderLogoUrl: '' };
-let loaded = false;
+// Render the bundled logo immediately, then refresh optional Admin branding in the background.
+let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON, androidHeaderLogoUrl: DEFAULT_LOGO };
+let loaded = true;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
@@ -38,8 +37,8 @@ export async function refreshBranding(): Promise<void> {
       .maybeSingle();
 
     if (error || !data) {
-      // No bundled fallback: keep the header logo empty until Admin branding is available.
-      current = { ...current, androidHeaderLogoUrl: '' };
+      // Keep the bundled YUKU logo visible if Admin branding is unavailable.
+      current = { ...current, logoUrl: current.logoUrl || DEFAULT_LOGO, iconUrl: current.iconUrl || DEFAULT_ICON, androidHeaderLogoUrl: current.androidHeaderLogoUrl || DEFAULT_LOGO };
       loaded = true;
       notifyBranding();
       return;
@@ -48,13 +47,13 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, ''),
+      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, DEFAULT_LOGO),
     };
     loaded = true;
     notifyBranding();
   } catch {
-    // No bundled fallback: keep the header logo empty if branding cannot be fetched.
-    current = { ...current, androidHeaderLogoUrl: '' };
+    // Keep the bundled YUKU logo visible if Admin branding cannot be fetched.
+    current = { ...current, logoUrl: current.logoUrl || DEFAULT_LOGO, iconUrl: current.iconUrl || DEFAULT_ICON, androidHeaderLogoUrl: current.androidHeaderLogoUrl || DEFAULT_LOGO };
     loaded = true;
     notifyBranding();
   } finally {
@@ -74,7 +73,7 @@ export function useBranding(): BrandingState {
     };
     listeners.add(listener);
     setState({ ...current, isLoaded: loaded });
-    if (!loaded && !inflight) inflight = refreshBranding();
+    if (!inflight) inflight = refreshBranding();
     return () => {
       listeners.delete(listener);
     };

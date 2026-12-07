@@ -358,22 +358,7 @@
     letter-spacing: -.04em !important;
   }
 
-  /* Brand is part of the scrolling feed, never a fixed app header. */
-  .native-app .yuku-app-home .yuku-native-home-brand {
-    display: flex !important;
-    min-height: 48px !important;
-    padding: 0 16px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    background: #FFFFFF !important;
-  }
-
-  .native-app .yuku-app-home .yuku-native-home-brand img {
-    width: auto !important;
-    height: 42px !important;
-    max-height: 42px !important;
-    object-fit: contain !important;
-  }
+  /* Native Android header sizing is owned by app-navigation.css. */
 
   /* Intro: one compact message before the campaign banner. */
 

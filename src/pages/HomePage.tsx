@@ -310,6 +310,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
               </div>
             )}
             {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-[#24103F]/55" />}
+            {mobileHeroTotal > 1 && (
+              <div className="absolute inset-x-0 bottom-[58px] z-20 flex items-center justify-center gap-1.5" role="group" aria-label="Pilih banner Beranda">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setMobileHeroActive(index)}
+                    aria-label={`Tampilkan banner ${index + 1}`}
+                    aria-current={index === mobileHeroActive ? "true" : undefined}
+                    className={`h-1.5 rounded-full transition-all duration-200 ${index === mobileHeroActive ? "w-5 bg-white shadow-sm" : "w-1.5 bg-white/65"}`}
+                  />
+                ))}
+              </div>
+            )}
             <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
               <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white px-6 text-[12px] font-extrabold text-[#53169D] shadow-[0_5px_16px_rgba(28,10,48,0.22)] transition hover:bg-[#F7F0FF] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
                 Mulai Jelajah <Search className="h-3.5 w-3.5" />

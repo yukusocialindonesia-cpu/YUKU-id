@@ -100,12 +100,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               <div
                 key={i}
                 className={isAndroidNative
-                  ? "flex min-h-[96px] animate-pulse flex-col items-center justify-center gap-2 px-1 py-2"
+                  ? "flex min-h-[88px] animate-pulse flex-col items-center justify-center gap-2 px-1 py-2"
                   : "h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]"}
               >
                 {isAndroidNative && (
                   <>
-                    <span className="h-[48px] w-[48px] rounded-[22px] bg-white/20" />
+                    <span className="h-[40px] w-[40px] rounded-[22px] bg-white/20" />
                     <span className="h-2 w-3/4 rounded-full bg-white/25" />
                     <span className="h-2 w-1/2 rounded-full bg-white/25" />
                   </>
@@ -142,10 +142,10 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[96px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
+                className={`group flex min-h-[88px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
                 <motion.span
-                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[48px] w-[48px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
+                  className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
                   aria-hidden="true"
                   style={{ '--yuku-activity-delay': `${index * 0.42}s` } as React.CSSProperties}
                   whileInView={reduceMotion ? undefined : (

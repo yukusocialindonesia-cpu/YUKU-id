@@ -1,3 +1,24 @@
+
+/* Jelajah heading: remove any inherited divider/paint artifact without
+   changing the heading's flow, margins, or sticky-filter geometry. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-heading,
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-heading h1 {
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    background-image: none !important;
+  }
+
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-heading::before,
+  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-heading::after {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
 /* Jelajah visual source of truth: keep page canvas, sticky filter, and controls here.
    native-layout.css owns native scrolling/positioning; app-navigation.css owns shared navigation.
    Mobile-only treatment; preserve web and desktop behavior. */

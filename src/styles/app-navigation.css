@@ -326,8 +326,8 @@ html, body, #root {
 }
 .native-app .yuku-app-home .yuku-native-home-brand img {
   width: auto !important;
-  height: 46px !important;
-  max-height: 46px !important;
+  height: 40px !important;
+  max-height: 40px !important;
   object-fit: contain !important;
 }
 
@@ -423,8 +423,8 @@ html, body, #root {
     z-index: 40 !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
-    min-height: calc(var(--yuku-native-safe-top) + 58px) !important;
-    padding: calc(var(--yuku-native-safe-top) + 4px) 20px 8px !important;
+    min-height: calc(var(--yuku-native-safe-top) + 46px) !important;
+    padding: calc(var(--yuku-native-safe-top) + 1px) 20px 3px !important;
     background: #6819C8 !important;
     border: 0 !important;
     box-shadow: none !important;

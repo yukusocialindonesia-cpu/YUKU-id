@@ -861,99 +861,99 @@
    Purple and white are one continuous canvas; the wave is the edge of the
    purple artwork itself, not a white overlay or a second decorative panel. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-home { background: #FFFFFF !important; }
+  .native-android .yuku-app-home { background: #FFFFFF !important; }
 
-  .native-app .yuku-app-home .yuku-home-purple-stage {
+  .native-android .yuku-app-home .yuku-home-purple-stage {
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
     background-color: #FFFFFF !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2354258D' d='M0 0H1000V900C900 935 820 945 710 925C575 900 500 890 365 915C225 940 115 955 0 930Z'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2354258D' d='M0 0H1000V820C900 865 820 875 710 850C575 820 500 810 365 835C225 860 115 885 0 860Z'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
     background-position: top center !important;
     background-size: 100% 100% !important;
     padding-bottom: 18px !important;
   }
 
-  .native-app .yuku-app-home .yuku-native-home-brand,
-  .native-app .yuku-app-home .yuku-home-welcome,
-  .native-app .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero),
-  .native-app .yuku-app-home .yuku-home-mode { background: transparent !important; }
+  .native-android .yuku-app-home .yuku-native-home-brand,
+  .native-android .yuku-app-home .yuku-home-welcome,
+  .native-android .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero),
+  .native-android .yuku-app-home .yuku-home-mode { background: transparent !important; }
 
-  .native-app .yuku-app-home .yuku-native-home-brand {
+  .native-android .yuku-app-home .yuku-native-home-brand {
     min-height: 56px !important;
     padding-top: 7px !important;
   }
-  .native-app .yuku-app-home .yuku-native-home-brand > :first-child {
+  .native-android .yuku-app-home .yuku-native-home-brand > :first-child {
     display: inline-flex !important;
     align-items: center !important;
     padding: 3px 9px !important;
     border-radius: 11px !important;
     background: #FFFFFF !important;
   }
-  .native-app .yuku-app-home .yuku-native-home-brand button {
+  .native-android .yuku-app-home .yuku-native-home-brand button {
     border-color: rgba(255,255,255,.32) !important;
     background: rgba(255,255,255,.13) !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
   }
-  .native-app .yuku-app-home .yuku-home-welcome { padding: 13px 16px 14px !important; }
-  .native-app .yuku-app-home .yuku-home-welcome > p { color: #E8D9F8 !important; }
-  .native-app .yuku-app-home .yuku-home-welcome h1,
-  .native-app .yuku-app-home .yuku-home-welcome h1 span,
-  .native-app .yuku-app-home .yuku-home-welcome > div { color: #FFFFFF !important; }
+  .native-android .yuku-app-home .yuku-home-welcome { padding: 13px 16px 14px !important; }
+  .native-android .yuku-app-home .yuku-home-welcome > p { color: #E8D9F8 !important; }
+  .native-android .yuku-app-home .yuku-home-welcome h1,
+  .native-android .yuku-app-home .yuku-home-welcome h1 span,
+  .native-android .yuku-app-home .yuku-home-welcome > div { color: #FFFFFF !important; }
 
-  .native-app .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero) {
+  .native-android .yuku-app-home > .yuku-home-purple-stage > section:has(.yuku-home-mobile-hero) {
     padding-bottom: 5px !important;
   }
-  .native-app .yuku-app-home .yuku-home-mobile-hero > div {
+  .native-android .yuku-app-home .yuku-home-mobile-hero > div {
     border-color: rgba(255,255,255,.28) !important;
     box-shadow: 0 9px 22px rgba(24,8,42,.20) !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-mode {
+  .native-android .yuku-app-home .yuku-home-mode {
     padding-top: 9px !important;
     padding-bottom: 8px !important;
   }
-  .native-app .yuku-app-home .yuku-home-mode-editorial h2 { color: #FFFFFF !important; }
-  .native-app .yuku-app-home .yuku-home-mode-editorial .yuku-home-mode-kicker { color: #E8D9F8 !important; }
-  .native-app .yuku-app-home .yuku-home-mode-joined {
+  .native-android .yuku-app-home .yuku-home-mode-editorial h2 { color: #FFFFFF !important; }
+  .native-android .yuku-app-home .yuku-home-mode-editorial .yuku-home-mode-kicker { color: #E8D9F8 !important; }
+  .native-android .yuku-app-home .yuku-home-mode-joined {
     border-color: rgba(255,255,255,.42) !important;
     background: #FFFFFF !important;
     box-shadow: 0 6px 18px rgba(24,8,42,.16) !important;
   }
 
-  .native-app .yuku-app-home > .yuku-home-section.yuku-home-categories {
+  .native-android .yuku-app-home > .yuku-home-section.yuku-home-categories {
     position: relative !important;
     z-index: 1 !important;
     margin-top: 0 !important;
     padding-top: 18px !important;
     background: #FFFFFF !important;
   }
-  .native-app .yuku-app-home > .yuku-home-section.yuku-home-categories::before {
+  .native-android .yuku-app-home > .yuku-home-section.yuku-home-categories::before {
     content: none !important;
     display: none !important;
   }
-  .native-app .yuku-app-home .yuku-home-activity-categories > div {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div {
     padding: 3px 2px 7px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }
-  .native-app .yuku-app-home .yuku-home-activity-categories h2 { color: #292333 !important; }
-  .native-app .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon:not(.yuku-activity-icon--mascot) {
+  .native-android .yuku-app-home .yuku-home-activity-categories h2 { color: #292333 !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon:not(.yuku-activity-icon--mascot) {
     border-color: #E6D9F2 !important;
     background: #F4ECFC !important;
     color: #6819C8 !important;
   }
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button,
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button,
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     color: #292333 !important;
   }
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     color: #6A2AA8 !important;
   }
-  .native-app .yuku-app-home .yuku-home-featured,
-  .native-app .yuku-app-home .yuku-home-professional-services { background: #FFFFFF !important; }
+  .native-android .yuku-app-home .yuku-home-featured,
+  .native-android .yuku-app-home .yuku-home-professional-services { background: #FFFFFF !important; }
 }

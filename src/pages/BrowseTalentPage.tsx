@@ -576,7 +576,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
-          <div className="w-full overflow-hidden rounded-[20px] border border-[#A66BEA] bg-gradient-to-b from-[#8A3BD2] via-[#7022B8] to-[#51108F] px-1.5 pt-1.5 pb-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_0_#3B086B,0_8px_14px_rgba(35,8,70,0.28)]">
+          <div className="w-full overflow-hidden rounded-[20px] border border-[#C18AF0] bg-gradient-to-b from-[#A85BE8] via-[#9141D8] to-[#7B2BC2] px-1.5 pt-1.5 pb-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_6px_0_#5D1A98,0_9px_15px_rgba(78,25,120,0.24)]">
             <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain px-3 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"

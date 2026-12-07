@@ -252,7 +252,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-home-purple-stage">
       <div className="yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4">
         <BrandLogo
           size="md"
@@ -266,6 +265,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </div>
 
+      <div className="yuku-home-purple-stage">
       {Capacitor.getPlatform() === 'android' && (
         <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas">
           <p className="yuku-android-home-eyebrow">REAL FRIENDS. REAL MOMENTS.</p>

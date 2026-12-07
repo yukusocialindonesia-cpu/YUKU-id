@@ -854,6 +854,9 @@
   }
 }
 
+/* Keep the added structural wrapper layout-neutral on web and iOS. */
+.yuku-home-purple-stage { display: contents; }
+
 /* Android native Beranda: a single SVG-shaped background surface.
    Purple and white are one continuous canvas; the wave is the edge of the
    purple artwork itself, not a white overlay or a second decorative panel. */

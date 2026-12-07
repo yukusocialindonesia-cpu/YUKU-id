@@ -1060,3 +1060,103 @@
     background: #FFFFFF !important;
   }
 }
+
+
+/* Android Beranda refinement: remove dashboard-like card framing.
+   Keep the two-tone canvas and organic hero edge; let content breathe. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-native-home-brand > :first-child {
+    padding: 3px 11px !important;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,.96) !important;
+  }
+  .native-android .yuku-app-home .yuku-native-home-brand button {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    border-color: rgba(255,255,255,.42) !important;
+    background: rgba(255,255,255,.10) !important;
+  }
+
+  /* The promotional artwork is the visual, not a raised card around it. */
+  .native-android .yuku-app-home .yuku-home-mobile-hero,
+  .native-android .yuku-app-home .yuku-home-mobile-hero > div {
+    border: 0 !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+    background: rgba(255,255,255,.07) !important;
+  }
+
+  /* Two service choices sit directly on the white canvas: no enclosing box. */
+  .native-android .yuku-app-home .yuku-home-mode-joined {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
+    min-height: 68px !important;
+    padding: 8px 5px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
+    border-left: 1px solid #EEE8F3 !important;
+  }
+  .native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+    border-radius: 50% !important;
+    background: #F3EAFB !important;
+  }
+
+  /* Activity symbols are small accents, not nine little tiles. */
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
+    gap: 5px 2px !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    min-height: 68px !important;
+    padding: 5px 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon:not(.yuku-activity-icon--mascot) {
+    width: 32px !important;
+    height: 32px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #6819C8 !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon:not(.yuku-activity-icon--mascot) svg {
+    width: 23px !important;
+    height: 23px !important;
+    stroke-width: 1.9 !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-activity-icon--mascot {
+    width: 32px !important;
+    height: 32px !important;
+    background: transparent !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+    min-height: 25px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+  }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
+    background: transparent !important;
+    opacity: .72 !important;
+  }
+
+  /* No footer panel: links sit quietly on the same white canvas. */
+  .native-android .yuku-app-home nav[aria-label="Informasi lainnya"] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

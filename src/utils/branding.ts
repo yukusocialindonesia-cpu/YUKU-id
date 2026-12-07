@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// Bundled brand assets render immediately. The Android header logo is intentionally locked to the bundled asset.
+// The currently approved Admin upload is used immediately on cold start.
+// Supabase branding is still refreshed in the background so future Admin uploads take effect.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
+const CURRENT_ADMIN_ANDROID_HEADER_LOGO_PATH =
+  'androidHeader/1796638081196-dc5abd7b-3e9a-4a09-8db8-47253b807a58.png';
+const CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL = supabase.storage
+  .from('branding')
+  .getPublicUrl(CURRENT_ADMIN_ANDROID_HEADER_LOGO_PATH).data.publicUrl;
 
 export interface Branding {
   logoUrl: string;
@@ -15,8 +21,12 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Render the bundled logo immediately, then refresh optional Admin branding in the background.
-let current: Branding = { logoUrl: DEFAULT_LOGO, iconUrl: DEFAULT_ICON, androidHeaderLogoUrl: DEFAULT_LOGO };
+// Render the latest Admin-uploaded Android header logo immediately, without waiting for Supabase.
+let current: Branding = {
+  logoUrl: DEFAULT_LOGO,
+  iconUrl: DEFAULT_ICON,
+  androidHeaderLogoUrl: CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL,
+};
 let loaded = true;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
@@ -37,8 +47,7 @@ export async function refreshBranding(): Promise<void> {
       .maybeSingle();
 
     if (error || !data) {
-      // Keep the bundled YUKU logo visible if Admin branding is unavailable.
-      current = { ...current, logoUrl: current.logoUrl || DEFAULT_LOGO, iconUrl: current.iconUrl || DEFAULT_ICON, androidHeaderLogoUrl: current.androidHeaderLogoUrl || DEFAULT_LOGO };
+      // Keep the latest known Admin logo visible if branding cannot be fetched.
       loaded = true;
       notifyBranding();
       return;
@@ -47,14 +56,15 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      // Never allow stale Admin/Supabase branding to replace the Android header logo.
-      androidHeaderLogoUrl: DEFAULT_LOGO,
+      androidHeaderLogoUrl: toUrl(
+        data.android_header_logo_path,
+        CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL,
+      ),
     };
     loaded = true;
     notifyBranding();
   } catch {
-    // Keep the bundled YUKU logo visible if Admin branding cannot be fetched.
-    current = { ...current, logoUrl: current.logoUrl || DEFAULT_LOGO, iconUrl: current.iconUrl || DEFAULT_ICON, androidHeaderLogoUrl: current.androidHeaderLogoUrl || DEFAULT_LOGO };
+    // Keep the latest known Admin logo visible if branding cannot be fetched.
     loaded = true;
     notifyBranding();
   } finally {

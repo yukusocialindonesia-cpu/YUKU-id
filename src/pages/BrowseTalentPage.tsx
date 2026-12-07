@@ -512,7 +512,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </p>
           )}
         </div>
-        <div className="mb-1 flex items-center justify-between gap-2 sm:mb-2">
+        <div className="yuku-explore-heading mb-1 flex items-center justify-between gap-2 sm:mb-2">
           <div className="min-w-0">
             <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
             <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>

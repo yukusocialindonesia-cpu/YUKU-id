@@ -419,15 +419,6 @@
 
   /* Intro: one compact message before the campaign banner. */
 
-
-
-
-
-
-
-
-
-
   /* Banner geometry is owned here, not duplicated in JSX inline styles. */
   .native-app .yuku-app-home .yuku-home-mobile-hero {
     margin: 0 0 8px !important;

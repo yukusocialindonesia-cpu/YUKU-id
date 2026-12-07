@@ -103,8 +103,6 @@
   min-height: 100dvh !important;
 }
 
-
-
 /* Native tablet home brand only.
    Phone layout and logo sizing are owned by homepage.css so mobile has
    one canonical rule set instead of competing declarations. */
@@ -204,9 +202,6 @@
 }
 
 /* Native home brand: make the YUKU logo and its embedded tagline readable on phones. */
-
-
-
 
 /* =========================================================
    MOBILE COMFORT PASS — small phones through large phones.
@@ -339,10 +334,6 @@ html {
   }
 }
 
-
-
-
-
 /* YUKU home spacing rhythm — native mobile only.
    Keep the OS status-bar safe area owned by the shared app shell;
    normalize the vertical rhythm between homepage sections without
@@ -445,8 +436,6 @@ html {
   opacity: 1 !important;
 }
 
-
-
 /* Narrow-screen native dock dimensions are handled by the canonical rule below. */
 
 
@@ -462,8 +451,6 @@ html {
     #F7F7F8 100%
   ) !important;
 }
-
-
 
 /* Native Beranda uses the neutral canvas; content layers stay transparent. */
 .native-app body:has(.yuku-app-home) {
@@ -715,11 +702,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   backdrop-filter: none !important;
 }
 
-
-
-
-
-
 /* Android Beranda: lift the full homepage stack so the last category row
    clears the fixed bottom navigation. Preserve logo/banner/card dimensions
    and keep desktop + mobile web untouched. */
@@ -834,9 +816,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     backdrop-filter: none !important;
   }
 }
-
-
-
 
 /* WEB MOBILE BERANDA — align service cards and activity tiles with Android.
    Keep the web brand/menu and all desktop/native layouts unchanged. */

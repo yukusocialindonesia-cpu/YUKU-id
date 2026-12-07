@@ -72,6 +72,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   const { androidHeaderLogoUrl } = useBranding();
+  const [homeAppearance, setHomeAppearance] = useState({
+    home_bg_mode: 'color', home_bg_color: '#6819C8', home_bg_image_path: null as string | null,
+    home_bg_overlay: 48, home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
+    home_title: 'Cari teman untuk setiap momen.',
+    home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
+    home_cta_text: 'Mulai jelajah Teman Aktivitas', home_text_color: '#FFFFFF',
+  });
+  const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
+    ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
+    : homeAppearance.home_bg_color;
+  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-text-color': homeAppearance.home_text_color } as React.CSSProperties;
   // Track viewport changes so only the hero variant for the current device is mounted.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
@@ -147,6 +158,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     }, 6000);
     return () => window.clearInterval(timer);
   }, [isActive, mobileHeroTotal, reduceMotion, isMobileViewport, heroMode]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadHomeAppearance = async () => {
+      const { data, error } = await (supabase as any).from('site_branding')
+        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_text_color')
+        .eq('id', true).maybeSingle();
+      if (!isMounted || error || !data) return;
+      setHomeAppearance((current) => ({ ...current, ...data }));
+    };
+    void loadHomeAppearance();
+    return () => { isMounted = false; };
+  }, [refreshKey]);
 
   useEffect(() => {
     let isMounted = true;
@@ -254,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
     >
-      <div className="yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4">
+      <div className="yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4" style={homeBackgroundStyle}>
         <BrandLogo
           size="md"
           showTagline={false}
@@ -268,12 +292,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       </div>
 
-      <div className="yuku-home-purple-stage">
+      <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       {Capacitor.getPlatform() === 'android' && (
-        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas">
-          <p className="yuku-android-home-eyebrow">REAL FRIENDS. REAL MOMENTS.</p>
-          <h1>Cari teman untuk<br />setiap momen.</h1>
-          <p className="yuku-android-home-description">Aktivitas offline dan online, dengan teman pilihan.</p>
+        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color }}>
+          <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
+          <h1>{homeAppearance.home_title}</h1>
+          <p className="yuku-android-home-description">{homeAppearance.home_description}</p>
           <form
             className="yuku-android-home-search"
             role="search"
@@ -296,7 +320,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             className="yuku-android-home-cta"
             onClick={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
           >
-            Mulai jelajah Teman Aktivitas <span aria-hidden="true">→</span>
+            {homeAppearance.home_cta_text} <span aria-hidden="true">→</span>
           </button>
         </section>
       )}

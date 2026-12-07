@@ -1358,7 +1358,7 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 96px !important;
+    min-height: 88px !important;
     gap: 3px !important;
     padding: 2px 1px 3px !important;
     flex-direction: column !important;
@@ -1378,11 +1378,11 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     display: flex !important;
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    flex: 0 0 48px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
@@ -1398,10 +1398,10 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     display: block !important;
-    width: 48px !important;
-    height: 48px !important;
-    max-width: 48px !important;
-    max-height: 48px !important;
+    width: 40px !important;
+    height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
     object-fit: contain !important;
   }
 
@@ -1601,12 +1601,12 @@
 }
 
 
-/* Android Beranda: all nine activity pictograms stay full-size on the continuous purple panel. */
+/* Android Beranda: all nine activity pictograms use compact sizing on the continuous purple panel. */
 @media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child {
-    width: 48px !important;
-    height: 48px !important;
-    flex: 0 0 48px !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -1614,8 +1614,8 @@
     transform: none !important;
   }
   .native-app .yuku-app-home .yuku-home-categories button.group > span:first-child svg {
-    width: 48px !important;
-    height: 48px !important;
+    width: 40px !important;
+    height: 40px !important;
     filter: none !important;
   }
 }

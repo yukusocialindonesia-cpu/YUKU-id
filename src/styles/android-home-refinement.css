@@ -1,0 +1,37 @@
+/* YUKU Android Beranda — single signature-purple header with a soft U-shaped edge.
+   Scoped to the native Android homepage; web, iOS, navigation and app flows stay untouched. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home {
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    display: block !important;
+    position: relative !important;
+    isolation: isolate !important;
+    padding: 0 0 30px !important;
+    background-color: #FFFFFF !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%236819C8' d='M0 0H1000V865C780 970 220 970 0 865Z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: top center !important;
+    background-size: 100% calc(100% + 42px) !important;
+  }
+
+  /* Keep the hero artwork transparent so it does not create a second color panel. */
+  .native-android .yuku-app-home .yuku-home-mobile-hero,
+  .native-android .yuku-app-home .yuku-home-mobile-hero > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-mobile-hero > div {
+    border-radius: 18px !important;
+  }
+
+  /* The content after the curved purple header remains a clean white canvas. */
+  .native-android .yuku-app-home > .yuku-home-section {
+    background: #FFFFFF !important;
+  }
+}

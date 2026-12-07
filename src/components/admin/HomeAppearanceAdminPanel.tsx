@@ -79,7 +79,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     let uploadedPath: string | null = null;
     try {
       let next = { ...settings };
-      if (imageFile) {
+      if (settings.home_bg_mode === 'image' && imageFile) {
         if (!ALLOWED.includes(imageFile.type)) throw new Error('Pilih gambar PNG, JPG, atau WebP.');
         if (imageFile.size > MAX_BYTES) throw new Error('Ukuran foto maksimal 5 MB.');
         const ext = (imageFile.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';

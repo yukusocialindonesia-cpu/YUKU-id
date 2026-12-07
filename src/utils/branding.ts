@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// Bundled brand assets render immediately; Admin branding may override them when available.
+// Bundled brand assets render immediately. The Android header logo is intentionally locked to the bundled asset.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 
@@ -47,7 +47,8 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, DEFAULT_LOGO),
+      // Never allow stale Admin/Supabase branding to replace the Android header logo.
+      androidHeaderLogoUrl: DEFAULT_LOGO,
     };
     loaded = true;
     notifyBranding();

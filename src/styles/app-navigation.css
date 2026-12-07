@@ -426,17 +426,11 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    /* Show the selected hero background only in the system status-bar strip.
-       Keep the sticky header body solid purple while the page scrolls. */
-    background: linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent var(--yuku-native-safe-top),
-      #6819C8 var(--yuku-native-safe-top),
-      #6819C8 100%
-    ), var(--yuku-home-background, #6819C8) !important;
+    /* Keep the sticky header fully painted while showing the same selected
+       background as the hero instead of forcing a purple strip over the photo. */
+    background: var(--yuku-home-background, #6819C8) !important;
     background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
-    background-position: top left, var(--yuku-home-background-position, 50% 50%) !important;
+    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
     background-repeat: no-repeat !important;
     border: 0 !important;
     box-shadow: none !important;

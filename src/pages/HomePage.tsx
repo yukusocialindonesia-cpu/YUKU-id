@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     let isMounted = true;
     const loadHomeAppearance = async () => {
       const { data, error } = await (supabase as any).from('site_branding')
-        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+        .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
         .eq('id', true).maybeSingle();
       if (!isMounted || error || !data) return;
       setHomeAppearance((current) => ({ ...current, ...data }));

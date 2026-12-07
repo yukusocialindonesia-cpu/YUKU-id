@@ -318,7 +318,7 @@ html, body, #root {
   box-sizing: border-box !important;
   min-height: calc(var(--yuku-native-safe-top) + 50px) !important;
   padding: calc(var(--yuku-native-safe-top) + 2px) 16px 2px !important;
-  background: #FFFFFF !important;
+  background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -396,6 +396,8 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
+    margin-top: calc(-1 * (var(--yuku-native-safe-top) + 40px)) !important;
+    padding-top: calc(var(--yuku-native-safe-top) + 40px) !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -426,10 +428,8 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    /* The uploaded photo belongs to the scrolling hero only.
-       Keep the sticky logo row opaque so no second, offset copy of the photo
-       remains at the top while the user scrolls. */
-    background: var(--yuku-home-header-background, #6819C8) !important;
+    /* The hero background continues behind this sticky row at scroll top. */
+    background: transparent !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -595,5 +595,15 @@ html, body, #root {
 
   .native-android .yuku-app-bottom-nav {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
+  }
+}
+
+
+/* Android Beranda: photo shows behind the sticky brand row at the top;
+   after scrolling, restore an opaque brand-colored surface for legibility. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
+    background: var(--yuku-home-header-background, #6819C8) !important;
+    background-image: none !important;
   }
 }

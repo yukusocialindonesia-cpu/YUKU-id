@@ -161,14 +161,13 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                         cat.iconCategoryId === 'olahraga-hobi' ? { rotate: [0, 180, 360] } :
                         { scale: [1, 1.1, 1], y: [0, -2, 0] }
                   )}
-                  viewport={{ once: false, amount: 0.7 }}
+                  viewport={{ once: true, amount: 0.7 }}
                   transition={{
                     // Android mascots float gently with a small stagger; other icons retain their motion.
                     delay: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? index * 0.16 : index * 0.42,
-                    duration: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? 3.4 : ([1.8, 2.35, 1.65, 2.8, 2.05, 1.9, 2.6, 4.2, 2.25][index] ?? 2.2),
-                    ease: 'easeInOut',
-                    repeat: Infinity,
-                    repeatDelay: isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId) ? 0.45 : ([0.9, 1.35, 0.65, 1.1, 1.55, 0.8, 1.25, 0.7, 1.4][index] ?? 1),
+                    duration: 0.48,
+                    ease: 'easeOut',
+                    repeat: 0,
                   }}
                 >
                   {isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)

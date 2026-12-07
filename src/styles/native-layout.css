@@ -1119,14 +1119,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     border-radius: 12px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    align-self: center !important;
-  }
 
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
     display: block !important;
@@ -1190,9 +1182,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     scroll-margin-bottom: 184px !important;
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav {
-    z-index: 60 !important;
-  }
 }
 
 
@@ -1502,10 +1491,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   /* Match native scroll clearance and floating dock spacing. */
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
 
   html:not(.native-app) .yuku-app-bottom-nav {
     padding: 8px 8px !important;

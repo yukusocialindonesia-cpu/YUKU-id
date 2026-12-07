@@ -343,8 +343,6 @@ html, body, #root {
   }
 }
 
-
-
 /* Android WebView touch-artifact guard.
    Avoid composited scale/filter layers on the homepage category grid and bottom dock:
    some WebView/GPU combinations can leave their pressed paint behind after touchend.

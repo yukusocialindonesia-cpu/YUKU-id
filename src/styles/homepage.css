@@ -902,6 +902,14 @@
     color: #FFFFFF !important;
   }
 
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span svg [fill]:not([fill="none"]) {
+    fill: #FFFFFF !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span svg [stroke]:not([stroke="none"]) {
+    stroke: #FFFFFF !important;
+  }
+
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span:last-child {
     color: #FFFFFF !important;
   }

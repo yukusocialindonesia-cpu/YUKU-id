@@ -82,9 +82,9 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
-      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto rounded-[24px] border border-[#7A2BCF] bg-[#6C1CC9] px-1.5 py-3 shadow-[0_8px_20px_rgba(55,18,94,0.14),inset_0_1px_0_rgba(255,255,255,0.12)]" : "px-3 sm:px-6 lg:px-8"}`}>
+      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5 py-1" : "px-3 sm:px-6 lg:px-8"}`}>
         <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-4 pt-0.5" : ""}`}>
-          <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#24212A]"}`}>
+          <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${"text-[#24212A]"}`}>
             Pilih Aktivitas
           </h2>
         </div>
@@ -152,7 +152,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     ? renderActivityCategoryMascot(cat.iconCategoryId, 'h-full w-full object-contain')
                     : renderActivityCategoryIcon(cat.iconName, getHomepageCategoryTitle(cat), 'h-6 w-6', cat.iconCategoryId)}
                 </span>
-                <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-white' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
+                <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-[#292333]' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
               </motion.button>

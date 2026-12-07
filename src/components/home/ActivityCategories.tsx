@@ -117,7 +117,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         ) : (
           <>
             {errorMsg && (
-              <div className={`mb-3 flex items-center justify-between gap-3 rounded-xl p-3 text-xs ${isAndroidNative ? "bg-white text-[#6C1CC9]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
+              <div className={`mb-3 flex items-center justify-between gap-3 rounded-xl p-3 text-xs ${isAndroidNative ? "border border-[#E6D9F2] bg-[#F4ECFC] text-[#4F129B]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
                 <div className="flex min-w-0 items-center gap-2">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{errorMsg}</span>
@@ -125,7 +125,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <button
                   type="button"
                   onClick={() => void loadCategories()}
-                  className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#661EC8] px-3 py-2 font-bold text-white"
+                  className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#6819C8] px-3 py-2 font-bold text-white"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Coba Lagi</span>
@@ -142,7 +142,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-white/50 bg-white/15 text-white' : 'border border-transparent bg-transparent text-white') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
+                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B]' : 'border border-transparent bg-transparent text-[#292333]') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
                 <span
                   className={`yuku-activity-icon yuku-activity-icon--${cat.iconCategoryId}${(isAndroidNative && hasActivityCategoryMascot(cat.iconCategoryId)) ? ' yuku-activity-icon--mascot h-[40px] w-[40px] ' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}

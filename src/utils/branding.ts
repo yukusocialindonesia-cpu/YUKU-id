@@ -5,11 +5,40 @@ import { supabase } from '../lib/supabase';
 // Supabase branding is still refreshed in the background so future Admin uploads take effect.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
-const CURRENT_ADMIN_ANDROID_HEADER_LOGO_PATH =
-  'androidHeader/1796638081196-dc5abd7b-3e9a-4a09-8db8-47253b807a58.png';
-const CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL = supabase.storage
-  .from('branding')
-  .getPublicUrl(CURRENT_ADMIN_ANDROID_HEADER_LOGO_PATH).data.publicUrl;
+const BRANDING_CACHE_KEY = 'yuku_branding_cache_v2';
+
+function readBrandingCache(): Branding | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem(BRANDING_CACHE_KEY);
+    if (!raw) return null;
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== 'object') return null;
+    const cached = value as Partial<Branding>;
+    if (
+      typeof cached.logoUrl !== 'string' ||
+      typeof cached.iconUrl !== 'string' ||
+      typeof cached.androidHeaderLogoUrl !== 'string'
+    ) return null;
+    return {
+      logoUrl: cached.logoUrl,
+      iconUrl: cached.iconUrl,
+      androidHeaderLogoUrl: cached.androidHeaderLogoUrl,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeBrandingCache(value: Branding) {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(BRANDING_CACHE_KEY, JSON.stringify(value));
+    }
+  } catch {
+    // Branding cache is optional; Supabase remains the source of truth.
+  }
+}
 
 export interface Branding {
   logoUrl: string;
@@ -22,10 +51,10 @@ export interface BrandingState extends Branding {
 }
 
 // Render the latest Admin-uploaded Android header logo immediately, without waiting for Supabase.
-let current: Branding = {
+let current: Branding = readBrandingCache() ?? {
   logoUrl: DEFAULT_LOGO,
   iconUrl: DEFAULT_ICON,
-  androidHeaderLogoUrl: CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL,
+  androidHeaderLogoUrl: DEFAULT_LOGO,
 };
 let loaded = true;
 let inflight: Promise<void> | null = null;
@@ -56,11 +85,11 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      androidHeaderLogoUrl: toUrl(
-        data.android_header_logo_path,
-        CURRENT_ADMIN_ANDROID_HEADER_LOGO_URL,
-      ),
+      // Always use the current Admin database path. Never fall back to a
+      // hard-coded historical upload when the setting is empty.
+      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, DEFAULT_LOGO),
     };
+    writeBrandingCache(current);
     loaded = true;
     notifyBranding();
   } catch {

@@ -44,6 +44,7 @@ import { QrisAdminPanel } from '../components/booking/QrisAdminPanel';
 import { BankTransferAdminPanel } from '../components/booking/BankTransferAdminPanel';
 import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
 import { HeroSlidesAdminPanel } from '../components/admin/HeroSlidesAdminPanel';
+import { HomeAppearanceAdminPanel } from '../components/admin/HomeAppearanceAdminPanel';
 import { AffiliateAdminPanel } from '../components/admin/AffiliateAdminPanel';
 import { AdminManagementPanel } from '../components/admin/AdminManagementPanel';
 import { AccountManagementPanel } from '../components/admin/AccountManagementPanel';
@@ -129,7 +130,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation';
 
 interface AdminBookingItem {
   id: string;
@@ -269,7 +270,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'hero', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories');
+    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories');
     return tabs;
   }, [adminAccess]);
 
@@ -1439,6 +1440,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Banner Beranda</span>
           </button>
           )}
+          {isSuperAdmin && (
+          <button
+            onClick={() => setActiveTab('home_appearance')}
+            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+              activeTab === 'home_appearance' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <ImageIcon className={`w-3.5 h-3.5 ${activeTab === 'home_appearance' ? 'text-white' : 'text-purple-600'}`} />
+            <span>Tampilan Beranda</span>
+          </button>
+          )}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}
@@ -1580,6 +1592,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'bank_transfer' && <BankTransferAdminPanel />}
         {activeTab === 'branding' && <BrandingAdminPanel />}
         {activeTab === 'hero' && <HeroSlidesAdminPanel />}
+        {activeTab === 'home_appearance' && isSuperAdmin && <HomeAppearanceAdminPanel />}
         {activeTab === 'affiliate' && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
         {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel />}

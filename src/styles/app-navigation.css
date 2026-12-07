@@ -401,8 +401,9 @@ html, body, #root {
     isolation: isolate !important;
     overflow: visible !important;
     padding: 0 !important;
-    background: #6819C8 !important;
-    background-image: none !important;
+    background: var(--yuku-home-background, #6819C8) !important;
+    background-size: cover !important;
+    background-position: center !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage::after {
@@ -425,7 +426,18 @@ html, body, #root {
     box-sizing: border-box !important;
     min-height: calc(var(--yuku-native-safe-top) + 40px) !important;
     padding: var(--yuku-native-safe-top) 16px 2px !important;
-    background: #6819C8 !important;
+    /* Show the selected hero background only in the system status-bar strip.
+       Keep the sticky header body solid purple while the page scrolls. */
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent var(--yuku-native-safe-top),
+      #6819C8 var(--yuku-native-safe-top),
+      #6819C8 100%
+    ), var(--yuku-home-background, #6819C8) !important;
+    background-size: 100% 100%, cover !important;
+    background-position: top left, center !important;
+    background-repeat: no-repeat !important;
     border: 0 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
@@ -450,12 +462,13 @@ html, body, #root {
     position: relative !important;
     z-index: 1 !important;
     padding: 14px 18px 62px !important;
-    color: #FFFFFF !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-eyebrow {
     margin: 0 0 7px !important;
-    color: rgba(255,255,255,.82) !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    opacity: .82 !important;
     font-size: 10px !important;
     font-weight: 850 !important;
     line-height: 1.25 !important;
@@ -463,8 +476,9 @@ html, body, #root {
   }
 
   .native-android .yuku-app-home .yuku-android-home-hero h1 {
+    white-space: pre-line !important;
     margin: 0 0 8px !important;
-    color: #FFFFFF !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
     font-size: clamp(27px, 7.2vw, 33px) !important;
     font-weight: 850 !important;
     line-height: 1.08 !important;
@@ -473,7 +487,8 @@ html, body, #root {
 
   .native-android .yuku-app-home .yuku-android-home-description {
     margin: 0 0 12px !important;
-    color: rgba(255,255,255,.9) !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    opacity: .9 !important;
     font-size: 12px !important;
     font-weight: 500 !important;
     line-height: 1.4 !important;
@@ -519,7 +534,7 @@ html, body, #root {
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;
-    color: #FFFFFF !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     line-height: 1.25 !important;

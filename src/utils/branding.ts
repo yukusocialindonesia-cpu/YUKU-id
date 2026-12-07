@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// The currently approved Admin upload is used immediately on cold start.
-// Supabase branding is still refreshed in the background so future Admin uploads take effect.
+// The single primary logo and the small app icon are loaded from Admin branding.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 const BRANDING_CACHE_KEY = 'yuku_branding_cache_v2';
@@ -17,13 +16,11 @@ function readBrandingCache(): Branding | null {
     const cached = value as Partial<Branding>;
     if (
       typeof cached.logoUrl !== 'string' ||
-      typeof cached.iconUrl !== 'string' ||
-      typeof cached.androidHeaderLogoUrl !== 'string'
+      typeof cached.iconUrl !== 'string'
     ) return null;
     return {
       logoUrl: cached.logoUrl,
       iconUrl: cached.iconUrl,
-      androidHeaderLogoUrl: cached.androidHeaderLogoUrl,
     };
   } catch {
     return null;
@@ -43,7 +40,6 @@ function writeBrandingCache(value: Branding) {
 export interface Branding {
   logoUrl: string;
   iconUrl: string;
-  androidHeaderLogoUrl: string;
 }
 
 export interface BrandingState extends Branding {
@@ -54,7 +50,6 @@ export interface BrandingState extends Branding {
 let current: Branding = readBrandingCache() ?? {
   logoUrl: DEFAULT_LOGO,
   iconUrl: DEFAULT_ICON,
-  androidHeaderLogoUrl: DEFAULT_LOGO,
 };
 let loaded = true;
 let inflight: Promise<void> | null = null;
@@ -71,7 +66,7 @@ export async function refreshBranding(): Promise<void> {
   try {
     const { data, error } = await (supabase as any)
       .from('site_branding')
-      .select('logo_path, icon_path, android_header_logo_path')
+      .select('logo_path, icon_path')
       .eq('id', true)
       .maybeSingle();
 
@@ -85,9 +80,6 @@ export async function refreshBranding(): Promise<void> {
     current = {
       logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
       iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
-      // Always use the current Admin database path. Never fall back to a
-      // hard-coded historical upload when the setting is empty.
-      androidHeaderLogoUrl: toUrl(data.android_header_logo_path, DEFAULT_LOGO),
     };
     writeBrandingCache(current);
     loaded = true;

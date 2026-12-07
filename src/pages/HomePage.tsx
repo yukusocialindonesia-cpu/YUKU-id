@@ -109,7 +109,6 @@ function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
-  const { androidHeaderLogoUrl } = useBranding();
   const [homeAppearance, setHomeAppearance] = useState(readHomeAppearanceCache);
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
@@ -317,7 +316,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           size="md"
           showTagline={false}
           inverted
-          srcOverride={androidHeaderLogoUrl}
           className="[&>div]:!-translate-y-[2px] [&>div]:!rounded-full [&>div]:!bg-white [&>div]:!backdrop-blur-none [&>div]:!px-3 [&>div]:!py-0 [&>div]:!shadow-none [&>div]:!ring-0 [&>div]:!border-white [&>div>img]:!h-[36px]"
           onClick={() => onNavigate('/')}
 />

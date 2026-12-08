@@ -624,17 +624,27 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     dialogTitle: 'Bagikan Profil Talent',
                   };
 
-                  // Use the native Android/iOS share sheet inside the installed app.
-                  if (Capacitor.isNativePlatform()) {
+                  // Prefer the installed app's native share sheet. getPlatform() is
+                  // also checked because the bridge can report its platform before
+                  // isNativePlatform() has finished initializing in some WebViews.
+                  const nativePlatform = Capacitor.getPlatform();
+                  const isNativeApp = Capacitor.isNativePlatform()
+                    || nativePlatform === 'android'
+                    || nativePlatform === 'ios';
+
+                  if (isNativeApp) {
                     try {
                       await Share.share(shareOptions);
-                      return;
+                      setShareFeedback('');
                     } catch (error) {
-                      console.warn('Native share gagal, mencoba metode web:', error);
+                      console.error('Native share gagal:', error);
+                      setShareFeedback('');
+                      window.alert('Menu berbagi YUKU tidak dapat dibuka. Tutup lalu buka kembali aplikasi. Jika masih gagal, perbarui APK YUKU.');
                     }
+                    return;
                   }
 
-                  // Browser fallback for the web/PWA version.
+                  // Browser fallback is only for the web/PWA version.
                   if (typeof navigator.share === 'function') {
                     try {
                       await navigator.share(shareOptions);

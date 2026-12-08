@@ -60,11 +60,18 @@ BEGIN
 
   SELECT pg_get_functiondef('public.get_super_admin_dashboard_metrics()'::regprocedure)
   INTO v_dashboard_metrics;
+  IF NOT has_function_privilege('authenticated', 'public.get_super_admin_dashboard_metrics()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.get_super_admin_dashboard_metrics()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Dashboard metrics RPC must be callable only by authenticated users and enforce Super Admin internally.';
+  END IF;
+
 
   IF position('private.is_super_admin' IN v_dashboard_metrics) = 0
      OR position('commission_records' IN v_dashboard_metrics) = 0
      OR position('net_platform_revenue' IN v_dashboard_metrics) = 0
      OR position('released_to_talent' IN v_dashboard_metrics) = 0
+     OR position('public.refunds' IN v_dashboard_metrics) = 0
+     OR position('processed' IN v_dashboard_metrics) = 0
      OR position('settled_payments_missing_commission_count' IN v_dashboard_metrics) = 0 THEN
     RAISE EXCEPTION 'Super Admin dashboard metrics must be restricted and ledger-backed.';
   END IF;

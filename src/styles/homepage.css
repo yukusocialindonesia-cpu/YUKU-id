@@ -870,42 +870,7 @@
 }
 
 
-/* Jelajah horizontal category strip: override legacy white-chip rules on native Android. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child {
-    background: #6819C8 !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button,
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button[aria-pressed="false"],
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button[aria-pressed="true"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    border-color: transparent !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button[aria-pressed="true"] {
-    background: rgba(255,255,255,.16) !important;
-    border-color: rgba(255,255,255,.32) !important;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span {
-    background: transparent !important;
-    border-color: transparent !important;
-    color: #FFFFFF !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span svg {
-    color: #FFFFFF !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > div > button > span:last-child {
-    color: #FFFFFF !important;
-  }
-}
+/* Jelajah uses the same individual white category tiles as Beranda. */
 
 /* =========================================================
    YUKU ANDROID BERANDA — visual lift (December 2026).

@@ -381,7 +381,7 @@ Deno.serve(async (req: Request) => {
         if (talentProfilesResult.error || bookingsResult.error) throw talentProfilesResult.error || bookingsResult.error;
         const talentProfileIds = (talentProfilesResult.data || []).map((row: any) => row.id);
         const bookingIds = (bookingsResult.data || []).map((row: any) => row.id);
-        const [paymentRows, refunds, payoutRows, payoutAllocations, customerProfiles, talentMedia, earningRows, qrisRows] = await Promise.all([
+        const [paymentRows, refunds, payoutRows, payoutAllocations, customerProfiles, talentMedia, earningRows, qrisRows, cancellationCases] = await Promise.all([
           bookingIds.length ? serviceClient.from('payments').select('id,payment_status').in('booking_id', bookingIds) : Promise.resolve({ data: [], error: null }),
           bookingIds.length || customerIds.length ? countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true }).or([
             bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',

@@ -218,7 +218,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
               <BrandLogo size="md" showTagline={false} className="[&>img]:!h-[32px]" onClick={() => undefined} />
               <span className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/15 text-sm text-white">♧</span>
             </div>
-            <div className="yuku-home-purple-stage relative"
+            <div ref={editorRef} onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="yuku-home-purple-stage relative touch-none select-none"
               style={{
                 '--yuku-home-background': previewBackground,
                 '--yuku-home-text-color': settings.home_text_color,
@@ -263,7 +263,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser area background untuk mengatur posisi foto · Zoom {settings.home_bg_zoom}%</span>
         <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-purple-200 px-2 py-1 font-bold text-purple-800">Reset posisi</button>
       </div>
-      {settings.home_bg_mode === 'image' && <div ref={editorRef} onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mt-2 hidden h-1 w-full touch-none" aria-hidden="true" />}
     </section>
   );
 

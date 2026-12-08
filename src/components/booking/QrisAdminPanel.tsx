@@ -109,8 +109,8 @@ export const QrisAdminPanel: React.FC = () => {
       <p className="text-xs text-slate-500">Booking ini sudah dibatalkan atau kedaluwarsa sehingga tidak bisa diverifikasi. Jika Customer sudah terlanjur membayar, tangani lewat proses refund.</p>
       {staleRows.map(row => <QrisReviewCard key={row.id} row={row} busy={busy} onReview={openDialog} inactiveStatus={bookingStatus[row.booking_id] || 'tidak diketahui'} />)}
     </section>}
-    {dialog && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={closeDialog}>
-      <div className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl" onClick={e => e.stopPropagation()}>
+    {dialog && <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/50 px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:p-4" onClick={closeDialog}>
+      <div className="my-auto max-h-[calc(100dvh-8rem-env(safe-area-inset-bottom))] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl bg-white p-4 shadow-xl sm:max-h-[calc(100dvh-2rem)] sm:p-5" onClick={e => e.stopPropagation()}>
         <h4 className="text-base font-extrabold text-slate-900">{dialog.approve ? 'Verifikasi & Setujui Pembayaran' : 'Tolak Bukti Pembayaran'}</h4>
         <p className="text-xs text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong>{dialog.approve ? ' — pastikan dana benar-benar sudah masuk di akun merchant/bank.' : ''}</p>
         <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (opsional)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>

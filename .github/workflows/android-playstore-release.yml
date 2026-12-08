@@ -56,6 +56,26 @@ jobs:
         run: |
           npm run lint
           npm run build
+      - name: Prepare branded Android splash artwork
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check Pillow
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          python - <<'PY'
+          from PIL import Image
+          source = Image.open("public/yuku-logo-horizontal.png").convert("RGBA")
+          alpha = source.getchannel("A")
+          bounds = alpha.getbbox()
+          if not bounds:
+              raise SystemExit("YUKU logo asset is empty or fully transparent")
+          source = source.crop(bounds)
+          source.thumbnail((256, 108), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (288, 288), (255, 255, 255, 0))
+          canvas.alpha_composite(source, ((288 - source.width) // 2, (288 - source.height) // 2))
+          canvas.save("android/app/src/main/res/drawable-nodpi/yuku_splash_icon.png", optimize=True)
+          PY
+          test -s android/app/src/main/res/drawable-nodpi/yuku_splash_icon.png
+
       - name: Sync Capacitor Android
         run: npx cap sync android
       - name: Prepare Android signing key

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -25,18 +23,16 @@
     </style>
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">#6819C8</item>
-        <item name="android:windowBackground">#6819C8</item>
-        <!-- Keep the native launch surface, but do not animate the launcher logo in the center. -->
-        <item name="android:windowSplashScreenBackground">#6819C8</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/transparent_splash_icon</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#6819C8</item>
-        <!-- AndroidX compatibility attributes for older Android versions. -->
-        <item name="windowSplashScreenBackground">#6819C8</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/transparent_splash_icon</item>
-        <item name="windowSplashScreenIconBackgroundColor">#6819C8</item>
-        <item name="android:statusBarColor">#6819C8</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:background">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/yuku_splash_background</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/yuku_splash_icon</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#FFFFFF</item>
+        <item name="windowSplashScreenBackground">#FFFFFF</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/yuku_splash_icon</item>
+        <item name="windowSplashScreenIconBackgroundColor">#FFFFFF</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:enforceStatusBarContrast">false</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>

@@ -374,20 +374,20 @@ begin
   update public.qris_payment_settings set updated_by = null where updated_by = any(v_current_ids);
   update public.site_branding set updated_by = null where updated_by = any(v_current_ids);
 
-  drop table if exists pg_temp._yuku_bulk_purge_rows;
-  create temporary table _yuku_bulk_purge_rows (
+  drop table if exists pg_temp._yuku_single_account_purge_rows;
+  create temporary table _yuku_single_account_purge_rows (
     table_oid oid not null,
     row_ctid tid not null,
     depth integer not null,
     primary key (table_oid, row_ctid)
   ) on commit drop;
 
-  insert into pg_temp._yuku_bulk_purge_rows(table_oid, row_ctid, depth)
+  insert into pg_temp._yuku_single_account_purge_rows(table_oid, row_ctid, depth)
   select 'public.users'::regclass::oid, u.ctid, 0
   from public.users u
   where u.id = any(v_current_ids);
 
-  insert into pg_temp._yuku_bulk_purge_rows(table_oid, row_ctid, depth)
+  insert into pg_temp._yuku_single_account_purge_rows(table_oid, row_ctid, depth)
   select 'auth.users'::regclass::oid, a.ctid, 0
   from auth.users a
   where a.id = any(v_current_ids);
@@ -434,11 +434,11 @@ begin
         )
     loop
       execute format(
-        'insert into pg_temp._yuku_bulk_purge_rows(table_oid,row_ctid,depth)
+        'insert into pg_temp._yuku_single_account_purge_rows(table_oid,row_ctid,depth)
          select %L::oid, child_row.ctid, max(parent_rows.depth) + 1
          from %I.%I child_row
          join %I.%I parent_row on child_row.%I = parent_row.%I
-         join pg_temp._yuku_bulk_purge_rows parent_rows
+         join pg_temp._yuku_single_account_purge_rows parent_rows
            on parent_rows.table_oid = %L::oid
           and parent_rows.row_ctid = parent_row.ctid
          group by child_row.ctid
@@ -460,13 +460,13 @@ begin
   -- Delete deepest dependants first, then the selected Customer/Talent user rows.
   for v_table in
     select table_oid, max(depth) as max_depth
-    from pg_temp._yuku_bulk_purge_rows
+    from pg_temp._yuku_single_account_purge_rows
     where table_oid not in ('public.users'::regclass::oid, 'auth.users'::regclass::oid)
     group by table_oid
     order by max(depth) desc, table_oid
   loop
     execute format(
-      'delete from %s target_row using pg_temp._yuku_bulk_purge_rows purge_row
+      'delete from %s target_row using pg_temp._yuku_single_account_purge_rows purge_row
        where purge_row.table_oid = %L::oid and purge_row.row_ctid = target_row.ctid',
       v_table.table_oid::regclass,
       v_table.table_oid

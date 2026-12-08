@@ -176,8 +176,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
     sortBy,
-    minPrice: minPrice.trim() && Number.isFinite(Number(minPrice)) ? Math.max(0, Math.floor(Number(minPrice))) : undefined,
-    maxPrice: maxPrice.trim() && Number.isFinite(Number(maxPrice)) ? Math.max(0, Math.floor(Number(maxPrice))) : undefined,
+    // The public catalogue exposes hourly_rate, but online_chat_rate and
+    // per-service overrides are intentionally private. Only offer rate
+    // filtering when the user explicitly selects Offline mode.
+    minPrice: selectedMode === 'offline' && minPrice.trim() && Number.isFinite(Number(minPrice)) ? Math.max(0, Math.floor(Number(minPrice))) : undefined,
+    maxPrice: selectedMode === 'offline' && maxPrice.trim() && Number.isFinite(Number(maxPrice)) ? Math.max(0, Math.floor(Number(maxPrice))) : undefined,
+    sortBy: selectedMode === 'offline' ? sortBy : (sortBy === 'price_asc' || sortBy === 'price_desc' ? 'popular' : sortBy),
     includeAllApproved: true,
   });
 
@@ -338,6 +342,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const talentCities = allTalentCities.length
     ? allTalentCities
     : talents.map((talent) => talent.city);
+
+  useEffect(() => {
+    if (selectedMode !== 'offline' && (sortBy === 'price_asc' || sortBy === 'price_desc')) {
+      setSortBy('popular');
+    }
+  }, [selectedMode, sortBy]);
 
   // Keep this helper at component scope: the catalogue cards also use it.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
@@ -598,13 +608,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga minimum (Rp/jam)
-              <input type="number" min="0" step="1000" inputMode="numeric" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
             </label>
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga maksimum (Rp/jam)
-              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
             </label>
           </div>
+          {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}
             <button
               type="button"
               onClick={handleResetFilters}

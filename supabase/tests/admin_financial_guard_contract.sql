@@ -4,6 +4,8 @@ DECLARE
   v_booking_guard text;
   v_bulk_purge text;
   v_ktp_review text;
+  v_booking_update_guard text;
+  v_refund_rpc text;
 BEGIN
   SELECT pg_get_functiondef('public.guard_booking_status_actor()'::regprocedure)
   INTO v_booking_guard;
@@ -24,6 +26,21 @@ BEGIN
      OR position('public.talent_earnings' IN v_bulk_purge) = 0
      OR position('public.payout_earnings_allocations' IN v_bulk_purge) = 0 THEN
     RAISE EXCEPTION 'Bulk account cleanup is missing one or more financial/operational blockers.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.validate_booking_update()'::regprocedure)
+  INTO v_booking_update_guard;
+
+  IF position('public.has_admin_permission(''finance'')' IN v_booking_update_guard) = 0
+     OR position('payment_status = ''refunded''' IN v_booking_update_guard) = 0 THEN
+    RAISE EXCEPTION 'Finance full-refund transition must be guarded by processed payment evidence.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.admin_process_refund(uuid,refund_status_type,text,text)'::regprocedure)
+  INTO v_refund_rpc;
+
+  IF position('status_before_dispute = NULL' IN v_refund_rpc) = 0 THEN
+    RAISE EXCEPTION 'Full refund must clear the previous dispute snapshot.';
   END IF;
 
   SELECT pg_get_functiondef('public.admin_review_ktp(uuid,ktp_status_type,text)'::regprocedure)

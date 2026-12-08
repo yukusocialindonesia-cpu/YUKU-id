@@ -38,6 +38,8 @@ jobs:
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
+      # Keep Android OTA checkout gate aligned with Production manual QRIS.
+      VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       # Use a supplied semantic version for manual runs; otherwise use the
       # unique GitHub run ID so every automatic OTA version increases safely.

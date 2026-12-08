@@ -129,9 +129,9 @@ Deno.serve(async (req: Request) => {
           return json({ error: 'Akun belum dapat dihapus karena masih memiliki booking, transaksi, sengketa, reward, atau payout yang belum selesai. Selesaikan kewajiban tersebut terlebih dahulu.', blockers }, 409);
         }
 
-        const { data: cleanupPlan, error: planError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
-        if (planError || !cleanupPlan) throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
-        if (Array.isArray(cleanupPlan.pending_auth_user_ids) && cleanupPlan.pending_auth_user_ids.length > 0) {
+        const { data: hasPendingCleanup, error: planError } = await serviceClient.rpc('has_pending_customer_talent_account_cleanup');
+        if (planError || typeof hasPendingCleanup !== 'boolean') throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
+        if (hasPendingCleanup) {
           return json({ error: 'Ada proses penghapusan akun lama yang belum selesai. Lakukan pemeriksaan pemulihan manual sebelum menghapus akun lain.' }, 409);
         }
 

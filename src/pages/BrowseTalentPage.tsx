@@ -10,7 +10,8 @@ import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
 import { useAuth } from '../contexts/AuthContext';
-import { hasActivityCategoryMascot, renderActivityCategoryIcon, renderActivityCategoryMascot, resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIcons';
+import { resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIcons';
+import { ActivityCategoryIconTile } from '../components/common/ActivityCategoryIconTile';
 import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 import { useBranding } from '../utils/branding';
 
@@ -600,14 +601,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     title={cat.title}
                     className={`box-border flex min-h-[88px] w-[116px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
-                    <span
-                      className={`yuku-activity-icon yuku-activity-icon--${categoryKey ?? cat.id}${isAndroidNative && hasActivityCategoryMascot(categoryKey) ? ' yuku-activity-icon--mascot h-[40px] w-[40px]' : ' h-10 w-10 rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]'} relative flex shrink-0 items-center justify-center`}
-                      aria-hidden="true"
-                    >
-                      {isAndroidNative && hasActivityCategoryMascot(categoryKey)
-                        ? renderActivityCategoryMascot(categoryKey!, 'h-full w-full object-contain')
-                        : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-6 w-6', categoryKey ?? cat.id)}
-                    </span>
+                    <ActivityCategoryIconTile
+                      categoryKey={categoryKey ?? cat.id}
+                      iconName={cat.iconName}
+                      title={cat.title}
+                      isAndroidNative={isAndroidNative}
+                    />
                     <span className="w-full line-clamp-2 text-center text-[11px] font-semibold leading-[1.2]">{cat.title}</span>
                   </button>
                 );

@@ -87,7 +87,7 @@ Frontend mengakses tabel/RPC melalui Supabase JS. Keamanan data harus ditegakkan
 ## 7. Area fitur dan alur penting
 
 ### Autentikasi dan role
-Gunakan `useAuth()` dari AuthContext untuk state akun. Telusuri AuthContext, Navbar, route, AdminPage, dan kebijakan database sebelum mengubah perilaku login, logout, atau role.
+Gunakan `useAuth()` dari AuthContext untuk state akun. Snapshot kapabilitas akun dimuat melalui `get_my_account_access_snapshot`, sedangkan izin Admin dikonfirmasi terpisah melalui `get_admin_access`. Jangan menyamakan role legacy (`users.role`) dengan seluruh kapabilitas multi-profile. Telusuri AuthContext, Navbar, route, AdminPage, RPC, dan kebijakan database sebelum mengubah perilaku login, logout, atau role.
 
 ### Marketplace dan Talent
 Halaman katalog berada di `BrowseTalentPage.tsx`; detail Talent dan inisiasi booking berada di `TalentDetailPage.tsx`. Validasi booking harus tetap di server/database, bukan hanya validasi frontend.
@@ -105,7 +105,7 @@ Operasi lanjutan menggunakan `request_customer_cancellation`, `request_talent_ca
 Periksa definisi RPC, migration, trigger, RLS, dan ledger sebelum mengubah alur. Status booking dan transaksi bukan sekadar state UI.
 
 ### Komunitas
-Halaman komunitas ada di `CommunityPage.tsx`. Fitur Production yang telah diverifikasi mencakup posting, komentar, like, report, dan moderasi Admin. Tabel terkait: `community_posts`, `community_comments`, `community_likes`, `community_reports`.
+Halaman komunitas ada di `CommunityPage.tsx`; service query ada di `src/services/communityService.ts`. Fitur Production mencakup baca posting, komentar, like, report, dan moderasi Admin. Pembuatan posting hanya untuk Talent dengan akun aktif dan profil Talent disetujui, ditegakkan oleh RLS `community_posts_approved_talent_insert` (bukan hanya kondisi tombol frontend). Member tetap dapat membaca, menyukai, melaporkan, dan berkomentar sesuai policy. Tabel terkait: `community_posts`, `community_comments`, `community_likes`, `community_reports`.
 
 ### Admin
 Panel Admin utama ada di `AdminPage.tsx`; fitur tertentu dipisah menjadi komponen di `src/components/admin/`. Contoh: `AffiliateAdminPanel.tsx` mengubah `affiliate_settings`. Hak akses harus sesuai izin Admin dan RLS.

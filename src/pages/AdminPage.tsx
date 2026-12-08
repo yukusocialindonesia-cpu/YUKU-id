@@ -1339,12 +1339,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </button>
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
-        <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
-          <div className="col-span-2 w-full px-2 pt-2 pb-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
+        <div className="grid w-full grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-5 lg:grid-cols-6">
+          <div className="col-span-full w-full px-2 pt-2 pb-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('promos')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'promos' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1356,7 +1356,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('overview')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${activeTab === 'overview' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${activeTab === 'overview' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
           >
             <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'overview' ? 'text-white' : 'text-emerald-600'}`} />
             <span>Ringkasan</span>
@@ -1366,7 +1366,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'talents' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1378,7 +1378,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('media_moderation')}
-            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
+            className={'aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
           >
             <ImageIcon className={'w-3.5 h-3.5 ' + (activeTab === 'media_moderation' ? 'text-white' : 'text-purple-600')} />
             <span>Moderasi Galeri</span>
@@ -1387,7 +1387,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('customer_ktp')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'customer_ktp' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1401,7 +1401,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('payouts')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'payouts' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1412,7 +1412,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('refunds')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'refunds' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1424,7 +1424,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'bookings' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1435,7 +1435,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('community_moderation')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Moderasi Komunitas</span>
@@ -1444,7 +1444,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('reports')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'reports' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1455,7 +1455,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('activity_logs')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1466,7 +1466,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('qris')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'qris' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1477,7 +1477,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
             <button
               onClick={() => setActiveTab('bank_transfer')}
-              className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+              className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
                 activeTab === 'bank_transfer' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
               }`}
             >
@@ -1489,7 +1489,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('hero')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'hero' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1511,7 +1511,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1522,7 +1522,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('admin_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'admin_management' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1533,7 +1533,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('account_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'account_management' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1554,7 +1554,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('activity_categories')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'activity_categories' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1565,7 +1565,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('branding')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'branding' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >

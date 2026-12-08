@@ -252,6 +252,39 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       if (!matchingServices || matchingServices.length < servicePageSize) break;
       serviceOffset += servicePageSize;
     }
+    // Also match the official activity category name and description
+    // (for example, "Ngopi"), not only custom offer text.
+    const { data: matchingCategories, error: categorySearchError } = await supabase
+      .from('activity_categories')
+      .select('id')
+      .eq('is_active', true)
+      .or('title.ilike.' + searchPattern + ',description.ilike.' + searchPattern);
+    if (categorySearchError) {
+      throw new Error(`Gagal mencari kategori aktivitas: ${categorySearchError.message} (${categorySearchError.code || 'UNKNOWN'})`);
+    }
+    const matchingCategoryIds = (matchingCategories || []).map((row) => row.id).filter(Boolean);
+    if (matchingCategoryIds.length > 0) {
+      const categoryServicePageSize = 1000;
+      let categoryServiceOffset = 0;
+      while (true) {
+        const { data: categoryServices, error: categoryServiceError } = await supabase
+          .from('talent_services')
+          .select('id, talent_id')
+          .in('activity_category_id', matchingCategoryIds)
+          .eq('approval_status', 'approved')
+          .eq('is_active', true)
+          .order('id', { ascending: true })
+          .range(categoryServiceOffset, categoryServiceOffset + categoryServicePageSize - 1);
+        if (categoryServiceError) {
+          throw new Error(`Gagal mencari Talent berdasarkan kategori: ${categoryServiceError.message} (${categoryServiceError.code || 'UNKNOWN'})`);
+        }
+        (categoryServices || []).forEach((row) => {
+          if (row.talent_id) matchingServiceTalentIds.add(row.talent_id);
+        });
+        if (!categoryServices || categoryServices.length < categoryServicePageSize) break;
+        categoryServiceOffset += categoryServicePageSize;
+      }
+    }
     serviceSearchTalentIds = [...matchingServiceTalentIds];
   }
   if (filters.activity && filters.activity !== 'all') {
@@ -335,6 +368,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       'display_name.ilike.' + pattern,
       'headline.ilike.' + pattern,
       'bio.ilike.' + pattern,
+      'city.ilike.' + pattern,
     ];
     if (serviceSearchTalentIds.length > 0) {
       searchConditions.push('id.in.(' + serviceSearchTalentIds.join(',') + ')');

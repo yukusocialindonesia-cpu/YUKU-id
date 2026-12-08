@@ -9,18 +9,12 @@ SECURITY DEFINER
 SET search_path = ''
 AS $function$
 DECLARE
-  v_is_customer boolean := false;
   v_can_review boolean :=
     session_user IN ('postgres', 'supabase_admin')
     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
     OR public.can_admin_access_ktp(NEW.id);
   v_has_required_evidence boolean;
 BEGIN
-  SELECT (u.role = 'customer'::public.user_role_type)
-    INTO v_is_customer
-    FROM public.users u
-   WHERE u.id = NEW.id;
-
   -- The current identity policy requires a KTP and a separate selfie for
   -- every account role; keep this rule when replacing the trigger function.
   v_has_required_evidence :=

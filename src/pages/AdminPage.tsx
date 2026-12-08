@@ -325,6 +325,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     setErrorMessage(null);
 
     try {
+      if (isSuperAdmin) {
+        const { data: metricsData, error: metricsError } = await supabase.rpc('get_super_admin_dashboard_metrics' as any);
+        if (metricsError) {
+          setDashboardMetrics(null);
+          setDashboardMetricsError(metricsError.message || 'Ringkasan bisnis gagal dimuat.');
+        } else {
+          setDashboardMetrics(metricsData as SuperAdminDashboardMetrics);
+          setDashboardMetricsError(null);
+        }
+      } else {
+        setDashboardMetrics(null);
+        setDashboardMetricsError(null);
+      }
+
       let enrichedBookings: AdminBookingItem[] = [];
 
       // TALENT: profile curation, KTP Talent, service and display-name reviews.
@@ -592,14 +606,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // Super Admin-only content and global overview data.
       if (isSuperAdmin) {
-        const { data: metricsData, error: metricsError } = await supabase.rpc('get_super_admin_dashboard_metrics' as any);
-        if (metricsError) {
-          setDashboardMetrics(null);
-          setDashboardMetricsError(metricsError.message || 'Ringkasan bisnis gagal dimuat.');
-        } else {
-          setDashboardMetrics(metricsData as SuperAdminDashboardMetrics);
-          setDashboardMetricsError(null);
-        }
         const { data: promoRows, error: promoErr } = await supabase
           .from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
         if (promoErr) {

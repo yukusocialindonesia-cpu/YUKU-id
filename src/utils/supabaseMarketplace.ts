@@ -250,6 +250,7 @@ export interface MarketplaceTalentFilters {
   sortBy?: 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc';
   minPrice?: number;
   maxPrice?: number;
+  minRating?: number;
   /** Include every approved profile in Jelajah, even when not currently bookable. */
   includeAllApproved?: boolean;
 }
@@ -373,6 +374,8 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
 
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
+  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   if (filters.sortBy === 'price_asc') {
     query = query.order('hourly_rate', { ascending: true, nullsFirst: false });

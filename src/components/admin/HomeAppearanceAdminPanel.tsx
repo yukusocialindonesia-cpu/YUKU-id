@@ -231,8 +231,9 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
   );
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
+    <div className="space-y-3">
+      {livePreview}
+      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Foto dan Warna Background <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
         <div>
           <h3 className="font-extrabold text-slate-900">Foto dan Warna Background</h3>
           <p className="mt-1 text-xs text-slate-500">Khusus area ungu besar di Beranda Android. Tidak mengubah banner, logo, kapsul putih, atau navbar.</p>
@@ -267,9 +268,9 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             <span className="text-xs font-mono text-slate-500">{settings.home_text_color}</span>
           </div>
         </label>
-      </section>
+      </div></details>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Atur Posisi dan Ukuran Tulisan <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
         <h3 className="font-extrabold text-slate-900">Atur Posisi dan Ukuran Tulisan</h3>
         <label className={labelClass}>Perataan tulisan
           <select className={fieldClass} value={settings.home_text_align} onChange={(e) => update("home_text_align", e.target.value as Settings["home_text_align"])}>
@@ -288,8 +289,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         <label className={labelClass}>Posisi vertikal tulisan: {settings.home_content_offset_y}px
           <input type="range" min="-24" max="48" step="2" value={settings.home_content_offset_y} onChange={(e) => update("home_content_offset_y", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
         </label>
-      </section>
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      </div></details>
+      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Edit Tulisan Beranda <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
         <h3 className="font-extrabold text-slate-900">Edit Tulisan Beranda</h3>
         <label className={labelClass}>Tulisan kecil di atas judul
           <input className={fieldClass} maxLength={70} value={settings.home_eyebrow} onChange={(e) => update('home_eyebrow', e.target.value)} />
@@ -306,7 +307,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         <label className={labelClass}>Placeholder kolom pencarian
           <input className={fieldClass} maxLength={60} value={settings.home_search_placeholder} onChange={(e) => update('home_search_placeholder', e.target.value)} />
         </label>
-      </section>
+      </div></details>
 
       {loading && <p className="text-xs text-slate-500">Memuat pengaturan…</p>}
       {message && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{message}</p>}

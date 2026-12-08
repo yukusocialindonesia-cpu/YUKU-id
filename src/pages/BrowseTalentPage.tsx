@@ -570,24 +570,24 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         </div>
-        {/* Keep Jelajah's horizontal category carousel; match Beranda's pictograms and purple surface. */}
+        {/* Horizontal Jelajah carousel memakai gaya kartu kategori Beranda. */}
         <section aria-label="Pilih jenis aktivitas" className="mt-3 pt-2 sm:mt-4 sm:pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
-          <div className="w-full overflow-hidden rounded-[20px] border border-[#C18AF0] bg-gradient-to-b from-[#A85BE8] via-[#9141D8] to-[#7B2BC2] px-1.5 pt-1.5 pb-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_0_#6D269F,0_5px_8px_rgba(78,25,120,0.18)]">
-            <div className="flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain px-3 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="w-full overflow-hidden">
+            <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-white/20 bg-gradient-to-b from-[#8D45DF] to-[#7026C2] p-0 text-white shadow-[0_3px_0_rgba(48,12,88,0.75),0_5px_9px_rgba(35,8,70,0.28)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(48,12,88,0.75),0_7px_12px_rgba(35,8,70,0.32)] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(48,12,88,0.75),0_2px_4px_rgba(35,8,70,0.22)] ${selectedActivity === 'all' ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                className={`box-border flex min-h-[88px] w-[116px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center">
-                  <img src={iconUrl} alt="YUKU" className="h-9 w-9 object-contain" loading="eager" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white">
+                  <img src={iconUrl} alt="YUKU" className="h-8 w-8 object-contain" loading="eager" />
                 </span>
-                <span className="w-full whitespace-nowrap text-center text-[10px] font-bold leading-tight text-white">YUKU</span>
+                <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">YUKU</span>
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
@@ -598,14 +598,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex h-auto min-h-0 w-[140px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-white/20 bg-gradient-to-b from-[#8D45DF] to-[#7026C2] p-0 text-white shadow-[0_3px_0_rgba(48,12,88,0.75),0_5px_9px_rgba(35,8,70,0.28)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_rgba(48,12,88,0.75),0_7px_12px_rgba(35,8,70,0.32)] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(48,12,88,0.75),0_2px_4px_rgba(35,8,70,0.22)] ${selectedActivity === cat.id ? 'bg-white/15 ring-1 ring-inset ring-white/35' : 'hover:bg-white/10'}`}
+                    className={`box-border flex min-h-[88px] w-[116px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center text-white [&_svg]:!text-white [&_svg]:!fill-current">
+                    <span
+                      className={`yuku-activity-icon yuku-activity-icon--${categoryKey ?? cat.id} flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]${isAndroidNative && hasActivityCategoryMascot(categoryKey) ? ' yuku-activity-icon--mascot' : ''}`}
+                    >
                       {isAndroidNative && hasActivityCategoryMascot(categoryKey)
-                        ? renderActivityCategoryMascot(categoryKey!, 'h-9 w-9 text-white')
-                        : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-9 w-9 text-white fill-white', categoryKey ?? cat.id)}
+                        ? renderActivityCategoryMascot(categoryKey!, 'h-full w-full object-contain')
+                        : renderActivityCategoryIcon(cat.iconName, cat.title, 'h-6 w-6', categoryKey ?? cat.id)}
                     </span>
-                    <span className="w-full whitespace-nowrap text-center text-[10px] font-bold leading-tight text-white">{cat.title}</span>
+                    <span className="w-full line-clamp-2 text-center text-[11px] font-semibold leading-[1.2]">{cat.title}</span>
                   </button>
                 );
               })}

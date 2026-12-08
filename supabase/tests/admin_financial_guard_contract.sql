@@ -35,7 +35,8 @@ BEGIN
      OR position('public.refunds' IN v_bulk_purge) = 0
      OR position('public.reports_complaints' IN v_bulk_purge) = 0
      OR position('public.talent_earnings' IN v_bulk_purge) = 0
-     OR position('public.payout_earnings_allocations' IN v_bulk_purge) = 0 THEN
+     OR position('public.payout_earnings_allocations' IN v_bulk_purge) = 0
+     OR position('public.customer_cancellation_cases' IN v_bulk_purge) = 0 THEN
     RAISE EXCEPTION 'Bulk account cleanup is missing one or more financial/operational blockers.';
   END IF;
 

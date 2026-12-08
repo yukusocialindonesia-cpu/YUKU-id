@@ -39,6 +39,11 @@ const DEFAULT_HOME_APPEARANCE = {
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
   home_search_placeholder: 'Cari aktivitas atau kota',
   home_text_color: '#FFFFFF',
+  home_text_align: 'left' as 'left' | 'center',
+  home_text_width: 420,
+  home_title_size: 32,
+  home_description_size: 12,
+  home_content_offset_y: 0,
 };
 
 function readHomeAppearanceCache() {
@@ -111,7 +116,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
     ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
     : homeAppearance.home_bg_color;
-  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': `${homeAppearance.home_bg_zoom}%` } as React.CSSProperties;
+  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': `${homeAppearance.home_bg_zoom}%`, '--yuku-home-text-align': homeAppearance.home_text_align, '--yuku-home-text-width': homeAppearance.home_text_width + 'px', '--yuku-home-title-size': homeAppearance.home_title_size + 'px', '--yuku-home-description-size': homeAppearance.home_description_size + 'px', '--yuku-home-content-offset-y': homeAppearance.home_content_offset_y + 'px' } as React.CSSProperties;
   const [isHomeHeaderScrolled, setIsHomeHeaderScrolled] = useState(false);
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
@@ -217,7 +222,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     const loadHomeAppearance = async () => {
       try {
         const { data, error } = await (supabase as any).from('site_branding')
-          .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+          .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color, home_text_align, home_text_width, home_title_size, home_description_size, home_content_offset_y')
           .eq('id', true).maybeSingle();
         if (!isMounted || error || !data) return;
         const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
@@ -357,10 +362,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (
-        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color }}>
-          <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
-          <h1>{homeAppearance.home_title}</h1>
-          <p className="yuku-android-home-description">{homeAppearance.home_description}</p>
+        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color, textAlign: homeAppearance.home_text_align }}>
+          <div className="yuku-android-home-copy">
+            <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
+            <h1>{homeAppearance.home_title}</h1>
+            <p className="yuku-android-home-description">{homeAppearance.home_description}</p>
+          </div>
           <form
             className="yuku-android-home-search"
             role="search"

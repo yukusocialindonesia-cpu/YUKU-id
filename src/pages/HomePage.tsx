@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { motion, useReducedMotion } from 'motion/react';
-import { RefreshCw } from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
 import { NativeHomeHero } from '../components/home/NativeHomeHero';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';

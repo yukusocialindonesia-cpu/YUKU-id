@@ -206,7 +206,7 @@ begin
       and u.role = 'admin'::public.user_role_type
       and u.account_status = 'active'
   ) then
-    raise exception 'Hanya Super Admin aktif yang dapat menjalankan pembersihan massal.';
+    raise exception 'Hanya Super Admin aktif yang dapat menghapus satu akun Customer/Talent.';
   end if;
 
   -- Block concurrent signup/role changes while the audited target set is purged.

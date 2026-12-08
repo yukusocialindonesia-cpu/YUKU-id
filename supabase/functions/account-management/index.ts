@@ -148,8 +148,14 @@ Deno.serve(async (req: Request) => {
           p_actor_id: authData.user.id,
           p_expected_user_ids: [targetUserId],
         });
+        const blockedByHistory = /Pembersihan diblokir:/.test(purgeError?.message || '');
         if (purgeError || !purgeResult?.success) {
-          return json({ error: 'Penghapusan database gagal dan transaksinya dibatalkan. File dan login belum disentuh.', detail: purgeError?.message || 'Penghapusan tidak terkonfirmasi.' }, 500);
+          return json({
+            error: blockedByHistory
+              ? 'Akun tidak dapat dihapus karena masih memiliki riwayat marketplace atau keuangan.'
+              : 'Penghapusan database gagal dan transaksinya dibatalkan. File dan login belum disentuh.',
+            ...(blockedByHistory ? {} : { detail: purgeError?.message || 'Penghapusan tidak terkonfirmasi.' }),
+          }, blockedByHistory ? 409 : 500);
         }
 
         const grouped = new Map<string, string[]>();
@@ -271,11 +277,14 @@ Deno.serve(async (req: Request) => {
           p_actor_id: authData.user.id,
           p_expected_user_ids: targetIds,
         });
+        const blockedByHistory = /Pembersihan diblokir:/.test(purgeError?.message || '');
         if (purgeError || !purgeResult?.success) {
           return json({
-            error: 'Penghapusan database gagal dan transaksinya dibatalkan. File belum disentuh.',
-            database_error: purgeError?.message || 'Penghapusan database tidak terkonfirmasi.',
-          }, 500);
+            error: blockedByHistory
+              ? 'Penghapusan diblokir karena akun masih memiliki riwayat marketplace atau keuangan.'
+              : 'Penghapusan database gagal dan transaksinya dibatalkan. File belum disentuh.',
+            ...(blockedByHistory ? {} : { database_error: purgeError?.message || 'Penghapusan database tidak terkonfirmasi.' }),
+          }, blockedByHistory ? 409 : 500);
         }
 
         // Remove owned files only after the database transaction commits. If this stage

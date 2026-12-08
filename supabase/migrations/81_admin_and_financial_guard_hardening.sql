@@ -1,3 +1,7 @@
+-- Keep the paginated Super Admin activity feed ordered efficiently as the audit log grows.
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created_at_id
+  ON public.admin_audit_logs (created_at DESC, id DESC);
+
 -- Forward-only hardening for Customer cancellation, bulk account cleanup and KTP audit trail.
 -- No existing migration is edited; these guards apply to new requests only.
 

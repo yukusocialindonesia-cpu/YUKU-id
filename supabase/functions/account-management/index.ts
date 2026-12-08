@@ -414,7 +414,7 @@ Deno.serve(async (req: Request) => {
         const fullyPaidEarnings = (earningRows.data || []).filter((row: any) => row.status === 'fully_paid_out').length;
         const openPayouts = (payoutRows.data || []).filter((row: any) => ['requested', 'processing'].includes(String(row.payout_status || '').toLowerCase())).length;
         const completedPayouts = (payoutRows.data || []).filter((row: any) => row.payout_status === 'completed_provider_confirmed').length;
-        const financialBlockers = completedBookings + releasedPayments + approvedQris + availableEarnings + partiallyPaidEarnings + fullyPaidEarnings + openPayouts + completedPayouts > 0;
+        const financialBlockers = bookingIds.length > 0 || payments > 0 || refunds > 0 || payouts > 0 || referrals > 0 || (qrisRows.data || []).length > 0 || (earningRows.data || []).length > 0 || payoutAllocations > 0 || merchantBusinesses > 0 || reports > 0;
         return json({
           success: true,
           summary: {

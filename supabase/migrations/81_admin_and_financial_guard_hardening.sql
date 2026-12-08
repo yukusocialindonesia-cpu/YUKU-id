@@ -450,8 +450,7 @@ begin
     'preserved_global_settings', true
   );
 end;
-$function$
-
+$function$;
 
 CREATE OR REPLACE FUNCTION public.admin_review_ktp(
   p_user_id uuid,

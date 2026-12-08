@@ -42,10 +42,10 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
               key={id}
               type="button"
               onClick={() => onSelectMode(id)}
-              className={`yuku-home-service-mode-card yuku-home-mode-option yuku-home-mode-option--${id} group flex min-h-[112px] min-w-0 items-center gap-2.5 rounded-[20px] border border-[#E7E7EB] bg-white px-3 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3`}
+              className={`yuku-home-service-mode-card yuku-home-mode-option yuku-home-mode-option--${id} group flex min-h-[96px] min-w-0 items-center gap-2 rounded-[20px] border border-[#E7E7EB] bg-white px-2.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6C6E6] hover:bg-[#FAFAFB] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#661EC8]/35 sm:min-h-[94px] sm:gap-3 sm:rounded-[21px] sm:px-4 sm:py-3`}
             >
-              <span className="yuku-home-service-mode-icon relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#6418B8] text-white transition-transform duration-200 group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
-                <YukuIcon name={iconName} className="h-6 w-6" variant="plain" />
+              <span className="yuku-home-service-mode-icon relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[13px] bg-[#6418B8] text-white transition-transform duration-200 group-active:scale-95 motion-reduce:transition-none sm:h-11 sm:w-11 sm:rounded-[14px]">
+                <YukuIcon name={iconName} className="h-[22px] w-[22px]" variant="plain" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[12px] font-extrabold leading-tight text-[#24212A] sm:text-sm">{title}</span>

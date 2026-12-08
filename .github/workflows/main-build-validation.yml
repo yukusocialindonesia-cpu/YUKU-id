@@ -79,6 +79,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
+          # Manual QRIS checkout is enabled in Production Supabase.
+          # Keep this frontend gate aligned with the server-side feature flag.
+          VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
         run: npm run build
 
       - name: Deploy built assets to Cloudflare Production

@@ -81,48 +81,41 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check Pillow
           python - <<'PY'
-          from PIL import Image, ImageDraw
+          from PIL import Image
           import os
-          logo = Image.open("public/yuku-logo-horizontal.png").convert("RGBA")
-          # The approved horizontal logo places the standalone brand mark at its right edge.
-          x0 = int(logo.width * 0.72)
-          mark = logo.crop((x0, 0, logo.width, logo.height))
-          alpha = mark.getchannel("A")
-          bounds = alpha.getbbox()
+          # Use the approved standalone YUKU app icon, not the horizontal wordmark.
+          source = Image.open("public/yuku-app-icon-transparent.png").convert("RGBA")
+          if source.width != source.height:
+              raise SystemExit("YUKU app icon source must be square")
+          # Isolate only the pure-white YUKU glyph for Android adaptive foreground.
+          pixels = source.load()
+          mask = Image.new("L", source.size, 0)
+          mask_pixels = mask.load()
+          alpha = source.getchannel("A").load()
+          for y in range(source.height):
+              for x in range(source.width):
+                  r, g, b, a = pixels[x, y]
+                  if a > 0 and min(r, g, b) >= 245 and max(r, g, b) >= 250:
+                      mask_pixels[x, y] = a
+          bounds = mask.getbbox()
           if not bounds:
-              raise SystemExit("Could not isolate the YUKU symbol from the approved horizontal logo")
-          mark = mark.crop(bounds)
-          # Recolor only the symbol; retain its original alpha contour.
-          white_mark = Image.new("RGBA", mark.size, (255, 255, 255, 0))
-          white_mark.putalpha(mark.getchannel("A"))
+              raise SystemExit("Could not isolate the white YUKU glyph from public/yuku-app-icon-transparent.png")
+          glyph = Image.new("RGBA", source.size, (255, 255, 255, 0))
+          glyph.putalpha(mask)
+          glyph = glyph.crop(bounds)
           foreground = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
-          foreground_mark = white_mark.copy()
-          foreground_mark.thumbnail((270, 270), Image.Resampling.LANCZOS)
-          foreground.alpha_composite(foreground_mark, ((432-foreground_mark.width)//2, (432-foreground_mark.height)//2))
+          glyph.thumbnail((280, 280), Image.Resampling.LANCZOS)
+          foreground.alpha_composite(glyph, ((432-glyph.width)//2, (432-glyph.height)//2))
           os.makedirs("android/app/src/main/res/drawable-nodpi", exist_ok=True)
           foreground.save("android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png", optimize=True)
-          # Generate legacy launcher PNGs too, for older Android launchers and package scanners.
+          # Legacy launcher assets use the complete approved gradient icon.
           sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
           for density, size in sizes.items():
-              canvas = Image.new("RGBA", (size, size), (32, 6, 80, 255))
-              draw = ImageDraw.Draw(canvas)
-              for y in range(size):
-                  t = y / max(1, size-1)
-                  if t < 0.5:
-                      a = t * 2
-                      c1, c2 = (32, 6, 80), (121, 40, 202)
-                  else:
-                      a = (t-0.5) * 2
-                      c1, c2 = (121, 40, 202), (236, 0, 140)
-                  color = tuple(round(c1[i]*(1-a)+c2[i]*a) for i in range(3)) + (255,)
-                  draw.line((0, y, size, y), fill=color)
-              symbol = white_mark.copy()
-              symbol.thumbnail((int(size*0.62), int(size*0.62)), Image.Resampling.LANCZOS)
-              canvas.alpha_composite(symbol, ((size-symbol.width)//2, (size-symbol.height)//2))
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
               folder = f"android/app/src/main/res/mipmap-{density}"
               os.makedirs(folder, exist_ok=True)
-              canvas.save(f"{folder}/ic_launcher.png", optimize=True)
-              canvas.save(f"{folder}/ic_launcher_round.png", optimize=True)
+              icon.save(f"{folder}/ic_launcher.png", optimize=True)
+              icon.save(f"{folder}/ic_launcher_round.png", optimize=True)
           PY
           test -s android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png
 

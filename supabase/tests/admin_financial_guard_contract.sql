@@ -47,12 +47,17 @@ BEGIN
   INTO v_booking_update_guard;
 
   IF position('public.has_admin_permission(''finance'')' IN v_booking_update_guard) = 0
-     OR position('payment_status = ''refunded''' IN v_booking_update_guard) = 0 THEN
+     OR position('payment_status = ''refunded''' IN v_booking_update_guard) = 0
+     OR position('p.amount = OLD.gross_amount' IN v_booking_update_guard) = 0 THEN
     RAISE EXCEPTION 'Finance full-refund transition must be guarded by processed payment evidence.';
   END IF;
 
   SELECT pg_get_functiondef('public.admin_process_refund(uuid,refund_status_type,text,text)'::regprocedure)
   INTO v_refund_rpc;
+
+  IF position('v_payment.amount IS DISTINCT FROM v_booking.gross_amount' IN v_refund_rpc) = 0 THEN
+    RAISE EXCEPTION 'Full refund must validate payment amount against the booking snapshot.';
+  END IF;
 
   IF position('status_before_dispute = NULL' IN v_refund_rpc) = 0 THEN
     RAISE EXCEPTION 'Full refund must clear the previous dispute snapshot.';

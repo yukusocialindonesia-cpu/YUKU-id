@@ -109,6 +109,18 @@ BEGIN
       RAISE EXCEPTION 'Hanya Customer pemesan yang dapat membatalkan booking sebagai cancelled_by_customer.';
     END IF;
 
+    -- The supported Customer cancellation RPC creates this case before changing
+    -- booking status. Direct status updates cannot bypass the refund policy.
+    IF NOT EXISTS (
+      SELECT 1
+      FROM public.customer_cancellation_cases c
+      WHERE c.booking_id = OLD.id
+        AND c.customer_id = OLD.customer_id
+        AND c.policy_code IN ('unpaid_cancel', 'more_than_24h', '6_to_24h', 'under_6h')
+    ) THEN
+      RAISE EXCEPTION 'Pembatalan Customer wajib melalui proses permintaan pembatalan resmi.';
+    END IF;
+
   ELSIF NEW.status = 'cancelled_by_talent'::public.booking_status_type THEN
     IF v_actor IS NULL OR v_actor <> OLD.talent_id THEN
       RAISE EXCEPTION 'Hanya Talent pemilik booking yang dapat membatalkan booking sebagai cancelled_by_talent.';

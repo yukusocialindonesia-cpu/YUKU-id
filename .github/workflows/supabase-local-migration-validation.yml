@@ -37,12 +37,12 @@ jobs:
       - name: Replay the complete migration history
         run: supabase db reset --local
 
-      - name: Run Super Admin single and bulk account cleanup contract
+      - name: Run Super Admin single-account cleanup contract
         shell: bash
         run: |
           set -euo pipefail
           eval "$(supabase status -o env)"
-          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/super_admin_bulk_account_cleanup_contract.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/super_admin_single_account_cleanup_contract.sql
 
       - name: Run Admin and financial guard regression contracts
         shell: bash

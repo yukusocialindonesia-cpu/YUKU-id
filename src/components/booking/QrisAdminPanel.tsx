@@ -113,6 +113,7 @@ export const QrisAdminPanel: React.FC = () => {
     <Modal
       isOpen={Boolean(dialog)}
       onClose={closeDialog}
+      closeOnEscape={!busy}
       title={dialog?.approve ? 'Verifikasi & Setujui Pembayaran' : 'Tolak Bukti Pembayaran'}
       footer={dialog && <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <button type="button" onClick={closeDialog} disabled={busy} className="min-h-11 w-full rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50 sm:w-auto">Batal</button>

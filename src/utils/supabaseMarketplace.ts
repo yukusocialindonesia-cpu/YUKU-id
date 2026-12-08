@@ -221,8 +221,12 @@ export async function fetchAllPublicTalentCities(): Promise<string[]> {
   while (true) {
     const { data, error } = await supabase
       .from('talent_profiles')
-      .select('id, city')
+      .select('id, city, talent_services!inner(id, activity_categories!inner(id))')
       .eq('is_approved', true)
+      .eq('is_accepting_bookings', true)
+      .eq('talent_services.approval_status', 'approved')
+      .eq('talent_services.is_active', true)
+      .eq('talent_services.activity_categories.is_active', true)
       .order('id', { ascending: true })
       .range(offset, offset + pageSize - 1);
 
@@ -374,6 +378,11 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
 
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  // rating_average defaults to 5.00 for new profiles, so only profiles with
+  // at least one real review may qualify for rating filters or rating sort.
+  if (filters.minRating !== undefined || filters.sortBy === 'rating') {
+    query = query.gt('review_count', 0);
+  }
   if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   if (filters.sortBy === 'price_asc') {

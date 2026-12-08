@@ -280,6 +280,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [dashboardMetricsError, setDashboardMetricsError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loadWarningMessage, setLoadWarningMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Filters
@@ -344,6 +345,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
     setIsLoading(true);
     setErrorMessage(null);
+    setLoadWarningMessage(null);
     const loadWarnings: string[] = [];
 
     try {
@@ -675,7 +677,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       }
 
       if (loadWarnings.length > 0) {
-        setErrorMessage(`Sebagian data Admin gagal dimuat: ${loadWarnings.join(' · ')}. Modul lain tetap dapat digunakan.`);
+        setLoadWarningMessage(`Sebagian data tidak berhasil dimuat: ${loadWarnings.join(' · ')}. Modul lain tetap dapat digunakan.`);
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Gagal memuat data panel admin.');
@@ -1296,6 +1298,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     <div className="relative isolate py-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
+        {loadWarningMessage && (
+          <div role="status" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <p className="min-w-0 flex-1">{loadWarningMessage}</p>
+            <button type="button" onClick={() => setLoadWarningMessage(null)} className="shrink-0 font-bold text-amber-700" aria-label="Tutup peringatan">×</button>
+          </div>
+        )}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
             <div className="flex items-start gap-2.5">

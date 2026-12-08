@@ -213,7 +213,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           <div className="flex h-6 items-center justify-between bg-slate-950 px-4 text-[9px] font-semibold text-white">
             <span>09:41</span><span>● ● ● ▰</span>
           </div>
-          <div className="yuku-app-home native-android relative min-h-[540px] overflow-hidden bg-white text-[#24212A]">
+          <div className="native-android"><div className="yuku-app-home relative min-h-[540px] overflow-hidden bg-white text-[#24212A]">
             <div className="flex h-11 items-center justify-between gap-3 px-4" style={{ background: settings.home_bg_mode === 'image' && imageUrl ? 'transparent' : settings.home_bg_color }}>
               <BrandLogo size="md" showTagline={false} className="[&>img]:!h-[32px]" onClick={() => undefined} />
               <span className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/15 text-sm text-white">♧</span>
@@ -257,7 +257,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
               </div>
               <p className="mt-3 text-center text-[9px] text-slate-400">Pratinjau fokus pada area Beranda yang sedang diedit</p>
             </div>
-          </div>
+          </div></div>
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser area background untuk mengatur posisi foto · Zoom {settings.home_bg_zoom}%</span>

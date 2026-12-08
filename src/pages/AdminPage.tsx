@@ -53,6 +53,27 @@ import { CommunityModerationPanel } from '../components/admin/CommunityModeratio
 import { TalentMediaModerationPanel } from '../components/admin/TalentMediaModerationPanel';
 import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
 
+const ADMIN_DATA_PAGE_SIZE = 250;
+
+/**
+ * Reads large Admin datasets in deterministic pages so PostgREST's response
+ * row cap cannot silently truncate the operational queue.
+ * UI-level page navigation remains owned by each dedicated module panel.
+ */
+async function fetchAllAdminRows<T>(
+  buildQuery: (from: number, to: number) => any,
+): Promise<{ data: T[]; error: any }> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += ADMIN_DATA_PAGE_SIZE) {
+    const { data, error } = await buildQuery(from, from + ADMIN_DATA_PAGE_SIZE - 1);
+    if (error) return { data: rows, error };
+    const page = (data || []) as T[];
+    rows.push(...page);
+    if (page.length < ADMIN_DATA_PAGE_SIZE) break;
+  }
+  return { data: rows, error: null };
+}
+
 interface AdminPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
@@ -343,10 +364,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // TALENT: profile curation, KTP Talent, service and display-name reviews.
       if (canTalent) {
-        const { data: talentRows, error: talentErr } = await supabase
-          .from('talent_profiles')
-          .select('*')
-          .order('created_at', { ascending: false });
+        const { data: talentRows, error: talentErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('talent_profiles').select('*').order('created_at', { ascending: false }).range(from, to)
+        );
         if (talentErr) throw talentErr;
 
         const talentIds = (talentRows || []).map((t) => t.id);
@@ -457,8 +477,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // FINANCE: payout, refunds, customer cancellation cases and affiliate data.
       if (canFinance) {
-        const { data: payoutRows, error: payoutErr } = await supabase
-          .from('payout_requests').select('*').order('created_at', { ascending: false });
+        const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('payout_requests').select('*').order('created_at', { ascending: false }).range(from, to)
+        );
         if (payoutErr) throw payoutErr;
         const payoutTalentIds = Array.from(new Set((payoutRows || []).map((p) => p.talent_id)));
         const { data: payoutTalentLabels } = payoutTalentIds.length
@@ -471,8 +492,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           talent_city: payoutTalentMap.get(p.talent_id)?.city || '-',
         })));
 
-        const { data: refundRows, error: refundErr } = await supabase
-          .from('refunds').select('*').order('created_at', { ascending: false });
+        const { data: refundRows, error: refundErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('refunds').select('*').order('created_at', { ascending: false }).range(from, to)
+        );
         if (refundErr) throw refundErr;
         const refundCustomerIds = Array.from(new Set((refundRows || []).map((r) => r.customer_id)));
         const { data: refundCustomers } = refundCustomerIds.length
@@ -490,10 +512,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           booking_code: bookingCodeMap.get(r.booking_id) || r.booking_id,
         })) as AdminRefundItem[]);
 
-        const { data: cancellationCaseRows, error: cancellationCaseErr } = await supabase
-          .from('customer_cancellation_cases')
-          .select('id,booking_id,customer_id,gross_amount,automatic_refund_amount,retained_pending_admin_amount,hours_before_session,policy_code,status,admin_hold_until,created_at')
-          .order('created_at', { ascending: false });
+        const { data: cancellationCaseRows, error: cancellationCaseErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('customer_cancellation_cases')
+            .select('id,booking_id,customer_id,gross_amount,automatic_refund_amount,retained_pending_admin_amount,hours_before_session,policy_code,status,admin_hold_until,created_at')
+            .order('created_at', { ascending: false }).range(from, to)
+        );
         if (cancellationCaseErr) throw cancellationCaseErr;
         const caseCustomerIds = Array.from(new Set((cancellationCaseRows || []).map((c) => c.customer_id)));
         const { data: caseCustomers } = caseCustomerIds.length
@@ -519,8 +542,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       // BOOKING: Admin receives operational fields only; Super Admin keeps full audit data.
       if (canBooking) {
         if (isSuperAdmin) {
-          const { data: bookingRows, error: bookingErr } = await supabase
-            .from('bookings').select('*').order('created_at', { ascending: false });
+          const { data: bookingRows, error: bookingErr } = await fetchAllAdminRows<any>((from, to) =>
+            supabase.from('bookings').select('*').order('created_at', { ascending: false }).range(from, to)
+          );
           if (bookingErr) throw bookingErr;
           const custIds = Array.from(new Set((bookingRows || []).map((b) => b.customer_id)));
           const talIds = Array.from(new Set((bookingRows || []).map((b) => b.talent_id)));
@@ -547,10 +571,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
       if (canSupport) {
-        const { data: allIdentityRows, error: identityFetchError } = await supabase
-          .from('user_identities')
-          .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
-          .order('created_at', { ascending: false });
+        const { data: allIdentityRows, error: identityFetchError } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('user_identities')
+            .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
+            .order('created_at', { ascending: false }).range(from, to)
+        );
         if (identityFetchError) throw identityFetchError;
         const customerIdentityIds = (allIdentityRows || []).map((row) => row.id);
         const { data: customerUsers } = customerIdentityIds.length
@@ -606,8 +631,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // Super Admin-only content and global overview data.
       if (isSuperAdmin) {
-        const { data: promoRows, error: promoErr } = await supabase
-          .from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+        const { data: promoRows, error: promoErr } = await fetchAllAdminRows<PromotionRow>((from, to) =>
+          supabase.from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false }).range(from, to)
+        );
         if (promoErr) {
           if (promoErr.code === '42P01' || promoErr.message.includes('promotions')) setPromoMigrationMissing(true);
           setPromoPosters([]);

@@ -28,6 +28,11 @@ BEGIN
     RAISE EXCEPTION 'Bulk account cleanup is missing one or more financial/operational blockers.';
   END IF;
 
+  IF position('payment_status = ''settled_held''' IN v_booking_guard) = 0
+     OR position('public.has_admin_permission(''finance'')' IN v_booking_guard) = 0 THEN
+    RAISE EXCEPTION 'Finance payment approval must require a settled provider payment.';
+  END IF;
+
   SELECT pg_get_functiondef('public.validate_booking_update()'::regprocedure)
   INTO v_booking_update_guard;
 

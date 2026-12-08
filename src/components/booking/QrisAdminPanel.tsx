@@ -64,11 +64,11 @@ export const QrisAdminPanel: React.FC = () => {
   const confirmDialog = async () => {
     if (!dialog) return;
     const { row, approve } = dialog;
-    if (!dialogNotes.trim()) { setDialogError(approve ? 'Catatan verifikasi wajib diisi.' : 'Alasan penolakan wajib diisi.'); return; }
+    if (!approve && !dialogNotes.trim()) { setDialogError('Alasan penolakan wajib diisi.'); return; }
     if (approve && !dialogRef.trim()) { setDialogError('Referensi transaksi wajib diisi.'); return; }
     setBusy(true); setError(''); setMessage(''); setDialogError('');
     try {
-      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim(), p_transfer_reference: approve ? dialogRef.trim() : null });
+      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim() || null, p_transfer_reference: approve ? dialogRef.trim() : null });
       if (rpcError) throw rpcError;
       setDialog(null);
       setMessage(approve ? 'Pembayaran disahkan dan masuk escrow.' : 'Bukti ditolak; Customer dapat mengirim bukti baru.');
@@ -113,7 +113,7 @@ export const QrisAdminPanel: React.FC = () => {
       <div className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl" onClick={e => e.stopPropagation()}>
         <h4 className="text-base font-extrabold text-slate-900">{dialog.approve ? 'Verifikasi & Setujui Pembayaran' : 'Tolak Bukti Pembayaran'}</h4>
         <p className="text-xs text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong>{dialog.approve ? ' — pastikan dana benar-benar sudah masuk di akun merchant/bank.' : ''}</p>
-        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>
+        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (opsional)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>
         {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi di akun merchant/bank (wajib)<input value={dialogRef} onChange={e => setDialogRef(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>}
         {dialogError && <p className="rounded-lg bg-rose-50 p-2 text-xs text-rose-800">{dialogError}</p>}
         <div className="flex justify-end gap-2 pt-1">

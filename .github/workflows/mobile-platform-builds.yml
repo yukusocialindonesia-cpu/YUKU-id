@@ -99,8 +99,8 @@ jobs:
           import os
           # Use the approved standalone YUKU app icon, not the horizontal wordmark.
           source = Image.open("public/yuku-app-icon-transparent.png").convert("RGBA")
-          if source.width != source.height:
-              raise SystemExit("YUKU app icon source must be square")
+          # Normalize the approved near-square artwork to a square launcher canvas.
+          source = source.resize((512, 512), Image.Resampling.LANCZOS)
           # Isolate only the pure-white YUKU glyph for Android adaptive foreground.
           pixels = source.load()
           mask = Image.new("L", source.size, 0)

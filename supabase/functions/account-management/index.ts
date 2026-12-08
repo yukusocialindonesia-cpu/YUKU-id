@@ -272,10 +272,14 @@ Deno.serve(async (req: Request) => {
           p_expected_user_ids: targetIds,
         });
         if (purgeError || !purgeResult?.success) {
+          const databaseError = purgeError?.message || 'Penghapusan database tidak terkonfirmasi.';
+          const isFinancialBlocker = /Pembersihan dibatalkan:/i.test(databaseError);
           return json({
-            error: 'Penghapusan database gagal dan transaksinya dibatalkan. File belum disentuh.',
-            database_error: purgeError?.message || 'Penghapusan database tidak terkonfirmasi.',
-          }, 500);
+            error: isFinancialBlocker
+              ? databaseError
+              : 'Penghapusan database gagal dan transaksinya dibatalkan. File belum disentuh.',
+            database_error: databaseError,
+          }, isFinancialBlocker ? 409 : 500);
         }
 
         // Remove owned files only after the database transaction commits. If this stage

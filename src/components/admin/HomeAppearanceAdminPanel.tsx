@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, RotateCcw, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { BrandLogo } from '../common/BrandLogo';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
@@ -202,31 +203,67 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     : settings.home_bg_color;
 
   const livePreview = (
-    <section className="sticky top-2 z-30 rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div><p className="text-xs font-extrabold text-slate-900">Preview Langsung</p><p className="text-[10px] text-slate-500">Perubahan terlihat sebelum disimpan</p></div>
+    <section className="rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div><p className="text-xs font-extrabold text-slate-900">Pratinjau Beranda Asli</p><p className="text-[10px] text-slate-500">Simulasi area layar HP dengan susunan dan gaya hero Android YUKU.</p></div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
-      <div ref={editorRef} role="application" aria-label="Preview langsung dan editor posisi foto"
-        onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer}
-        className="relative mx-auto aspect-[16/7] w-full max-w-3xl select-none overflow-hidden rounded-xl border border-slate-200 bg-purple-700 shadow-inner"
-        style={{ touchAction: 'none', backgroundColor: settings.home_bg_color,
-          backgroundImage: settings.home_bg_mode === 'image' && imageUrl ? previewBackground : undefined,
-          backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
-          backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
-          color: settings.home_text_color, padding: '12px 16px', textAlign: settings.home_text_align }}>
-        <div className="pointer-events-none relative z-10" style={{ maxWidth: settings.home_text_width + 'px', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
-          <p className="mb-1 text-[8px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
-          <h2 className="m-0 mb-1 font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit" style={{ fontSize: 'clamp(14px, ' + (settings.home_title_size * 0.62) + 'px, 26px)' }}>{settings.home_title}</h2>
-          <p className="mb-2 font-medium leading-[1.3] opacity-90" style={{ fontSize: 'clamp(9px, ' + (settings.home_description_size * 0.75) + 'px, 13px)' }}>{settings.home_description}</p>
-          <div className="flex min-h-8 items-center gap-2 rounded-xl border border-white/70 bg-white px-3 text-purple-800 shadow-sm"><span aria-hidden="true">⌕</span><span className="text-[10px] text-slate-500">{settings.home_search_placeholder}</span></div>
-          <p className="mt-1 inline-flex min-h-6 items-center gap-1 text-[10px] font-extrabold">{settings.home_cta_text} <span aria-hidden="true">→</span></p>
+      <div className="mx-auto w-full max-w-[340px] rounded-[30px] border-[5px] border-slate-900 bg-slate-900 p-[3px] shadow-xl">
+        <div className="overflow-hidden rounded-[23px] bg-white">
+          <div className="flex h-6 items-center justify-between bg-slate-950 px-4 text-[9px] font-semibold text-white">
+            <span>09:41</span><span>● ● ● ▰</span>
+          </div>
+          <div className="yuku-app-home native-android relative min-h-[540px] overflow-hidden bg-white text-[#24212A]">
+            <div className="flex h-11 items-center justify-between gap-3 px-4" style={{ background: settings.home_bg_mode === 'image' && imageUrl ? 'transparent' : settings.home_bg_color }}>
+              <BrandLogo size="md" showTagline={false} className="[&>img]:!h-[32px]" onClick={() => undefined} />
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/15 text-sm text-white">♧</span>
+            </div>
+            <div className="yuku-home-purple-stage relative"
+              style={{
+                '--yuku-home-background': previewBackground,
+                '--yuku-home-text-color': settings.home_text_color,
+                '--yuku-home-background-position': settings.home_bg_x + '% ' + settings.home_bg_y + '%',
+                '--yuku-home-background-zoom': settings.home_bg_zoom + '%',
+                '--yuku-home-text-align': settings.home_text_align,
+                '--yuku-home-text-width': settings.home_text_width + 'px',
+                '--yuku-home-title-size': settings.home_title_size + 'px',
+                '--yuku-home-description-size': settings.home_description_size + 'px',
+                '--yuku-home-content-offset-y': settings.home_content_offset_y + 'px',
+                background: previewBackground,
+                backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
+                backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
+                padding: '14px 18px 62px',
+                color: settings.home_text_color,
+              } as React.CSSProperties}>
+              <section className="yuku-android-home-hero relative z-10" style={{ color: settings.home_text_color, textAlign: settings.home_text_align }}>
+                <div className="yuku-android-home-copy" style={{ width: 'min(100%, ' + settings.home_text_width + 'px)', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
+                  <p className="yuku-android-home-eyebrow mb-2 text-[10px] font-extrabold tracking-[.15em] opacity-80">{settings.home_eyebrow}</p>
+                  <h1 className="mb-2 whitespace-pre-line font-extrabold leading-[1.08] tracking-[-.045em]" style={{ color: settings.home_text_color, fontSize: settings.home_title_size + 'px' }}>{settings.home_title}</h1>
+                  <p className="yuku-android-home-description mb-3 font-medium leading-[1.4] opacity-90" style={{ color: settings.home_text_color, fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
+                </div>
+                <div className="flex min-h-[46px] items-center gap-2 rounded-[14px] border border-white/70 bg-white px-3 text-purple-700 shadow-sm">
+                  <span aria-hidden="true" className="text-lg">⌕</span>
+                  <span className="text-[13px] text-slate-500">{settings.home_search_placeholder}</span>
+                </div>
+                <p className="mt-2 inline-flex min-h-[38px] items-center gap-2 text-xs font-extrabold" style={{ color: settings.home_text_color }}>{settings.home_cta_text} <span>→</span></p>
+              </section>
+            </div>
+            <div className="relative z-10 -mt-1 rounded-t-[45%] bg-white px-4 pb-5 pt-5">
+              <p className="mb-1 text-[9px] font-extrabold tracking-wide text-purple-700">TEMUKAN AKTIVITAS</p>
+              <p className="text-sm font-extrabold text-slate-900">Pilih cara menikmati momen</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="rounded-xl border border-purple-100 bg-purple-50 p-3"><span className="text-xs font-bold text-purple-800">Online</span></div>
+                <div className="rounded-xl border border-purple-100 bg-purple-50 p-3"><span className="text-xs font-bold text-purple-800">Offline</span></div>
+              </div>
+              <p className="mt-3 text-center text-[9px] text-slate-400">Pratinjau fokus pada area Beranda yang sedang diedit</p>
+            </div>
+          </div>
         </div>
-        {settings.home_bg_mode === 'image' && !imageUrl && <span className="absolute inset-0 z-20 grid place-items-center bg-purple-700/50 text-xs font-bold text-white">Pilih foto terlebih dahulu</span>}
       </div>
-      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser untuk atur posisi foto · Zoom {settings.home_bg_zoom}%</span>
+      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser area background untuk mengatur posisi foto · Zoom {settings.home_bg_zoom}%</span>
         <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-purple-200 px-2 py-1 font-bold text-purple-800">Reset posisi</button>
       </div>
+      {settings.home_bg_mode === 'image' && <div ref={editorRef} onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mt-2 hidden h-1 w-full touch-none" aria-hidden="true" />}
     </section>
   );
 

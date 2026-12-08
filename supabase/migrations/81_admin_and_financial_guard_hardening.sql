@@ -90,6 +90,7 @@ BEGIN
        FROM public.payments p
        WHERE p.booking_id = OLD.id
          AND p.payment_status = 'refunded'::public.payment_status_type
+           AND p.amount = OLD.gross_amount
          AND (
            SELECT COALESCE(SUM(r.refund_amount), 0)
            FROM public.refunds r
@@ -558,6 +559,7 @@ BEGIN
          FROM public.payments p
          WHERE p.booking_id = OLD.id
            AND p.payment_status = 'refunded'::public.payment_status_type
+           AND p.amount = OLD.gross_amount
            AND (
              SELECT COALESCE(SUM(r.refund_amount), 0)
              FROM public.refunds r
@@ -599,6 +601,7 @@ BEGIN
          FROM public.payments p
          WHERE p.booking_id = OLD.id
            AND p.payment_status = 'refunded'::public.payment_status_type
+           AND p.amount = OLD.gross_amount
            AND (
              SELECT COALESCE(SUM(r.refund_amount), 0)
              FROM public.refunds r
@@ -721,6 +724,10 @@ BEGIN
 
   IF NOT FOUND OR v_booking.id <> v_payment.booking_id THEN
     RAISE EXCEPTION 'Booking tidak cocok dengan pembayaran asal.';
+  END IF;
+
+  IF v_payment.amount IS DISTINCT FROM v_booking.gross_amount THEN
+    RAISE EXCEPTION 'Nominal pembayaran tidak cocok dengan total booking. Refund dihentikan untuk rekonsiliasi Finance.';
   END IF;
 
   SELECT COALESCE(SUM(refund_amount), 0)::bigint

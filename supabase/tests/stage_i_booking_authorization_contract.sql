@@ -64,6 +64,29 @@ BEGIN
     RAISE EXCEPTION 'FAIL: booking status history reads are not limited to booking participants';
   END IF;
 
+  -- Cancellation status changes must be backed by the immutable official case.
+  IF to_regprocedure('public.request_customer_cancellation(uuid,text)') IS NULL THEN
+    RAISE EXCEPTION 'FAIL: official customer cancellation RPC is missing';
+  END IF;
+  IF NOT has_function_privilege('authenticated',
+    'public.request_customer_cancellation(uuid,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL: authenticated Customer cannot call the official cancellation RPC';
+  END IF;
+  IF has_table_privilege('authenticated',
+    'public.customer_cancellation_cases', 'INSERT') THEN
+    RAISE EXCEPTION 'FAIL: authenticated users must not insert cancellation cases directly';
+  END IF;
+
+  DECLARE
+    v_actor_guard text;
+  BEGIN
+    v_actor_guard := pg_get_functiondef('public.guard_booking_status_actor()'::regprocedure);
+    IF position('customer_cancellation_cases' IN v_actor_guard) = 0
+       OR position('request_customer_cancellation()' IN v_actor_guard) = 0 THEN
+      RAISE EXCEPTION 'FAIL: Customer cancellation status guard does not require an official cancellation case';
+    END IF;
+  END;
+
   RAISE NOTICE 'PASS: booking customer/talent authorization policy contract';
 END;
 $$;

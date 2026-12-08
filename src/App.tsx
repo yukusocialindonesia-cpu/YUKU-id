@@ -44,7 +44,7 @@ import { useAuth } from './contexts/AuthContext';
 
 export default function App() {
   const { user, role, isAuthLoading } = useAuth();
-  const [currentPath, setCurrentPath = useState<AppRoute>(() => {
+  const [currentPath, setCurrentPath] = useState<AppRoute>(() => {
     const pathname = window.location.pathname;
     const inviteParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (pathname === '/aktivasi-admin' || inviteParams.get('type') === 'invite') return '/aktivasi-admin';

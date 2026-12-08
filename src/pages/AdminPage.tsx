@@ -56,9 +56,9 @@ import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
 const ADMIN_DATA_PAGE_SIZE = 250;
 
 /**
- * Reads large Admin datasets in deterministic pages so PostgREST's response
- * row cap cannot silently truncate the operational queue.
- * UI-level page navigation remains owned by each dedicated module panel.
+ * Reads large Admin datasets in deterministic 250-row requests so PostgREST's
+ * response cap cannot silently truncate the operational queue. This bounds each
+ * response, but does not yet replace UI pagination for every in-memory queue.
  */
 async function fetchAllAdminRows<T>(
   buildQuery: (from: number, to: number) => any,

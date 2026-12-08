@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 // The single primary logo and the small app icon are loaded from Admin branding.
 export const DEFAULT_LOGO = '/yuku-logo-transparent.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
-const BRANDING_CACHE_KEY = 'yuku_branding_cache_v2';
+const BRANDING_CACHE_KEY = 'yuku_branding_cache_v3';
 
 function readBrandingCache(): Branding | null {
   try {

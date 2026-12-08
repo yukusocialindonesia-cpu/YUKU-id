@@ -598,6 +598,10 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  // Keep GPS-expanded results consistent with the main marketplace rating rules.
+  if (filters.minRating !== undefined || filters.sortBy === 'rating') {
+    query = query.gt('review_count', 0);
+  }
   if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   const normalizedSearch = searchTerm.trim();

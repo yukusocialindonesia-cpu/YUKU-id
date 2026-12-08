@@ -1033,7 +1033,15 @@ BEGIN
         AND p.payment_status = 'released_to_talent'::public.payment_status_type
     ),
     'escrow_amount_held', (
-      SELECT COALESCE(sum(p.amount), 0)
+      SELECT COALESCE(sum(GREATEST(
+        p.amount - COALESCE((
+          SELECT sum(r.refund_amount)
+          FROM public.refunds r
+          WHERE r.payment_id = p.id
+            AND r.status = 'processed'::public.refund_status_type
+        ), 0),
+        0
+      )), 0)
       FROM public.payments p
       WHERE p.payment_status IN (
         'settled_held'::public.payment_status_type,

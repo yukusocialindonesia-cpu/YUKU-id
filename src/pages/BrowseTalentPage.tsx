@@ -175,8 +175,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
     sortBy,
-    minPrice: minPrice.trim() ? Math.max(0, Number(minPrice)) : undefined,
-    maxPrice: maxPrice.trim() ? Math.max(0, Number(maxPrice)) : undefined,
+    minPrice: minPrice.trim() && Number.isFinite(Number(minPrice)) ? Math.max(0, Math.floor(Number(minPrice))) : undefined,
+    maxPrice: maxPrice.trim() && Number.isFinite(Number(maxPrice)) ? Math.max(0, Math.floor(Number(maxPrice))) : undefined,
     includeAllApproved: true,
   });
 
@@ -573,11 +573,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga minimum (Rp/jam)
-              <input type="number" min="0" inputMode="numeric" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input type="number" min="0" step="1000" inputMode="numeric" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
             </label>
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga maksimum (Rp/jam)
-              <input type="number" min="0" inputMode="numeric" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
             </label>
           </div>
             <button

@@ -24,8 +24,11 @@ const config: CapacitorConfig = {
       periodCheckDelay: 600,
     },
     SplashScreen: {
-      launchShowDuration: 0,
-      backgroundColor: '#6819C8',
+      // Keep the approved horizontal wordmark and tagline visible during native startup.
+      launchShowDuration: 1600,
+      launchAutoHide: true,
+      backgroundColor: '#FFFFFF',
+      androidScaleType: 'CENTER_INSIDE',
       showSpinner: false,
     },
   },

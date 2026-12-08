@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { motion, useReducedMotion } from 'motion/react';
+import { LazyMotion, m, useReducedMotion } from 'motion/react';
 import { Search, RefreshCw } from 'lucide-react';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
@@ -341,6 +341,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   };
 
   return (
+    <LazyMotion features={() => import('../lib/motionFeatures').then((module) => module.default)}>
     <div
       className="yuku-app-home yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip bg-white text-[#24212A]"
       onTouchStart={handleTouchStart}
@@ -393,7 +394,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {Capacitor.getPlatform() !== 'android' && isMobileViewport && heroMode === 'homepage' && <motion.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
+      {Capacitor.getPlatform() !== 'android' && isMobileViewport && heroMode === 'homepage' && <m.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
         <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
           <div className="relative w-full overflow-hidden rounded-[28px] bg-[#3B1768]" style={{ background: "#FFFFFF" }}>
           {heroSlides.map((slide, index) => {
@@ -455,10 +456,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             </div>
           </div>
         </div>
-      </motion.section>}
+      </m.section>}
 
       {(Capacitor.getPlatform() === 'android' ? heroMode === 'slide' : (!isMobileViewport || heroMode === 'slide')) && (
-        <motion.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
+        <m.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
           <HeroSection
             onExploreClick={() => onNavigate('/talent')}
             onSearch={handleSearch}
@@ -467,44 +468,45 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             slides={heroSlides}
             slidesLoaded={heroSlidesLoaded}
           />
-        </motion.div>
+        </m.div>
       )}
 
       </div>
 
-      <motion.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
+      <m.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
-      </motion.div>
+      </m.div>
 
-      <motion.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
+      <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} />
-      </motion.div>
+      </m.div>
 
-      <motion.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
+      <m.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">
         <FeaturedTalentSection
           onSelectTalent={handleSelectTalent}
           onViewAllClick={() => onNavigate('/talent')}
           refreshKey={refreshKey}
           onRefreshComplete={completeRefreshTask}
         />
-      </motion.div>
+      </m.div>
 
-      <motion.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></motion.div>
+      <m.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></m.div>
 
-      <motion.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
+      <m.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}
           onNavigate={onNavigate}
         />
-      </motion.div>
+      </m.div>
 
-      <motion.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
+      <m.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
         <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Mitra</button>
         <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6819C8]">Cara Kerja</button>
         <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6819C8]">Bantuan</button>
         <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6819C8]">Jadi Talent</button>
-      </motion.nav>
+      </m.nav>
     </div>
+    </LazyMotion>
   );
 };

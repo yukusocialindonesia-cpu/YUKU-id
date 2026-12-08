@@ -56,7 +56,7 @@ function replaceProfileMetadata(html, profile, profileUrl, imageUrl) {
 }
 
 async function getCurrentBranding(env) {
-  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, "");
   const publishableKey = env.SUPABASE_PUBLISHABLE_KEY;
   if (!supabaseUrl || !publishableKey) return null;
   try {
@@ -78,7 +78,7 @@ async function getCurrentBranding(env) {
 
 function brandingAssetUrl(env, path, version) {
   if (!path || !env.SUPABASE_URL) return null;
-  const base = String(env.SUPABASE_URL).replace(/\\/$/, "");
+  const base = String(env.SUPABASE_URL).replace(/\/$/, "");
   const url = new URL(`${base}/storage/v1/object/public/branding/${String(path).split("/").map(encodeURIComponent).join("/")}`);
   if (version) url.searchParams.set("v", String(new Date(version).getTime()));
   return url.toString();

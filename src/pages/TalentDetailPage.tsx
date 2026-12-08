@@ -682,11 +682,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         {shareFeedback ? 'Tautan Disalin' : 'Bagikan Profil'}
                       </button>
                     </div>
-                    {shareFeedback && (
-                      <p role="status" aria-live="polite" className="px-3 text-right text-[11px] font-medium text-emerald-700">
-                        {shareFeedback}
-                      </p>
-                    )}
                     <div className="relative z-0 -mt-3 mx-2 rounded-[20px] border border-[#E7E7EB] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

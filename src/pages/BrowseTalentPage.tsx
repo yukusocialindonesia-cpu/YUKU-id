@@ -217,7 +217,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
           ? fetchTalentsFromSupabase(undefined, 0, searchTerm, { ...getMarketplaceFilters(), talentIds: nearbyIds })
-          : Promise.resolve({ talents: [] as TalentProfile[], nextOffset: 0, hasMore: false }),
+          : Promise.resolve([] as TalentProfile[]),
       ]);
 
       if (requestId !== searchRequestRef.current) return;

@@ -312,11 +312,11 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       {loading && <p className="text-xs text-slate-500">Memuat pengaturan…</p>}
       {message && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{message}</p>}
       {error && <p className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
-      <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={busy || loading} onClick={() => void save()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+      <div className="sticky bottom-2 z-40 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xl backdrop-blur sm:flex-row">
+        <button type="button" disabled={busy || loading} onClick={() => void save()} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Simpan Tampilan
         </button>
-        <button type="button" disabled={busy || loading} onClick={() => void reset()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">
+        <button type="button" disabled={busy || loading} onClick={() => void reset()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">
           <RotateCcw className="h-4 w-4" /> Kembali ke Bawaan
         </button>
       </div>

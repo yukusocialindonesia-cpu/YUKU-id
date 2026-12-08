@@ -9,6 +9,31 @@ interface SearchActivityWidgetProps {
   onSearch: (activity: string, city: string) => void;
 }
 
+const CITY_PAGE_SIZE = 1000;
+
+async function fetchTalentCitiesFromSupabase(): Promise<string[]> {
+  const cities: string[] = [];
+  let offset = 0;
+
+  while (true) {
+    const { data, error } = await supabase
+      .from('talent_profiles')
+      .select('id, city')
+      .not('city', 'is', null)
+      .order('id', { ascending: true })
+      .range(offset, offset + CITY_PAGE_SIZE - 1);
+
+    if (error) throw error;
+
+    const rows = data ?? [];
+    cities.push(...rows.map((row) => row.city).filter((city): city is string => Boolean(city?.trim())));
+    if (rows.length < CITY_PAGE_SIZE) break;
+    offset += rows.length;
+  }
+
+  return cities;
+}
+
 export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSearch }) => {
   const [categories, setCategories] = useState<ActivityCategory[]>([]);
   const [talentCities, setTalentCities] = useState<string[]>([]);
@@ -22,17 +47,16 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [catsData, citiesResult] = await Promise.all([
+      const [catsData, cities] = await Promise.all([
         fetchCategoriesFromSupabase(),
-        supabase.from('talent_profiles').select('city').not('city', 'is', null),
+        fetchTalentCitiesFromSupabase().catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : String(error);
+          console.info('YUKU: daftar kota Talent tidak tersedia; memakai direktori kota Indonesia.', message);
+          return [];
+        }),
       ]);
       setCategories(catsData);
-      if (citiesResult.error) {
-        console.info('YUKU: daftar kota Talent tidak tersedia; memakai direktori kota Indonesia.', citiesResult.error.message);
-        setTalentCities([]);
-      } else {
-        setTalentCities((citiesResult.data ?? []).map((row) => row.city).filter((city): city is string => Boolean(city?.trim())));
-      }
+      setTalentCities(cities);
     } catch (err: any) {
       setErrorMsg(err.message || 'Gagal memuat pilihan pencarian dari Supabase.');
     } finally {

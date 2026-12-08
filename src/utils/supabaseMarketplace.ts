@@ -224,6 +224,37 @@ export interface MarketplaceTalentFilters {
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
   let activityTalentIds: string[] | null = null;
+  let serviceSearchTalentIds: string[] = [];
+  const normalizedSearch = searchTerm.trim();
+  if (normalizedSearch) {
+    // Search approved, active custom offers as well as public profile fields.
+    // Paginate so the Supabase 1,000-row response cap cannot hide matches.
+    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\\\async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
+  let activityTalentIds: string[] | null = null;');
+    const searchPattern = '"%' + escapedSearch + '%"';
+    const matchingServiceTalentIds = new Set<string>();
+    const servicePageSize = 1000;
+    let serviceOffset = 0;
+    while (true) {
+      const { data: matchingServices, error: serviceSearchError } = await supabase
+        .from('talent_services')
+        .select('id, talent_id')
+        .eq('approval_status', 'approved')
+        .eq('is_active', true)
+        .or('custom_title.ilike.' + searchPattern + ',custom_description.ilike.' + searchPattern)
+        .order('id', { ascending: true })
+        .range(serviceOffset, serviceOffset + servicePageSize - 1);
+      if (serviceSearchError) {
+        throw new Error(`Gagal mencari layanan Talent: ${serviceSearchError.message} (${serviceSearchError.code || 'UNKNOWN'})`);
+      }
+      (matchingServices || []).forEach((row) => {
+        if (row.talent_id) matchingServiceTalentIds.add(row.talent_id);
+      });
+      if (!matchingServices || matchingServices.length < servicePageSize) break;
+      serviceOffset += servicePageSize;
+    }
+    serviceSearchTalentIds = [...matchingServiceTalentIds];
+  }
   if (filters.activity && filters.activity !== 'all') {
     // Supabase may cap a response at 1,000 rows. Page through all matching
     // services so activity discovery does not silently omit Talent at scale.
@@ -297,14 +328,19 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (activityTalentIds) query = query.in('id', activityTalentIds);
 
-  // Search di server agar hasil tidak terbatas pada batch yang sudah dimuat browser.
-  const normalizedSearch = searchTerm.trim();
+  // Search in profile fields and approved custom service titles/descriptions.
   if (normalizedSearch) {
-    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\$&');
+    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\\\$&');
     const pattern = '"%' + escapedSearch + '%"';
-    query = query.or(
-      'display_name.ilike.' + pattern + ',headline.ilike.' + pattern + ',bio.ilike.' + pattern
-    );
+    const searchConditions = [
+      'display_name.ilike.' + pattern,
+      'headline.ilike.' + pattern,
+      'bio.ilike.' + pattern,
+    ];
+    if (serviceSearchTalentIds.length > 0) {
+      searchConditions.push('id.in.(' + serviceSearchTalentIds.join(',') + ')');
+    }
+    query = query.or(searchConditions.join(','));
   }
 
   if (limit !== undefined) {

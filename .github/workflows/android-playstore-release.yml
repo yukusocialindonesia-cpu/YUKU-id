@@ -93,11 +93,12 @@ jobs:
               raise SystemExit("Could not isolate the YUKU symbol from the approved horizontal logo")
           mark = mark.crop(bounds)
           # Recolor only the symbol; retain its original alpha contour.
-          white = Image.new("RGBA", mark.size, (255, 255, 255, 0))
-          white.putalpha(mark.getchannel("A"))
+          white_mark = Image.new("RGBA", mark.size, (255, 255, 255, 0))
+          white_mark.putalpha(mark.getchannel("A"))
           foreground = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
-          white.thumbnail((270, 270), Image.Resampling.LANCZOS)
-          foreground.alpha_composite(white, ((432-white.width)//2, (432-white.height)//2))
+          foreground_mark = white_mark.copy()
+          foreground_mark.thumbnail((270, 270), Image.Resampling.LANCZOS)
+          foreground.alpha_composite(foreground_mark, ((432-foreground_mark.width)//2, (432-foreground_mark.height)//2))
           os.makedirs("android/app/src/main/res/drawable-nodpi", exist_ok=True)
           foreground.save("android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png", optimize=True)
           # Generate legacy launcher PNGs too, for older Android launchers and package scanners.
@@ -115,7 +116,7 @@ jobs:
                       c1, c2 = (121, 40, 202), (236, 0, 140)
                   color = tuple(round(c1[i]*(1-a)+c2[i]*a) for i in range(3)) + (255,)
                   draw.line((0, y, size, y), fill=color)
-              symbol = white.copy()
+              symbol = white_mark.copy()
               symbol.thumbnail((int(size*0.62), int(size*0.62)), Image.Resampling.LANCZOS)
               canvas.alpha_composite(symbol, ((size-symbol.width)//2, (size-symbol.height)//2))
               folder = f"android/app/src/main/res/mipmap-{density}"

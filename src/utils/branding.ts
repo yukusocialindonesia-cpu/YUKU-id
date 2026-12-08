@@ -55,8 +55,14 @@ let loaded = true;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
-const toUrl = (path: string | null | undefined, fallback: string) =>
-  path ? supabase.storage.from('branding').getPublicUrl(path).data.publicUrl : fallback;
+const toUrl = (path: string | null | undefined, fallback: string, version?: string | null) => {
+  if (!path) return fallback;
+  const publicUrl = supabase.storage.from('branding').getPublicUrl(path).data.publicUrl;
+  if (!version) return publicUrl;
+  const url = new URL(publicUrl);
+  url.searchParams.set('v', version);
+  return url.toString();
+};
 
 function notifyBranding() {
   listeners.forEach((listener) => listener(current, loaded));
@@ -66,7 +72,7 @@ export async function refreshBranding(): Promise<void> {
   try {
     const { data, error } = await (supabase as any)
       .from('site_branding')
-      .select('logo_path, icon_path')
+      .select('logo_path, icon_path, updated_at')
       .eq('id', true)
       .maybeSingle();
 
@@ -78,8 +84,8 @@ export async function refreshBranding(): Promise<void> {
     }
 
     current = {
-      logoUrl: toUrl(data.logo_path, DEFAULT_LOGO),
-      iconUrl: toUrl(data.icon_path, DEFAULT_ICON),
+      logoUrl: toUrl(data.logo_path, DEFAULT_LOGO, data.updated_at),
+      iconUrl: toUrl(data.icon_path, DEFAULT_ICON, data.updated_at),
     };
     writeBrandingCache(current);
     loaded = true;

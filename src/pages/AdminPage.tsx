@@ -480,6 +480,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setApprovedTalentServices([]);
         setTalentServiceHistory([]);
         setPendingIdentityChanges([]);
+        }
       } else {
         setTalents([]);
         setPendingTalentServices([]);
@@ -552,6 +553,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setPayouts([]);
         setRefunds([]);
         setCustomerCancellationCases([]);
+        }
       } else {
         setPayouts([]);
         setRefunds([]);
@@ -588,6 +590,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       } catch (sectionError: any) {
         loadWarnings.push(`Booking: ${sectionError?.message || 'gagal dimuat'}`);
         setBookings([]);
+        }
       } else {
         setBookings([]);
       }
@@ -652,6 +655,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         loadWarnings.push(`Support: ${sectionError?.message || 'gagal dimuat'}`);
         setCustomerKtps([]);
         setReports([]);
+        }
       } else {
         setCustomerKtps([]);
         setReports([]);

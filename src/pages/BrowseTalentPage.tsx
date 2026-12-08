@@ -606,9 +606,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       iconName={cat.iconName}
                       title={cat.title}
                       isAndroidNative={isAndroidNative}
-                      variant="explore"
                     />
-                    <span className="w-full line-clamp-2 text-center text-[10px] font-extrabold leading-[1.25] tracking-[-0.01em]">{cat.title}</span>
+                    <span className="relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs">{cat.title}</span>
                   </button>
                 );
               })}

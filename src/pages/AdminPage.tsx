@@ -344,6 +344,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
     setIsLoading(true);
     setErrorMessage(null);
+    const loadWarnings: string[] = [];
 
     try {
       if (isSuperAdmin) {
@@ -364,6 +365,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // TALENT: profile curation, KTP Talent, service and display-name reviews.
       if (canTalent) {
+        try {
         const { data: talentRows, error: talentErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('talent_profiles').select('*').order('created_at', { ascending: false }).range(from, to)
         );
@@ -418,7 +420,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         ]);
         setServiceQueueError(serviceRequestError?.message || null);
         if (serviceRequestError) console.warn('Gagal membaca antrean layanan Talent:', serviceRequestError.message);
+        if (serviceRequestError) loadWarnings.push(`Antrean layanan Talent: ${serviceRequestError.message}`);
         if (identityRequestError) console.warn('Gagal membaca antrean perubahan identitas:', identityRequestError.message);
+        if (identityRequestError) loadWarnings.push(`Perubahan identitas Talent: ${identityRequestError.message}`);
         setApprovedTalentServices(approvedServices || []);
         setTalentServiceHistory(serviceHistory || []);
 
@@ -467,6 +471,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           ...r,
           talent_name: identityTalentMap.get(r.talent_id)?.display_name || 'Talent',
         })));
+      } catch (sectionError: any) {
+        loadWarnings.push(`Talent: ${sectionError?.message || 'gagal dimuat'}`);
+        setTalents([]);
+        setPendingTalentServices([]);
+        setApprovedTalentServices([]);
+        setTalentServiceHistory([]);
+        setPendingIdentityChanges([]);
       } else {
         setTalents([]);
         setPendingTalentServices([]);
@@ -477,6 +488,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // FINANCE: payout, refunds, customer cancellation cases and affiliate data.
       if (canFinance) {
+        try {
         const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('payout_requests').select('*').order('created_at', { ascending: false }).range(from, to)
         );
@@ -533,6 +545,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           customer_name: caseCustomerMap.get(c.customer_id) || 'Member YUKU',
           booking_code: caseBookingMap.get(c.booking_id) || c.booking_id,
         })) as CustomerCancellationCaseItem[]);
+      } catch (sectionError: any) {
+        loadWarnings.push(`Keuangan: ${sectionError?.message || 'gagal dimuat'}`);
+        setPayouts([]);
+        setRefunds([]);
+        setCustomerCancellationCases([]);
       } else {
         setPayouts([]);
         setRefunds([]);
@@ -541,6 +558,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // BOOKING: Admin receives operational fields only; Super Admin keeps full audit data.
       if (canBooking) {
+        try {
         if (isSuperAdmin) {
           const { data: bookingRows, error: bookingErr } = await fetchAllAdminRows<any>((from, to) =>
             supabase.from('bookings').select('*').order('created_at', { ascending: false }).range(from, to)
@@ -565,12 +583,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           enrichedBookings = (bookingRows || []) as AdminBookingItem[];
         }
         setBookings(enrichedBookings);
+      } catch (sectionError: any) {
+        loadWarnings.push(`Booking: ${sectionError?.message || 'gagal dimuat'}`);
+        setBookings([]);
       } else {
         setBookings([]);
       }
 
       // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
       if (canSupport) {
+        try {
         const { data: allIdentityRows, error: identityFetchError } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('user_identities')
             .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
@@ -624,6 +646,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             booking_status: bInfo?.status || null,
           } as AdminReportItem;
         }));
+      } catch (sectionError: any) {
+        loadWarnings.push(`Support: ${sectionError?.message || 'gagal dimuat'}`);
+        setCustomerKtps([]);
+        setReports([]);
       } else {
         setCustomerKtps([]);
         setReports([]);
@@ -636,6 +662,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         );
         if (promoErr) {
           if (promoErr.code === '42P01' || promoErr.message.includes('promotions')) setPromoMigrationMissing(true);
+          else loadWarnings.push(`Promosi: ${promoErr.message}`);
           setPromoPosters([]);
         } else {
           setPromoMigrationMissing(false);
@@ -645,6 +672,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         setPromoPosters([]);
         setDashboardMetrics(null);
         setDashboardMetricsError(null);
+      }
+
+      if (loadWarnings.length > 0) {
+        setErrorMessage(`Sebagian data Admin gagal dimuat: ${loadWarnings.join(' · ')}. Modul lain tetap dapat digunakan.`);
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Gagal memuat data panel admin.');

@@ -303,6 +303,18 @@ begin
     RAISE EXCEPTION 'Pembersihan dibatalkan: masih ada laporan atau sengketa aktif.';
   END IF;
 
+  -- Preserve the complete cancellation/refund decision trail for both Customer and Talent.
+  -- Any linked case requires manual retention review before account cleanup.
+  IF EXISTS (
+    SELECT 1
+    FROM public.customer_cancellation_cases cc
+    LEFT JOIN public.bookings b ON b.id = cc.booking_id
+    WHERE cc.customer_id = ANY(v_current_ids)
+       OR b.talent_id = ANY(v_current_ids)
+  ) THEN
+    RAISE EXCEPTION 'Pembersihan dibatalkan: masih ada riwayat kasus pembatalan yang harus dipertahankan dan ditinjau manual.';
+  END IF;
+
   IF EXISTS (
     SELECT 1 FROM public.referral_rewards rr
     WHERE rr.referrer_id = ANY(v_current_ids)

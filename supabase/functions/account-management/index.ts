@@ -132,7 +132,7 @@ Deno.serve(async (req: Request) => {
         const { data: cleanupPlan, error: planError } = await serviceClient.rpc('get_bulk_customer_talent_cleanup_plan');
         if (planError || !cleanupPlan) throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
         if (Array.isArray(cleanupPlan.pending_auth_user_ids) && cleanupPlan.pending_auth_user_ids.length > 0) {
-          return json({ error: 'Ada proses penghapusan sebelumnya yang belum selesai. Selesaikan finalisasi tertunda melalui Periksa status akun tersebut sebelum mencoba kembali.' }, 409);
+          return json({ error: 'Ada proses penghapusan akun lama yang belum selesai. Lakukan pemeriksaan pemulihan manual sebelum menghapus akun lain.' }, 409);
         }
 
         const { data: storagePlan, error: filesError } = await serviceClient.rpc('get_customer_talent_account_storage_plan', {

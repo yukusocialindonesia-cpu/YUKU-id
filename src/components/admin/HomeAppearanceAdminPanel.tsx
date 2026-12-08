@@ -212,6 +212,15 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     '--yuku-home-title-size': settings.home_title_size + 'px',
     '--yuku-home-description-size': settings.home_description_size + 'px',
     '--yuku-home-content-offset-y': settings.home_content_offset_y + 'px',
+    margin: 0,
+    padding: '44px 0 0',
+    display: 'block',
+    position: 'relative',
+    isolation: 'isolate',
+    overflow: 'visible',
+    background: previewBackground,
+    backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
+    backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
     backgroundColor: settings.home_bg_color,
   } as React.CSSProperties;
 

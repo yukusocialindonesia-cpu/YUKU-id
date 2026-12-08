@@ -1100,6 +1100,7 @@ BEGIN
       FROM public.payments p
       WHERE p.payment_status IN (
         'settled_held'::public.payment_status_type,
+        'disputed_hold'::public.payment_status_type,
         'released_to_talent'::public.payment_status_type
       )
         AND NOT EXISTS (

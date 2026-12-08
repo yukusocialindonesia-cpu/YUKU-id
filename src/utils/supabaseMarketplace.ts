@@ -253,6 +253,8 @@ export interface MarketplaceTalentFilters {
   minRating?: number;
   /** Include every approved profile in Jelajah, even when not currently bookable. */
   includeAllApproved?: boolean;
+  /** Restrict results to a precomputed set, used by GPS discovery while retaining all search filters. */
+  talentIds?: string[];
 }
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
@@ -370,6 +372,11 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
 
   if (!filters.includeAllApproved) {
     query = query.eq('is_accepting_bookings', true);
+  }
+
+  if (filters.talentIds) {
+    if (filters.talentIds.length === 0) return { talents: [], rawCount: 0 };
+    query = query.in('id', [...new Set(filters.talentIds)]);
   }
 
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);

@@ -1034,11 +1034,14 @@ BEGIN
     'gmv_completed_paid', (
       SELECT COALESCE(sum(b.gross_amount), 0)
       FROM public.bookings b
-      JOIN public.payments p ON p.booking_id = b.id
       WHERE b.status = 'completed'::public.booking_status_type
-        AND p.payment_status IN (
-          'settled_held'::public.payment_status_type,
-          'released_to_talent'::public.payment_status_type
+        AND EXISTS (
+          SELECT 1 FROM public.payments p
+          WHERE p.booking_id = b.id
+            AND p.payment_status IN (
+              'settled_held'::public.payment_status_type,
+              'released_to_talent'::public.payment_status_type
+            )
         )
     ),
     'platform_commission_realized', (

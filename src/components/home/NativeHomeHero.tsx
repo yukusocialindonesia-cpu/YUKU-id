@@ -36,7 +36,13 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   <section
     className="yuku-android-home-hero"
     aria-label="Cari teman aktivitas"
-    style={{ color: settings.home_text_color, textAlign: settings.home_text_align }}
+    style={{
+      color: settings.home_text_color,
+      textAlign: settings.home_text_align,
+      position: 'relative',
+      zIndex: 1,
+      padding: '14px 18px 62px',
+    }}
   >
     <div
       className="yuku-android-home-copy"
@@ -46,13 +52,28 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         transform: 'translateY(' + settings.home_content_offset_y + 'px)',
       }}
     >
-      <p className="yuku-android-home-eyebrow">{settings.home_eyebrow}</p>
-      <h1>{settings.home_title}</h1>
-      <p className="yuku-android-home-description">{settings.home_description}</p>
+      <p
+        className="yuku-android-home-eyebrow"
+        style={{ margin: '0 0 7px', color: settings.home_text_color, opacity: 0.82, fontSize: 10, fontWeight: 850, lineHeight: 1.25, letterSpacing: '0.15em' }}
+      >
+        {settings.home_eyebrow}
+      </p>
+      <h1
+        style={{ whiteSpace: 'pre-line', margin: '0 0 8px', color: settings.home_text_color, fontSize: settings.home_title_size, fontWeight: 850, lineHeight: 1.08, letterSpacing: '-0.045em' }}
+      >
+        {settings.home_title}
+      </h1>
+      <p
+        className="yuku-android-home-description"
+        style={{ margin: '0 0 12px', color: settings.home_text_color, opacity: 0.9, fontSize: settings.home_description_size, fontWeight: 500, lineHeight: 1.4 }}
+      >
+        {settings.home_description}
+      </p>
     </div>
     <form
       className="yuku-android-home-search"
       role="search"
+      style={{ display: 'flex', minHeight: 46, alignItems: 'center', gap: 10, padding: '0 13px', border: '1px solid rgba(255,255,255,.48)', borderRadius: 14, background: 'rgba(255,255,255,.20)', color: '#FFFFFF', boxShadow: '0 8px 22px rgba(20,5,45,.14)' }}
       onSubmit={(event) => {
         event.preventDefault();
         onSearch();
@@ -65,9 +86,15 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         onChange={(event) => onSearchValueChange(event.target.value)}
         placeholder={settings.home_search_placeholder}
         aria-label="Cari aktivitas atau kota"
+        style={{ width: '100%', minWidth: 0, minHeight: 44, padding: 0, border: 0, outline: 0, background: 'transparent', color: '#FFFFFF', fontSize: 13, boxShadow: 'none' }}
       />
     </form>
-    <button type="button" className="yuku-android-home-cta" onClick={onSearch}>
+    <button
+      type="button"
+      className="yuku-android-home-cta"
+      onClick={onSearch}
+      style={{ display: 'inline-flex', minHeight: 38, alignItems: 'center', gap: 7, marginTop: 9, padding: 0, border: 0, background: 'transparent', color: settings.home_text_color, fontSize: 12, fontWeight: 800, lineHeight: 1.25 }}
+    >
       {settings.home_cta_text} <span aria-hidden="true">→</span>
     </button>
   </section>

@@ -63,7 +63,7 @@ jobs:
 
       - name: Publish OTA bundle to Supabase
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # Manual runs use the supplied version. Main pushes use the unique
           # GitHub run ID so every published OTA is strictly newer than prior releases.

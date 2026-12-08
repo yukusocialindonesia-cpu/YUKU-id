@@ -993,10 +993,17 @@ BEGIN
       WHERE u.role = 'talent'::public.user_role_type
     ),
     'talents_waiting_review', (
-      SELECT count(*) FROM public.talent_profiles tp
+      SELECT count(*)
+      FROM public.talent_profiles tp
       JOIN public.users u ON u.id = tp.id
+      LEFT JOIN public.user_identities ui ON ui.id = tp.id
       WHERE u.role = 'talent'::public.user_role_type
-        AND tp.is_approved IS NOT TRUE
+        AND (
+          tp.is_approved IS NOT TRUE
+          OR ui.ktp_verification_status IS DISTINCT FROM 'verified'::public.ktp_status_type
+          OR u.account_status IS DISTINCT FROM 'active'::public.account_status_type
+          OR u.is_verified_18 IS NOT TRUE
+        )
     ),
     'pending_payment_bookings', (
       SELECT count(*) FROM public.bookings b
@@ -1014,11 +1021,14 @@ BEGIN
     'completed_paid_bookings', (
       SELECT count(*)
       FROM public.bookings b
-      JOIN public.payments p ON p.booking_id = b.id
       WHERE b.status = 'completed'::public.booking_status_type
-        AND p.payment_status IN (
-          'settled_held'::public.payment_status_type,
-          'released_to_talent'::public.payment_status_type
+        AND EXISTS (
+          SELECT 1 FROM public.payments p
+          WHERE p.booking_id = b.id
+            AND p.payment_status IN (
+              'settled_held'::public.payment_status_type,
+              'released_to_talent'::public.payment_status_type
+            )
         )
     ),
     'gmv_completed_paid', (
@@ -1035,9 +1045,12 @@ BEGIN
       SELECT COALESCE(sum(cr.net_platform_revenue), 0)
       FROM public.commission_records cr
       JOIN public.bookings b ON b.id = cr.booking_id
-      JOIN public.payments p ON p.booking_id = b.id
       WHERE b.status = 'completed'::public.booking_status_type
-        AND p.payment_status = 'released_to_talent'::public.payment_status_type
+        AND EXISTS (
+          SELECT 1 FROM public.payments p
+          WHERE p.booking_id = b.id
+            AND p.payment_status = 'released_to_talent'::public.payment_status_type
+        )
     ),
     'escrow_amount_held', (
       SELECT COALESCE(sum(GREATEST(

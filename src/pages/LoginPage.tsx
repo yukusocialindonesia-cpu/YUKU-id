@@ -9,9 +9,10 @@ import { ResendConfirmation } from '../components/auth/ResendConfirmation';
 
 interface LoginPageProps {
   onNavigate: (path: AppRoute) => void;
+  onLoginSuccessNavigate: (path: AppRoute) => void;
 }
 
-export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
+export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccessNavigate }) => {
   const { refreshRole } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -95,9 +96,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
         await refreshRole();
 
         setSuccessMsg(`Selamat datang kembali, ${data.user.email}!`);
-        // Navigasi langsung setelah autentikasi berhasil agar tidak kembali
-        // ke halaman lama/default saat state aplikasi masih berpindah.
-        onNavigate(targetRoute);
+        // Ganti entri login agar tombol Back tidak membuka form login lagi.
+        onLoginSuccessNavigate(targetRoute);
       }
     } catch (err: any) {
       setErrorMsg(translateAuthError(err) || 'Gagal masuk ke akun.');

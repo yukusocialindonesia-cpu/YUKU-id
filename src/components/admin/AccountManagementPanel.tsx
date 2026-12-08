@@ -275,6 +275,7 @@ export const AccountManagementPanel: React.FC = () => {
               ['Finalisasi login tertunda', bulkAudit.pendingAuthCount],
               ['Identitas/KTP', bulkAudit.identities],
               ['Laporan akun target', bulkAudit.reports],
+              ['Riwayat kasus pembatalan', bulkAudit.cancellationCases],
               ['Referral akun target', bulkAudit.referrals],
               ['Bukti QRIS akun target', bulkAudit.qrisSubmissions],
               ['QRIS disetujui', bulkAudit.approvedQris],
@@ -296,6 +297,12 @@ export const AccountManagementPanel: React.FC = () => {
             <p className="mt-1 text-[11px] leading-relaxed text-amber-900">Sistem menemukan transaksi selesai, pembayaran diteruskan, QRIS disetujui, dan riwayat payout. Karena Anda telah mengonfirmasi seluruhnya data percobaan, catatan terkait akan ikut dibersihkan setelah frasa konfirmasi dimasukkan.</p>
           </div>
         )}
+        {Number(bulkAudit?.cancellationCases || 0) > 0 && (
+          <div className="mt-3 rounded-xl border border-rose-300 bg-rose-100 p-3" role="alert">
+            <p className="text-xs font-black text-rose-950">Penghapusan massal diblokir</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-rose-900">Ditemukan riwayat kasus pembatalan yang terhubung dengan akun target. Riwayat keputusan refund dan pemeriksaan Admin harus dipertahankan; selesaikan peninjauan retensi secara manual terlebih dahulu.</p>
+          </div>
+        )}
         {bulkAudit && (
           <div className="mt-4 rounded-xl border border-rose-300 bg-white p-3">
             <p className="text-xs font-black text-rose-950">Penghapusan permanen seluruh akun percobaan</p>
@@ -311,11 +318,11 @@ export const AccountManagementPanel: React.FC = () => {
             />
             <button
               onClick={() => void runBulkDelete()}
-              disabled={bulkDeleteConfirm !== 'HAPUS SEMUA MEMBER & TALENT' || bulkDeleteLoading || bulkAuditLoading || loading}
+              disabled={bulkDeleteConfirm !== 'HAPUS SEMUA MEMBER & TALENT' || Number(bulkAudit?.cancellationCases || 0) > 0 || bulkDeleteLoading || bulkAuditLoading || loading}
               className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
               {bulkDeleteLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldAlert className="h-4 w-4" />}
-              {bulkDeleteLoading ? 'Memproses penghapusan…' : 'Hapus permanen semua Member & Talent'}
+              {bulkDeleteLoading ? 'Memproses penghapusan…' : Number(bulkAudit?.cancellationCases || 0) > 0 ? 'Penghapusan diblokir: ada kasus pembatalan' : 'Hapus permanen semua Member & Talent'}
             </button>
           </div>
         )}

@@ -129,15 +129,12 @@ BEGIN
 END;
 $function$;
 
-create or replace function public.purge_bulk_customer_talent_accounts(
-  p_actor_id uuid,
-  p_expected_user_ids uuid[]
-)
-returns jsonb
-language plpgsql
-security definer
-set search_path = ''
-as $function$
+CREATE OR REPLACE FUNCTION public.purge_bulk_customer_talent_accounts(p_actor_id uuid, p_expected_user_ids uuid[])
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
 declare
   v_current_ids uuid[];
   v_fk record;
@@ -359,7 +356,7 @@ begin
       join pg_attribute parent_att on parent_att.attrelid = parent.oid and parent_att.attnum = c.confkey[1]
       where c.contype = 'f'
         -- Preserve SET NULL history/actor rows; only collect rows that block parent deletion.
-        and c.confdeltype in ('a', 'r')
+        and c.confdeltype in ('a', 'r', 'c')
         and array_length(c.conkey, 1) = 1
         and array_length(c.confkey, 1) = 1
         and child_ns.nspname = 'public'
@@ -453,7 +450,8 @@ begin
     'preserved_global_settings', true
   );
 end;
-$function$;
+$function$
+
 
 CREATE OR REPLACE FUNCTION public.admin_review_ktp(
   p_user_id uuid,

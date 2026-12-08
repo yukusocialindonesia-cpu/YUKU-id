@@ -275,7 +275,7 @@ export const AccountManagementPanel: React.FC = () => {
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
                         <p className="text-[11px] leading-relaxed text-slate-700">Hapus hanya akun ini beserta login, profil, file milik akun, dan data terkait. Akun lain tidak terpengaruh. Riwayat audit Admin tetap disimpan.</p>
                         {singleDeleteConfirmId !== account.id ? (
-                          <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
+                          <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
                             <Trash2 className="h-4 w-4" /> Hapus akun ini
                           </button>
                         ) : (

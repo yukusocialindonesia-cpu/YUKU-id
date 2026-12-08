@@ -1500,7 +1500,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('home_appearance')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'home_appearance' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1545,7 +1545,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('/admin/merchant-partners')}
-            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 sm:min-h-11 sm:w-full'}
+            className={'aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px]'}
           >
             <Building className="h-4 w-4 text-amber-600" />
             <span className="text-[10px] font-semibold sm:text-[11px]">Review Merchant</span>

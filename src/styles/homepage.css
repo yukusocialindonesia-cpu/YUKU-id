@@ -224,29 +224,8 @@
     padding-bottom: 4px !important;
   }
 
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button {
-    min-height: 48px !important;
-    min-width: 84px !important;
-    gap: 3px !important;
-    padding: 4px 5px !important;
-    border-radius: 10px !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button > span:first-child {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 8px !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button > span:first-child svg {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button > span:last-child {
-    font-size: 9px !important;
-    line-height: 1.1 !important;
-  }
+  /* Category tile sizing is owned by the shared React component and its Tailwind classes.
+     Do not override the tile or its pictogram here; keep Jelajah's horizontal carousel intact. */
 
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] {
     margin-top: 4px !important;

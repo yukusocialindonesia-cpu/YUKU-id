@@ -363,7 +363,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (
         <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color, textAlign: homeAppearance.home_text_align }}>
-          <div className="yuku-android-home-copy">
+          <div className="yuku-android-home-copy" style={{ maxWidth: homeAppearance.home_text_width + 'px', margin: homeAppearance.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + homeAppearance.home_content_offset_y + 'px)' }}>
             <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
             <h1>{homeAppearance.home_title}</h1>
             <p className="yuku-android-home-description">{homeAppearance.home_description}</p>

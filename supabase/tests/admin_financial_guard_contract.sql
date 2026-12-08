@@ -7,6 +7,15 @@ DECLARE
   v_booking_update_guard text;
   v_refund_rpc text;
 BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname = 'public'
+      AND tablename = 'admin_audit_logs'
+      AND indexname = 'idx_admin_audit_logs_created_at_id'
+  ) THEN
+    RAISE EXCEPTION 'Admin audit feed requires a created_at/id pagination index.';
+  END IF;
+
   SELECT pg_get_functiondef('public.guard_booking_status_actor()'::regprocedure)
   INTO v_booking_guard;
 

@@ -2,7 +2,7 @@
 DO $test$
 DECLARE
   v_booking_guard text;
-  v_bulk_purge text;
+  v_single_purge text;
   v_ktp_review text;
   v_booking_update_guard text;
   v_refund_rpc text;
@@ -27,20 +27,20 @@ BEGIN
   END IF;
 
   SELECT pg_get_functiondef('public.purge_customer_talent_account(uuid,uuid)'::regprocedure)
-  INTO v_bulk_purge;
+  INTO v_single_purge;
 
   IF to_regprocedure('public.purge_bulk_customer_talent_accounts(uuid,uuid[])') IS NOT NULL THEN
     RAISE EXCEPTION 'Bulk account deletion RPC must be removed.';
   END IF;
 
-  IF position('public.bookings' IN v_bulk_purge) = 0
-     OR position('public.payments' IN v_bulk_purge) = 0
-     OR position('public.payout_requests' IN v_bulk_purge) = 0
-     OR position('public.refunds' IN v_bulk_purge) = 0
-     OR position('public.reports_complaints' IN v_bulk_purge) = 0
-     OR position('public.talent_earnings' IN v_bulk_purge) = 0
-     OR position('public.payout_earnings_allocations' IN v_bulk_purge) = 0
-     OR position('public.customer_cancellation_cases' IN v_bulk_purge) = 0 THEN
+  IF position('public.bookings' IN v_single_purge) = 0
+     OR position('public.payments' IN v_single_purge) = 0
+     OR position('public.payout_requests' IN v_single_purge) = 0
+     OR position('public.refunds' IN v_single_purge) = 0
+     OR position('public.reports_complaints' IN v_single_purge) = 0
+     OR position('public.talent_earnings' IN v_single_purge) = 0
+     OR position('public.payout_earnings_allocations' IN v_single_purge) = 0
+     OR position('public.customer_cancellation_cases' IN v_single_purge) = 0 THEN
     RAISE EXCEPTION 'Bulk account cleanup is missing one or more financial/operational blockers.';
   END IF;
 

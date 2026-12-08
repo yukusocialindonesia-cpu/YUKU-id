@@ -1103,6 +1103,76 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     }
   };
 
+  // Save the Talent avatar independently from rates and profile text fields.
+  const handleProfileAvatarSave = async () => {
+    if (!currentUser || !profileAvatarFile) return;
+
+    if (profileAvatarFile.size > 10 * 1024 * 1024) {
+      setErrorMessage('Ukuran foto profil maksimal 10 MB.');
+      return;
+    }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(profileAvatarFile.type)) {
+      setErrorMessage('Format foto profil harus JPG, PNG, atau WebP.');
+      return;
+    }
+
+    setIsSubmittingAction(true);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    let newlyUploadedAvatarPath: string | null = null;
+    try {
+      const compressedAvatar = await compressProfileImage(profileAvatarFile);
+      newlyUploadedAvatarPath = currentUser.id + '/avatar_' + Date.now() + '.webp';
+
+      const { error: uploadError } = await supabase.storage
+        .from('avatars')
+        .upload(newlyUploadedAvatarPath, compressedAvatar, { upsert: false, contentType: 'image/webp' });
+      if (uploadError) throw new Error('Gagal mengunggah foto profil: ' + uploadError.message);
+
+      const newAvatarUrl = supabase.storage.from('avatars').getPublicUrl(newlyUploadedAvatarPath).data.publicUrl;
+      const { error: updateError } = await supabase
+        .from('talent_profiles')
+        .update({ avatar_url: newAvatarUrl, updated_at: new Date().toISOString() })
+        .eq('id', currentUser.id);
+      if (updateError) throw updateError;
+
+      const savedAvatarPath = newlyUploadedAvatarPath;
+      newlyUploadedAvatarPath = null;
+
+      setProfile((current) => current ? { ...current, avatar_url: newAvatarUrl } : current);
+      setProfileAvatarFile(null);
+      setSuccessMessage('Foto profil Talent berhasil diperbarui!');
+
+      if (profile?.avatar_url) {
+        try {
+          const oldUrl = new URL(profile.avatar_url);
+          const marker = '/storage/v1/object/public/avatars/';
+          const markerIndex = oldUrl.pathname.indexOf(marker);
+          const oldPath = markerIndex >= 0
+            ? decodeURIComponent(oldUrl.pathname.slice(markerIndex + marker.length))
+            : '';
+          if (oldPath.startsWith(currentUser.id + '/avatar_') && oldPath !== savedAvatarPath) {
+            const { error: cleanupError } = await supabase.storage.from('avatars').remove([oldPath]);
+            if (cleanupError) console.warn('YUKU: avatar Talent lama belum berhasil dibersihkan', cleanupError);
+          }
+        } catch (cleanupError) {
+          console.warn('YUKU: gagal memproses pembersihan avatar Talent lama', cleanupError);
+        }
+      }
+
+      await loadDashboardData(currentUser.id);
+    } catch (err: any) {
+      if (newlyUploadedAvatarPath) {
+        const { error: cleanupError } = await supabase.storage.from('avatars').remove([newlyUploadedAvatarPath]);
+        if (cleanupError) console.warn('YUKU: avatar Talent baru gagal dibersihkan setelah penyimpanan foto gagal', cleanupError);
+      }
+      setErrorMessage('Gagal memperbarui foto profil: ' + (err?.message || 'Terjadi kesalahan.'));
+    } finally {
+      setIsSubmittingAction(false);
+    }
+  };
+
   // Action: Update Profile Settings
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -3806,6 +3876,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
             {profileAvatarFile && (
               <p className="text-[11px] text-emerald-700 mt-1">Dipilih: {profileAvatarFile.name}</p>
+            )}
+            {profileAvatarFile && (
+              <button
+                type="button"
+                onClick={handleProfileAvatarSave}
+                disabled={isSubmittingAction}
+                className="mt-2 min-h-10 w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg disabled:opacity-50"
+              >
+                {isSubmittingAction ? 'Menyimpan foto...' : 'Simpan Foto Profil'}
+              </button>
             )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -291,11 +291,6 @@
 }
 
 
-/* Jelajah Android: match the gray mode track to the selected pill height. */
-@media (max-width: 767px) {
-}
-
-
 /* =========================================================
    YUKU ANDROID BERANDA — canonical native-phone layout.
    This is the single source of truth for Android Beranda presentation.
@@ -500,10 +495,6 @@
     width: 14px !important;
     height: 14px !important;
     color: #6819C8 !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option:active {
-    background: #F8F4FC !important;
   }
 
   /* Activity picker: stable 3x3 grid, compact icons and equal tap areas. */

@@ -26,8 +26,12 @@ BEGIN
     RAISE EXCEPTION 'Customer cancellation trigger no longer requires the official cancellation case.';
   END IF;
 
-  SELECT pg_get_functiondef('public.purge_bulk_customer_talent_accounts(uuid,uuid[])'::regprocedure)
+  SELECT pg_get_functiondef('public.purge_customer_talent_account(uuid,uuid)'::regprocedure)
   INTO v_bulk_purge;
+
+  IF to_regprocedure('public.purge_bulk_customer_talent_accounts(uuid,uuid[])') IS NOT NULL THEN
+    RAISE EXCEPTION 'Bulk account deletion RPC must be removed.';
+  END IF;
 
   IF position('public.bookings' IN v_bulk_purge) = 0
      OR position('public.payments' IN v_bulk_purge) = 0

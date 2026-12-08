@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, RefreshCw, Search, Trash2, UserCheck, UserX } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, Search, ShieldAlert, Trash2, UserCheck, UserX } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 type ManagedRole = 'customer' | 'talent';

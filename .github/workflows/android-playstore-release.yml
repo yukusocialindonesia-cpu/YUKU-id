@@ -64,12 +64,12 @@ jobs:
           python - <<'PY'
           from PIL import Image
           source = Image.open("public/yuku-logo-master-padded.png").convert("RGBA")
-          alpha = source.getchannel("A")
-          bounds = alpha.getbbox()
-          if not bounds:
+          if source.getchannel("A").getbbox() is None:
               raise SystemExit("YUKU logo asset is empty or fully transparent")
-          source = source.crop(bounds)
-          source.thumbnail((256, 108), Image.Resampling.LANCZOS)
+          # Keep the complete padded source. Do NOT trim transparent margins:
+          # Android 12 clips splash artwork to a central safe area.
+          # Fit the full wordmark + tagline inside that safe area with generous margins.
+          source.thumbnail((176, 88), Image.Resampling.LANCZOS)
           canvas = Image.new("RGBA", (288, 288), (255, 255, 255, 0))
           canvas.alpha_composite(source, ((288 - source.width) // 2, (288 - source.height) // 2))
           canvas.save("android/app/src/main/res/drawable-nodpi/yuku_splash_icon.png", optimize=True)

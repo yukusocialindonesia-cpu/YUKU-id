@@ -31,6 +31,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
           const { data, error } = await supabase
             .from('talent_profiles')
             .select('id, city')
+            .eq('is_approved', true)
             .not('city', 'is', null)
             .order('id', { ascending: true })
             .range(offset, offset + pageSize - 1);

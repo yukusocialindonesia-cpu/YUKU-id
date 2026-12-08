@@ -422,8 +422,8 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       'city.ilike.' + pattern,
       // Array containment matches complete saved language/interest labels.
       // Values are encoded so punctuation in a search term cannot alter PostgREST syntax.
-      'languages.cs.{"' + normalizedSearch.replace(/["\\{}]/g, '') + '"}',
-      'interests.cs.{"' + normalizedSearch.replace(/["\\{}]/g, '') + '"}',
+      'languages.cs.{"' + normalizedSearch.replace(/[,"\\{}()]/g, '') + '"}',
+      'interests.cs.{"' + normalizedSearch.replace(/[,"\\{}()]/g, '') + '"}',
     ];
     if (serviceSearchTalentIds.length > 0) {
       searchConditions.push('id.in.(' + serviceSearchTalentIds.join(',') + ')');

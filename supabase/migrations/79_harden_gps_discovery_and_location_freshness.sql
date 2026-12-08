@@ -118,6 +118,59 @@ $function$;
 revoke all on function public.find_nearest_talents(double precision, double precision, integer) from public, anon;
 grant execute on function public.find_nearest_talents(double precision, double precision, integer) to authenticated;
 
+-- Toggling GPS must not refresh the location timestamp; only saving fresh coordinates does that.
+create or replace function public.set_talent_location_active(p_is_active boolean)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+set row_security = off
+as $function$
+declare
+  v_user_id uuid := auth.uid();
+  v_location_updated_at timestamptz;
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required';
+  end if;
+
+  if not exists (
+    select 1
+    from public.users u
+    where u.id = v_user_id
+      and u.role::text = 'talent'
+      and u.account_status::text = 'active'
+  ) then
+    raise exception 'Active Talent account required';
+  end if;
+
+  select loc.updated_at
+    into v_location_updated_at
+  from private.talent_service_locations loc
+  where loc.talent_id = v_user_id;
+
+  if coalesce(p_is_active, false) and (
+    v_location_updated_at is null
+    or v_location_updated_at < clock_timestamp() - interval '90 days'
+  ) then
+    raise exception 'Lokasi layanan sudah kedaluwarsa. Simpan ulang dari titik publik sebelum mengaktifkan GPS.';
+  end if;
+
+  update private.talent_service_locations
+  set is_active = coalesce(p_is_active, false)
+  where talent_id = v_user_id;
+
+  if not found and coalesce(p_is_active, false) then
+    raise exception 'Set a service location before activating GPS';
+  end if;
+
+  return true;
+end;
+$function$;
+
+revoke all on function public.set_talent_location_active(boolean) from public, anon;
+grant execute on function public.set_talent_location_active(boolean) to authenticated;
+
 -- Expose the saved timestamp only through the Talent's own authenticated RPC.
 drop function if exists public.get_my_talent_service_location();
 create function public.get_my_talent_service_location()

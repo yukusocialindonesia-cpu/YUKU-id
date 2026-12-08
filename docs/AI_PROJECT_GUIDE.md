@@ -93,7 +93,16 @@ Gunakan `useAuth()` dari AuthContext untuk state akun. Telusuri AuthContext, Nav
 Halaman katalog berada di `BrowseTalentPage.tsx`; detail Talent dan inisiasi booking berada di `TalentDetailPage.tsx`. Validasi booking harus tetap di server/database, bukan hanya validasi frontend.
 
 ### Booking dan keuangan
-Riwayat booking ada di `BookingHistoryPage.tsx`. Kode memanggil RPC database untuk operasi penting, termasuk `create_booking`, `request_customer_cancellation`, dan `confirm_booking_completion`. Periksa definisi RPC, migration, trigger, dan ledger sebelum mengubah alur. Status booking dan transaksi bukan sekadar state UI.
+Riwayat booking ada di `BookingHistoryPage.tsx`; pembuatan booking dimulai dari `TalentDetailPage.tsx` dan memakai RPC `create_booking_for_service` dengan ID layanan yang telah disetujui. RPC tersebut memvalidasi layanan dan mode aktivitas, lalu meneruskan proses ke fungsi database internal `create_booking`. Jangan mengganti pemanggilan frontend kembali ke RPC lama `create_booking` tanpa menelusuri snapshot layanan dan seluruh guard booking.
+
+Pembayaran memakai satu jalur per booking:
+- QRIS: `claim_booking_payment_route` → `submit_qris_payment_proof`; Admin memeriksa melalui `admin_review_qris_payment_finance`.
+- Transfer bank: `get_bank_transfer_instructions` → `submit_bank_transfer_payment_proof`; Admin memeriksa melalui `admin_review_bank_transfer_payment`.
+- Pengaturan QRIS Admin memakai `admin_update_qris_settings_finance`; pengaturan transfer memakai `admin_update_bank_transfer_settings`.
+
+Operasi lanjutan menggunakan `request_customer_cancellation`, `request_talent_cancellation`, `admin_resolve_customer_cancellation_case`, `admin_process_refund`, `confirm_booking_completion`, `request_talent_payout`, dan `admin_process_payout`. Ringkasan Super Admin terbaru menggunakan `get_super_admin_dashboard_metrics`; jangan menganggap RPC lama `get_admin_dashboard_overview` sebagai sumber dashboard aktif.
+
+Periksa definisi RPC, migration, trigger, RLS, dan ledger sebelum mengubah alur. Status booking dan transaksi bukan sekadar state UI.
 
 ### Komunitas
 Halaman komunitas ada di `CommunityPage.tsx`. Fitur Production yang telah diverifikasi mencakup posting, komentar, like, report, dan moderasi Admin. Tabel terkait: `community_posts`, `community_comments`, `community_likes`, `community_reports`.

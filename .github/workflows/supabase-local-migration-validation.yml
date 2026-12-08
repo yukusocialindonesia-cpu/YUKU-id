@@ -44,6 +44,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/super_admin_bulk_account_cleanup_contract.sql
 
+      - name: Run financial-history account cleanup guard contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/super_admin_bulk_financial_guard_contract.sql
+
       - name: Run Talent service and booking mode contract
         shell: bash
         run: |

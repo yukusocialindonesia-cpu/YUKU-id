@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { SearchActivityWidget } from './SearchActivityWidget';
@@ -44,7 +44,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
   // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -106,17 +106,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
-        setTouchStartX(e.touches[0]?.clientX ?? null);
+        touchStartX.current = e.touches[0]?.clientX ?? null;
         setPaused(true);
       }}
       onTouchEnd={(e) => {
         const endX = e.changedTouches[0]?.clientX ?? null;
-        if (touchStartX !== null && endX !== null) {
-          const dx = endX - touchStartX;
+        if (touchStartX.current !== null && endX !== null) {
+          const dx = endX - touchStartX.current;
           if (dx <= -50) next();
           else if (dx >= 50) prev();
         }
-        setTouchStartX(null);
+        touchStartX.current = null;
         setPaused(false);
       }}
     >

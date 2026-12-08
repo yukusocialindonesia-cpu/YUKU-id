@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock, Loader2, RefreshCw, Upload, XCircle } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { Modal } from '../common/Modal';
 import { formatRupiah } from '../../utils/formatters';
 
 export const QrisAdminPanel: React.FC = () => {
@@ -109,19 +110,22 @@ export const QrisAdminPanel: React.FC = () => {
       <p className="text-xs text-slate-500">Booking ini sudah dibatalkan atau kedaluwarsa sehingga tidak bisa diverifikasi. Jika Customer sudah terlanjur membayar, tangani lewat proses refund.</p>
       {staleRows.map(row => <QrisReviewCard key={row.id} row={row} busy={busy} onReview={openDialog} inactiveStatus={bookingStatus[row.booking_id] || 'tidak diketahui'} />)}
     </section>}
-    {dialog && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={closeDialog}>
-      <div className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl" onClick={e => e.stopPropagation()}>
-        <h4 className="text-base font-extrabold text-slate-900">{dialog.approve ? 'Verifikasi & Setujui Pembayaran' : 'Tolak Bukti Pembayaran'}</h4>
-        <p className="text-xs text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong>{dialog.approve ? ' — pastikan dana benar-benar sudah masuk di akun merchant/bank.' : ''}</p>
-        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>
-        {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi di akun merchant/bank (wajib)<input value={dialogRef} onChange={e => setDialogRef(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border border-slate-300 p-2 font-normal" /></label>}
-        {dialogError && <p className="rounded-lg bg-rose-50 p-2 text-xs text-rose-800">{dialogError}</p>}
-        <div className="flex justify-end gap-2 pt-1">
-          <button type="button" onClick={closeDialog} disabled={busy} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50">Batal</button>
-          <button type="button" onClick={confirmDialog} disabled={busy} className={`inline-flex items-center gap-1 rounded-lg px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${dialog.approve ? 'bg-emerald-600' : 'bg-rose-600'}`}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}{dialog.approve ? 'Setujui' : 'Tolak'}</button>
-        </div>
-      </div>
-    </div>}
+    <Modal
+      isOpen={Boolean(dialog)}
+      onClose={closeDialog}
+      title={dialog?.approve ? 'Verifikasi & Setujui Pembayaran' : 'Tolak Bukti Pembayaran'}
+      footer={dialog && <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" onClick={closeDialog} disabled={busy} className="min-h-11 w-full rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50 sm:w-auto">Batal</button>
+        <button type="button" onClick={confirmDialog} disabled={busy} className={`inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-lg px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:w-auto ${dialog.approve ? 'bg-emerald-600' : 'bg-rose-600'}`}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}{dialog.approve ? 'Setujui' : 'Tolak'}</button>
+      </div>}
+    >
+      {dialog && <div className="space-y-3">
+        <p className="text-xs leading-relaxed text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong>{dialog.approve ? ' — pastikan dana benar-benar sudah masuk di akun merchant/bank.' : ''}</p>
+        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>
+        {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi di akun merchant/bank (wajib)<input value={dialogRef} onChange={e => setDialogRef(e.target.value)} maxLength={100} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>}
+        {dialogError && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{dialogError}</p>}
+      </div>}
+    </Modal>
   </div>;
 };
 

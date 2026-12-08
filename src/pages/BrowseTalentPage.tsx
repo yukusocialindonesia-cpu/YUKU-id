@@ -200,15 +200,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setHasMoreTalents(false);
     nextTalentOffsetRef.current = 0;
     try {
-      // GPS expansion is only safe when no keyword search is active: the
-      // targeted-ID query does not share the full category/custom-service search.
-      const nearbyIds = !searchTerm.trim() && nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
+      // Reuse the complete marketplace search pipeline for nearby IDs. This keeps
+      // category examples (e.g. "Ngopi"), approved custom services, city, mode,
+      // price, gender and rating filters consistent with non-GPS discovery.
+      const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
-          ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm, getMarketplaceFilters())
-          : Promise.resolve([] as TalentProfile[]),
+          ? fetchTalentPageFromSupabase(undefined, 0, searchTerm, { ...getMarketplaceFilters(), talentIds: nearbyIds })
+          : Promise.resolve({ talents: [] as TalentProfile[], nextOffset: 0, hasMore: false }),
       ]);
 
       if (requestId !== searchRequestRef.current) return;
@@ -218,7 +219,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
       const mergedTalents = new Map(talentsResult.value.talents.map((talent) => [talent.id, talent]));
       if (nearbyTalentsResult.status === 'fulfilled') {
-        nearbyTalentsResult.value.forEach((talent) => mergedTalents.set(talent.id, talent));
+        nearbyTalentsResult.value.talents.forEach((talent) => mergedTalents.set(talent.id, talent));
       } else {
         console.warn('Talent terdekat berdasarkan GPS tidak dapat dimuat ulang:', nearbyTalentsResult.reason);
       }

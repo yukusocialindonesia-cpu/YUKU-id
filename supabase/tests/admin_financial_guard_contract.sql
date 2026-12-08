@@ -82,6 +82,11 @@ BEGIN
     RAISE EXCEPTION 'Super Admin dashboard metrics must be restricted and ledger-backed.';
   END IF;
 
+  IF position('gmv_completed_paid' IN v_dashboard_metrics) = 0
+     OR position('JOIN public.payments p ON p.booking_id = b.id' IN v_dashboard_metrics) > 0 THEN
+    RAISE EXCEPTION 'GMV aggregation must count each booking once, even if multiple payment rows exist.';
+  END IF;
+
   SELECT pg_get_functiondef('public.admin_review_ktp(uuid,ktp_status_type,text)'::regprocedure)
   INTO v_ktp_review;
 

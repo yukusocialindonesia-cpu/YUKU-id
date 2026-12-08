@@ -88,4 +88,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 8e92427ca4a3a2eb73bf9a910812659e
           wranglerVersion: "4.168.0"
-          command: deploy --config wrangler.toml
+          command: deploy --config wrangler.toml --var SUPABASE_URL:${{ secrets.VITE_SUPABASE_URL }} --var SUPABASE_PUBLISHABLE_KEY:${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}

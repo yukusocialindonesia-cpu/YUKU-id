@@ -315,14 +315,30 @@ BEGIN
     RAISE EXCEPTION 'Booking update validator must restrict Support restoration to the exact pre-dispute state';
   END IF;
 
-  IF position('has_admin_permission(''finance'')' IN v_actor_guard) > 0
-     OR position('has_admin_permission(''booking'')' IN v_actor_guard) > 0 THEN
-    RAISE EXCEPTION 'Finance/Booking scoped roles must not receive a generic booking actor-guard bypass';
+  -- Finance may perform only two evidence-backed transitions: approve a
+  -- matching settled manual payment, or mark a fully processed refund.
+  IF position('has_admin_permission(''booking'')' IN v_actor_guard) > 0
+     OR (
+       position('has_admin_permission(''finance'')' IN v_actor_guard) > 0
+       AND (
+         position('NEW.status = ''paid_held_in_escrow''' IN v_actor_guard) = 0
+         OR position('payment_status = ''settled_held''' IN v_actor_guard) = 0
+         OR position('NEW.status = ''refunded''' IN v_actor_guard) = 0
+         OR position('payment_status = ''refunded''' IN v_actor_guard) = 0
+       )
+     ) THEN
+    RAISE EXCEPTION 'Finance actor transitions must be narrowly bound to settled payment/refund evidence';
   END IF;
 
-  IF position('has_admin_permission(''finance'')' IN v_update_guard) > 0
-     OR position('has_admin_permission(''booking'')' IN v_update_guard) > 0 THEN
-    RAISE EXCEPTION 'Finance/Booking scoped roles must not receive a generic booking update-validator bypass';
+  IF position('has_admin_permission(''booking'')' IN v_update_guard) > 0
+     OR (
+       position('has_admin_permission(''finance'')' IN v_update_guard) > 0
+       AND (
+         position('NEW.status = ''refunded''' IN v_update_guard) = 0
+         OR position('payment_status = ''refunded''' IN v_update_guard) = 0
+       )
+     ) THEN
+    RAISE EXCEPTION 'Finance booking validator exception must be limited to a fully processed refund';
   END IF;
 END;
 $$;

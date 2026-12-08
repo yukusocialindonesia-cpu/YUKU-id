@@ -327,8 +327,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const filteredTalents = useMemo(() => {
     return talents.filter((talent) => {
-      // Do not show the signed-in account's own profile in its discovery results.
-      if (user?.id && talent.id === user.id) return false;
+      // Talent boleh melihat profilnya sendiri di Jelajah untuk mengecek tampilan publik.
+      // Pencegahan booking ke profil sendiri sudah ditangani di TalentDetailPage.
 
       // Jelajah includes every approved profile by default, even if it has no currently bookable service.
       // Explicit activity/mode filters below still require a compatible approved service.

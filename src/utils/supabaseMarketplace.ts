@@ -229,7 +229,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (normalizedSearch) {
     // Search approved, active custom offers as well as public profile fields.
     // Paginate so the Supabase 1,000-row response cap cannot hide matches.
-    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\\\async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
+    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\$&');
   let activityTalentIds: string[] | null = null;');
     const searchPattern = '"%' + escapedSearch + '%"';
     const matchingServiceTalentIds = new Set<string>();

@@ -82,84 +82,25 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow
           python - <<'PY'
           from PIL import Image
-          from collections import deque
           import os
-          # This approved app-icon asset uses transparent cut-outs for the face.
+          # Approved standalone YUKU app icon; transparent face details are
+          # rendered white so every launcher receives the complete brand mark.
           source = Image.open("public/yuku-app-icon-transparent.png").convert("RGBA")
           source = source.resize((512, 512), Image.Resampling.LANCZOS)
-          alpha = source.getchannel("A")
-          ap = alpha.load()
-          w, h = source.size
-          # Flood-fill transparent pixels connected to the outside. Transparent
-          # regions enclosed by the gradient are the two eyes and smile.
-          outside = bytearray(w * h)
-          queue = deque()
-          def add(x, y):
-              i = y * w + x
-              if not outside[i] and ap[x, y] == 0:
-                  outside[i] = 1
-                  queue.append((x, y))
-          for x in range(w):
-              add(x, 0); add(x, h - 1)
-          for y in range(h):
-              add(0, y); add(w - 1, y)
-          while queue:
-              x, y = queue.popleft()
-              if x: add(x - 1, y)
-              if x + 1 < w: add(x + 1, y)
-              if y: add(x, y - 1)
-              if y + 1 < h: add(x, y + 1)
-          # Keep only the three enclosed face cut-outs (two eyes and smile).
-          # Tiny enclosed corner slivers are antialiasing artifacts of the rounded icon.
-          interior = bytearray(w * h)
-          for i in range(w * h):
-              if not outside[i] and ap[i % w, i // w] == 0:
-                  interior[i] = 1
-          seen = bytearray(w * h)
-          components = []
-          for start in range(w * h):
-              if not interior[start] or seen[start]:
-                  continue
-              q = deque([start]); seen[start] = 1; component = []
-              while q:
-                  i = q.popleft(); component.append(i)
-                  x, y = i % w, i // w
-                  for nx, ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
-                      if 0 <= nx < w and 0 <= ny < h:
-                          ni = ny*w+nx
-                          if interior[ni] and not seen[ni]:
-                              seen[ni] = 1; q.append(ni)
-              components.append(component)
-          components.sort(key=len, reverse=True)
-          if len(components) < 3:
-              raise SystemExit(f"Expected three YUKU face cut-outs, found {len(components)}")
-          glyph_mask = Image.new("L", (w, h), 0)
-          mp = glyph_mask.load()
-          for component in components[:3]:
-              for i in component:
-                  mp[i % w, i // w] = 255
-          bounds = glyph_mask.getbbox()
-          if not bounds:
-              raise SystemExit("Could not isolate the enclosed YUKU face cut-outs")
-          glyph_mask = glyph_mask.crop(bounds)
-          glyph = Image.new("RGBA", glyph_mask.size, (255, 255, 255, 0))
-          glyph.putalpha(glyph_mask)
-          foreground = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
-          glyph.thumbnail((280, 280), Image.Resampling.LANCZOS)
-          foreground.alpha_composite(glyph, ((432-glyph.width)//2, (432-glyph.height)//2))
+          white_canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
+          white_canvas.alpha_composite(source)
+          # Adaptive foreground contains the complete square icon. Android applies
+          # the device's mask; no crop-based reconstruction or stray edge fragments.
+          foreground = white_canvas.resize((432, 432), Image.Resampling.LANCZOS)
           os.makedirs("android/app/src/main/res/drawable-nodpi", exist_ok=True)
           foreground.save("android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png", optimize=True)
-          # Legacy launchers get the complete approved icon on a white canvas,
-          # so transparent facial cut-outs render white rather than transparent.
           sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
           for density, size in sizes.items():
-              layer = source.resize((size, size), Image.Resampling.LANCZOS)
-              canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
-              canvas.alpha_composite(layer)
+              icon = white_canvas.resize((size, size), Image.Resampling.LANCZOS)
               folder = f"android/app/src/main/res/mipmap-{density}"
               os.makedirs(folder, exist_ok=True)
-              canvas.save(f"{folder}/ic_launcher.png", optimize=True)
-              canvas.save(f"{folder}/ic_launcher_round.png", optimize=True)
+              icon.save(f"{folder}/ic_launcher.png", optimize=True)
+              icon.save(f"{folder}/ic_launcher_round.png", optimize=True)
           PY
           test -s android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png
 

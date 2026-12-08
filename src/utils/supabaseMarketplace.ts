@@ -267,7 +267,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     const normalizeSearchText = (value: unknown) => String(value ?? '')
       .toLocaleLowerCase('id-ID')
       .normalize('NFD')
-      .replace(/[\\u0300-\\u036f]/g, '');
+      .replace(/[\u0300-\u036f]/g, '');
     const searchNeedle = normalizeSearchText(normalizedSearch);
     const matchingCategoryIds = (matchingCategories || [])
       .filter((category) => [

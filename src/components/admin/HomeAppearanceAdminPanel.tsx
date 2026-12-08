@@ -201,6 +201,35 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     ? `linear-gradient(rgba(20, 5, 40, ${settings.home_bg_overlay / 100}), rgba(20, 5, 40, ${settings.home_bg_overlay / 100})), url("${imageUrl}")`
     : settings.home_bg_color;
 
+  const livePreview = (
+    <section className="sticky top-2 z-30 rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div><p className="text-xs font-extrabold text-slate-900">Preview Langsung</p><p className="text-[10px] text-slate-500">Perubahan terlihat sebelum disimpan</p></div>
+        <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
+      </div>
+      <div ref={editorRef} role="application" aria-label="Preview langsung dan editor posisi foto"
+        onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer}
+        className="relative mx-auto aspect-[16/7] w-full max-w-3xl select-none overflow-hidden rounded-xl border border-slate-200 bg-purple-700 shadow-inner"
+        style={{ touchAction: 'none', backgroundColor: settings.home_bg_color,
+          backgroundImage: settings.home_bg_mode === 'image' && imageUrl ? previewBackground : undefined,
+          backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
+          backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
+          color: settings.home_text_color, padding: '12px 16px', textAlign: settings.home_text_align }}>
+        <div className="pointer-events-none relative z-10" style={{ maxWidth: settings.home_text_width + 'px', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
+          <p className="mb-1 text-[8px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
+          <h2 className="m-0 mb-1 font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit" style={{ fontSize: 'clamp(14px, ' + (settings.home_title_size * 0.62) + 'px, 26px)' }}>{settings.home_title}</h2>
+          <p className="mb-2 font-medium leading-[1.3] opacity-90" style={{ fontSize: 'clamp(9px, ' + (settings.home_description_size * 0.75) + 'px, 13px)' }}>{settings.home_description}</p>
+          <div className="flex min-h-8 items-center gap-2 rounded-xl border border-white/70 bg-white px-3 text-purple-800 shadow-sm"><span aria-hidden="true">⌕</span><span className="text-[10px] text-slate-500">{settings.home_search_placeholder}</span></div>
+          <p className="mt-1 inline-flex min-h-6 items-center gap-1 text-[10px] font-extrabold">{settings.home_cta_text} <span aria-hidden="true">→</span></p>
+        </div>
+        {settings.home_bg_mode === 'image' && !imageUrl && <span className="absolute inset-0 z-20 grid place-items-center bg-purple-700/50 text-xs font-bold text-white">Pilih foto terlebih dahulu</span>}
+      </div>
+      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser untuk atur posisi foto · Zoom {settings.home_bg_zoom}%</span>
+        <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-purple-200 px-2 py-1 font-bold text-purple-800">Reset posisi</button>
+      </div>
+    </section>
+  );
+
   return (
     <div className="space-y-4">
       <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
@@ -224,46 +253,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
             </label>
-            <div className="space-y-3 rounded-xl border border-purple-100 bg-purple-50/60 p-3">
-              <div>
-                <p className="text-sm font-extrabold text-slate-900">Atur foto langsung</p>
-                <p className="mt-1 text-xs text-slate-600">Geser foto dengan satu jari. Cubit atau renggangkan dua jari untuk mengatur ukuran.</p>
-              </div>
-              <div
-                ref={editorRef}
-                role="application"
-                aria-label="Editor posisi foto background"
-                onPointerDown={startPointer}
-                onPointerMove={updatePointer}
-                onPointerUp={endPointer}
-                onPointerCancel={endPointer}
-                className="relative w-full select-none overflow-hidden rounded-xl border-2 border-white bg-slate-200 shadow-inner"
-                style={{
-                  touchAction: 'none',
-                  backgroundImage: previewBackground,
-                  backgroundSize: `100% 100%, max(100%, ${settings.home_bg_zoom}%) auto`,
-                  backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`,
-                  color: settings.home_text_color,
-                  padding: '14px 18px 62px',
-                  textAlign: settings.home_text_align,
-                }}
-              >
-                <div className="pointer-events-none relative z-10" style={{ maxWidth: settings.home_text_width + 'px', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
-                  <p className="mb-[7px] text-[10px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
-                  <h2 className="m-0 mb-2 font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit" style={{ fontSize: settings.home_title_size + 'px' }}>{settings.home_title}</h2>
-                  <p className="mb-3 font-medium leading-[1.4] opacity-90" style={{ fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
-                  <div className="flex min-h-[46px] items-center gap-[10px] rounded-[14px] border border-white/70 bg-white px-[13px] text-purple-800 shadow-sm">
-                    <span aria-hidden="true" className="text-lg">⌕</span>
-                    <span className="text-xs text-slate-500">{settings.home_search_placeholder}</span>
-                  </div>
-                  <p className="mt-[9px] inline-flex min-h-[38px] items-center gap-[7px] text-xs font-extrabold">{settings.home_cta_text} <span aria-hidden="true">→</span></p>
-                </div>
-                {!imageUrl && <span className="absolute inset-0 z-20 grid place-items-center bg-purple-700/50 text-sm font-bold text-white">Pilih foto terlebih dahulu</span>}
-              </div>
-              <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
-                <span>Zoom {settings.home_bg_zoom}%</span>
-                <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="min-h-10 rounded-lg border border-purple-200 bg-white px-3 font-bold text-purple-800">Atur ulang</button>
-              </div>
+            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-3 space-y-2">
+              <p className="text-xs text-slate-600">Preview selalu tampil di atas. Geser area preview untuk mengatur posisi foto; gunakan dua jari untuk zoom.</p>
               <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
                 <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
               </label>

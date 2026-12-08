@@ -55,6 +55,44 @@ function replaceProfileMetadata(html, profile, profileUrl, imageUrl) {
   return withoutOldSocialTags.replace(/<head([^>]*)>/i, `<head$1>\n    ${tags}`);
 }
 
+async function getCurrentBranding(env) {
+  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const publishableKey = env.SUPABASE_PUBLISHABLE_KEY;
+  if (!supabaseUrl || !publishableKey) return null;
+  try {
+    const endpoint = new URL(`${supabaseUrl}/rest/v1/site_branding`);
+    endpoint.searchParams.set("select", "logo_path,icon_path,updated_at");
+    endpoint.searchParams.set("id", "eq.true");
+    endpoint.searchParams.set("limit", "1");
+    const response = await fetch(endpoint, {
+      headers: { apikey: publishableKey, Accept: "application/json" },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!response.ok) return null;
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows[0] || null : null;
+  } catch {
+    return null;
+  }
+}
+
+function brandingAssetUrl(env, path, version) {
+  if (!path || !env.SUPABASE_URL) return null;
+  const base = String(env.SUPABASE_URL).replace(/\\/$/, "");
+  const url = new URL(`${base}/storage/v1/object/public/branding/${String(path).split("/").map(encodeURIComponent).join("/")}`);
+  if (version) url.searchParams.set("v", String(new Date(version).getTime()));
+  return url.toString();
+}
+
+async function redirectBrandAsset(request, env, kind) {
+  const branding = await getCurrentBranding(env);
+  if (!branding) return null;
+  const path = kind === "logo" ? branding.logo_path : branding.icon_path;
+  const target = brandingAssetUrl(env, path, branding.updated_at);
+  if (!target) return null;
+  return Response.redirect(target, 302);
+}
+
 async function renderTalentPreview(request, env, profileId) {
   const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, "");
   const publishableKey = env.SUPABASE_PUBLISHABLE_KEY;
@@ -97,7 +135,11 @@ async function renderTalentPreview(request, env, profileId) {
   if (!assetResponse.ok) return assetResponse;
   const html = await assetResponse.text();
   const profileUrl = `${SITE_URL}/talent/${profileId}`;
-  const imageUrl = safeProfileImage(profile.avatar_url, supabaseHost);
+  const branding = await getCurrentBranding(env);
+  const currentLogo = branding ? brandingAssetUrl(env, branding.logo_path, branding.updated_at) : FALLBACK_IMAGE;
+  const imageUrl = profile.avatar_url
+    ? safeProfileImage(profile.avatar_url, supabaseHost)
+    : (currentLogo || FALLBACK_IMAGE);
   const updatedHtml = replaceProfileMetadata(html, profile, profileUrl, imageUrl);
   const headers = new Headers(assetResponse.headers);
   headers.delete("content-length");

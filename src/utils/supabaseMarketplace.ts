@@ -375,7 +375,6 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
   if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
-  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   if (filters.sortBy === 'price_asc') {
     query = query.order('hourly_rate', { ascending: true, nullsFirst: false });
@@ -590,6 +589,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   const normalizedSearch = searchTerm.trim();
   if (normalizedSearch) {

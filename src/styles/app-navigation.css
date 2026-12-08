@@ -506,8 +506,6 @@ html, body, #root {
     background: rgba(255,255,255,.20) !important;
     color: #FFFFFF !important;
     box-shadow: 0 8px 22px rgba(20,5,45,.14) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
-    backdrop-filter: blur(16px) saturate(145%) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-search input {

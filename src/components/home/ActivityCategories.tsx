@@ -3,11 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { motion, useReducedMotion } from 'motion/react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
-import {
-  hasActivityCategoryMascot,
-  renderActivityCategoryIcon,
-  renderActivityCategoryMascot,
-} from '../../utils/activityCategoryIcons';
+import { ActivityCategoryIconTile } from '../common/ActivityCategoryIconTile';
 import '../../styles/activity-category-animations.css';
 import { fetchCategoriesFromSupabase, getCachedActivityCategories } from '../../utils/supabaseMarketplace';
 interface ActivityCategoriesProps {

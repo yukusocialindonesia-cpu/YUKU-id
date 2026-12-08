@@ -47,5 +47,13 @@ PR komunitas dan pemeriksaan build terkait telah digabung/berhasil pada checkpoi
 Perbarui dokumen ini setiap kali ada perubahan fitur besar atau verifikasi Production baru. Cantumkan bukti dan tanggalnya.
 
 
-## Xendit retirement update — 27 Nov 2026
-Xendit is retired from new YUKU checkout. New payment-route claims and server settlement are limited to manual QRIS and bank transfer. Historical provider enum values and booking/payment records remain readable for compatibility. Legacy pending bookings must be handled through YUKU Support; old payment links must not be reused. The guarded migration `20261127190000_retire_xendit_booking_checkout.sql` is prepared in the canonical branch but has not been applied. Staging replay, payment regression tests, operational secret/callback retirement, and explicit release approval remain required. No Production state was changed.
+## Payment route status — verified 9 Dec 2026
+Production migration history contains `20261127192200_retire_xendit_booking_checkout`. The live `claim_booking_payment_route` RPC accepts only `manual_qris` and `manual_bank_transfer`; the live `settle_booking_payment` RPC is executable only by `service_role` and rejects other providers. Historical Xendit enum values and records remain for compatibility; do not create new Xendit checkout sessions or reuse old payment links.
+
+Read-only Production settings check on 9 Dec 2026:
+- `payment_checkout`: enabled.
+- QRIS: active.
+- Bank transfer: inactive.
+- Current frontend flow: QRIS route claim → QRIS proof submission → Finance review. Bank transfer remains available in code but is not currently enabled by its setting.
+
+This confirms configuration and database guards only; it does not prove a real payment provider callback or an end-to-end refund/payout has been exercised.

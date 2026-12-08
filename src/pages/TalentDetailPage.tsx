@@ -637,9 +637,21 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       await Share.share(shareOptions);
                       setShareFeedback('');
                     } catch (error) {
-                      console.error('Native share gagal:', error);
+                      const message = error instanceof Error ? error.message : String(error ?? '');
+                      const normalizedMessage = message.toLowerCase();
+                      const wasShareDismissed = normalizedMessage.includes('share canceled')
+                        || normalizedMessage.includes('share cancelled')
+                        || normalizedMessage.includes('user canceled')
+                        || normalizedMessage.includes('user cancelled');
+
+                      // Android may report RESULT_CANCELED when the chooser activity
+                      // returns, including after handing the share to a target app.
+                      // Dismissing the chooser is also a normal user action, not an app error.
                       setShareFeedback('');
-                      window.alert('Menu berbagi YUKU tidak dapat dibuka. Tutup lalu buka kembali aplikasi. Jika masih gagal, perbarui APK YUKU.');
+                      if (wasShareDismissed) return;
+
+                      console.error('Native share gagal:', error);
+                      window.alert('Berbagi profil belum berhasil. Silakan coba lagi.');
                     }
                     return;
                   }

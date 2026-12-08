@@ -212,6 +212,36 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
  * Fetch public talent profiles from Supabase talent_profiles table via SELECT.
  * Explicitly checks errors on both talent_profiles and talent_services queries to prevent masking failures.
  */
+/** Fetch every distinct public Talent city for the Jelajah location picker. */
+export async function fetchAllPublicTalentCities(): Promise<string[]> {
+  const pageSize = 1000;
+  let offset = 0;
+  const cities = new Set<string>();
+
+  while (true) {
+    const { data, error } = await supabase
+      .from('talent_profiles')
+      .select('id, city')
+      .eq('is_approved', true)
+      .order('id', { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      throw new Error(`Gagal memuat daftar lokasi Talent: ${error.message} (${error.code || 'UNKNOWN'})`);
+    }
+
+    (data || []).forEach((row) => {
+      const city = typeof row.city === 'string' ? row.city.trim() : '';
+      if (city) cities.add(city);
+    });
+
+    if (!data || data.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return [...cities].sort((a, b) => a.localeCompare(b, 'id'));
+}
+
 export interface MarketplaceTalentFilters {
   activity?: string;
   city?: string;
@@ -390,6 +420,10 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       'headline.ilike.' + pattern,
       'bio.ilike.' + pattern,
       'city.ilike.' + pattern,
+      // Array containment matches complete saved language/interest labels.
+      // Values are encoded so punctuation in a search term cannot alter PostgREST syntax.
+      'languages.cs.{"' + normalizedSearch.replace(/["\\{}]/g, '') + '"}',
+      'interests.cs.{"' + normalizedSearch.replace(/["\\{}]/g, '') + '"}',
     ];
     if (serviceSearchTalentIds.length > 0) {
       searchConditions.push('id.in.(' + serviceSearchTalentIds.join(',') + ')');

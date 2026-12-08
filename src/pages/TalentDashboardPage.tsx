@@ -2196,10 +2196,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
             <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
               {serviceLocation ? <>
-                Status: <strong className={serviceLocation.is_active ? 'text-emerald-700' : 'text-slate-600'}>{serviceLocation.is_active ? 'GPS Aktif' : 'GPS Nonaktif'}</strong>
-                <span className="block mt-1">Titik layanan: {serviceLocation.location_label || 'Titik publik tersimpan'}</span>
-                <span className="block mt-1">Radius tersimpan: {serviceLocation.radius_km} km</span>
-                {serviceLocation.updated_at && <span className="block mt-1">Diperbarui: {new Date(serviceLocation.updated_at).toLocaleString('id-ID')}</span>}
+                {(() => {
+                  const isStale = Boolean(serviceLocation.updated_at) && Date.now() - new Date(serviceLocation.updated_at as string).getTime() > 90 * 24 * 60 * 60 * 1000;
+                  return <>
+                    Status: <strong className={serviceLocation.is_active && !isStale ? 'text-emerald-700' : 'text-amber-700'}>{serviceLocation.is_active ? (isStale ? 'GPS Aktif · Perlu diperbarui' : 'GPS Aktif') : 'GPS Nonaktif'}</strong>
+                    <span className="block mt-1">Titik layanan: {serviceLocation.location_label || 'Titik publik tersimpan'}</span>
+                    <span className="block mt-1">Radius tersimpan: {serviceLocation.radius_km} km</span>
+                    {serviceLocation.updated_at && <span className="block mt-1">Diperbarui: {new Date(serviceLocation.updated_at).toLocaleString('id-ID')}</span>}
+                    {isStale && <span className="mt-2 block font-semibold text-amber-700">Lokasi lebih dari 90 hari tidak ditampilkan dalam pencarian GPS. Simpan ulang dari titik publik untuk mengaktifkannya kembali.</span>}
+                  </>;
+                })()}
               </> : 'Belum ada titik layanan yang disimpan.'}
             </div>
             <div className="flex flex-col sm:flex-row gap-2">

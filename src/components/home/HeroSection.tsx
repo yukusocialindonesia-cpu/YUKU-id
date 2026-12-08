@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { SearchActivityWidget } from './SearchActivityWidget';
 import { HeroSlideRow } from '../../types/database';

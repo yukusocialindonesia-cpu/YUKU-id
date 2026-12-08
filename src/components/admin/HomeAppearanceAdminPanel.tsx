@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, RotateCcw, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { NativeHomeHero } from '../home/NativeHomeHero';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
@@ -201,30 +202,48 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     ? `linear-gradient(rgba(20, 5, 40, ${settings.home_bg_overlay / 100}), rgba(20, 5, 40, ${settings.home_bg_overlay / 100})), url("${imageUrl}")`
     : settings.home_bg_color;
 
+  const previewStageStyle = {
+    '--yuku-home-background': previewBackground,
+    '--yuku-home-background-position': settings.home_bg_x + '% ' + settings.home_bg_y + '%',
+    '--yuku-home-background-zoom': settings.home_bg_zoom + '%',
+    '--yuku-home-text-color': settings.home_text_color,
+    '--yuku-home-text-align': settings.home_text_align,
+    '--yuku-home-text-width': settings.home_text_width + 'px',
+    '--yuku-home-title-size': settings.home_title_size + 'px',
+    '--yuku-home-description-size': settings.home_description_size + 'px',
+    '--yuku-home-content-offset-y': settings.home_content_offset_y + 'px',
+    backgroundColor: settings.home_bg_color,
+  } as React.CSSProperties;
+
   const livePreview = (
     <section className="sticky top-2 z-30 rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <div><p className="text-xs font-extrabold text-slate-900">Preview Langsung</p><p className="text-[10px] text-slate-500">Perubahan terlihat sebelum disimpan</p></div>
+        <div>
+          <p className="text-xs font-extrabold text-slate-900">Preview Beranda Android</p>
+          <p className="text-[10px] text-slate-500">Menggunakan komponen hero yang sama dengan Beranda asli</p>
+        </div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
-      <div ref={editorRef} role="application" aria-label="Preview langsung dan editor posisi foto"
-        onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer}
-        className="relative mx-auto aspect-[16/7] w-full max-w-3xl select-none overflow-hidden rounded-xl border border-slate-200 bg-purple-700 shadow-inner"
-        style={{ touchAction: 'none', backgroundColor: settings.home_bg_color,
-          backgroundImage: settings.home_bg_mode === 'image' && imageUrl ? previewBackground : undefined,
-          backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
-          backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
-          color: settings.home_text_color, padding: '12px 16px', textAlign: settings.home_text_align }}>
-        <div className="pointer-events-none relative z-10" style={{ maxWidth: settings.home_text_width + 'px', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
-          <p className="mb-1 text-[8px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
-          <h2 className="m-0 mb-1 font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit" style={{ fontSize: 'clamp(14px, ' + (settings.home_title_size * 0.62) + 'px, 26px)' }}>{settings.home_title}</h2>
-          <p className="mb-2 font-medium leading-[1.3] opacity-90" style={{ fontSize: 'clamp(9px, ' + (settings.home_description_size * 0.75) + 'px, 13px)' }}>{settings.home_description}</p>
-          <div className="flex min-h-8 items-center gap-2 rounded-xl border border-white/70 bg-white px-3 text-purple-800 shadow-sm"><span aria-hidden="true">⌕</span><span className="text-[10px] text-slate-500">{settings.home_search_placeholder}</span></div>
-          <p className="mt-1 inline-flex min-h-6 items-center gap-1 text-[10px] font-extrabold">{settings.home_cta_text} <span aria-hidden="true">→</span></p>
+      <div className="mx-auto w-full max-w-[390px] overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner">
+        <div className="native-android" style={{ '--yuku-native-safe-top': '0px' } as React.CSSProperties}>
+          <div className="yuku-app-home">
+            <div className="yuku-home-purple-stage" style={previewStageStyle}>
+              <NativeHomeHero
+                settings={settings}
+                searchValue=""
+                onSearchValueChange={() => undefined}
+                onSearch={() => undefined}
+              />
+            </div>
+            <div className="h-14 bg-white px-4 pt-3">
+              <div className="h-2 w-24 rounded-full bg-slate-100" />
+              <p className="mt-2 text-[9px] font-semibold text-slate-400">Lanjutan Beranda</p>
+            </div>
+          </div>
         </div>
-        {settings.home_bg_mode === 'image' && !imageUrl && <span className="absolute inset-0 z-20 grid place-items-center bg-purple-700/50 text-xs font-bold text-white">Pilih foto terlebih dahulu</span>}
       </div>
-      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500"><span>Geser untuk atur posisi foto · Zoom {settings.home_bg_zoom}%</span>
+      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500">
+        <span>Geser untuk atur posisi foto · Zoom {settings.home_bg_zoom}%</span>
         <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-purple-200 px-2 py-1 font-bold text-purple-800">Reset posisi</button>
       </div>
     </section>

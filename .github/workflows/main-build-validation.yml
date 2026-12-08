@@ -17,6 +17,7 @@ on:
       - "wrangler.toml"
       - ".gitignore"
       - ".github/workflows/main-build-validation.yml"
+      - ".github/workflows/publish-android-ota.yml"
   pull_request:
     branches:
       - main

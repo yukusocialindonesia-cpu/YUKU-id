@@ -1,6 +1,18 @@
 name: Publish YUKU Android OTA
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.*"
+      - "scripts/publish-ota.mjs"
+      - ".github/workflows/publish-android-ota.yml"
   workflow_dispatch:
     inputs:
       version:
@@ -53,7 +65,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          YUKU_OTA_VERSION: ${{ inputs.version }}
+          # Manual runs use the supplied version. Main pushes use the unique
+          # GitHub run ID so every published OTA is strictly newer than prior releases.
+          YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_id) }}
         run: |
           test -n "$SUPABASE_URL" || { echo "::error::Missing SUPABASE_URL"; exit 1; }
           test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::Missing SUPABASE_SERVICE_ROLE_KEY"; exit 1; }

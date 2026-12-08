@@ -63,7 +63,7 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi
           python - <<'PY'
           from PIL import Image
-          source = Image.open("public/yuku-logo-horizontal.png").convert("RGBA")
+          source = Image.open("public/yuku-logo-master-padded.png").convert("RGBA")
           alpha = source.getchannel("A")
           bounds = alpha.getbbox()
           if not bounds:
@@ -83,20 +83,18 @@ jobs:
           python - <<'PY'
           from PIL import Image
           import os
-          # Approved standalone YUKU app icon; transparent face details are
-          # rendered white so every launcher receives the complete brand mark.
+          # Use the approved transparent YUKU app icon exactly as supplied.
+          # Preserve its alpha channel; Android applies launcher masks on-device.
           source = Image.open("public/yuku-app-icon-transparent.png").convert("RGBA")
-          source = source.resize((512, 512), Image.Resampling.LANCZOS)
-          white_canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
-          white_canvas.alpha_composite(source)
-          # Adaptive foreground contains the complete square icon. Android applies
-          # the device's mask; no crop-based reconstruction or stray edge fragments.
-          foreground = white_canvas.resize((432, 432), Image.Resampling.LANCZOS)
+          source.thumbnail((512, 512), Image.Resampling.LANCZOS)
+          icon_canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+          icon_canvas.alpha_composite(source, ((512 - source.width) // 2, (512 - source.height) // 2))
+          foreground = icon_canvas.resize((432, 432), Image.Resampling.LANCZOS)
           os.makedirs("android/app/src/main/res/drawable-nodpi", exist_ok=True)
           foreground.save("android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png", optimize=True)
           sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
           for density, size in sizes.items():
-              icon = white_canvas.resize((size, size), Image.Resampling.LANCZOS)
+              icon = icon_canvas.resize((size, size), Image.Resampling.LANCZOS)
               folder = f"android/app/src/main/res/mipmap-{density}"
               os.makedirs(folder, exist_ok=True)
               icon.save(f"{folder}/ic_launcher.png", optimize=True)

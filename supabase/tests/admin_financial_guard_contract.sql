@@ -120,8 +120,6 @@ BEGIN
      OR has_function_privilege('anon', 'public.guard_professional_application_revision()', 'EXECUTE') THEN
     RAISE EXCEPTION 'Professional application trigger guard must not be directly executable through the API.';
   END IF;
-END;
-
   -- Identity selfie evidence must be immutable while pending/verified and
   -- replacing it after rejection must restart review.
   IF position('NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path' IN
@@ -135,5 +133,5 @@ END;
        pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)) = 0 THEN
     RAISE EXCEPTION 'Replacing rejected identity evidence must restart KTP review.';
   END IF;
-
+END;
 $test$;

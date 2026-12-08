@@ -116,20 +116,21 @@
 /* YUKU premium Talent profile — native mobile only */
 @media (max-width: 767px) {
   .native-app .yuku-talent-detail {
-    background: #F7F7F8 !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #292333 !important;
   }
 
   .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
   .native-app .yuku-talent-detail [class*="border-purple-100"],
   .native-app .yuku-talent-detail [class*="border-slate-100"] {
-    border-color: #E7E7EB !important;
+    border-color: #E9DDF3 !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-[#F6F1FF]"],
   .native-app .yuku-talent-detail [class*="bg-purple-50"],
   .native-app .yuku-talent-detail [class*="bg-purple-50/"] {
-    background: #F4F4F6 !important;
+    background: #F8F3FC !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-white/85"],
@@ -161,8 +162,8 @@
 
   .native-app .yuku-talent-mobile-cta {
     background: #FFFFFF !important;
-    border-top: 1px solid #E7E7EB !important;
-    box-shadow: 0 -6px 20px rgba(41, 35, 51, 0.08) !important;
+    border-top: 1px solid #E9DDF3 !important;
+    box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }

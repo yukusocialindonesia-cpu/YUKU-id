@@ -20,7 +20,7 @@ BEGIN
      OR position('90 days' in lower(v_nearest_def)) = 0
      OR position('talent_gps_search_rate_limits' in lower(v_nearest_def)) = 0
      OR position('request_count' in lower(v_nearest_def)) = 0
-     OR position('0.5' in lower(v_nearest_def)) = 0 THEN
+     OR position('round(d.km::numeric * 2)' in lower(v_nearest_def)) = 0 THEN
     RAISE EXCEPTION 'FAIL: nearest Talent RPC is missing required eligibility, freshness, rate-limit, or coarse-distance protections';
   END IF;
 

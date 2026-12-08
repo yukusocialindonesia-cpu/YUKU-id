@@ -647,7 +647,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#24133D]/65 via-[#24133D]/15 to-transparent" />
                     </div>
 
-                    <div className="flex justify-end px-2 -mb-2">
+                    <div className="relative z-20 flex justify-end px-2 -mb-2">
                       <button
                         type="button"
                         onClick={handleShare}
@@ -658,7 +658,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         Bagikan Profil
                       </button>
                     </div>
-                    <div className="relative -mt-3 mx-2 rounded-[20px] border border-[#E7E7EB] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
+                    <div className="relative z-0 -mt-3 mx-2 rounded-[20px] border border-[#E7E7EB] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h1 className="text-xl font-extrabold text-[#3D1174] inline-flex items-center gap-1.5">

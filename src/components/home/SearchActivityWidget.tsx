@@ -22,16 +22,34 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [catsData, citiesResult] = await Promise.all([
-        fetchCategoriesFromSupabase(),
-        supabase.from('talent_profiles').select('city').not('city', 'is', null),
-      ]);
+      const catsPromise = fetchCategoriesFromSupabase();
+      const citiesPromise = (async () => {
+        const allCities: string[] = [];
+        const pageSize = 1000;
+        let offset = 0;
+        while (true) {
+          const { data, error } = await supabase
+            .from('talent_profiles')
+            .select('id, city')
+            .eq('is_approved', true)
+            .not('city', 'is', null)
+            .order('id', { ascending: true })
+            .range(offset, offset + pageSize - 1);
+          if (error) return { data: null as null, error };
+          const page = data ?? [];
+          allCities.push(...page.map((row) => row.city).filter((city): city is string => Boolean(city?.trim())));
+          if (page.length < pageSize) break;
+          offset += pageSize;
+        }
+        return { data: allCities, error: null };
+      })();
+      const [catsData, citiesResult] = await Promise.all([catsPromise, citiesPromise]);
       setCategories(catsData);
       if (citiesResult.error) {
         console.info('YUKU: daftar kota Talent tidak tersedia; memakai direktori kota Indonesia.', citiesResult.error.message);
         setTalentCities([]);
       } else {
-        setTalentCities((citiesResult.data ?? []).map((row) => row.city).filter((city): city is string => Boolean(city?.trim())));
+        setTalentCities(citiesResult.data ?? []);
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'Gagal memuat pilihan pencarian dari Supabase.');

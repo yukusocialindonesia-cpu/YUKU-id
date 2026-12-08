@@ -5,7 +5,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -68,6 +68,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
+  const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
@@ -102,7 +103,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
   const [nearestTalentDistances, setNearestTalentDistances] = useState<Record<string, number> | null>(null);
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest'>('popular');
+  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc'>('popular');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minRating, setMinRating] = useState('');
 
   const handleUseMyLocation = () => {
     // A failed or denied new GPS attempt must not leave an older location active.
@@ -172,7 +176,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     city: selectedCity,
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
-    sortBy,
+    // The public catalogue exposes hourly_rate, but online_chat_rate and
+    // per-service overrides are intentionally private. Only offer rate
+    // filtering when the user explicitly selects Offline mode.
+    minPrice: selectedMode === 'offline' && minPrice.trim() && Number.isFinite(Number(minPrice)) ? Math.max(0, Math.floor(Number(minPrice))) : undefined,
+    maxPrice: selectedMode === 'offline' && maxPrice.trim() && Number.isFinite(Number(maxPrice)) ? Math.max(0, Math.floor(Number(maxPrice))) : undefined,
+    minRating: minRating.trim() && Number.isFinite(Number(minRating)) ? Math.min(5, Math.max(0, Number(minRating))) : undefined,
+    sortBy: selectedMode === 'offline' ? sortBy : (sortBy === 'price_asc' || sortBy === 'price_desc' ? 'popular' : sortBy),
     includeAllApproved: true,
   });
 
@@ -190,7 +200,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setHasMoreTalents(false);
     nextTalentOffsetRef.current = 0;
     try {
-      const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
+      // GPS expansion is only safe when no keyword search is active: the
+      // targeted-ID query does not share the full category/custom-service search.
+      const nearbyIds = !searchTerm.trim() && nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
@@ -235,7 +247,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy]);
+  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice, minRating]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -306,7 +318,37 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedMode(initialMode);
   }, [initialActivity, initialCity, initialMode]);
 
-  const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
+  // Load the complete public location directory independently from the
+  // currently paginated Talent cards, so a city is not hidden just because
+  // its Talent appears on a later results page.
+  useEffect(() => {
+    let isMounted = true;
+    fetchAllPublicTalentCities()
+      .then((cities) => {
+        if (isMounted) setAllTalentCities(cities);
+      })
+      .catch((error) => {
+        console.warn('Daftar lokasi lengkap tidak dapat dimuat:', error);
+        if (isMounted) {
+          setAllTalentCities((current) => current.length
+            ? current
+            : [...new Set(talents.map((talent) => talent.city).filter((city): city is string => Boolean(city)))]);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const talentCities = allTalentCities.length
+    ? allTalentCities
+    : talents.map((talent) => talent.city);
+
+  useEffect(() => {
+    if (selectedMode !== 'offline' && (sortBy === 'price_asc' || sortBy === 'price_desc')) {
+      setSortBy('popular');
+    }
+  }, [selectedMode, sortBy]);
 
   // Keep this helper at component scope: the catalogue cards also use it.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {
@@ -426,7 +468,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
 
 
-  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0;
+  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0 || minPrice.trim().length > 0 || maxPrice.trim().length > 0 || minRating.trim().length > 0;
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -435,6 +477,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedGender('Semua');
     setSelectedMode('all');
     setSortBy('popular');
+    setMinPrice('');
+    setMaxPrice('');
+    setMinRating('');
     setCustomerLocation(null);
     setNearestTalentDistances(null);
     setGpsMessage(null);
@@ -562,6 +607,26 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
+            <label className="min-w-0 text-[10px] font-semibold text-slate-500">
+              Harga minimum (Rp/jam)
+              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
+            </label>
+            <label className="min-w-0 text-[10px] font-semibold text-slate-500">
+              Harga maksimum (Rp/jam)
+              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
+            </label>
+          </div>
+          {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}
+          <label className="block max-w-[220px] text-[10px] font-semibold text-slate-500">
+            Rating minimum
+            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
+              <option value="">Semua rating</option>
+              <option value="4.5">4,5 ke atas</option>
+              <option value="4">4 ke atas</option>
+              <option value="3">3 ke atas</option>
+            </select>
+          </label>
             <button
               type="button"
               onClick={handleResetFilters}
@@ -683,10 +748,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-7 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc')} className="min-h-11 appearance-none rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-7 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>
+              <option value="price_asc" disabled={selectedMode !== 'offline'}>Harga termurah</option>
+              <option value="price_desc" disabled={selectedMode !== 'offline'}>Harga termahal</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3" />
           </label>

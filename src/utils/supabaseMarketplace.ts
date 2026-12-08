@@ -212,18 +212,126 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
  * Fetch public talent profiles from Supabase talent_profiles table via SELECT.
  * Explicitly checks errors on both talent_profiles and talent_services queries to prevent masking failures.
  */
+/** Fetch every distinct public Talent city for the Jelajah location picker. */
+export async function fetchAllPublicTalentCities(): Promise<string[]> {
+  const pageSize = 1000;
+  let offset = 0;
+  const cities = new Set<string>();
+
+  while (true) {
+    const { data, error } = await supabase
+      .from('talent_profiles')
+      .select('id, city')
+      .eq('is_approved', true)
+      .order('id', { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      throw new Error(`Gagal memuat daftar lokasi Talent: ${error.message} (${error.code || 'UNKNOWN'})`);
+    }
+
+    (data || []).forEach((row) => {
+      const city = typeof row.city === 'string' ? row.city.trim() : '';
+      if (city) cities.add(city);
+    });
+
+    if (!data || data.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return [...cities].sort((a, b) => a.localeCompare(b, 'id'));
+}
+
 export interface MarketplaceTalentFilters {
   activity?: string;
   city?: string;
   gender?: 'Semua' | 'Pria' | 'Wanita';
   mode?: 'all' | 'online' | 'offline';
-  sortBy?: 'popular' | 'rating' | 'newest';
+  sortBy?: 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc';
+  minPrice?: number;
+  maxPrice?: number;
+  minRating?: number;
   /** Include every approved profile in Jelajah, even when not currently bookable. */
   includeAllApproved?: boolean;
 }
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
   let activityTalentIds: string[] | null = null;
+  let serviceSearchTalentIds: string[] = [];
+  const normalizedSearch = searchTerm.trim();
+  if (normalizedSearch) {
+    // Search approved, active custom offers as well as public profile fields.
+    // Paginate so the Supabase 1,000-row response cap cannot hide matches.
+    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\$&');
+    const searchPattern = '"%' + escapedSearch + '%"';
+    const matchingServiceTalentIds = new Set<string>();
+    const servicePageSize = 1000;
+    let serviceOffset = 0;
+    while (true) {
+      const { data: matchingServices, error: serviceSearchError } = await supabase
+        .from('talent_services')
+        .select('id, talent_id')
+        .eq('approval_status', 'approved')
+        .eq('is_active', true)
+        .or('custom_title.ilike.' + searchPattern + ',custom_description.ilike.' + searchPattern)
+        .order('id', { ascending: true })
+        .range(serviceOffset, serviceOffset + servicePageSize - 1);
+      if (serviceSearchError) {
+        throw new Error(`Gagal mencari layanan Talent: ${serviceSearchError.message} (${serviceSearchError.code || 'UNKNOWN'})`);
+      }
+      (matchingServices || []).forEach((row) => {
+        if (row.talent_id) matchingServiceTalentIds.add(row.talent_id);
+      });
+      if (!matchingServices || matchingServices.length < servicePageSize) break;
+      serviceOffset += servicePageSize;
+    }
+    // Search the complete official category vocabulary, including examples.
+    // In Production, phrases such as "Ngopi di kafe" are stored in the
+    // examples text[] column rather than the category title/description.
+    const { data: matchingCategories, error: categorySearchError } = await supabase
+      .from('activity_categories')
+      .select('id, title, description, examples')
+      .eq('is_active', true);
+    if (categorySearchError) {
+      throw new Error(`Gagal mencari kategori aktivitas: ${categorySearchError.message} (${categorySearchError.code || 'UNKNOWN'})`);
+    }
+    const normalizeSearchText = (value: unknown) => String(value ?? '')
+      .toLocaleLowerCase('id-ID')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const searchNeedle = normalizeSearchText(normalizedSearch);
+    const matchingCategoryIds = (matchingCategories || [])
+      .filter((category) => [
+        category.title,
+        category.description,
+        ...(Array.isArray(category.examples) ? category.examples : []),
+      ].some((value) => normalizeSearchText(value).includes(searchNeedle)))
+      .map((category) => category.id)
+      .filter(Boolean);
+    if (matchingCategoryIds.length > 0) {
+      const categoryServicePageSize = 1000;
+      let categoryServiceOffset = 0;
+      while (true) {
+        const { data: categoryServices, error: categoryServiceError } = await supabase
+          .from('talent_services')
+          .select('id, talent_id')
+          .in('activity_category_id', matchingCategoryIds)
+          .eq('approval_status', 'approved')
+          .eq('is_active', true)
+          .order('id', { ascending: true })
+          .range(categoryServiceOffset, categoryServiceOffset + categoryServicePageSize - 1);
+        if (categoryServiceError) {
+          throw new Error(`Gagal mencari Talent berdasarkan kategori: ${categoryServiceError.message} (${categoryServiceError.code || 'UNKNOWN'})`);
+        }
+        (categoryServices || []).forEach((row) => {
+          if (row.talent_id) matchingServiceTalentIds.add(row.talent_id);
+        });
+        if (!categoryServices || categoryServices.length < categoryServicePageSize) break;
+        categoryServiceOffset += categoryServicePageSize;
+      }
+    }
+    serviceSearchTalentIds = [...matchingServiceTalentIds];
+  }
   if (filters.activity && filters.activity !== 'all') {
     // Supabase may cap a response at 1,000 rows. Page through all matching
     // services so activity discovery does not silently omit Talent at scale.
@@ -255,7 +363,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
     .order('is_approved', { ascending: false });
@@ -264,7 +372,15 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     query = query.eq('is_accepting_bookings', true);
   }
 
-  if (filters.sortBy === 'newest') {
+  if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
+  if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
+
+  if (filters.sortBy === 'price_asc') {
+    query = query.order('hourly_rate', { ascending: true, nullsFirst: false });
+  } else if (filters.sortBy === 'price_desc') {
+    query = query.order('hourly_rate', { ascending: false, nullsFirst: false });
+  } else if (filters.sortBy === 'newest') {
     query = query
       .order('created_at', { ascending: false, nullsFirst: false })
       .order('review_count', { ascending: false, nullsFirst: false })
@@ -297,14 +413,24 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (activityTalentIds) query = query.in('id', activityTalentIds);
 
-  // Search di server agar hasil tidak terbatas pada batch yang sudah dimuat browser.
-  const normalizedSearch = searchTerm.trim();
+  // Search in profile fields and approved custom service titles/descriptions.
   if (normalizedSearch) {
-    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\$&');
+    const escapedSearch = normalizedSearch.replace(/["\\]/g, '\\\\$&');
     const pattern = '"%' + escapedSearch + '%"';
-    query = query.or(
-      'display_name.ilike.' + pattern + ',headline.ilike.' + pattern + ',bio.ilike.' + pattern
-    );
+    const searchConditions = [
+      'display_name.ilike.' + pattern,
+      'headline.ilike.' + pattern,
+      'bio.ilike.' + pattern,
+      'city.ilike.' + pattern,
+      // Array containment matches complete saved language/interest labels.
+      // Values are encoded so punctuation in a search term cannot alter PostgREST syntax.
+      'languages.cs.{"' + normalizedSearch.replace(/[,"\\{}()]/g, '') + '"}',
+      'interests.cs.{"' + normalizedSearch.replace(/[,"\\{}()]/g, '') + '"}',
+    ];
+    if (serviceSearchTalentIds.length > 0) {
+      searchConditions.push('id.in.(' + serviceSearchTalentIds.join(',') + ')');
+    }
+    query = query.or(searchConditions.join(','));
   }
 
   if (limit !== undefined) {
@@ -444,7 +570,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
     .eq('is_accepting_bookings', true)
@@ -461,6 +587,9 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
+  if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
+  if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   const normalizedSearch = searchTerm.trim();
   if (normalizedSearch) {

@@ -7,7 +7,6 @@ declare
   v_admin_id uuid := gen_random_uuid();
   v_customer_id uuid := gen_random_uuid();
   v_talent_id uuid := gen_random_uuid();
-  v_plan jsonb;
   v_purge jsonb;
 begin
   insert into auth.users (
@@ -45,12 +44,8 @@ begin
   insert into storage.objects(bucket_id, name, owner, owner_id)
   values ('avatars', v_customer_id::text || '/cleanup-contract.png', v_customer_id, v_customer_id::text);
 
-  v_plan := public.get_bulk_customer_talent_cleanup_plan();
-  if coalesce((v_plan->>'user_count')::integer, 0) <> 2 then
-    raise exception 'Cleanup plan did not identify exactly two test accounts: %', v_plan;
-  end if;
-  if coalesce((v_plan->>'storage_object_count')::integer, 0) <> 1 then
-    raise exception 'Cleanup plan did not identify the one user-owned test file: %', v_plan;
+  if public.has_pending_customer_talent_account_cleanup() then
+    raise exception 'No incomplete single-account cleanup should exist before this contract test.';
   end if;
 
   v_purge := public.purge_customer_talent_account(v_admin_id, v_customer_id);

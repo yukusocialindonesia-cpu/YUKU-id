@@ -163,14 +163,14 @@ Deno.serve(async (req: Request) => {
           for (let offset = 0; offset < paths.length; offset += 100) {
             const { error: storageError } = await serviceClient.storage.from(bucket).remove(paths.slice(offset, offset + 100));
             if (storageError) {
-              return json({ error: 'Data database akun sudah dihapus, tetapi sebagian file belum terhapus. Jalankan Audit semua akun untuk melanjutkan finalisasi.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
+              return json({ error: 'Data akun sudah dihapus, tetapi sebagian file belum terhapus. Hentikan penghapusan akun lain dan minta Super Admin melakukan pemulihan manual.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
             }
           }
         }
 
         const { error: authDeleteError } = await serviceClient.auth.admin.deleteUser(targetUserId);
         if (authDeleteError && !/not found|user does not exist|user not found/i.test(authDeleteError.message || '')) {
-          return json({ error: 'Data akun dan file sudah dihapus, tetapi login Auth belum selesai dihapus. Jalankan Audit semua akun untuk melanjutkan finalisasi.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
+          return json({ error: 'Data akun dan file sudah dihapus, tetapi login belum selesai dihapus. Hentikan penghapusan akun lain dan minta Super Admin melakukan pemulihan manual.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
         }
 
         const { data: auditRow, error: auditReadError } = await serviceClient

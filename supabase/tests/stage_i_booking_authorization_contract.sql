@@ -8,6 +8,7 @@ DECLARE
   v_update_check text;
   v_messages_qual text;
   v_history_qual text;
+  v_actor_guard text;
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_class c
@@ -77,15 +78,11 @@ BEGIN
     RAISE EXCEPTION 'FAIL: authenticated users must not insert cancellation cases directly';
   END IF;
 
-  DECLARE
-    v_actor_guard text;
-  BEGIN
-    v_actor_guard := pg_get_functiondef('public.guard_booking_status_actor()'::regprocedure);
-    IF position('customer_cancellation_cases' IN v_actor_guard) = 0
-       OR position('request_customer_cancellation()' IN v_actor_guard) = 0 THEN
-      RAISE EXCEPTION 'FAIL: Customer cancellation status guard does not require an official cancellation case';
-    END IF;
-  END;
+  v_actor_guard := pg_get_functiondef('public.guard_booking_status_actor()'::regprocedure);
+  IF position('customer_cancellation_cases' IN v_actor_guard) = 0
+     OR position('request_customer_cancellation()' IN v_actor_guard) = 0 THEN
+    RAISE EXCEPTION 'FAIL: Customer cancellation status guard does not require an official cancellation case';
+  END IF;
 
   RAISE NOTICE 'PASS: booking customer/talent authorization policy contract';
 END;

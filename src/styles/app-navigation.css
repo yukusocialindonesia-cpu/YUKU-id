@@ -614,3 +614,15 @@ html, body, #root {
     color: #6819C8 !important;
   }
 }
+
+/* Homepage Hero layout controls are shared with the Admin editor preview. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-android-home-hero { text-align: var(--yuku-home-text-align, left) !important; }
+  .native-android .yuku-app-home .yuku-android-home-copy {
+    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
+    margin: 0 !important;
+    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
+  }
+  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: var(--yuku-home-title-size, 32px) !important; }
+  .native-android .yuku-app-home .yuku-android-home-description { font-size: var(--yuku-home-description-size, 12px) !important; }
+}

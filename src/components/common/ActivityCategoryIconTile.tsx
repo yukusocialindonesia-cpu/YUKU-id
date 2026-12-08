@@ -10,7 +10,6 @@ interface ActivityCategoryIconTileProps {
   iconName: string;
   title: string;
   isAndroidNative: boolean;
-  variant?: 'home' | 'explore';
 }
 
 /**
@@ -22,14 +21,11 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   iconName,
   title,
   isAndroidNative,
-  variant = 'home',
 }) => {
   const useMascot = isAndroidNative && hasActivityCategoryMascot(categoryKey);
 
-  const tileClassName = variant === 'explore'
-    ? 'relative flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-[13px] border border-[#ECE7F2] bg-white text-[#6819C8] shadow-[0_4px_10px_rgba(35,10,61,0.14)]'
-    : 'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]';
-  const pictogramClassName = variant === 'explore' ? 'h-[22px] w-[22px]' : 'h-6 w-6';
+  const tileClassName = 'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]';
+  const pictogramClassName = 'h-6 w-6';
 
   return (
     <span
@@ -37,7 +33,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
       aria-hidden="true"
     >
       {useMascot
-        ? renderActivityCategoryMascot(categoryKey, variant === 'explore' ? 'h-[30px] w-[30px] object-contain' : 'h-6 w-6 object-contain')
+        ? renderActivityCategoryMascot(categoryKey, 'h-6 w-6 object-contain')
         : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey)}
     </span>
   );

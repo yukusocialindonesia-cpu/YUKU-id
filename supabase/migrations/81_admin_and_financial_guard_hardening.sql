@@ -511,6 +511,9 @@ begin
 end;
 $function$;
 
+REVOKE ALL ON FUNCTION public.purge_customer_talent_account(uuid, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.purge_customer_talent_account(uuid, uuid) TO service_role;
+
 CREATE OR REPLACE FUNCTION public.validate_booking_update()
  RETURNS trigger
  LANGUAGE plpgsql

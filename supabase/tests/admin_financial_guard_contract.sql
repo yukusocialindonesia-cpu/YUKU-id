@@ -33,6 +33,13 @@ BEGIN
     RAISE EXCEPTION 'Bulk account deletion RPC must be removed.';
   END IF;
 
+  IF to_regprocedure('public.get_bulk_customer_talent_cleanup_plan()') IS NOT NULL THEN
+    RAISE EXCEPTION 'Bulk account cleanup plan RPC must be removed.';
+  END IF;
+  IF to_regprocedure('public.has_pending_customer_talent_account_cleanup()') IS NULL THEN
+    RAISE EXCEPTION 'Single-account cleanup recovery guard is missing.';
+  END IF;
+
   IF position('public.bookings' IN v_single_purge) = 0
      OR position('public.payments' IN v_single_purge) = 0
      OR position('public.payout_requests' IN v_single_purge) = 0
@@ -41,7 +48,7 @@ BEGIN
      OR position('public.talent_earnings' IN v_single_purge) = 0
      OR position('public.payout_earnings_allocations' IN v_single_purge) = 0
      OR position('public.customer_cancellation_cases' IN v_single_purge) = 0 THEN
-    RAISE EXCEPTION 'Bulk account cleanup is missing one or more financial/operational blockers.';
+    RAISE EXCEPTION 'Single-account cleanup is missing one or more financial/operational blockers.';
   END IF;
 
   IF position('payment_status = ''settled_held''' IN v_booking_guard) = 0

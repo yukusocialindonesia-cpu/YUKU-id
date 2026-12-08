@@ -133,5 +133,14 @@ BEGIN
        pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)) = 0 THEN
     RAISE EXCEPTION 'Replacing rejected identity evidence must restart KTP review.';
   END IF;
+
+  IF position('v_has_required_evidence' IN
+       pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)) = 0
+     OR position('NEW.selfie_storage_path' IN
+       pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)) = 0
+     OR position('session_user IN' IN
+       pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Identity guard must preserve complete KTP/selfie evidence checks and trusted review execution.';
+  END IF;
 END;
 $test$;

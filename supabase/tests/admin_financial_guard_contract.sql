@@ -6,6 +6,7 @@ DECLARE
   v_ktp_review text;
   v_booking_update_guard text;
   v_refund_rpc text;
+  v_dashboard_metrics text;
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_indexes
@@ -55,6 +56,17 @@ BEGIN
 
   IF position('status_before_dispute = NULL' IN v_refund_rpc) = 0 THEN
     RAISE EXCEPTION 'Full refund must clear the previous dispute snapshot.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.get_super_admin_dashboard_metrics()'::regprocedure)
+  INTO v_dashboard_metrics;
+
+  IF position('private.is_super_admin' IN v_dashboard_metrics) = 0
+     OR position('commission_records' IN v_dashboard_metrics) = 0
+     OR position('net_platform_revenue' IN v_dashboard_metrics) = 0
+     OR position('released_to_talent' IN v_dashboard_metrics) = 0
+     OR position('settled_payments_missing_commission_count' IN v_dashboard_metrics) = 0 THEN
+    RAISE EXCEPTION 'Super Admin dashboard metrics must be restricted and ledger-backed.';
   END IF;
 
   SELECT pg_get_functiondef('public.admin_review_ktp(uuid,ktp_status_type,text)'::regprocedure)

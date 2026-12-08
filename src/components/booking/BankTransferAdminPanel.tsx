@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock, Loader2, RefreshCw, Save, XCircle } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatRupiah } from '../../utils/formatters';
+import { Modal } from '../common/Modal';
 
 export const BankTransferAdminPanel: React.FC = () => {
   const loadRequestIdRef = useRef(0);
@@ -138,12 +139,21 @@ export const BankTransferAdminPanel: React.FC = () => {
         <p className="mt-1 text-[10px] text-slate-400">Diajukan: {new Date(row.created_at).toLocaleString('id-ID')}{row.reviewed_at ? ` • Diperiksa: ${new Date(row.reviewed_at).toLocaleString('id-ID')}` : ''}</p>
       </article>)}
     </section>
-    {dialog && <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={() => !busy && setDialog(null)}><div className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl" onClick={e => e.stopPropagation()}>
-      <h4 className="font-extrabold text-slate-900">{dialog.approve ? 'Verifikasi Transfer Bank' : 'Tolak Bukti Transfer'}</h4>
-      <p className="text-xs text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong></p>
-      <label className="block text-xs font-bold">{dialog.approve ? 'Catatan verifikasi' : 'Alasan penolakan'}<textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>
-      {dialog.approve && <label className="block text-xs font-bold">Referensi transaksi bank<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>}
-      <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} disabled={busy} className="rounded-lg border px-4 py-2 text-xs font-bold">Batal</button><button type="button" onClick={review} disabled={busy} className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{busy ? 'Memproses...' : dialog.approve ? 'Setujui' : 'Tolak'}</button></div>
-    </div></div>}
+    <Modal
+      isOpen={Boolean(dialog)}
+      onClose={() => { if (!busy) setDialog(null); }}
+      title={dialog?.approve ? 'Verifikasi Transfer Bank' : 'Tolak Bukti Transfer'}
+      footer={dialog && <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" onClick={() => setDialog(null)} disabled={busy} className="min-h-11 w-full rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50 sm:w-auto">Batal</button>
+        <button type="button" onClick={review} disabled={busy} className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:w-auto">{busy && <Loader2 className="h-4 w-4 animate-spin" />}{busy ? 'Memproses...' : dialog.approve ? 'Setujui' : 'Tolak'}</button>
+      </div>}
+    >
+      {dialog && <div className="space-y-3">
+        <p className="text-xs leading-relaxed text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong></p>
+        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>
+        {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi bank (wajib)<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>}
+        {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
+      </div>}
+    </Modal>
   </div>;
 };

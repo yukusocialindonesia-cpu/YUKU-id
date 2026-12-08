@@ -69,9 +69,9 @@ jobs:
           # Keep the complete padded source. Do NOT trim transparent margins:
           # Android 12 clips splash artwork to a central safe area.
           # Fit the full wordmark + tagline inside that safe area with generous margins.
-          source.thumbnail((176, 88), Image.Resampling.LANCZOS)
-          canvas = Image.new("RGBA", (288, 288), (255, 255, 255, 0))
-          canvas.alpha_composite(source, ((288 - source.width) // 2, (288 - source.height) // 2))
+          source.thumbnail((528, 264), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (864, 864), (255, 255, 255, 0))
+          canvas.alpha_composite(source, ((864 - source.width) // 2, (864 - source.height) // 2))
           canvas.save("android/app/src/main/res/drawable-nodpi/yuku_splash_icon.png", optimize=True)
           PY
           test -s android/app/src/main/res/drawable-nodpi/yuku_splash_icon.png

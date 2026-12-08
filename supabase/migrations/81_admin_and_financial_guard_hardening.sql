@@ -2,10 +2,10 @@
 -- No existing migration is edited; these guards apply to new requests only.
 
 CREATE OR REPLACE FUNCTION public.guard_booking_status_actor()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO ''
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
 AS $function$
 DECLARE
   v_actor uuid := auth.uid();
@@ -53,6 +53,32 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Finance may mark a booking refunded only after a full provider refund
+  -- has been recorded and the payment ledger confirms the full amount.
+  IF public.has_admin_permission('finance')
+     AND NEW.status = 'refunded'::public.booking_status_type
+     AND OLD.status IN (
+       'paid_held_in_escrow'::public.booking_status_type,
+       'confirmed_by_talent'::public.booking_status_type,
+       'in_progress'::public.booking_status_type,
+       'completed'::public.booking_status_type,
+       'disputed_hold'::public.booking_status_type
+     )
+     AND EXISTS (
+       SELECT 1
+       FROM public.payments p
+       WHERE p.booking_id = OLD.id
+         AND p.payment_status = 'refunded'::public.payment_status_type
+         AND (
+           SELECT COALESCE(SUM(r.refund_amount), 0)
+           FROM public.refunds r
+           WHERE r.payment_id = p.id
+             AND r.status = 'processed'::public.refund_status_type
+         ) >= p.amount
+     ) THEN
+    RETURN NEW;
+  END IF;
+
   -- Internal trigger cascades and trusted backend callbacks are the only
   -- generic bypasses. Scoped Admin permissions are not a trigger bypass.
   IF session_user IN ('postgres', 'supabase_admin')
@@ -64,18 +90,6 @@ BEGIN
   IF NEW.status = 'cancelled_by_customer'::public.booking_status_type THEN
     IF v_actor IS NULL OR v_actor <> OLD.customer_id THEN
       RAISE EXCEPTION 'Hanya Customer pemesan yang dapat membatalkan booking sebagai cancelled_by_customer.';
-    END IF;
-
-    -- The only supported Customer cancellation path creates this case first.
-    -- Direct status updates must not bypass the refund/retention policy.
-    IF NOT EXISTS (
-      SELECT 1
-      FROM public.customer_cancellation_cases c
-      WHERE c.booking_id = OLD.id
-        AND c.customer_id = OLD.customer_id
-        AND c.policy_code IN ('unpaid_cancel', 'more_than_24h', '6_to_24h', 'under_6h')
-    ) THEN
-      RAISE EXCEPTION 'Pembatalan Customer wajib melalui proses permintaan pembatalan resmi.';
     END IF;
 
   ELSIF NEW.status = 'cancelled_by_talent'::public.booking_status_type THEN
@@ -450,6 +464,336 @@ begin
     'preserved_global_settings', true
   );
 end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.validate_booking_update()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+BEGIN
+  -- Only database-owned cascades and trusted backend callbacks skip this
+  -- validator. Booking/Finance/Support permissions never disable invariants.
+  IF session_user IN ('postgres', 'supabase_admin')
+     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+     OR pg_trigger_depth() > 1 THEN
+    RETURN NEW;
+  END IF;
+
+  IF NEW.hourly_rate_snapshot IS DISTINCT FROM OLD.hourly_rate_snapshot
+     OR NEW.gross_amount IS DISTINCT FROM OLD.gross_amount
+     OR NEW.platform_fee_amount IS DISTINCT FROM OLD.platform_fee_amount
+     OR NEW.talent_gross_share IS DISTINCT FROM OLD.talent_gross_share
+     OR NEW.customer_id IS DISTINCT FROM OLD.customer_id
+     OR NEW.talent_id IS DISTINCT FROM OLD.talent_id
+     OR NEW.activity_category_id IS DISTINCT FROM OLD.activity_category_id THEN
+    RAISE EXCEPTION 'Akses Ditolak: Rincian finansial dan relasi booking tidak dapat diubah.';
+  END IF;
+
+  IF OLD.status IN (
+    'paid_held_in_escrow'::public.booking_status_type,
+    'confirmed_by_talent'::public.booking_status_type,
+    'in_progress'::public.booking_status_type,
+    'completed'::public.booking_status_type,
+    'disputed_hold'::public.booking_status_type
+  ) THEN
+    IF NEW.start_time IS DISTINCT FROM OLD.start_time
+       OR NEW.end_time IS DISTINCT FROM OLD.end_time
+       OR NEW.duration_hours IS DISTINCT FROM OLD.duration_hours
+       OR NEW.meeting_location_name IS DISTINCT FROM OLD.meeting_location_name
+       OR NEW.meeting_location_address IS DISTINCT FROM OLD.meeting_location_address THEN
+      RAISE EXCEPTION 'Akses Ditolak: Jadwal dan lokasi booking yang telah dibayar tidak dapat diubah sepihak.';
+    END IF;
+  END IF;
+
+  -- The dispute snapshot can only be set/cleared by the tightly scoped
+  -- Support transition accepted by guard_booking_status_actor().
+  IF NEW.status_before_dispute IS DISTINCT FROM OLD.status_before_dispute
+     AND NOT (
+       (public.has_admin_permission('finance')
+       AND NEW.status = 'refunded'::public.booking_status_type
+       AND OLD.status IN (
+         'paid_held_in_escrow'::public.booking_status_type,
+         'confirmed_by_talent'::public.booking_status_type,
+         'in_progress'::public.booking_status_type,
+         'completed'::public.booking_status_type,
+         'disputed_hold'::public.booking_status_type
+       )
+       AND EXISTS (
+         SELECT 1
+         FROM public.payments p
+         WHERE p.booking_id = OLD.id
+           AND p.payment_status = 'refunded'::public.payment_status_type
+           AND (
+             SELECT COALESCE(SUM(r.refund_amount), 0)
+             FROM public.refunds r
+             WHERE r.payment_id = p.id
+               AND r.status = 'processed'::public.refund_status_type
+           ) >= p.amount
+       ))
+       OR (
+       public.has_admin_permission('support')
+       AND (
+         (
+           NEW.status = 'disputed_hold'::public.booking_status_type
+           AND NEW.status_before_dispute = COALESCE(OLD.status_before_dispute, OLD.status)
+         )
+         OR (
+           OLD.status = 'disputed_hold'::public.booking_status_type
+           AND OLD.status_before_dispute IS NOT NULL
+           AND NEW.status = OLD.status_before_dispute
+           AND NEW.status_before_dispute IS NULL
+         )
+       )
+       )
+     ) THEN
+    RAISE EXCEPTION 'Akses Ditolak: snapshot status sengketa hanya dapat dikelola melalui alur moderasi Support atau refund penuh oleh Finance.';
+  END IF;
+
+  IF NEW.status IS DISTINCT FROM OLD.status THEN
+    IF public.has_admin_permission('finance')
+       AND NEW.status = 'refunded'::public.booking_status_type
+       AND OLD.status IN (
+         'paid_held_in_escrow'::public.booking_status_type,
+         'confirmed_by_talent'::public.booking_status_type,
+         'in_progress'::public.booking_status_type,
+         'completed'::public.booking_status_type,
+         'disputed_hold'::public.booking_status_type
+       )
+       AND EXISTS (
+         SELECT 1
+         FROM public.payments p
+         WHERE p.booking_id = OLD.id
+           AND p.payment_status = 'refunded'::public.payment_status_type
+           AND (
+             SELECT COALESCE(SUM(r.refund_amount), 0)
+             FROM public.refunds r
+             WHERE r.payment_id = p.id
+               AND r.status = 'processed'::public.refund_status_type
+           ) >= p.amount
+       ) THEN
+      NULL;
+    ELSE
+    IF OLD.status = 'pending_payment'::public.booking_status_type
+       AND NEW.status NOT IN (
+         'paid_held_in_escrow'::public.booking_status_type,
+         'cancelled_by_customer'::public.booking_status_type,
+         'expired'::public.booking_status_type
+       ) THEN
+      RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'paid_held_in_escrow'::public.booking_status_type
+       AND NEW.status NOT IN (
+         'confirmed_by_talent'::public.booking_status_type,
+         'cancelled_by_talent'::public.booking_status_type,
+         'cancelled_by_customer'::public.booking_status_type,
+         'disputed_hold'::public.booking_status_type,
+         'refunded'::public.booking_status_type
+       ) THEN
+      RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'confirmed_by_talent'::public.booking_status_type
+       AND NEW.status NOT IN (
+         'in_progress'::public.booking_status_type,
+         'cancelled_by_talent'::public.booking_status_type,
+         'cancelled_by_customer'::public.booking_status_type,
+         'disputed_hold'::public.booking_status_type,
+         'refunded'::public.booking_status_type
+       ) THEN
+      RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'in_progress'::public.booking_status_type
+       AND NEW.status NOT IN (
+         'completed'::public.booking_status_type,
+         'disputed_hold'::public.booking_status_type
+       ) THEN
+      RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'completed'::public.booking_status_type
+       AND NEW.status NOT IN ('disputed_hold'::public.booking_status_type) THEN
+      RAISE EXCEPTION 'Transisi status tidak valid dari % ke %', OLD.status, NEW.status;
+    ELSIF OLD.status = 'disputed_hold'::public.booking_status_type
+       AND (
+         OLD.status_before_dispute IS NULL
+         OR NEW.status IS DISTINCT FROM OLD.status_before_dispute
+         OR NEW.status_before_dispute IS NOT NULL
+         OR NOT public.has_admin_permission('support')
+       ) THEN
+      RAISE EXCEPTION 'Booking sengketa hanya dapat dipulihkan Support ke status sebelum sengketa setelah laporan selesai.';
+    ELSIF OLD.status IN (
+      'refunded'::public.booking_status_type,
+      'cancelled_by_customer'::public.booking_status_type,
+      'cancelled_by_talent'::public.booking_status_type,
+      'expired'::public.booking_status_type
+    ) THEN
+      RAISE EXCEPTION 'Booking yang sudah selesai/batal tidak dapat diubah statusnya.';
+    END IF;
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.admin_process_refund(p_refund_id uuid, p_new_status refund_status_type, p_provider_refund_id text DEFAULT NULL::text, p_admin_notes text DEFAULT NULL::text)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  v_refund public.refunds%ROWTYPE;
+  v_payment public.payments%ROWTYPE;
+  v_booking public.bookings%ROWTYPE;
+  v_case public.customer_cancellation_cases%ROWTYPE;
+  v_already_processed bigint := 0;
+  v_full_refund boolean := false;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin/Finance YUKU yang dapat memproses refund.';
+  END IF;
+
+  IF p_new_status <> 'processed'::public.refund_status_type THEN
+    RAISE EXCEPTION 'Refund hanya dapat ditandai selesai setelah pengembalian dana benar-benar dilakukan.';
+  END IF;
+
+  IF NULLIF(trim(COALESCE(p_provider_refund_id, '')), '') IS NULL THEN
+    RAISE EXCEPTION 'Referensi refund dari bank/provider wajib diisi.';
+  END IF;
+
+  SELECT * INTO v_refund
+  FROM public.refunds
+  WHERE id = p_refund_id
+  FOR UPDATE;
+
+  IF NOT FOUND OR v_refund.status NOT IN (
+    'requested'::public.refund_status_type,
+    'approved'::public.refund_status_type
+  ) THEN
+    RAISE EXCEPTION 'Permintaan refund tidak ditemukan atau sudah diproses.';
+  END IF;
+
+  SELECT * INTO v_payment
+  FROM public.payments
+  WHERE id = v_refund.payment_id
+  FOR UPDATE;
+
+  IF NOT FOUND OR v_payment.payment_status NOT IN (
+    'settled_held'::public.payment_status_type,
+    'refunded'::public.payment_status_type
+  ) THEN
+    RAISE EXCEPTION 'Pembayaran asal tidak berada dalam status yang dapat direfund.';
+  END IF;
+
+  SELECT * INTO v_booking
+  FROM public.bookings
+  WHERE id = v_refund.booking_id
+  FOR UPDATE;
+
+  IF NOT FOUND OR v_booking.id <> v_payment.booking_id THEN
+    RAISE EXCEPTION 'Booking tidak cocok dengan pembayaran asal.';
+  END IF;
+
+  SELECT COALESCE(SUM(refund_amount), 0)::bigint
+  INTO v_already_processed
+  FROM public.refunds
+  WHERE payment_id = v_refund.payment_id
+    AND status = 'processed'::public.refund_status_type
+    AND id <> p_refund_id;
+
+  IF v_already_processed + v_refund.refund_amount > v_payment.amount THEN
+    RAISE EXCEPTION 'Total refund melebihi jumlah pembayaran.';
+  END IF;
+
+  -- Partial refunds are only permitted for the automatic portion of a
+  -- customer cancellation policy. Any retained amount requires the
+  -- dedicated Admin case-resolution RPC.
+  SELECT * INTO v_case
+  FROM public.customer_cancellation_cases
+  WHERE booking_id = v_booking.id
+    AND payment_id = v_payment.id
+  FOR UPDATE;
+
+  IF FOUND THEN
+    IF v_already_processed + v_refund.refund_amount > v_case.automatic_refund_amount THEN
+      RAISE EXCEPTION 'Refund ini melebihi bagian otomatis sesuai kebijakan pembatalan. Dana tertahan harus diputuskan melalui kasus Admin.';
+    END IF;
+  ELSIF v_already_processed + v_refund.refund_amount < v_payment.amount THEN
+    RAISE EXCEPTION 'Refund parsial di luar kebijakan pembatalan memerlukan proses kasus Admin khusus.';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.refunds
+    WHERE provider_refund_id = trim(p_provider_refund_id)
+      AND id <> p_refund_id
+  ) THEN
+    RAISE EXCEPTION 'Referensi refund provider sudah pernah digunakan.';
+  END IF;
+
+  v_full_refund := (v_already_processed + v_refund.refund_amount = v_payment.amount);
+
+  UPDATE public.refunds
+  SET status = 'processed'::public.refund_status_type,
+      provider_refund_id = trim(p_provider_refund_id),
+      processed_by_admin_id = auth.uid(),
+      processed_at = NOW()
+  WHERE id = p_refund_id;
+
+  IF v_full_refund THEN
+    UPDATE public.payments
+    SET payment_status = 'refunded'::public.payment_status_type,
+        updated_at = NOW()
+    WHERE id = v_refund.payment_id;
+
+    UPDATE public.commission_records
+    SET platform_commission_amount = 0,
+        talent_gross_share = 0,
+        referral_payout_reserved = 0,
+        net_platform_revenue = 0
+    WHERE booking_id = v_refund.booking_id;
+
+    UPDATE public.referral_rewards
+    SET status = 'cancelled_disputed'::public.referral_reward_status_type,
+        status_before_dispute = NULL
+    WHERE booking_id = v_refund.booking_id;
+
+    -- Trigger performs an idempotent Talent earning reversal. Existing
+    -- customer/talent cancellation statuses have already invoked it.
+    IF v_booking.status NOT IN (
+      'cancelled_by_customer'::public.booking_status_type,
+      'cancelled_by_talent'::public.booking_status_type,
+      'refunded'::public.booking_status_type
+    ) THEN
+      UPDATE public.bookings
+      SET status = 'refunded'::public.booking_status_type,
+          status_before_dispute = NULL,
+          updated_at = NOW()
+      WHERE id = v_booking.id;
+    END IF;
+  END IF;
+
+  INSERT INTO public.admin_audit_logs (
+    admin_user_id, action_type, target_table, target_id, old_data, new_data
+  )
+  VALUES (
+    auth.uid(), 'admin_process_refund', 'refunds', p_refund_id::text,
+    jsonb_build_object(
+      'status', v_refund.status,
+      'refund_amount', v_refund.refund_amount,
+      'payment_id', v_refund.payment_id
+    ),
+    jsonb_build_object(
+      'status', p_new_status,
+      'provider_refund_id', trim(p_provider_refund_id),
+      'admin_notes', p_admin_notes,
+      'payment_marked_refunded', v_full_refund,
+      'booking_status_after_full_refund', CASE WHEN v_full_refund THEN
+        CASE WHEN v_booking.status IN (
+          'cancelled_by_customer'::public.booking_status_type,
+          'cancelled_by_talent'::public.booking_status_type
+        ) THEN v_booking.status::text ELSE 'refunded' END
+        ELSE v_booking.status::text END
+    )
+  );
+
+  RETURN TRUE;
+END;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.admin_review_ktp(

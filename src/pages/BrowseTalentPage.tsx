@@ -106,6 +106,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc'>('popular');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
+  const [minRating, setMinRating] = useState('');
 
   const handleUseMyLocation = () => {
     // A failed or denied new GPS attempt must not leave an older location active.
@@ -180,6 +181,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     // filtering when the user explicitly selects Offline mode.
     minPrice: selectedMode === 'offline' && minPrice.trim() && Number.isFinite(Number(minPrice)) ? Math.max(0, Math.floor(Number(minPrice))) : undefined,
     maxPrice: selectedMode === 'offline' && maxPrice.trim() && Number.isFinite(Number(maxPrice)) ? Math.max(0, Math.floor(Number(maxPrice))) : undefined,
+    minRating: minRating.trim() && Number.isFinite(Number(minRating)) ? Math.min(5, Math.max(0, Number(minRating))) : undefined,
     sortBy: selectedMode === 'offline' ? sortBy : (sortBy === 'price_asc' || sortBy === 'price_desc' ? 'popular' : sortBy),
     includeAllApproved: true,
   });
@@ -245,7 +247,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice]);
+  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice, minRating]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -466,7 +468,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
 
 
-  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0 || minPrice.trim().length > 0 || maxPrice.trim().length > 0;
+  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0 || minPrice.trim().length > 0 || maxPrice.trim().length > 0 || minRating.trim().length > 0;
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -477,6 +479,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSortBy('popular');
     setMinPrice('');
     setMaxPrice('');
+    setMinRating('');
     setCustomerLocation(null);
     setNearestTalentDistances(null);
     setGpsMessage(null);
@@ -615,6 +618,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </label>
           </div>
           {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}
+          <label className="block max-w-[220px] text-[10px] font-semibold text-slate-500">
+            Rating minimum
+            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
+              <option value="">Semua rating</option>
+              <option value="4.5">4,5 ke atas</option>
+              <option value="4">4 ke atas</option>
+              <option value="3">3 ke atas</option>
+            </select>
+          </label>
             <button
               type="button"
               onClick={handleResetFilters}

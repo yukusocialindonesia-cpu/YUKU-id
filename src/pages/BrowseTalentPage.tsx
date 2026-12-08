@@ -5,7 +5,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -68,6 +68,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
+  const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
@@ -312,7 +313,31 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedMode(initialMode);
   }, [initialActivity, initialCity, initialMode]);
 
-  const talentCities = useMemo(() => talents.map((t) => t.city), [talents]);
+  // Load the complete public location directory independently from the
+  // currently paginated Talent cards, so a city is not hidden just because
+  // its Talent appears on a later results page.
+  useEffect(() => {
+    let isMounted = true;
+    fetchAllPublicTalentCities()
+      .then((cities) => {
+        if (isMounted) setAllTalentCities(cities);
+      })
+      .catch((error) => {
+        console.warn('Daftar lokasi lengkap tidak dapat dimuat:', error);
+        if (isMounted) {
+          setAllTalentCities((current) => current.length
+            ? current
+            : [...new Set(talents.map((talent) => talent.city).filter(Boolean))]);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const talentCities = allTalentCities.length
+    ? allTalentCities
+    : talents.map((talent) => talent.city);
 
   // Keep this helper at component scope: the catalogue cards also use it.
   const isCategoryModeAvailable = (talent: TalentProfile, categoryId: string, mode: string) => {

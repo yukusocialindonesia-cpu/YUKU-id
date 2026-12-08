@@ -194,7 +194,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setHasMoreTalents(false);
     nextTalentOffsetRef.current = 0;
     try {
-      const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
+      // GPS expansion is only safe when no keyword search is active: the
+      // targeted-ID query does not share the full category/custom-service search.
+      const nearbyIds = !searchTerm.trim() && nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),

@@ -254,17 +254,29 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
       if (!matchingServices || matchingServices.length < servicePageSize) break;
       serviceOffset += servicePageSize;
     }
-    // Also match the official activity category name and description
-    // (for example, "Ngopi"), not only custom offer text.
+    // Search the complete official category vocabulary, including examples.
+    // In Production, phrases such as "Ngopi di kafe" are stored in the
+    // examples text[] column rather than the category title/description.
     const { data: matchingCategories, error: categorySearchError } = await supabase
       .from('activity_categories')
-      .select('id')
-      .eq('is_active', true)
-      .or('title.ilike.' + searchPattern + ',description.ilike.' + searchPattern);
+      .select('id, title, description, examples')
+      .eq('is_active', true);
     if (categorySearchError) {
       throw new Error(`Gagal mencari kategori aktivitas: ${categorySearchError.message} (${categorySearchError.code || 'UNKNOWN'})`);
     }
-    const matchingCategoryIds = (matchingCategories || []).map((row) => row.id).filter(Boolean);
+    const normalizeSearchText = (value: unknown) => String(value ?? '')
+      .toLocaleLowerCase('id-ID')
+      .normalize('NFD')
+      .replace(/[\\u0300-\\u036f]/g, '');
+    const searchNeedle = normalizeSearchText(normalizedSearch);
+    const matchingCategoryIds = (matchingCategories || [])
+      .filter((category) => [
+        category.title,
+        category.description,
+        ...(Array.isArray(category.examples) ? category.examples : []),
+      ].some((value) => normalizeSearchText(value).includes(searchNeedle)))
+      .map((category) => category.id)
+      .filter(Boolean);
     if (matchingCategoryIds.length > 0) {
       const categoryServicePageSize = 1000;
       let categoryServiceOffset = 0;

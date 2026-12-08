@@ -224,7 +224,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         </div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
-      <div className="mx-auto w-full max-w-[390px] overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner">
+      <div ref={editorRef} role="application" aria-label="Preview Beranda dan editor posisi foto" onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mx-auto w-full max-w-[390px] select-none overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner" style={{ touchAction: 'none' }}>
         <div className="native-android" style={{ '--yuku-native-safe-top': '0px' } as React.CSSProperties}>
           <div className="yuku-app-home">
             <div className="yuku-home-purple-stage" style={previewStageStyle}>

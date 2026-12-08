@@ -16,8 +16,9 @@ on:
       - "index.html"
       - "package.json"
       - "package-lock.json"
-      - "vite.config.ts"
+      - "vite.config.*"
       - "tsconfig*.json"
+      - "scripts/publish-ota.mjs"
       - ".github/workflows/publish-ota.yml"
 
 permissions:
@@ -33,12 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SUPABASE_URL: https://sbqvltqzzcsqzijgumld.supabase.co
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_number) }}
+      # Use a supplied semantic version for manual runs; otherwise use the
+      # unique GitHub run ID so every automatic OTA version increases safely.
+      YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_id) }}
     steps:
       - uses: actions/checkout@v4
         name: Checkout
@@ -51,6 +54,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ -z "${SUPABASE_URL:-}" ]]; then
+            echo "::error::Missing GitHub Actions secret: SUPABASE_URL or VITE_SUPABASE_URL"
+            exit 1
+          fi
           if [[ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]]; then
             echo "::error::Missing GitHub Actions secret: SUPABASE_SERVICE_ROLE_KEY"
             exit 1

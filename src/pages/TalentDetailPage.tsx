@@ -616,7 +616,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
                     : (talent.rating ?? 0);
                 const handleShare = async () => {
-                  const url = new URL(`/talent/${encodeURIComponent(talentId)}`, window.location.origin).toString();
+                  const url = new URL(`/talent/${encodeURIComponent(talentId)}`, 'https://yukupriends.my.id').toString();
                   const shareOptions = {
                     title: `Profil ${talent.name} - YUKU SOCIAL`,
                     text: `Lihat profil ${talent.name} di YUKU SOCIAL`,

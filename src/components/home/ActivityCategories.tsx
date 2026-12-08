@@ -64,7 +64,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
     // (mis. cache lama atau konfigurasi Supabase belum sinkron), tampilkan
     // identitas kategori resmi agar grid Beranda tetap utuh 3x3.
     return category
-      ? { ...category, iconCategoryId: official.key }
+      ? { ...category, iconCategoryId: official.key, isAvailable: true }
       : {
           id: official.key,
           title: official.title,
@@ -74,6 +74,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
           isOnlineAvailable: official.isOnlineAvailable,
           isOfflineAvailable: official.isOfflineAvailable,
           iconCategoryId: official.key,
+          isAvailable: false,
         };
   });
   // Beranda selalu menampilkan tepat sembilan kategori resmi dalam urutan tetap.
@@ -139,9 +140,11 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               <motion.button
                 type="button"
                 key={cat.id}
+                disabled={!cat.isAvailable}
+                aria-label={!cat.isAvailable ? `${cat.title}, kategori belum tersedia` : cat.title}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                 whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B]' : 'border border-transparent bg-transparent text-[#292333]') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
+                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B]' : 'border border-transparent bg-transparent text-[#292333]') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey={cat.iconCategoryId}

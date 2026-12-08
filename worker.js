@@ -160,6 +160,20 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    const staticBrandAsset = {
+      "/og-image.png": "logo",
+      "/icon-192.png": "icon",
+      "/icon-512.png": "icon",
+      "/apple-touch-icon.png": "icon",
+      "/yuku-logo-transparent.png": "logo",
+      "/yuku-brand-logo.png": "logo",
+      "/yuku-app-icon-transparent.png": "icon",
+    }[url.pathname];
+    if (request.method === "GET" && staticBrandAsset) {
+      const redirect = await redirectBrandAsset(request, env, staticBrandAsset);
+      if (redirect) return redirect;
+    }
+
     const talentMatch = url.pathname.match(/^\/talent\/([^/]+)\/?$/);
     if (request.method === "GET" && talentMatch && PROFILE_ID_PATTERN.test(talentMatch[1])) {
       const preview = await renderTalentPreview(request, env, talentMatch[1]);

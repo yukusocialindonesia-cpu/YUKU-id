@@ -5,7 +5,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentPageFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -216,7 +216,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
-          ? fetchTalentPageFromSupabase(undefined, 0, searchTerm, { ...getMarketplaceFilters(), talentIds: nearbyIds })
+          ? fetchTalentsFromSupabase(undefined, 0, searchTerm, { ...getMarketplaceFilters(), talentIds: nearbyIds })
           : Promise.resolve({ talents: [] as TalentProfile[], nextOffset: 0, hasMore: false }),
       ]);
 
@@ -227,7 +227,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
       const mergedTalents = new Map(talentsResult.value.talents.map((talent) => [talent.id, talent]));
       if (nearbyTalentsResult.status === 'fulfilled') {
-        nearbyTalentsResult.value.talents.forEach((talent) => mergedTalents.set(talent.id, talent));
+        nearbyTalentsResult.value.forEach((talent) => mergedTalents.set(talent.id, talent));
       } else {
         console.warn('Talent terdekat berdasarkan GPS tidak dapat dimuat ulang:', nearbyTalentsResult.reason);
       }

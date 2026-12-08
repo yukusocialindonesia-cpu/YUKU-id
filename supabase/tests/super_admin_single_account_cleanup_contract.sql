@@ -7,9 +7,7 @@ declare
   v_admin_id uuid := gen_random_uuid();
   v_customer_id uuid := gen_random_uuid();
   v_talent_id uuid := gen_random_uuid();
-  v_plan jsonb;
   v_purge jsonb;
-  v_expected_ids uuid[];
 begin
   insert into auth.users (
     id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -46,19 +44,11 @@ begin
   insert into storage.objects(bucket_id, name, owner, owner_id)
   values ('avatars', v_customer_id::text || '/cleanup-contract.png', v_customer_id, v_customer_id::text);
 
-  v_plan := public.get_bulk_customer_talent_cleanup_plan();
-  if coalesce((v_plan->>'user_count')::integer, 0) <> 2 then
-    raise exception 'Cleanup plan did not identify exactly two test accounts: %', v_plan;
-  end if;
-  if coalesce((v_plan->>'storage_object_count')::integer, 0) <> 1 then
-    raise exception 'Cleanup plan did not identify the one user-owned test file: %', v_plan;
+  if public.has_pending_customer_talent_account_cleanup() then
+    raise exception 'No incomplete single-account cleanup should exist before this contract test.';
   end if;
 
-  select array_agg(id order by id)
-    into v_expected_ids
-  from unnest(array[v_customer_id, v_talent_id]) as ids(id);
-
-  v_purge := public.purge_bulk_customer_talent_accounts(v_admin_id, array[v_customer_id]);
+  v_purge := public.purge_customer_talent_account(v_admin_id, v_customer_id);
   if coalesce((v_purge->>'deleted_accounts')::integer, 0) <> 1 then
     raise exception 'Single-account cleanup did not remove exactly one target account: %', v_purge;
   end if;
@@ -69,7 +59,7 @@ begin
     raise exception 'Unselected Talent account was incorrectly removed.';
   end if;
 
-  v_purge := public.purge_bulk_customer_talent_accounts(v_admin_id, array[v_talent_id]);
+  v_purge := public.purge_customer_talent_account(v_admin_id, v_talent_id);
   if coalesce((v_purge->>'deleted_accounts')::integer, 0) <> 1 then
     raise exception 'Second single-account cleanup did not remove exactly one target account: %', v_purge;
   end if;

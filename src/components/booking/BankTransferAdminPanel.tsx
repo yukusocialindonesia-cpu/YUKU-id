@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock, Loader2, RefreshCw, Save, XCircle } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatRupiah } from '../../utils/formatters';
+import { Modal } from '../common/Modal';
 
 export const BankTransferAdminPanel: React.FC = () => {
   const loadRequestIdRef = useRef(0);
@@ -18,6 +19,7 @@ export const BankTransferAdminPanel: React.FC = () => {
   const [reference, setReference] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [dialogError, setDialogError] = useState('');
   const [message, setMessage] = useState('');
 
   const load = useCallback(async () => {
@@ -77,9 +79,9 @@ export const BankTransferAdminPanel: React.FC = () => {
 
   const review = async () => {
     if (!dialog) return;
-    if (!notes.trim()) { setError('Catatan pemeriksaan wajib diisi.'); return; }
-    if (dialog.approve && !reference.trim()) { setError('Referensi transaksi bank wajib diisi.'); return; }
-    setBusy(true); setError('');
+    if (!notes.trim()) { setDialogError('Catatan pemeriksaan wajib diisi.'); return; }
+    if (dialog.approve && !reference.trim()) { setDialogError('Referensi transaksi bank wajib diisi.'); return; }
+    setBusy(true); setError(''); setDialogError('');
     try {
       const { error: rpcError } = await (supabase as any).rpc('admin_review_bank_transfer_payment', {
         p_submission_id: dialog.row.id, p_approve: dialog.approve,
@@ -90,7 +92,7 @@ export const BankTransferAdminPanel: React.FC = () => {
       setMessage(dialog.approve ? 'Pembayaran disahkan dan masuk escrow.' : 'Bukti ditolak; Customer dapat mengirim bukti baru.');
       await load();
     } catch (e: any) {
-      setError(e?.message || 'Gagal memproses verifikasi pembayaran.');
+      setDialogError(e?.message || 'Gagal memproses verifikasi pembayaran.');
     } finally {
       setBusy(false);
     }
@@ -107,8 +109,8 @@ export const BankTransferAdminPanel: React.FC = () => {
       <p>Nominal: <strong>{formatRupiah(Number(row.claimed_amount))}</strong></p>
       {row.transfer_reference && <p>Referensi Customer: {row.transfer_reference}</p>}
       {url && <a href={url} target="_blank" rel="noreferrer" className="inline-block text-purple-700 underline">Lihat bukti transfer</a>}
-      {inactive ? <div className="space-y-2"><p className="rounded-lg bg-slate-100 p-2 text-slate-600">Booking tidak aktif ({bookingStatus[row.booking_id] || 'tidak diketahui'}); pembayaran tidak boleh disahkan.</p><button disabled={busy} onClick={() => { setDialog({ row, approve: false }); setNotes(''); setReference(''); }} className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-2 font-bold text-white disabled:opacity-50"><XCircle className="h-4 w-4" /> Tutup pengajuan / Tolak</button></div> :
-        <div className="flex flex-wrap gap-2"><button disabled={busy} onClick={() => { setDialog({ row, approve: true }); setNotes(''); setReference(''); }} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 font-bold text-white disabled:opacity-50"><CheckCircle2 className="h-4 w-4" /> Setujui</button><button disabled={busy} onClick={() => { setDialog({ row, approve: false }); setNotes(''); setReference(''); }} className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-2 font-bold text-white disabled:opacity-50"><XCircle className="h-4 w-4" /> Tolak</button></div>}
+      {inactive ? <div className="space-y-2"><p className="rounded-lg bg-slate-100 p-2 text-slate-600">Booking tidak aktif ({bookingStatus[row.booking_id] || 'tidak diketahui'}); pembayaran tidak boleh disahkan.</p><button disabled={busy} onClick={() => { setDialog({ row, approve: false }); setNotes(''); setReference(''); setDialogError(''); }} className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-2 font-bold text-white disabled:opacity-50"><XCircle className="h-4 w-4" /> Tutup pengajuan / Tolak</button></div> :
+        <div className="flex flex-wrap gap-2"><button disabled={busy} onClick={() => { setDialog({ row, approve: true }); setNotes(''); setReference(''); setDialogError(''); }} className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 font-bold text-white disabled:opacity-50"><CheckCircle2 className="h-4 w-4" /> Setujui</button><button disabled={busy} onClick={() => { setDialog({ row, approve: false }); setNotes(''); setReference(''); }} className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-2 font-bold text-white disabled:opacity-50"><XCircle className="h-4 w-4" /> Tolak</button></div>}
     </article>;
   };
 
@@ -138,12 +140,22 @@ export const BankTransferAdminPanel: React.FC = () => {
         <p className="mt-1 text-[10px] text-slate-400">Diajukan: {new Date(row.created_at).toLocaleString('id-ID')}{row.reviewed_at ? ` • Diperiksa: ${new Date(row.reviewed_at).toLocaleString('id-ID')}` : ''}</p>
       </article>)}
     </section>
-    {dialog && <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={() => !busy && setDialog(null)}><div className="w-full max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl" onClick={e => e.stopPropagation()}>
-      <h4 className="font-extrabold text-slate-900">{dialog.approve ? 'Verifikasi Transfer Bank' : 'Tolak Bukti Transfer'}</h4>
-      <p className="text-xs text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong></p>
-      <label className="block text-xs font-bold">{dialog.approve ? 'Catatan verifikasi' : 'Alasan penolakan'}<textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>
-      {dialog.approve && <label className="block text-xs font-bold">Referensi transaksi bank<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>}
-      <div className="flex justify-end gap-2"><button type="button" onClick={() => setDialog(null)} disabled={busy} className="rounded-lg border px-4 py-2 text-xs font-bold">Batal</button><button type="button" onClick={review} disabled={busy} className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{busy ? 'Memproses...' : dialog.approve ? 'Setujui' : 'Tolak'}</button></div>
-    </div></div>}
+    <Modal
+      isOpen={Boolean(dialog)}
+      onClose={() => { if (!busy) setDialog(null); }}
+      closeOnEscape={!busy}
+      title={dialog?.approve ? 'Verifikasi Transfer Bank' : 'Tolak Bukti Transfer'}
+      footer={dialog && <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" onClick={() => setDialog(null)} disabled={busy} className="min-h-11 w-full rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 disabled:opacity-50 sm:w-auto">Batal</button>
+        <button type="button" onClick={review} disabled={busy} className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:w-auto">{busy && <Loader2 className="h-4 w-4 animate-spin" />}{busy ? 'Memproses...' : dialog.approve ? 'Setujui' : 'Tolak'}</button>
+      </div>}
+    >
+      {dialog && <div className="space-y-3">
+        <p className="text-xs leading-relaxed text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong></p>
+        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>
+        {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi bank (wajib)<input value={reference} onChange={e => setReference(e.target.value)} maxLength={100} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>}
+        {dialogError && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{dialogError}</p>}
+      </div>}
+    </Modal>
   </div>;
 };

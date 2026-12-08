@@ -51,6 +51,28 @@ import { AccountManagementPanel } from '../components/admin/AccountManagementPan
 import { ActivityCategoryAdminPanel } from '../components/admin/ActivityCategoryAdminPanel';
 import { CommunityModerationPanel } from '../components/admin/CommunityModerationPanel';
 import { TalentMediaModerationPanel } from '../components/admin/TalentMediaModerationPanel';
+import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
+
+const ADMIN_DATA_PAGE_SIZE = 250;
+
+/**
+ * Reads large Admin datasets in deterministic 250-row requests so PostgREST's
+ * response cap cannot silently truncate the operational queue. This bounds each
+ * response, but does not yet replace UI pagination for every in-memory queue.
+ */
+async function fetchAllAdminRows<T>(
+  buildQuery: (from: number, to: number) => any,
+): Promise<{ data: T[]; error: any }> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += ADMIN_DATA_PAGE_SIZE) {
+    const { data, error } = await buildQuery(from, from + ADMIN_DATA_PAGE_SIZE - 1);
+    if (error) return { data: rows, error };
+    const page = (data || []) as T[];
+    rows.push(...page);
+    if (page.length < ADMIN_DATA_PAGE_SIZE) break;
+  }
+  return { data: rows, error: null };
+}
 
 interface AdminPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
@@ -130,7 +152,30 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
+
+interface SuperAdminDashboardMetrics {
+  total_customers: number;
+  total_talents: number;
+  talents_waiting_review: number;
+  pending_payment_bookings: number;
+  active_bookings: number;
+  completed_paid_bookings: number;
+  gmv_completed_paid: number;
+  platform_commission_realized: number;
+  escrow_amount_held: number;
+  payout_pending_count: number;
+  payout_pending_amount: number;
+  refund_pending_count: number;
+  refund_pending_amount: number;
+  qris_pending_review_count: number;
+  bank_transfer_pending_review_count: number;
+  active_reports_count: number;
+  pending_referral_rewards_count: number;
+  settled_payments_missing_commission_count: number;
+  generated_at: string;
+}
+
 
 interface AdminBookingItem {
   id: string;
@@ -231,8 +276,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [reports, setReports] = useState<AdminReportItem[]>([]);
   const [promoPosters, setPromoPosters] = useState<PromotionRow[]>([]);
   const [promoMigrationMissing, setPromoMigrationMissing] = useState(false);
+  const [dashboardMetrics, setDashboardMetrics] = useState<SuperAdminDashboardMetrics | null>(null);
+  const [dashboardMetricsError, setDashboardMetricsError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loadWarningMessage, setLoadWarningMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Filters
@@ -270,7 +318,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories');
+    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
     return tabs;
   }, [adminAccess]);
 
@@ -297,16 +345,32 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
     setIsLoading(true);
     setErrorMessage(null);
+    setLoadWarningMessage(null);
+    const loadWarnings: string[] = [];
 
     try {
+      if (isSuperAdmin) {
+        const { data: metricsData, error: metricsError } = await supabase.rpc('get_super_admin_dashboard_metrics' as any);
+        if (metricsError) {
+          setDashboardMetrics(null);
+          setDashboardMetricsError(metricsError.message || 'Ringkasan bisnis gagal dimuat.');
+        } else {
+          setDashboardMetrics(metricsData as SuperAdminDashboardMetrics);
+          setDashboardMetricsError(null);
+        }
+      } else {
+        setDashboardMetrics(null);
+        setDashboardMetricsError(null);
+      }
+
       let enrichedBookings: AdminBookingItem[] = [];
 
       // TALENT: profile curation, KTP Talent, service and display-name reviews.
       if (canTalent) {
-        const { data: talentRows, error: talentErr } = await supabase
-          .from('talent_profiles')
-          .select('*')
-          .order('created_at', { ascending: false });
+        try {
+        const { data: talentRows, error: talentErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('talent_profiles').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (talentErr) throw talentErr;
 
         const talentIds = (talentRows || []).map((t) => t.id);
@@ -358,7 +422,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         ]);
         setServiceQueueError(serviceRequestError?.message || null);
         if (serviceRequestError) console.warn('Gagal membaca antrean layanan Talent:', serviceRequestError.message);
+        if (serviceRequestError) loadWarnings.push(`Antrean layanan Talent: ${serviceRequestError.message}`);
         if (identityRequestError) console.warn('Gagal membaca antrean perubahan identitas:', identityRequestError.message);
+        if (identityRequestError) loadWarnings.push(`Perubahan identitas Talent: ${identityRequestError.message}`);
         setApprovedTalentServices(approvedServices || []);
         setTalentServiceHistory(serviceHistory || []);
 
@@ -407,6 +473,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           ...r,
           talent_name: identityTalentMap.get(r.talent_id)?.display_name || 'Talent',
         })));
+      } catch (sectionError: any) {
+        loadWarnings.push(`Talent: ${sectionError?.message || 'gagal dimuat'}`);
+        setTalents([]);
+        setPendingTalentServices([]);
+        setApprovedTalentServices([]);
+        setTalentServiceHistory([]);
+        setPendingIdentityChanges([]);
+        }
       } else {
         setTalents([]);
         setPendingTalentServices([]);
@@ -417,8 +491,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // FINANCE: payout, refunds, customer cancellation cases and affiliate data.
       if (canFinance) {
-        const { data: payoutRows, error: payoutErr } = await supabase
-          .from('payout_requests').select('*').order('created_at', { ascending: false });
+        try {
+        const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('payout_requests').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (payoutErr) throw payoutErr;
         const payoutTalentIds = Array.from(new Set((payoutRows || []).map((p) => p.talent_id)));
         const { data: payoutTalentLabels } = payoutTalentIds.length
@@ -431,8 +507,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           talent_city: payoutTalentMap.get(p.talent_id)?.city || '-',
         })));
 
-        const { data: refundRows, error: refundErr } = await supabase
-          .from('refunds').select('*').order('created_at', { ascending: false });
+        const { data: refundRows, error: refundErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('refunds').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (refundErr) throw refundErr;
         const refundCustomerIds = Array.from(new Set((refundRows || []).map((r) => r.customer_id)));
         const { data: refundCustomers } = refundCustomerIds.length
@@ -450,10 +527,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           booking_code: bookingCodeMap.get(r.booking_id) || r.booking_id,
         })) as AdminRefundItem[]);
 
-        const { data: cancellationCaseRows, error: cancellationCaseErr } = await supabase
-          .from('customer_cancellation_cases')
-          .select('id,booking_id,customer_id,gross_amount,automatic_refund_amount,retained_pending_admin_amount,hours_before_session,policy_code,status,admin_hold_until,created_at')
-          .order('created_at', { ascending: false });
+        const { data: cancellationCaseRows, error: cancellationCaseErr } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('customer_cancellation_cases')
+            .select('id,booking_id,customer_id,gross_amount,automatic_refund_amount,retained_pending_admin_amount,hours_before_session,policy_code,status,admin_hold_until,created_at')
+            .order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (cancellationCaseErr) throw cancellationCaseErr;
         const caseCustomerIds = Array.from(new Set((cancellationCaseRows || []).map((c) => c.customer_id)));
         const { data: caseCustomers } = caseCustomerIds.length
@@ -470,6 +548,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           customer_name: caseCustomerMap.get(c.customer_id) || 'Member YUKU',
           booking_code: caseBookingMap.get(c.booking_id) || c.booking_id,
         })) as CustomerCancellationCaseItem[]);
+      } catch (sectionError: any) {
+        loadWarnings.push(`Keuangan: ${sectionError?.message || 'gagal dimuat'}`);
+        setPayouts([]);
+        setRefunds([]);
+        setCustomerCancellationCases([]);
+        }
       } else {
         setPayouts([]);
         setRefunds([]);
@@ -478,9 +562,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // BOOKING: Admin receives operational fields only; Super Admin keeps full audit data.
       if (canBooking) {
+        try {
         if (isSuperAdmin) {
-          const { data: bookingRows, error: bookingErr } = await supabase
-            .from('bookings').select('*').order('created_at', { ascending: false });
+          const { data: bookingRows, error: bookingErr } = await fetchAllAdminRows<any>((from, to) =>
+            supabase.from('bookings').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+          );
           if (bookingErr) throw bookingErr;
           const custIds = Array.from(new Set((bookingRows || []).map((b) => b.customer_id)));
           const talIds = Array.from(new Set((bookingRows || []).map((b) => b.talent_id)));
@@ -501,16 +587,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           enrichedBookings = (bookingRows || []) as AdminBookingItem[];
         }
         setBookings(enrichedBookings);
+      } catch (sectionError: any) {
+        loadWarnings.push(`Booking: ${sectionError?.message || 'gagal dimuat'}`);
+        setBookings([]);
+        }
       } else {
         setBookings([]);
       }
 
       // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
       if (canSupport) {
-        const { data: allIdentityRows, error: identityFetchError } = await supabase
-          .from('user_identities')
-          .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
-          .order('created_at', { ascending: false });
+        try {
+        const { data: allIdentityRows, error: identityFetchError } = await fetchAllAdminRows<any>((from, to) =>
+          supabase.from('user_identities')
+            .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
+            .order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (identityFetchError) throw identityFetchError;
         const customerIdentityIds = (allIdentityRows || []).map((row) => row.id);
         const { data: customerUsers } = customerIdentityIds.length
@@ -559,6 +651,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             booking_status: bInfo?.status || null,
           } as AdminReportItem;
         }));
+      } catch (sectionError: any) {
+        loadWarnings.push(`Support: ${sectionError?.message || 'gagal dimuat'}`);
+        setCustomerKtps([]);
+        setReports([]);
+        }
       } else {
         setCustomerKtps([]);
         setReports([]);
@@ -566,10 +663,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       // Super Admin-only content and global overview data.
       if (isSuperAdmin) {
-        const { data: promoRows, error: promoErr } = await supabase
-          .from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+        const { data: promoRows, error: promoErr } = await fetchAllAdminRows<PromotionRow>((from, to) =>
+          supabase.from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+        );
         if (promoErr) {
           if (promoErr.code === '42P01' || promoErr.message.includes('promotions')) setPromoMigrationMissing(true);
+          else loadWarnings.push(`Promosi: ${promoErr.message}`);
           setPromoPosters([]);
         } else {
           setPromoMigrationMissing(false);
@@ -577,6 +676,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         }
       } else {
         setPromoPosters([]);
+        setDashboardMetrics(null);
+        setDashboardMetricsError(null);
+      }
+
+      if (loadWarnings.length > 0) {
+        setLoadWarningMessage(`Sebagian data tidak berhasil dimuat: ${loadWarnings.join(' · ')}. Modul lain tetap dapat digunakan.`);
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Gagal memuat data panel admin.');
@@ -1107,13 +1212,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     }
   };
 
-  // Financial Stats
-  const completedBookings = bookings.filter((b) => b.status === 'completed');
-  const grossMarketplaceVolume = completedBookings.reduce((sum, b) => sum + (b.gross_amount || 0), 0);
-  const platformRevenueFee = completedBookings.reduce((sum, b) => sum + (b.platform_fee_amount || 0), 0);
-  const talentPayoutsPending = payouts
-    .filter((p) => p.payout_status === 'requested')
-    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  // Super Admin overview uses a server-side, ledger-backed aggregate.
+  const dashboardPaymentReviewCount = dashboardMetrics
+    ? dashboardMetrics.qris_pending_review_count + dashboardMetrics.bank_transfer_pending_review_count
+    : null;
+  const dashboardUpdatedLabel = dashboardMetrics?.generated_at
+    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(dashboardMetrics.generated_at))
+    : 'Belum tersedia';
+  const dashboardNumber = (value: number | undefined) =>
+    dashboardMetrics && value !== undefined ? value.toLocaleString('id-ID') : '—';
+  const dashboardCurrency = (value: number | undefined) =>
+    dashboardMetrics && value !== undefined ? formatRupiah(value) : '—';
 
   // Filtered Talents
   const filteredTalents = talents.filter((t) => {
@@ -1193,6 +1302,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     <div className="relative isolate py-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
+        {loadWarningMessage && (
+          <div role="status" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <p className="min-w-0 flex-1">{loadWarningMessage}</p>
+            <button type="button" onClick={() => setLoadWarningMessage(null)} className="shrink-0 font-bold text-amber-700" aria-label="Tutup peringatan">×</button>
+          </div>
+        )}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
             <div className="flex items-start gap-2.5">
@@ -1274,7 +1390,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         </section>
 
         {/* Menu Superadmin dibuat ringkas di HP; seluruh menu tetap tersedia saat dibuka. */}
-        {(!isSuperAdmin || activeTab === 'overview') && (
+        {(
           <>
             {isSuperAdmin && (
               <button
@@ -1293,12 +1409,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </button>
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
-        <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
-          <div className="col-span-2 w-full px-2 pt-2 pb-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
+        <div className="grid w-full grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-5 lg:grid-cols-6">
+          <div className="col-span-full w-full px-2 pt-2 pb-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('promos')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'promos' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1310,7 +1426,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('overview')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${activeTab === 'overview' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${activeTab === 'overview' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
           >
             <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'overview' ? 'text-white' : 'text-emerald-600'}`} />
             <span>Ringkasan</span>
@@ -1320,7 +1436,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'talents' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1332,7 +1448,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('media_moderation')}
-            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
+            className={'aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
           >
             <ImageIcon className={'w-3.5 h-3.5 ' + (activeTab === 'media_moderation' ? 'text-white' : 'text-purple-600')} />
             <span>Moderasi Galeri</span>
@@ -1341,7 +1457,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('customer_ktp')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'customer_ktp' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1355,7 +1471,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('payouts')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'payouts' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1366,7 +1482,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('refunds')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'refunds' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1378,7 +1494,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'bookings' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1389,7 +1505,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('community_moderation')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Moderasi Komunitas</span>
@@ -1398,7 +1514,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('reports')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'reports' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1406,10 +1522,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Laporan Insiden ({activeReportsCount})</span>
           </button>
           )}
+          {isSuperAdmin && (
+          <button
+            onClick={() => setActiveTab('activity_logs')}
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
+              activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === 'activity_logs' ? 'text-white' : 'text-purple-600'}`} />
+            <span>Riwayat Aktivitas</span>
+          </button>
+          )}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('qris')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'qris' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1420,7 +1547,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
             <button
               onClick={() => setActiveTab('bank_transfer')}
-              className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+              className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
                 activeTab === 'bank_transfer' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
               }`}
             >
@@ -1432,7 +1559,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('hero')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'hero' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1443,7 +1570,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('home_appearance')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'home_appearance' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1454,7 +1581,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1465,7 +1592,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('admin_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'admin_management' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1476,7 +1603,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('account_management')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'account_management' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1488,7 +1615,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('/admin/merchant-partners')}
-            className={'min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-[\"›\"] after:text-current hover:bg-violet-50 sm:min-h-11 sm:w-full'}
+            className={'aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px]'}
           >
             <Building className="h-4 w-4 text-amber-600" />
             <span className="text-[10px] font-semibold sm:text-[11px]">Review Merchant</span>
@@ -1497,7 +1624,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('activity_categories')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'activity_categories' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1508,7 +1635,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('branding')}
-            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+            className={`aspect-square min-h-[76px] w-full max-w-[108px] mx-auto rounded-xl border border-slate-200 bg-white px-2 py-2 transition-colors cursor-pointer flex flex-col items-center justify-center gap-2 text-center hover:bg-violet-50 hover:border-violet-200 [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[9px] [&>span]:font-semibold sm:[&>span]:text-[10px] ${
               activeTab === 'branding' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
             }`}
           >
@@ -1552,6 +1679,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     admin_management: 'Manajemen Admin',
                     account_management: 'Manajemen Akun',
                     activity_categories: 'Kategori Teman Aktivitas',
+                    activity_logs: 'Riwayat Aktivitas Admin',
                     community_moderation: 'Moderasi Komunitas',
                     media_moderation: 'Moderasi Galeri Talent',
                     overview: 'Dashboard',
@@ -1568,6 +1696,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           </div>
         )}
 
+        {activeTab === 'activity_logs' && isSuperAdmin && <AdminAuditLogPanel />}
         {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
 
         {activeTab === 'talents' && (
@@ -1600,52 +1729,124 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         {/* Overview: ringkasan hanya untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
-          <section className="space-y-2 sm:space-y-3">
-            <div className="flex items-end justify-between gap-2 px-0.5">
+          <section className="space-y-3 sm:space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-purple-700">Business overview</p>
                 <h2 className="mt-0.5 text-base font-black tracking-tight text-slate-900 sm:text-lg">Ringkasan Platform</h2>
-                <p className="mt-0.5 text-[11px] text-slate-500">Kondisi operasional dan transaksi YUKU.</p>
+                <p className="mt-0.5 text-[11px] text-slate-500">Operasional, pembayaran, escrow, dan keuangan YUKU.</p>
               </div>
-              <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-bold text-emerald-700">Data terkini</span>
+              <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[9px] font-bold text-slate-600">
+                Diperbarui {dashboardUpdatedLabel}
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-4 lg:grid-cols-4">
-              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-amber-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Talent menunggu review</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><Clock className="h-4 w-4" /></span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black tracking-tight text-amber-700 tabular-nums sm:text-3xl">{talents.filter((t) => !t.is_approved).length}</div>
-                <p className="mt-1 text-[10px] leading-snug text-slate-500">Belum disetujui atau belum terverifikasi e-KTP.</p>
+
+            {dashboardMetricsError && (
+              <div role="alert" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{dashboardMetricsError} Angka ringkasan disembunyikan agar tidak menampilkan data yang keliru. Coba tekan Refresh.</span>
               </div>
-              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-violet-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Antrean pencairan</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><CreditCard className="h-4 w-4" /></span>
+            )}
+
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-3 xl:grid-cols-4">
+              <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Total Member</span>
+                  <Users className="h-4 w-4 shrink-0 text-purple-700" />
                 </div>
-                <div className="text-xl sm:text-2xl font-black tracking-tight text-violet-800 tabular-nums sm:text-3xl">{payouts.filter((p) => p.payout_status === 'requested').length}</div>
-                <p className="mt-1.5 break-words text-[10px] font-semibold leading-relaxed text-violet-700">Total {formatRupiah(talentPayoutsPending)}</p>
+                <div className="text-xl font-black tabular-nums text-slate-900 sm:text-2xl">
+                  {dashboardMetrics ? dashboardNumber(dashboardMetrics.total_customers + dashboardMetrics.total_talents) : '—'}
+                </div>
+                <p className="mt-1 text-[10px] text-slate-500">Customer {dashboardNumber(dashboardMetrics?.total_customers)} · Talent {dashboardNumber(dashboardMetrics?.total_talents)}</p>
               </div>
-              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-emerald-100/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Pendapatan platform · 20%</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><TrendingUp className="h-4 w-4" /></span>
+
+              <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Talent perlu review</span>
+                  <Clock className="h-4 w-4 shrink-0 text-amber-600" />
                 </div>
-                <div className="break-words text-base sm:text-xl font-black tracking-tight text-emerald-800 tabular-nums sm:text-2xl">{formatRupiah(platformRevenueFee)}</div>
-                <p className="mt-1 text-[10px] leading-snug text-slate-500">Dari {completedBookings.length} order selesai.</p>
+                <div className="text-xl font-black tabular-nums text-amber-700 sm:text-2xl">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">Belum disetujui untuk tampil di katalog.</p>
               </div>
-              <div className="min-w-0 rounded-xl sm:rounded-[26px] border border-white/90 bg-white/85 p-2.5 sm:p-5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-slate-200/80 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 sm:p-5">
-                <div className="mb-1.5 sm:mb-3 flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-slate-500 sm:text-xs">Nilai transaksi · GMV</span>
-                  <span className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#6819C8] text-white"><DollarSign className="h-4 w-4" /></span>
+
+              <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Booking aktif</span>
+                  <Calendar className="h-4 w-4 shrink-0 text-purple-700" />
                 </div>
-                <div className="break-words text-base sm:text-xl font-black tracking-tight text-slate-900 tabular-nums sm:text-2xl">{formatRupiah(grossMarketplaceVolume)}</div>
-                <p className="mt-1 text-[10px] leading-snug text-slate-500">Akumulasi transaksi di sistem escrow.</p>
+                <div className="text-xl font-black tabular-nums text-slate-900 sm:text-2xl">{dashboardNumber(dashboardMetrics?.active_bookings)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">Menunggu pembayaran: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</p>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-sky-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Review pembayaran</span>
+                  <CreditCard className="h-4 w-4 shrink-0 text-sky-700" />
+                </div>
+                <div className="text-xl font-black tabular-nums text-sky-800 sm:text-2xl">{dashboardPaymentReviewCount === null ? '—' : dashboardNumber(dashboardPaymentReviewCount)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">QRIS {dashboardNumber(dashboardMetrics?.qris_pending_review_count)} · Transfer {dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</p>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-violet-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Dana di escrow</span>
+                  <CreditCard className="h-4 w-4 shrink-0 text-violet-700" />
+                </div>
+                <div className="break-words text-lg font-black tabular-nums text-violet-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">Pembayaran diterima yang belum dilepas.</p>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Antrean pencairan</span>
+                  <CreditCard className="h-4 w-4 shrink-0 text-amber-700" />
+                </div>
+                <div className="text-xl font-black tabular-nums text-amber-800 sm:text-2xl">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</div>
+                <p className="mt-1 break-words text-[10px] text-slate-500">Requested + processing · {dashboardCurrency(dashboardMetrics?.payout_pending_amount)}</p>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-emerald-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Komisi YUKU terealisasi</span>
+                  <TrendingUp className="h-4 w-4 shrink-0 text-emerald-700" />
+                </div>
+                <div className="break-words text-lg font-black tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">Komisi bersih ledger setelah escrow dilepas.</p>
+              </div>
+
+              <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">GMV sesi selesai</span>
+                  <DollarSign className="h-4 w-4 shrink-0 text-slate-700" />
+                </div>
+                <div className="break-words text-lg font-black tabular-nums text-slate-900 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</div>
+                <p className="mt-1 text-[10px] text-slate-500">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
               </div>
             </div>
+
+            {dashboardMetrics && (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                  <p className="text-[10px] text-slate-500">Refund menunggu</p>
+                  <p className="mt-0.5 text-sm font-extrabold text-slate-900">{dashboardNumber(dashboardMetrics.refund_pending_count)}</p>
+                  <p className="text-[10px] text-slate-500">{dashboardCurrency(dashboardMetrics.refund_pending_amount)}</p>
+                </div>
+                <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                  <p className="text-[10px] text-slate-500">Laporan aktif</p>
+                  <p className="mt-0.5 text-sm font-extrabold text-slate-900">{dashboardNumber(dashboardMetrics.active_reports_count)}</p>
+                </div>
+                <div className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                  <p className="text-[10px] text-slate-500">Reward referral tertunda</p>
+                  <p className="mt-0.5 text-sm font-extrabold text-slate-900">{dashboardNumber(dashboardMetrics.pending_referral_rewards_count)}</p>
+                </div>
+                <div className={`rounded-lg border px-3 py-2 ${dashboardMetrics.settled_payments_missing_commission_count > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
+                  <p className="text-[10px] text-slate-500">Pembayaran tanpa ledger komisi</p>
+                  <p className={`mt-0.5 text-sm font-extrabold ${dashboardMetrics.settled_payments_missing_commission_count > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics.settled_payments_missing_commission_count)}</p>
+                </div>
+              </div>
+            )}
           </section>
         )}
-
 
 
         {/* TAB 1: TALENT CURATION & KTP APPROVAL */}

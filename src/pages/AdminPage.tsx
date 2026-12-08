@@ -51,6 +51,7 @@ import { AccountManagementPanel } from '../components/admin/AccountManagementPan
 import { ActivityCategoryAdminPanel } from '../components/admin/ActivityCategoryAdminPanel';
 import { CommunityModerationPanel } from '../components/admin/CommunityModerationPanel';
 import { TalentMediaModerationPanel } from '../components/admin/TalentMediaModerationPanel';
+import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
 
 interface AdminPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
@@ -130,7 +131,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
 
 interface AdminBookingItem {
   id: string;
@@ -270,7 +271,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories');
+    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
     return tabs;
   }, [adminAccess]);
 
@@ -1274,7 +1275,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         </section>
 
         {/* Menu Superadmin dibuat ringkas di HP; seluruh menu tetap tersedia saat dibuka. */}
-        {(!isSuperAdmin || activeTab === 'overview') && (
+        {(
           <>
             {isSuperAdmin && (
               <button
@@ -1404,6 +1405,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           >
             <ShieldAlert className={`w-3.5 h-3.5 ${activeTab === 'reports' ? 'text-white' : 'text-rose-600'}`} />
             <span>Laporan Insiden ({activeReportsCount})</span>
+          </button>
+          )}
+          {isSuperAdmin && (
+          <button
+            onClick={() => setActiveTab('activity_logs')}
+            className={`min-h-[42px] w-full min-w-0 max-w-none rounded-xl border-0 bg-transparent px-3 py-2 transition-colors cursor-pointer flex flex-row items-center justify-start gap-3 text-left whitespace-normal leading-tight after:ml-auto after:content-["›"] after:text-current hover:bg-violet-50 [&>svg]:h-4 [&>svg]:w-4 [&>span]:text-[11px] [&>span]:font-semibold sm:min-h-11 sm:w-full sm:gap-3 sm:[&>svg]:h-4 sm:[&>svg]:w-4 sm:[&>span]:text-[12px] ${
+              activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === 'activity_logs' ? 'text-white' : 'text-purple-600'}`} />
+            <span>Riwayat Aktivitas</span>
           </button>
           )}
           {canAccess('finance') && (
@@ -1552,6 +1564,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     admin_management: 'Manajemen Admin',
                     account_management: 'Manajemen Akun',
                     activity_categories: 'Kategori Teman Aktivitas',
+                    activity_logs: 'Riwayat Aktivitas Admin',
                     community_moderation: 'Moderasi Komunitas',
                     media_moderation: 'Moderasi Galeri Talent',
                     overview: 'Dashboard',
@@ -1568,6 +1581,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           </div>
         )}
 
+        {activeTab === 'activity_logs' && isSuperAdmin && <AdminAuditLogPanel />}
         {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
 
         {activeTab === 'talents' && (

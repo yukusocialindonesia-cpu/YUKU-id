@@ -501,11 +501,13 @@ html, body, #root {
     align-items: center !important;
     gap: 10px !important;
     padding: 0 13px !important;
-    border: 1px solid rgba(255,255,255,.72) !important;
+    border: 1px solid rgba(255,255,255,.48) !important;
     border-radius: 14px !important;
-    background: #FFFFFF !important;
-    color: #6819C8 !important;
-    box-shadow: 0 4px 12px rgba(36,10,66,.12) !important;
+    background: rgba(255,255,255,.20) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 22px rgba(20,5,45,.14) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-search input {
@@ -516,13 +518,13 @@ html, body, #root {
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
-    color: #292333 !important;
+    color: #FFFFFF !important;
     font-size: 13px !important;
     box-shadow: none !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: #77727E !important;
+    color: rgba(255,255,255,.86) !important;
     opacity: 1 !important;
   }
 

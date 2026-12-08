@@ -19,6 +19,11 @@ const DEFAULTS = {
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
   home_search_placeholder: 'Cari aktivitas atau kota',
   home_text_color: '#FFFFFF',
+  home_text_align: 'left' as 'left' | 'center',
+  home_text_width: 420,
+  home_title_size: 32,
+  home_description_size: 12,
+  home_content_offset_y: 0,
 };
 type Settings = typeof DEFAULTS;
 
@@ -57,7 +62,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setLoading(true);
     const { data, error: loadError } = await (supabase as any)
       .from('site_branding')
-      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color')
+      .select('home_bg_mode, home_bg_color, home_bg_image_path, home_bg_position, home_bg_x, home_bg_y, home_bg_zoom, home_bg_overlay, home_eyebrow, home_title, home_description, home_cta_text, home_search_placeholder, home_text_color, home_text_align, home_text_width, home_title_size, home_description_size, home_content_offset_y')
       .eq('id', true)
       .maybeSingle();
     if (loadError) {
@@ -152,11 +157,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         .select('id');
       if (saveError) throw saveError;
       if (!data?.length) throw new Error('Tidak ada izin menyimpan pengaturan. Pastikan akun Super Admin.');
-      const previousPath = savedSettings.home_bg_image_path;
-      if (previousPath && previousPath !== next.home_bg_image_path) {
-        const { error: cleanupError } = await supabase.storage.from('branding').remove([previousPath]);
-        if (cleanupError) console.warn('YUKU: foto background lama belum terhapus', cleanupError);
-      }
+      // Keep old public images so cached clients on other devices do not lose their background.
       setSettings(next);
       setSavedSettings(next);
       setImageFile(null);
@@ -184,11 +185,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         .select('id');
       if (resetError) throw resetError;
       if (!data?.length) throw new Error('Tidak ada izin mengembalikan tampilan bawaan.');
-      const oldPath = savedSettings.home_bg_image_path;
-      if (oldPath) {
-        const { error: cleanupError } = await supabase.storage.from('branding').remove([oldPath]);
-        if (cleanupError) console.warn('YUKU: foto background lama belum terhapus', cleanupError);
-      }
+      // Keep old public images so cached clients on other devices do not lose their background.
       setSettings(DEFAULTS);
       setSavedSettings(DEFAULTS);
       setImageFile(null);
@@ -248,12 +245,13 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
                   backgroundPosition: `center center, ${settings.home_bg_x}% ${settings.home_bg_y}%`,
                   color: settings.home_text_color,
                   padding: '14px 18px 62px',
+                  textAlign: settings.home_text_align,
                 }}
               >
-                <div className="pointer-events-none relative z-10">
+                <div className="pointer-events-none relative z-10" style={{ maxWidth: settings.home_text_width + 'px', margin: settings.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + settings.home_content_offset_y + 'px)' }}>
                   <p className="mb-[7px] text-[10px] font-extrabold leading-tight tracking-[0.15em] opacity-80">{settings.home_eyebrow}</p>
-                  <h2 className="m-0 mb-2 text-[clamp(27px,7.2vw,33px)] font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit">{settings.home_title}</h2>
-                  <p className="mb-3 text-xs font-medium leading-[1.4] opacity-90">{settings.home_description}</p>
+                  <h2 className="m-0 mb-2 font-extrabold leading-[1.08] tracking-[-0.045em] text-inherit" style={{ fontSize: settings.home_title_size + 'px' }}>{settings.home_title}</h2>
+                  <p className="mb-3 font-medium leading-[1.4] opacity-90" style={{ fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
                   <div className="flex min-h-[46px] items-center gap-[10px] rounded-[14px] border border-white/70 bg-white px-[13px] text-purple-800 shadow-sm">
                     <span aria-hidden="true" className="text-lg">⌕</span>
                     <span className="text-xs text-slate-500">{settings.home_search_placeholder}</span>
@@ -280,6 +278,26 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         </label>
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <h3 className="font-extrabold text-slate-900">Atur Posisi dan Ukuran Tulisan</h3>
+        <label className={labelClass}>Perataan tulisan
+          <select className={fieldClass} value={settings.home_text_align} onChange={(e) => update("home_text_align", e.target.value as Settings["home_text_align"])}>
+            <option value="left">Rata kiri</option><option value="center">Tengah</option>
+          </select>
+        </label>
+        <label className={labelClass}>Lebar area tulisan: {settings.home_text_width}px
+          <input type="range" min="240" max="520" step="10" value={settings.home_text_width} onChange={(e) => update("home_text_width", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+        </label>
+        <label className={labelClass}>Ukuran judul: {settings.home_title_size}px
+          <input type="range" min="24" max="44" value={settings.home_title_size} onChange={(e) => update("home_title_size", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+        </label>
+        <label className={labelClass}>Ukuran deskripsi: {settings.home_description_size}px
+          <input type="range" min="10" max="18" value={settings.home_description_size} onChange={(e) => update("home_description_size", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+        </label>
+        <label className={labelClass}>Posisi vertikal tulisan: {settings.home_content_offset_y}px
+          <input type="range" min="-24" max="48" step="2" value={settings.home_content_offset_y} onChange={(e) => update("home_content_offset_y", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
+        </label>
+      </section>
       <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <h3 className="font-extrabold text-slate-900">Edit Tulisan Beranda</h3>
         <label className={labelClass}>Tulisan kecil di atas judul

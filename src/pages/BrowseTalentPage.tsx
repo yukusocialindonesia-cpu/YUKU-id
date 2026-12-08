@@ -102,7 +102,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
   const [nearestTalentDistances, setNearestTalentDistances] = useState<Record<string, number> | null>(null);
-  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest'>('popular');
+  const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc'>('popular');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
 
   const handleUseMyLocation = () => {
     // A failed or denied new GPS attempt must not leave an older location active.
@@ -173,6 +175,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
     sortBy,
+    minPrice: minPrice.trim() ? Math.max(0, Number(minPrice)) : undefined,
+    maxPrice: maxPrice.trim() ? Math.max(0, Number(maxPrice)) : undefined,
     includeAllApproved: true,
   });
 
@@ -235,7 +239,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy]);
+  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -426,7 +430,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
 
 
-  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0;
+  const hasAdvancedFilters = selectedActivity !== 'all' || selectedCity !== 'Semua Kota' || selectedGender !== 'Semua' || selectedMode !== 'all' || searchQuery.trim().length > 0 || minPrice.trim().length > 0 || maxPrice.trim().length > 0;
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -435,6 +439,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setSelectedGender('Semua');
     setSelectedMode('all');
     setSortBy('popular');
+    setMinPrice('');
+    setMaxPrice('');
     setCustomerLocation(null);
     setNearestTalentDistances(null);
     setGpsMessage(null);
@@ -562,6 +568,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               Hasil dimuat <strong>{filteredTalents.length}</strong> Talent
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
+            <label className="min-w-0 text-[10px] font-semibold text-slate-500">
+              Harga minimum (Rp/jam)
+              <input type="number" min="0" inputMode="numeric" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+            </label>
+            <label className="min-w-0 text-[10px] font-semibold text-slate-500">
+              Harga maksimum (Rp/jam)
+              <input type="number" min="0" inputMode="numeric" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="Tanpa batas" className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100" />
+            </label>
+          </div>
             <button
               type="button"
               onClick={handleResetFilters}
@@ -683,10 +699,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest')} className="min-h-11 appearance-none rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-7 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc')} className="min-h-11 appearance-none rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-7 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>
+              <option value="price_asc">Harga termurah</option>
+              <option value="price_desc">Harga termahal</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3" />
           </label>

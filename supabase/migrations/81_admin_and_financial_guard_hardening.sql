@@ -53,6 +53,23 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Finance may confirm manual QRIS/bank transfer only after the
+  -- matching provider payment is already settled and matches the booking snapshot.
+  IF public.has_admin_permission('finance')
+     AND NEW.status = 'paid_held_in_escrow'::public.booking_status_type
+     AND OLD.status = 'pending_payment'::public.booking_status_type
+     AND EXISTS (
+       SELECT 1
+       FROM public.payments p
+       WHERE p.booking_id = OLD.id
+         AND p.payment_status = 'settled_held'::public.payment_status_type
+         AND p.provider::text = OLD.payment_route
+         AND p.amount = OLD.gross_amount
+         AND NULLIF(trim(COALESCE(p.provider_charge_id, '')), '') IS NOT NULL
+     ) THEN
+    RETURN NEW;
+  END IF;
+
   -- Finance may mark a booking refunded only after a full provider refund
   -- has been recorded and the payment ledger confirms the full amount.
   IF public.has_admin_permission('finance')

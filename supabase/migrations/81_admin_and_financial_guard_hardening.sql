@@ -177,7 +177,7 @@ BEGIN
 END;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.purge_bulk_customer_talent_accounts(p_actor_id uuid, p_expected_user_ids uuid[])
+CREATE OR REPLACE FUNCTION public.purge_customer_talent_account(p_actor_id uuid, p_user_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -193,6 +193,7 @@ declare
   v_total_deleted integer := 0;
   v_table_deleted integer;
   v_target_count integer;
+  v_target_user_id uuid;
   v_log_id uuid;
 begin
   if coalesce(auth.jwt()->>'role','') <> 'service_role' then
@@ -225,21 +226,19 @@ begin
   )
   for update;
 
-  select coalesce(array_agg(u.id order by u.id), array[]::uuid[])
-    into v_current_ids
+  select u.id
+    into v_target_user_id
   from public.users u
-  where u.id = any(coalesce(p_expected_user_ids, array[]::uuid[]))
-    and u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type);
+  where u.id = p_user_id
+    and u.role in ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+  for update;
 
-  if coalesce(p_expected_user_ids, array[]::uuid[]) is distinct from v_current_ids
-     or cardinality(coalesce(p_expected_user_ids, array[]::uuid[])) <> cardinality(v_current_ids) then
-    raise exception 'Daftar akun berubah sejak audit. Jalankan audit ulang sebelum menghapus.';
+  if v_target_user_id is null then
+    raise exception 'Akun Customer/Talent tidak ditemukan atau sudah berubah. Muat ulang daftar akun sebelum menghapus.';
   end if;
 
-  v_target_count := cardinality(v_current_ids);
-  if v_target_count = 0 then
-    return jsonb_build_object('success', true, 'deleted_accounts', 0, 'deleted_rows', 0, 'message', 'Tidak ada akun Member/Talent yang perlu dihapus.');
-  end if;
+  v_current_ids := ARRAY[v_target_user_id];
+  v_target_count := 1;
 
   -- Never purge Member/Talent accounts while money, bookings, disputes,
   -- refunds, referral liabilities, or payout allocations remain outstanding.
@@ -492,10 +491,10 @@ begin
     admin_user_id, action_type, target_table, target_id, old_data, new_data, created_at
   ) values (
     p_actor_id,
-    case when v_target_count = 1 then 'customer_talent_account_database_purged' else 'bulk_customer_talent_database_purged' end,
+    'customer_talent_account_database_purged',
     'public.users',
-    case when v_target_count = 1 then v_current_ids[1]::text else 'bulk_customer_talent_cleanup' end,
-    jsonb_build_object('account_count', v_target_count, 'account_ids', to_jsonb(v_current_ids)),
+    v_target_user_id::text,
+    jsonb_build_object('account_count', 1, 'account_id', v_target_user_id),
     jsonb_build_object('deleted_accounts', v_deleted, 'deleted_dependent_rows', v_total_deleted, 'auth_cleanup_complete', false),
     now()
   ) returning id into v_log_id;

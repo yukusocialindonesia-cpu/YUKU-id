@@ -217,7 +217,9 @@ export interface MarketplaceTalentFilters {
   city?: string;
   gender?: 'Semua' | 'Pria' | 'Wanita';
   mode?: 'all' | 'online' | 'offline';
-  sortBy?: 'popular' | 'rating' | 'newest';
+  sortBy?: 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc';
+  minPrice?: number;
+  maxPrice?: number;
   /** Include every approved profile in Jelajah, even when not currently bookable. */
   includeAllApproved?: boolean;
 }
@@ -318,7 +320,7 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
     .order('is_approved', { ascending: false });
@@ -327,7 +329,14 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     query = query.eq('is_accepting_bookings', true);
   }
 
-  if (filters.sortBy === 'newest') {
+  if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
+  if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+
+  if (filters.sortBy === 'price_asc') {
+    query = query.order('hourly_rate', { ascending: true, nullsFirst: false });
+  } else if (filters.sortBy === 'price_desc') {
+    query = query.order('hourly_rate', { ascending: false, nullsFirst: false });
+  } else if (filters.sortBy === 'newest') {
     query = query
       .order('created_at', { ascending: false, nullsFirst: false })
       .order('review_count', { ascending: false, nullsFirst: false })
@@ -513,7 +522,7 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   let query = supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
     .eq('is_accepting_bookings', true)
@@ -530,6 +539,8 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   if (filters.gender && filters.gender !== 'Semua') query = query.eq('gender', filters.gender);
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
+  if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
+  if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
 
   const normalizedSearch = searchTerm.trim();
   if (normalizedSearch) {

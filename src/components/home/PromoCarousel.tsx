@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Megaphone } from 'lucide-react';
 import { PromotionRow } from '../../types/database';
 import { AppRoute } from '../../types/navigation';
@@ -22,7 +22,7 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [brokenImageIds, setBrokenImageIds] = useState<Record<string, boolean>>({});
-    const [touchStartX, setTouchStartX] = useState<number | null>(null);
+    const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -105,20 +105,20 @@ export const PromoCarousel: React.FC<PromoCarouselProps> = ({
               if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsPaused(false);
             }}
             onTouchStart={(e) => {
-              setTouchStartX(e.touches[0]?.clientX ?? null);
+              touchStartX.current = e.touches[0]?.clientX ?? null;
               setIsPaused(true);
             }}
             onTouchEnd={(e) => {
               const endX = e.changedTouches[0]?.clientX ?? null;
-              if (touchStartX !== null && endX !== null) {
-                const deltaX = endX - touchStartX;
+              if (touchStartX.current !== null && endX !== null) {
+                const deltaX = endX - touchStartX.current;
                 if (deltaX <= -40) {
                   handleNext();
                 } else if (deltaX >= 40) {
                   handlePrev();
                 }
               }
-              setTouchStartX(null);
+              touchStartX.current = null;
               setIsPaused(false);
             }}
           >

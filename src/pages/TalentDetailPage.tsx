@@ -104,6 +104,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState('');
 
   // Voice intro (pemutar ringkas versi HP)
   const voiceRef = useRef<HTMLAudioElement | null>(null);
@@ -614,15 +615,38 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     : (talent.rating ?? 0);
                 const handleShare = async () => {
                   const url = window.location.href;
-                  try {
-                    if (navigator.share) {
-                      await navigator.share({ title: talent.name, url });
-                    } else {
-                      await navigator.clipboard.writeText(url);
+                  const copyLink = async () => {
+                    try {
+                      if (navigator.clipboard?.writeText && window.isSecureContext) {
+                        await navigator.clipboard.writeText(url);
+                      } else {
+                        const input = document.createElement('textarea');
+                        input.value = url;
+                        input.setAttribute('readonly', '');
+                        input.style.position = 'fixed';
+                        input.style.opacity = '0';
+                        document.body.appendChild(input);
+                        input.select();
+                        const copied = document.execCommand('copy');
+                        document.body.removeChild(input);
+                        if (!copied) throw new Error('Clipboard tidak tersedia');
+                      }
+                      setShareFeedback('Tautan profil berhasil disalin.');
+                    } catch {
+                      window.prompt('Salin tautan profil Talent ini:', url);
                     }
-                  } catch {
-                    /* dibatalkan pengguna */
+                  };
+
+                  setShareFeedback('');
+                  if (typeof navigator.share === 'function') {
+                    try {
+                      await navigator.share({ title: `Profil ${talent.name} - YUKU SOCIAL`, text: `Lihat profil ${talent.name} di YUKU SOCIAL`, url });
+                      return;
+                    } catch (error) {
+                      if (error instanceof DOMException && error.name === 'AbortError') return;
+                    }
                   }
+                  await copyLink();
                 };
                 return (
                   <>
@@ -655,9 +679,14 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#E8E4DC] bg-white px-3 text-xs font-semibold text-[#6819C8] shadow-sm"
                       >
                         <Share2 className="h-4 w-4" />
-                        Bagikan Profil
+                        {shareFeedback ? 'Tautan Disalin' : 'Bagikan Profil'}
                       </button>
                     </div>
+                    {shareFeedback && (
+                      <p role="status" aria-live="polite" className="px-3 text-right text-[11px] font-medium text-emerald-700">
+                        {shareFeedback}
+                      </p>
+                    )}
                     <div className="relative z-0 -mt-3 mx-2 rounded-[20px] border border-[#E7E7EB] bg-white px-3.5 pt-4 pb-4 shadow-sm space-y-4 sm:px-5">
                       {/* Nama + rating */}
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

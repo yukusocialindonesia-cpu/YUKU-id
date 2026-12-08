@@ -330,7 +330,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         if (isMounted) {
           setAllTalentCities((current) => current.length
             ? current
-            : [...new Set(talents.map((talent) => talent.city).filter(Boolean))]);
+            : [...new Set(talents.map((talent) => talent.city).filter((city): city is string => Boolean(city)))]);
         }
       });
     return () => {

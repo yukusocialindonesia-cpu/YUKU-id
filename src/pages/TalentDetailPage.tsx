@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { Share } from '@capacitor/share';
 import {
   ArrowLeft,
   Star,
@@ -614,39 +616,53 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
                     : (talent.rating ?? 0);
                 const handleShare = async () => {
-                  const url = window.location.href;
-                  const copyLink = async () => {
-                    try {
-                      if (navigator.clipboard?.writeText && window.isSecureContext) {
-                        await navigator.clipboard.writeText(url);
-                      } else {
-                        const input = document.createElement('textarea');
-                        input.value = url;
-                        input.setAttribute('readonly', '');
-                        input.style.position = 'fixed';
-                        input.style.opacity = '0';
-                        document.body.appendChild(input);
-                        input.select();
-                        const copied = document.execCommand('copy');
-                        document.body.removeChild(input);
-                        if (!copied) throw new Error('Clipboard tidak tersedia');
-                      }
-                      setShareFeedback('Tautan profil berhasil disalin.');
-                    } catch {
-                      window.prompt('Salin tautan profil Talent ini:', url);
-                    }
+                  const url = new URL(`/talent/${encodeURIComponent(talentId)}`, window.location.origin).toString();
+                  const shareOptions = {
+                    title: `Profil ${talent.name} - YUKU SOCIAL`,
+                    text: `Lihat profil ${talent.name} di YUKU SOCIAL`,
+                    url,
+                    dialogTitle: 'Bagikan Profil Talent',
                   };
 
-                  setShareFeedback('');
+                  // Use the native Android/iOS share sheet inside the installed app.
+                  if (Capacitor.isNativePlatform()) {
+                    try {
+                      await Share.share(shareOptions);
+                      return;
+                    } catch (error) {
+                      console.warn('Native share gagal, mencoba metode web:', error);
+                    }
+                  }
+
+                  // Browser fallback for the web/PWA version.
                   if (typeof navigator.share === 'function') {
                     try {
-                      await navigator.share({ title: `Profil ${talent.name} - YUKU SOCIAL`, text: `Lihat profil ${talent.name} di YUKU SOCIAL`, url });
+                      await navigator.share(shareOptions);
                       return;
                     } catch (error) {
                       if (error instanceof DOMException && error.name === 'AbortError') return;
                     }
                   }
-                  await copyLink();
+
+                  try {
+                    if (navigator.clipboard?.writeText && window.isSecureContext) {
+                      await navigator.clipboard.writeText(url);
+                    } else {
+                      const input = document.createElement('textarea');
+                      input.value = url;
+                      input.setAttribute('readonly', '');
+                      input.style.position = 'fixed';
+                      input.style.opacity = '0';
+                      document.body.appendChild(input);
+                      input.select();
+                      const copied = document.execCommand('copy');
+                      document.body.removeChild(input);
+                      if (!copied) throw new Error('Clipboard tidak tersedia');
+                    }
+                    setShareFeedback('Tautan profil berhasil disalin.');
+                  } catch {
+                    window.prompt('Salin tautan profil Talent ini:', url);
+                  }
                 };
                 return (
                   <>

@@ -7,6 +7,7 @@ DECLARE
   v_booking_update_guard text;
   v_refund_rpc text;
   v_dashboard_metrics text;
+  v_professional_revision_guard text;
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_indexes
@@ -87,6 +88,32 @@ BEGIN
   IF position('admin_audit_logs' IN v_ktp_review) = 0
      OR position('admin_review_ktp' IN v_ktp_review) = 0 THEN
     RAISE EXCEPTION 'KTP review RPC must write a Super Admin-visible audit log.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.guard_professional_application_revision()'::regprocedure)
+  INTO v_professional_revision_guard;
+
+  IF position('NEW.subcategory_id IS DISTINCT FROM OLD.subcategory_id' IN v_professional_revision_guard) = 0
+     OR position('NEW.applicant_id IS DISTINCT FROM OLD.applicant_id' IN v_professional_revision_guard) = 0
+     OR position('NEW.verification_checked_by IS DISTINCT FROM OLD.verification_checked_by' IN v_professional_revision_guard) = 0
+     OR position('NEW.verification_checked_at IS DISTINCT FROM OLD.verification_checked_at' IN v_professional_revision_guard) = 0
+     OR NOT EXISTS (
+       SELECT 1
+       FROM pg_trigger t
+       JOIN pg_class c ON c.oid = t.tgrelid
+       JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = 'professional_service_applications'
+         AND t.tgname = 'trg_guard_professional_application_revision'
+         AND NOT t.tgisinternal
+         AND t.tgenabled = 'O'
+     ) THEN
+    RAISE EXCEPTION 'Professional application revision must lock applicant identity, service type, verification attestation, and run before updates.';
+  END IF;
+
+  IF has_function_privilege('authenticated', 'public.guard_professional_application_revision()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.guard_professional_application_revision()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Professional application trigger guard must not be directly executable through the API.';
   END IF;
 END;
 $test$;

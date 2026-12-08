@@ -40,9 +40,11 @@ const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage').then((m
 const AdminInviteSetupPage = lazy(() => import('./pages/AdminInviteSetupPage').then((module) => ({ default: module.AdminInviteSetupPage })));
 import { AppRoute } from './types/navigation';
 import { supabase } from './lib/supabase';
+import { useAuth } from './contexts/AuthContext';
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<AppRoute>(() => {
+  const { user, role, isAuthLoading } = useAuth();
+  const [currentPath, setCurrentPath = useState<AppRoute>(() => {
     const pathname = window.location.pathname;
     const inviteParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (pathname === '/aktivasi-admin' || inviteParams.get('type') === 'invite') return '/aktivasi-admin';
@@ -194,6 +196,15 @@ export default function App() {
     };
   }, [parseCurrentLocation]);
 
+  // Jika Admin yang masih memiliki sesi menekan Back ke /login, jangan tampilkan form login.
+  // Ganti entri riwayat agar tombol Back tidak mengembalikan Admin ke halaman login.
+  useEffect(() => {
+    if (currentPath !== '/login' || isAuthLoading || !user || role !== 'admin') return;
+
+    window.history.replaceState(null, '', '/admin');
+    setCurrentPath('/admin');
+  }, [currentPath, isAuthLoading, user, role]);
+
   // Restore Jelajah's exact scroll position when returning from a Talent profile.
   // Enter Talent detail at the top immediately, regardless of whether it was opened
   // from Beranda or from a scrolled Jelajah list, so its header starts consistently.
@@ -212,6 +223,12 @@ export default function App() {
     // does not recreate the page or repeat its initial data-loading cycle.
     if (currentPath === '/talent') setKeepBrowseMounted(true);
   }, [currentPath]);
+
+  // Login sukses mengganti entri /login, bukan menambahkannya ke riwayat browser.
+  const handleLoginSuccessNavigate = (path: AppRoute) => {
+    window.history.replaceState(null, '', path);
+    setCurrentPath(path);
+  };
 
   // Navigate handler with browser history synchronization
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
@@ -264,6 +281,17 @@ export default function App() {
 
   // Render appropriate page view
   const renderCurrentPage = () => {
+    // Tunggu pemulihan sesi selesai agar halaman login tidak sempat berkedip.
+    if (currentPath === '/login' && isAuthLoading) {
+      return (
+        <div className="flex min-h-[40vh] items-center justify-center px-4" role="status" aria-live="polite">
+          <span className="text-sm font-medium text-slate-500">Memeriksa sesi akun...</span>
+        </div>
+      );
+    }
+    // Pengalihan dilakukan oleh effect di atas; jangan render form login untuk Admin aktif.
+    if (currentPath === '/login' && user && role === 'admin') return null;
+
     switch (currentPath) {
       case '/':
       case '/talent':
@@ -307,7 +335,7 @@ export default function App() {
       case '/bantuan':
         return <HelpCenterPage onNavigate={handleNavigate} />;
       case '/login':
-        return <LoginPage onNavigate={handleNavigate} />;
+        return <LoginPage onNavigate={handleNavigate} onLoginSuccessNavigate={handleLoginSuccessNavigate} />;
       case '/register':
         return <RegisterPage onNavigate={handleNavigate} />;
       case '/ganti-sandi':

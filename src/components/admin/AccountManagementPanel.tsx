@@ -282,7 +282,7 @@ export const AccountManagementPanel: React.FC = () => {
                           <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
                             <p className="text-[11px] font-bold text-rose-900">Penghapusan permanen hanya untuk akun {account.email}. Akun lain dan riwayat audit Admin tetap dipertahankan.</p>
                             {preflight.manualReviews > 0 && <p className="text-[11px] text-amber-800">Ada {preflight.manualReviews} catatan yang perlu ditinjau. Pastikan akun ini memang data percobaan sebelum melanjutkan.</p>}
-                            <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null || bulkDeleteLoading} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
+                            <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null } className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
                               {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                               {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun ini'}
                             </button>

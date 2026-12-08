@@ -175,7 +175,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     city: selectedCity,
     gender: selectedGender,
     mode: selectedMode as 'all' | 'online' | 'offline',
-    sortBy,
     // The public catalogue exposes hourly_rate, but online_chat_rate and
     // per-service overrides are intentionally private. Only offer rate
     // filtering when the user explicitly selects Offline mode.
@@ -741,8 +740,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <option value="popular">Terpopuler</option>
               <option value="rating">Rating tertinggi</option>
               <option value="newest">Terbaru</option>
-              <option value="price_asc">Harga termurah</option>
-              <option value="price_desc">Harga termahal</option>
+              <option value="price_asc" disabled={selectedMode !== 'offline'}>Harga termurah</option>
+              <option value="price_desc" disabled={selectedMode !== 'offline'}>Harga termahal</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3" />
           </label>

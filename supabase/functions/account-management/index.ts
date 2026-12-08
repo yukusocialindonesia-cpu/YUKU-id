@@ -396,6 +396,10 @@ Deno.serve(async (req: Request) => {
             customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
             bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
           ].filter(Boolean).join(',')) : Promise.resolve({ data: [], error: null }),
+          customerIds.length || bookingIds.length ? countRows(serviceClient.from('customer_cancellation_cases').select('id', { count: 'exact', head: true }).or([
+            customerIds.length ? `customer_id.in.(${customerIds.join(',')})` : '',
+            bookingIds.length ? `booking_id.in.(${bookingIds.join(',')})` : '',
+          ].filter(Boolean).join(','))) : Promise.resolve(0),
         ]);
         const financialQueryError = paymentRows.error || payoutRows.error || earningRows.error || qrisRows.error;
         if (financialQueryError) throw financialQueryError;
@@ -427,6 +431,7 @@ Deno.serve(async (req: Request) => {
             identities,
             reports,
             referrals,
+            cancellationCases,
             qrisSubmissions: (qrisRows.data || []).length,
             approvedQris,
             merchantBusinesses,

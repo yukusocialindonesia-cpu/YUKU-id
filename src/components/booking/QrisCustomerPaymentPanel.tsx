@@ -96,6 +96,8 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
   const [success, setSuccess] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // Synchronous guard prevents two rapid taps before React updates `busy`.
+  const submitLockRef = useRef(false);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -188,6 +190,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
   };
 
   const submit = async () => {
+    if (submitLockRef.current) return;
     if (left !== null && left <= 0) {
       setError('Waktu pembayaran sudah habis. Buat booking baru untuk melanjutkan.');
       return;
@@ -202,6 +205,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
       return;
     }
 
+    submitLockRef.current = true;
     setBusy(true);
     setError('');
     setSuccess('');
@@ -209,6 +213,23 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
     let uploadedPath = '';
 
     try {
+      // Reconcile server state before uploading: a previous attempt may have
+      // reached the database even if the client lost its response.
+      const { data: existingSubmission, error: existingSubmissionError } = await (supabase as any)
+        .from('qris_payment_submissions')
+        .select('status,admin_notes,created_at')
+        .eq('booking_id', bookingId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (existingSubmissionError) throw existingSubmissionError;
+      if (existingSubmission?.status === 'pending_review') {
+        setSubmission(existingSubmission);
+        setFile(null);
+        setReference('');
+        setSuccess('Bukti pembayaran sudah terkirim. Tunggu pemeriksaan Admin; Anda tidak perlu mengunggah ulang.');
+        return;
+      }
       // Claim the route before uploading: the Storage INSERT policy only
       // accepts proof objects for bookings already locked to manual_qris.
       const { error: routeError } = await (supabase as any).rpc('claim_booking_payment_route', {
@@ -267,14 +288,32 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
         'Bukti terkirim. Tunggu pemeriksaan Admin; booking belum dianggap lunas sampai disetujui.'
       );
     } catch (e: any) {
-      if (uploadedPath) {
-        await supabase.storage
-          .from('qris-payment-proofs')
-          .remove([uploadedPath]);
-      }
+      // A timeout can happen after the server committed the submission.
+      // Never delete a file that is already referenced by a saved submission.
+      const { data: confirmedSubmission } = await (supabase as any)
+        .from('qris_payment_submissions')
+        .select('status,admin_notes,created_at,proof_storage_path')
+        .eq('booking_id', bookingId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
 
-      setError(e?.message || 'Gagal mengirim bukti pembayaran.');
+      if (confirmedSubmission?.status === 'pending_review') {
+        setSubmission(confirmedSubmission);
+        setFile(null);
+        setReference('');
+        setError('');
+        setSuccess('Bukti pembayaran sudah tersimpan dan menunggu pemeriksaan Admin.');
+      } else {
+        if (uploadedPath) {
+          await supabase.storage
+            .from('qris-payment-proofs')
+            .remove([uploadedPath]);
+        }
+        setError(e?.message || 'Gagal mengirim bukti pembayaran.');
+      }
     } finally {
+      submitLockRef.current = false;
       setBusy(false);
     }
   };

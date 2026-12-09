@@ -280,7 +280,7 @@ export interface CommissionRecordRow {
   gross_booking_amount: number; // BIGINT
   platform_commission_amount: number; // BIGINT (20% YUKU)
   talent_gross_share: number; // BIGINT (80% Talent)
-  referral_payout_reserved: number; // BIGINT (10% dari komisi YUKU)
+  referral_payout_reserved: number; // BIGINT (persentase dari komisi YUKU sesuai pengaturan Admin)
   net_platform_revenue: number; // BIGINT
   created_at: string;
 }
@@ -327,7 +327,7 @@ export interface ReferralRelationshipRow {
   created_at: string;
 }
 
-/** 15. public.referral_rewards (10% dari Komisi 20% YUKU) */
+/** 15. public.referral_rewards (reward Affiliate dari komisi platform, persentase diatur Admin) */
 export interface ReferralRewardRow {
   id: string; // UUID
   referral_relationship_id: string; // UUID

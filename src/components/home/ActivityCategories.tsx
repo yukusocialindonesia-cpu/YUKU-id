@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { m, useReducedMotion } from 'motion/react';
-import { RefreshCw, AlertCircle } from 'lucide-react';
+import { RefreshCw, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { ActivityCategoryIconTile } from '../common/ActivityCategoryIconTile';
 import '../../styles/activity-category-animations.css';
@@ -10,9 +10,10 @@ interface ActivityCategoriesProps {
   onSelectCategory: (categoryId: ActivityCategoryId) => void;
   refreshKey?: number;
   onRefreshComplete?: (task: string, key: number) => void;
+  onViewAll?: () => void;
 }
 
-export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete }) => {
+export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete, onViewAll }) => {
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -80,84 +81,79 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Kategori tambahan dari konfigurasi Admin tetap tersedia di halaman Jelajahi.
 
   return (
-    <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-4 sm:py-8">
-      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5 py-1" : "px-3 sm:px-6 lg:px-8"}`}>
-        <div className={`mb-3 flex items-center sm:mb-5 ${isAndroidNative ? "px-4 pt-0.5" : ""}`}>
-          <h2 className={`text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${"text-[#24212A]"}`}>
-            Pilih Aktivitas
-          </h2>
-        </div>
-
-        {loading && categories.length === 0 ? (
-          <div
-            className={isAndroidNative
-              ? "grid grid-cols-3 gap-x-1 gap-y-2 px-2 pb-1"
-              : "grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6"}
-            aria-label="Memuat kategori teman"
-          >
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <div
-                key={i}
-                className={isAndroidNative
-                  ? "flex min-h-[68px] animate-pulse flex-col items-center justify-center gap-1.5 px-1 py-1.5"
-                  : "h-[100px] animate-pulse rounded-2xl border border-[#E7E7EB] bg-white sm:h-[100px]"}
-              >
-                {isAndroidNative && (
-                  <>
-                    <span className="h-[32px] w-[32px] rounded-full bg-[#F3EAFB]" />
-                    <span className="h-2 w-3/4 rounded-full bg-[#EAE5EF]" />
-                    <span className="h-2 w-1/2 rounded-full bg-[#EAE5EF]" />
-                  </>
-                )}
-              </div>
-            ))}
+    <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent py-3 sm:py-5">
+      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5" : "px-3 sm:px-6 lg:px-8"}`}>
+        <div className="rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)] sm:rounded-[30px] sm:p-5">
+          <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
+            <h2 className="flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] text-[#4F159B] sm:text-2xl">
+              <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />
+              Pilih Aktivitas
+            </h2>
+            <button
+              type="button"
+              onClick={onViewAll}
+              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-bold text-[#6819C8] transition hover:bg-[#EEE3FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] sm:px-3 sm:text-sm"
+            >
+              Lihat Semua <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
 
-        ) : (
-          <>
-            {errorMsg && (
-              <div className={`mb-3 flex items-center justify-between gap-3 rounded-xl p-3 text-xs ${isAndroidNative ? "border border-[#E6D9F2] bg-[#F4ECFC] text-[#4F129B]" : "border border-[#E7E7EB] bg-white text-[#661EC8]"}`}>
-                <div className="flex min-w-0 items-center gap-2">
-                  <AlertCircle className="h-4 w-4 shrink-0" />
-                  <span>{errorMsg}</span>
+          {loading && categories.length === 0 ? (
+            <div
+              className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+              aria-label="Memuat kategori teman"
+            >
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+                <div key={i} className="flex min-h-[112px] animate-pulse flex-col items-center justify-center gap-3 rounded-2xl border border-[#F0EAF7] bg-white px-2 py-3 sm:min-h-[124px]">
+                  <span className="h-12 w-12 rounded-2xl bg-[#F1E8FF]" />
+                  <span className="h-2 w-3/4 rounded-full bg-[#EAE3F2]" />
+                  <span className="h-2 w-1/2 rounded-full bg-[#EAE3F2]" />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void loadCategories()}
-                  className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#6819C8] px-3 py-2 font-bold text-white"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  <span>Coba Lagi</span>
-                </button>
+              ))}
+            </div>
+          ) : (
+            <>
+              {errorMsg && (
+                <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-[#E6D9F2] bg-[#F8F3FF] p-3 text-xs text-[#4F129B]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void loadCategories()}
+                    className="flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-[#6819C8] px-3 py-2 font-bold text-white"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    <span>Coba Lagi</span>
+                  </button>
+                </div>
+              )}
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Pilihan aktivitas">
+                {homepageCategories.map((cat) => (
+                  <m.button
+                    type="button"
+                    key={cat.id}
+                    onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                    className={`group flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-2xl border px-1.5 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                  >
+                    <ActivityCategoryIconTile
+                      categoryKey={cat.iconCategoryId}
+                      iconName={cat.iconName}
+                      title={getHomepageCategoryTitle(cat)}
+                      isAndroidNative={isAndroidNative}
+                      variant="home"
+                    />
+                    <span className="line-clamp-2 flex min-h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs">
+                      {getHomepageCategoryTitle(cat)}
+                    </span>
+                  </m.button>
+                ))}
               </div>
-            )}
-          <div
-            className={`grid grid-cols-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-6 ${isAndroidNative ? "gap-x-1 gap-y-1.5 px-2 pb-0.5" : "gap-x-2 gap-y-4"}`}
-            aria-label="Pilihan aktivitas"
-          >
-            {homepageCategories.map((cat, index) => (
-              <m.button
-                type="button"
-                key={cat.id}
-                onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
-                whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                className={`group flex min-h-[80px] w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-1 ${isAndroidNative ? (selectedCategoryId === cat.id ? 'border border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B]' : 'border border-transparent bg-transparent text-[#292333]') : (selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333] hover:text-[#4F129B]')}`}
-              >
-                <ActivityCategoryIconTile
-                  categoryKey={cat.iconCategoryId}
-                  iconName={cat.iconName}
-                  title={getHomepageCategoryTitle(cat)}
-                  isAndroidNative={isAndroidNative}
-                />
-                <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-[#292333]' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
-                  {getHomepageCategoryTitle(cat)}
-                </span>
-              </m.button>
-            ))}
-          </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
     </section>
   );
-};

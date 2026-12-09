@@ -86,7 +86,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#8D55CF] bg-gradient-to-br from-[#50118F] via-[#6419AD] to-[#7628C5] p-3 shadow-[0_12px_30px_rgba(62,19,111,0.24)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
             <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#4F159B]"}`}>
-              <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />
+              {!isAndroidNative && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
               Pilih Aktivitas
             </h2>
             <button

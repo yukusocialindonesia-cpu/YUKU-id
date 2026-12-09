@@ -428,10 +428,6 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (activityTalentIds) query = query.in('id', activityTalentIds);
-  if (filters.talentIds) {
-    if (filters.talentIds.length === 0) return { talents: [], rawCount: 0 };
-    query = query.in('id', filters.talentIds);
-  }
 
   // Search in profile fields and approved custom service titles/descriptions.
   if (normalizedSearch) {

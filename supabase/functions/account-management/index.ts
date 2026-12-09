@@ -161,6 +161,15 @@ Deno.serve(async (req: Request) => {
       }).eq('id', targetUserId);
       if (userError) return json({ error: 'Login sudah dinonaktifkan, tetapi anonimisasi data akun gagal. Perlu pemeriksaan manual.' }, 500);
 
+      // Remove deleted accounts from the public Community feed while preserving
+      // their historical content for moderation/audit purposes.
+      const { error: communityError } = await serviceClient.rpc('hide_deleted_account_community_content', {
+        p_user_id: targetUserId,
+      });
+      if (communityError) {
+        return json({ error: 'Akun sudah dinonaktifkan, tetapi konten Komunitas gagal disembunyikan. Silakan ulangi proses atau hubungi dukungan.' }, 500);
+      }
+
       if (target.role === 'talent') {
         const { error: profileError } = await serviceClient.from('talent_profiles').update({
           display_name: 'Akun dihapus',

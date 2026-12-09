@@ -167,8 +167,8 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       || (professionalProfileError?.message || '').includes('professional_provider_profiles');
     setProviderSchemaReady(!providerSchemaMissing);
     if (categoryError) setError('Daftar jenis jasa belum dapat dimuat. Coba muat ulang halaman atau hubungi admin YUKU.');
-    else if (providerSchemaMissing) setError('Fondasi database penyedia profesional belum diaktifkan di Production. Pengajuan baru ditahan sementara agar tidak gagal saat menyimpan profil atau mengunggah dokumen.');
-    else if (professionalProfileError) setError('Profil profesional belum dapat dimuat. Periksa akses profil profesional lalu muat ulang halaman.');
+    else if (providerSchemaMissing) setError('Pendaftaran Jasa Profesional sedang disiapkan. Pengajuan baru belum dapat dikirim untuk sementara.');
+    else if (professionalProfileError) setError('Profil profesional belum dapat dimuat. Silakan coba lagi.');
     else if (applicationError) setError('Riwayat pengajuan belum dapat dimuat.');
     else if (historyError) setError('Riwayat perubahan status belum dapat dimuat. Coba muat ulang halaman.');
     setLoading(false);
@@ -255,7 +255,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         const { error: uploadError } = await supabase.storage
           .from('professional-service-documents')
           .upload(path, file, { upsert: false, contentType: file.type });
-        if (uploadError) throw new Error('Gagal mengunggah ' + label + ': ' + uploadError.message);
+        if (uploadError) throw new Error('Gagal mengunggah ' + label + '. Periksa koneksi internet dan coba lagi.');
         uploadedPaths.push(path);
         return path;
       };
@@ -340,7 +340,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       <section className="mx-auto max-w-lg rounded-3xl border border-amber-200 bg-white p-5 text-center shadow-sm sm:p-6">
         <AlertCircle className="mx-auto h-9 w-9 text-amber-600"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Pendaftaran segera dibuka</h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">Fondasi database penyedia Jasa Profesional belum aktif di Production. Untuk melindungi data profil dan dokumenmu, pengajuan sementara belum dapat dikirim.</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">Pendaftaran Jasa Profesional sedang disiapkan. Untuk sementara, pengajuan belum dapat dikirim. Silakan kembali lagi nanti.</p>
         <button onClick={() => onNavigate('/jasa-profesional')} className="mt-5 rounded-xl bg-[#6819C8] px-5 py-3 text-xs font-bold text-white">Kembali ke Jasa Profesional</button>
       </section>
     </main>

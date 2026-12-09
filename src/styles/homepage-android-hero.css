@@ -439,3 +439,25 @@
     text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
   }
 }
+
+/* Remove the flex gap and preserve the fade behind the first content section.
+   The gap-1 on the homepage root was exposing a thin white seam between the
+   hero stage and the content feed. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home {
+    gap: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .native-android .yuku-app-home > .yuku-home-mode {
+    position: relative !important;
+    z-index: 3 !important;
+    margin-top: -20px !important;
+    padding-top: 0 !important;
+    background: transparent !important;
+  }
+}

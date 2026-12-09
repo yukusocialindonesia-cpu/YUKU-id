@@ -173,7 +173,7 @@ Deno.serve(async (req: Request) => {
           online_chat_rate: null,
           languages: [],
           interests: [],
-          referral_code: `deleted-${targetUserId}`,
+          referral_code: `DEL-${targetUserId.replaceAll('-', '').slice(0, 16)}`,
           is_approved: false,
           is_accepting_bookings: false,
           updated_at: now,

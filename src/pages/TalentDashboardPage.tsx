@@ -322,7 +322,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   });
 
   // GPS service-area settings (coordinates are only read back by this Talent's own RPC).
-  const [serviceLocation, setServiceLocation] = useState<{ latitude: number; longitude: number; radius_km: number; location_label: string | null; is_active: boolean } | null>(null);
+  const [serviceLocation, setServiceLocation] = useState<{ latitude: number; longitude: number; radius_km: number; location_label: string | null; is_active: boolean; updated_at?: string } | null>(null);
   const [locationRadius, setLocationRadius] = useState('10');
   const [locationLabel, setLocationLabel] = useState('');
   const [isSavingLocation, setIsSavingLocation] = useState(false);
@@ -1052,14 +1052,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const handleSaveServiceLocation = async () => {
     if (!currentUser) return;
+    if (!window.confirm('Pastikan Anda sedang berada di titik pertemuan PUBLIK (misalnya kafe, restoran, atau pusat perbelanjaan), bukan di rumah atau alamat pribadi. Simpan titik lokasi ini?')) return;
     if (!window.isSecureContext || !navigator.geolocation) {
       setLocationStatusMessage('GPS memerlukan browser yang mendukung lokasi dan koneksi aman (HTTPS).');
       return;
     }
     setIsSavingLocation(true);
-    setLocationStatusMessage('Meminta izin lokasi perangkat...');
+    setLocationStatusMessage('Mengambil lokasi perangkat dengan akurasi tinggi...');
     navigator.geolocation.getCurrentPosition(async (position) => {
       try {
+        if (!Number.isFinite(position.coords.accuracy) || position.coords.accuracy > 250) {
+          throw new Error('Akurasi GPS masih terlalu rendah (lebih dari 250 meter). Aktifkan lokasi presisi dan coba lagi di area terbuka.');
+        }
         const { error } = await supabase.rpc('save_talent_service_location', {
           p_latitude: position.coords.latitude,
           p_longitude: position.coords.longitude,
@@ -1075,16 +1079,25 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           location_label: locationLabel.trim() || null,
           is_active: true,
         });
-        setLocationStatusMessage('Titik layanan tersimpan dan GPS aktif.');
+        const updatedAt = new Date().toISOString();
+        setServiceLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          radius_km: Number(locationRadius),
+          location_label: locationLabel.trim() || null,
+          is_active: true,
+          updated_at: updatedAt,
+        });
+        setLocationStatusMessage('Titik publik tersimpan dan GPS aktif. Akurasi pengambilan sekitar ±' + Math.round(position.coords.accuracy) + ' meter.');
       } catch (err: any) {
         setLocationStatusMessage(err?.message || 'Gagal menyimpan titik layanan.');
       } finally {
         setIsSavingLocation(false);
       }
     }, (error) => {
-      setLocationStatusMessage(error.code === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi untuk melanjutkan.' : 'Lokasi tidak berhasil didapatkan. Coba lagi.');
+      setLocationStatusMessage(error.code === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi presisi untuk melanjutkan.' : 'Lokasi tidak berhasil didapatkan. Coba lagi di area terbuka.');
       setIsSavingLocation(false);
-    }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 12000 });
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
   };
 
   const handleToggleServiceLocation = async () => {
@@ -2189,7 +2202,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </label>
             </div>
             <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
-              {serviceLocation ? <>Status: <strong className={serviceLocation.is_active ? 'text-emerald-700' : 'text-slate-600'}>{serviceLocation.is_active ? 'GPS Aktif' : 'GPS Nonaktif'}</strong><span className="block mt-1">Radius tersimpan: {serviceLocation.radius_km} km</span></> : 'Belum ada titik layanan yang disimpan.'}
+              {serviceLocation ? <>
+                {(() => {
+                  const isStale = Boolean(serviceLocation.updated_at) && Date.now() - new Date(serviceLocation.updated_at as string).getTime() > 90 * 24 * 60 * 60 * 1000;
+                  return <>
+                    Status: <strong className={serviceLocation.is_active && !isStale ? 'text-emerald-700' : 'text-amber-700'}>{serviceLocation.is_active ? (isStale ? 'GPS Aktif · Perlu diperbarui' : 'GPS Aktif') : 'GPS Nonaktif'}</strong>
+                    <span className="block mt-1">Titik layanan: {serviceLocation.location_label || 'Titik publik tersimpan'}</span>
+                    <span className="block mt-1">Radius tersimpan: {serviceLocation.radius_km} km</span>
+                    {serviceLocation.updated_at && <span className="block mt-1">Diperbarui: {new Date(serviceLocation.updated_at).toLocaleString('id-ID')}</span>}
+                    {isStale && <span className="mt-2 block font-semibold text-amber-700">Lokasi lebih dari 90 hari tidak ditampilkan dalam pencarian GPS. Simpan ulang dari titik publik untuk mengaktifkannya kembali.</span>}
+                  </>;
+                })()}
+              </> : 'Belum ada titik layanan yang disimpan.'}
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <button type="button" onClick={handleSaveServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{isSavingLocation ? 'Memproses...' : 'Gunakan Lokasi Saya & Aktifkan'}</button>

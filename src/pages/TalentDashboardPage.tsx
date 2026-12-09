@@ -801,19 +801,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setSuccessMessage(null);
 
     try {
-      const { data: updatedRows, error } = await supabase
-        .from('bookings')
-        .update({
-          status: 'confirmed_by_talent',
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', bookingId)
-        .eq('talent_id', currentUser.id)
-        .eq('status', 'paid_held_in_escrow')
-        .select('id');
+      const { data: confirmed, error } = await supabase.rpc('talent_confirm_booking', {
+        p_booking_id: bookingId,
+      });
 
       if (error) throw error;
-      if (!updatedRows || updatedRows.length === 0) {
+      if (!confirmed) {
         throw new Error('Status booking tidak dapat dikonfirmasi atau data tidak ditemukan.');
       }
 
@@ -846,19 +839,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setSuccessMessage(null);
 
     try {
-      const { data: updatedRows, error } = await supabase
-        .from('bookings')
-        .update({
-          status: 'in_progress',
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', bookingId)
-        .eq('talent_id', currentUser.id)
-        .eq('status', 'confirmed_by_talent')
-        .select('id');
+      const { data: started, error } = await supabase.rpc('talent_start_booking', {
+        p_booking_id: bookingId,
+      });
 
       if (error) throw error;
-      if (!updatedRows || updatedRows.length === 0) {
+      if (!started) {
         throw new Error('Sesi booking tidak dapat dimulai atau data tidak ditemukan.');
       }
 

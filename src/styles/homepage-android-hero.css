@@ -1,7 +1,6 @@
-/* Android Beranda hero and sticky brand styles.
-   Imported after app-navigation.css to preserve the original cascade priority. */
+/* Android homepage hero, header, search, and feed transition.
+   Keep the approved final appearance in one place; avoid stacked overrides. */
 @media (max-width: 767px) {
-  /* Android hero, stage, and sticky brand styles live with the homepage source. */
   .native-android body:has(.yuku-app-home),
   .native-android #root:has(.yuku-app-home),
   .native-android .yuku-app-shell:has(.yuku-app-home),
@@ -12,55 +11,45 @@
   }
 
   .native-android .yuku-app-home {
+    gap: 0 !important;
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    /* One background image belongs to the hero stage; the fixed brand row
-       overlays it transparently, so the photo is rendered only once. */
     margin: 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 44px) 0 0 !important;
+    padding: calc(var(--yuku-native-safe-top) + 44px) 0 20px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
+    z-index: 4 !important;
     background: var(--yuku-home-background, #6819C8) !important;
     background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }
 
+  /* The approved transition is a short 58px fade at the hero/feed boundary. */
   .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    content: "" !important;
-    position: absolute !important;
-    inset-inline: -8% !important;
-    bottom: -34px !important;
-    z-index: 0 !important;
-    display: block !important;
-    height: clamp(120px, 30vw, 172px) !important;
-    pointer-events: none !important;
-    background: radial-gradient(ellipse at 50% 0%, rgba(166, 75, 255, .62) 0%, rgba(132, 48, 226, .34) 38%, rgba(132, 48, 226, 0) 74%) !important;
-    filter: blur(22px) !important;
+    content: none !important;
+    display: none !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage::after {
     content: "" !important;
+    display: block !important;
     position: absolute !important;
     inset-inline: 0 !important;
-    bottom: -1px !important;
-    z-index: 0 !important;
-    display: block !important;
-    height: clamp(112px, 28vw, 164px) !important;
+    bottom: 0 !important;
+    height: 58px !important;
+    z-index: 4 !important;
     pointer-events: none !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
     background: linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .08) 24%,
-      rgba(255, 255, 255, .42) 56%,
-      rgba(255, 255, 255, .86) 82%,
+      rgba(255, 255, 255, .06) 24%,
+      rgba(255, 255, 255, .22) 52%,
+      rgba(255, 255, 255, .62) 78%,
       #FFFFFF 100%
     ) !important;
   }
@@ -82,8 +71,6 @@
     align-items: center !important;
     justify-content: space-between !important;
     gap: 12px !important;
-    /* Transparent overlay: the single hero-stage background remains visible
-       behind the status bar and logo without creating a second cropped photo. */
     background: transparent !important;
     background-image: none !important;
     border: 0 !important;
@@ -126,17 +113,17 @@
     justify-content: center !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-header-actions > * {
+  .native-android .yuku-app-home .yuku-home-header-actions > *,
+  .native-android .yuku-app-home .yuku-home-header-action-placeholder {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
     flex: 0 0 44px !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-header-action-placeholder {
-    display: block !important;
-    width: 44px !important;
-    height: 44px !important;
+  .native-android .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg {
+    width: 20px !important;
+    height: 20px !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand button {
@@ -145,36 +132,44 @@
     color: #FFFFFF !important;
   }
 
-  /* Keep the notification tap target accessible, but reduce the bell glyph
-     so it is visually balanced with the YUKU logo. */
-  .native-android .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg {
-    width: 20px !important;
-    height: 20px !important;
+  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(36, 33, 42, .08) !important;
+    box-shadow: 0 2px 10px rgba(27, 20, 37, .055) !important;
   }
 
-  /* Hero typography and controls: explicit white-on-purple contrast. */
+  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button {
+    border-color: rgba(104, 25, 200, .14) !important;
+    background: #F7F3FC !important;
+    color: #6819C8 !important;
+  }
+
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
-    z-index: 1 !important;
-    padding: 12px 18px 80px !important;
+    z-index: 5 !important;
+    padding: 12px 18px 64px !important;
+    padding-top: 12px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
+    text-align: var(--yuku-home-text-align, left) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-eyebrow {
-    margin: 0 0 7px !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    opacity: .82 !important;
-    font-size: 9px !important;
-    font-weight: 850 !important;
-    line-height: 1.25 !important;
-    letter-spacing: .15em !important;
+    display: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-copy {
+    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
+    margin: 0 !important;
+    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-hero h1 {
     white-space: pre-line !important;
     margin: 0 0 8px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: clamp(27px, 7.2vw, 33px) !important;
+    font-size: min(var(--yuku-home-title-size, 32px), 29px) !important;
     font-weight: 850 !important;
     line-height: 1.08 !important;
     letter-spacing: -.045em !important;
@@ -184,7 +179,7 @@
     margin: 0 0 12px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     opacity: .9 !important;
-    font-size: 12px !important;
+    font-size: min(var(--yuku-home-description-size, 12px), 11px) !important;
     font-weight: 500 !important;
     line-height: 1.4 !important;
   }
@@ -195,11 +190,13 @@
     align-items: center !important;
     gap: 10px !important;
     padding: 0 13px !important;
-    border: 1px solid rgba(255,255,255,.48) !important;
+    border: 1px solid rgba(255,255,255,.62) !important;
     border-radius: 14px !important;
-    background: rgba(255,255,255,.20) !important;
+    background: transparent !important;
     color: #FFFFFF !important;
-    box-shadow: 0 8px 22px rgba(20,5,45,.14) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-search input {
@@ -222,6 +219,8 @@
 
   .native-android .yuku-app-home .yuku-android-home-cta {
     display: inline-flex !important;
+    position: relative !important;
+    z-index: 6 !important;
     min-height: 32px !important;
     align-items: center !important;
     gap: 7px !important;
@@ -229,79 +228,19 @@
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    color: #FFFFFF !important;
     font-size: 11px !important;
     font-weight: 800 !important;
     line-height: 1.25 !important;
+    text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
   }
 
-/* Android Beranda: photo shows behind the sticky brand row at the top;
-   after scrolling, use a clean white surface with purple controls for contrast. */
-  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
+  .native-android .yuku-app-home > .yuku-home-mode {
+    position: relative !important;
+    z-index: 3 !important;
+    margin-top: -20px !important;
+    padding-top: 0 !important;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    background-image: none !important;
-    border-bottom: 1px solid rgba(36, 33, 42, .08) !important;
-    box-shadow: 0 2px 10px rgba(27, 20, 37, .055) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button {
-    border-color: rgba(104, 25, 200, .14) !important;
-    background: #F7F3FC !important;
-    color: #6819C8 !important;
-  }
-
-  /* Homepage Hero layout controls are shared with the Admin editor preview. */
-  .native-android .yuku-app-home .yuku-android-home-hero { text-align: var(--yuku-home-text-align, left) !important; }
-  .native-android .yuku-app-home .yuku-android-home-copy {
-    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
-    margin: 0 !important;
-    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
-  }
-  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: min(var(--yuku-home-title-size, 32px), 29px) !important; }
-  .native-android .yuku-app-home .yuku-android-home-description { font-size: min(var(--yuku-home-description-size, 12px), 11px) !important; }
-
-
-  /* Keep the Superadmin editor preview focused on the image; do not alter the real homepage. */
-  .native-android.yuku-home-appearance-preview {
-    height: auto !important;
-    min-height: 0 !important;
-    background: transparent !important;
-  }
-  .native-android.yuku-home-appearance-preview .yuku-app-home {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-bottom: 0 !important;
-    background: transparent !important;
-    background-color: transparent !important;
-  }
-  .native-android.yuku-home-appearance-preview .yuku-home-purple-stage {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  .native-android.yuku-home-appearance-preview .yuku-home-purple-stage::after {
-    display: block !important;
-    content: "" !important;
-    height: 86px !important;
-  }
-  .native-android.yuku-home-appearance-preview .yuku-android-home-hero {
-    padding-bottom: 86px !important;
-  }
-}
-
-
-/* Android Beranda — subtle glass surfaces matching the approved reference.
-   Scoped to the native Android home so other routes keep their existing surfaces. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-android-home-search {
-    background: rgba(255, 255, 255, .18) !important;
-    border-color: rgba(255, 255, 255, .58) !important;
-    -webkit-backdrop-filter: blur(13px) saturate(145%) !important;
-    backdrop-filter: blur(13px) saturate(145%) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .22),
-      0 8px 24px rgba(20, 5, 45, .16) !important;
   }
 
   .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
@@ -313,285 +252,35 @@
       inset 0 1px 0 rgba(255, 255, 255, .82),
       0 8px 26px rgba(47, 24, 70, .10) !important;
   }
-}
 
-/* Android Beranda — final hero-to-content transition refinement.
-   Fade the actual hero artwork (including any rounded campaign panel), not only
-   the space below it. Keep copy/search/CTA above the fade overlay. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    isolation: isolate !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    z-index: 1 !important;
-    inset-inline: -10% !important;
-    bottom: -12px !important;
-    height: 170px !important;
-    background: radial-gradient(
-      ellipse at 50% 12%,
-      rgba(151, 70, 239, .34) 0%,
-      rgba(151, 70, 239, .18) 42%,
-      rgba(151, 70, 239, 0) 76%
-    ) !important;
-    filter: blur(28px) !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    z-index: 2 !important;
-    bottom: -1px !important;
-    height: clamp(150px, 39vw, 205px) !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .04) 18%,
-      rgba(255, 255, 255, .22) 38%,
-      rgba(255, 255, 255, .58) 63%,
-      rgba(255, 255, 255, .88) 82%,
-      #FFFFFF 100%
-    ) !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    position: relative !important;
-    z-index: 3 !important;
-  }
-
-  /* Pull the first white content section closer to the hero fade. */
-  .native-android .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 1 !important;
-    margin-top: -20px !important;
-    padding-top: 0 !important;
-  }
-}
-
-/* Final Android hero polish: remove the decorative eyebrow and let the
-   complete artwork (including the embedded campaign panel) dissolve into
-   the white feed over a taller, continuous fade. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-android-home-eyebrow {
-    display: none !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    bottom: -24px !important;
-    height: clamp(190px, 52vw, 280px) !important;
-    background: radial-gradient(
-      ellipse at 50% 8%,
-      rgba(151, 70, 239, .28) 0%,
-      rgba(151, 70, 239, .15) 38%,
-      rgba(151, 70, 239, 0) 76%
-    ) !important;
-    filter: blur(32px) !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    bottom: -1px !important;
-    height: clamp(230px, 62vw, 330px) !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .12) 18%,
-      rgba(255, 255, 255, .38) 40%,
-      rgba(255, 255, 255, .72) 65%,
-      rgba(255, 255, 255, .94) 86%,
-      #FFFFFF 100%
-    ) !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    padding-top: 12px !important;
-    padding-bottom: 64px !important;
-  }
-}
-
-/* Keep hero controls crisp above the artwork fade; fade only the stage artwork. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    isolation: isolate !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    z-index: 2 !important;
-    height: clamp(250px, 66vw, 340px) !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .08) 26%,
-      rgba(255, 255, 255, .30) 48%,
-      rgba(255, 255, 255, .62) 70%,
-      rgba(255, 255, 255, .90) 88%,
-      #FFFFFF 100%
-    ) !important;
-    pointer-events: none !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    position: relative !important;
-    z-index: 5 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-android-home-cta {
-    position: relative !important;
-    z-index: 6 !important;
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
-  }
-}
-
-/* Remove the flex gap and preserve the fade behind the first content section.
-   The gap-1 on the homepage root was exposing a thin white seam between the
-   hero stage and the content feed. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home {
-    gap: 0 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    position: relative !important;
-    z-index: 2 !important;
-  }
-
-  .native-android .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 3 !important;
-    margin-top: -20px !important;
-    padding-top: 0 !important;
+  /* Superadmin editor preview shares the hero markup but has compact sizing. */
+  .native-android.yuku-home-appearance-preview {
+    height: auto !important;
+    min-height: 0 !important;
     background: transparent !important;
   }
-}
 
-/* Keep the transition treatment confined to the hero/feed boundary.
-   Earlier rules made the fade climb too far into the artwork and washed out
-   the CTA; this final override uses a short, restrained edge fade only. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    bottom: -8px !important;
-    height: 82px !important;
-    background: radial-gradient(
-      ellipse at 50% 50%,
-      rgba(151, 70, 239, .16) 0%,
-      rgba(151, 70, 239, .07) 46%,
-      rgba(151, 70, 239, 0) 78%
-    ) !important;
-    filter: blur(14px) !important;
+  .native-android.yuku-home-appearance-preview .yuku-app-home {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    bottom: 0 !important;
-    height: clamp(88px, 24vw, 124px) !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .10) 24%,
-      rgba(255, 255, 255, .30) 48%,
-      rgba(255, 255, 255, .64) 74%,
-      #FFFFFF 100%
-    ) !important;
-  }
-}
-
-/* Fix the visible horizontal edge by extending the hero's own background
-   beneath the first section. Keep the fade short and anchored to that edge. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    padding-bottom: 20px !important;
+  .native-android.yuku-home-appearance-preview .yuku-home-purple-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    bottom: 0 !important;
-    height: 92px !important;
-    z-index: 4 !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .08) 28%,
-      rgba(255, 255, 255, .28) 56%,
-      rgba(255, 255, 255, .68) 82%,
-      #FFFFFF 100%
-    ) !important;
-    pointer-events: none !important;
-  }
-
-  .native-android .yuku-app-home > .yuku-home-mode {
-    margin-top: -20px !important;
-  }
-}
-
-/* Android homepage: soften ONLY the final hero-to-white boundary.
-   No blur or wash over the photo, headline, search field, or CTA. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    display: none !important;
-    content: none !important;
-    filter: none !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+  .native-android.yuku-home-appearance-preview .yuku-home-purple-stage::after {
     display: block !important;
     content: "" !important;
-    inset-inline: 0 !important;
-    bottom: 0 !important;
-    height: 58px !important;
-    z-index: 4 !important;
-    pointer-events: none !important;
-    filter: none !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .06) 24%,
-      rgba(255, 255, 255, .22) 52%,
-      rgba(255, 255, 255, .62) 78%,
-      #FFFFFF 100%
-    ) !important;
+    height: 86px !important;
   }
 
-  .native-android .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 3 !important;
-    margin-top: -20px !important;
-    padding-top: 0 !important;
-    background: #FFFFFF !important;
-  }
-}
-
-/* Ensure the hero's short edge fade is painted ABOVE the white feed section.
-   The previous stacking order put the feed (z-index: 3) over the hero stage
-   (z-index: 2), hiding the fade and leaving a hard horizontal seam. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    position: relative !important;
-    z-index: 4 !important;
-  }
-
-  .native-android .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 3 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-purple-stage::after {
-    z-index: 4 !important;
-    height: 58px !important;
-    bottom: 0 !important;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, .06) 24%,
-      rgba(255, 255, 255, .22) 52%,
-      rgba(255, 255, 255, .62) 78%,
-      #FFFFFF 100%
-    ) !important;
-  }
-}
-
-/* Android homepage search: transparent surface, without frosted-glass blur. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-android-home-search {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, .62) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
+  .native-android.yuku-home-appearance-preview .yuku-android-home-hero {
+    padding-bottom: 86px !important;
   }
 }

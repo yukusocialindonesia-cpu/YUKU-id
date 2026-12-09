@@ -65,11 +65,11 @@ export const QrisAdminPanel: React.FC = () => {
   const confirmDialog = async () => {
     if (!dialog) return;
     const { row, approve } = dialog;
-    if (!dialogNotes.trim()) { setDialogError(approve ? 'Catatan verifikasi wajib diisi.' : 'Alasan penolakan wajib diisi.'); return; }
+    if (!approve && !dialogNotes.trim()) { setDialogError('Alasan penolakan wajib diisi.'); return; }
     if (approve && !dialogRef.trim()) { setDialogError('Referensi transaksi wajib diisi.'); return; }
     setBusy(true); setError(''); setMessage(''); setDialogError('');
     try {
-      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim(), p_transfer_reference: approve ? dialogRef.trim() : null });
+      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim() || null, p_transfer_reference: approve ? dialogRef.trim() : null });
       if (rpcError) throw rpcError;
       setDialog(null);
       setMessage(approve ? 'Pembayaran disahkan dan masuk escrow.' : 'Bukti ditolak; Customer dapat mengirim bukti baru.');

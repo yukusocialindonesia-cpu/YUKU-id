@@ -10,6 +10,7 @@ interface ActivityCategoryIconTileProps {
   iconName: string;
   title: string;
   isAndroidNative: boolean;
+  variant?: 'default' | 'home';
 }
 
 /**
@@ -21,11 +22,14 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   iconName,
   title,
   isAndroidNative,
+  variant = 'default',
 }) => {
   const useMascot = isAndroidNative && hasActivityCategoryMascot(categoryKey);
 
-  const tileClassName = 'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]';
-  const pictogramClassName = 'h-6 w-6';
+  const tileClassName = variant === 'home'
+    ? 'relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-transparent bg-[#F1E8FF] text-[#6819C8] shadow-[0_3px_10px_rgba(104,25,200,0.08)]'
+    : 'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]';
+  const pictogramClassName = variant === 'home' ? 'h-6 w-6' : 'h-6 w-6';
 
   return (
     <span

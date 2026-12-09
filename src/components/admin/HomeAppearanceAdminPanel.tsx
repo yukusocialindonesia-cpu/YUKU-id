@@ -244,10 +244,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
                 onSearch={() => undefined}
               />
             </div>
-            <div className="h-14 bg-white px-4 pt-3">
-              <div className="h-2 w-24 rounded-full bg-slate-100" />
-              <p className="mt-2 text-[9px] font-semibold text-slate-400">Lanjutan Beranda</p>
-            </div>
           </div>
         </div>
       </div>

@@ -45,7 +45,9 @@ const formatTime = (value: string) => {
 
 export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const { user, role, accessSnapshot, isAuthLoading, isAuthenticated } = useAuth();
-  const canPublishPost = role === 'talent' && accessSnapshot?.capabilities.talent?.status === 'approved';
+  const canPublishPost = role === 'talent'
+    && accessSnapshot?.accountStatus === 'active'
+    && accessSnapshot.capabilities.talent?.status === 'approved';
   const [activeTopic, setActiveTopic] = useState('Semua');
   const [draft, setDraft] = useState('');
   const [draftTopic, setDraftTopic] = useState<CommunityTopic>('Pertemanan');

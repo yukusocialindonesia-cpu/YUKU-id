@@ -286,7 +286,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                     <article key={item.id} className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <h3 className="text-[13px] font-bold text-slate-900">{item.title}</h3>
+                          <h3 className="text-xs font-bold text-slate-900">{item.title}</h3>
                           <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{item.description}</p>
                         </div>
                         <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />

@@ -746,7 +746,7 @@
     isolation: auto !important;
     overflow: hidden !important;
     margin: 0 !important;
-    padding: 14px 12px 13px !important;
+    padding: 16px 13px 15px !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 22px !important;
     background: #FFFFFF !important;
@@ -793,14 +793,14 @@
     overflow: hidden !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 92px !important;
+    min-height: 100px !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 5px !important;
-    padding: 8px 5px !important;
+    gap: 6px !important;
+    padding: 9px 5px !important;
     border: 1px solid #E8E8EC !important;
-    border-radius: 17px !important;
+    border-radius: 18px !important;
     background: #FFFFFF !important;
     color: #35204F !important;
     box-shadow: 0 2px 8px rgba(41,35,51,.045) !important;
@@ -820,11 +820,11 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     box-sizing: border-box !important;
     display: flex !important;
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    flex: 0 0 42px !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    flex: 0 0 46px !important;
     align-items: center !important;
     justify-content: center !important;
     border: 1px solid #EEEAF2 !important;
@@ -836,10 +836,10 @@
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 25px !important;
-    height: 25px !important;
-    max-width: 25px !important;
-    max-height: 25px !important;
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
     color: #6418B8 !important;
     filter: none !important;
     transform: none !important;
@@ -858,9 +858,9 @@
     overflow-wrap: anywhere !important;
     text-wrap: balance !important;
     color: #35204F !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
     letter-spacing: -.01em !important;
     text-shadow: none !important;
   }

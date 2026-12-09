@@ -1072,13 +1072,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           p_is_active: true,
         });
         if (error) throw error;
-        setServiceLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          radius_km: Number(locationRadius),
-          location_label: locationLabel.trim() || null,
-          is_active: true,
-        });
         const updatedAt = new Date().toISOString();
         setServiceLocation({
           latitude: position.coords.latitude,

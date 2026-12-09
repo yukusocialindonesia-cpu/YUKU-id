@@ -100,57 +100,118 @@ Deno.serve(async (req: Request) => {
       }
       if (target.account_status === 'banned') return json({ error: 'Akun ini sudah diblokir permanen.' }, 409);
 
-      // Safe account removal: retain the Auth identity and every FK-linked business,
-      // booking, payment, payout, refund, review, and audit record. Never call the
-      // legacy purge RPC from this endpoint.
-      const { data: changed, error: statusError } = await serviceClient
-        .from('users')
-        .update({ account_status: 'banned', updated_at: new Date().toISOString() })
-        .eq('id', targetUserId)
-        .eq('account_status', target.account_status)
-        .select('id');
-      if (statusError) return json({ error: 'Status akun gagal diperbarui.' }, 500);
-      if (!changed?.length) return json({ error: 'Status akun berubah. Muat ulang daftar akun.' }, 409);
+      // Account deletion is implemented as irreversible PII erasure/anonymization.
+      // Keep the stable user UUID and financial/audit references because the production
+      // schema has NO ACTION foreign keys from bookings, ledgers, payouts and audit rows.
+      const deletedEmail = `deleted+${targetUserId}@accounts.yuku.invalid`;
+      const now = new Date().toISOString();
 
-      const { error: authBanError } = await serviceClient.auth.admin.updateUserById(targetUserId, {
-        ban_duration: '876000h',
-      });
-      if (authBanError) {
-        const { error: rollbackError } = await serviceClient.from('users')
-          .update({ account_status: target.account_status, updated_at: new Date().toISOString() })
-          .eq('id', targetUserId).eq('account_status', 'banned');
-        return json({
-          error: rollbackError
-            ? 'Pemblokiran login gagal dan pemulihan status tidak lengkap. Perlu pemeriksaan manual.'
-            : 'Pemblokiran login gagal. Status akun dikembalikan.',
-        }, 500);
+      const [{ data: identity }, { data: media }] = await Promise.all([
+        serviceClient.from('user_identities')
+          .select('ktp_storage_path,selfie_storage_path')
+          .eq('id', targetUserId).maybeSingle(),
+        serviceClient.from('talent_media')
+          .select('storage_path')
+          .eq('talent_id', targetUserId),
+      ]);
+
+      const storageRemovals: Record<string, string[]> = {
+        'ktp-documents': [],
+        'talent-media': [],
+      };
+      if (identity?.ktp_storage_path) storageRemovals['ktp-documents'].push(identity.ktp_storage_path);
+      if (identity?.selfie_storage_path) storageRemovals['ktp-documents'].push(identity.selfie_storage_path);
+      for (const item of media || []) {
+        if (item.storage_path) storageRemovals['talent-media'].push(item.storage_path);
       }
+
+      // Remove identity documents and portfolio media before clearing their DB references.
+      for (const [bucket, paths] of Object.entries(storageRemovals)) {
+        const uniquePaths = [...new Set(paths.filter(Boolean))];
+        if (uniquePaths.length) {
+          const { error: storageError } = await serviceClient.storage.from(bucket).remove(uniquePaths);
+          if (storageError) return json({ error: 'Penghapusan file pribadi gagal. Data akun belum dianonimkan; periksa Storage.' }, 500);
+        }
+      }
+
+      const { error: authError } = await serviceClient.auth.admin.updateUserById(targetUserId, {
+        email: deletedEmail,
+        email_confirm: true,
+        ban_duration: '876000h',
+        user_metadata: { account_deleted: true },
+      });
+      if (authError) return json({ error: 'Akun login gagal dinonaktifkan. Tidak ada data profil yang diubah.' }, 500);
+
+      const { error: userError } = await serviceClient.from('users').update({
+        email: deletedEmail,
+        full_name: 'Akun dihapus',
+        phone_number: null,
+        account_status: 'banned',
+        is_verified_18: false,
+        updated_at: now,
+      }).eq('id', targetUserId);
+      if (userError) return json({ error: 'Login sudah dinonaktifkan, tetapi anonimisasi data akun gagal. Perlu pemeriksaan manual.' }, 500);
+
+      if (target.role === 'talent') {
+        const { error: profileError } = await serviceClient.from('talent_profiles').update({
+          display_name: 'Akun dihapus',
+          avatar_url: '',
+          city: 'Tidak tersedia',
+          gender: 'Pilih tidak menyebutkan',
+          headline: 'Profil tidak tersedia',
+          bio: 'Akun ini telah dihapus.',
+          hourly_rate: 1,
+          online_chat_rate: null,
+          languages: [],
+          interests: [],
+          referral_code: `deleted-${targetUserId}`,
+          is_approved: false,
+          is_accepting_bookings: false,
+          updated_at: now,
+        }).eq('id', targetUserId);
+        if (profileError) return json({ error: 'Data login sudah dinonaktifkan, tetapi profil Talent gagal dianonimkan.' }, 500);
+
+        const { error: serviceError } = await serviceClient.from('talent_services').update({
+          is_active: false,
+          custom_title: null,
+          custom_description: null,
+          updated_at: now,
+        }).eq('talent_id', targetUserId);
+        if (serviceError) return json({ error: 'Profil sudah disembunyikan, tetapi layanan Talent gagal dinonaktifkan.' }, 500);
+
+        const { error: mediaError } = await serviceClient.from('talent_media').delete().eq('talent_id', targetUserId);
+        if (mediaError) return json({ error: 'File media dihapus, tetapi metadata media gagal dibersihkan.' }, 500);
+      } else {
+        const { error: profileError } = await serviceClient.from('customer_profiles').update({
+          display_name: 'Akun dihapus',
+          avatar_url: null,
+          city: null,
+          gender: 'Pilih tidak menyebutkan',
+          bio: null,
+          updated_at: now,
+        }).eq('id', targetUserId);
+        if (profileError) return json({ error: 'Data login sudah dinonaktifkan, tetapi profil Customer gagal dianonimkan.' }, 500);
+      }
+
+      // KTP number, legal name, date of birth, emergency contact and verification
+      // details are removed. Financial records keep only their stable foreign keys.
+      const { error: identityError } = await serviceClient.from('user_identities').delete().eq('id', targetUserId);
+      if (identityError) return json({ error: 'Profil sudah dianonimkan, tetapi data identitas gagal dihapus.' }, 500);
 
       const { error: auditError } = await serviceClient.from('admin_audit_logs').insert({
         admin_user_id: authData.user.id,
         action_type: 'customer_talent_account_removed',
         target_table: 'public.users',
         target_id: targetUserId,
-        old_data: { account_status: target.account_status, role: target.role },
-        new_data: { account_status: 'banned', access_revoked: true, history_retained: true },
+        old_data: { role: target.role, account_status: target.account_status },
+        new_data: { account_status: 'banned', account_deleted: true, pii_anonymized: true, identity_documents_removed: true, financial_history_retained: true },
       });
-      if (auditError) {
-        const [authRollback, dbRollback] = await Promise.all([
-          serviceClient.auth.admin.updateUserById(targetUserId, { ban_duration: 'none' }),
-          serviceClient.from('users').update({ account_status: target.account_status, updated_at: new Date().toISOString() })
-            .eq('id', targetUserId).eq('account_status', 'banned'),
-        ]);
-        return json({
-          error: authRollback.error || dbRollback.error
-            ? 'Audit gagal dan pemulihan tidak lengkap. Perlu pemeriksaan manual segera.'
-            : 'Audit gagal. Status akun dan login telah dikembalikan.',
-        }, 500);
-      }
+      if (auditError) return json({ error: 'Akun sudah dinonaktifkan dan dianonimkan, tetapi pencatatan audit gagal. Perlu pemeriksaan manual.' }, 500);
 
       return json({
         success: true,
         deleted_accounts: 1,
-        message: `Akses akun ${target.email} telah dicabut. Akun tidak dapat login atau tampil sebagai Talent; seluruh riwayat transaksi dan audit tetap dipertahankan.`,
+        message: `Akun ${target.role === 'talent' ? 'Talent' : 'Customer'} berhasil dihapus dari YUKU. Login dinonaktifkan, data pribadi dan dokumen identitas dihapus/dianonimkan, sedangkan riwayat transaksi dan audit tetap dipertahankan.`,
       });
     }
 

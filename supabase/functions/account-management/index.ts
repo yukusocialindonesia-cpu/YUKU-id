@@ -127,7 +127,7 @@ Deno.serve(async (req: Request) => {
       if (identity?.ktp_storage_path) storageRemovals['ktp-documents'].push(identity.ktp_storage_path);
       if (identity?.selfie_storage_path) storageRemovals['ktp-documents'].push(identity.selfie_storage_path);
       const avatarMatch = typeof profile?.avatar_url === 'string'
-        ? profile.avatar_url.match(/\\/(?:public|sign)\\/avatars\\/([^?]+)/)
+        ? profile.avatar_url.match(/\/(?:public|sign)\/avatars\/([^?]+)/)
         : null;
       if (avatarMatch?.[1]) storageRemovals['avatars'].push(decodeURIComponent(avatarMatch[1]));
       for (const item of media || []) {

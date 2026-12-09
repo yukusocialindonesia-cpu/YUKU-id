@@ -166,6 +166,13 @@ BEGIN
     RAISE EXCEPTION 'Hanya Super Admin aktif yang dapat menjalankan pembersihan akun.';
   END IF;
 
+  -- Serialize account cleanup against signup and role changes before checking history.
+  LOCK TABLE auth.users IN SHARE ROW EXCLUSIVE MODE;
+  LOCK TABLE public.users IN SHARE ROW EXCLUSIVE MODE;
+
+  PERFORM 1 FROM public.users u WHERE u.id = ANY(v_ids) FOR UPDATE;
+  PERFORM 1 FROM auth.users a WHERE a.id = ANY(v_ids) FOR UPDATE;
+
   IF cardinality(v_ids) = 0 THEN
     RAISE EXCEPTION 'Pilih minimal satu akun Customer/Talent.';
   END IF;

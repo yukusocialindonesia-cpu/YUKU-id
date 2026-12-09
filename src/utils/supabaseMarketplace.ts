@@ -259,8 +259,6 @@ export interface MarketplaceTalentFilters {
   includeAllApproved?: boolean;
   /** Restrict results to a precomputed set, used by GPS discovery while retaining all search filters. */
   talentIds?: string[];
-  /** Restrict results to a precomputed set, used by GPS discovery while retaining all search filters. */
-  talentIds?: string[];
 }
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {

@@ -11,12 +11,8 @@ interface AffiliateSettings {
 
 export const AffiliateAdminPanel: React.FC = () => {
   const loadRequestIdRef = useRef(0);
-  const [settings, setSettings] = useState<AffiliateSettings>({
-    commission_percent: 10,
-    is_enabled: true,
-    updated_at: '',
-  });
-  const [percentInput, setPercentInput] = useState('10');
+  const [settings, setSettings] = useState<AffiliateSettings | null>(null);
+  const [percentInput, setPercentInput] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -33,6 +29,9 @@ export const AffiliateAdminPanel: React.FC = () => {
         .eq('id', true)
         .single();
       if (loadError) throw loadError;
+      if (!data || !Number.isFinite(Number(data.commission_percent))) {
+        throw new Error('Pengaturan Affiliate tidak ditemukan atau nilainya tidak valid.');
+      }
       if (requestId !== loadRequestIdRef.current) return;
       const next = {
         commission_percent: Number(data.commission_percent),
@@ -43,6 +42,8 @@ export const AffiliateAdminPanel: React.FC = () => {
       setPercentInput(String(next.commission_percent));
     } catch (e: any) {
       if (requestId !== loadRequestIdRef.current) return;
+      setSettings(null);
+      setPercentInput('');
       setError(e?.message || 'Pengaturan Affiliate gagal dimuat.');
     } finally {
       if (requestId === loadRequestIdRef.current) setLoading(false);
@@ -54,6 +55,10 @@ export const AffiliateAdminPanel: React.FC = () => {
   }, [load]);
 
   const save = async () => {
+    if (!settings) {
+      setError('Pengaturan Affiliate belum berhasil dimuat. Muat ulang sebelum menyimpan.');
+      return;
+    }
     const percent = Number(percentInput);
     if (!Number.isFinite(percent) || percent < 0 || percent > 100) {
       setError('Persentase harus antara 0 sampai 100.');
@@ -93,6 +98,7 @@ export const AffiliateAdminPanel: React.FC = () => {
   };
 
   const toggleEnabled = async () => {
+    if (!settings) return;
     setSaving(true);
     setError('');
     setMessage('');
@@ -126,6 +132,18 @@ export const AffiliateAdminPanel: React.FC = () => {
 
   if (loading) {
     return <div className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-10 text-sm text-slate-500"><Loader2 className="mr-2 h-4 w-4 animate-spin" />Memuat pengaturan Affiliate...</div>;
+  }
+
+  if (!settings) {
+    return (
+      <div className="rounded-2xl border border-rose-200 bg-white p-5 space-y-3">
+        <p className="text-sm font-semibold text-rose-800">Pengaturan Affiliate belum berhasil dimuat. Nilai komisi dan status program disembunyikan agar tidak ada angka bawaan yang keliru tersimpan.</p>
+        {error && <p className="text-xs text-rose-700 break-words">{error}</p>}
+        <button type="button" onClick={load} disabled={loading} className="rounded-xl bg-purple-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+          {loading ? 'Memuat...' : 'Muat ulang pengaturan'}
+        </button>
+      </div>
+    );
   }
 
   const exampleGross = 200000;

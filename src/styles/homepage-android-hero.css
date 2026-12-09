@@ -491,3 +491,30 @@
     ) !important;
   }
 }
+
+/* Fix the visible horizontal edge by extending the hero's own background
+   beneath the first section. Keep the fade short and anchored to that edge. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    padding-bottom: 20px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    bottom: 0 !important;
+    height: 92px !important;
+    z-index: 4 !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, .08) 28%,
+      rgba(255, 255, 255, .28) 56%,
+      rgba(255, 255, 255, .68) 82%,
+      #FFFFFF 100%
+    ) !important;
+    pointer-events: none !important;
+  }
+
+  .native-android .yuku-app-home > .yuku-home-mode {
+    margin-top: -20px !important;
+  }
+}

@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
+import { TalentQuickFilter, useAvailableTodayIds } from '../components/talent/TalentQuickFilter';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
 import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
@@ -67,6 +68,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const isAndroidNative = Capacitor.getPlatform() === 'android';
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
+  const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
@@ -796,6 +798,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 <TalentCard
                   key={talent.id}
                   talent={talent}
+                  availableToday={availableTodayIds.has(talent.id)}
                   showPrice={false}
                   compact
                   showHeadline={false}

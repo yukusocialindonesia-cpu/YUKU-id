@@ -1391,13 +1391,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     }
   };
 
+  const getReferralLink = () =>
+    profile?.referral_code
+      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(profile.referral_code)}`
+      : '';
+
   const handleCopyReferral = async (type: 'code' | 'link') => {
     const code = profile?.referral_code;
     if (!code) return;
-
-    const valueToCopy =
-      type === 'code' ? code : `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(code)}`;
-
+    const valueToCopy = type === 'code' ? code : getReferralLink();
     try {
       await navigator.clipboard.writeText(valueToCopy);
       setCopiedReferralField(type);
@@ -1407,6 +1409,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     } catch {
       setErrorMessage('Gagal menyalin ke clipboard browser.');
     }
+  };
+
+  const handleShareReferralWhatsApp = () => {
+    const code = profile?.referral_code;
+    const link = getReferralLink();
+    if (!code || !link) return;
+    const message = `Yuk bergabung menjadi Talent YUKU! Daftar melalui tautan undangan saya: ${link} (Kode referral: ${code}). Real Friends. Real Moments.`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleApplyReferralCode = async (e: React.FormEvent) => {
@@ -3396,6 +3406,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           <span>Salin Link</span>
                         </>
                       )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShareReferralWhatsApp}
+                      disabled={!profile?.referral_code}
+                      className="w-full px-3 py-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Bagikan lewat WhatsApp</span>
                     </button>
                   </div>
                 </div>

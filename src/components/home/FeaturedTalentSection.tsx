@@ -218,7 +218,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
         ) : talents.length === 0 ? (
           <div className="rounded-2xl border border-[#E7E1ED] bg-white p-7 text-center text-xs text-[#6B6872] shadow-[0_4px_13px_rgba(42,24,61,0.04)]">
             <YukuIcon name="friends" className="mx-auto mb-2 h-8 w-8 text-[#8A93A6]" variant="plain" />
-            <p>Belum ada profil Talent aktif yang terdaftar di Supabase.</p>
+            <p>Belum ada Talent tersedia saat ini.</p>
           </div>
         ) : visibleTalents.length === 0 ? (
           <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 text-xs text-slate-500">

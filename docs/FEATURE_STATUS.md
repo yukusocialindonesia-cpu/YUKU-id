@@ -11,7 +11,7 @@
 | Pembatalan/refund | Ada RPC dan UI yang mencatat kebijakan serta permintaan refund | Pencatatan refund bukan transfer uang; refund provider/bank tetap memerlukan proses operasional |
 | Payout/escrow | Ada fondasi ledger, validasi, dan alur payout manual pada kode/migration | Jangan menganggap payout otomatis atau scheduler aktif tanpa verifikasi database dan layanan terjadwal |
 | Komunitas | Production memiliki tabel `community_posts`, `community_comments`, `community_likes`, `community_reports`; migrasi komunitas diterapkan 21 Nov 2026 | Pengujian visual lintas perangkat dan seluruh role masih harus dilakukan terpisah |
-| Affiliate | Panel Admin tersedia; Production terakhir diverifikasi 20 Nov 2026: `commission_percent=10.00`, `is_enabled=true` | Jangan mengubah komisi/ledger secara langsung; formula dan dampak harus ditelusuri |
+| Affiliate | Panel Admin tersedia untuk mengatur komisi 0–100% dan mengaktifkan/menonaktifkan program; Production diverifikasi 9 Des 2026: `commission_percent=50.00`, `is_enabled=true`. Reward dihitung dari komisi platform YUKU. | Tarif tersimpan di `affiliate_settings`; tarif baru berlaku untuk transaksi berikutnya. Jangan mengubah ledger secara langsung. |
 | Admin | Panel Admin utama dan panel khusus tersedia; akses berbasis izin | Role UI tidak menggantikan RLS dan validasi server |
 | Notifikasi | Kode notifikasi dan Web Push ada | Status konfigurasi provider, permission browser, dan pengiriman aktual harus diuji |
 | Payment provider | Kode memiliki komponen pembayaran Xendit dan QRIS | Keberadaan komponen bukan bukti kredensial, webhook, dan provider live sudah aktif. Jangan mengubah Xendit tanpa persetujuan |
@@ -49,3 +49,11 @@ Perbarui dokumen ini setiap kali ada perubahan fitur besar atau verifikasi Produ
 
 ## Xendit retirement update — 27 Nov 2026
 Xendit is retired from new YUKU checkout. New payment-route claims and server settlement are limited to manual QRIS and bank transfer. Historical provider enum values and booking/payment records remain readable for compatibility. Legacy pending bookings must be handled through YUKU Support; old payment links must not be reused. The guarded migration `20261127190000_retire_xendit_booking_checkout.sql` is prepared in the canonical branch but has not been applied. Staging replay, payment regression tests, operational secret/callback retirement, and explicit release approval remain required. No Production state was changed.
+
+## Affiliate Admin-controlled rate — 9 Desember 2026
+
+- Tarif Affiliate bukan angka tetap 10%. Admin mengatur nilai 0–100% melalui Dashboard Admin dan dapat mengaktifkan/menonaktifkan program.
+- Basis perhitungan adalah komisi platform YUKU pada booking, bukan nilai bruto booking.
+- Snapshot Production saat audit: 50.00% dan aktif. Nilai tersebut tidak diubah oleh audit.
+- Migration `20261209180000_align_affiliate_reward_fallback_with_admin_settings.sql` menghilangkan fallback hard-coded 10% pada trigger ledger. Jika baris pengaturan tidak tersedia atau nilainya NULL, reward baru tidak dibuat sampai pengaturan dikonfigurasi; tidak ada tarif tersembunyi yang menggantikan pilihan Admin.
+- Migration ini disiapkan di branch untuk review dan belum diterapkan ke Production.

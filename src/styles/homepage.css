@@ -45,10 +45,10 @@
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     white-space: nowrap !important;
     color: #6819C8 !important;
-    gap: 5px !important;
+    gap: 6px !important;
     padding-left: 8px !important;
     padding-right: 8px !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
   }
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"] svg,
@@ -200,7 +200,7 @@
 
   .native-app .yuku-app-explore h1 {
     font-size: 14px !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
     letter-spacing: -.025em !important;
   }
 
@@ -546,7 +546,7 @@
     min-width: 166px !important;
     max-width: 220px !important;
     flex: 0 0 60vw !important;
-    border-radius: 17px !important;
+    border-radius: 18px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
@@ -588,7 +588,7 @@
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 92px !important;
+    min-height: 100px !important;
     gap: 10px !important;
     padding: 10px !important;
     align-items: center !important;
@@ -746,7 +746,7 @@
     isolation: auto !important;
     overflow: hidden !important;
     margin: 0 !important;
-    padding: 14px 12px 13px !important;
+    padding: 16px 13px 15px !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 22px !important;
     background: #FFFFFF !important;
@@ -798,7 +798,7 @@
     align-items: center !important;
     justify-content: center !important;
     gap: 5px !important;
-    padding: 8px 5px !important;
+    padding: 9px 5px !important;
     border: 1px solid #E8E8EC !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
@@ -820,11 +820,11 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     box-sizing: border-box !important;
     display: flex !important;
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    flex: 0 0 42px !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    flex: 0 0 46px !important;
     align-items: center !important;
     justify-content: center !important;
     border: 1px solid #EEEAF2 !important;
@@ -836,10 +836,10 @@
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 25px !important;
-    height: 25px !important;
-    max-width: 25px !important;
-    max-height: 25px !important;
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
     color: #6418B8 !important;
     filter: none !important;
     transform: none !important;

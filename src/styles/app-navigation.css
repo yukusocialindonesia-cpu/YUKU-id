@@ -348,8 +348,8 @@ html, body, #root {
   .native-android .yuku-app-shell:has(.yuku-app-home) > main {
     /* Reserve the full floating dock height plus Android system inset so
        the next section's quick filters can scroll completely above the dock. */
-    padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 
   .native-android .yuku-app-bottom-nav {

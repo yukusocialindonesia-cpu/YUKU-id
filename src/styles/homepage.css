@@ -731,7 +731,6 @@
   /* Activity picker: transparent layout wrapper, exactly one white panel. */
   .native-android .yuku-app-home .yuku-home-activity-categories > div {
     box-sizing: border-box !important;
-    padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;

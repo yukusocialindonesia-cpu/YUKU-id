@@ -108,7 +108,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
       setMediaTypesByTalent(grouped);
       featuredTalentCache = { talents: data, mediaTypesByTalent: grouped, updatedAt: Date.now() };
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal memuat data Talent dari Supabase.');
+      setErrorMsg('Daftar Talent belum dapat dimuat. Silakan coba lagi.');
     } finally {
       setLoading(false);
     }

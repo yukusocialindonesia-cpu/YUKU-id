@@ -1145,11 +1145,10 @@
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories > div {
     box-sizing: border-box !important;
     padding: 14px 12px 13px !important;
-    border: 0 !important;
-    border-radius: 24px !important;
+    border: 1px solid #E7E7EB !important;
+    border-radius: 22px !important;
     background: #FFFFFF !important;
-    border: 1px solid #EEE5FA !important;
-    box-shadow: 0 5px 16px rgba(69,20,125,.07) !important;
+    box-shadow: 0 4px 14px rgba(41,35,51,.055) !important;
     isolation: auto !important;
   }
 
@@ -1183,7 +1182,7 @@
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-rows: 1fr !important;
-    gap: 7px !important;
+    gap: 8px !important;
     padding: 0 !important;
   }
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
@@ -1193,12 +1192,13 @@
     overflow: hidden !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 94px !important;
+    min-height: 92px !important;
     padding: 8px 5px !important;
     gap: 5px !important;
-    border: 1px solid rgba(255,255,255,.72) !important;
+    border: 1px solid #E8E8EC !important;
     border-radius: 17px !important;
-    box-shadow: 0 2px 6px rgba(35,10,67,.07) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(41,35,51,.045) !important;
     transition: transform 150ms ease, box-shadow 150ms ease !important;
   }
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button::before {
@@ -1216,11 +1216,11 @@
     min-width: 42px !important;
     min-height: 42px !important;
     flex: 0 0 42px !important;
-    border: 0 !important;
-    border-radius: 13px !important;
+    border: 1px solid #EEEAF2 !important;
+    border-radius: 12px !important;
     background: #FFFFFF !important;
     color: #6418B8 !important;
-    box-shadow: none !important;
+    box-shadow: 0 1px 3px rgba(41,35,51,.035) !important;
   }
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
     width: 25px !important;
@@ -1250,22 +1250,22 @@
     text-shadow: none !important;
   }
 
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belajar-produktivitas) { background: #F1E8FF !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belanja-lifestyle) { background: #FFEAF3 !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--game-online-mabar) { background: #E8F1FF !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--jalan-wisata) { background: #FFF2D9 !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--kreatif-konten) { background: #E5F7FF !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--menghadiri-acara) { background: #FFEAF3 !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--ngopi-makan) { background: #E8F7EB !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--olahraga-hobi) { background: #F0E8FF !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--teman-mengobrol) { background: #E8F1FF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belajar-produktivitas) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belanja-lifestyle) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--game-online-mabar) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--jalan-wisata) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--kreatif-konten) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--menghadiri-acara) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--ngopi-makan) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--olahraga-hobi) { background: #FFFFFF !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--teman-mengobrol) { background: #FFFFFF !important; }
 
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
     transform: scale(.98) !important;
     box-shadow: 0 1px 3px rgba(35,10,67,.10) !important;
   }
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
-    outline: 2px solid #FFFFFF !important;
+    outline: 2px solid #6819C8 !important;
     outline-offset: 2px !important;
   }
 }

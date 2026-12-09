@@ -27,7 +27,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   const useMascot = isAndroidNative && hasActivityCategoryMascot(categoryKey);
 
   const tileClassName = variant === 'home'
-    ? 'relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-transparent bg-[#F1E8FF] text-[#6819C8] shadow-[0_3px_10px_rgba(104,25,200,0.08)]'
+    ? 'relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#ECE7F2] bg-white text-[#6819C8] shadow-[0_4px_10px_rgba(65,35,99,0.12),0_1px_2px_rgba(65,35,99,0.06),inset_0_1px_0_rgba(255,255,255,0.95)]'
     : 'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white text-[#6819C8]';
   const pictogramClassName = variant === 'home' ? 'h-6 w-6' : 'h-6 w-6';
 

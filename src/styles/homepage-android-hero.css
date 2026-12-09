@@ -261,10 +261,11 @@
     padding-bottom: 0 !important;
   }
   .native-android.yuku-home-appearance-preview .yuku-home-purple-stage::after {
-    display: none !important;
-    content: none !important;
+    display: block !important;
+    content: "" !important;
+    height: 86px !important;
   }
   .native-android.yuku-home-appearance-preview .yuku-android-home-hero {
-    padding-bottom: 0 !important;
+    padding-bottom: 86px !important;
   }
 }

@@ -244,7 +244,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       }
     } catch (err: any) {
       if (requestId === searchRequestRef.current) {
-        setErrorMsg(err.message || 'Gagal memuat data marketplace dari Supabase.');
+        setErrorMsg('Katalog Talent belum dapat dimuat. Silakan coba lagi.');
       }
     } finally {
       if (requestId === searchRequestRef.current) setLoading(false);

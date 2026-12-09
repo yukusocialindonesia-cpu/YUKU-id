@@ -34,7 +34,7 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
         setTalentCities(citiesResult.data ?? []);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal memuat pilihan pencarian dari Supabase.');
+      setErrorMsg('Pilihan pencarian belum dapat dimuat. Silakan coba lagi.');
     } finally {
       setLoading(false);
     }

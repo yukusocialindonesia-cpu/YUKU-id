@@ -257,15 +257,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       // Jangan tampilkan jadwal seolah-olah fleksibel jika pembacaan jadwal gagal.
       if (availabilityRes.error) {
-        throw new Error(`Gagal membaca jadwal ketersediaan Talent: ${availabilityRes.error.message}`);
+        throw new Error('Jadwal ketersediaan Talent belum dapat dimuat. Silakan coba lagi.');
       }
       if (reviewsRes.error) {
-        throw new Error(`Gagal membaca ulasan Talent: ${reviewsRes.error.message}`);
+        throw new Error('Ulasan Talent belum dapat dimuat. Silakan coba lagi.');
       }
       // Fail closed: gallery moderation and private Storage migration are required.
       // Never fall back to legacy public media URLs when the moderation schema is absent.
       if (mediaRes.error) {
-        throw new Error(`Galeri Talent belum tersedia dengan aman. Pastikan migrasi moderasi media sudah diterapkan: ${mediaRes.error.message}`);
+        throw new Error('Galeri Talent belum dapat dimuat. Silakan coba lagi nanti.');
       }
       const mediaRows = (mediaRes.data || []) as any[];
       setTalent(talentData);
@@ -324,7 +324,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       }
     } catch (err: any) {
       if (requestId === detailRequestRef.current) {
-        setErrorMsg(err.message || 'Gagal memuat detail Talent dari Supabase.');
+        setErrorMsg('Detail Talent belum dapat dimuat. Silakan coba lagi.');
       }
     } finally {
       if (requestId === detailRequestRef.current) setLoading(false);
@@ -520,7 +520,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       setCreatedBooking(createdRow);
     } catch (err: any) {
-      setBookingError(err?.message || 'Terjadi kesalahan saat memproses booking ke Supabase.');
+      setBookingError('Booking belum dapat diproses. Silakan periksa data dan coba kembali.');
     } finally {
       setIsSubmittingBooking(false);
     }
@@ -573,7 +573,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <Users className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="font-bold text-slate-800 text-base">Talent Tidak Ditemukan</h3>
           <p className="text-xs text-slate-500">
-            Profil Talent yang Anda cari tidak tersedia atau belum terdaftar di Supabase.
+            Profil Talent yang Anda cari tidak tersedia.
           </p>
           <button
             onClick={() => onNavigate('/talent')}
@@ -1716,7 +1716,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     {isSubmittingBooking ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Menyimpan ke Supabase...</span>
+                        <span>Sedang membuat booking...</span>
                       </>
                     ) : (
                       <span>{isPaymentCheckoutEnabled ? 'Lanjutkan Booking' : 'Booking Belum Tersedia'}</span>
@@ -1751,7 +1751,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 <span className="font-semibold text-slate-800">{createdBooking.duration_hours} Jam</span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-500">Total Biaya (Server):</span>
+                <span className="text-slate-500">Total Biaya:</span>
                 <span className="font-bold text-slate-900">{formatRupiah(createdBooking.gross_amount)}</span>
               </div>
               <div className="flex items-center justify-between text-xs">

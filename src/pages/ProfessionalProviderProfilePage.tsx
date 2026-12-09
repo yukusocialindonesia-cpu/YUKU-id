@@ -54,7 +54,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
 
       if (!mounted) return;
       if (queryError) {
-        setError('Profil jasa belum tersedia. Pastikan migrasi layanan profesional sudah diterapkan.');
+        setError('Profil jasa belum dapat dimuat. Silakan coba lagi nanti.');
         setProfile(null);
         setServices([]);
       } else if (!data || data.length === 0) {

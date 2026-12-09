@@ -30,7 +30,7 @@ BEGIN
   IF EXISTS (
     SELECT 1 FROM pg_policies
     WHERE schemaname='public' AND tablename='bookings'
-      AND cmd IN ('UPDATE', 'ALL')
+      AND permissive = 'PERMISSIVE' AND cmd IN ('UPDATE', 'ALL')
   ) THEN
     RAISE EXCEPTION 'FAIL: direct booking UPDATE policy exists; mutations must use guarded RPCs. Policies: %', (SELECT string_agg(policyname || ':' || cmd, ', ') FROM pg_policies WHERE schemaname='public' AND tablename='bookings' AND cmd IN ('UPDATE', 'ALL'));
   END IF;

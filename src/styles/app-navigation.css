@@ -320,13 +320,6 @@ html, body, #root {
   box-shadow: none !important;
 }
 
-/* Restore only the subtle shadow on Beranda activity category cards. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-activity-categories button.group {
-    box-shadow: 0 3px 10px rgba(61, 35, 91, .045) !important;
-  }
-}
-
 /* Android Beranda — single source of truth.
    Keep the purple hero, native safe area, compact category grid and fixed dock
    consistent without stacking successive corrective overrides. */

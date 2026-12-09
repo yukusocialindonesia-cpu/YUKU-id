@@ -11,7 +11,7 @@
 | Pembatalan/refund | Ada RPC dan UI yang mencatat kebijakan serta permintaan refund | Pencatatan refund bukan transfer uang; refund provider/bank tetap memerlukan proses operasional |
 | Payout/escrow | Ada fondasi ledger, validasi, dan alur payout manual pada kode/migration | Jangan menganggap payout otomatis atau scheduler aktif tanpa verifikasi database dan layanan terjadwal |
 | Komunitas | Production memiliki tabel `community_posts`, `community_comments`, `community_likes`, `community_reports`; migrasi komunitas diterapkan 21 Nov 2026 | Pengujian visual lintas perangkat dan seluruh role masih harus dilakukan terpisah |
-| Affiliate | Panel Admin tersedia; Production terakhir diverifikasi 20 Nov 2026: `commission_percent=10.00`, `is_enabled=true` | Jangan mengubah komisi/ledger secara langsung; formula dan dampak harus ditelusuri |
+| Affiliate | Panel Admin tersedia; pemeriksaan read-only Production 9 Des 2026 menemukan `commission_percent=50.00` (aktif) | Nilai aktual 50% berbeda dari ketentuan bisnis YUKU yang sebelumnya ditetapkan 10% dari komisi platform. Belum diubah; perlu konfirmasi sebelum penyesuaian. Jangan mengubah komisi/ledger secara langsung |
 | Admin | Panel Admin utama dan panel khusus tersedia; akses berbasis izin | Role UI tidak menggantikan RLS dan validasi server |
 | Notifikasi | Kode notifikasi dan Web Push ada | Status konfigurasi provider, permission browser, dan pengiriman aktual harus diuji |
 | Payment provider | Frontend menyediakan alur bukti QRIS dan transfer bank manual | Production saat pemeriksaan 9 Des 2026: QRIS aktif, transfer bank nonaktif; Xendit tidak digunakan untuk checkout baru. Refund provider dan payout tetap memerlukan proses operasional |

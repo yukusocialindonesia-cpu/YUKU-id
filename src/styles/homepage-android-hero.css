@@ -42,7 +42,7 @@
     border: 0 !important;
     outline: 0 !important;
     box-shadow: none !important;
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' stroke='none' d='M0 0C250 116 750 116 1000 0V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' stroke='none' d='M0 0C250 82 750 82 1000 0V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand {

@@ -136,7 +136,7 @@
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 1 !important;
-    padding: 12px 18px 96px !important;
+    padding: 12px 18px 80px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
   }
 

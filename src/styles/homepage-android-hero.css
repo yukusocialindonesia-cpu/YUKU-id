@@ -241,4 +241,17 @@
   .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: min(var(--yuku-home-title-size, 32px), 29px) !important; }
   .native-android .yuku-app-home .yuku-android-home-description { font-size: min(var(--yuku-home-description-size, 12px), 11px) !important; }
 
+
+  /* Keep the Superadmin editor preview focused on the image; do not alter the real homepage. */
+  .native-android.yuku-home-appearance-preview .yuku-app-home {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+  .native-android.yuku-home-appearance-preview .yuku-home-purple-stage::after {
+    display: none !important;
+    content: none !important;
+  }
+  .native-android.yuku-home-appearance-preview .yuku-android-home-hero {
+    padding-bottom: 12px !important;
+  }
 }

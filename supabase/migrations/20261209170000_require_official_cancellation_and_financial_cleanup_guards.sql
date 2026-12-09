@@ -129,15 +129,9 @@ BEGIN
 END;
 $function$;
 
--- Keep the original purge implementation private behind a financial-history guard.
-ALTER FUNCTION public.purge_bulk_customer_talent_accounts(uuid, uuid[])
-  RENAME TO purge_bulk_customer_talent_accounts_unchecked_20261209;
-
-REVOKE ALL ON FUNCTION public.purge_bulk_customer_talent_accounts_unchecked_20261209(uuid, uuid[])
-  FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.purge_bulk_customer_talent_accounts_unchecked_20261209(uuid, uuid[])
-  TO service_role;
-
+-- The repository and Production use the established single-account purge RPC.
+-- Expose a bulk wrapper for the Admin UI without inventing a second purge engine.
+-- All guards run before the first deletion; PostgreSQL rolls the whole RPC back on error.
 CREATE OR REPLACE FUNCTION public.purge_bulk_customer_talent_accounts(
   p_actor_id uuid,
   p_expected_user_ids uuid[]
@@ -148,17 +142,15 @@ SECURITY DEFINER
 SET search_path = ''
 AS $function$
 DECLARE
-  v_booking_count integer := 0;
-  v_refund_count integer := 0;
-  v_payout_count integer := 0;
-  v_talent_earning_count integer := 0;
-  v_affiliate_earning_count integer := 0;
-  v_referral_reward_count integer := 0;
-  v_referral_relationship_count integer := 0;
-  v_qris_count integer := 0;
-  v_cancellation_case_count integer := 0;
-  v_report_count integer := 0;
-  v_business_count integer := 0;
+  v_user_id uuid;
+  v_result jsonb;
+  v_results jsonb := '[]'::jsonb;
+  v_ids uuid[] := ARRAY(
+    SELECT DISTINCT candidate
+    FROM unnest(COALESCE(p_expected_user_ids, ARRAY[]::uuid[])) AS candidate
+    WHERE candidate IS NOT NULL
+    ORDER BY candidate
+  );
   v_blockers text[] := ARRAY[]::text[];
 BEGIN
   IF COALESCE(auth.jwt()->>'role', '') <> 'service_role' THEN
@@ -166,8 +158,7 @@ BEGIN
   END IF;
 
   IF NOT private.is_super_admin(p_actor_id) OR NOT EXISTS (
-    SELECT 1
-    FROM public.users u
+    SELECT 1 FROM public.users u
     WHERE u.id = p_actor_id
       AND u.role = 'admin'::public.user_role_type
       AND u.account_status = 'active'
@@ -175,81 +166,49 @@ BEGIN
     RAISE EXCEPTION 'Hanya Super Admin aktif yang dapat menjalankan pembersihan akun.';
   END IF;
 
-  -- Lock identity/profile rows first. FK checks for new bookings and payouts
-  -- require KEY SHARE locks and therefore cannot race this cleanup decision.
-  PERFORM 1
-  FROM public.users u
-  WHERE u.id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-  FOR UPDATE;
+  IF cardinality(v_ids) = 0 THEN
+    RAISE EXCEPTION 'Pilih minimal satu akun Customer/Talent.';
+  END IF;
 
-  PERFORM 1
-  FROM public.customer_profiles cp
-  WHERE cp.id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-  FOR UPDATE;
+  IF EXISTS (
+    SELECT 1 FROM public.users u
+    WHERE u.id = ANY(v_ids)
+      AND u.role NOT IN ('customer'::public.user_role_type, 'talent'::public.user_role_type)
+  ) OR (SELECT count(*) FROM public.users u WHERE u.id = ANY(v_ids)) <> cardinality(v_ids) THEN
+    RAISE EXCEPTION 'Daftar akun berubah atau berisi akun yang tidak dapat dihapus. Muat ulang daftar.';
+  END IF;
 
-  PERFORM 1
-  FROM public.talent_profiles tp
-  WHERE tp.id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-  FOR UPDATE;
-
-  SELECT count(*)::integer INTO v_booking_count
-  FROM public.bookings b
-  WHERE b.customer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-     OR b.talent_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_refund_count
-  FROM public.refunds r
-  WHERE r.customer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_payout_count
-  FROM public.payout_requests p
-  WHERE p.talent_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_talent_earning_count
-  FROM public.talent_earnings e
-  WHERE e.talent_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_affiliate_earning_count
-  FROM public.talent_affiliate_earnings e
-  WHERE e.talent_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_referral_reward_count
-  FROM public.referral_rewards r
-  WHERE r.referrer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_referral_relationship_count
-  FROM public.referral_relationships r
-  WHERE r.referrer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-     OR r.referee_talent_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_qris_count
-  FROM public.qris_payment_submissions q
-  WHERE q.customer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_cancellation_case_count
-  FROM public.customer_cancellation_cases c
-  WHERE c.customer_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_report_count
-  FROM public.reports_complaints r
-  WHERE r.reporter_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]))
-     OR r.reported_user_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  SELECT count(*)::integer INTO v_business_count
-  FROM public.merchant_businesses b
-  WHERE b.owner_user_id = ANY(COALESCE(p_expected_user_ids, ARRAY[]::uuid[]));
-
-  IF v_booking_count > 0 THEN v_blockers := array_append(v_blockers, format('booking=%s', v_booking_count)); END IF;
-  IF v_refund_count > 0 THEN v_blockers := array_append(v_blockers, format('refund=%s', v_refund_count)); END IF;
-  IF v_payout_count > 0 THEN v_blockers := array_append(v_blockers, format('payout=%s', v_payout_count)); END IF;
-  IF v_talent_earning_count > 0 THEN v_blockers := array_append(v_blockers, format('talent_earning=%s', v_talent_earning_count)); END IF;
-  IF v_affiliate_earning_count > 0 THEN v_blockers := array_append(v_blockers, format('affiliate_earning=%s', v_affiliate_earning_count)); END IF;
-  IF v_referral_reward_count > 0 THEN v_blockers := array_append(v_blockers, format('referral_reward=%s', v_referral_reward_count)); END IF;
-  IF v_referral_relationship_count > 0 THEN v_blockers := array_append(v_blockers, format('referral_relationship=%s', v_referral_relationship_count)); END IF;
-  IF v_qris_count > 0 THEN v_blockers := array_append(v_blockers, format('qris_submission=%s', v_qris_count)); END IF;
-  IF v_cancellation_case_count > 0 THEN v_blockers := array_append(v_blockers, format('cancellation_case=%s', v_cancellation_case_count)); END IF;
-  IF v_report_count > 0 THEN v_blockers := array_append(v_blockers, format('report=%s', v_report_count)); END IF;
-  IF v_business_count > 0 THEN v_blockers := array_append(v_blockers, format('merchant_business=%s', v_business_count)); END IF;
+  -- Preserve every marketplace/financial relationship, not only pending balances.
+  IF EXISTS (SELECT 1 FROM public.bookings b WHERE b.customer_id = ANY(v_ids) OR b.talent_id = ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'booking_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.payments p JOIN public.bookings b ON b.id=p.booking_id WHERE b.customer_id=ANY(v_ids) OR b.talent_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'payment_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.refunds r WHERE r.customer_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'refund_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.payout_requests p WHERE p.talent_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'payout_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.talent_earnings e WHERE e.talent_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'talent_earning_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.talent_affiliate_earnings e WHERE e.talent_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'affiliate_earning_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.referral_rewards r WHERE r.referrer_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'referral_reward_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.referral_relationships r WHERE r.referrer_id=ANY(v_ids) OR r.referee_talent_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'referral_relationship_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.qris_payment_submissions q WHERE q.customer_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'qris_submission_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.customer_cancellation_cases c WHERE c.customer_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'cancellation_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.reports_complaints r WHERE r.reporter_id=ANY(v_ids) OR r.reported_user_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'report_history'); END IF;
+  IF EXISTS (SELECT 1 FROM public.merchant_businesses b WHERE b.owner_user_id=ANY(v_ids))
+    THEN v_blockers := array_append(v_blockers, 'merchant_business_history'); END IF;
+  IF EXISTS (
+    SELECT 1 FROM public.payout_earnings_allocations a
+    LEFT JOIN public.talent_earnings e ON e.id=a.talent_earning_id
+    LEFT JOIN public.talent_affiliate_earnings ae ON ae.id=a.affiliate_earning_id
+    WHERE e.talent_id=ANY(v_ids) OR ae.talent_id=ANY(v_ids)
+  ) THEN v_blockers := array_append(v_blockers, 'payout_allocation_history'); END IF;
 
   IF cardinality(v_blockers) > 0 THEN
     RAISE EXCEPTION 'Pembersihan diblokir: akun memiliki riwayat atau kewajiban marketplace/keuangan (%). Tidak ada data yang dihapus.',
@@ -257,9 +216,15 @@ BEGIN
       USING ERRCODE = '23514';
   END IF;
 
-  RETURN public.purge_bulk_customer_talent_accounts_unchecked_20261209(
-    p_actor_id,
-    p_expected_user_ids
+  FOREACH v_user_id IN ARRAY v_ids LOOP
+    v_result := public.purge_customer_talent_account(p_actor_id, v_user_id);
+    v_results := v_results || jsonb_build_array(v_result);
+  END LOOP;
+
+  RETURN jsonb_build_object(
+    'success', true,
+    'deleted_accounts', cardinality(v_ids),
+    'results', v_results
   );
 END;
 $function$;

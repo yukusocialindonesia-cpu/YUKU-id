@@ -179,13 +179,15 @@ export function fetchCategoriesFromSupabase(): Promise<ActivityCategory[]> {
           await new Promise((resolve) => window.setTimeout(resolve, 500));
           continue;
         }
-        throw err;
+        // Keep infrastructure details in developer logs only; never expose hostnames,
+        // Supabase errors, or native network exceptions in the customer-facing UI.
+        console.warn('YUKU: kategori aktivitas gagal dimuat dari layanan data.', err);
+        throw new Error('Kategori aktivitas belum dapat dimuat. Periksa koneksi internet Anda dan coba lagi.');
       }
     }
 
-    throw lastError instanceof Error
-      ? lastError
-      : new Error('Gagal membaca kategori dari Supabase: kegagalan jaringan (UNKNOWN)');
+    console.warn('YUKU: kategori aktivitas gagal dimuat setelah percobaan ulang.', lastError);
+    throw new Error('Kategori aktivitas belum dapat dimuat. Periksa koneksi internet Anda dan coba lagi.');
   })();
 
   // Do not leave the Android home screen in skeleton state forever when the

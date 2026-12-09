@@ -83,16 +83,16 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent py-3 sm:py-5">
       <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5" : "px-3 sm:px-6 lg:px-8"}`}>
-        <div className="rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)] sm:rounded-[30px] sm:p-5">
+        <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#8D55CF] bg-gradient-to-br from-[#50118F] via-[#6419AD] to-[#7628C5] p-3 shadow-[0_12px_30px_rgba(62,19,111,0.24)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
-            <h2 className="flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] text-[#4F159B] sm:text-2xl">
+            <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#4F159B]"}`}>
               <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />
               Pilih Aktivitas
             </h2>
             <button
               type="button"
               onClick={onViewAll}
-              className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-bold text-[#6819C8] transition hover:bg-[#EEE3FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] sm:px-3 sm:text-sm"
+              className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] sm:px-3 sm:text-sm ${isAndroidNative ? "text-white hover:bg-white/15" : "text-[#6819C8] hover:bg-[#EEE3FC]"}`}
             >
               Lihat Semua <ArrowRight className="h-4 w-4" />
             </button>
@@ -129,14 +129,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   </button>
                 </div>
               )}
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6" aria-label="Pilihan aktivitas">
+              <div className={`grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6 ${isAndroidNative ? "yuku-android-activity-grid" : ""}`} aria-label="Pilihan aktivitas">
                 {homepageCategories.map((cat) => (
                   <m.button
                     type="button"
                     key={cat.id}
                     onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                    className={`group flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-2xl border px-1.5 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                    className={`group flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-2xl border px-1.5 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "yuku-android-activity-card" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={cat.iconCategoryId}

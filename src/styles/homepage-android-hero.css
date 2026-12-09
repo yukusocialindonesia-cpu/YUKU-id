@@ -269,3 +269,28 @@
     padding-bottom: 86px !important;
   }
 }
+
+
+/* Android Beranda — subtle glass surfaces matching the approved reference.
+   Scoped to the native Android home so other routes keep their existing surfaces. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-android-home-search {
+    background: rgba(255, 255, 255, .18) !important;
+    border-color: rgba(255, 255, 255, .58) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(145%) !important;
+    backdrop-filter: blur(13px) saturate(145%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .22),
+      0 8px 24px rgba(20, 5, 45, .16) !important;
+  }
+
+  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
+    background: rgba(255, 255, 255, .78) !important;
+    border-color: rgba(255, 255, 255, .82) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+    backdrop-filter: blur(18px) saturate(155%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .82),
+      0 8px 26px rgba(47, 24, 70, .10) !important;
+  }
+}

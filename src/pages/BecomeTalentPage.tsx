@@ -149,7 +149,18 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         avatarUrl: typeof draft.avatarUrl === 'string' ? draft.avatarUrl : prev.avatarUrl,
         bio: typeof draft.bio === 'string' ? draft.bio : prev.bio,
         hourlyRate: typeof draft.hourlyRate === 'string' ? draft.hourlyRate : prev.hourlyRate,
-        referralCode: typeof draft.referralCode === 'string' ? draft.referralCode : prev.referralCode,
+        // Tautan undangan yang sedang dibuka harus mengalahkan kode dari draf lama.
+        referralCode: (() => {
+          const urlReferral = new URLSearchParams(window.location.search).get('ref')?.trim().toUpperCase();
+          let storedReferral = '';
+          try {
+            storedReferral = sessionStorage.getItem('yuku_pending_referral_code')?.trim().toUpperCase() || '';
+          } catch {
+            // Storage dapat tidak tersedia pada mode privat/perangkat tertentu.
+          }
+          return urlReferral || storedReferral ||
+            (typeof draft.referralCode === 'string' ? draft.referralCode : prev.referralCode);
+        })(),
         selectedActivities: Array.isArray(draft.selectedActivities)
           ? draft.selectedActivities.filter((value): value is string => typeof value === 'string')
           : prev.selectedActivities,

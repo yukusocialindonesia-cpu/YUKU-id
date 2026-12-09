@@ -37,7 +37,7 @@
     bottom: -1px !important;
     z-index: 0 !important;
     display: block !important;
-    height: clamp(62px, 12vw, 84px) !important;
+    height: clamp(84px, 18vw, 108px) !important;
     pointer-events: none !important;
     background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFFFF' d='M0 0C170 70 330 110 500 110C670 110 830 70 1000 0V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
   }
@@ -133,7 +133,7 @@
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 1 !important;
-    padding: 12px 18px 50px !important;
+    padding: 12px 18px 96px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
   }
 

@@ -5,7 +5,7 @@ import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { LocationFilter } from '../components/talent/LocationFilter';
 import { AppRoute } from '../types/navigation';
-import { fetchTalentPageFromSupabase, fetchTalentsByIdsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
+import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase, fetchCategoriesFromSupabase, getCachedActivityCategories, fetchPromotionsFromSupabase, fetchAllPublicTalentCities } from '../utils/supabaseMarketplace';
 import type { MarketplaceTalentFilters } from '../utils/supabaseMarketplace';
 import type { PromotionRow } from '../types/database';
 import { doesTalentCityMatchFilter } from '../utils/cities';
@@ -109,6 +109,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [minRating, setMinRating] = useState('');
 
   const handleUseMyLocation = () => {
+    // GPS discovery is a Customer feature; public keyword/city discovery remains available to guests.
+    if (user?.role !== 'customer') {
+      setGpsMessage('Masuk sebagai Customer untuk menggunakan pencarian berdasarkan GPS. Pencarian kota dan aktivitas tetap tersedia tanpa login.');
+      return;
+    }
     // A failed or denied new GPS attempt must not leave an older location active.
     setCustomerLocation(null);
     setNearestTalentDistances(null);
@@ -143,10 +148,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             setNearestTalentDistances(distances);
 
             // The marketplace loader reacts to this distance map and fetches
-            // matching profiles by ID together with the current search query.
+            // matching profiles by ID together with the complete active search filters.
+            const accuracyLabel = Number.isFinite(position.coords.accuracy)
+              ? ' Akurasi GPS perangkat sekitar ±' + Math.round(position.coords.accuracy) + ' m.'
+              : '';
             setGpsMessage(Object.keys(distances).length
-              ? 'Talent di sekitar Anda sudah diurutkan berdasarkan jarak perkiraan.'
-              : 'Belum ada Talent aktif dalam radius layanan. Anda tetap bisa mencari berdasarkan kota.');
+              ? 'Talent yang cocok di sekitar Anda diurutkan berdasarkan jarak perkiraan.' + accuracyLabel
+              : 'Belum ada Talent aktif dalam radius layanan. Anda tetap bisa mencari berdasarkan kota.' + accuracyLabel);
           } catch (error: any) {
             setNearestTalentDistances(null);
             setGpsMessage(error?.message || 'Pencarian jarak belum tersedia. Anda tetap bisa mencari berdasarkan kota.');
@@ -164,7 +172,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         setGpsMessage(message);
         setGpsLoading(false);
       },
-      { enableHighAccuracy: false, maximumAge: 60000, timeout: 12000 }
+      { enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 }
     );
   };
 
@@ -200,14 +208,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     setHasMoreTalents(false);
     nextTalentOffsetRef.current = 0;
     try {
-      // GPS expansion is only safe when no keyword search is active: the
-      // targeted-ID query does not share the full category/custom-service search.
-      const nearbyIds = !searchTerm.trim() && nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
+      // Reuse the complete marketplace search pipeline for nearby IDs. This keeps
+      // category examples, approved custom services, city, mode, price, gender,
+      // rating and keyword filters consistent with non-GPS discovery.
+      const nearbyIds = nearestTalentDistances ? Object.keys(nearestTalentDistances) : [];
       const [talentsResult, categoriesResult, nearbyTalentsResult] = await Promise.allSettled([
         fetchTalentPageFromSupabase(TALENT_BATCH_SIZE, 0, searchTerm, getMarketplaceFilters()),
         fetchCategoriesFromSupabase(),
         nearbyIds.length > 0
-          ? fetchTalentsByIdsFromSupabase(nearbyIds, searchTerm, getMarketplaceFilters())
+          ? fetchTalentsFromSupabase(undefined, 0, searchTerm, { ...getMarketplaceFilters(), talentIds: nearbyIds })
           : Promise.resolve([] as TalentProfile[]),
       ]);
 

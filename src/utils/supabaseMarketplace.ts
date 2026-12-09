@@ -221,8 +221,12 @@ export async function fetchAllPublicTalentCities(): Promise<string[]> {
   while (true) {
     const { data, error } = await supabase
       .from('talent_profiles')
-      .select('id, city')
+      .select('id, city, talent_services!inner(id, activity_categories!inner(id))')
       .eq('is_approved', true)
+      .eq('is_accepting_bookings', true)
+      .eq('talent_services.approval_status', 'approved')
+      .eq('talent_services.is_active', true)
+      .eq('talent_services.activity_categories.is_active', true)
       .order('id', { ascending: true })
       .range(offset, offset + pageSize - 1);
 
@@ -253,6 +257,10 @@ export interface MarketplaceTalentFilters {
   minRating?: number;
   /** Include every approved profile in Jelajah, even when not currently bookable. */
   includeAllApproved?: boolean;
+  /** Restrict results to a precomputed set, used by GPS discovery while retaining all search filters. */
+  talentIds?: string[];
+  /** Restrict results to a precomputed set, used by GPS discovery while retaining all search filters. */
+  talentIds?: string[];
 }
 
 async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', filters: MarketplaceTalentFilters = {}): Promise<{ talents: TalentProfile[]; rawCount: number }> {
@@ -372,8 +380,18 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     query = query.eq('is_accepting_bookings', true);
   }
 
+  if (filters.talentIds) {
+    if (filters.talentIds.length === 0) return { talents: [], rawCount: 0 };
+    query = query.in('id', [...new Set(filters.talentIds)]);
+  }
+
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  // rating_average defaults to 5.00 for new profiles, so only profiles with
+  // at least one real review may qualify for rating filters or rating sort.
+  if (filters.minRating !== undefined || filters.sortBy === 'rating') {
+    query = query.gt('review_count', 0);
+  }
   if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   if (filters.sortBy === 'price_asc') {
@@ -412,6 +430,10 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
   if (filters.mode === 'online') query = query.in('service_mode', ['Offline & Online', 'Online Only']);
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (activityTalentIds) query = query.in('id', activityTalentIds);
+  if (filters.talentIds) {
+    if (filters.talentIds.length === 0) return { talents: [], rawCount: 0 };
+    query = query.in('id', filters.talentIds);
+  }
 
   // Search in profile fields and approved custom service titles/descriptions.
   if (normalizedSearch) {
@@ -589,6 +611,11 @@ export async function fetchTalentsByIdsFromSupabase(talentIds: string[], searchT
   if (filters.mode === 'offline') query = query.in('service_mode', ['Offline & Online', 'Offline Only']);
   if (filters.minPrice !== undefined) query = query.gte('hourly_rate', filters.minPrice);
   if (filters.maxPrice !== undefined) query = query.lte('hourly_rate', filters.maxPrice);
+  // rating_average defaults to 5.00 for new profiles, so only profiles with
+  // at least one real review may qualify for rating filters or rating sort.
+  if (filters.minRating !== undefined || filters.sortBy === 'rating') {
+    query = query.gt('review_count', 0);
+  }
   if (filters.minRating !== undefined) query = query.gte('rating_average', filters.minRating);
 
   const normalizedSearch = searchTerm.trim();

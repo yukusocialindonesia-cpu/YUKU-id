@@ -7,6 +7,7 @@ export interface CommunityComment {
   author_display_name: string;
   body: string;
   created_at: string;
+  canDelete: boolean;
 }
 
 export interface CommunityPost {
@@ -19,9 +20,10 @@ export interface CommunityPost {
   comments_count: number;
   likedByMe: boolean;
   comments: CommunityComment[];
+  canDelete: boolean;
 }
 
-type PostRow = Omit<CommunityPost, 'likedByMe' | 'comments'> & {
+type PostRow = Omit<CommunityPost, 'likedByMe' | 'comments' | 'canDelete'> & {
   community_comments: Array<CommunityComment & { status: string }> | null;
 };
 
@@ -36,6 +38,14 @@ export async function loadCommunityPosts(currentUserId: string | null): Promise<
   if (error) throw error;
 
   const rows = (data || []) as unknown as PostRow[];
+  const deletableIds = new Set<string>();
+  if (currentUserId) {
+    const { data: permissions, error: permissionError } = await supabase.rpc('get_my_community_deletable_content');
+    if (permissionError) throw permissionError;
+    for (const item of (permissions || []) as Array<{ content_id: string }>) {
+      deletableIds.add(item.content_id);
+    }
+  }
   const postIds = rows.map((post) => post.id);
   let likedPostIds = new Set<string>();
 
@@ -55,7 +65,10 @@ export async function loadCommunityPosts(currentUserId: string | null): Promise<
     likes_count: post.likes_count || 0,
     comments_count: post.comments_count || 0,
     likedByMe: likedPostIds.has(post.id),
-    comments: (post.community_comments || []).filter((comment) => comment.status === 'published'),
+    canDelete: deletableIds.has(post.id),
+    comments: (post.community_comments || [])
+      .filter((comment) => comment.status === 'published')
+      .map((comment) => ({ ...comment, canDelete: deletableIds.has(comment.id) })),
   }));
 }
 
@@ -89,6 +102,17 @@ export async function createCommunityComment(postId: string, userId: string, bod
     author_id: userId,
     body: body.trim(),
   });
+  if (error) throw error;
+}
+
+
+export async function deleteCommunityPost(postId: string) {
+  const { error } = await supabase.rpc('delete_community_post', { p_post_id: postId });
+  if (error) throw error;
+}
+
+export async function deleteCommunityComment(commentId: string) {
+  const { error } = await supabase.rpc('delete_community_comment', { p_comment_id: commentId });
   if (error) throw error;
 }
 

@@ -92,7 +92,7 @@ export type NotificationType =
 export type ActorType = 'user' | 'system' | 'admin';
 
 // ============================================================================
-// 2. INTERFACE ENTITAS TABEL (22 Tables)
+// 2. INTERFACE ENTITAS TABEL (selected application-facing rows)
 // ============================================================================
 
 /** 1. public.users (Identity Core) */

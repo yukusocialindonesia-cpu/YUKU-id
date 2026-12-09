@@ -136,8 +136,11 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     key={cat.id}
                     onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                    className={`group flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-2xl border px-1.5 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "yuku-android-activity-card" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                    className={`group relative isolate flex min-h-[112px] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-[#DCCAF7] bg-[#EDE3FF] px-1.5 py-3 text-center shadow-[0_3px_10px_rgba(104,25,200,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CDB4F1] hover:shadow-[0_7px_18px_rgba(104,25,200,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "yuku-android-activity-card" : ""} ${selectedCategoryId === cat.id ? "border-[#C4A5F0] shadow-[0_4px_14px_rgba(104,25,200,0.12)]" : ""}`}
                   >
+                    <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-0 flex items-center gap-1 opacity-70"><span className="h-1.5 w-1.5 rounded-full bg-[#B99AE9]" /><span className="h-1 w-1 rounded-full bg-[#C9B3F0]" /><span className="h-1.5 w-1.5 rounded-full bg-[#B99AE9]" /></span>
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-0 h-2 w-2 rounded-full border border-[#C5A9ED] opacity-70" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 z-0 h-1 w-1 rounded-full bg-[#C5A9ED] opacity-70" />
                     <ActivityCategoryIconTile
                       categoryKey={cat.iconCategoryId}
                       iconName={cat.iconName}

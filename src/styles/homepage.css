@@ -1011,3 +1011,129 @@
     transform: none !important;
   }
 }
+
+
+/* =========================================================
+   YUKU Android Beranda — pastel activity-card visual refresh.
+   Scoped to the native Android home category grid only.
+   Keeps category data, click handlers, shared Jelajah icons,
+   desktop, mobile web, and other screens unchanged.
+   ========================================================= */
+@media (max-width: 767px) {
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories > div {
+    background-color: #6418B8 !important;
+    background-image:
+      radial-gradient(circle at 96% 2%, rgba(255,255,255,.15) 0 48px, transparent 49px),
+      radial-gradient(circle at 4% 100%, rgba(255,255,255,.09) 0 42px, transparent 43px),
+      linear-gradient(145deg, #7025C9 0%, #6418B8 54%, #5710A8 100%) !important;
+    border-color: rgba(255,255,255,.22) !important;
+    box-shadow: 0 9px 22px rgba(69,20,125,.19), inset 0 1px 0 rgba(255,255,255,.13) !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    min-height: 82px !important;
+    gap: 5px !important;
+    padding: 7px 4px !important;
+    border: 1px solid rgba(255,255,255,.48) !important;
+    border-radius: 15px !important;
+    color: #35204F !important;
+    box-shadow: 0 3px 9px rgba(37,14,66,.09), inset 0 1px 0 rgba(255,255,255,.72) !important;
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease !important;
+  }
+
+  /* Category-specific pastel surfaces are keyed by the existing category ID,
+     not by array position, so Admin ordering does not change the color mapping. */
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belajar-produktivitas) {
+    background: linear-gradient(145deg,#F5EEFF 0%,#E6D8FF 100%) !important;
+    border-color: #D9C5FF !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--belanja-lifestyle) {
+    background: linear-gradient(145deg,#FFF0F7 0%,#FFDCEB 100%) !important;
+    border-color: #FFC5DF !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--game-online-mabar) {
+    background: linear-gradient(145deg,#EEF5FF 0%,#D8E8FF 100%) !important;
+    border-color: #C5DBFF !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--jalan-wisata) {
+    background: linear-gradient(145deg,#FFF8E9 0%,#FFEBC6 100%) !important;
+    border-color: #F9DDA7 !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--kreatif-konten) {
+    background: linear-gradient(145deg,#EDFAFF 0%,#D8F1FF 100%) !important;
+    border-color: #C2E8F8 !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--menghadiri-acara) {
+    background: linear-gradient(145deg,#FFF0F7 0%,#FFDCEC 100%) !important;
+    border-color: #FFC4E0 !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--ngopi-makan) {
+    background: linear-gradient(145deg,#F0FFF4 0%,#D9F6E2 100%) !important;
+    border-color: #C2EBCF !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--olahraga-hobi) {
+    background: linear-gradient(145deg,#F7F0FF 0%,#E9DFFF 100%) !important;
+    border-color: #DCC9F7 !important;
+  }
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories button:has(.yuku-activity-icon--teman-mengobrol) {
+    background: linear-gradient(145deg,#EFF8FF 0%,#DCEBFF 100%) !important;
+    border-color: #C9DFFF !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.78) !important;
+    color: #6823B9 !important;
+    box-shadow: 0 3px 8px rgba(73,31,119,.10), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
+    width: 27px !important;
+    height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
+    color: #6823B9 !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+    min-height: 26px !important;
+    max-height: 28px !important;
+    color: #35204F !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
+    background: inherit !important;
+    filter: brightness(.97) saturate(1.04) !important;
+    box-shadow: 0 1px 4px rgba(37,14,66,.12), inset 0 2px 4px rgba(37,14,66,.06) !important;
+    transform: scale(.975) !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (max-width: 767px) {
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:hover {
+    filter: brightness(1.015) saturate(1.04) !important;
+    box-shadow: 0 6px 13px rgba(37,14,66,.13), inset 0 1px 0 rgba(255,255,255,.8) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    transition: none !important;
+    transform: none !important;
+  }
+}

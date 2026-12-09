@@ -1715,7 +1715,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       }
       setSuccessMessage(`${typeLabel[mediaType]} berhasil diunggah dan sedang menunggu persetujuan Admin sebelum tampil di profil publik.`);
     } catch (err: any) {
-      setErrorMessage(`Gagal mengunggah ${typeLabel[mediaType].toLowerCase()}: ${err?.message || 'Pastikan migrasi database sudah dijalankan.'}`);
+      setErrorMessage(`Gagal mengunggah ${typeLabel[mediaType].toLowerCase()}. Periksa koneksi internet dan coba lagi.`);
     } finally {
       setIsUploadingMedia(false);
     }
@@ -2248,7 +2248,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             {isLoadingData ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2">
                 <Loader2 className="w-6 h-6 animate-spin text-[#6819C8] mx-auto" />
-                <p className="text-xs text-slate-500">Memuat daftar pesanan dari database Supabase...</p>
+                <p className="text-xs text-slate-500">Memuat daftar pesanan...</p>
               </div>
             ) : filteredBookings.length === 0 ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
@@ -2928,9 +2928,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <div className="font-bold">Tabel Galeri &amp; Voice Belum Tersedia di Supabase</div>
+                    <div className="font-bold">Galeri Foto &amp; Voice Intro Belum Tersedia</div>
                     <p className="text-amber-800 leading-relaxed">
-                      Jalankan migrasi <code className="font-mono bg-amber-100 px-1.5 py-0.5 rounded">supabase/migrations/16_talent_media_gallery.sql</code> di Supabase SQL Editor untuk mengaktifkan penyimpanan foto, video, dan voice intro Talent.
+                      Fitur galeri foto, video, dan voice intro Talent sedang disiapkan. Silakan coba lagi nanti.
                     </p>
                   </div>
                 </div>

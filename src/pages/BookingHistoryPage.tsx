@@ -164,7 +164,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         .order('created_at', { ascending: false });
 
       if (bookingsError) {
-        throw new Error(`Gagal memuat daftar booking: ${bookingsError.message}`);
+        throw new Error('Riwayat booking belum dapat dimuat. Silakan coba lagi.');
       }
 
       if (!rawBookings || rawBookings.length === 0) {
@@ -222,7 +222,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
       if (relatedQueryErrors.length > 0) {
         const firstError = relatedQueryErrors[0];
-        throw new Error(`Gagal memuat data ${firstError.label}: ${firstError.error?.message}`);
+        throw new Error('Sebagian informasi booking belum dapat dimuat. Silakan coba lagi.');
       }
 
       const talentMap = new Map<string, any>();
@@ -681,7 +681,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               Riwayat Booking Saya
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              Pantau jadwal pertemuan, status pembayaran, dan perlindungan escrow secara real-time dari Supabase.
+              Pantau jadwal pertemuan, status pembayaran, dan perlindungan escrow langsung dari akun YUKU Anda.
             </p>
           </div>
 

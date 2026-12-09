@@ -45,10 +45,10 @@
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     white-space: nowrap !important;
     color: #6819C8 !important;
-    gap: 6px !important;
+    gap: 5px !important;
     padding-left: 8px !important;
     padding-right: 8px !important;
-    font-size: 11px !important;
+    font-size: 10px !important;
   }
 
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"] svg,
@@ -200,7 +200,7 @@
 
   .native-app .yuku-app-explore h1 {
     font-size: 14px !important;
-    line-height: 1.22 !important;
+    line-height: 1.2 !important;
     letter-spacing: -.025em !important;
   }
 
@@ -546,7 +546,7 @@
     min-width: 166px !important;
     max-width: 220px !important;
     flex: 0 0 60vw !important;
-    border-radius: 18px !important;
+    border-radius: 17px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
@@ -588,7 +588,7 @@
   .native-app .yuku-app-home .yuku-home-professional-services article > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 100px !important;
+    min-height: 92px !important;
     gap: 10px !important;
     padding: 10px !important;
     align-items: center !important;
@@ -793,14 +793,14 @@
     overflow: hidden !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 92px !important;
+    min-height: 100px !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 5px !important;
+    gap: 6px !important;
     padding: 9px 5px !important;
     border: 1px solid #E8E8EC !important;
-    border-radius: 17px !important;
+    border-radius: 18px !important;
     background: #FFFFFF !important;
     color: #35204F !important;
     box-shadow: 0 2px 8px rgba(41,35,51,.045) !important;
@@ -858,9 +858,9 @@
     overflow-wrap: anywhere !important;
     text-wrap: balance !important;
     color: #35204F !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
     letter-spacing: -.01em !important;
     text-shadow: none !important;
   }

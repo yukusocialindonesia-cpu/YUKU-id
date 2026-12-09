@@ -42,21 +42,27 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
   const idsKey = talents.map((t) => t.id).join(',');
 
   useEffect(() => {
-    if (talents.length === 0) {
-      setAvailableTodayIds(new Set());
-      setTodayReady(false);
-      return;
-    }
     let alive = true;
+    let refreshTimer: ReturnType<typeof setInterval> | undefined;
+
+    // Jangan pertahankan badge dari daftar sebelumnya saat ID Talent berubah atau query gagal.
+    setAvailableTodayIds(new Set());
+    setTodayReady(false);
+
+    if (talents.length === 0) {
+      return () => {
+        alive = false;
+      };
+    }
+
     (async () => {
       const talentIds = talents.map((t) => t.id);
       const isMobileWeb = typeof window !== 'undefined'
         && window.matchMedia('(max-width: 767px)').matches
         && !document.querySelector('.native-app');
-      let availabilityRows: TalentAvailabilityRow[];
+      let availabilityRows: TalentAvailabilityRow[] = [];
 
       if (isMobileWeb) {
-        availabilityRows = [];
         // Pecah ID menjadi batch agar daftar panjang di web HP tidak membuat query terlalu besar.
         for (let i = 0; i < talentIds.length; i += 100) {
           const batchIds = talentIds.slice(i, i + 100);
@@ -67,7 +73,7 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
 
           if (!alive) return;
           if (error || !data) {
-            // Jadwal gagal dimuat: chip "Hari ini" disembunyikan, filter lain tetap jalan.
+            setAvailableTodayIds(new Set());
             setTodayReady(false);
             return;
           }
@@ -82,6 +88,7 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
 
         if (!alive) return;
         if (error || !data) {
+          setAvailableTodayIds(new Set());
           setTodayReady(false);
           return;
         }
@@ -96,16 +103,25 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
         byTalent.set(row.talent_id, list);
       });
 
-      const now = new Date();
-      const result = new Set<string>();
-      byTalent.forEach((slots, talentId) => {
-        if (isAvailableToday(slots, now)) result.add(talentId);
-      });
-      setAvailableTodayIds(result);
-      setTodayReady(true);
+      const refreshAvailability = () => {
+        if (!alive) return;
+        const now = new Date();
+        const result = new Set<string>();
+        byTalent.forEach((slots, talentId) => {
+          if (isAvailableToday(slots, now)) result.add(talentId);
+        });
+        setAvailableTodayIds(result);
+        setTodayReady(true);
+      };
+
+      refreshAvailability();
+      // Perbarui status saat jam berakhir dan ketika hari berganti tanpa perlu memuat ulang halaman.
+      refreshTimer = setInterval(refreshAvailability, 60_000);
     })();
+
     return () => {
       alive = false;
+      if (refreshTimer) clearInterval(refreshTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idsKey]);

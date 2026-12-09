@@ -70,6 +70,7 @@ Deno.serve(async (req: Request) => {
         .from('users')
         .select('id,email,full_name,phone_number,role,account_status,created_at', { count: 'exact' })
         .in('role', ['customer', 'talent'])
+        .not('email', 'like', 'deleted+%@accounts.yuku.invalid')
         .order('created_at', { ascending: false })
         .order('id', { ascending: true })
         .range(from, from + pageSize - 1);
@@ -106,21 +107,29 @@ Deno.serve(async (req: Request) => {
       const deletedEmail = `deleted+${targetUserId}@accounts.yuku.invalid`;
       const now = new Date().toISOString();
 
-      const [{ data: identity }, { data: media }] = await Promise.all([
+      const [{ data: identity }, { data: media }, { data: profile }] = await Promise.all([
         serviceClient.from('user_identities')
           .select('ktp_storage_path,selfie_storage_path')
           .eq('id', targetUserId).maybeSingle(),
         serviceClient.from('talent_media')
           .select('storage_path')
           .eq('talent_id', targetUserId),
+        target.role === 'talent'
+          ? serviceClient.from('talent_profiles').select('avatar_url').eq('id', targetUserId).maybeSingle()
+          : serviceClient.from('customer_profiles').select('avatar_url').eq('id', targetUserId).maybeSingle(),
       ]);
 
       const storageRemovals: Record<string, string[]> = {
         'ktp-documents': [],
         'talent-media': [],
+        'avatars': [],
       };
       if (identity?.ktp_storage_path) storageRemovals['ktp-documents'].push(identity.ktp_storage_path);
       if (identity?.selfie_storage_path) storageRemovals['ktp-documents'].push(identity.selfie_storage_path);
+      const avatarMatch = typeof profile?.avatar_url === 'string'
+        ? profile.avatar_url.match(/\\/(?:public|sign)\\/avatars\\/([^?]+)/)
+        : null;
+      if (avatarMatch?.[1]) storageRemovals['avatars'].push(decodeURIComponent(avatarMatch[1]));
       for (const item of media || []) {
         if (item.storage_path) storageRemovals['talent-media'].push(item.storage_path);
       }

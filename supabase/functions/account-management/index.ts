@@ -98,7 +98,7 @@ Deno.serve(async (req: Request) => {
       if (body.confirmation !== `HAPUS ${target.email}`) {
         return json({ error: 'Konfirmasi tidak cocok. Tidak ada perubahan.' }, 400);
       }
-      if (target.account_status === 'banned') return json({ error: 'Akun ini sudah diblokir permanen.' }, 409);
+      // Allow retry for accounts already banned by the earlier access-revocation flow.
 
       // Account deletion is implemented as irreversible PII erasure/anonymization.
       // Keep the stable user UUID and financial/audit references because the production

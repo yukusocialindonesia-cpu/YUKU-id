@@ -555,3 +555,32 @@
     background: #FFFFFF !important;
   }
 }
+
+/* Ensure the hero's short edge fade is painted ABOVE the white feed section.
+   The previous stacking order put the feed (z-index: 3) over the hero stage
+   (z-index: 2), hiding the fade and leaving a hard horizontal seam. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    z-index: 4 !important;
+  }
+
+  .native-android .yuku-app-home > .yuku-home-mode {
+    position: relative !important;
+    z-index: 3 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    z-index: 4 !important;
+    height: 58px !important;
+    bottom: 0 !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, .06) 24%,
+      rgba(255, 255, 255, .22) 52%,
+      rgba(255, 255, 255, .62) 78%,
+      #FFFFFF 100%
+    ) !important;
+  }
+}

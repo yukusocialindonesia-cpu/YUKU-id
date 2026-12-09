@@ -497,7 +497,8 @@
     color: #6819C8 !important;
   }
 
-  /* Activity picker: stable 3x3 grid, compact icons and equal tap areas. */
+  /* Shared native category-section spacing.
+     Android panel and tile appearance is defined once in the Android-only section below. */
   .native-app .yuku-app-home .yuku-home-categories {
     padding: 8px 0 12px !important;
     background: #FFFFFF !important;
@@ -506,112 +507,6 @@
   .native-app .yuku-app-home .yuku-home-activity-categories {
     padding: 0 !important;
     background: transparent !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories > div {
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 12px !important;
-    padding: 12px 8px 9px !important;
-    border: 1px solid #7046C8 !important;
-    border-radius: 19px !important;
-    background: #7046C8 !important;
-    box-shadow: 0 7px 17px rgba(112, 70, 200, .16) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories > div > div:first-child {
-    margin: 0 0 7px !important;
-    padding: 0 7px !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories h2 {
-    margin: 0 !important;
-    color: #FFFFFF !important;
-    font-size: 16px !important;
-    font-weight: 850 !important;
-    letter-spacing: -.035em !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 4px 3px !important;
-    padding: 0 2px !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
-    display: flex !important;
-    min-width: 0 !important;
-    min-height: 68px !important;
-    gap: 2px !important;
-    padding: 2px 1px !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: 1px solid transparent !important;
-    border-radius: 12px !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
-    background: rgba(255,255,255,.11) !important;
-    transform: scale(.97) !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
-    display: flex !important;
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
-    flex: 0 0 28px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
-    width: 18px !important;
-    height: 18px !important;
-    max-width: 18px !important;
-    max-height: 18px !important;
-    object-fit: contain !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 23px !important;
-    height: 23px !important;
-    max-width: 23px !important;
-    max-height: 23px !important;
-    object-fit: contain !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
-    display: -webkit-box !important;
-    width: 100% !important;
-    min-height: 25px !important;
-    max-height: 27px !important;
-    overflow: hidden !important;
-    color: #FFFFFF !important;
-    font-size: 10px !important;
-    font-weight: 750 !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
-    outline: 2px solid #842FE0 !important;
-    outline-offset: 2px !important;
   }
 
   /* Featured talent is a horizontal discovery rail, not a squeezed grid. */

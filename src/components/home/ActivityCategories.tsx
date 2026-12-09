@@ -82,7 +82,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent py-3 sm:py-5">
-      <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5" : "px-3 sm:px-6 lg:px-8"}`}>
+      <div className={`mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8`}>
         <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-3 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
             <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#4F159B]" : "text-[#4F159B]"}`}>

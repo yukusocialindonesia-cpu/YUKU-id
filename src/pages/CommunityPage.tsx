@@ -12,6 +12,7 @@ import {
   Users,
   Flag,
   RefreshCw,
+  Trash2,
 } from 'lucide-react';
 import { AppRoute } from '../types/navigation';
 import { useAuth } from '../contexts/AuthContext';
@@ -23,6 +24,8 @@ import {
   reportCommunityPost,
   reportCommunityComment,
   toggleCommunityLike,
+  deleteCommunityPost,
+  deleteCommunityComment,
 } from '../services/communityService';
 
 type CommunityPageProps = {
@@ -58,6 +61,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const [busyCommentPostIds, setBusyCommentPostIds] = useState<string[]>([]);
   const [busyReportPostIds, setBusyReportPostIds] = useState<string[]>([]);
   const [busyReportCommentIds, setBusyReportCommentIds] = useState<string[]>([]);
+  const [busyDeleteIds, setBusyDeleteIds] = useState<string[]>([]);
   const [errorMessage, setErrorMessage] = useState('');
   const [openComments, setOpenComments] = useState<string | null>(null);
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
@@ -198,6 +202,27 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
     }
   };
 
+
+  const removeCommunityContent = async (contentId: string, type: 'post' | 'comment') => {
+    if (!requireLogin() || busyDeleteIds.includes(contentId)) return;
+    const label = type === 'post' ? 'postingan' : 'komentar';
+    if (!window.confirm(`Hapus ${label} ini dari Komunitas?`)) return;
+    setBusyDeleteIds((current) => [...current, contentId]);
+    setNotice('');
+    try {
+      if (type === 'post') await deleteCommunityPost(contentId);
+      else await deleteCommunityComment(contentId);
+      setOpenComments((current) => current);
+      setNotice(`${type === 'post' ? 'Postingan' : 'Komentar'} berhasil dihapus.`);
+      await refreshPosts({ silent: true });
+    } catch (error) {
+      console.error('YUKU Community: gagal menghapus konten', error);
+      setNotice('Konten belum berhasil dihapus. Coba perbarui Komunitas.');
+    } finally {
+      setBusyDeleteIds((current) => current.filter((id) => id !== contentId));
+    }
+  };
+
   const visiblePosts = posts.filter((post) => activeTopic === 'Semua' || post.topic === activeTopic);
 
   return (
@@ -333,6 +358,14 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                       <p className="mt-0.5 truncate text-[10px] text-slate-500">{formatTime(post.created_at)}</p>
                     </div>
                     <span className="shrink-0 rounded-full bg-[#F4F4F6] px-3 py-1.5 text-[10px] font-semibold text-[#6819C8]">{post.topic}</span>
+                    {post.canDelete && (
+                      <button type="button" onClick={() => void removeCommunityContent(post.id, 'post')}
+                        disabled={busyDeleteIds.includes(post.id)}
+                        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                        aria-label="Hapus postingan" title="Hapus postingan">
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                   <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{post.body}</p>
                   <div className="mt-3 flex items-center gap-3 border-t border-[#E7E1EA] pt-2.5 sm:mt-4 sm:gap-5 sm:pt-3">
@@ -372,15 +405,25 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                               <p className="min-w-0 text-xs leading-5 text-slate-600">
                                 <span className="font-extrabold text-slate-800">{comment.author_display_name}: </span>{comment.body}
                               </p>
-                              <button type="button"
-                                onClick={() => {
-                                  if (!requireLogin()) return;
-                                  setReportingCommentId((current) => current === comment.id ? null : comment.id);
-                                }}
-                                className="shrink-0 text-[10px] font-semibold text-slate-400 transition hover:text-rose-600"
-                                aria-label="Laporkan komentar">
-                                Laporkan
-                              </button>
+                              <div className="flex shrink-0 items-center gap-3">
+                                {comment.canDelete && (
+                                  <button type="button" onClick={() => void removeCommunityContent(comment.id, 'comment')}
+                                    disabled={busyDeleteIds.includes(comment.id)}
+                                    className="min-h-9 min-w-9 rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                                    aria-label="Hapus komentar" title="Hapus komentar">
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </button>
+                                )}
+                                <button type="button"
+                                  onClick={() => {
+                                    if (!requireLogin()) return;
+                                    setReportingCommentId((current) => current === comment.id ? null : comment.id);
+                                  }}
+                                  className="text-[10px] font-semibold text-slate-400 transition hover:text-rose-600"
+                                  aria-label="Laporkan komentar">
+                                  Laporkan
+                                </button>
+                              </div>
                             </div>
                             {reportingCommentId === comment.id && (
                               <div className="mt-2 flex flex-wrap gap-2 rounded-lg bg-rose-50 p-2">

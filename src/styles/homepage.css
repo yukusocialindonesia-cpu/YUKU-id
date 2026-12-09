@@ -512,22 +512,22 @@
     width: auto !important;
     max-width: none !important;
     margin: 0 12px !important;
-    padding: 14px 9px 11px !important;
+    padding: 12px 8px 9px !important;
     border: 1px solid #7046C8 !important;
-    border-radius: 21px !important;
+    border-radius: 19px !important;
     background: #7046C8 !important;
     box-shadow: 0 7px 17px rgba(112, 70, 200, .16) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories > div > div:first-child {
-    margin: 0 0 9px !important;
+    margin: 0 0 7px !important;
     padding: 0 7px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories h2 {
     margin: 0 !important;
     color: #FFFFFF !important;
-    font-size: 17px !important;
+    font-size: 16px !important;
     font-weight: 850 !important;
     letter-spacing: -.035em !important;
   }
@@ -542,7 +542,7 @@
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
     display: flex !important;
     min-width: 0 !important;
-    min-height: 76px !important;
+    min-height: 68px !important;
     gap: 2px !important;
     padding: 2px 1px !important;
     flex-direction: column !important;
@@ -562,11 +562,11 @@
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     display: flex !important;
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    min-height: 32px !important;
-    flex: 0 0 32px !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    flex: 0 0 28px !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
@@ -579,18 +579,18 @@
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg {
-    width: 20px !important;
-    height: 20px !important;
-    max-width: 20px !important;
-    max-height: 20px !important;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
     object-fit: contain !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 26px !important;
-    height: 26px !important;
-    max-width: 26px !important;
-    max-height: 26px !important;
+    width: 23px !important;
+    height: 23px !important;
+    max-width: 23px !important;
+    max-height: 23px !important;
     object-fit: contain !important;
   }
 

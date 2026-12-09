@@ -188,7 +188,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       .in('membership_status', ['active','pending_invitation']);
     if (!isCurrentRequest()) return;
     if (membershipError) {
-      setError('Fitur Merchant Partner belum tersedia di server. Migrasi Merchant Partner perlu diterapkan dan diuji di staging terlebih dahulu.');
+      setError('Layanan Merchant Partner sedang mengalami kendala. Silakan coba lagi nanti atau hubungi Bantuan YUKU.');
       setBusinesses([]);
       setLocations([]);
       setOffers([]);
@@ -246,7 +246,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       if (!isCurrentRequest()) return;
       if (offerError) {
         setOffers([]);
-        setError('Fitur promo Merchant Partner belum tersedia di server. Pastikan migrasi Merchant Offers sudah diterapkan di staging.');
+        setError('Fitur promo belum dapat digunakan saat ini. Silakan coba lagi nanti.');
       } else setOffers((offerRows || []) as MerchantOffer[]);
     } else {
       setLocations([]);
@@ -272,7 +272,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     });
     if (requestId !== teamRequestRef.current) return;
     if (teamError) {
-      setError('Daftar anggota belum tersedia. Pastikan migrasi pengelolaan anggota sudah diterapkan di staging.');
+      setError('Daftar anggota belum dapat dimuat. Silakan coba lagi.');
       setTeamMembers([]);
     } else {
       setTeamMembers((data || []) as MerchantMember[]);

@@ -1,11 +1,12 @@
 /**
- * Central Database Schema Types for YUKU (Supabase PostgreSQL)
- * Aligned with the current YUKU migration set; keep synchronized when schema migrations change.
- * Total: 22 Tables
+ * Application-facing database row types for selected YUKU features.
+ * This is a manually maintained subset, NOT the complete Production schema.
+ * The Production Supabase schema and migrations remain the source of truth.
  */
 
 // ============================================================================
 // 1. TIPE ENUM DATABASE (PostgreSQL Enums)
+// ============================================================================
 // ============================================================================
 
 export type UserRole = 'customer' | 'talent' | 'admin';

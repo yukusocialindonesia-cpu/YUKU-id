@@ -720,6 +720,12 @@
     height: 22px !important;
   }
 
+  /* Android: remove the extra white sheet around the single activity panel. */
+  .native-app.native-android .yuku-app-home .yuku-home-categories {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
   /* Activity picker: one white panel and nine consistent white cards. */
   .native-android .yuku-app-home .yuku-home-activity-categories > div {
     box-sizing: border-box !important;

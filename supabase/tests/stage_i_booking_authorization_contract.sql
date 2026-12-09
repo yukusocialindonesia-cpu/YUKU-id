@@ -1,11 +1,9 @@
 -- Stage I: booking authorization contract checks for a clean, unseeded database.
--- These catalog assertions validate the customer/talent ownership boundaries
--- without requiring seeded auth.users or touching production data.
+-- Booking mutations must use actor-validated RPCs; no client UPDATE policy may
+-- allow customers or talents to change financial/booking state directly.
 DO $$
 DECLARE
   v_select_qual text;
-  v_update_qual text;
-  v_update_check text;
   v_messages_qual text;
   v_history_qual text;
 BEGIN
@@ -29,17 +27,24 @@ BEGIN
     RAISE EXCEPTION 'FAIL: booking SELECT policy does not bind access to customer/talent identity: %', v_select_qual;
   END IF;
 
-  SELECT qual, with_check INTO v_update_qual, v_update_check
-  FROM pg_policies
-  WHERE schemaname='public' AND tablename='bookings'
-    AND policyname='bookings_update_parties_or_admin';
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname='public' AND tablename='bookings'
+      AND permissive = 'PERMISSIVE' AND cmd IN ('UPDATE', 'ALL')
+  ) THEN
+    RAISE EXCEPTION 'FAIL: direct booking UPDATE policy exists; mutations must use guarded RPCs. Policies: %', (SELECT string_agg(policyname || ':' || cmd, ', ') FROM pg_policies WHERE schemaname='public' AND tablename='bookings' AND cmd IN ('UPDATE', 'ALL'));
+  END IF;
 
-  IF v_update_qual IS NULL OR v_update_check IS NULL
-     OR position('customer_id' in v_update_qual)=0
-     OR position('talent_id' in v_update_qual)=0
-     OR position('customer_id' in v_update_check)=0
-     OR position('talent_id' in v_update_check)=0 THEN
-    RAISE EXCEPTION 'FAIL: booking UPDATE policy does not enforce ownership in USING and WITH CHECK';
+  IF to_regprocedure('public.talent_confirm_booking(uuid)') IS NULL
+     OR to_regprocedure('public.talent_start_booking(uuid)') IS NULL THEN
+    RAISE EXCEPTION 'FAIL: guarded Talent booking RPCs are missing';
+  END IF;
+
+  IF has_function_privilege('anon', 'public.talent_confirm_booking(uuid)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.talent_start_booking(uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.talent_confirm_booking(uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.talent_start_booking(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL: guarded booking RPC execute grants are not scoped to authenticated users';
   END IF;
 
   SELECT qual INTO v_messages_qual
@@ -64,6 +69,6 @@ BEGIN
     RAISE EXCEPTION 'FAIL: booking status history reads are not limited to booking participants';
   END IF;
 
-  RAISE NOTICE 'PASS: booking customer/talent authorization policy contract';
+  RAISE NOTICE 'PASS: booking customer/talent authorization contract';
 END;
 $$;

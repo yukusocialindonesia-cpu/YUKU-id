@@ -133,7 +133,7 @@
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 1 !important;
-    padding: 14px 18px 62px !important;
+    padding: 12px 18px 50px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
   }
 
@@ -141,7 +141,7 @@
     margin: 0 0 7px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     opacity: .82 !important;
-    font-size: 10px !important;
+    font-size: 9px !important;
     font-weight: 850 !important;
     line-height: 1.25 !important;
     letter-spacing: .15em !important;
@@ -168,7 +168,7 @@
 
   .native-android .yuku-app-home .yuku-android-home-search {
     display: flex !important;
-    min-height: 46px !important;
+    min-height: 42px !important;
     align-items: center !important;
     gap: 10px !important;
     padding: 0 13px !important;
@@ -182,13 +182,13 @@
   .native-android .yuku-app-home .yuku-android-home-search input {
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 44px !important;
+    min-height: 40px !important;
     padding: 0 !important;
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     color: #FFFFFF !important;
-    font-size: 13px !important;
+    font-size: 12px !important;
     box-shadow: none !important;
   }
 
@@ -199,7 +199,7 @@
 
   .native-android .yuku-app-home .yuku-android-home-cta {
     display: inline-flex !important;
-    min-height: 38px !important;
+    min-height: 32px !important;
     align-items: center !important;
     gap: 7px !important;
     margin-top: 9px !important;
@@ -207,7 +207,7 @@
     border: 0 !important;
     background: transparent !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
     line-height: 1.25 !important;
   }
@@ -235,7 +235,7 @@
     margin: 0 !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
   }
-  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: var(--yuku-home-title-size, 32px) !important; }
-  .native-android .yuku-app-home .yuku-android-home-description { font-size: var(--yuku-home-description-size, 12px) !important; }
+  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: clamp(25px, 6.6vw, min(var(--yuku-home-title-size, 32px), 29px)) !important; }
+  .native-android .yuku-app-home .yuku-android-home-description { font-size: min(var(--yuku-home-description-size, 12px), 11px) !important; }
 
 }

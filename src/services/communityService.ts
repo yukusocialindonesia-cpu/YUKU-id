@@ -22,13 +22,13 @@ export interface CommunityPost {
 }
 
 type PostRow = Omit<CommunityPost, 'likedByMe' | 'comments'> & {
-  community_comments: CommunityComment[] | null;
+  community_comments: Array<CommunityComment & { status: string }> | null;
 };
 
 export async function loadCommunityPosts(currentUserId: string | null): Promise<CommunityPost[]> {
   const { data, error } = await supabase
     .from('community_posts')
-    .select('id, author_display_name, body, topic, created_at, likes_count, comments_count, community_comments(id, author_display_name, body, created_at)')
+    .select('id, author_display_name, body, topic, created_at, likes_count, comments_count, community_comments(id, author_display_name, body, created_at, status)')
     .eq('status', 'published')
     .order('created_at', { ascending: false })
     .limit(30);
@@ -55,7 +55,7 @@ export async function loadCommunityPosts(currentUserId: string | null): Promise<
     likes_count: post.likes_count || 0,
     comments_count: post.comments_count || 0,
     likedByMe: likedPostIds.has(post.id),
-    comments: post.community_comments || [],
+    comments: (post.community_comments || []).filter((comment) => comment.status === 'published'),
   }));
 }
 

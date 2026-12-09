@@ -1,0 +1,2 @@
+-- Historical Production migration marker.
+-- Its SQL is replayed after the legacy numbered migration chain in 85_secure_booking_status_transitions.sql.

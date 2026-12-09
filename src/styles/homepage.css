@@ -610,7 +610,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
-    outline: 2px solid #FFFFFF !important;
+    outline: 2px solid #842FE0 !important;
     outline-offset: 2px !important;
   }
 
@@ -1147,8 +1147,9 @@
     padding: 14px 12px 13px !important;
     border: 0 !important;
     border-radius: 24px !important;
-    background: #6418B8 !important;
-    box-shadow: 0 8px 18px rgba(69,20,125,.14) !important;
+    background: #FFFFFF !important;
+    border: 1px solid #EEE5FA !important;
+    box-shadow: 0 5px 16px rgba(69,20,125,.07) !important;
     isolation: auto !important;
   }
 
@@ -1163,7 +1164,7 @@
     align-items: center !important;
   }
   .native-app.native-android .yuku-app-home .yuku-home-activity-categories > div > div:first-child h2 {
-    color: #FFFFFF !important;
+    color: #4F159B !important;
     font-size: 17px !important;
     font-weight: 800 !important;
     letter-spacing: -.025em !important;

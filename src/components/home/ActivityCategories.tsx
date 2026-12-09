@@ -83,16 +83,16 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent py-3 sm:py-5">
       <div className={`mx-auto w-full max-w-7xl ${isAndroidNative ? "mx-3 w-auto px-1.5" : "px-3 sm:px-6 lg:px-8"}`}>
-        <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#8D55CF] bg-gradient-to-br from-[#50118F] via-[#6419AD] to-[#7628C5] p-3 shadow-[0_12px_30px_rgba(62,19,111,0.24)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
+        <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-3 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
-            <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-white" : "text-[#4F159B]"}`}>
+            <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#4F159B]" : "text-[#4F159B]"}`}>
               {!isAndroidNative && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
               Pilih Aktivitas
             </h2>
             <button
               type="button"
               onClick={onViewAll}
-              className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] sm:px-3 sm:text-sm ${isAndroidNative ? "text-white hover:bg-white/15" : "text-[#6819C8] hover:bg-[#EEE3FC]"}`}
+              className={`inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] sm:px-3 sm:text-sm text-[#6819C8] hover:bg-[#EEE3FC]`}
             >
               Lihat Semua <ArrowRight className="h-4 w-4" />
             </button>

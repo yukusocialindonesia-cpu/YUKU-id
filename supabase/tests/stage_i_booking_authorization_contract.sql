@@ -32,7 +32,7 @@ BEGIN
     WHERE schemaname='public' AND tablename='bookings'
       AND cmd IN ('UPDATE', 'ALL')
   ) THEN
-    RAISE EXCEPTION 'FAIL: direct booking UPDATE policy exists; mutations must use guarded RPCs';
+    RAISE EXCEPTION 'FAIL: direct booking UPDATE policy exists; mutations must use guarded RPCs. Policies: %', (SELECT string_agg(policyname || ':' || cmd, ', ') FROM pg_policies WHERE schemaname='public' AND tablename='bookings' AND cmd IN ('UPDATE', 'ALL'));
   END IF;
 
   IF to_regprocedure('public.talent_confirm_booking(uuid)') IS NULL

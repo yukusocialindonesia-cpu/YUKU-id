@@ -157,3 +157,4 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
       </div>
     </section>
   );
+};

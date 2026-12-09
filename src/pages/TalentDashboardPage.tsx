@@ -46,7 +46,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
 import { sortActivityCategories } from '../utils/supabaseMarketplace';
-import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
 import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { Modal } from '../components/common/Modal';
@@ -3345,10 +3344,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <span>Program Referral Komunitas Talent (1-Tier Permanen)</span>
                   </div>
                   <h3 className="text-xl font-black text-white">
-                    Undang Rekan Talent & Dapatkan Bonus {Math.round(YUKU_BUSINESS_RULES.referralCommissionRate * 100)}% dari Komisi Platform
+                    Undang Rekan Talent & Dapatkan Reward Affiliate
                   </h3>
                   <p className="text-xs text-purple-200/90 leading-relaxed">
-                    Bagikan kode atau tautan undangan Anda kepada calon Talent terpercaya. Setiap kali rekan yang Anda undang menyelesaikan sesi berbayar hingga masa tunggu escrow 24 jam selesai, Anda berhak atas apresiasi 10% dari komisi 20% YUKU.
+                    Bagikan kode atau tautan undangan kepada calon Talent terpercaya. Reward mengikuti persentase yang ditetapkan Admin dari komisi platform YUKU. Reward dikreditkan setelah sesi selesai dan transaksi valid, selama tidak ada sengketa atau penahanan. Program berlaku satu tingkat.
                   </p>
                 </div>
 

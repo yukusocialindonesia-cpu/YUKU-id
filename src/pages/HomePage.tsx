@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { motion, useReducedMotion } from 'motion/react';
 import { Search, RefreshCw } from 'lucide-react';
+import { NativeHomeHero } from '../components/home/NativeHomeHero';
 import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -362,37 +363,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (
-        <section className="yuku-android-home-hero" aria-label="Cari teman aktivitas" style={{ color: homeAppearance.home_text_color, textAlign: homeAppearance.home_text_align }}>
-          <div className="yuku-android-home-copy" style={{ maxWidth: homeAppearance.home_text_width + 'px', margin: homeAppearance.home_text_align === 'center' ? '0 auto' : '0', transform: 'translateY(' + homeAppearance.home_content_offset_y + 'px)' }}>
-            <p className="yuku-android-home-eyebrow">{homeAppearance.home_eyebrow}</p>
-            <h1>{homeAppearance.home_title}</h1>
-            <p className="yuku-android-home-description">{homeAppearance.home_description}</p>
-          </div>
-          <form
-            className="yuku-android-home-search"
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {});
-            }}
-          >
-            <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <input
-              type="search"
-              value={androidSearchQuery}
-              onChange={(event) => setAndroidSearchQuery(event.target.value)}
-              placeholder={homeAppearance.home_search_placeholder}
-              aria-label="Cari aktivitas atau kota"
-            />
-          </form>
-          <button
-            type="button"
-            className="yuku-android-home-cta"
-            onClick={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
-          >
-            {homeAppearance.home_cta_text} <span aria-hidden="true">→</span>
-          </button>
-        </section>
+        <NativeHomeHero
+          settings={homeAppearance}
+          searchValue={androidSearchQuery}
+          onSearchValueChange={setAndroidSearchQuery}
+          onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
+        />
       )}
       {(pullOffset > 0 || refreshing) && (
         <div className={`pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100 ${Capacitor.getPlatform() === 'android' ? 'absolute left-1/2 top-1/2 z-30 w-max max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/70 bg-white/90 px-4 shadow-lg backdrop-blur-sm' : ''}`} style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">

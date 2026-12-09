@@ -270,7 +270,7 @@ export const AccountManagementPanel: React.FC = () => {
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
                     {preflight.blockers > 0 ? (
-                      <p className="mt-2 text-[11px] font-bold text-rose-700">Akun belum dapat dihapus karena masih memiliki kewajiban atau proses terbuka.</p>
+                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan diblokir sampai seluruh kewajiban selesai dan catatan yang wajib dipertahankan—termasuk kasus pembatalan—ditinjau manual. Riwayat transaksi tidak akan dihapus untuk melewati pengaman ini.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
                         <p className="text-[11px] leading-relaxed text-slate-700">Hapus hanya akun ini beserta login, profil, file milik akun, dan data terkait. Akun lain tidak terpengaruh. Riwayat audit Admin tetap disimpan.</p>

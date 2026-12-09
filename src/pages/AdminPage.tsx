@@ -1991,7 +1991,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         <button
                           onClick={() => handleRejectTalent(t)}
                           disabled={isSubmittingAction}
-                          className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer"
+                          className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg transition-colors cursor-pointer"
                         >
                           Tolak Berkas
                         </button>
@@ -1999,7 +1999,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         <button
                           onClick={() => handleApproveTalent(t)}
                           disabled={isSubmittingAction || t.is_approved}
-                          className="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg shadow-xs transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
+                          className="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{t.is_approved ? 'Sudah Aktif di Katalog' : 'Setujui & Terbitkan Profil'}</span>

@@ -30,6 +30,19 @@
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }
 
+  .native-android .yuku-app-home .yuku-home-purple-stage::before {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline: -8% !important;
+    bottom: -34px !important;
+    z-index: 0 !important;
+    display: block !important;
+    height: clamp(120px, 30vw, 172px) !important;
+    pointer-events: none !important;
+    background: radial-gradient(ellipse at 50% 0%, rgba(166, 75, 255, .62) 0%, rgba(132, 48, 226, .34) 38%, rgba(132, 48, 226, 0) 74%) !important;
+    filter: blur(22px) !important;
+  }
+
   .native-android .yuku-app-home .yuku-home-purple-stage::after {
     content: "" !important;
     position: absolute !important;
@@ -37,12 +50,19 @@
     bottom: -1px !important;
     z-index: 0 !important;
     display: block !important;
-    height: clamp(86px, 19vw, 112px) !important;
+    height: clamp(112px, 28vw, 164px) !important;
     pointer-events: none !important;
     border: 0 !important;
     outline: 0 !important;
     box-shadow: none !important;
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='feather' x='-5%25' y='-15%25' width='110%25' height='130%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 0C250 26 750 26 1000 0' fill='none' stroke='%23FFFFFF' stroke-width='5' opacity='.48' filter='url(%23feather)'/%3E%3Cpath fill='%23FFFFFF' stroke='none' d='M0 0C250 26 750 26 1000 0V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, .08) 24%,
+      rgba(255, 255, 255, .42) 56%,
+      rgba(255, 255, 255, .86) 82%,
+      #FFFFFF 100%
+    ) !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand {

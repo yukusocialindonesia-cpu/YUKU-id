@@ -191,7 +191,7 @@ export const AccountManagementPanel: React.FC = () => {
           <div>
             <h3 className="text-sm font-black text-slate-900">Manajemen Akun Member & Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Menu ini hanya tersedia untuk Super Admin. Menonaktifkan akun memblokir login baru dan perpanjangan sesi; sesi yang sedang aktif berakhir saat access token kedaluwarsa. Talent tidak lagi tampil di katalog. Riwayat transaksi tidak dihapus.
+              Menu ini hanya tersedia untuk Super Admin. Hapus akun akan menonaktifkan login, menghapus data identitas pribadi dan dokumen, serta menyembunyikan profil. Riwayat transaksi dan audit tetap dipertahankan.
             </p>
           </div>
         </div>
@@ -273,18 +273,18 @@ export const AccountManagementPanel: React.FC = () => {
                       <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan diblokir sampai seluruh kewajiban selesai dan catatan yang wajib dipertahankan—termasuk kasus pembatalan—ditinjau manual. Riwayat transaksi tidak akan dihapus untuk melewati pengaman ini.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
-                        <p className="text-[11px] leading-relaxed text-slate-700">Tindakan ini mencabut akses login dan menyembunyikan Talent dari katalog. Riwayat booking, transaksi, saldo, refund, dan audit tetap dipertahankan. Data identitas pribadi tidak dihapus pada tahap ini.</p>
+                        <p className="text-[11px] leading-relaxed text-slate-700">Akun akan dihapus dari YUKU. Data pribadi, dokumen KTP/selfie, dan media profil akan dihapus atau dianonimkan. Riwayat booking, transaksi, saldo, refund, dan audit tetap dipertahankan.</p>
                         {singleDeleteConfirmId !== account.id ? (
                           <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
-                            <Trash2 className="h-4 w-4" /> Cabut akses / hapus dari aplikasi
+                            <Trash2 className="h-4 w-4" /> Hapus akun & data pribadi
                           </button>
                         ) : (
                           <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
-                            <p className="text-[11px] font-bold text-rose-900">Cabut akses akun {account.email}? Riwayat transaksi tetap disimpan dan tidak dihapus.</p>
+                            <p className="text-[11px] font-bold text-rose-900">Hapus akun {account.email} secara permanen dari aplikasi? Data pribadi akan dihapus/dianonimkan; riwayat transaksi tetap disimpan.</p>
                             {preflight.manualReviews > 0 && <p className="text-[11px] text-amber-800">Ada {preflight.manualReviews} catatan yang perlu ditinjau. Pastikan akun ini memang data percobaan sebelum melanjutkan.</p>}
                             <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null } className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
                               {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-                              {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi cabut akses akun'}
+                              {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun'}
                             </button>
                             <button onClick={() => setSingleDeleteConfirmId(null)} disabled={singleDeleteId !== null} className="min-h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">Batal</button>
                           </div>
@@ -308,7 +308,7 @@ export const AccountManagementPanel: React.FC = () => {
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
-        <strong>Pencabutan akses akun satu per satu.</strong> Periksa kelayakan setiap akun terlebih dahulu. Riwayat booking, pembayaran, refund, payout, dan audit tetap dipertahankan.
+        <strong>Penghapusan akun Customer dan Talent.</strong> Data pribadi dihapus/dianonimkan, sementara riwayat booking, pembayaran, refund, payout, dan audit tetap dipertahankan.
       </div>
     </section>
   );

@@ -898,7 +898,6 @@
 
 /* Android Beranda: photo shows behind the sticky brand row at the top;
    after scrolling, use a clean white surface with purple controls for contrast. */
-@media (max-width: 767px) {
   .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
@@ -912,10 +911,8 @@
     background: #F7F3FC !important;
     color: #6819C8 !important;
   }
-}
 
-/* Homepage Hero layout controls are shared with the Admin editor preview. */
-@media (max-width: 767px) {
+  /* Homepage Hero layout controls are shared with the Admin editor preview. */
   .native-android .yuku-app-home .yuku-android-home-hero { text-align: var(--yuku-home-text-align, left) !important; }
   .native-android .yuku-app-home .yuku-android-home-copy {
     width: min(100%, var(--yuku-home-text-width, 420px)) !important;
@@ -924,7 +921,6 @@
   }
   .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: var(--yuku-home-title-size, 32px) !important; }
   .native-android .yuku-app-home .yuku-android-home-description { font-size: var(--yuku-home-description-size, 12px) !important; }
-}
 
   /* Android-only refinements: kept inside the canonical Beranda block. */
   /* Offline / Online: slim purple outline, not a heavy purple container. */

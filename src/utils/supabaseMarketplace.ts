@@ -33,6 +33,7 @@ export function mapSupabaseTalent(row: any, servicesCategoryIds: string[] = [], 
     serviceMode: row.service_mode ?? '',
     // is_approved is set by the admin approval flow, which requires verified KTP.
     isVerified: row.is_approved === true,
+    isAcceptingBookings: row.is_accepting_bookings !== false,
   };
 }
 
@@ -676,7 +677,7 @@ export async function fetchTalentByIdFromSupabase(talentId: string): Promise<Tal
   const { data, error } = await supabase
     .from('talent_profiles')
     .select(
-      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, created_at'
+      'id, display_name, avatar_url, city, gender, headline, bio, hourly_rate, minimum_booking_hours, service_mode, rating_average, review_count, completed_hours, languages, interests, is_approved, is_accepting_bookings, created_at'
     )
     .eq('is_approved', true)
     .eq('id', talentId)

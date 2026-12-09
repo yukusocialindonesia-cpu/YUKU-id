@@ -728,7 +728,7 @@
     background: transparent !important;
   }
 
-  /* Activity picker: transparent layout wrapper, exactly one white panel. */
+  /* Android activity picker: one aligned white panel and a balanced 3x3 grid. */
   .native-android .yuku-app-home .yuku-home-activity-categories > div {
     box-sizing: border-box !important;
     border: 0 !important;
@@ -742,13 +742,13 @@
     box-sizing: border-box !important;
     position: relative !important;
     isolation: auto !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     margin: 0 !important;
-    padding: 16px 13px 15px !important;
+    padding: 14px 12px 13px !important;
     border: 1px solid #E7E7EB !important;
-    border-radius: 22px !important;
+    border-radius: 21px !important;
     background: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(41,35,51,.055) !important;
+    box-shadow: 0 3px 11px rgba(41,35,51,.045) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories > div > div::before,
@@ -758,19 +758,25 @@
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child {
-    margin: 0 0 10px !important;
+    display: flex !important;
+    margin: 0 0 9px !important;
     align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 {
+    margin: 0 !important;
     color: #4F159B !important;
     font-size: 17px !important;
     font-weight: 800 !important;
     letter-spacing: -.025em !important;
+    line-height: 1.2 !important;
     text-shadow: none !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2::before {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2::before,
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2::after {
     content: none !important;
     display: none !important;
   }
@@ -778,9 +784,10 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 1fr !important;
+    grid-auto-rows: minmax(96px, 1fr) !important;
     gap: 8px !important;
     padding: 0 !important;
+    align-items: stretch !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
@@ -791,18 +798,19 @@
     overflow: hidden !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 100px !important;
+    min-height: 96px !important;
+    height: 100% !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 6px !important;
-    padding: 9px 5px !important;
-    border: 1px solid #E8E8EC !important;
-    border-radius: 18px !important;
+    gap: 5px !important;
+    padding: 8px 4px !important;
+    border: 1px solid #E9E6ED !important;
+    border-radius: 16px !important;
     background: #FFFFFF !important;
     color: #35204F !important;
-    box-shadow: 0 2px 8px rgba(41,35,51,.045) !important;
-    transition: transform 150ms ease, box-shadow 150ms ease !important;
+    box-shadow: 0 1px 4px rgba(41,35,51,.035) !important;
+    transition: border-color 150ms ease, box-shadow 150ms ease !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button::before {
@@ -818,26 +826,26 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     box-sizing: border-box !important;
     display: flex !important;
-    width: 46px !important;
-    height: 46px !important;
-    min-width: 46px !important;
-    min-height: 46px !important;
-    flex: 0 0 46px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
     align-items: center !important;
     justify-content: center !important;
     border: 1px solid #EEEAF2 !important;
-    border-radius: 12px !important;
+    border-radius: 11px !important;
     background: #FFFFFF !important;
     color: #6418B8 !important;
-    box-shadow: 0 1px 3px rgba(41,35,51,.035) !important;
+    box-shadow: none !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 27px !important;
-    height: 27px !important;
-    max-width: 27px !important;
-    max-height: 27px !important;
+    width: 25px !important;
+    height: 25px !important;
+    max-width: 25px !important;
+    max-height: 25px !important;
     color: #6418B8 !important;
     filter: none !important;
     transform: none !important;
@@ -847,7 +855,7 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     display: -webkit-box !important;
     width: 100% !important;
-    min-height: 25px !important;
+    min-height: 27px !important;
     max-height: 28px !important;
     padding: 0 1px !important;
     overflow: hidden !important;
@@ -856,16 +864,17 @@
     overflow-wrap: anywhere !important;
     text-wrap: balance !important;
     color: #35204F !important;
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 750 !important;
-    line-height: 1.22 !important;
+    line-height: 1.25 !important;
     letter-spacing: -.01em !important;
     text-shadow: none !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:active {
-    transform: scale(.98) !important;
-    box-shadow: 0 1px 3px rgba(35,10,67,.10) !important;
+    transform: none !important;
+    border-color: #D9C7EB !important;
+    box-shadow: 0 1px 3px rgba(35,10,67,.07) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {

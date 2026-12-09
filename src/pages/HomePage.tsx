@@ -461,7 +461,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </m.div>
 
       <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
-        <ActivityCategories onSelectCategory={handleSelectCategory} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} />
+        <ActivityCategories onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} />
       </m.div>
 
       <m.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">

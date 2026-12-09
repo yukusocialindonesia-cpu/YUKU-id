@@ -3425,7 +3425,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     {formatRupiah(creditedTotal)}
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1">
-                    Akumulasi bonus referral dari sesi yang telah melewati escrow 24 jam.
+                    Akumulasi reward Affiliate dari sesi yang telah selesai dan memenuhi syarat.
                   </p>
                 </div>
 
@@ -3438,7 +3438,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     {formatRupiah(pendingTotal)}
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1">
-                    Menunggu sesi selesai & konfirmasi bebas sengketa 24 jam.
+                    Menunggu sesi selesai dan pemeriksaan sengketa.
                   </p>
                 </div>
               </div>
@@ -3548,7 +3548,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   </h4>
                   {referralRewards.length === 0 ? (
                     <div className="py-8 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200/70">
-                      Belum ada transaksi bonus referral. Bonus tercatat otomatis saat Talent undangan menerima pembayaran sesi.
+                      Belum ada transaksi bonus referral. Bonus tercatat otomatis setelah sesi selesai dan transaksi memenuhi syarat.
                     </div>
                   ) : (
                     <div className="space-y-2.5">
@@ -3583,7 +3583,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               ? 'Dikreditkan'
                               : rw.status === 'cancelled_disputed'
                               ? 'Dibatalkan'
-                              : 'Menunggu Escrow 24 Jam'}
+                              : 'Menunggu Penyelesaian Sesi'}
                           </span>
                         </div>
                       ))}

@@ -52,6 +52,8 @@ export interface TalentProfile {
   createdAt?: string;
   /** True only when YUKU admin has approved the talent after identity verification. */
   isVerified?: boolean;
+  /** Whether the Talent is currently accepting new bookings. */
+  isAcceptingBookings?: boolean;
 }
 
 export interface Testimonial {

@@ -314,3 +314,54 @@
       0 8px 26px rgba(47, 24, 70, .10) !important;
   }
 }
+
+/* Android Beranda — final hero-to-content transition refinement.
+   Fade the actual hero artwork (including any rounded campaign panel), not only
+   the space below it. Keep copy/search/CTA above the fade overlay. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    isolation: isolate !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::before {
+    z-index: 1 !important;
+    inset-inline: -10% !important;
+    bottom: -12px !important;
+    height: 170px !important;
+    background: radial-gradient(
+      ellipse at 50% 12%,
+      rgba(151, 70, 239, .34) 0%,
+      rgba(151, 70, 239, .18) 42%,
+      rgba(151, 70, 239, 0) 76%
+    ) !important;
+    filter: blur(28px) !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage::after {
+    z-index: 2 !important;
+    bottom: -1px !important;
+    height: clamp(150px, 39vw, 205px) !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, .04) 18%,
+      rgba(255, 255, 255, .22) 38%,
+      rgba(255, 255, 255, .58) 63%,
+      rgba(255, 255, 255, .88) 82%,
+      #FFFFFF 100%
+    ) !important;
+  }
+
+  .native-android .yuku-app-home .yuku-android-home-hero {
+    position: relative !important;
+    z-index: 3 !important;
+  }
+
+  /* Pull the first white content section closer to the hero fade. */
+  .native-android .yuku-app-home > .yuku-home-mode {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: -20px !important;
+    padding-top: 0 !important;
+  }
+}

@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, MapPin, Coffee, AlertCircle, RefreshCw } from 'lucide-react';
 import { ActivityCategory } from '../../types/talent';
-import { fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
+import { fetchAllPublicTalentCities, fetchCategoriesFromSupabase } from '../../utils/supabaseMarketplace';
 import { buildCityFilterOptions } from '../../utils/cities';
-import { supabase } from '../../lib/supabase';
 
 interface SearchActivityWidgetProps {
   onSearch: (activity: string, city: string) => void;
@@ -23,26 +22,9 @@ export const SearchActivityWidget: React.FC<SearchActivityWidgetProps> = ({ onSe
     setErrorMsg(null);
     try {
       const catsPromise = fetchCategoriesFromSupabase();
-      const citiesPromise = (async () => {
-        const allCities: string[] = [];
-        const pageSize = 1000;
-        let offset = 0;
-        while (true) {
-          const { data, error } = await supabase
-            .from('talent_profiles')
-            .select('id, city')
-            .eq('is_approved', true)
-            .not('city', 'is', null)
-            .order('id', { ascending: true })
-            .range(offset, offset + pageSize - 1);
-          if (error) return { data: null as null, error };
-          const page = data ?? [];
-          allCities.push(...page.map((row) => row.city).filter((city): city is string => Boolean(city?.trim())));
-          if (page.length < pageSize) break;
-          offset += pageSize;
-        }
-        return { data: allCities, error: null };
-      })();
+      const citiesPromise = fetchAllPublicTalentCities()
+        .then((data) => ({ data, error: null as Error | null }))
+        .catch((error: Error) => ({ data: null as string[] | null, error }));
       const [catsData, citiesResult] = await Promise.all([catsPromise, citiesPromise]);
       setCategories(catsData);
       if (citiesResult.error) {

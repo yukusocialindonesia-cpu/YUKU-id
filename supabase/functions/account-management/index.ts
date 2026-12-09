@@ -88,107 +88,70 @@ Deno.serve(async (req: Request) => {
 
       const { data: target, error: targetError } = await serviceClient
         .from('users')
-        .select('id,email,role')
+        .select('id,email,role,account_status')
         .eq('id', targetUserId)
         .maybeSingle();
       if (targetError) return json({ error: 'Data akun target gagal diverifikasi.' }, 500);
       if (!target || !['customer', 'talent'].includes(target.role)) {
-        return json({ error: 'Akun Member/Talent tidak ditemukan atau tidak dapat dihapus.' }, 404);
+        return json({ error: 'Akun Member/Talent tidak ditemukan.' }, 404);
       }
       if (body.confirmation !== `HAPUS ${target.email}`) {
-        return json({ error: 'Konfirmasi tidak cocok. Tidak ada data yang dihapus.' }, 400);
+        return json({ error: 'Konfirmasi tidak cocok. Tidak ada perubahan.' }, 400);
+      }
+      if (target.account_status === 'banned') return json({ error: 'Akun ini sudah diblokir permanen.' }, 409);
+
+      // Safe account removal: retain the Auth identity and every FK-linked business,
+      // booking, payment, payout, refund, review, and audit record. Never call the
+      // legacy purge RPC from this endpoint.
+      const { data: changed, error: statusError } = await serviceClient
+        .from('users')
+        .update({ account_status: 'banned', updated_at: new Date().toISOString() })
+        .eq('id', targetUserId)
+        .eq('account_status', target.account_status)
+        .select('id');
+      if (statusError) return json({ error: 'Status akun gagal diperbarui.' }, 500);
+      if (!changed?.length) return json({ error: 'Status akun berubah. Muat ulang daftar akun.' }, 409);
+
+      const { error: authBanError } = await serviceClient.auth.admin.updateUserById(targetUserId, {
+        ban_duration: '876000h',
+      });
+      if (authBanError) {
+        const { error: rollbackError } = await serviceClient.from('users')
+          .update({ account_status: target.account_status, updated_at: new Date().toISOString() })
+          .eq('id', targetUserId).eq('account_status', 'banned');
+        return json({
+          error: rollbackError
+            ? 'Pemblokiran login gagal dan pemulihan status tidak lengkap. Perlu pemeriksaan manual.'
+            : 'Pemblokiran login gagal. Status akun dikembalikan.',
+        }, 500);
       }
 
-      try {
-        // Enforce financial, booking, dispute, and payout blockers on the server.
-        // The client-side preflight is informational and is never trusted for authorization.
-        const isTalent = target.role === 'talent';
-        const activeBookingStatuses = ['pending_payment', 'paid_held_in_escrow', 'confirmed_by_talent', 'in_progress', 'disputed_hold'];
-        const pendingPaymentStatuses = ['pending', 'settled_held', 'disputed_hold'];
-        const pendingPayoutStatuses = ['requested', 'processing'];
-        const pendingRefundStatuses = ['requested', 'approved'];
-        const activeReportStatuses = ['open', 'investigating'];
-        const activeEarningStatuses = ['held_in_escrow', 'disputed_hold', 'available_for_payout', 'partially_paid_out'];
-        const [
-          activeBookings, pendingPayments, pendingPayouts, pendingRefunds, activeReports,
-          pendingRewards, affiliateEarnings, outstandingTalentEarnings, reservedAllocations,
-        ] = await Promise.all([
-          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId}`).in('status', activeBookingStatuses)),
-          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).eq(isTalent ? 'bookings.talent_id' : 'bookings.customer_id', targetUserId).in('payment_status', pendingPaymentStatuses)),
-          isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('payout_status', pendingPayoutStatuses)) : Promise.resolve(0),
-          countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).eq(isTalent ? 'bookings.talent_id' : 'customer_id', targetUserId).in('status', pendingRefundStatuses)),
-          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`).in('status', activeReportStatuses)),
-          countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId).eq('status', 'pending_completion')),
-          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId).eq('status', 'reserved')) : Promise.resolve(0),
+      const { error: auditError } = await serviceClient.from('admin_audit_logs').insert({
+        admin_user_id: authData.user.id,
+        action_type: 'customer_talent_account_removed',
+        target_table: 'public.users',
+        target_id: targetUserId,
+        old_data: { account_status: target.account_status, role: target.role },
+        new_data: { account_status: 'banned', access_revoked: true, history_retained: true },
+      });
+      if (auditError) {
+        const [authRollback, dbRollback] = await Promise.all([
+          serviceClient.auth.admin.updateUserById(targetUserId, { ban_duration: 'none' }),
+          serviceClient.from('users').update({ account_status: target.account_status, updated_at: new Date().toISOString() })
+            .eq('id', targetUserId).eq('account_status', 'banned'),
         ]);
-        const blockers = activeBookings + pendingPayments + pendingPayouts + pendingRefunds + activeReports +
-          pendingRewards + affiliateEarnings + outstandingTalentEarnings + reservedAllocations;
-        if (blockers > 0) {
-          return json({ error: 'Akun belum dapat dihapus karena masih memiliki booking, transaksi, sengketa, reward, atau payout yang belum selesai. Selesaikan kewajiban tersebut terlebih dahulu.', blockers }, 409);
-        }
-
-        const { data: hasPendingCleanup, error: planError } = await serviceClient.rpc('has_pending_customer_talent_account_cleanup');
-        if (planError || typeof hasPendingCleanup !== 'boolean') throw planError || new Error('Status pembersihan tidak dapat diverifikasi.');
-        if (hasPendingCleanup) {
-          return json({ error: 'Ada proses penghapusan akun lama yang belum selesai. Lakukan pemeriksaan pemulihan manual sebelum menghapus akun lain.' }, 409);
-        }
-
-        const { data: storagePlan, error: filesError } = await serviceClient.rpc('get_customer_talent_account_storage_plan', {
-          p_user_id: targetUserId,
-        });
-        if (filesError || !storagePlan || !Array.isArray(storagePlan.storage_objects)) {
-          throw filesError || new Error('Inventaris file akun tidak tersedia.');
-        }
-        const allowedBuckets = ['avatars', 'ktp-documents', 'talent-media', 'qris-payment-proofs'];
-        const ownedFiles = storagePlan.storage_objects as Array<{ bucket: string; path: string }>;
-
-        const { data: purgeResult, error: purgeError } = await serviceClient.rpc('purge_customer_talent_account', {
-          p_actor_id: authData.user.id,
-          p_user_id: targetUserId,
-        });
-        if (purgeError || !purgeResult?.success) {
-          return json({ error: 'Penghapusan database gagal dan transaksinya dibatalkan. File dan login belum disentuh.', detail: purgeError?.message || 'Penghapusan tidak terkonfirmasi.' }, 500);
-        }
-
-        const grouped = new Map<string, string[]>();
-        for (const file of ownedFiles || []) {
-          if (!allowedBuckets.includes(file.bucket) || !file.path) throw new Error('Daftar file akun tidak valid.');
-          const paths = grouped.get(file.bucket) || [];
-          paths.push(file.path);
-          grouped.set(file.bucket, paths);
-        }
-        for (const [bucket, paths] of grouped.entries()) {
-          for (let offset = 0; offset < paths.length; offset += 100) {
-            const { error: storageError } = await serviceClient.storage.from(bucket).remove(paths.slice(offset, offset + 100));
-            if (storageError) {
-              return json({ error: 'Data akun sudah dihapus, tetapi sebagian file belum terhapus. Hentikan penghapusan akun lain dan minta Super Admin melakukan pemulihan manual.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
-            }
-          }
-        }
-
-        const { error: authDeleteError } = await serviceClient.auth.admin.deleteUser(targetUserId);
-        if (authDeleteError && !/not found|user does not exist|user not found/i.test(authDeleteError.message || '')) {
-          return json({ error: 'Data akun dan file sudah dihapus, tetapi login belum selesai dihapus. Hentikan penghapusan akun lain dan minta Super Admin melakukan pemulihan manual.', cleanup_log_id: purgeResult.cleanup_log_id }, 500);
-        }
-
-        const { data: auditRow, error: auditReadError } = await serviceClient
-          .from('admin_audit_logs')
-          .select('new_data')
-          .eq('id', purgeResult.cleanup_log_id)
-          .maybeSingle();
-        if (auditReadError || !auditRow) throw auditReadError || new Error('Catatan audit penghapusan tidak ditemukan.');
-        const { error: auditUpdateError } = await serviceClient
-          .from('admin_audit_logs')
-          .update({ new_data: { ...(auditRow.new_data || {}), auth_cleanup_complete: true, auth_cleanup_completed_at: new Date().toISOString(), deletion_scope: 'single_account' } })
-          .eq('id', purgeResult.cleanup_log_id);
-        if (auditUpdateError) throw auditUpdateError;
-
-        return json({ success: true, deleted_accounts: 1, message: `Akun ${target.email} dan data terkait berhasil dihapus. Akun lain tetap aman.` });
-      } catch (_error) {
-        return json({ error: 'Penghapusan akun tidak selesai. Tidak ada akun lain yang diproses.' }, 500);
+        return json({
+          error: authRollback.error || dbRollback.error
+            ? 'Audit gagal dan pemulihan tidak lengkap. Perlu pemeriksaan manual segera.'
+            : 'Audit gagal. Status akun dan login telah dikembalikan.',
+        }, 500);
       }
+
+      return json({
+        success: true,
+        deleted_accounts: 1,
+        message: `Akses akun ${target.email} telah dicabut. Akun tidak dapat login atau tampil sebagai Talent; seluruh riwayat transaksi dan audit tetap dipertahankan.`,
+      });
     }
 
     if (body?.action === 'preflight') {

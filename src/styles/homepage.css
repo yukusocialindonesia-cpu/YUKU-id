@@ -686,12 +686,14 @@
 
 
   /* Android-only refinements: kept inside the canonical Beranda block. */
-/* Offline / Online controls: retain the existing grouped purple frame. */
+  /* Offline / Online: slim purple outline, not a heavy purple container. */
   .native-app.native-android .yuku-app-home .yuku-home-mode-joined {
     gap: 8px !important;
-    padding: 7px !important;
+    padding: 5px !important;
+    border: 1px solid #DCC9F1 !important;
     border-radius: 21px !important;
-    box-shadow: 0 7px 18px rgba(69,20,125,.20) !important;
+    background: #F7F2FC !important;
+    box-shadow: 0 4px 12px rgba(69,20,125,.09) !important;
   }
 
   .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
@@ -726,13 +728,24 @@
     background: transparent !important;
   }
 
-  /* Activity picker: one white panel and nine consistent white cards. */
+  /* Activity picker: transparent layout wrapper, exactly one white panel. */
   .native-android .yuku-app-home .yuku-home-activity-categories > div {
+    box-sizing: border-box !important;
+    margin: 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div {
     box-sizing: border-box !important;
     position: relative !important;
     isolation: auto !important;
     overflow: hidden !important;
-    margin: 0 12px !important;
+    margin: 0 !important;
     padding: 14px 12px 13px !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 22px !important;
@@ -740,18 +753,18 @@
     box-shadow: 0 4px 14px rgba(41,35,51,.055) !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-activity-categories > div::before,
-  .native-android .yuku-app-home .yuku-home-activity-categories > div::after {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div::before,
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div::after {
     content: none !important;
     display: none !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-activity-categories > div > div:first-child {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child {
     margin: 0 0 10px !important;
     align-items: center !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-activity-categories > div > div:first-child h2 {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 {
     color: #4F159B !important;
     font-size: 17px !important;
     font-weight: 800 !important;
@@ -759,7 +772,7 @@
     text-shadow: none !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-activity-categories > div > div:first-child h2::before {
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2::before {
     content: none !important;
     display: none !important;
   }

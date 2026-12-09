@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { ActivityCategory, ActivityCategoryId } from '../../types/talent';
 import { ActivityCategoryIconTile } from '../common/ActivityCategoryIconTile';
@@ -136,7 +136,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
             aria-label="Pilihan aktivitas"
           >
             {homepageCategories.map((cat, index) => (
-              <motion.button
+              <m.button
                 type="button"
                 key={cat.id}
                 onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
@@ -152,7 +152,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs ${isAndroidNative ? 'text-[#292333]' : selectedCategoryId === cat.id ? 'text-[#4F129B]' : 'text-[#292333]'}`}>
                   {getHomepageCategoryTitle(cat)}
                 </span>
-              </motion.button>
+              </m.button>
             ))}
           </div>
           </>

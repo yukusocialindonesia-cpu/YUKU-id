@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { ArrowRight, AlertCircle, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';
 import { TalentCard } from '../talent/TalentCard';
 import {
@@ -254,7 +254,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
             className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-3 pb-3 pt-0 -mx-3 sm:mx-0 sm:gap-4 sm:px-1 sm:pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {visibleTalents.map((talent, i) => (
-              <motion.div
+              <m.div
                 key={talent.id}
                 className={`flex shrink-0 snap-start p-0.5 [&>article]:w-full sm:w-[244px] sm:max-w-none sm:min-w-0 sm:rounded-[28px] lg:w-[calc((100%-3rem)/4)] ${isAndroidNative ? "w-[58vw] min-w-[188px] max-w-[220px] rounded-[20px]" : "w-[54vw] min-w-[164px] max-w-[204px] rounded-[18px]"}`}
                 whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
@@ -273,7 +273,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
                   compactCta={isAndroidNative}
                   showAvailabilityBadge={isAndroidNative}
                 />
-              </motion.div>
+              </m.div>
             ))}
           </div>
           </div>

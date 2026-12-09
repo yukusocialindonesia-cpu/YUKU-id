@@ -259,7 +259,7 @@ Deno.serve(async (req: Request) => {
           { key: 'orders', label: 'Riwayat pesanan', count: orders, blocker: false, manualReview: orders > 0 },
           { key: 'referral_links', label: 'Relasi referral', count: referralLinks, blocker: false, manualReview: referralLinks > 0 },
           { key: 'total_bookings', label: 'Total riwayat booking', count: totalBookings, blocker: false, manualReview: totalBookings > 0 },
-          { key: 'cancellation_cases', label: 'Riwayat kasus pembatalan', count: cancellationCases, blocker: false, manualReview: cancellationCases > 0 },
+          { key: 'cancellation_cases', label: 'Riwayat kasus pembatalan (wajib tinjauan manual)', count: cancellationCases, blocker: cancellationCases > 0 },
           { key: 'audit_records', label: 'Catatan audit terkait akun', count: auditRecords, blocker: false, manualReview: auditRecords > 0 },
           { key: 'payment_history', label: 'Seluruh riwayat pembayaran', count: totalPayments, blocker: false, manualReview: totalPayments > 0 },
           { key: 'payout_history', label: 'Seluruh riwayat payout', count: totalPayoutRequests, blocker: false, manualReview: totalPayoutRequests > 0 },

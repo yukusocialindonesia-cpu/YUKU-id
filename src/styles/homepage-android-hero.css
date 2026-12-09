@@ -235,7 +235,7 @@
     margin: 0 !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
   }
-  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: clamp(25px, 6.6vw, min(var(--yuku-home-title-size, 32px), 29px)) !important; }
+  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: min(var(--yuku-home-title-size, 32px), 29px) !important; }
   .native-android .yuku-app-home .yuku-android-home-description { font-size: min(var(--yuku-home-description-size, 12px), 11px) !important; }
 
 }

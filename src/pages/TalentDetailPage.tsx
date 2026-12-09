@@ -390,6 +390,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
+    // A Talent may pause new bookings without removing their public profile.
+    if (talent.isAcceptingBookings === false) {
+      setBookingError('Talent sedang tidak menerima booking saat ini. Silakan pilih Talent lain atau coba kembali nanti.');
+      return;
+    }
+
     // 2. Self-Booking Guard
     if (currentUser.id === talent.id) {
       setBookingError('Pemesanan ditolak: Anda tidak dapat membuat reservasi untuk profil Talent milik Anda sendiri.');
@@ -1383,10 +1389,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="w-full min-h-12 py-3.5 px-4 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
+                disabled={talent.isAcceptingBookings === false}
+                className="w-full min-h-12 py-3.5 px-4 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Cek Layanan & Harga'}</span>
+                <span>{talent.isAcceptingBookings === false ? 'Sedang Tidak Menerima Booking' : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Cek Layanan & Harga'}</span>
               </button>
 
               <p className="text-[11px] text-slate-400 text-center leading-tight">
@@ -1409,10 +1416,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <button
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
-            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            disabled={talent.isAcceptingBookings === false}
+            className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Calendar className="w-4 h-4" />
-            <span>{isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
+            <span>{talent.isAcceptingBookings === false ? 'Tidak Menerima Booking' : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
           </button>
         </div>
       </div>

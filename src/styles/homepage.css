@@ -1388,3 +1388,51 @@
     line-height: 1.16 !important;
   }
 }
+
+
+/* YUKU Android Beranda — final activity-picker interaction polish.
+   Keep all nine tiles aligned and make the selected activity unmistakable.
+   Scoped only to the Android-native Beranda activity picker. */
+@media (max-width: 767px) {
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories > div > div:first-child {
+    margin-bottom: 7px !important;
+    align-items: center !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
+    align-items: stretch !important;
+    grid-auto-rows: 1fr !important;
+    column-gap: 5px !important;
+    row-gap: 6px !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 90px !important;
+    justify-self: stretch !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+    display: -webkit-box !important;
+    overflow: hidden !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow-wrap: anywhere !important;
+    text-wrap: balance !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button[class*="border-[#D9C2F0]"] {
+    border-color: #6819C8 !important;
+    box-shadow:
+      0 0 0 2px rgba(104, 25, 200, .22),
+      0 5px 12px rgba(56, 20, 94, .15),
+      inset 0 1px 0 rgba(255,255,255,.96) !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
+    outline: 2px solid #6819C8 !important;
+    outline-offset: 2px !important;
+  }
+}

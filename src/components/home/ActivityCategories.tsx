@@ -81,7 +81,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Kategori tambahan dari konfigurasi Admin tetap tersedia di halaman Jelajahi.
 
   return (
-    <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent py-3 sm:py-5">
+    <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-3 sm:py-5">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-3 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">

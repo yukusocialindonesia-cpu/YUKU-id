@@ -310,18 +310,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   useEffect(() => {
     if (!isActive || promotionsRequestedRef.current) return;
     promotionsRequestedRef.current = true;
-    let isMounted = true;
     fetchPromotionsFromSupabase()
-      .then((items) => {
-        if (isMounted) setPromotions(items);
-      })
+      .then(setPromotions)
       .catch((error) => {
         console.warn('Promosi Jelajah tidak dapat dimuat:', error);
-        if (isMounted) setPromotions([]);
+        setPromotions([]);
       });
-    return () => {
-      isMounted = false;
-    };
   }, [isActive]);
 
   useEffect(() => {
@@ -347,22 +341,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   useEffect(() => {
     if (!isActive || citiesRequestedRef.current) return;
     citiesRequestedRef.current = true;
-    let isMounted = true;
     fetchAllPublicTalentCities()
-      .then((cities) => {
-        if (isMounted) setAllTalentCities(cities);
-      })
+      .then(setAllTalentCities)
       .catch((error) => {
         console.warn('Daftar lokasi lengkap tidak dapat dimuat:', error);
-        if (isMounted) {
-          setAllTalentCities((current) => current.length
-            ? current
-            : [...new Set(talents.map((talent) => talent.city).filter((city): city is string => Boolean(city)))]);
-        }
+        setAllTalentCities((current) => current.length
+          ? current
+          : [...new Set(talents.map((talent) => talent.city).filter((city): city is string => Boolean(city)))]);
       });
-    return () => {
-      isMounted = false;
-    };
   }, [isActive]);
 
   const talentCities = allTalentCities.length

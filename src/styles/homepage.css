@@ -28,6 +28,12 @@
     backdrop-filter: none !important;
   }
 
+  /* Android non-home routes use a non-overlay native status bar.
+     The WebView starts below it, so Jelajah must not add another 24px inset. */
+  .native-app.native-android .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+    padding-top: 0 !important;
+  }
+
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
     content: none !important;
     display: none !important;

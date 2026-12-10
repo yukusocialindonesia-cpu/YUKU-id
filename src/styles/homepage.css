@@ -692,6 +692,15 @@
 
 
   /* Android-only refinements: kept inside the canonical Beranda block. */
+  /* Android-only compact mode selector: preserve labels, icons, tap targets and behavior. */
+  .native-app.native-android .yuku-app-home .yuku-home-mode-editorial {
+    padding: 7px 0 6px !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-mode-editorial > div > .mb-3 {
+    margin-bottom: 8px !important;
+  }
+
   /* Offline / Online: two standalone cards, without an outer nested panel. */
   .native-app.native-android .yuku-app-home .yuku-home-mode-joined {
     gap: 10px !important;
@@ -703,9 +712,9 @@
   }
 
   .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
-    min-height: 76px !important;
-    gap: 7px !important;
-    padding: 8px 7px !important;
+    min-height: 68px !important;
+    gap: 6px !important;
+    padding: 7px 7px !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 16px !important;
     box-shadow: 0 2px 8px rgba(42,24,61,.055) !important;
@@ -713,9 +722,9 @@
   }
 
   .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {
-    width: 34px !important;
-    height: 34px !important;
-    flex-basis: 34px !important;
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
     border: 1px solid #E6D7F5 !important;
     border-radius: 12px !important;
     background: #F2E8FC !important;
@@ -920,8 +929,9 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
+    min-height: 64px !important;
     gap: 5px !important;
-    padding: 8px 6px !important;
+    padding: 7px 6px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {

@@ -524,3 +524,19 @@
     padding-block: 10px !important;
   }
 }
+
+
+/* Android Home density pass 2: reduce vertical footprint while preserving
+   the purple identity, search affordance, promo presence, and tap behavior. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-purple-stage { padding-bottom: 8px !important; }
+  .native-android .yuku-app-home .yuku-android-home-hero { padding: 8px 14px 22px !important; padding-top: 8px !important; }
+  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: min(var(--yuku-home-title-size, 32px), 25px) !important; margin-bottom: 6px !important; }
+  .native-android .yuku-app-home .yuku-android-home-description { margin-bottom: 8px !important; font-size: min(var(--yuku-home-description-size, 12px), 10.5px) !important; }
+  .native-android .yuku-app-home .yuku-android-home-search { min-height: 38px !important; gap: 8px !important; padding-inline: 11px !important; border-radius: 12px !important; }
+  .native-android .yuku-app-home .yuku-android-home-search input { min-height: 36px !important; font-size: 11px !important; }
+  .native-android .yuku-app-home .yuku-android-home-cta { min-height: 26px !important; margin-top: 4px !important; font-size: 10.5px !important; }
+  .native-android .yuku-app-home .yuku-home-promo { padding-block: 6px !important; }
+  .native-android .yuku-app-home .yuku-home-promo [class~="h-[140px]"] { height: 100px !important; }
+  .native-android .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] { min-height: 78px !important; padding-block: 8px !important; }
+}

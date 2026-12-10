@@ -145,7 +145,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                       isAndroidNative={isAndroidNative}
                       variant="home"
                     />
-                    <span className="line-clamp-2 flex min-h-7 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs">
+                    <span className={`line-clamp-2 flex ${isAndroidNative ? "min-h-7" : "min-h-8"} w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs`}>
                       {getHomepageCategoryTitle(cat)}
                     </span>
                   </m.button>

@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appId: 'yuku.app',
   appName: 'YUKU',
   webDir: 'dist',
-  backgroundColor: '#6819C8',
+  backgroundColor: '#FFFFFF',
   android: {
     allowMixedContent: false,
   },

@@ -104,6 +104,23 @@ interface TalentCurationItem {
   is_verified_18?: boolean;
 }
 
+const getTalentApprovalBlockReason = (talent: TalentCurationItem): string | null => {
+  if (talent.account_status === 'banned' || talent.account_status === 'suspended') {
+    return 'Akun sedang dibatasi; profil tidak dapat diterbitkan.';
+  }
+  if (talent.ktp_verification_status !== 'pending_review') {
+    return 'Pengajuan KTP belum masuk ke antrean verifikasi.';
+  }
+  if (
+    !talent.ktp_storage_path ||
+    !talent.selfie_storage_path ||
+    !/^\\d{16}$/.test(talent.ktp_number || '')
+  ) {
+    return 'Dokumen KTP, swafoto, dan NIK 16 digit harus lengkap sebelum disetujui.';
+  }
+  return null;
+};
+
 type AdminServiceRef = { talent_id: string; activity_category_id: string };
 type AdminTalentRef = { talent_id: string };
 
@@ -720,6 +737,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
   // Action: Approve Talent
   const handleApproveTalent = async (talent: TalentCurationItem) => {
+    const approvalBlockReason = getTalentApprovalBlockReason(talent);
+    if (approvalBlockReason) {
+      setErrorMessage(approvalBlockReason);
+      return;
+    }
+
     setIsSubmittingAction(true);
     setErrorMessage(null);
     setSuccessMessage(null);
@@ -1964,6 +1987,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           </span>
                         )}
                       </div>
+                      {!t.is_approved && getTalentApprovalBlockReason(t) && (
+                        <p className="mt-2 text-[11px] font-medium text-amber-700">
+                          {getTalentApprovalBlockReason(t)}
+                        </p>
+                      )}
                     </div>
 
                     {/* Bio & Details Box */}
@@ -1998,7 +2026,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
                         <button
                           onClick={() => handleApproveTalent(t)}
-                          disabled={isSubmittingAction || t.is_approved}
+                          disabled={isSubmittingAction || t.is_approved || Boolean(getTalentApprovalBlockReason(t))}
+                          title={getTalentApprovalBlockReason(t) || undefined}
                           className="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />

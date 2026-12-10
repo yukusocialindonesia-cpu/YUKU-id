@@ -57,7 +57,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     // All native route top surfaces are white, so keep dark status-bar icons
     // consistently. Capacitor remains the sole owner of WindowInsets delivery.
     void SystemBars.setStyle({
-      style: SystemBarsStyle.Dark,
+      style: SystemBarsStyle.Light,
       bar: SystemBarType.StatusBar,
     }).catch((error) => {
       console.warn('YUKU: gaya status bar native gagal diperbarui.', error);

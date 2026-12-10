@@ -685,54 +685,54 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
             Peluang Karier Fleksibel
           </span>
-          <h1 className="text-2xl sm:text-5xl font-black text-[#1E0938] tracking-tight mb-4">
+          <h1 className="text-[clamp(1.45rem,5.4vw,3rem)] leading-tight font-black text-[#1E0938] tracking-tight mb-4">
             Daftar Jadi Talent YUKU
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
             Dapatkan penghasilan dari aktivitas yang kamu sukai. Atur jadwal sendiri dan bergabung bersama komunitas Talent YUKU.
           </p>
         </div>
 
         {/* Business Rules Spec Box (Transparent earnings) */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 mb-7">
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
-            <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
+        <div className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 mb-7">
+          <div className="h-full min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+            <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Sistem Penghasilan
             </span>
-            <div className="text-xl font-black text-[#6819C8]">Adil & Transparan</div>
-            <p className="text-xs text-slate-600 mt-1">
+            <div className="mt-2 text-[clamp(1rem,3.8vw,1.25rem)] leading-tight font-extrabold tracking-tight text-[#6819C8]">Adil & Transparan</div>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Dapatkan penghasilan dari setiap sesi aktivitas.
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
-            <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
+          <div className="h-full min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] sm:p-5">
+            <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Program Komunitas
             </span>
-            <div className="text-xl font-black text-amber-600">Apresiasi Rekan</div>
-            <p className="text-xs text-slate-600 mt-1">
+            <div className="mt-2 text-[clamp(1rem,3.8vw,1.25rem)] leading-tight font-extrabold tracking-tight text-amber-600">Apresiasi Rekan</div>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Raih bonus dengan mengajak rekan bergabung sebagai Talent.
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
-            <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
+          <div className="h-full min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] sm:p-5">
+            <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Minimal Pencairan
             </span>
-            <div className="text-2xl font-black text-slate-900">
+            <div className="mt-2 whitespace-nowrap text-[clamp(1.05rem,4vw,1.5rem)] leading-tight font-extrabold tracking-tight text-slate-900">
               {formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}
             </div>
-            <p className="text-xs text-slate-600 mt-1">
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Tarik penghasilan ke rekening bank pilihanmu.
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
-            <span className="text-xs text-slate-500 font-semibold uppercase block mb-1">
+          <div className="h-full min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] sm:p-5">
+            <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Kepatuhan Usia
             </span>
-            <div className="text-2xl font-black text-fuchsia-700">18+ Tahun</div>
-            <p className="text-xs text-slate-600 mt-1">
+            <div className="mt-2 text-[clamp(1.1rem,4vw,1.5rem)] leading-tight font-extrabold tracking-tight text-fuchsia-700">18+ Tahun</div>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Verifikasi menggunakan e-KTP.
             </p>
           </div>

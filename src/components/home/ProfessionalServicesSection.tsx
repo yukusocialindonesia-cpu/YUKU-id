@@ -101,20 +101,20 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
   }, [refreshKey]);
 
   return (
-    <section ref={sectionRef} className="yuku-home-professional-services bg-transparent py-3 sm:py-8">
+    <section ref={sectionRef} className={`yuku-home-professional-services bg-transparent ${isAndroidNative ? "py-2 sm:py-8" : "py-3 sm:py-8"}`}>
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5 sm:items-end sm:gap-4">
+        <div className={`flex items-center justify-between gap-2 sm:mb-5 sm:items-end sm:gap-4 ${isAndroidNative ? "mb-2.5" : "mb-4"}`}>
           <div>
             <span className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6819C8] sm:text-xs">LAYANAN PROFESIONAL</span>
             <h2 className="text-[18px] font-extrabold tracking-[-0.04em] text-[#24212A] sm:text-2xl">Jasa Profesional</h2>
             <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-slate-600 sm:text-sm">Jelajahi kategori layanan untuk kebutuhan sehari-hari maupun profesional.</p>
           </div>
-          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#FFFFFF", color: "#6819C8", border: "1px solid #E7E7EB" }} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm"><span className="!bg-transparent" style={{ color: "#6819C8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
+          <button type="button" onClick={onViewAll} style={{ backgroundColor: "#FFFFFF", color: "#6819C8", border: "1px solid #E7E7EB" }} className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-extrabold leading-none shadow-sm transition active:scale-95 sm:text-sm ${isAndroidNative ? "min-h-8 px-3 py-2" : "min-h-10"}`}><span className="!bg-transparent" style={{ color: "#6819C8" }}>Lihat semua</span><ArrowRight className="h-3 w-3 shrink-0" /></button>
         </div>
 
         {!loaded ? (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-label="Memuat kategori jasa profesional">
-            {[1, 2, 3, 4].map((item) => <div key={item} className="h-[98px] animate-pulse rounded-[17px] border border-[#E7E7EB] bg-white sm:h-[124px]" />)}
+          <div className={`grid grid-cols-2 sm:grid-cols-4 sm:gap-3 ${isAndroidNative ? "gap-1.5" : "gap-2"}`} aria-label="Memuat kategori jasa profesional">
+            {[1, 2, 3, 4].map((item) => <div key={item} className={`animate-pulse rounded-[17px] border border-[#E7E7EB] bg-white sm:h-[124px] ${isAndroidNative ? "h-[82px]" : "h-[98px]"}`} />)}
           </div>
         ) : categories.length === 0 ? (
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#E7E7EB] bg-white p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
@@ -125,7 +125,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
             <ArrowRight className="h-5 w-5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1" />
           </button>
         ) : (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+        <div className={`grid grid-cols-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 ${isAndroidNative ? "gap-2" : "gap-2.5"}`}>
           {categories.map((category) => {
             const normalizedIconName = category.icon_name.toLowerCase().replace(/[^a-z]/g, '');
             const iconName = iconMap[normalizedIconName] || 'professional';
@@ -136,9 +136,9 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedId(expanded ? null : category.id)}
-                  className={`w-full text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F1F1F3] motion-reduce:transition-none ${isAndroidNative ? "flex min-h-[88px] items-center gap-2.5 p-3 sm:min-h-[100px] sm:gap-3 sm:p-3.5" : "flex min-h-[100px] flex-col items-start justify-between gap-3 p-3.5 sm:min-h-[116px] sm:gap-3.5 sm:p-4"}`}
+                  className={`w-full text-left transition-all duration-200 hover:bg-[#FAFAFB] active:bg-[#F1F1F3] motion-reduce:transition-none ${isAndroidNative ? "flex min-h-[78px] items-center gap-2 p-2.5 sm:min-h-[100px] sm:gap-3 sm:p-3.5" : "flex min-h-[100px] flex-col items-start justify-between gap-3 p-3.5 sm:min-h-[116px] sm:gap-3.5 sm:p-4"}`}
                 >
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11 sm:rounded-[14px] ${isAndroidNative ? "rounded-[12px] bg-[#6418B8] text-white" : "rounded-[13px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB]"}`}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11 sm:rounded-[14px] ${isAndroidNative ? "h-9 w-9 rounded-[11px] bg-[#6418B8] text-white" : "rounded-[13px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB]"}`}>
                     <YukuIcon name={iconName} className={isAndroidNative ? "h-5 w-5 sm:h-6 sm:w-6" : "h-6 w-6"} variant="plain" />
                   </span>
                   <span className={isAndroidNative ? "min-w-0 flex-1" : "flex w-full items-center justify-between gap-2"}>

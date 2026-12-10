@@ -648,21 +648,21 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Horizontal Jelajah carousel memakai gaya kartu kategori Beranda. */}
-        <section aria-label="Pilih jenis aktivitas" className="mt-3 pt-2 sm:mt-4 sm:pt-3">
+        <section aria-label="Pilih jenis aktivitas" className={`mt-2 pt-1 sm:mt-4 sm:pt-3 ${isAndroidNative ? "yuku-explore-category-rail" : ""}`}>
           <div className="mb-2 flex items-center justify-between px-1">
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
           <div className="w-full overflow-hidden">
-            <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className={`flex snap-x snap-mandatory ${isAndroidNative ? "gap-1.5 pb-1.5" : "gap-2 pb-2"} overflow-x-auto overscroll-x-contain px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex min-h-[88px] w-[116px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ECE7F2] bg-white">
-                  <img src={iconUrl} alt="YUKU" className="h-8 w-8 object-contain" loading="eager" />
+                <span className={`flex ${isAndroidNative ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} shrink-0 items-center justify-center border border-[#ECE7F2] bg-white`}>
+                  <img src={iconUrl} alt="YUKU" className={`${isAndroidNative ? "h-6 w-6" : "h-8 w-8"} object-contain`} loading="eager" />
                 </span>
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">YUKU</span>
               </button>
@@ -675,15 +675,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex min-h-[88px] w-[116px] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}
                       iconName={cat.iconName}
                       title={cat.title}
                       isAndroidNative={isAndroidNative}
+                      variant={isAndroidNative ? "compact" : "default"}
                     />
-                    <span className="relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.25] transition-colors duration-200 sm:text-xs">{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex ${isAndroidNative ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}

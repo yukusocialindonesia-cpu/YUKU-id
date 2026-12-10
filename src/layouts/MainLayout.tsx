@@ -2,11 +2,6 @@ import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-interface YukuSystemBarsPlugin {
-  setRouteMode(options: { home: boolean }): Promise<void>;
-}
-
-const YukuSystemBars = registerPlugin<YukuSystemBarsPlugin>('YukuSystemBars');
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -15,6 +10,12 @@ import { BrandLogo } from '../components/common/BrandLogo';
 import { NotificationBell } from '../components/common/NotificationBell';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
+
+interface YukuSystemBarsPlugin {
+  setRouteMode(options: { home: boolean }): Promise<void>;
+}
+
+const YukuSystemBars = registerPlugin<YukuSystemBarsPlugin>('YukuSystemBars');
 
 interface MainLayoutProps {
   currentPath: string;

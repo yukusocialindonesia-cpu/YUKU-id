@@ -168,10 +168,6 @@
     text-align: var(--yuku-home-text-align, left) !important;
   }
 
-  .native-android .yuku-app-home .yuku-android-home-eyebrow {
-    display: none !important;
-  }
-
   .native-android .yuku-app-home .yuku-android-home-copy {
     width: min(100%, var(--yuku-home-text-width, 420px)) !important;
     margin: 0 !important;

@@ -149,10 +149,6 @@
 /* Android route content starts at one consistent 12px rhythm after the
    shell-owned status-bar inset. Beranda and Jelajah keep their own surfaces. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-profile {
-    padding-top: 12px !important;
-  }
-
   .native-android .yuku-professional-services-page,
   .native-android .yuku-professional-provider-page {
     padding-top: 12px !important;

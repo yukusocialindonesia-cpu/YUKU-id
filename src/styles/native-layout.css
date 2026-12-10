@@ -139,6 +139,17 @@
   padding-top: var(--yuku-native-safe-top) !important;
 }
 
+/* Non-home routes: keep the status-bar safe-area band fully opaque white.
+   Beranda is intentionally excluded to preserve its existing hero treatment. */
+.native-app .yuku-app-shell > main:not(:has(.yuku-app-home)) {
+  background-image: linear-gradient(
+    to bottom,
+    #FFFFFF 0,
+    #FFFFFF var(--yuku-native-safe-top),
+    transparent var(--yuku-native-safe-top)
+  ) !important;
+}
+
 /* Talent detail owns its small content gap; the shell already owns the
    Android status-bar inset, so do not repeat the inset in the page padding. */
 @media (max-width: 639px) {
@@ -436,7 +447,7 @@ html {
   left: -100vw !important;
   width: 200vw !important;
   height: var(--yuku-native-safe-top) !important;
-  background: #F7F7F8 !important;
+  background: #FFFFFF !important;
   opacity: 1 !important;
 }
 

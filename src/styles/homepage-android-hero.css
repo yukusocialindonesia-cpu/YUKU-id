@@ -10,6 +10,15 @@
     background-image: none !important;
   }
 
+  /* Keep the native Beranda canvas white behind the fixed dock and system
+     navigation area. The purple hero remains scoped to its own stage below. */
+  html.native-android:has(.yuku-app-home),
+  body.native-android:has(.yuku-app-home) {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+
   .native-android .yuku-app-home {
     gap: 0 !important;
     background: #FFFFFF !important;

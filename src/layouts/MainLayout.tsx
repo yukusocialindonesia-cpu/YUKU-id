@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -10,12 +10,6 @@ import { BrandLogo } from '../components/common/BrandLogo';
 import { NotificationBell } from '../components/common/NotificationBell';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
-
-interface YukuSystemBarsPlugin {
-  setRouteMode(options: { home: boolean }): Promise<void>;
-}
-
-const YukuSystemBars = registerPlugin<YukuSystemBarsPlugin>('YukuSystemBars');
 
 interface MainLayoutProps {
   currentPath: string;
@@ -38,7 +32,7 @@ const HIDE_BOTTOM_NAV: string[] = [
 
 /**
  * Layout utama. TIDAK memeriksa auth sendiri:
- * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari useAuth() (AuthContext).
+ * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari AuthContext.
  * <Navbar> adalah satu-satunya <header> di seluruh aplikasi.
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
@@ -56,19 +50,19 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     }
     return currentPath === route;
   });
+
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // One native owner controls the status-bar surface and icon contrast.
-    // The legacy StatusBar plugin remains responsible only for the existing
-    // home/non-home WebView geometry; it no longer paints the bar background.
+    // Capacitor 8 SystemBars owns Android edge-to-edge and inset delivery.
+    // Only switch status-bar icon contrast by route; never replace its native
+    // WindowInsets listener or try to emulate a non-overlay status bar.
     const isHome = currentPath === '/';
-    void (async () => {
-      const { StatusBar } = await import('@capacitor/status-bar');
-      await StatusBar.setOverlaysWebView({ overlay: isHome });
-      await YukuSystemBars.setRouteMode({ home: isHome });
-    })().catch((error) => {
-      console.warn('YUKU: pengaturan system bar native gagal.', error);
+    void SystemBars.setStyle({
+      style: isHome ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      bar: SystemBarType.StatusBar,
+    }).catch((error) => {
+      console.warn('YUKU: gaya status bar native gagal diperbarui.', error);
     });
   }, [currentPath]);
 

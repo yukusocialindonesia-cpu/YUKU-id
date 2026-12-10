@@ -28,9 +28,9 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
       <div
-        className="relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh_-_max(0.5rem,_env(safe-area-inset-top))_-_max(0.5rem,_env(safe-area-inset-bottom)))] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
+        className="relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh_-_max(0.5rem,_var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))_-_max(0.5rem,_env(safe-area-inset-bottom)))] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
         role="dialog"
         aria-modal="true"
       >

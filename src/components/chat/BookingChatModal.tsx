@@ -362,7 +362,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         className="flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-[1.6rem] border border-white/80 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)] shadow-[0_28px_90px_rgba(30,9,56,0.28)] sm:h-[680px] sm:max-h-[90dvh] sm:max-w-xl sm:rounded-[1.8rem] sm:ring-1 sm:ring-white/50"
       >
         {/* Top Chat Header */}
-        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:py-4">
+        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-4 pb-4 pt-[max(1rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/15 shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
               {partnerAvatar ? (

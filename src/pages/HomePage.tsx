@@ -67,17 +67,6 @@ function writeHomeAppearanceCache(value: typeof DEFAULT_HOME_APPEARANCE) {
   }
 }
 
-/** Uploads marked by the admin only when the PNG really contains transparent pixels. */
-function isTransparentPopoutUrl(value: string | null | undefined): boolean {
-  if (!value) return false;
-  try {
-    return /-popout\.png$/i.test(new URL(value, window.location.origin).pathname);
-  } catch {
-    return /-popout\.png(?:$|[?#])/i.test(value);
-  }
-}
-
-
 /**
  * Native Beranda scrolls inside MainLayout's <main>; the regular web page
  * scrolls the document. Read the active scrollport so pull-to-refresh only
@@ -149,11 +138,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
   const [heroMode, setHeroMode] = useState<'homepage' | 'slide'>('homepage');
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
-  const [mobileHeroActive, setMobileHeroActive] = useState(0);
-  const [mobileHeroBrokenIds, setMobileHeroBrokenIds] = useState<string[]>([]);
-  const mobileHeroTotal = heroSlides.length;
-  const mobileHeroSlide = heroSlides[mobileHeroActive];
-  const mobileHeroHasVisibleImage = Boolean(mobileHeroSlide && (mobileHeroSlide.mobile_image_url || mobileHeroSlide.image_url) && !mobileHeroBrokenIds.includes(mobileHeroSlide.id));
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
@@ -205,18 +189,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     setRefreshing(true);
     setRefreshKey(nextKey);
   }, [refreshKey, refreshing]);
-
-  useEffect(() => {
-    if (mobileHeroActive >= mobileHeroTotal) setMobileHeroActive(0);
-  }, [mobileHeroActive, mobileHeroTotal]);
-
-  useEffect(() => {
-    if (!isActive || !isMobileViewport || heroMode !== 'homepage' || mobileHeroTotal <= 1 || reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setMobileHeroActive((current) => (current + 1) % mobileHeroTotal);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [isActive, mobileHeroTotal, reduceMotion, isMobileViewport, heroMode]);
 
   useEffect(() => {
     let isMounted = true;
@@ -377,70 +349,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {Capacitor.getPlatform() !== 'android' && isMobileViewport && heroMode === 'homepage' && <m.section {...reveal(0)} className="px-3 pt-0 pb-1 lg:hidden">
-        <div className="yuku-home-mobile-hero relative isolate rounded-[28px] bg-transparent">
-          <div className="relative w-full overflow-hidden rounded-[28px] bg-[#3B1768]" style={{ background: "#FFFFFF" }}>
-          {heroSlides.map((slide, index) => {
-            // Only keep the active slide and its neighbors mounted; all slides share
-            // the same viewport-sized box, so lazy images for every slide can load at once.
-            const isNearActive = heroSlides.length <= 3
-              || index === mobileHeroActive
-              || index === (mobileHeroActive + 1) % heroSlides.length
-              || index === (mobileHeroActive - 1 + heroSlides.length) % heroSlides.length;
-            if (!isNearActive) return null;
-            const imageUrl = slide.mobile_image_url || slide.image_url || '';
-            const isActive = index === mobileHeroActive;
-            const isPopoutSlide = isTransparentPopoutUrl(imageUrl);
-            const isBroken = mobileHeroBrokenIds.includes(slide.id);
-            if (!imageUrl || isBroken) return null;
-            return (
-              <img
-                key={slide.id}
-                src={imageUrl}
-                alt=""
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-center transition-opacity duration-200 ${isPopoutSlide && isActive ? 'drop-shadow-[0_16px_22px_rgba(20,5,45,0.22)]' : ''} ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                loading={isActive ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchPriority={isActive ? 'high' : 'auto'}
-                onError={() => setMobileHeroBrokenIds((ids) => ids.includes(slide.id) ? ids : [...ids, slide.id])}
-              />
-            );
-          })}
-            {!mobileHeroHasVisibleImage && heroSlidesLoaded && (
-              <div className="absolute inset-0 z-10 flex flex-col justify-between bg-[#6418B8] p-5 text-white">
-                <div>
-                  <p className="mb-2 text-[9px] font-black tracking-[0.2em] text-white/75">YUKU SOCIAL</p>
-                  <h2 className="max-w-[270px] text-[clamp(23px,6vw,30px)] font-black leading-[1.08] tracking-[-0.045em]">Cari teman untuk setiap momen.</h2>
-                  <p className="mt-2 max-w-[250px] text-[11px] leading-relaxed text-white/85">Temukan teman aktivitas dan layanan pilihan dalam satu tempat.</p>
-                </div>
-                <span className="self-end rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9px] font-bold tracking-wide text-white/85">REAL FRIENDS. REAL MOMENTS.</span>
-              </div>
-            )}
-            {mobileHeroHasVisibleImage && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-[#24103F]/55" />}
-            {Capacitor.getPlatform() === 'android' && mobileHeroTotal > 1 && (
-              <div className="absolute inset-x-0 bottom-[58px] z-20 flex items-center justify-center gap-1.5" role="group" aria-label="Pilih banner Beranda">
-                {heroSlides.map((slide, index) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setMobileHeroActive(index)}
-                    aria-label={`Tampilkan banner ${index + 1}`}
-                    aria-current={index === mobileHeroActive ? "true" : undefined}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${index === mobileHeroActive ? "w-5 bg-white shadow-sm" : "w-1.5 bg-white/65"}`}
-                  />
-                ))}
-              </div>
-            )}
-            <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-2">
-              <button type="button" onClick={() => onNavigate('/talent')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/90 bg-white px-6 text-[12px] font-extrabold text-[#53169D] shadow-[0_5px_16px_rgba(28,10,48,0.22)] transition hover:bg-[#F7F0FF] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
-                Mulai Jelajah <Search className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </m.section>}
-
       {(Capacitor.getPlatform() === 'android' ? heroMode === 'slide' : (!isMobileViewport || heroMode === 'slide')) && (
         <m.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
           <HeroSection

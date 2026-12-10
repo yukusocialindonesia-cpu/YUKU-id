@@ -1,9 +1,14 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+// PR preview builds must be isolated from the installed production app and must
+// never download a production OTA bundle over the code being tested.
+const isPreviewBuild = process.env.YUKU_PREVIEW_BUILD === 'true';
+
 const config: CapacitorConfig = {
-  // Confirmed application ID for Android and iOS.
+  // Keep the production application ID; the PR workflow gives preview APKs
+  // their own Android applicationId after Capacitor sync.
   appId: 'yuku.app',
-  appName: 'YUKU',
+  appName: isPreviewBuild ? 'YUKU Preview' : 'YUKU',
   webDir: 'dist',
   backgroundColor: '#FFFFFF',
   android: {
@@ -24,13 +29,18 @@ const config: CapacitorConfig = {
     CapacitorHttp: {
       enabled: true,
     },
-    CapacitorUpdater: {
-      autoUpdate: 'atBackground',
-      updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
-      autoDeletePrevious: true,
-      // Capgo expects seconds; 600 is the supported 10-minute minimum.
-      periodCheckDelay: 600,
-    },
+    CapacitorUpdater: isPreviewBuild
+      ? {
+          // Prevent the preview APK from fetching or applying Production OTA bundles.
+          autoUpdate: 'off',
+        }
+      : {
+          autoUpdate: 'atBackground',
+          updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
+          autoDeletePrevious: true,
+          // Capgo expects seconds; 600 is the supported 10-minute minimum.
+          periodCheckDelay: 600,
+        },
     SplashScreen: {
       // Keep the approved horizontal wordmark and tagline visible during native startup.
       launchShowDuration: 1600,

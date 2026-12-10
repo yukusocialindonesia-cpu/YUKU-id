@@ -39,6 +39,9 @@ jobs:
     name: Android debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      # PR APKs use an isolated app identity and never accept Production OTA updates.
+      YUKU_PREVIEW_BUILD: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -118,6 +121,31 @@ jobs:
 
       - name: Sync Capacitor Android
         run: npx cap sync android
+
+      - name: Isolate Android PR preview from Production app
+        if: github.event_name == 'pull_request'
+        working-directory: android
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          gradle = Path("app/build.gradle")
+          content = gradle.read_text()
+          old = 'applicationId "yuku.app"'
+          new = 'applicationId "yuku.app.preview"'
+          if content.count(old) != 1:
+              raise SystemExit("Expected exactly one production Android applicationId")
+          gradle.write_text(content.replace(old, new))
+          strings = Path("app/src/main/res/values/strings.xml")
+          content = strings.read_text()
+          old_name = '<string name="app_name">YUKU</string>'
+          new_name = '<string name="app_name">YUKU Preview</string>'
+          if old_name not in content:
+              raise SystemExit("Expected YUKU app label in strings.xml")
+          strings.write_text(content.replace(old_name, new_name, 1))
+          PY
+          grep -F 'applicationId "yuku.app.preview"' app/build.gradle
+          grep -F '<string name="app_name">YUKU Preview</string>' app/src/main/res/values/strings.xml
 
       - name: Build debug APK
         working-directory: android

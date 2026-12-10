@@ -18,21 +18,46 @@ function validate(file: File) {
   if (file.size > MAX_BYTES) throw new Error('Ukuran gambar maksimal 5 MB.');
 }
 
-/** Detect a real alpha channel; Android file pickers sometimes omit the PNG MIME type. */
+/** Detect real alpha pixels on PNG/WebP, including Android browsers without createImageBitmap. */
 async function hasTransparentPixels(file: File): Promise<boolean> {
-  const isPng = extOf(file) === 'png' || file.type === 'image/png';
-  if (!isPng) return false;
-  if (typeof createImageBitmap !== 'function') return false;
+  const extension = extOf(file);
+  const isAlphaFormat = extension === 'png' || extension === 'webp'
+    || file.type === 'image/png' || file.type === 'image/webp';
+  if (!isAlphaFormat) return false;
+
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) return false;
+
   let bitmap: ImageBitmap | null = null;
+  let objectUrl: string | null = null;
   try {
-    bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, 256 / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) return false;
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    let source: CanvasImageSource;
+    let width: number;
+    let height: number;
+
+    if (typeof createImageBitmap === 'function') {
+      bitmap = await createImageBitmap(file);
+      source = bitmap;
+      width = bitmap.width;
+      height = bitmap.height;
+    } else {
+      objectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      image.src = objectUrl;
+      await new Promise<void>((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error('Gambar tidak dapat dibaca.'));
+      });
+      source = image;
+      width = image.naturalWidth;
+      height = image.naturalHeight;
+    }
+
+    const scale = Math.min(1, 256 / Math.max(width, height));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
     for (let i = 3; i < pixels.length; i += 4) {
       if (pixels[i] < 250) return true;
@@ -42,6 +67,7 @@ async function hasTransparentPixels(file: File): Promise<boolean> {
     return false;
   } finally {
     bitmap?.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
   }
 }
 

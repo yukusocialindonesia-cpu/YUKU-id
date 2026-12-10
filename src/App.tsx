@@ -381,6 +381,7 @@ export default function App() {
               initialCity={initialCityFilter}
               initialMode={initialModeFilter}
               initialSearch={initialSearchFilter}
+              isActive={currentPath === '/talent'}
               onNavigate={handleNavigate}
             />
           </div>

@@ -25,11 +25,10 @@ if (Capacitor.getPlatform() === 'android') {
   document.documentElement.classList.add('native-android');
   document.body.classList.add('native-android');
 
-  // Keep the WebView canvas purple before React replaces the static loading
-  // surface. The website's gray body utility otherwise flashes through the
-  // native launch-to-first-frame handoff.
-  document.documentElement.style.backgroundColor = '#F7F7F8';
-  document.body.style.backgroundColor = '#F7F7F8';
+  // Match the native status-bar surface during the launch-to-first-frame
+  // handoff so no gray or legacy brand color flashes behind the WebView.
+  document.documentElement.style.backgroundColor = '#FFFFFF';
+  document.body.style.backgroundColor = '#FFFFFF';
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', '#FFFFFF');
 }
 

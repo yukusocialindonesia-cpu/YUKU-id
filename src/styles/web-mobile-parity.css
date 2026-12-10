@@ -559,6 +559,187 @@
     outline-offset: 2px !important;
   }
 
+  /* Beranda web HP uses the same live hero and header structure as Android. */
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main,
+  html:not(.native-app) .yuku-app-home,
+  html:not(.native-app) .yuku-home-feed {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    gap: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 40 !important;
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
+    width: auto !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-action-placeholder {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    isolation: isolate !important;
+    display: block !important;
+    overflow: visible !important;
+    z-index: 4 !important;
+    margin: 0 !important;
+    padding: 44px 0 20px !important;
+    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
+    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset-inline: 0 !important;
+    bottom: 0 !important;
+    z-index: 4 !important;
+    height: 58px !important;
+    pointer-events: none !important;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.06) 24%, rgba(255,255,255,.22) 52%, rgba(255,255,255,.62) 78%, #FFFFFF 100%) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-hero {
+    position: relative !important;
+    z-index: 5 !important;
+    padding: 12px 18px 64px !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    text-align: var(--yuku-home-text-align, left) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-eyebrow {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-copy {
+    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
+    margin: 0 !important;
+    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-hero h1 {
+    margin: 0 0 8px !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    font-size: min(var(--yuku-home-title-size, 32px), 29px) !important;
+    font-weight: 850 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+    white-space: pre-line !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-description {
+    margin: 0 0 12px !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    opacity: .9 !important;
+    font-size: min(var(--yuku-home-description-size, 12px), 11px) !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-search {
+    display: flex !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 0 13px !important;
+    border: 1px solid rgba(255,255,255,.62) !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-search input {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-search input::placeholder {
+    color: rgba(255,255,255,.86) !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-android-home-cta {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 6 !important;
+    min-height: 32px !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-top: 9px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--yuku-home-text-color, #FFFFFF) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home > .yuku-home-mode {
+    position: relative !important;
+    z-index: 3 !important;
+    margin-top: -20px !important;
+    padding-top: 0 !important;
+    background: #FFFFFF !important;
+  }
+
   /* Talent cards retain their existing subtle elevation. */
   html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
   html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div > article {

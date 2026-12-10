@@ -18,7 +18,13 @@
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
     top: 0 !important;
     padding-top: var(--yuku-native-safe-top) !important;
-    background: #F7F7F8 !important;
+    background: linear-gradient(
+      to bottom,
+      #FFFFFF 0,
+      #FFFFFF var(--yuku-native-safe-top),
+      #F7F7F8 var(--yuku-native-safe-top),
+      #F7F7F8 100%
+    ) !important;
     border: 0 !important;
     padding-bottom: 6px !important;
     box-shadow: none !important;

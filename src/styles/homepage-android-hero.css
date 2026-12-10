@@ -506,3 +506,21 @@
     scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
+
+ 
+/* Android Home promo — reduce vertical footprint without changing poster
+   artwork, carousel behavior, or the shared Jelajah poster dimensions. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-promo {
+    padding-block: 8px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-promo [class~="h-[140px]"] {
+    height: 112px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] {
+    min-height: 88px !important;
+    padding-block: 10px !important;
+  }
+}

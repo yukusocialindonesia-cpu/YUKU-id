@@ -274,16 +274,34 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
-      const mediaWithSignedUrls = await Promise.all(approvedMedia.map(async (item) => {
-        if (!item.storage_path) return { ...item, media_url: '' };
-        const { data: signedData, error: signedError } = await supabase.storage
+      // Batch signed-URL creation to avoid one Storage API round-trip per gallery item.
+      // Keep batches bounded so a large portfolio does not create an oversized request.
+      const storagePaths = [...new Set(
+        approvedMedia
+          .map((item) => item.storage_path)
+          .filter((path): path is string => Boolean(path))
+      )];
+      const signedUrlByPath = new Map<string, string>();
+      for (let index = 0; index < storagePaths.length; index += 50) {
+        const pathBatch = storagePaths.slice(index, index + 50);
+        const { data: signedRows, error: signedBatchError } = await supabase.storage
           .from('talent-media')
-          .createSignedUrl(item.storage_path, 1800);
-        if (signedError || !signedData?.signedUrl) {
-          console.warn('Gagal membuat URL galeri Talent:', signedError?.message || item.id);
-          return { ...item, media_url: '' };
+          .createSignedUrls(pathBatch, 1800);
+        if (signedBatchError) {
+          console.warn('Gagal membuat URL galeri Talent:', signedBatchError.message);
+          continue;
         }
-        return { ...item, media_url: signedData.signedUrl };
+        signedRows?.forEach((signedRow) => {
+          if (signedRow.path && signedRow.signedUrl && !signedRow.error) {
+            signedUrlByPath.set(signedRow.path, signedRow.signedUrl);
+          } else if (signedRow.path) {
+            console.warn('Gagal membuat URL item galeri Talent:', signedRow.path, signedRow.error);
+          }
+        });
+      }
+      const mediaWithSignedUrls = approvedMedia.map((item) => ({
+        ...item,
+        media_url: item.storage_path ? signedUrlByPath.get(item.storage_path) || '' : '',
       }));
       if (requestId !== detailRequestRef.current) return;
       setMediaItems(mediaWithSignedUrls.filter((item) => Boolean(item.media_url)) as TalentMediaRow[]);

@@ -42,10 +42,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ? '/login'
     : role === 'admin'
       ? '/admin'
-      : talentWorkspaceAvailable
-        ? '/dashboard-talent'
-        : customerAvailable
-          ? '/profil-saya'
+      : customerAvailable
+        ? '/profil-saya'
+        : talentWorkspaceAvailable
+          ? '/dashboard-talent'
           : accessSnapshot?.capabilities.professionalProvider
             ? '/daftar-jasa-profesional'
             : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')

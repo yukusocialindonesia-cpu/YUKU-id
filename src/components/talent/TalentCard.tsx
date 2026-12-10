@@ -17,6 +17,7 @@ interface TalentCardProps {
   compactCta?: boolean;
   showAvailabilityBadge?: boolean;
   servicesAfterName?: boolean;
+  browseCompact?: boolean;
 }
 
 // Foto stok bawaan lama dianggap "belum ada foto", supaya kartu tidak terlihat kembar.
@@ -61,7 +62,7 @@ function initialsOf(name: string): string {
   return letters.toUpperCase();
 }
 
-export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true, compactCta = false, showAvailabilityBadge = true, servicesAfterName = false }) => {
+export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availableToday, mediaTypes = [], priceMode = 'all', showPrice = true, compact = false, activityLabels = [], showHeadline = true, compactCta = false, showAvailabilityBadge = true, servicesAfterName = false, browseCompact = false }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const hasVoice = mediaTypes.includes('voice');
@@ -96,9 +97,9 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className="yuku-talent-card-compact group relative min-w-0 overflow-hidden rounded-[20px] bg-white shadow-[0_5px_18px_rgba(104, 25, 200,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+        className={`yuku-talent-card-compact group relative min-w-0 overflow-hidden ${browseCompact ? "rounded-2xl" : "rounded-[20px]"} bg-white shadow-[0_5px_18px_rgba(104, 25, 200,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]`}
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
+        <div className={`relative ${browseCompact ? "aspect-[5/6]" : "aspect-[4/5]"} w-full overflow-hidden bg-[#F4F4F6]`}>
           {hasRealPhoto ? (
             <img
               src={talent.avatarUrl}
@@ -114,7 +115,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               <span className="text-4xl font-black text-white">{initialsOf(talent.name)}</span>
             </div>
           )}
-          <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#3D1174]/[0.88] via-[#5B2B86]/[0.48] via-55% to-transparent" />
+          <div className={`absolute inset-x-0 bottom-0 ${browseCompact ? "h-[54%]" : "h-[58%]"} bg-gradient-to-t from-[#3D1174]/[0.88] via-[#5B2B86]/[0.48] via-55% to-transparent`} />
           {serviceModeLabel(talent.serviceMode, priceMode) && (
             <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
               <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
@@ -135,7 +136,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               )}
             </div>
           )}
-          <div className="yuku-talent-card-compact-content absolute inset-x-3 bottom-3 text-white">
+          <div className={`yuku-talent-card-compact-content absolute ${browseCompact ? "inset-x-2 bottom-2" : "inset-x-3 bottom-3"} text-white`}>
             {!servicesAfterName && activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
                 <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">

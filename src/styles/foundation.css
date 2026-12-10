@@ -379,7 +379,7 @@ html, body {
    remain unchanged. Keep surfaces flat and backgrounds simple.
    ========================================================= */
 .native-app {
-  --yuku-native-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+  --yuku-native-safe-top: max(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)), 24px);
 }
 .native-app,
 .native-app body {
@@ -387,15 +387,15 @@ html, body {
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
 }
-.native-app body {
+ .native-app body {
   min-height: 100dvh;
-  background: #F7F7F8 !important;
+  background: #FFFFFF !important;
   background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #F7F7F8 !important;
+  background: #FFFFFF !important;
 }
 /* Native bottom-nav item sizing is defined in the canonical dock block below. */
 .native-app .yuku-app-home,

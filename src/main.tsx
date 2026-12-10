@@ -132,10 +132,9 @@ function NativeUpdateReady() {
   return null;
 }
 
-// Render React immediately. Android's native launch theme already defines
-// the initial purple status/navigation surface; waiting for StatusBar bridge
-// calls here kept the native splash visible until all three calls completed.
-// MainLayout updates status-bar appearance after React has mounted.
+// Render React immediately. The native launch theme and WebView canvas
+// share a white top surface; MainLayout applies the matching status-bar icon
+// appearance after React has mounted.
 createRoot(rootElement).render(
   <>
     <NativeUpdateReady />

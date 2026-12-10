@@ -7,6 +7,7 @@
 @import "./styles/homepage.css";
 @import "./styles/app-navigation.css";
 @import "./styles/homepage-android-hero.css";
+@import "./styles/web-mobile-parity.css";
 
 
 /* Ported mobile identity rules from legacy PR #618 onto current main. */

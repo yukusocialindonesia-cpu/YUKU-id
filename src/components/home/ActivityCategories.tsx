@@ -83,8 +83,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-3 sm:py-5">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-3 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
-          <div className="mb-3 flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2">
+        <div className={`${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-2.5 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
+          <div className={`${isAndroidNative ? "mb-2.5" : "mb-3"} flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2`}>
             <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#4F159B]" : "text-[#4F159B]"}`}>
               {!isAndroidNative && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
               Pilih Aktivitas
@@ -104,8 +104,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               aria-label="Memuat kategori teman"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-                <div key={i} className="flex min-h-[112px] animate-pulse flex-col items-center justify-center gap-3 rounded-2xl border border-[#F0EAF7] bg-white px-2 py-3 sm:min-h-[124px]">
-                  <span className="h-12 w-12 rounded-2xl bg-[#F1E8FF]" />
+                <div key={i} className={`flex ${isAndroidNative ? "min-h-[92px] gap-2 px-1 py-2" : "min-h-[112px] gap-3 px-2 py-3"} animate-pulse flex-col items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
+                  <span className={`${isAndroidNative ? "h-10 w-10" : "h-12 w-12"} rounded-2xl bg-[#F1E8FF]`} />
                   <span className="h-2 w-3/4 rounded-full bg-[#EAE3F2]" />
                   <span className="h-2 w-1/2 rounded-full bg-[#EAE3F2]" />
                 </div>
@@ -129,14 +129,14 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   </button>
                 </div>
               )}
-              <div className={`grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6 ${isAndroidNative ? "yuku-android-activity-grid" : ""}`} aria-label="Pilihan aktivitas">
+              <div className={`grid grid-cols-3 ${isAndroidNative ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas">
                 {homepageCategories.map((cat) => (
                   <m.button
                     type="button"
                     key={cat.id}
                     onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                    className={`group flex min-h-[112px] w-full flex-col items-center justify-center gap-2 rounded-2xl border px-1.5 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "yuku-android-activity-card" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                    className={`group flex ${isAndroidNative ? "min-h-[92px] gap-1.5 px-1 py-2 yuku-android-activity-card" : "min-h-[112px] gap-2 px-1.5 py-3"} w-full flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={cat.iconCategoryId}
@@ -145,7 +145,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                       isAndroidNative={isAndroidNative}
                       variant="home"
                     />
-                    <span className="line-clamp-2 flex min-h-8 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs">
+                    <span className="line-clamp-2 flex min-h-7 w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs">
                       {getHomepageCategoryTitle(cat)}
                     </span>
                   </m.button>

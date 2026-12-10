@@ -381,6 +381,12 @@ html, body {
 .native-app {
   --yuku-native-safe-top: max(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)), 24px);
 }
+
+/* Android edge-to-edge: consider both the app-provided inset and the browser env inset.
+   A defined zero app variable must not mask a non-zero system safe-area value. */
+.native-android {
+  --yuku-native-safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px), 24px);
+}
 .native-app,
 .native-app body {
   min-height: 100%;

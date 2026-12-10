@@ -794,7 +794,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className="space-y-2 pb-3 sm:pb-0">
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className={`grid grid-cols-2 ${isAndroidNative ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}
@@ -802,6 +802,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   availableToday={availableTodayIds.has(talent.id)}
                   showPrice={false}
                   compact
+                  browseCompact={isAndroidNative}
                   showHeadline={false}
                   compactCta
                   servicesAfterName

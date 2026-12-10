@@ -226,7 +226,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
   const visiblePosts = posts.filter((post) => activeTopic === 'Semua' || post.topic === activeTopic);
 
   return (
-    <div className="yuku-app-community yuku-brand-canvas yuku-native-page-top min-h-screen pb-0">
+    <div className="yuku-app-community yuku-brand-canvas min-h-screen pb-0">
       <div className="mx-auto min-h-screen w-full max-w-3xl bg-transparent px-3 pb-3 pt-0 sm:px-5 sm:pb-5 sm:pt-0">
         <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <main className="min-w-0">

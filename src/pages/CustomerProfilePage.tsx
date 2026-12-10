@@ -300,7 +300,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
   return (
     <>
     {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className="yuku-app-profile yuku-brand-canvas min-h-[65vh] px-3 py-4 sm:px-4 sm:py-10">
+    <div className="yuku-app-profile yuku-brand-canvas yuku-native-page-top min-h-[65vh] px-3 py-4 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-bold text-[#6819C8]">

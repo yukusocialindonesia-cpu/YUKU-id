@@ -252,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, [completeRefreshTask, isActive, refreshKey, isMobileViewport];
+  }, [completeRefreshTask, isActive, refreshKey, isMobileViewport]);
 
   useEffect(() => {
     if (!isActive) return;

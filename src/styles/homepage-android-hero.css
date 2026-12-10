@@ -278,6 +278,8 @@
     height: auto !important;
     min-height: 0 !important;
     padding-bottom: 0 !important;
+    background-origin: border-box !important;
+    background-clip: border-box !important;
   }
 
   .native-android.yuku-home-appearance-preview .yuku-home-purple-stage::after {

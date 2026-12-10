@@ -141,7 +141,7 @@
 /* Talent detail owns its small content gap; the shell already owns the
    Android status-bar inset, so do not repeat the inset in the page padding. */
 @media (max-width: 639px) {
-  .native-app .yuku-talent-detail {
+  .native-android .yuku-talent-detail {
     padding-top: 0.75rem !important;
   }
 }

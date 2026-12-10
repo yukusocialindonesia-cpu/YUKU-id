@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -52,19 +52,18 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Overlay geometry is initialized once before the first React paint in main.tsx.
-    // Route changes only update appearance; they must not resize the WebView again.
+    // Android 15/16 enforces edge-to-edge for target SDK 36. The legacy
+    // StatusBar backgroundColor/overlaysWebView APIs no longer control it.
+    // Paint the safe-area backdrop in CSS and use Capacitor 8 SystemBars
+    // only for the native status-bar icon contrast.
     const isHome = currentPath === '/';
-    void import('@capacitor/status-bar').then(async ({ StatusBar, Style }) => {
-      // Beranda draws its own hero background behind the Android status bar.
-      // Other routes keep the normal, non-overlay status bar and safe-area layout.
-      await StatusBar.setOverlaysWebView({ overlay: isHome });
-      if (!isHome) {
-        await StatusBar.setBackgroundColor({ color: '#FFFFFF' });
-      }
-      await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
+    document.documentElement.classList.toggle('native-solid-statusbar', !isHome);
+
+    void SystemBars.setStyle({
+      style: isHome ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      bar: SystemBarType.StatusBar,
     }).catch((error) => {
-      console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
+      console.warn('YUKU: gaya ikon status bar Android tidak dapat diperbarui.', error);
     });
   }, [currentPath]);
 

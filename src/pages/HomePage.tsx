@@ -136,7 +136,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
   const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
-  const [heroMode, setHeroMode] = useState<'homepage' | 'slide'>('homepage');
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
@@ -184,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     const nextKey = refreshKey + 1;
     refreshPendingRef.current = {
       key: nextKey,
-      pending: new Set(['appearance', 'heroMode', 'heroSlides', 'categories', 'talents']),
+      pending: new Set(['appearance', 'heroSlides', 'categories', 'talents']),
     };
     setRefreshing(true);
     setRefreshKey(nextKey);
@@ -212,28 +211,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   }, [completeRefreshTask, refreshKey]);
 
   useEffect(() => {
-    let isMounted = true;
-    const loadHeroMode = async () => {
-      try {
-        const { data, error } = await (supabase as any).from('site_branding').select('hero_mode').eq('id', true).maybeSingle();
-        if (isMounted && !error && data?.hero_mode) setHeroMode(data.hero_mode === 'slide' ? 'slide' : 'homepage');
-      } catch (error) {
-        console.warn('YUKU: gagal memperbarui mode banner Beranda.', error);
-      } finally {
-        if (isMounted && refreshKey > 0) completeRefreshTask('heroMode', refreshKey);
-      }
-    };
-    void loadHeroMode();
-    return () => { isMounted = false; };
-  }, [completeRefreshTask, refreshKey]);
+    // Legacy slide data is only consumed by the desktop HeroSection.
+    // Android and mobile web use NativeHomeHero and must not fetch old slides.
+    if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
+      setHeroSlidesLoaded(true);
+      if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
+      return;
+    }
 
-  useEffect(() => {
     let isMounted = true;
     let requestInFlight = false;
     let hasLoaded = false;
 
-    // Load active hero slides on mobile too: the compact mobile hero uses the first
-    // admin-managed slide as its background image.
     const loadHeroSlides = async () => {
       if (requestInFlight || hasLoaded) return;
       requestInFlight = true;
@@ -261,7 +250,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, [completeRefreshTask, refreshKey]);
+  }, [completeRefreshTask, refreshKey, isMobileViewport]);
 
   useEffect(() => {
     setIsLoadingPromotions(true);
@@ -335,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
-      {(Capacitor.getPlatform() === 'android' || (Capacitor.getPlatform() !== 'android' && isMobileViewport)) && heroMode === 'homepage' && (
+      {(Capacitor.getPlatform() === 'android' || isMobileViewport) && (
         <NativeHomeHero
           settings={homeAppearance}
           searchValue={androidSearchQuery}
@@ -349,8 +338,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {(Capacitor.getPlatform() === 'android' ? heroMode === 'slide' : (!isMobileViewport || heroMode === 'slide')) && (
-        <m.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
+      {Capacitor.getPlatform() !== 'android' && !isMobileViewport && (
+        <m.div {...reveal(0.04)} className="yuku-home-hero block">
           <HeroSection
             onExploreClick={() => onNavigate('/talent')}
             onSearch={handleSearch}

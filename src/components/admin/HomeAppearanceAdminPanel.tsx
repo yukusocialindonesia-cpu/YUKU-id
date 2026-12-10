@@ -205,7 +205,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
   const previewStageStyle = {
     '--yuku-home-background': previewBackground,
     '--yuku-home-background-position': settings.home_bg_x + '% ' + settings.home_bg_y + '%',
-    '--yuku-home-background-zoom': settings.home_bg_zoom + '%',
+    '--yuku-home-background-zoom': String(settings.home_bg_zoom / 100),
     '--yuku-home-text-color': settings.home_text_color,
     '--yuku-home-text-align': settings.home_text_align,
     '--yuku-home-text-width': settings.home_text_width + 'px',
@@ -219,8 +219,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     isolation: 'isolate',
     overflow: 'visible',
     background: previewBackground,
-    backgroundSize: '100% 100%, max(100%, ' + settings.home_bg_zoom + '%) auto',
-    backgroundPosition: 'center center, ' + settings.home_bg_x + '% ' + settings.home_bg_y + '%',
     backgroundColor: settings.home_bg_color,
   } as React.CSSProperties;
 

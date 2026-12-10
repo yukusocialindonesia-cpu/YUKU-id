@@ -22,21 +22,30 @@
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 44px) 0 20px !important;
+    padding: calc(var(--yuku-native-safe-top) + 44px) 0 12px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
     z-index: 4 !important;
-    background: var(--yuku-home-background, #6819C8) !important;
-    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
-    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
+    background: var(--yuku-home-header-background, #6819C8) !important;
+    background-image: none !important;
   }
 
   /* The approved transition is a short 58px fade at the hero/feed boundary. */
   .native-android .yuku-app-home .yuku-home-purple-stage::before {
-    content: none !important;
-    display: none !important;
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background: var(--yuku-home-background, #6819C8) !important;
+    background-size: 100% 100%, cover !important;
+    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
+    background-repeat: no-repeat, no-repeat !important;
+    transform: scale(var(--yuku-home-background-zoom, 1)) !important;
+    transform-origin: var(--yuku-home-background-position, 50% 50%) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage::after {
@@ -153,7 +162,7 @@
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 5 !important;
-    padding: 12px 18px 64px !important;
+    padding: 12px 18px 44px !important;
     padding-top: 12px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;

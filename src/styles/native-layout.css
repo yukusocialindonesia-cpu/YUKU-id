@@ -130,24 +130,12 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* =========================================================
-   NATIVE APP — global status-bar safe area for every route.
-   Apply once at the shared content boundary so pages do not
-   need individual offsets and never stack the inset twice.
-   ========================================================= */
-.native-app .yuku-app-shell > main {
-  padding-top: var(--yuku-native-safe-top) !important;
-}
-
-/* Non-home routes: keep the status-bar safe-area band fully opaque white.
-   Beranda is intentionally excluded to preserve its existing hero treatment. */
-.native-app .yuku-app-shell > main:not(:has(.yuku-app-home)) {
-  background-image: linear-gradient(
-    to bottom,
-    #FFFFFF 0,
-    #FFFFFF var(--yuku-native-safe-top),
-    transparent var(--yuku-native-safe-top)
-  ) !important;
+/* Android non-home routes use a native, non-overlay status bar.
+   The WebView already starts below the system bar: do not add a second
+   CSS safe-area inset here. Beranda keeps its dedicated hero geometry. */
+.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
+  padding-top: 0 !important;
+  background-image: none !important;
 }
 
 /* Talent detail owns its small content gap; the shell already owns the
@@ -438,18 +426,8 @@ html {
   -webkit-backdrop-filter: none !important;
   isolation: isolate;
 }
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  content: "" !important;
-  position: absolute !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  top: calc(-1 * var(--yuku-native-safe-top)) !important;
-  left: -100vw !important;
-  width: 200vw !important;
-  height: var(--yuku-native-safe-top) !important;
-  background: #FFFFFF !important;
-  opacity: 1 !important;
-}
+/* Jelajah no longer paints a synthetic safe-area strip. Android's native
+   status bar owns that area; the sticky filter owns only page content. */
 
 /* Narrow-screen native dock dimensions are handled by the canonical rule below. */
 
@@ -1327,5 +1305,26 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
     border-radius: 24px !important;
+  }
+}
+
+
+/* ANDROID SAFE-AREA AUTHORITY
+   Native status bar is non-overlay on every route except Beranda.
+   Keep the WebView content edge flush with the native status bar and
+   avoid duplicate top padding or pseudo-element safe-area bands. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
+    padding-top: 0 !important;
+    background-image: none !important;
+  }
+
+  .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
+    padding-top: 0 !important;
+  }
+
+  .native-android .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
+    content: none !important;
+    display: none !important;
   }
 }

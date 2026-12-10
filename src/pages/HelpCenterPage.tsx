@@ -21,7 +21,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
+    <div className="yuku-native-page-top relative isolate min-h-screen overflow-hidden bg-[#F7F7F8] py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-[#E7E7EB] bg-white px-6 py-8 text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:px-10">
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-1 block">

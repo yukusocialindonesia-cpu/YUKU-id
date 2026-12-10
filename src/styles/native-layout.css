@@ -1322,3 +1322,13 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     padding-top: 0 !important;
   }
 }
+
+
+/* WEB MOBILE: the banner artwork is absolutely positioned, so give its
+   frame an intrinsic height instead of allowing the frame to collapse. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
+    aspect-ratio: 16 / 9 !important;
+    min-height: 180px !important;
+  }
+}

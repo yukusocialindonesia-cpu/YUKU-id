@@ -299,13 +299,16 @@
 }
 
 
-/* Mobile web homepage: render the same configured artwork and hero treatment
-   as Android, without applying native header or safe-area behavior. */
+/* Mobile web homepage: mirror Android hero geometry, including the same 24px minimum top safe area. */
 @media (max-width: 767px) {
   /* Match Android: the brand row overlays the hero artwork instead of taking
      a separate white header slot above it. Hide only the website header on Beranda. */
   html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > .yuku-app-header {
     display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    --yuku-web-home-safe-top: max(env(safe-area-inset-top, 0px), 24px);
   }
 
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
@@ -316,10 +319,10 @@
     z-index: 40 !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    max-height: 44px !important;
-    padding: 0 16px !important;
+    height: calc(var(--yuku-web-home-safe-top) + 44px) !important;
+    min-height: calc(var(--yuku-web-home-safe-top) + 44px) !important;
+    max-height: calc(var(--yuku-web-home-safe-top) + 44px) !important;
+    padding: var(--yuku-web-home-safe-top) 16px 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -340,7 +343,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: 44px 0 12px !important;
+    padding: calc(var(--yuku-web-home-safe-top) + 44px) 0 12px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;

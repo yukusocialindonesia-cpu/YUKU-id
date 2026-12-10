@@ -11,6 +11,14 @@ const config: CapacitorConfig = {
   },
   ios: { contentInset: 'automatic' },
   plugins: {
+    // Capacitor 8 owns Android edge-to-edge and safe-area insets.
+    // Keep one native inset listener; do not install a second custom listener.
+    SystemBars: {
+      insetsHandling: 'css',
+      initialViewportFitValueHint: 'cover',
+      style: 'LIGHT',
+      hidden: false,
+    },
     // Route fetch/XHR through Android/iOS native networking instead of WebView fetch.
     // This addresses WebView-level `TypeError: Failed to fetch` in Supabase requests.
     CapacitorHttp: {

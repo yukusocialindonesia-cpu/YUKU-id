@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
+
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -31,7 +32,7 @@ const HIDE_BOTTOM_NAV: string[] = [
 
 /**
  * Layout utama. TIDAK memeriksa auth sendiri:
- * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari useAuth() (AuthContext).
+ * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari AuthContext.
  * <Navbar> adalah satu-satunya <header> di seluruh aplikasi.
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
@@ -49,20 +50,19 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     }
     return currentPath === route;
   });
+
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Keep Beranda's hero artwork behind the status bar. Other routes use
-    // the native non-overlay status bar with a white background and dark icons.
+    // Capacitor 8 SystemBars owns Android edge-to-edge and inset delivery.
+    // Only switch status-bar icon contrast by route; never replace its native
+    // WindowInsets listener or try to emulate a non-overlay status bar.
     const isHome = currentPath === '/';
-    void import('@capacitor/status-bar').then(async ({ StatusBar, Style }) => {
-      await StatusBar.setOverlaysWebView({ overlay: isHome });
-      if (!isHome) {
-        await StatusBar.setBackgroundColor({ color: '#FFFFFF' });
-      }
-      await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
+    void SystemBars.setStyle({
+      style: isHome ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      bar: SystemBarType.StatusBar,
     }).catch((error) => {
-      console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
+      console.warn('YUKU: gaya status bar native gagal diperbarui.', error);
     });
   }, [currentPath]);
 

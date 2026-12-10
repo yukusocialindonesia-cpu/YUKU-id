@@ -130,11 +130,11 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* Android non-home routes use a native, non-overlay status bar.
-   The WebView already starts below the system bar: do not add a second
-   CSS safe-area inset here. Beranda keeps its dedicated hero geometry. */
-.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
-  padding-top: 0 !important;
+/* Android 15+ / target SDK 35+ is edge-to-edge. The shared main boundary
+   reserves exactly one top inset for ordinary routes. Beranda owns its hero
+   inset; Jelajah owns it inside the sticky filter surface. */
+.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+  padding-top: var(--yuku-native-safe-top) !important;
   background-image: none !important;
 }
 

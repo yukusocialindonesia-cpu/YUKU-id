@@ -90,7 +90,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
     const talentWorkspaceAvailable = accessSnapshot
       ? accessSnapshot.capabilities.talent?.status === 'approved'
       : role === 'talent';
-    if (role === 'admin' || talentWorkspaceAvailable || !customerAvailable) {
+    if (role === 'admin' || !customerAvailable) {
       setProfile(null);
       setIsLoading(false);
       onNavigateRef.current(

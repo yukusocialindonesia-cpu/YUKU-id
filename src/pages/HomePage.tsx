@@ -211,12 +211,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   }, [completeRefreshTask, refreshKey]);
 
   useEffect(() => {
+    // Legacy slide data is only consumed by the desktop HeroSection.
+    // Android and mobile web use NativeHomeHero and must not fetch old slides.
+    if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
+      setHeroSlidesLoaded(true);
+      if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
+      return;
+    }
+
     let isMounted = true;
     let requestInFlight = false;
     let hasLoaded = false;
 
-    // Load active hero slides on mobile too: the compact mobile hero uses the first
-    // admin-managed slide as its background image.
     const loadHeroSlides = async () => {
       if (requestInFlight || hasLoaded) return;
       requestInFlight = true;
@@ -244,7 +250,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, [completeRefreshTask, refreshKey]);
+  }, [completeRefreshTask, refreshKey, isMobileViewport]);
 
   useEffect(() => {
     setIsLoadingPromotions(true);

@@ -1,6 +1,12 @@
 import React, { useEffect } from 'react';
 import { Menu as MenuIcon } from 'lucide-react';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
+
+interface YukuSystemBarsPlugin {
+  setRouteMode(options: { home: boolean }): Promise<void>;
+}
+
+const YukuSystemBars = registerPlugin<YukuSystemBarsPlugin>('YukuSystemBars');
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -52,17 +58,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Keep Beranda's hero artwork behind the status bar. Other routes use
-    // the native non-overlay status bar with a white background and dark icons.
+    // One native owner controls the status-bar surface and icon contrast.
+    // The legacy StatusBar plugin remains responsible only for the existing
+    // home/non-home WebView geometry; it no longer paints the bar background.
     const isHome = currentPath === '/';
-    void import('@capacitor/status-bar').then(async ({ StatusBar, Style }) => {
+    void (async () => {
+      const { StatusBar, Style } = await import('@capacitor/status-bar');
       await StatusBar.setOverlaysWebView({ overlay: isHome });
-      if (!isHome) {
-        await StatusBar.setBackgroundColor({ color: '#FFFFFF' });
-      }
+      await YukuSystemBars.setRouteMode({ home: isHome });
       await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
-    }).catch((error) => {
-      console.warn('YUKU: gaya status bar Android tidak dapat diperbarui.', error);
+    })().catch((error) => {
+      console.warn('YUKU: pengaturan system bar native gagal.', error);
     });
   }, [currentPath]);
 

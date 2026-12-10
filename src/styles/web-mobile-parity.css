@@ -362,6 +362,7 @@
 }
 
 
+@media (max-width: 767px) {
 /* Android Beranda parity: exact native mobile rules mirrored for browser phones. */
   html:not(.native-app) .yuku-app-home .yuku-home-mode-joined {
     gap: 10px !important;

@@ -85,3 +85,10 @@
 @media (prefers-reduced-motion: reduce) {
   .yuku-activity-icon::after { animation: none !important; }
 }
+
+/* Compact Home activity tiles on Android only; preserve the shared icon on Jelajah. */
+.yuku-android-activity-card .yuku-activity-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.875rem;
+}

@@ -54,9 +54,6 @@
   border-radius: 16px !important;
   box-shadow: 0 2px 9px rgba(40, 19, 61, .06) !important;
 }
-.native-app .yuku-app-community {
-  padding: 8px 0 0 !important;
-}
 .native-app .yuku-app-community section {
   border-color: #E7E7EB !important;
   border-radius: 16px !important;
@@ -69,9 +66,6 @@
 .native-app .yuku-app-community select {
   border-radius: 11px !important;
   background: #FBF9FE !important;
-}
-.native-app .yuku-app-profile {
-  padding: 12px 0 0 !important;
 }
 .native-app .yuku-app-profile form {
   border-radius: 18px !important;
@@ -138,11 +132,11 @@
   background-image: none !important;
 }
 
-/* Talent detail owns its small content gap; the shell already owns the
-   Android status-bar inset, so do not repeat the inset in the page padding. */
-@media (max-width: 639px) {
-  .native-app .yuku-talent-detail {
-    padding-top: 0.5rem !important;
+/* All ordinary Android route roots share one 12px content gap after the
+   shell-owned status-bar inset. Beranda and Jelajah keep their own safe areas. */
+@media (max-width: 767px) {
+  .native-android .yuku-native-page-top {
+    padding-top: 12px !important;
   }
 }
 

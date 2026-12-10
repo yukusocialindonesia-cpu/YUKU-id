@@ -22,7 +22,7 @@ interface HomePageProps {
   isActive?: boolean;
 }
 
-const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v1';
+const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v2';
 const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
 
 const DEFAULT_HOME_APPEARANCE = {

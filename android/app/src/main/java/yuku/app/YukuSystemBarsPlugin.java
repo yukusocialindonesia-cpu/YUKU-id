@@ -5,11 +5,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.Plugin;
@@ -20,7 +17,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "YukuSystemBars")
 public class YukuSystemBarsPlugin extends Plugin {
     private View statusBarSurface;
-    private ViewGroup content;
+    private FrameLayout decor;
 
     @PluginMethod
     public void setRouteMode(PluginCall call) {
@@ -33,35 +30,29 @@ public class YukuSystemBarsPlugin extends Plugin {
                 new WindowInsetsControllerCompat(window, window.getDecorView());
             controller.setAppearanceLightStatusBars(!isHome);
 
-            View root = getActivity().findViewById(android.R.id.content);
-            if (!(root instanceof ViewGroup)) {
-                call.reject("Root Android content view tidak tersedia");
+            View decorView = window.getDecorView();
+            if (!(decorView instanceof FrameLayout)) {
+                call.reject("Android decor view bukan FrameLayout");
                 return;
             }
-            content = (ViewGroup) root;
+            decor = (FrameLayout) decorView;
 
-            if (statusBarSurface == null || statusBarSurface.getParent() != content) {
+            if (statusBarSurface == null || statusBarSurface.getParent() != decor) {
                 statusBarSurface = new View(getContext());
                 statusBarSurface.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 statusBarSurface.setClickable(false);
                 statusBarSurface.setFocusable(false);
-                statusBarSurface.setElevation(16f * getContext().getResources().getDisplayMetrics().density);
                 FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     statusBarHeight(),
                     Gravity.TOP
                 );
-                content.addView(statusBarSurface, params);
-
-                ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
-                    updateSurfaceHeight(insets.getInsets(WindowInsetsCompat.Type.statusBars()).top);
-                    return insets;
-                });
-                ViewCompat.requestApplyInsets(content);
+                decor.addView(statusBarSurface, params);
             }
 
+            // This native surface occupies the actual system-bar region. It does
+            // not change WebView sizing, page padding, or any route's CSS layout.
             statusBarSurface.setBackgroundColor(isHome ? Color.TRANSPARENT : Color.WHITE);
-            updateSurfaceHeight(currentStatusBarHeight());
             statusBarSurface.bringToFront();
             call.resolve();
         });
@@ -74,25 +65,5 @@ public class YukuSystemBarsPlugin extends Plugin {
         return resourceId > 0
             ? getContext().getResources().getDimensionPixelSize(resourceId)
             : (int) (24 * getContext().getResources().getDisplayMetrics().density);
-    }
-
-    private int currentStatusBarHeight() {
-        if (content != null) {
-            WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(content);
-            if (insets != null) {
-                int top = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
-                if (top > 0) return top;
-            }
-        }
-        return statusBarHeight();
-    }
-
-    private void updateSurfaceHeight(int height) {
-        if (statusBarSurface == null || height <= 0) return;
-        ViewGroup.LayoutParams existing = statusBarSurface.getLayoutParams();
-        if (existing != null && existing.height != height) {
-            existing.height = height;
-            statusBarSurface.setLayoutParams(existing);
-        }
     }
 }

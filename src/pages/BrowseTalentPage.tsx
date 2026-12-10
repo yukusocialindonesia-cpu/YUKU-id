@@ -502,11 +502,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-[#F4F4F6] pb-2 pt-1 sm:pb-0 sm:pt-0">
+        <div className={`yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
-          <div className="flex items-center gap-2 sm:block">
+          <div className={`flex items-center ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:block`}>
           <div className="relative min-w-0 flex-1 rounded-xl border border-[#E7E7EB] bg-white shadow-sm sm:w-full sm:flex-none">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
@@ -525,7 +525,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className="relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden"
+            className={`relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${isAndroidNative ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -534,16 +534,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
 
           {/* Row 2: GPS location and city selector share one line */}
-          <div className="flex items-center gap-2">
+          <div className={`flex items-center ${isAndroidNative ? "gap-1.5" : "gap-2"}`}>
             <button
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden"
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center ${isAndroidNative ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>{gpsLoading ? 'Mencari...' : customerLocation ? 'Lokasi Aktif' : 'Gunakan Lokasi Saya'}</span>
+              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (isAndroidNative ? 'GPS aktif' : 'Lokasi Aktif') : (isAndroidNative ? 'Pakai GPS' : 'Gunakan Lokasi Saya')}</span>
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter

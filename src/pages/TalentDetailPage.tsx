@@ -587,7 +587,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="yuku-talent-detail yuku-native-page-top pt-[calc(max(var(--yuku-native-safe-top,env(safe-area-inset-top,0px)),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F4F4F6]">
+    <div className="yuku-talent-detail pt-[calc(max(var(--yuku-native-safe-top,env(safe-area-inset-top,0px)),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F4F4F6]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button

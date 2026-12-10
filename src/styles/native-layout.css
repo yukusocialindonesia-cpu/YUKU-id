@@ -17,9 +17,7 @@
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Single scroll clearance for the fixed dock and Android system area. */
-  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  /* Home scroll clearance is centralized in homepage-android-hero.css. */
 }
 
 .native-app .yuku-app-home > section:first-of-type > div {

@@ -130,11 +130,11 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* Android non-home routes use a native, non-overlay status bar.
-   The WebView already starts below the system bar: do not add a second
-   CSS safe-area inset here. Beranda keeps its dedicated hero geometry. */
-.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
-  padding-top: 0 !important;
+/* Android 15+ / target SDK 35+ is edge-to-edge. The shared main boundary
+   reserves exactly one top inset for ordinary routes. Beranda owns its hero
+   inset; Jelajah owns it inside the sticky filter surface. */
+.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+  padding-top: var(--yuku-native-safe-top) !important;
   background-image: none !important;
 }
 
@@ -1326,14 +1326,5 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-android .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
     content: none !important;
     display: none !important;
-  }
-}
-
-/* Auth screens do not render the floating app dock. Reserve the Android
-   navigation-bar safe area after the full auth content (including the
-   SafetyPledgeBanner), so system navigation controls never cover the footer. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-auth-page) > main {
-    padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
   }
 }

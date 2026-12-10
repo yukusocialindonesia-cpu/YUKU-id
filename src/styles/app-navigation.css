@@ -337,13 +337,7 @@ html, body, #root {
   /* Activity panel and tiles are styled in homepage.css as the single Android source. */
 
 
-  /* Preserve the fixed five-tab dock; only give the scrollport room beneath it. */
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
-    /* Reserve the full floating dock height plus Android system inset so
-       the next section's quick filters can scroll completely above the dock. */
-    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
+  /* Home scroll clearance is centralized in homepage-android-hero.css. */
 
   .native-android .yuku-app-bottom-nav {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;

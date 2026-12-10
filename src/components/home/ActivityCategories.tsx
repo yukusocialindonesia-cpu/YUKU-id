@@ -100,7 +100,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
           {loading && categories.length === 0 ? (
             <div
-              className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+              className={`grid grid-cols-3 ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
               aria-label="Memuat kategori teman"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (

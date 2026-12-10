@@ -29,7 +29,7 @@
     overflow: visible !important;
     z-index: 4 !important;
     background: var(--yuku-home-background, #6819C8) !important;
-    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
+    background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) 100% !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }
 

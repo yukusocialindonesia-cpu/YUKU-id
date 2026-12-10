@@ -1,15 +1,14 @@
-/* Native homepage uses the document/page scroll. Do not rely on main padding
-   for clearance because the fixed bottom navigation overlays the viewport. */
-/* Native app: make the shared main area the actual vertical scroll
-   container. The fixed bottom tabs stay outside it, so content can move
-   completely above the navigation instead of scrolling behind it. */
-.native-app .yuku-app-shell:has(.yuku-app-home) {
+/* Android native route layout authority.
+   One viewport-sized shell owns scrolling; the floating dock stays fixed.
+   Beranda keeps its dedicated scroll geometry below. Jelajah keeps its sticky
+   filter safe-area owner; ordinary routes receive the top inset on main. */
+.native-android .yuku-app-shell:has(.yuku-app-bottom-nav) {
   height: 100dvh !important;
   min-height: 100dvh !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
 }
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+.native-android .yuku-app-shell:has(.yuku-app-bottom-nav) > main:not(:has(.yuku-app-home)) {
   flex: 1 1 0% !important;
   min-height: 0 !important;
   margin-bottom: 0 !important;
@@ -17,11 +16,16 @@
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Single scroll clearance for the fixed dock and Android system area. */
-  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+}
+.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+  padding-top: var(--yuku-native-safe-top) !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
 }
 
+/* Beranda uses its own main scrollport and reserves the dock clearance there. */
 .native-app .yuku-app-home > section:first-of-type > div {
   border: 0 !important;
   border-radius: 20px !important;

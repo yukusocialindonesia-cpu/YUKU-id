@@ -190,6 +190,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   }, [refreshKey, refreshing]);
 
   useEffect(() => {
+    if (!isActive) return;
     let isMounted = true;
     const loadHomeAppearance = async () => {
       try {
@@ -208,9 +209,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     };
     void loadHomeAppearance();
     return () => { isMounted = false; };
-  }, [completeRefreshTask, refreshKey]);
+  }, [completeRefreshTask, isActive, refreshKey]);
 
   useEffect(() => {
+    if (!isActive) return;
     // Legacy slide data is only consumed by the desktop HeroSection.
     // Android and mobile web use NativeHomeHero and must not fetch old slides.
     if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
@@ -250,9 +252,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       window.removeEventListener('online', loadHeroSlides);
     };
-  }, [completeRefreshTask, refreshKey, isMobileViewport]);
+  }, [completeRefreshTask, isActive, refreshKey, isMobileViewport];
 
   useEffect(() => {
+    if (!isActive) return;
     setIsLoadingPromotions(true);
     const target = promoSectionRef.current;
     if (!target) return;
@@ -293,7 +296,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       isMounted = false;
       observer?.disconnect();
     };
-  }, [refreshKey]);
+  }, [isActive, refreshKey]);
 
   const handleSearch = (activity: string, city: string) => {
     onNavigate('/talent', { activity, city });
@@ -358,7 +361,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       </m.div>
 
       <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
-        <ActivityCategories onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} />
+        <ActivityCategories onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} isActive={isActive} />
       </m.div>
 
       <m.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">

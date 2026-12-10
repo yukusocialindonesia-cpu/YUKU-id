@@ -114,7 +114,7 @@ const getTalentApprovalBlockReason = (talent: TalentCurationItem): string | null
   if (
     !talent.ktp_storage_path ||
     !talent.selfie_storage_path ||
-    !/^\\d{16}$/.test(talent.ktp_number || '')
+    !/^\d{16}$/.test(talent.ktp_number || '')
   ) {
     return 'Dokumen KTP, swafoto, dan NIK 16 digit harus lengkap sebelum disetujui.';
   }

@@ -613,6 +613,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
+    background: var(--yuku-home-background, #6819C8) !important;
     position: relative !important;
     isolation: isolate !important;
     display: block !important;

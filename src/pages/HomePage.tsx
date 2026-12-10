@@ -363,7 +363,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
-      {Capacitor.getPlatform() === 'android' && heroMode === 'homepage' && (
+      {(Capacitor.getPlatform() === 'android' || (Capacitor.getPlatform() !== 'android' && isMobileViewport)) && heroMode === 'homepage' && (
         <NativeHomeHero
           settings={homeAppearance}
           searchValue={androidSearchQuery}

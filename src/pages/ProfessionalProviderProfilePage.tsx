@@ -98,7 +98,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
 
   return (
     <div className="min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
-      <div className="yuku-professional-provider-page yuku-native-page-top bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-12 pt-4 text-white sm:px-4 sm:pb-16 sm:pt-5">
+      <div className="yuku-professional-provider-page bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-12 pt-4 text-white sm:px-4 sm:pb-16 sm:pt-5">
         <div className="mx-auto max-w-4xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke jasa profesional</button>
           <div className="flex items-center gap-3 sm:gap-4">

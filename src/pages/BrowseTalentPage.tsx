@@ -53,6 +53,7 @@ interface BrowseTalentPageProps {
   initialCity?: string;
   initialMode?: string;
   initialSearch?: string;
+  isActive?: boolean;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
@@ -61,6 +62,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   initialCity = 'Semua Kota',
   initialMode = 'all',
   initialSearch = '',
+  isActive = true,
   onNavigate,
 }) => {
   const { user } = useAuth();
@@ -79,6 +81,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const loadingMoreRef = useRef(false);
   const searchRequestRef = useRef(0);
   const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null);
+  const promotionsRequestedRef = useRef(false);
+  const citiesRequestedRef = useRef(false);
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [activePromotionIndex, setActivePromotionIndex] = useState(0);
   const [showMoreFilters, setShowMoreFilters] = useState(false);
@@ -252,13 +256,19 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   };
 
   useEffect(() => {
+    // Hidden Jelajah stays mounted to preserve scroll and filters, but must not
+    // continue marketplace requests while another page is active.
+    if (!isActive) {
+      searchRequestRef.current += 1;
+      return;
+    }
     // Invalidate in-flight pagination immediately, including during the search debounce.
     searchRequestRef.current += 1;
     const timer = window.setTimeout(() => {
       void loadMarketplaceData(searchQuery);
     }, searchQuery.trim() ? 350 : 0);
     return () => window.clearTimeout(timer);
-  }, [searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice, minRating]);
+  }, [isActive, searchQuery, nearestTalentDistances, selectedActivity, selectedCity, selectedGender, selectedMode, sortBy, minPrice, maxPrice, minRating]);
 
   const loadNextTalentBatch = async () => {
     if (loadingMoreRef.current || !hasMoreTalents) return;
@@ -298,6 +308,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   // Promosi dimuat terpisah agar gangguan tabel promosi tidak menghambat katalog Talent.
   useEffect(() => {
+    if (!isActive || promotionsRequestedRef.current) return;
+    promotionsRequestedRef.current = true;
     let isMounted = true;
     fetchPromotionsFromSupabase()
       .then((items) => {
@@ -310,10 +322,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isActive]);
 
   useEffect(() => {
-    if (promotions.length < 2) {
+    if (!isActive || promotions.length < 2) {
       setActivePromotionIndex(0);
       return;
     }
@@ -321,7 +333,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
       setActivePromotionIndex((current) => (current + 1) % promotions.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [promotions.length]);
+  }, [isActive, promotions.length]);
 
   useEffect(() => {
     setSelectedActivity(initialActivity);
@@ -333,6 +345,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // currently paginated Talent cards, so a city is not hidden just because
   // its Talent appears on a later results page.
   useEffect(() => {
+    if (!isActive || citiesRequestedRef.current) return;
+    citiesRequestedRef.current = true;
     let isMounted = true;
     fetchAllPublicTalentCities()
       .then((cities) => {
@@ -349,7 +363,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isActive]);
 
   const talentCities = allTalentCities.length
     ? allTalentCities
@@ -434,7 +448,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   useEffect(() => {
     const sentinel = loadMoreSentinelRef.current;
-    if (!sentinel || loading || loadingMoreTalents || loadMoreError) return;
+    if (!isActive || !sentinel || loading || loadingMoreTalents || loadMoreError) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -450,7 +464,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [loading, loadingMoreTalents, loadMoreError, visibleTalentCount, filteredTalents.length, hasMoreTalents, talents.length]);
+  }, [isActive, loading, loadingMoreTalents, loadMoreError, visibleTalentCount, filteredTalents.length, hasMoreTalents, talents.length]);
 
   // Setiap perubahan filter memulai kembali tampilan dari 12 kartu pertama.
   useEffect(() => {

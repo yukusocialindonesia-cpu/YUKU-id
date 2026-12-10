@@ -417,10 +417,9 @@ html {
   padding-right: 12px !important;
   top: 0 !important;
   z-index: 40 !important;
-  /* Preserve the status-bar background while raising Jelajah controls. */
+  /* Safe-area height and top canvas are owned by homepage.css.
+     Keep this rule limited to sticky positioning, not a second top inset. */
   margin-top: 0 !important;
-  padding-top: 2px !important;
-  background: #F7F7F8 !important;
   opacity: 1 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1310,21 +1309,16 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
 
 /* ANDROID SAFE-AREA AUTHORITY
-   Native status bar is non-overlay on every route except Beranda.
-   Keep the WebView content edge flush with the native status bar and
-   avoid duplicate top padding or pseudo-element safe-area bands. */
+   Beranda owns its hero inset. Jelajah owns its inset inside the sticky
+   filter surface (homepage.css). Other native routes receive one inset
+   at the shared main boundary so content never rises beneath the status bar. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
-    padding-top: 0 !important;
+  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+    padding-top: var(--yuku-native-safe-top) !important;
     background-image: none !important;
   }
 
   .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
     padding-top: 0 !important;
-  }
-
-  .native-android .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-    content: none !important;
-    display: none !important;
   }
 }

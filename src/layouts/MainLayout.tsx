@@ -54,12 +54,10 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
 
-    // Capacitor 8 SystemBars owns Android edge-to-edge and inset delivery.
-    // Only switch status-bar icon contrast by route; never replace its native
-    // WindowInsets listener or try to emulate a non-overlay status bar.
-    const isHome = currentPath === '/';
+    // All native route top surfaces are white, so keep dark status-bar icons
+    // consistently. Capacitor remains the sole owner of WindowInsets delivery.
     void SystemBars.setStyle({
-      style: isHome ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      style: SystemBarsStyle.Light,
       bar: SystemBarType.StatusBar,
     }).catch((error) => {
       console.warn('YUKU: gaya status bar native gagal diperbarui.', error);

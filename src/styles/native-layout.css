@@ -1,15 +1,14 @@
-/* Native homepage uses the document/page scroll. Do not rely on main padding
-   for clearance because the fixed bottom navigation overlays the viewport. */
-/* Native app: make the shared main area the actual vertical scroll
-   container. The fixed bottom tabs stay outside it, so content can move
-   completely above the navigation instead of scrolling behind it. */
-.native-app .yuku-app-shell:has(.yuku-app-home) {
+/* Android native route layout authority.
+   One viewport-sized shell owns scrolling; the floating dock stays fixed.
+   Beranda keeps its dedicated scroll geometry below. Jelajah keeps its sticky
+   filter safe-area owner; ordinary routes receive the top inset on main. */
+.native-android .yuku-app-shell:has(.yuku-app-bottom-nav) {
   height: 100dvh !important;
   min-height: 100dvh !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
 }
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+.native-android .yuku-app-shell:has(.yuku-app-bottom-nav) > main:not(:has(.yuku-app-home)) {
   flex: 1 1 0% !important;
   min-height: 0 !important;
   margin-bottom: 0 !important;
@@ -17,11 +16,33 @@
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Single scroll clearance for the fixed dock and Android system area. */
-  padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(108px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+}
+.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+  padding-top: var(--yuku-native-safe-top) !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
 }
 
+/* Beranda retains its own main scrollport and dock clearance. */
+.native-android .yuku-app-shell:has(.yuku-app-home) {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+.native-android .yuku-app-shell:has(.yuku-app-home) > main {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+}
 .native-app .yuku-app-home > section:first-of-type > div {
   border: 0 !important;
   border-radius: 20px !important;
@@ -130,13 +151,7 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* Android 15+ / target SDK 35+ is edge-to-edge. The shared main boundary
-   reserves exactly one top inset for ordinary routes. Beranda owns its hero
-   inset; Jelajah owns it inside the sticky filter surface. */
-.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
-  padding-top: var(--yuku-native-safe-top) !important;
-  background-image: none !important;
-}
+/* Top inset is owned by the route layout block above. */
 
 /* Talent detail owns its small content gap; the shell already owns the
    Android status-bar inset, so do not repeat the inset in the page padding. */
@@ -1309,22 +1324,3 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* ANDROID SAFE-AREA AUTHORITY
-   Native status bar is non-overlay on every route except Beranda.
-   Keep the WebView content edge flush with the native status bar and
-   avoid duplicate top padding or pseudo-element safe-area bands. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)) {
-    padding-top: 0 !important;
-    background-image: none !important;
-  }
-
-  .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
-    padding-top: 0 !important;
-  }
-
-  .native-android .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-    content: none !important;
-    display: none !important;
-  }
-}

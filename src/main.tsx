@@ -25,11 +25,10 @@ if (Capacitor.getPlatform() === 'android') {
   document.documentElement.classList.add('native-android');
   document.body.classList.add('native-android');
 
-  // Keep the WebView canvas purple before React replaces the static loading
-  // surface. The website's gray body utility otherwise flashes through the
-  // native launch-to-first-frame handoff.
-  document.documentElement.style.backgroundColor = '#F7F7F8';
-  document.body.style.backgroundColor = '#F7F7F8';
+  // Match the native status-bar surface during the launch-to-first-frame
+  // handoff so no gray or legacy brand color flashes behind the WebView.
+  document.documentElement.style.backgroundColor = '#FFFFFF';
+  document.body.style.backgroundColor = '#FFFFFF';
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', '#FFFFFF');
 }
 
@@ -133,10 +132,9 @@ function NativeUpdateReady() {
   return null;
 }
 
-// Render React immediately. Android's native launch theme already defines
-// the initial purple status/navigation surface; waiting for StatusBar bridge
-// calls here kept the native splash visible until all three calls completed.
-// MainLayout updates status-bar appearance after React has mounted.
+// Render React immediately. The native launch theme and WebView canvas
+// share a white top surface; MainLayout applies the matching status-bar icon
+// appearance after React has mounted.
 createRoot(rootElement).render(
   <>
     <NativeUpdateReady />

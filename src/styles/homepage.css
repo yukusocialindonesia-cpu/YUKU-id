@@ -516,13 +516,13 @@
 
   /* Featured talent is a horizontal discovery rail, not a squeezed grid. */
   .native-app .yuku-app-home .yuku-home-featured {
-    padding: 12px 0 11px !important;
+    padding: 15px 0 14px !important;
     background: #FFFFFF !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured > div > div:first-child {
     align-items: center !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 10px !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured > div > div:first-child span {
@@ -534,7 +534,7 @@
 
   .native-app .yuku-app-home .yuku-home-featured h2 {
     color: #292333 !important;
-    font-size: 18px !important;
+    font-size: 20px !important;
     font-weight: 900 !important;
     letter-spacing: -.045em !important;
     line-height: 1.12 !important;
@@ -548,10 +548,10 @@
   }
 
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: clamp(164px, 52vw, 196px) !important;
-    min-width: 164px !important;
-    max-width: 196px !important;
-    flex: 0 0 clamp(164px, 52vw, 196px) !important;
+    width: 60vw !important;
+    min-width: 166px !important;
+    max-width: 220px !important;
+    flex: 0 0 60vw !important;
     border-radius: 17px !important;
   }
 
@@ -565,7 +565,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: 4 / 5 !important;
   }
 
   /* Professional services: readable two-column cards with consistent spacing. */
@@ -895,6 +895,30 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button:focus-visible {
     outline: 2px solid #6819C8 !important;
     outline-offset: 2px !important;
+  }
+
+  /* Android-only density tuning for the Talent discovery rail. */
+  .native-app.native-android .yuku-app-home .yuku-home-featured {
+    padding: 12px 0 11px !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-featured > div > div:first-child {
+    margin-bottom: 8px !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-featured h2 {
+    font-size: 18px !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: clamp(164px, 52vw, 196px) !important;
+    min-width: 164px !important;
+    max-width: 196px !important;
+    flex: 0 0 clamp(164px, 52vw, 196px) !important;
+  }
+
+  .native-app.native-android .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
+    aspect-ratio: 1 / 1 !important;
   }
 
   /* Talent cards retain their existing subtle elevation. */

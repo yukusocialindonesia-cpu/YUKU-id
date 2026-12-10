@@ -775,7 +775,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {loading && talents.length === 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[4/5] w-full rounded-[18px] border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse" />
+              <div key={i} className={`${isAndroidNative ? "aspect-[5/6] rounded-2xl" : "aspect-[4/5] rounded-[18px]"} w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
             ))}
           </div>
         ) : errorMsg ? (
@@ -836,12 +836,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             )}
           </section>
         ) : (
-          <div className="mb-4 text-center py-8 sm:py-16 bg-white/85 rounded-[28px] border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 p-5 sm:p-8 backdrop-blur-xl">
-            <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="font-bold text-slate-800 text-base mb-1">
+          <div className={`mb-4 text-center bg-white/85 border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 backdrop-blur-xl ${isAndroidNative ? "rounded-2xl px-4 py-5" : "rounded-[28px] p-5 py-8 sm:py-16 sm:p-8"}`}>
+            <Users className={`${isAndroidNative ? "h-10 w-10 mb-2" : "h-12 w-12 mb-3"} text-slate-300 mx-auto`} />
+            <h3 className={`font-bold text-slate-800 mb-1 ${isAndroidNative ? "text-sm" : "text-base"}`}>
               Tidak Ada Talent yang Sesuai Filter
             </h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mb-4">
+            <p className={`text-xs text-slate-500 max-w-sm mx-auto ${isAndroidNative ? "mb-3" : "mb-4"}`}>
               Coba ganti kategori aktivitas, pilih kota lain, atau reset filter untuk melihat seluruh profil.
             </p>
             <div className="flex flex-col items-center gap-2">

@@ -126,7 +126,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
           </button>
         ) : (
         <div className={`grid grid-cols-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 ${isAndroidNative ? "gap-2" : "gap-2.5"}`}>
-          {categories.map((category) => {
+          {(isAndroidNative ? categories.slice(0, 4) : categories).map((category) => {
             const normalizedIconName = category.icon_name.toLowerCase().replace(/[^a-z]/g, '');
             const iconName = iconMap[normalizedIconName] || 'professional';
             const expanded = expandedId === category.id;

@@ -20,7 +20,7 @@ html, body, #root {
 .native-app body,
 .native-app #root,
 .native-app .yuku-app-shell {
-  background-color: #F7F7F8 !important;
+  background-color: #FFFFFF !important;
 }
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,

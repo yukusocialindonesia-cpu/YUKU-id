@@ -11,9 +11,10 @@ interface ActivityCategoriesProps {
   refreshKey?: number;
   onRefreshComplete?: (task: string, key: number) => void;
   onViewAll?: () => void;
+  isActive?: boolean;
 }
 
-export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete, onViewAll }) => {
+export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete, onViewAll, isActive = true }) => {
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -37,10 +38,11 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   };
 
   useEffect(() => {
+    if (!isActive) return;
     void loadCategories().finally(() => {
       if (refreshKey > 0) onRefreshComplete?.('categories', refreshKey);
     });
-  }, [refreshKey, onRefreshComplete]);
+  }, [isActive, refreshKey, onRefreshComplete]);
 
   // Category names always come from Supabase so Admin edits are reflected on every surface.
   const getHomepageCategoryTitle = (category: ActivityCategory) => category.title;

@@ -63,10 +63,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     // home/non-home WebView geometry; it no longer paints the bar background.
     const isHome = currentPath === '/';
     void (async () => {
-      const { StatusBar, Style } = await import('@capacitor/status-bar');
+      const { StatusBar } = await import('@capacitor/status-bar');
       await StatusBar.setOverlaysWebView({ overlay: isHome });
       await YukuSystemBars.setRouteMode({ home: isHome });
-      await StatusBar.setStyle({ style: isHome ? Style.Light : Style.Dark });
     })().catch((error) => {
       console.warn('YUKU: pengaturan system bar native gagal.', error);
     });

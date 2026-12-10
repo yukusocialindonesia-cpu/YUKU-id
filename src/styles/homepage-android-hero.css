@@ -1,9 +1,9 @@
 /* Android homepage hero, header, search, and feed transition.
    Keep the approved final appearance in one place; avoid stacked overrides. */
 @media (max-width: 767px) {
-  /* Beranda page canvas stays white from the document through the shell.
-     Purple is owned only by the dedicated hero stage below, never by the
-     full-height app shell behind the fixed bottom dock. */
+  /* The page and fixed brand row own the white top surface.
+     The configured hero background starts at the stage content edge, not in
+     its safe-area/header padding, so it cannot paint behind the fixed header. */
   html.native-android:has(.yuku-app-home),
   .native-android body:has(.yuku-app-home),
   .native-android #root:has(.yuku-app-home),
@@ -29,6 +29,8 @@
     overflow: visible !important;
     z-index: 4 !important;
     background: var(--yuku-home-background, #6819C8) !important;
+    background-origin: content-box !important;
+    background-clip: content-box !important;
     background-size: 100% 100%, max(100%, var(--yuku-home-background-zoom, 100%)) auto !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }

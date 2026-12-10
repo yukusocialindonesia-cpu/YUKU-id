@@ -1328,17 +1328,3 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     display: none !important;
   }
 }
-
-
-/* Android 15/16 edge-to-edge: status bar is transparent by system design.
-   Give non-home routes a true white safe-area backdrop while leaving Beranda's
-   hero artwork visible behind the status bar. Native SystemBars controls icons. */
-html.native-android.native-solid-statusbar::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: max(env(safe-area-inset-top, 0px), 24px);
-  background: #FFFFFF;
-  pointer-events: none;
-  z-index: 10000;
-}

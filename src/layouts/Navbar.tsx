@@ -104,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[#E7E7EB] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
-        <div className="flex items-center justify-between gap-8 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
+        <div className="flex items-center justify-between gap-4 xl:gap-6 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
           {/* Zone 1: Single Brand Element */}
           <div className="shrink-0 flex items-center">
             <BrandLogo

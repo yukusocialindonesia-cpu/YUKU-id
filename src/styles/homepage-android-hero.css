@@ -477,7 +477,7 @@
 
   html:not(.native-app) .yuku-app-home > .yuku-home-mode {
     position: relative !important;
-    z-index: 3 !important;
+    z-index: 5 !important;
     margin-top: -20px !important;
     padding-top: 0 !important;
     background: #FFFFFF !important;

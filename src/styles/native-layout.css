@@ -25,7 +25,24 @@
   background-image: none !important;
 }
 
-/* Beranda uses its own main scrollport and reserves the dock clearance there. */
+/* Beranda retains its own main scrollport and dock clearance. */
+.native-android .yuku-app-shell:has(.yuku-app-home) {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+.native-android .yuku-app-shell:has(.yuku-app-home) > main {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+}
 .native-app .yuku-app-home > section:first-of-type > div {
   border: 0 !important;
   border-radius: 20px !important;
@@ -134,14 +151,7 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* Android edge-to-edge inset ownership:
-   ordinary routes receive one inset here; Beranda owns it in its fixed brand
-   row, while Jelajah owns it in the sticky filter surface. */
-.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
-  padding-top: var(--yuku-native-safe-top) !important;
-  background-color: #FFFFFF !important;
-  background-image: none !important;
-}
+/* Top inset is owned by the route layout block above. */
 
 /* Talent detail owns its small content gap; the shell already owns the
    Android status-bar inset, so do not repeat the inset in the page padding. */

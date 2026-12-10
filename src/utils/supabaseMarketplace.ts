@@ -502,7 +502,10 @@ async function fetchTalentsOnce(limit?: number, offset = 0, searchTerm = '', fil
     // advances by database rows, even when some rows are hidden from the public catalog.
     rawCount: talentsData.length,
     talents: talentsData
-      .filter((row) => (servicesMap.get(row.id) || []).length > 0)
+      // Jelajah may show every approved profile, including profiles without
+      // an active compatible service. Other marketplace callers retain the
+      // historical requirement for at least one compatible service.
+      .filter((row) => filters.includeAllApproved || (servicesMap.get(row.id) || []).length > 0)
       .map((row) => mapSupabaseTalent(row, servicesMap.get(row.id) || [], offersMap.get(row.id) || [])),
   };
 }

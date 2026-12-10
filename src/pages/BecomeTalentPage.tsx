@@ -386,7 +386,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       const hasExistingKtpFile = typeof existingIdentityForValidation?.ktp_storage_path === 'string' && existingIdentityForValidation.ktp_storage_path.trim().length > 0;
       const hasExistingSelfie = typeof existingIdentityForValidation?.selfie_storage_path === 'string' && existingIdentityForValidation.selfie_storage_path.trim().length > 0;
       const isRejectedIdentity = existingIdentityForValidation?.ktp_verification_status === 'rejected';
-      if (!hasExistingKtpNumber && !/^\\d{16}$/.test(formData.ktpNumber.trim())) {
+      if (!hasExistingKtpNumber && !/^\d{16}$/.test(formData.ktpNumber.trim())) {
         throw new Error('Masukkan NIK e-KTP yang valid (16 digit).');
       }
       // Rejected submissions must replace their evidence so the database trigger

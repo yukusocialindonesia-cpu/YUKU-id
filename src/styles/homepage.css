@@ -1008,3 +1008,41 @@
     transform: none !important;
   }
 }
+
+
+/* Android Home density pass 2: compact the main sections consistently. */
+@media (max-width: 767px) {
+  .native-app.native-android .yuku-app-home .yuku-home-mode-editorial { padding: 4px 0 !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-editorial h2 { font-size: 18px !important; line-height: 1.15 !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-editorial > div > .mb-3 { margin-bottom: 6px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined { gap: 7px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option { min-height: 62px !important; gap: 5px !important; padding: 6px !important; border-radius: 14px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon { width: 30px !important; height: 30px !important; flex-basis: 30px !important; border-radius: 10px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon svg { width: 20px !important; height: 20px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option span:nth-child(2) > span:first-child { font-size: 11px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option span:nth-child(2) > span:nth-child(2) { margin-top: 2px !important; font-size: 9.5px !important; }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories { padding-block: 4px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div { padding: 8px 8px 9px !important; border-radius: 17px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child { margin-bottom: 6px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 { font-size: 16px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] { grid-auto-rows: minmax(78px, 1fr) !important; gap: 6px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button { min-height: 78px !important; gap: 4px !important; padding: 6px 3px !important; border-radius: 13px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child { width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; flex-basis: 32px !important; border-radius: 9px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img { width: 20px !important; height: 20px !important; max-width: 20px !important; max-height: 20px !important; }
+  .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child { min-height: 24px !important; max-height: 25px !important; font-size: 10px !important; }
+
+  .native-app.native-android .yuku-app-home .yuku-home-featured { padding: 8px 0 !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured > div > div:first-child { margin-bottom: 6px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured h2 { font-size: 17px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div { width: clamp(156px, 48vw, 184px) !important; min-width: 156px !important; max-width: 184px !important; flex: 0 0 clamp(156px, 48vw, 184px) !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x { gap: 8px !important; padding-bottom: 8px !important; }
+
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services { padding-block: 4px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services > div > div:first-child { margin-bottom: 6px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services h2 { font-size: 17px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services p { font-size: 10px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services article > button { min-height: 70px !important; gap: 6px !important; padding: 7px 8px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-professional-services article > button > span:first-child { width: 32px !important; height: 32px !important; flex-basis: 32px !important; }
+}

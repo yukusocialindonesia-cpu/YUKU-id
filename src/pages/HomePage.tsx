@@ -339,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       )}
       {Capacitor.getPlatform() !== 'android' && !isMobileViewport && (
-        <m.div {...reveal(0.04)} className={`yuku-home-hero ${heroMode === 'slide' ? 'block' : 'hidden lg:block'}`}>
+        <m.div {...reveal(0.04)} className="yuku-home-hero block">
           <HeroSection
             onExploreClick={() => onNavigate('/talent')}
             onSearch={handleSearch}

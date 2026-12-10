@@ -28,7 +28,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="yuku-page-canvas relative isolate overflow-hidden py-12 sm:py-16">
+    <div className="yuku-page-canvas yuku-native-page-top relative isolate overflow-hidden py-12 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-5 py-8 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9">
           <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">

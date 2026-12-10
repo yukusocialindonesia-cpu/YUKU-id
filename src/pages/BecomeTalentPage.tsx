@@ -369,11 +369,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         ktp_number?: string | null;
         ktp_storage_path?: string | null;
         selfie_storage_path?: string | null;
+        ktp_verification_status?: string | null;
       } | null = null;
       if (activeUserId) {
         const { data, error } = await supabase
           .from('user_identities')
-          .select('ktp_number,ktp_storage_path,selfie_storage_path')
+          .select('ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status')
           .eq('id', activeUserId)
           .maybeSingle();
         if (error) {
@@ -384,13 +385,23 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       const hasExistingKtpNumber = typeof existingIdentityForValidation?.ktp_number === 'string' && existingIdentityForValidation.ktp_number.length === 16;
       const hasExistingKtpFile = typeof existingIdentityForValidation?.ktp_storage_path === 'string' && existingIdentityForValidation.ktp_storage_path.trim().length > 0;
       const hasExistingSelfie = typeof existingIdentityForValidation?.selfie_storage_path === 'string' && existingIdentityForValidation.selfie_storage_path.trim().length > 0;
-      if (!hasExistingKtpNumber && !/^\d{16}$/.test(formData.ktpNumber.trim())) {
+      const isRejectedIdentity = existingIdentityForValidation?.ktp_verification_status === 'rejected';
+      if (!hasExistingKtpNumber && !/^\\d{16}$/.test(formData.ktpNumber.trim())) {
         throw new Error('Masukkan NIK e-KTP yang valid (16 digit).');
       }
-      if (!hasExistingKtpFile && !ktpFile) {
+      // Rejected submissions must replace their evidence so the database trigger
+      // can move the identity back to pending_review. Existing paths alone do not
+      // count as a resubmission because unchanged paths leave the status rejected.
+      if (isRejectedIdentity && !ktpFile) {
+        throw new Error('Pengajuan identitas sebelumnya ditolak. Unggah ulang foto e-KTP yang sudah diperbaiki.');
+      }
+      if (isRejectedIdentity && !selfieFile) {
+        throw new Error('Pengajuan identitas sebelumnya ditolak. Unggah ulang foto selfie untuk mengajukan verifikasi kembali.');
+      }
+      if (!isRejectedIdentity && !hasExistingKtpFile && !ktpFile) {
         throw new Error('Unggah foto e-KTP untuk verifikasi identitas.');
       }
-      if (!hasExistingSelfie && !selfieFile) {
+      if (!isRejectedIdentity && !hasExistingSelfie && !selfieFile) {
         throw new Error('Unggah foto selfie wajah untuk verifikasi identitas.');
       }
       for (const [label, file] of [['foto e-KTP', ktpFile], ['foto selfie', selfieFile]] as const) {

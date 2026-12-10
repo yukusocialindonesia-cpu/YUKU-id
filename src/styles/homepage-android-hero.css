@@ -75,7 +75,8 @@
     align-items: center !important;
     justify-content: space-between !important;
     gap: 12px !important;
-    background: transparent !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -131,9 +132,9 @@
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand button {
-    border-color: rgba(255,255,255,.28) !important;
-    background: rgba(255,255,255,.16) !important;
-    color: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    background: #FFFFFF !important;
+    color: #6819C8 !important;
   }
 
   .native-app .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {

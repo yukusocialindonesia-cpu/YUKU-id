@@ -71,6 +71,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
 
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const typingClearTimerRef = useRef<number | null>(null);
   const lastTypingEmitRef = useRef<number>(0);
 
@@ -139,16 +140,41 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
 
   useEffect(() => {
     if (!isOpen || !booking) return;
-
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const releaseBodyScrollLock = acquireBodyScrollLock();
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const dialog = dialogRef.current;
+    dialog?.focus();
+    const getFocusableElements = () => dialog
+      ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'))
+      : [];
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', handleEsc);
-
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       releaseBodyScrollLock();
-      window.removeEventListener('keydown', handleEsc);
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
     };
   }, [isOpen, booking, onClose]);
 
@@ -356,6 +382,8 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={`Chat booking ${booking.booking_code}`}

@@ -101,29 +101,6 @@
   min-height: 100dvh !important;
 }
 
-/* Native tablet home brand only.
-   Phone layout and logo sizing are owned by homepage.css so mobile has
-   one canonical rule set instead of competing declarations. */
-@media (min-width: 768px) {
-  .native-app .yuku-native-home-brand {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 30 !important;
-    display: flex !important;
-    align-items: center !important;
-    box-sizing: border-box !important;
-    min-height: 48px !important;
-    padding: 0 16px !important;
-    background: transparent !important;
-  }
-
-  .native-app .yuku-native-home-brand img {
-    width: auto !important;
-    height: 48px !important;
-    max-height: 48px !important;
-    object-fit: contain !important;
-  }
-}
 /* Native bottom navigation: keep five tab labels compact and balanced on phones.
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
@@ -931,36 +908,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    A single in-feed Android-style brand row is rendered by HomePage.
    Reserve enough scroll space for the fixed five-tab dock on browser phones. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
-    display: none !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 30 !important;
-    display: flex !important;
-    box-sizing: border-box !important;
-    min-height: 50px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    padding: 2px 16px !important;
-    background: #F7F7F8 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
-    display: block !important;
-    width: auto !important;
-    height: 46px !important;
-    max-height: 46px !important;
-    object-fit: contain !important;
-  }
-
   html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
     padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;

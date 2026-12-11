@@ -102,8 +102,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
           {loading && categories.length === 0 ? (
             <div
-              className={`grid grid-cols-3 ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
-              aria-label="Memuat kategori teman" className="yuku-home-activity-skeleton"
+              className={`yuku-home-activity-skeleton grid grid-cols-3 ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
+              aria-label="Memuat kategori teman"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
                 <div key={i} className={`yuku-home-activity-skeleton-card flex ${isAndroidNative ? "min-h-[92px] gap-2 px-1 py-2" : "min-h-[112px] gap-3 px-2 py-3"} animate-pulse flex-col items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
@@ -131,7 +131,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   </button>
                 </div>
               )}
-              <div className={`grid grid-cols-3 ${isAndroidNative ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas" className="yuku-home-activity-grid">
+              <div className={`yuku-home-activity-grid grid grid-cols-3 ${isAndroidNative ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas">
                 {homepageCategories.map((cat) => (
                   <m.button
                     type="button"

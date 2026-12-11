@@ -80,7 +80,8 @@ export const YukuCategoryIcon: React.FC<{
   name: YukuCategoryIconName;
   className?: string;
   title?: string;
-}> = ({ name, className = 'h-6 w-6', title }) => {
+  monochrome?: boolean;
+}> = ({ name, className = 'h-6 w-6', title, monochrome = false }) => {
   const glyphs: Record<YukuCategoryIconName, React.ReactNode> = {
     learning: <g transform="translate(12 13.5) scale(1.14) translate(-12 -12)"><><path d="M12 5.2C9.2 3.4 5.7 3.2 2.5 4.4v13.2c3.3-1.1 6.7-.9 9.5 1.1 2.8-2 6.2-2.2 9.5-1.1V4.4C18.3 3.2 14.8 3.4 12 5.2Z"/><path d="M12 5.2v13.5M5.2 8.1c1.6-.4 3-.2 4.3.4M14.5 8.5c1.3-.6 2.7-.8 4.3-.4" fill="none" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round"/></></g>,
     shopping: <><path d="M5 8h14l1.2 12.1a1.7 1.7 0 0 1-1.7 1.9h-13a1.7 1.7 0 0 1-1.7-1.9L5 8Z"/><path d="M8 9V6.8a4 4 0 0 1 8 0V9" fill="none" stroke="#6819C8" strokeWidth="1.7" strokeLinecap="round"/><path d="M9 13.2c1.7 1.5 4.3 1.5 6 0" fill="none" stroke="#FFFFFF" strokeWidth="1.35" strokeLinecap="round"/></>,
@@ -92,5 +93,5 @@ export const YukuCategoryIcon: React.FC<{
     sports: <><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3c4 2.2 6.1 6.6 6.7 13.9M18.7 5.3c-4 2.2-6.1 6.6-6.7 13.9" fill="none" stroke="#FFFFFF" strokeWidth="1.35" strokeLinecap="round"/></>,
     conversation: <g transform="translate(12 12) scale(1.08) translate(-12 -12)"><><path d="M3.2 5.2A2.2 2.2 0 0 1 5.4 3h11.2a2.2 2.2 0 0 1 2.2 2.2v6.6a2.2 2.2 0 0 1-2.2 2.2H10l-4.2 2.8c-.8.5-1.8 0-1.8-.9v-1.9a2.2 2.2 0 0 1-.8-1.7V5.2Z"/><path d="M8.2 16.2h7.1l3.3 2.2c.8.5 1.8 0 1.8-.9v-1.4a2.2 2.2 0 0 0 1.2-2V9.7a2.2 2.2 0 0 0-2.2-2.2h-.2v4.3a3.2 3.2 0 0 1-3.2 3.2h-7.8v1.2Z"/><circle cx="8" cy="8.6" r="1.05" fill="#FFFFFF"/><circle cx="11" cy="8.6" r="1.05" fill="#FFFFFF"/><circle cx="14" cy="8.6" r="1.05" fill="#FFFFFF"/></></g>,
   };
-  return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor">{glyphs[name]}</svg>;
+  return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor" style={monochrome ? { filter: 'brightness(0) invert(1)' } : undefined}>{glyphs[name]}</svg>;
 };

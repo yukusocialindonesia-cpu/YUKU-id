@@ -117,10 +117,12 @@ const mascotIconNames: Record<string, YukuCategoryIconName> = {
 export const renderActivityCategoryMascot = (
   categoryKey: string,
   className: string,
+  monochrome = false,
 ): ReactNode => (
   <YukuCategoryIcon
     name={mascotIconNames[categoryKey] ?? 'conversation'}
     className={className}
+    monochrome={monochrome}
   />
 );
 
@@ -130,10 +132,12 @@ export const renderActivityCategoryIcon = (
   title: string,
   className: string,
   categoryId?: string,
+  monochrome = false,
 ): ReactNode => (
   <YukuCategoryIcon
     name={resolveActivityCategoryIcon(iconName, title, categoryId)}
     className={className}
     title={title}
+    monochrome={monochrome}
   />
 );

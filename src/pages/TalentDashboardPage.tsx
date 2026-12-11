@@ -2341,7 +2341,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           ) : (
                             <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5" />
-                              <span>Kedaluwarsa</span>
+                              <span>{b.status === 'expired' ? 'Kedaluwarsa' : `Status: ${b.status.replace(/_/g, ' ')}`}</span>
                             </span>
                           )}
                         </div>

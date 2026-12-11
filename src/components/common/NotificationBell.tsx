@@ -291,7 +291,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 max-h-[min(78dvh,38rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:mt-3 sm:w-96">
+        <div className="yuku-notification-dropdown absolute right-0 z-50 mt-2 max-h-[min(78dvh,38rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:mt-3 sm:w-96">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>

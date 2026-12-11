@@ -51,7 +51,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={`Foto: ${alt}`}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
+          className="yuku-photo-lightbox fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
           onClick={() => setIsOpen(false)}
         >
           <button

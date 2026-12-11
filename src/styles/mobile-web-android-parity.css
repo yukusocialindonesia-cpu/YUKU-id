@@ -953,3 +953,95 @@
     color: #292333 !important;
   }
 }
+
+
+/* PHASE 7 — shared overlays and reusable safety/notification components. */
+@media (max-width: 767px) {
+  /* Dialogs must sit above the persistent app dock on mobile web. */
+  html:not(.native-app) .yuku-modal-overlay {
+    z-index: 120 !important;
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html:not(.native-app) .yuku-modal-panel {
+    max-height: calc(100dvh - max(0.75rem, env(safe-area-inset-top, 0px)) - max(0.75rem, env(safe-area-inset-bottom, 0px))) !important;
+    border-color: #E9DDF3 !important;
+    border-radius: 22px 22px 16px 16px !important;
+    box-shadow: 0 18px 48px rgba(36, 33, 42, .20) !important;
+  }
+
+  html:not(.native-app) .yuku-modal-panel > div:first-child {
+    background: #FFFFFF !important;
+    border-color: #EEEAF2 !important;
+  }
+
+  html:not(.native-app) .yuku-modal-panel .yuku-modal-footer {
+    background: #FFFFFF !important;
+    border-color: #EEEAF2 !important;
+    padding-bottom: max(0.9rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Photo crop editor is a higher-priority full-screen task than the dock. */
+  html:not(.native-app) .yuku-photo-crop-overlay {
+    z-index: 130 !important;
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px)) !important;
+  }
+
+  html:not(.native-app) .yuku-photo-crop-panel {
+    border: 1px solid #E9DDF3;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 56px rgba(20, 12, 32, .28) !important;
+  }
+
+  html:not(.native-app) .yuku-photo-lightbox {
+    padding-top: max(1rem, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Keep the notification popover above app navigation without changing its
+     trigger, contents, unread state, or notification actions. */
+  html:not(.native-app) .yuku-notification-dropdown {
+    z-index: 90 !important;
+    max-height: min(78dvh, 38rem) !important;
+    border-color: #E7E7EB !important;
+    background: #FFFFFF !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-notification-dropdown button {
+    touch-action: manipulation;
+  }
+
+  /* Reusable safety banner and push-permission card share the Android surface
+     language: white cards, quiet borders, and no translucent glass. */
+  html:not(.native-app) .yuku-safety-pledge {
+    padding: 10px 12px !important;
+  }
+
+  html:not(.native-app) .yuku-safety-pledge-card {
+    gap: 10px !important;
+    padding: 12px !important;
+    border-color: #E7E7EB !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
+  }
+
+  html:not(.native-app) .yuku-push-notification-toggle {
+    margin: 10px 12px !important;
+    padding: 12px !important;
+    border-color: #E7E7EB !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-push-notification-toggle button {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+}

@@ -87,7 +87,7 @@ if (!release.ok) {
 }
 
 const retire = await fetch(
-  `${projectUrl}/rest/v1/yuku_ota_releases?app_id=eq.yuku.app&active=eq.true&version=neq.${encodeURIComponent(version)}`,
+  `${projectUrl}/rest/v1/yuku_ota_releases?app_id=eq.yuku.app&platform=eq.shared&active=eq.true&version=neq.${encodeURIComponent(version)}`,
   {
     method: "PATCH",
     headers: { ...headers, "Content-Type": "application/json", Prefer: "return=minimal" },
@@ -95,7 +95,7 @@ const retire = await fetch(
   },
 );
 if (!retire.ok) {
-  console.warn(`Warning: older releases could not be marked inactive: ${await retire.text()}`);
+  throw new Error(`OTA release was registered, but previous shared releases could not be retired (${retire.status}): ${await retire.text()}`);
 }
 
 console.log(`YUKU OTA ${version} published. SHA-256: ${finalChecksum}`);

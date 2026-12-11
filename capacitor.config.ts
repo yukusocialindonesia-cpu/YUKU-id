@@ -24,6 +24,10 @@ const config: CapacitorConfig = {
       style: 'LIGHT',
       hidden: false,
     },
+    // Android edge-to-edge can otherwise prevent the WebView from resizing for the IME.
+    Keyboard: {
+      resizeOnFullScreen: true,
+    },
     // Route fetch/XHR through Android/iOS native networking instead of WebView fetch.
     // This addresses WebView-level `TypeError: Failed to fetch` in Supabase requests.
     CapacitorHttp: {

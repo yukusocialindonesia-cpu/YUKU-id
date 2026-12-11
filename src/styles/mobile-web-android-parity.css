@@ -460,3 +460,99 @@
     backdrop-filter: none !important;
   }
 }
+
+
+/* PHASE 2 — remaining mobile-web informational, marketplace, and workspace
+   screens. Keep selectors inside the mobile-web boundary; no behavior changes. */
+@media (max-width: 767px) {
+  /* About and FAQ share the dedicated page-canvas marker. */
+  html:not(.native-app) .yuku-page-canvas {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-page-canvas [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-page-canvas [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-page-canvas input,
+  html:not(.native-app) .yuku-page-canvas select,
+  html:not(.native-app) .yuku-page-canvas textarea {
+    background: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-page-canvas h1,
+  html:not(.native-app) .yuku-page-canvas h2,
+  html:not(.native-app) .yuku-page-canvas h3 {
+    color: #292333 !important;
+  }
+
+  /* Talent profile detail: match clean white Android content surfaces. */
+  html:not(.native-app) .yuku-talent-detail {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail > div > div:nth-child(2) {
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  /* Professional services catalog: keep its purple identity header,
+     standardize the mobile content and filter cards below it. */
+  html:not(.native-app) .yuku-professional-services-page {
+    background-image: linear-gradient(135deg, #3D1174, #53169D 55%, #6819C8) !important;
+  }
+
+  html:not(.native-app) body:has(.yuku-professional-services-page) main,
+  html:not(.native-app) body:has(.yuku-professional-services-page) #root {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page ~ * {
+    color: #292333;
+  }
+
+  /* Merchant workspace: white forms, consistent borders and legible fields. */
+  html:not(.native-app) body:has([class*="from-[#261044]"]) {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has([class*="from-[#261044]"]) input,
+  html:not(.native-app) body:has([class*="from-[#261044]"]) select,
+  html:not(.native-app) body:has([class*="from-[#261044]"]) textarea {
+    background-color: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has([class*="from-[#261044]"]) [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Admin workspace remains information-dense, but uses the same neutral
+     canvas and compact, high-contrast controls on small screens. */
+  html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) input,
+  html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) select,
+  html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) textarea {
+    min-height: 40px;
+    border-color: #E5D9EF !important;
+  }
+}

@@ -542,7 +542,7 @@
 }
 
 
-/* Android Home search floats across the hero/feed boundary. */
+/* Android Home search floats across the hero/feed boundary with a light glass finish. */
 @media (max-width: 767px) {
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-hero {
     padding-bottom: 48px !important;
@@ -557,15 +557,17 @@
     box-sizing: border-box !important;
     min-height: 52px !important;
     padding: 0 15px !important;
-    border: 1px solid rgba(104, 25, 200, .14) !important;
+    border: 1px solid rgba(255, 255, 255, .62) !important;
     border-radius: 16px !important;
-    background: #FFFFFF !important;
-    color: #6819C8 !important;
-    box-shadow: 0 8px 22px rgba(39, 20, 58, .12) !important;
+    background: rgba(255, 255, 255, .28) !important;
+    color: #292431 !important;
+    box-shadow: 0 5px 16px rgba(39, 20, 58, .09), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+    backdrop-filter: blur(14px) saturate(145%) !important;
   }
 
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search > svg {
-    color: #6819C8 !important;
+    color: #51465F !important;
   }
 
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input {
@@ -575,7 +577,8 @@
   }
 
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: #77717E !important;
+    color: #625B69 !important;
+    opacity: 1 !important;
   }
 
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {

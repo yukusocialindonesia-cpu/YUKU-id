@@ -128,6 +128,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   const [roleFilter, setRoleFilter] = useState<'customer' | 'talent'>('customer');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null);
+  const [cancelBookingId, setCancelBookingId] = useState<string | null>(null);
 
   // Review Modal States
   const [reviewTarget, setReviewTarget] = useState<BookingItem | null>(null);
@@ -307,9 +308,6 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   // Cancel booking handler (Allowed for Customer on pending_payment)
   const handleCancelBooking = async (bookingId: string) => {
     if (!currentUser) return;
-    const confirmCancel = window.confirm('Apakah Anda yakin ingin membatalkan reservasi booking ini?');
-    if (!confirmCancel) return;
-
     setActionInProgressId(bookingId);
     setErrorMsg(null);
     try {
@@ -1036,7 +1034,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     </div>
 
                     <button
-                        onClick={() => handleCancelBooking(item.id)}
+                        onClick={() => setCancelBookingId(item.id)}
                         disabled={actionInProgressId === item.id}
                         className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-rose-50 hover:text-rose-700 cursor-pointer disabled:opacity-50 sm:w-auto"
                       >
@@ -1110,6 +1108,35 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           </div>
         )}
       </div>
+
+      {/* Customer cancellation confirmation */}
+      <Modal
+        isOpen={Boolean(cancelBookingId)}
+        onClose={() => actionInProgressId !== cancelBookingId && setCancelBookingId(null)}
+        title="Konfirmasi Pembatalan Reservasi"
+      >
+        <div className="space-y-4 text-sm">
+          <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-950">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <p className="text-xs leading-relaxed">Pembatalan akan dicatat sesuai kebijakan refund YUKU berdasarkan waktu sebelum sesi. Refund tidak selalu diproses otomatis; sebagian dana dapat ditahan untuk peninjauan Admin.</p>
+          </div>
+          <p className="text-xs text-slate-600">Apakah kamu yakin ingin membatalkan reservasi ini?</p>
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <button type="button" onClick={() => setCancelBookingId(null)} disabled={actionInProgressId === cancelBookingId} className="min-h-11 rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">Kembali</button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!cancelBookingId) return;
+                const bookingId = cancelBookingId;
+                setCancelBookingId(null);
+                void handleCancelBooking(bookingId);
+              }}
+              disabled={!cancelBookingId || actionInProgressId === cancelBookingId}
+              className="min-h-11 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+            >Batalkan Reservasi</button>
+          </div>
+        </div>
+      </Modal>
 
       {/* Review Submission Modal */}
       <Modal

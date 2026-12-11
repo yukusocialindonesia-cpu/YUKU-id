@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { TalentProfile, ActivityCategory } from '../types/talent';
 import { formatRupiah } from '../utils/formatters';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import { AppRoute } from '../types/navigation';
 import { Modal } from '../components/common/Modal';
 import { PhotoLightbox } from '../components/common/PhotoLightbox';

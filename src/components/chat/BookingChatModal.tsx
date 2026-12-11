@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { BookingMessageRow } from '../../types/database';
+import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
 export interface ChatBookingSummary {
   id: string;
@@ -139,14 +140,14 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   useEffect(() => {
     if (!isOpen || !booking) return;
 
-    document.body.style.overflow = 'hidden';
+    const releaseBodyScrollLock = acquireBodyScrollLock();
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleEsc);
 
     return () => {
-      document.body.style.overflow = 'unset';
+      releaseBodyScrollLock();
       window.removeEventListener('keydown', handleEsc);
     };
   }, [isOpen, booking, onClose]);

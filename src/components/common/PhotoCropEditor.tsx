@@ -25,6 +25,10 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
   const frameRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCancelRef = useRef(onCancel);
+  const busyRef = useRef(busy);
+  onCancelRef.current = onCancel;
+  busyRef.current = busy;
 
   useEffect(() => {
     const previouslyFocusedElement = document.activeElement instanceof HTMLElement
@@ -43,7 +47,7 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        if (!busy) onCancel();
+        if (!busyRef.current) onCancelRef.current();
         return;
       }
       if (event.key !== 'Tab') return;
@@ -70,7 +74,7 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
       window.removeEventListener('keydown', handleKeyDown);
       if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
     };
-  }, [busy, onCancel]);
+  }, []);
 
   useEffect(() => {
     const url = URL.createObjectURL(file);

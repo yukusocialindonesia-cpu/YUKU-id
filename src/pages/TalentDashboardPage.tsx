@@ -289,6 +289,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [pendingProfileAvatarFile, setPendingProfileAvatarFile] = useState<File | null>(null);
   const [pendingGalleryPhotoFile, setPendingGalleryPhotoFile] = useState<File | null>(null);
   const [isSubmittingAction, setIsSubmittingAction] = useState(false);
+  const [completionTarget, setCompletionTarget] = useState<TalentBookingItem | null>(null);
+  const [cancellationTarget, setCancellationTarget] = useState<TalentBookingItem | null>(null);
+  const [cancellationReason, setCancellationReason] = useState('Jadwal berhalangan mendesak');
 
   // Incident Report Modal States
   const [reportTarget, setReportTarget] = useState<TalentBookingItem | null>(null);
@@ -859,10 +862,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Action: Complete Booking (in_progress -> completed)
   const handleCompleteBooking = async (booking: TalentBookingItem) => {
     if (!currentUser) return;
-    const confirmFinish = window.confirm(
-      `Konfirmasi penyelesaian sesi aktivitas bersama ${booking.customer_name}?\nSesi baru dinyatakan selesai setelah Customer juga mengonfirmasi.`
-    );
-    if (!confirmFinish) return;
 
     setIsSubmittingAction(true);
     setErrorMessage(null);
@@ -892,10 +891,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   // Action: Cancel Booking (paid_held_in_escrow | confirmed_by_talent -> cancelled_by_talent)
-  const handleCancelBooking = async (bookingId: string) => {
-    if (!currentUser) return;
-    const reason = window.prompt('Masukkan alasan pembatalan sesi aktivitas:', 'Jadwal berhalangan mendesak');
-    if (!reason || !reason.trim()) return;
+  const handleCancelBooking = async (bookingId: string, reason: string) => {
+    if (!currentUser || !reason.trim()) return;
 
     setIsSubmittingAction(true);
     setErrorMessage(null);
@@ -2439,7 +2436,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             new Date(b.start_time).getTime() > Date.now() ? (
                               <>
                                 <button
-                                  onClick={() => handleCancelBooking(b.id)}
+                                  onClick={() => { setCancellationReason('Jadwal berhalangan mendesak'); setCancellationTarget(b); }}
                                   disabled={isSubmittingAction}
                                   className="min-h-11 px-3 py-2 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                                 >
@@ -2463,7 +2460,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             <>
                               {new Date(b.start_time).getTime() > Date.now() && (
                                 <button
-                                  onClick={() => handleCancelBooking(b.id)}
+                                  onClick={() => { setCancellationReason('Jadwal berhalangan mendesak'); setCancellationTarget(b); }}
                                   disabled={isSubmittingAction}
                                   className="min-h-11 px-3 py-2 text-xs text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
                                 >
@@ -2489,7 +2486,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
                           {b.status === 'in_progress' && !b.talent_completed_at && (
                             <button
-                              onClick={() => handleCompleteBooking(b)}
+                              onClick={() => setCompletionTarget(b)}
                               disabled={isSubmittingAction}
                               className="min-h-11 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                             >
@@ -4022,6 +4019,61 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
         </form>
+      </Modal>
+
+      {/* Booking completion confirmation */}
+      <Modal
+        isOpen={Boolean(completionTarget)}
+        onClose={() => !isSubmittingAction && setCompletionTarget(null)}
+        title="Konfirmasi Sesi Selesai"
+      >
+        {completionTarget && (
+          <div className="space-y-4 text-sm">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-950">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+              <p className="text-xs leading-relaxed">
+                Pastikan sesi bersama Member benar-benar sudah selesai. Konfirmasi Talent akan dicatat; booking baru berstatus selesai setelah Member juga mengonfirmasi.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <p className="text-xs font-bold text-slate-800">{completionTarget.booking_code}</p>
+              <p className="mt-1 text-xs text-slate-600">{completionTarget.customer_name || 'Member YUKU'} · {completionTarget.activity_title}</p>
+            </div>
+            <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+              <button type="button" onClick={() => setCompletionTarget(null)} disabled={isSubmittingAction} className="min-h-11 rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">Kembali</button>
+              <button type="button" onClick={() => { const booking = completionTarget; setCompletionTarget(null); void handleCompleteBooking(booking); }} disabled={isSubmittingAction} className="min-h-11 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50">Konfirmasi Sesi Selesai</button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* Talent booking cancellation with required reason */}
+      <Modal
+        isOpen={Boolean(cancellationTarget)}
+        onClose={() => !isSubmittingAction && setCancellationTarget(null)}
+        title="Konfirmasi Pembatalan Booking"
+      >
+        {cancellationTarget && (
+          <form onSubmit={(event) => { event.preventDefault(); const booking = cancellationTarget; const reason = cancellationReason.trim(); if (!reason) return; setCancellationTarget(null); void handleCancelBooking(booking.id, reason); }} className="space-y-4 text-sm">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-950">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+              <p className="text-xs leading-relaxed">Pembatalan Talent akan membuat permintaan refund penuh untuk Member. Refund tetap harus diproses Tim Finance melalui provider sebelum dinyatakan selesai.</p>
+            </div>
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <p className="text-xs font-bold text-slate-800">{cancellationTarget.booking_code}</p>
+              <p className="mt-1 text-xs text-slate-600">{cancellationTarget.customer_name || 'Member YUKU'} · {cancellationTarget.activity_title}</p>
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="talent-booking-cancellation-reason" className="block text-xs font-bold text-slate-800">Alasan pembatalan *</label>
+              <textarea id="talent-booking-cancellation-reason" rows={3} required maxLength={1000} value={cancellationReason} onChange={(event) => setCancellationReason(event.target.value)} placeholder="Jelaskan alasan pembatalan sesi..." className="w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-800 focus:border-purple-600 focus:outline-none" />
+              <p className="text-[11px] text-slate-500">Alasan ini akan dicatat pada permintaan refund.</p>
+            </div>
+            <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+              <button type="button" onClick={() => setCancellationTarget(null)} disabled={isSubmittingAction} className="min-h-11 rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">Kembali</button>
+              <button type="submit" disabled={isSubmittingAction || !cancellationReason.trim()} className="min-h-11 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50">Ajukan Pembatalan & Refund</button>
+            </div>
+          </form>
+        )}
       </Modal>
 
       {/* MODAL 3: LAPORAN INSIDEN & KESELAMATAN TALENT */}

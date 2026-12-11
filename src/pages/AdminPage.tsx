@@ -1280,7 +1280,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
   if (isCheckingAuth) {
     return (
-      <div className="py-24 text-center space-y-3">
+      <div className="yuku-admin-access-state py-24 text-center space-y-3">
         <Loader2 className="w-8 h-8 animate-spin text-purple-700 mx-auto" />
         <p className="text-xs text-slate-500 font-medium">Memeriksa hak akses Administrator...</p>
       </div>
@@ -1290,7 +1290,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   // Not Authorized View
   if (!currentUser || !isAdminAuthorized) {
     return (
-      <div className="py-20 bg-[#F7F7F8]">
+      <div className="yuku-admin-access-state py-20 bg-[#F7F7F8]">
         <div className="max-w-md mx-auto px-4 text-center space-y-6 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />
@@ -1322,7 +1322,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="relative isolate py-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
+    <div className="yuku-admin-workspace relative isolate py-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
         {loadWarningMessage && (

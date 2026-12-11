@@ -268,3 +268,195 @@
 }
 
 /* Desktop web and all native apps are deliberately outside this stylesheet. */
+
+
+/* ACCOUNT, COMMUNITY, PROFILE, AND TALENT DASHBOARD — reuse the same
+   mobile surfaces already approved in the native app. These are visual
+   overrides only; forms, uploads, posts, permissions, and actions are untouched. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-auth-page,
+  html:not(.native-app) .yuku-how-it-works,
+  html:not(.native-app) .yuku-booking-history {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page [class*="backdrop-blur"],
+  html:not(.native-app) .yuku-how-it-works [class*="backdrop-blur"],
+  html:not(.native-app) .yuku-booking-history [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page [class*="bg-white/"],
+  html:not(.native-app) .yuku-how-it-works [class*="bg-white/"],
+  html:not(.native-app) .yuku-booking-history [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page input,
+  html:not(.native-app) .yuku-auth-page select,
+  html:not(.native-app) .yuku-auth-page textarea {
+    background-color: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-how-it-works [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-how-it-works [class*="bg-[#EEE5FF]"],
+  html:not(.native-app) .yuku-booking-history [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-booking-history [class*="bg-[#EEE5FF]"] {
+    background: #F8F3FC !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page h1,
+  html:not(.native-app) .yuku-how-it-works h1,
+  html:not(.native-app) .yuku-booking-history h1,
+  html:not(.native-app) .yuku-auth-page h2,
+  html:not(.native-app) .yuku-how-it-works h2,
+  html:not(.native-app) .yuku-booking-history h2 {
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-community {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-community [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-community [class*="bg-white/95"],
+  html:not(.native-app) .yuku-app-community [class*="bg-white/85"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-app-community [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-app-community [class*="bg-[#F4F0F7]"] {
+    background: #F8F3FC !important;
+  }
+
+  html:not(.native-app) .yuku-app-community [class*="border-[#E5DCEB]"],
+  html:not(.native-app) .yuku-app-community [class*="border-[#E7E1EA]"],
+  html:not(.native-app) .yuku-app-community [class*="border-slate-100"] {
+    border-color: #E9DDF3 !important;
+  }
+
+  html:not(.native-app) .yuku-app-community [class*="bg-gradient-to-br"][class*="from-amber-50"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-app-community textarea,
+  html:not(.native-app) .yuku-app-community input,
+  html:not(.native-app) .yuku-app-community select {
+    background-color: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-community h1,
+  html:not(.native-app) .yuku-app-community h2,
+  html:not(.native-app) .yuku-app-community h3 {
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile {
+    background: #FAF9F6 !important;
+    background-color: #FAF9F6 !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile form {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border-color: #EEEAE4 !important;
+    box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile form > div:first-child {
+    background: #F4F0E9 !important;
+    border-color: #EEEAE4 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile [class*="bg-purple-50"],
+  html:not(.native-app) .yuku-app-profile [class*="bg-purple-100"],
+  html:not(.native-app) .yuku-app-profile [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-app-profile [class*="bg-[#EEE5FF]"] {
+    background: #F4F0E9 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile [class*="bg-white/"],
+  html:not(.native-app) .yuku-app-profile input,
+  html:not(.native-app) .yuku-app-profile select,
+  html:not(.native-app) .yuku-app-profile textarea {
+    background: #FFFFFF !important;
+    border-color: #E8E4DC !important;
+    color: #292333 !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile [class*="border-purple-"],
+  html:not(.native-app) .yuku-app-profile [class*="border-violet-"],
+  html:not(.native-app) .yuku-app-profile [class*="border-[#E5D9F5]"] {
+    border-color: #EEEAE4 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile h1,
+  html:not(.native-app) .yuku-app-profile h2,
+  html:not(.native-app) .yuku-app-profile label {
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-profile [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-talent-dashboard) > main {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard [class*="bg-purple-50"],
+  html:not(.native-app) .yuku-talent-dashboard [class*="bg-purple-50/"],
+  html:not(.native-app) .yuku-talent-dashboard [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-talent-dashboard [class*="bg-[#EEE5FF]"] {
+    background: #F7F2FC !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard [class*="border-purple-100"],
+  html:not(.native-app) .yuku-talent-dashboard [class*="border-purple-200"],
+  html:not(.native-app) .yuku-talent-dashboard [class*="border-slate-200"] {
+    border-color: #E9E0F3 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard h1,
+  html:not(.native-app) .yuku-talent-dashboard h2,
+  html:not(.native-app) .yuku-talent-dashboard h3 {
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

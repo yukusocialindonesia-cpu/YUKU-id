@@ -1147,3 +1147,29 @@
     background: #F1E8FF !important;
   }
 }
+
+
+/* PHASE 10 — booking history auth/loading states use the same page canvas. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-booking-history-state {
+    min-height: 60vh;
+    padding-top: 28px !important;
+    padding-bottom: max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history-state > div.max-w-md {
+    max-width: 28rem;
+    margin-inline: auto;
+    border-color: #E7E7EB !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history-state button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}

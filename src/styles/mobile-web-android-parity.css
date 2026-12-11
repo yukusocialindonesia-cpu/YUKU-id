@@ -1045,3 +1045,26 @@
     touch-action: manipulation;
   }
 }
+
+
+/* PHASE 8 — Talent application status route, including every access state. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-talent-application-status {
+    min-height: 60vh;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-application-status section {
+    border-color: #E9DDF3 !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 8px 24px rgba(75, 35, 110, .06) !important;
+  }
+
+  html:not(.native-app) .yuku-talent-application-status button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}

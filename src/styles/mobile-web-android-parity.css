@@ -878,3 +878,78 @@
     background: #F1EAF7 !important;
   }
 }
+
+
+/* PHASE 6 — account, admin access, and professional application states. */
+@media (max-width: 767px) {
+  /* Customer profile loading and unavailable states use the profile canvas. */
+  html:not(.native-app) .yuku-customer-profile-state {
+    min-height: 55vh;
+    background: #FAF9F6 !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-customer-profile-state > div {
+    border-color: #EEEAE4 !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Admin access/loading screens and workspace share a crisp neutral canvas. */
+  html:not(.native-app) .yuku-admin-access-state {
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-admin-access-state > div {
+    border-color: #E9DDF3 !important;
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-admin-workspace {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-admin-workspace [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-admin-workspace input,
+  html:not(.native-app) .yuku-admin-workspace select,
+  html:not(.native-app) .yuku-admin-workspace textarea {
+    min-height: 40px;
+    border-color: #E5D9EF !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  /* Professional service application: keep the purple identity header while
+     matching Android's white page and form surfaces below it. */
+  html:not(.native-app) .yuku-professional-application-page {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-professional-application-state {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-professional-application-page [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-professional-application-page input,
+  html:not(.native-app) .yuku-professional-application-page select,
+  html:not(.native-app) .yuku-professional-application-page textarea {
+    min-height: 44px;
+    border-color: #E5D9EF !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+}

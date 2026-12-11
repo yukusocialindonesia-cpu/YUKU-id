@@ -602,3 +602,130 @@
     color: #292333 !important;
   }
 }
+
+
+/* PHASE 3 — help, legal, merchant, provider, and account verification pages. */
+@media (max-width: 767px) {
+  /* Help Center, Terms, and Privacy share the same isolated page canvas. */
+  html:not(.native-app) body:has(> #root div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"]) {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+  }
+
+  /* Merchant Partner catalog: neutral canvas, clear cards, compact mobile tabs. */
+  html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) main[class*="min-h-[70vh]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) nav[aria-label="Pilih katalog YUKU"] {
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 5px 18px rgba(75, 35, 110, .06) !important;
+  }
+
+  html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) main input,
+  html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) main select {
+    min-height: 40px;
+    border-color: #E5D9EF !important;
+  }
+
+  /* Public professional provider profile. Keep its branded purple hero intact. */
+  html:not(.native-app) body:has(.yuku-professional-provider-page) .min-h-screen.bg-\[\#F7F7F8\] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-professional-provider-page [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* KTP verification: retain private upload flow and status colors, simplify canvas. */
+  html:not(.native-app) body:has(div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"]) {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] input,
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] select,
+  html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] textarea {
+    background: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  /* Admin merchant review workspace. */
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main.min-h-screen[class*="bg-[#F8F7FC]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main input,
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main select,
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main textarea {
+    min-height: 40px;
+    border-color: #E5D9EF !important;
+  }
+
+  /* Authentication pages use solid white cards and accessible form controls. */
+  html:not(.native-app) .yuku-auth-page,
+  html:not(.native-app) body:has(.yuku-auth-page) {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-auth-page input,
+  html:not(.native-app) .yuku-auth-page select,
+  html:not(.native-app) .yuku-auth-page textarea {
+    min-height: 44px;
+    border-color: #E5D9EF !important;
+  }
+
+  /* Password recovery/change screens share the centered compact account form. */
+  html:not(.native-app) body:has(input[type="password"]) input[type="password"],
+  html:not(.native-app) body:has(input[type="password"]) input[type="email"] {
+    border-color: #E5D9EF !important;
+  }
+
+  /* Application status is intentionally calm; preserve its state indicator. */
+  html:not(.native-app) body:has(main.max-w-lg section.rounded-3xl) main.max-w-lg {
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(main.max-w-lg section.rounded-3xl) main.max-w-lg section {
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 8px 24px rgba(75, 35, 110, .06) !important;
+  }
+}

@@ -205,3 +205,35 @@
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
 }
+
+
+/* Match the Android booking-history surface on mobile web without affecting desktop. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-booking-history {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-booking-history [class*="bg-[#EEE5FF]"] {
+    background: #F8F3FC !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history h1,
+  html:not(.native-app) .yuku-booking-history h2 {
+    color: #292333 !important;
+  }
+}

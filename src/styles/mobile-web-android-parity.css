@@ -976,7 +976,7 @@
     border-color: #EEEAF2 !important;
   }
 
-  html:not(.native-app) .yuku-modal-panel > div:last-child {
+  html:not(.native-app) .yuku-modal-panel .yuku-modal-footer {
     background: #FFFFFF !important;
     border-color: #EEEAF2 !important;
     padding-bottom: max(0.9rem, env(safe-area-inset-bottom, 0px)) !important;

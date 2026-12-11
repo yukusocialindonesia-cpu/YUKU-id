@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
 interface ModalProps {
   isOpen: boolean;
@@ -15,12 +16,13 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && closeOnEscape) onClose();
     };
+    let releaseBodyScrollLock: (() => void) | undefined;
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      releaseBodyScrollLock = acquireBodyScrollLock();
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      releaseBodyScrollLock?.();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose, closeOnEscape]);

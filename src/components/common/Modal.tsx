@@ -44,8 +44,8 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 p-4 sm:p-6 overflow-y-auto overscroll-contain">{children}</div>
-        {footer && <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</div>}
+        <div className="yuku-modal-content min-h-0 flex-1 p-4 sm:p-6 overflow-y-auto overscroll-contain">{children}</div>
+        {footer && <div className="yuku-modal-footer shrink-0 border-t border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</div>}
       </div>
     </div>
   );

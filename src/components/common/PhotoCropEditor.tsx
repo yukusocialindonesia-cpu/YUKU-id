@@ -114,8 +114,8 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/70 px-3 pt-[max(0.75rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[calc(env(safe-area-inset-bottom)+6rem)] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="my-auto max-h-[calc(100dvh_-_var(--yuku-native-safe-top,env(safe-area-inset-top,0px))_-_env(safe-area-inset-bottom,0px)_-_7rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl">
+    <div className="yuku-photo-crop-overlay fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/70 px-3 pt-[max(0.75rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[calc(env(safe-area-inset-bottom)+6rem)] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="yuku-photo-crop-panel my-auto max-h-[calc(100dvh_-_var(--yuku-native-safe-top,env(safe-area-inset-top,0px))_-_env(safe-area-inset-bottom,0px)_-_7rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <div><h2 className="text-sm font-bold text-slate-900">{title}</h2><p className="text-[11px] text-slate-500">Geser foto untuk mengatur posisi.</p></div>
           <button type="button" onClick={onCancel} disabled={busy} className="rounded-full p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50" aria-label="Tutup"><X className="h-5 w-5" /></button>

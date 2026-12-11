@@ -1,0 +1,165 @@
+/*
+ * YUKU HOME HEADER — single source of truth.
+ * HomePage owns scroll state; HomeHeader owns markup; this file owns all
+ * header geometry and visual states for native Android and mobile web.
+ * Desktop and native iOS remain outside the phone-specific rules.
+ */
+
+@media (max-width: 767px) {
+  /* Shared mobile brand/action geometry. */
+  .native-android .yuku-app-home .yuku-native-home-brand,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 40 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
+    min-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
+    max-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
+    padding: var(--yuku-home-header-safe-top) 16px 0 !important;
+    gap: 12px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-android .yuku-app-home {
+    --yuku-home-header-safe-top: var(--yuku-native-safe-top);
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    --yuku-home-header-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand::before,
+  .native-android .yuku-app-home .yuku-native-home-brand::after,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand::before,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand::after {
+    content: none !important;
+    display: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-web-home-brand {
+    display: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand img,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand img {
+    display: block !important;
+    width: auto !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    object-fit: contain !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-logo,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions > *,
+  .native-android .yuku-app-home .yuku-home-header-action-placeholder,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions > *,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-action-placeholder {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"],
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    touch-action: manipulation;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: #FFFFFF !important;
+  }
+
+  /* One shared scrolled state: solid white header and purple notification action. */
+  .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(36, 33, 42, .08) !important;
+    box-shadow: 0 2px 10px rgba(27, 20, 37, .055) !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button[aria-label="Notifikasi"],
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button[aria-label="Notifikasi"] {
+    border-color: rgba(104, 25, 200, .14) !important;
+    background: #F7F3FC !important;
+    color: #6819C8 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button[aria-label="Notifikasi"] > svg,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button[aria-label="Notifikasi"] > svg {
+    color: #6819C8 !important;
+  }
+}
+
+/* Native tablet header retains its existing sticky, non-phone geometry. */
+@media (min-width: 768px) {
+  .native-app .yuku-native-home-brand {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    background: transparent !important;
+  }
+
+  .native-app .yuku-native-home-brand img {
+    width: auto !important;
+    height: 48px !important;
+    max-height: 48px !important;
+    object-fit: contain !important;
+  }
+}

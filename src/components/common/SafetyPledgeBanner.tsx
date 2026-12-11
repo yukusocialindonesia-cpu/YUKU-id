@@ -5,9 +5,9 @@ export const SafetyPledgeBanner: React.FC = () => {
   return (
     <section
       aria-label="Komitmen Integritas dan Keselamatan YUKU"
-      className="w-full px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
+      className="yuku-safety-pledge w-full px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 rounded-2xl border border-[#E7E7EB] bg-white px-3 py-3 shadow-[0_3px_12px_rgba(27,20,37,0.045)] sm:gap-4 sm:px-4 sm:py-4 md:flex-row md:items-center md:justify-between">
+      <div className="yuku-safety-pledge-card mx-auto flex max-w-7xl flex-col gap-3 rounded-2xl border border-[#E7E7EB] bg-white px-3 py-3 shadow-[0_3px_12px_rgba(27,20,37,0.045)] sm:gap-4 sm:px-4 sm:py-4 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2EEF7] text-[#6819C8]">
             <ShieldCheck className="h-5 w-5" />

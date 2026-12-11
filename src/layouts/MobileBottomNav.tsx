@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 
 interface MobileBottomNavProps {
   currentPath: string;
@@ -25,12 +26,53 @@ type NavEntry = {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
   const { user, role, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuDialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const openMobileMenu = () => setIsMenuOpen(true);
     window.addEventListener('yuku:open-mobile-menu', openMobileMenu);
     return () => window.removeEventListener('yuku:open-mobile-menu', openMobileMenu);
   }, []);
+  
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+    const dialog = menuDialogRef.current;
+    dialog?.focus();
+    const getFocusableElements = () => dialog
+      ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      : [];
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsMenuOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      releaseBodyScrollLock();
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
+    };
+  }, [isMenuOpen]);
 
   const loggedIn = Boolean(user);
   const icon = 'block h-5 w-5 shrink-0';
@@ -122,7 +164,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   return (
     <>
     {isMenuOpen && (
-      <div className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
+      <div ref={menuDialogRef} tabIndex={-1} className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
         <button type="button" aria-label="Tutup menu" onClick={() => setIsMenuOpen(false)} className="absolute inset-0 h-full w-full bg-[#1B1028]/40" />
         <section className="absolute inset-x-0 bottom-[calc(66px+env(safe-area-inset-bottom))] mx-auto flex max-h-[min(76dvh,640px)] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#E7E7EB] bg-white shadow-[0_-12px_40px_rgba(35,15,60,0.18)]">
           <div className="flex items-center justify-between border-b border-[#E7E7EB] px-4 py-3">

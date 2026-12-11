@@ -129,6 +129,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null);
   const [cancelBookingId, setCancelBookingId] = useState<string | null>(null);
+  const [completionTarget, setCompletionTarget] = useState<BookingItem | null>(null);
 
   // Review Modal States
   const [reviewTarget, setReviewTarget] = useState<BookingItem | null>(null);
@@ -345,8 +346,6 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   const handleConfirmCompletion = async (booking: BookingItem) => {
     if (!currentUser) return;
-    const confirmed = window.confirm('Apakah sesi bersama Talent benar-benar sudah selesai? Konfirmasi ini akan dicatat dan menunggu konfirmasi Talent jika belum ada.');
-    if (!confirmed) return;
 
     setActionInProgressId(booking.id);
     setErrorMsg(null);
@@ -1010,7 +1009,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         <span className="text-slate-600">Jika sesi sudah benar-benar selesai, konfirmasikan di sini.</span>
                         <button
                           type="button"
-                          onClick={() => handleConfirmCompletion(item)}
+                          onClick={() => setCompletionTarget(item)}
                           disabled={actionInProgressId === item.id}
                           className="min-h-11 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:w-auto"
                         >
@@ -1108,6 +1107,40 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           </div>
         )}
       </div>
+
+      {/* Customer completion confirmation */}
+      <Modal
+        isOpen={Boolean(completionTarget)}
+        onClose={() => actionInProgressId !== completionTarget?.id && setCompletionTarget(null)}
+        title="Konfirmasi Sesi Selesai"
+      >
+        <div className="space-y-4 text-sm">
+          <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-950">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <p className="text-xs leading-relaxed">Pastikan sesi bersama Talent benar-benar sudah selesai. Konfirmasi ini akan dicatat dan booking menunggu konfirmasi Talent jika belum ada.</p>
+          </div>
+          {completionTarget && (
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+              <p className="text-xs font-bold text-slate-800">{completionTarget.booking_code}</p>
+              <p className="mt-1 text-xs text-slate-600">{completionTarget.talentName || 'Talent YUKU'} · {completionTarget.activityTitle}</p>
+            </div>
+          )}
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <button type="button" onClick={() => setCompletionTarget(null)} disabled={actionInProgressId === completionTarget?.id} className="min-h-11 rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">Kembali</button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!completionTarget) return;
+                const booking = completionTarget;
+                setCompletionTarget(null);
+                void handleConfirmCompletion(booking);
+              }}
+              disabled={!completionTarget || actionInProgressId === completionTarget?.id}
+              className="min-h-11 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+            >Konfirmasi Sesi Selesai</button>
+          </div>
+        </div>
+      </Modal>
 
       {/* Customer cancellation confirmation */}
       <Modal

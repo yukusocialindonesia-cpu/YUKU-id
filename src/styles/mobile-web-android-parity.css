@@ -556,3 +556,49 @@
     border-color: #E5D9EF !important;
   }
 }
+
+
+/* Close selector gaps found while checking the actual page markup. */
+@media (max-width: 767px) {
+  /* Professional services content is the sibling container of its purple header. */
+  html:not(.native-app) .min-h-screen:has(> .yuku-professional-services-page) {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  /* Merchant Center root uses a semantic main with a 70vh minimum canvas. */
+  html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main[class~="min-h-[70vh]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main input,
+  html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main select,
+  html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main textarea {
+    min-height: 40px;
+    background: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  /* Talent registration has a dedicated neutral root and keeps its purple actions. */
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) input,
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) select,
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) textarea {
+    background: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+}

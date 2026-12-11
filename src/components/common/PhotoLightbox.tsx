@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { YukuIcon } from './YukuIcon';
+import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
 interface PhotoLightboxProps {
   src: string;
@@ -26,14 +27,28 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   fetchPriority = 'auto',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+    closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsOpen(false);
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      releaseBodyScrollLock();
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
+    };
   }, [isOpen]);
 
   return (
@@ -55,6 +70,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
           onClick={() => setIsOpen(false)}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Tutup foto"

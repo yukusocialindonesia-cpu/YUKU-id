@@ -142,6 +142,10 @@
   .native-app .yuku-talent-detail {
     padding-top: 0.5rem !important;
   }
+
+  html:not(.native-app) .yuku-talent-detail {
+    padding-top: 0.5rem !important;
+  }
 }
 
 /* The shared main boundary owns the single Android status-bar inset. */

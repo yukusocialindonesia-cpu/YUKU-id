@@ -798,3 +798,83 @@
     touch-action: manipulation;
   }
 }
+
+
+/* PHASE 5 — password recovery, KTP states, and provider profile fallbacks. */
+@media (max-width: 767px) {
+  /* Password recovery/change pages share the established auth-card treatment. */
+  html:not(.native-app) .yuku-forgot-password-page,
+  html:not(.native-app) .yuku-change-password-page,
+  html:not(.native-app) .yuku-reset-password-page {
+    min-height: 55vh;
+    padding: 24px 12px !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-forgot-password-page > div,
+  html:not(.native-app) .yuku-change-password-page > div,
+  html:not(.native-app) .yuku-reset-password-page > div {
+    border-color: #E9DDF3 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 8px 24px rgba(75, 35, 110, .07) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-forgot-password-page input,
+  html:not(.native-app) .yuku-change-password-page input,
+  html:not(.native-app) .yuku-reset-password-page input {
+    min-height: 44px;
+    border-color: #E5D9EF !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  /* KTP loading, prerequisite, and verified form states use one clean canvas. */
+  html:not(.native-app) .yuku-verify-ktp-state,
+  html:not(.native-app) .yuku-verify-ktp-page {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-verify-ktp-state [class*="backdrop-blur"],
+  html:not(.native-app) .yuku-verify-ktp-page [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-verify-ktp-page [class*="bg-white/"],
+  html:not(.native-app) .yuku-verify-ktp-state [class*="bg-white/"] {
+    background: #FFFFFF !important;
+    border-color: #E9DDF3 !important;
+    box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
+  }
+
+  html:not(.native-app) .yuku-verify-ktp-page input,
+  html:not(.native-app) .yuku-verify-ktp-page select,
+  html:not(.native-app) .yuku-verify-ktp-page textarea {
+    min-height: 44px;
+    border-color: #E5D9EF !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  /* Provider profile loading and unavailable states no longer flash gray. */
+  html:not(.native-app) .yuku-professional-provider-state {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-professional-provider-state > div {
+    border-color: #E9DDF3 !important;
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-professional-provider-state .bg-slate-200 {
+    background: #F1EAF7 !important;
+  }
+}

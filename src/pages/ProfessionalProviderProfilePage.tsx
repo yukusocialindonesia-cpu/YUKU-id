@@ -83,10 +83,10 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     return () => { mounted = false; };
   }, [providerId]);
 
-  if (loading) return <div className="min-h-[60vh] bg-[#F7F7F8] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-8 w-32 rounded bg-slate-200"/><div className="h-52 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
+  if (loading) return <div className="yuku-professional-provider-state min-h-[60vh] bg-[#F7F7F8] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-8 w-32 rounded bg-slate-200"/><div className="h-52 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
 
   if (error || !profile) return (
-    <div className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8">
+    <div className="yuku-professional-provider-state min-h-[65vh] bg-[#F7F7F8] px-4 py-8">
       <div className="mx-auto max-w-xl rounded-[26px] border border-[#E7E7EB] bg-white p-6 text-center shadow-[0_16px_40px_rgba(61,17,116,0.08)]">
         <AlertCircle className="mx-auto h-8 w-8 text-amber-500"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Profil belum tersedia</h1>

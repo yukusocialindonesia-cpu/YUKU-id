@@ -958,7 +958,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       ? document.activeElement
       : null;
     const releaseBodyScrollLock = acquireBodyScrollLock();
-    const dialog = customerKtpDialogRef.current;
     customerKtpCloseButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {

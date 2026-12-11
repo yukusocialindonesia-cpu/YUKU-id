@@ -32,12 +32,9 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
         )).filter((element) => element.getAttribute('aria-hidden') !== 'true')
       : [];
 
-    // Prefer an explicitly marked control, then the first form field, so the
-    // opening modal is immediately usable with a hardware or software keyboard.
-    const initialFocus = panel?.querySelector<HTMLElement>(
-      '[data-modal-initial-focus], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])'
-    );
-    (initialFocus || panel)?.focus();
+    // Focus the dialog itself first. This keeps keyboard navigation inside the
+    // modal without unexpectedly opening the mobile software keyboard.
+    panel?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && closeOnEscape) {
@@ -57,7 +54,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
       const first = focusableElements[0];
       const last = focusableElements[focusableElements.length - 1];
       const activeElement = document.activeElement;
-      if (event.shiftKey && (activeElement === first || !panel?.contains(activeElement))) {
+      if (event.shiftKey && (activeElement === first || activeElement === panel || !panel?.contains(activeElement))) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && (activeElement === last || !panel?.contains(activeElement))) {
@@ -82,7 +79,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
         ref={panelRef}
         tabIndex={-1}
         aria-labelledby={titleId}
-        className="yuku-modal-panel relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh_-_max(0.5rem,_var(--yuku-native-safe-top,env(safe-area-inset-top,0px))_-_max(0.5rem,_env(safe-area-inset-bottom)))] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
+        className="yuku-modal-panel relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh_-_max(0.5rem,_var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))_-_max(0.5rem,_env(safe-area-inset-bottom)))] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
         role="dialog"
         aria-modal="true"
       >

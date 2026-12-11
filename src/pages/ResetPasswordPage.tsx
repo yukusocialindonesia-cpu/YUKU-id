@@ -142,14 +142,14 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
 
   if (isCheckingSession) {
     return (
-      <div className="relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
+      <div className="yuku-auth-page yuku-reset-password-page relative isolate min-h-[45vh] overflow-hidden py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
         <div className="text-xs font-semibold text-slate-500">Memverifikasi tautan reset kata sandi...</div>
       </div>
     );
   }
 
   return (
-    <div className="relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[#F7F7F8]">
+    <div className="yuku-auth-page yuku-reset-password-page relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[#F7F7F8]">
       <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />

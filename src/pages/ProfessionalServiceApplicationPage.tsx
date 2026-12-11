@@ -336,7 +336,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   };
 
   if (user && !loading && !providerSchemaReady) return (
-    <main className="min-h-[70vh] bg-[#F7F7F8] px-3 py-7 sm:px-4 sm:py-10">
+    <main className="yuku-professional-application-state min-h-[70vh] bg-[#F7F7F8] px-3 py-7 sm:px-4 sm:py-10">
       <section className="mx-auto max-w-lg rounded-3xl border border-amber-200 bg-white p-5 text-center shadow-sm sm:p-6">
         <AlertCircle className="mx-auto h-9 w-9 text-amber-600"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Pendaftaran segera dibuka</h1>
@@ -358,7 +358,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   );
 
   return (
-    <main className="min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
+    <main className="yuku-professional-application-page min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
       <header className="bg-gradient-to-br from-[#24105F] to-[#5416B8] px-3 py-5 text-white sm:px-4 sm:py-7">
         <div className="mx-auto max-w-3xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali</button>

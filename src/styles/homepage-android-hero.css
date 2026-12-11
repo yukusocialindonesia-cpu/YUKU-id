@@ -540,3 +540,53 @@
   .native-android .yuku-app-home .yuku-home-promo [class~="h-[140px]"] { height: 100px !important; }
   .native-android .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] { min-height: 78px !important; padding-block: 8px !important; }
 }
+
+
+/* Android Home search floats across the hero/feed boundary. */
+@media (max-width: 767px) {
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-hero {
+    padding-bottom: 48px !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search {
+    position: absolute !important;
+    left: 14px !important;
+    right: 14px !important;
+    bottom: -34px !important;
+    z-index: 8 !important;
+    box-sizing: border-box !important;
+    min-height: 52px !important;
+    padding: 0 15px !important;
+    border: 1px solid rgba(104, 25, 200, .14) !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    color: #6819C8 !important;
+    box-shadow: 0 8px 22px rgba(39, 20, 58, .12) !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search > svg {
+    color: #6819C8 !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input {
+    min-height: 50px !important;
+    color: #292431 !important;
+    font-size: 13px !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input::placeholder {
+    color: #77717E !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {
+    position: absolute !important;
+    left: 14px !important;
+    bottom: 28px !important;
+    z-index: 6 !important;
+    margin: 0 !important;
+  }
+
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home > .yuku-home-mode {
+    padding-top: 52px !important;
+  }
+}

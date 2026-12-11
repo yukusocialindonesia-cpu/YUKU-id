@@ -1,0 +1,270 @@
+/* Mobile web visual parity with the approved Android app.
+   Visual-only rules: preserve routes, data, interactions, and desktop styling. */
+@media (max-width: 767px) {
+  /* Keep mobile web on the same clean white canvas used by Android Home/Jelajah. */
+  html:not(.native-app):has(.yuku-app-home),
+  html:not(.native-app):has(.yuku-app-explore),
+  html:not(.native-app):has(.yuku-app-community),
+  html:not(.native-app):has(.yuku-app-profile),
+  html:not(.native-app):has(.yuku-app-home) body,
+  html:not(.native-app):has(.yuku-app-explore) body,
+  html:not(.native-app):has(.yuku-app-home) #root,
+  html:not(.native-app):has(.yuku-app-explore) #root {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  /* BERANDA — mirror Android's compact white feed and purple hero transition. */
+  html:not(.native-app) .yuku-app-home,
+  html:not(.native-app) .yuku-home-feed {
+    gap: 0 !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div {
+    padding: 8px 8px 9px !important;
+    border: 1px solid #EEE5FA !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 6px 20px rgba(77, 35, 130, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child {
+    margin-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 {
+    font-size: 16px !important;
+    color: #4F159B !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 > svg {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
+    grid-auto-rows: minmax(78px, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+    min-height: 78px !important;
+    gap: 4px !important;
+    padding: 6px 3px !important;
+    border: 1px solid #F0EAF7 !important;
+    border-radius: 13px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 7px rgba(35, 20, 50, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child,
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon {
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    flex-basis: 36px !important;
+    border: 1px solid #8B45DF !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #6819C8, #8528D8) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 10px rgba(65, 20, 110, .20) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon svg,
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon img {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    color: #FFFFFF !important;
+    filter: brightness(0) invert(1) !important;
+    object-fit: contain !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+    min-height: 24px !important;
+    max-height: 25px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    color: #30243D !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured > div > div:first-child {
+    margin-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured h2,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services h2 {
+    font-size: 17px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x {
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: clamp(156px, 48vw, 184px) !important;
+    min-width: 156px !important;
+    max-width: 184px !important;
+    flex: 0 0 clamp(156px, 48vw, 184px) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services > div > div:first-child {
+    margin-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services p {
+    font-size: 10px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services article > button {
+    min-height: 70px !important;
+    gap: 6px !important;
+    padding: 7px 8px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-promo {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-promo [class~="h-[140px]"] {
+    height: 100px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] {
+    min-height: 78px !important;
+    padding-block: 8px !important;
+  }
+
+  /* JELAJAH — compact Android-sized category rail and matching icon tiles.
+     Search, GPS, city, sorting, filters, promotions, and result actions remain intact. */
+  html:not(.native-app) .yuku-app-explore {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-explore) > main {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky {
+    background: #FFFFFF !important;
+    padding-top: 4px !important;
+    padding-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
+    min-height: 40px !important;
+    border-radius: 12px !important;
+    border-color: #E7E1ED !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 7px rgba(35, 20, 50, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] {
+    margin-top: 8px !important;
+    padding-top: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child {
+    gap: 6px !important;
+    padding: 0 4px 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > button {
+    box-sizing: border-box !important;
+    width: 100px !important;
+    min-width: 100px !important;
+    min-height: 76px !important;
+    gap: 3px !important;
+    padding: 6px !important;
+    border-radius: 14px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > button .yuku-activity-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex-basis: 32px !important;
+    border-radius: 10px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > button .yuku-activity-icon svg,
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > button .yuku-activity-icon img {
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child > button > span:last-child {
+    min-height: 24px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore [aria-label="Filter mode layanan"] {
+    margin-top: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore [aria-label="Filter mode layanan"] button {
+    min-height: 34px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore section[aria-label="Daftar Talent"] > div:first-child {
+    margin-bottom: 8px !important;
+  }
+
+  html:not(.native-app) .yuku-app-explore .yuku-talent-card-compact {
+    border-color: rgba(36, 33, 42, .09) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  /* Floating navigation already shares Android geometry; match its compact sizing. */
+  html:not(.native-app) .yuku-app-bottom-nav {
+    padding: 3px 8px !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button {
+    min-height: 46px !important;
+  }
+}
+
+/* Desktop web and all native apps are deliberately outside this stylesheet. */

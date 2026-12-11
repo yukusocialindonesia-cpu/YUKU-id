@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   ShieldCheck,
   Tag,
@@ -37,6 +37,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import { Modal } from '../components/common/Modal';
 import { PromotionRow, ReportStatus } from '../types/database';
 import { getReportCategoryLabel, getReportStatusMeta } from '../utils/reportHelpers';
@@ -285,6 +286,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [pendingIdentityChanges, setPendingIdentityChanges] = useState<any[]>([]);
   const [customerKtps, setCustomerKtps] = useState<CustomerKtpItem[]>([]);
   const [selectedCustomerKtpImage, setSelectedCustomerKtpImage] = useState<{ url: string; name: string } | null>(null);
+  const isCustomerKtpImageOpen = selectedCustomerKtpImage !== null;
+  const customerKtpDialogRef = useRef<HTMLDivElement>(null);
+  const customerKtpCloseButtonRef = useRef<HTMLButtonElement>(null);
   const [loadingCustomerKtpId, setLoadingCustomerKtpId] = useState<string | null>(null);
   const [payouts, setPayouts] = useState<AdminPayoutItem[]>([]);
   const [refunds, setRefunds] = useState<AdminRefundItem[]>([]);
@@ -946,6 +950,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       setIsSubmittingAction(false);
     }
   };
+
+  useEffect(() => {
+    if (!isCustomerKtpImageOpen) return;
+
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+    customerKtpCloseButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setSelectedCustomerKtpImage(null);
+      } else if (event.key === 'Tab') {
+        // The close button is the only interactive control in this document preview.
+        event.preventDefault();
+        customerKtpCloseButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      releaseBodyScrollLock();
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
+    };
+  }, [isCustomerKtpImageOpen]);
 
   // Action: Open private Customer KTP image using a short-lived signed URL
   const handleViewCustomerKtp = async (item: {
@@ -3079,13 +3111,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
       {selectedCustomerKtpImage && (
         <div className="fixed inset-0 z-[120] bg-black/80 p-3 sm:p-6 flex items-center justify-center" onClick={() => setSelectedCustomerKtpImage(null)}>
-          <div className="w-full max-w-3xl max-h-[92vh] bg-white rounded-2xl overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={customerKtpDialogRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-customer-ktp-title"
+            className="w-full max-w-3xl max-h-[92vh] bg-white rounded-2xl overflow-hidden flex flex-col outline-none"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between gap-3 p-3 sm:p-4 border-b border-slate-200">
               <div className="min-w-0">
-                <h3 className="font-black text-sm text-slate-900">Dokumen Identitas Pengguna</h3>
+                <h3 id="admin-customer-ktp-title" className="font-black text-sm text-slate-900">Dokumen Identitas Pengguna</h3>
                 <p className="text-xs text-slate-500 truncate">{selectedCustomerKtpImage.name}</p>
               </div>
-              <button type="button" onClick={() => setSelectedCustomerKtpImage(null)} className="min-h-11 shrink-0 px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+              <button ref={customerKtpCloseButtonRef} type="button" onClick={() => setSelectedCustomerKtpImage(null)} className="min-h-11 shrink-0 px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
             </div>
             <div className="p-2 sm:p-4 overflow-auto flex items-center justify-center bg-slate-100">
               <img src={selectedCustomerKtpImage.url} alt={`Dokumen identitas ${selectedCustomerKtpImage.name}`} className="max-w-full max-h-[76vh] object-contain rounded-lg" />

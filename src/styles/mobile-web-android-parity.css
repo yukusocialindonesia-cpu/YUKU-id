@@ -1173,3 +1173,79 @@
     touch-action: manipulation;
   }
 }
+
+
+/* PHASE 11 — Admin professional review access states match the mobile canvas. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-admin-professional-services-state {
+    min-height: 55vh;
+    padding: 28px 16px max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-admin-professional-services-state > div {
+    max-width: 32rem;
+    margin-inline: auto;
+    border-color: #E7E7EB !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-admin-professional-services-state button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+
+/* BERANDA HEADER — match Android's over-hero brand and notification action. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
+    display: flex !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions > * ,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-action-placeholder {
+    display: flex !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border: 1px solid rgba(255,255,255,.28) !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    touch-action: manipulation;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button[aria-label="Notifikasi"] > svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: #FFFFFF !important;
+  }
+}

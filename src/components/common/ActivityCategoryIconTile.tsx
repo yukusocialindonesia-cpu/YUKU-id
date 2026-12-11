@@ -42,8 +42,8 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
       aria-hidden="true"
     >
       {useMascot
-        ? renderActivityCategoryMascot(categoryKey, variant === 'compact' ? 'h-5 w-5 object-contain' : 'h-6 w-6 object-contain')
-        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey)}
+        ? renderActivityCategoryMascot(categoryKey, variant === 'compact' ? 'h-5 w-5 object-contain' : 'h-6 w-6 object-contain', true)
+        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, true)}
     </span>
   );
 };

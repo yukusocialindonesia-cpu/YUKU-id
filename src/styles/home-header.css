@@ -40,7 +40,7 @@
   }
 
   html:not(.native-app) .yuku-app-home {
-    --yuku-home-header-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+    --yuku-home-header-safe-top: env(safe-area-inset-top, 0px);
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand::before,

@@ -286,6 +286,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [pendingIdentityChanges, setPendingIdentityChanges] = useState<any[]>([]);
   const [customerKtps, setCustomerKtps] = useState<CustomerKtpItem[]>([]);
   const [selectedCustomerKtpImage, setSelectedCustomerKtpImage] = useState<{ url: string; name: string } | null>(null);
+  const isCustomerKtpImageOpen = selectedCustomerKtpImage !== null;
   const customerKtpDialogRef = useRef<HTMLDivElement>(null);
   const customerKtpCloseButtonRef = useRef<HTMLButtonElement>(null);
   const [loadingCustomerKtpId, setLoadingCustomerKtpId] = useState<string | null>(null);
@@ -951,7 +952,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   };
 
   useEffect(() => {
-    if (!selectedCustomerKtpImage) return;
+    if (!isCustomerKtpImageOpen) return;
 
     const previouslyFocusedElement = document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -977,7 +978,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       window.removeEventListener('keydown', handleKeyDown);
       if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
     };
-  }, [Boolean(selectedCustomerKtpImage)]);
+  }, [isCustomerKtpImageOpen]);
 
   // Action: Open private Customer KTP image using a short-lived signed URL
   const handleViewCustomerKtp = async (item: {

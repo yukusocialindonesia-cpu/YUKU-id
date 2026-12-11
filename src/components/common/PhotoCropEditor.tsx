@@ -23,8 +23,58 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
   const imageRef = useRef<HTMLImageElement>(null);
   const dragRef = useRef({ x: 0, y: 0, originX: 0, originY: 0 });
   const frameRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCancelRef = useRef(onCancel);
+  const busyRef = useRef(busy);
+  onCancelRef.current = onCancel;
+  busyRef.current = busy;
 
-  useEffect(() => acquireBodyScrollLock(), []);
+  useEffect(() => {
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+    const dialog = dialogRef.current;
+    closeButtonRef.current?.focus();
+
+    const getFocusableElements = () => dialog
+      ? Array.from(dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+        )).filter((element) => element.getAttribute('aria-hidden') !== 'true')
+      : [];
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (!busyRef.current) onCancelRef.current();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      releaseBodyScrollLock();
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const url = URL.createObjectURL(file);
@@ -117,11 +167,11 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
   };
 
   return createPortal(
-    <div className="yuku-photo-crop-overlay fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/70 px-3 pt-[max(0.75rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[calc(env(safe-area-inset-bottom)+6rem)] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label={title}>
+    <div ref={dialogRef} tabIndex={-1} className="yuku-photo-crop-overlay fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/70 px-3 pt-[max(0.75rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[calc(env(safe-area-inset-bottom)+6rem)] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label={title}>
       <div className="yuku-photo-crop-panel my-auto max-h-[calc(100dvh_-_var(--yuku-native-safe-top,env(safe-area-inset-top,0px))_-_env(safe-area-inset-bottom,0px)_-_7rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <div><h2 className="text-sm font-bold text-slate-900">{title}</h2><p className="text-[11px] text-slate-500">Geser foto untuk mengatur posisi.</p></div>
-          <button type="button" onClick={onCancel} disabled={busy} className="rounded-full p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50" aria-label="Tutup"><X className="h-5 w-5" /></button>
+          <button ref={closeButtonRef} type="button" onClick={onCancel} disabled={busy} className="rounded-full p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50" aria-label="Tutup"><X className="h-5 w-5" /></button>
         </div>
         <div className="bg-slate-950 p-4 sm:p-6">
           <div ref={frameRef} className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-xl bg-slate-800 touch-none" style={{ aspectRatio }} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>

@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { TalentProfile, ActivityCategory } from '../types/talent';
 import { formatRupiah } from '../utils/formatters';
+import { acquireBodyScrollLock } from '../utils/bodyScrollLock';
 import { AppRoute } from '../types/navigation';
 import { Modal } from '../components/common/Modal';
 import { PhotoLightbox } from '../components/common/PhotoLightbox';
@@ -105,6 +106,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [selectedServiceId, setSelectedServiceId] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
+  const lightboxDialogRef = useRef<HTMLDivElement>(null);
+  const lightboxCloseButtonRef = useRef<HTMLButtonElement>(null);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [shareFeedback, setShareFeedback] = useState('');
 
@@ -367,8 +370,52 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }, [talentId]);
 
   const photoMedia = mediaItems.filter((m) => m.media_type === 'photo');
+  const isPhotoLightboxOpen = lightboxIndex !== null;
   const videoMedia = mediaItems.filter((m) => m.media_type === 'video');
   const voiceMedia = mediaItems.filter((m) => m.media_type === 'voice');
+
+  useEffect(() => {
+    if (!isPhotoLightboxOpen) return;
+
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+    const dialog = lightboxDialogRef.current;
+    lightboxCloseButtonRef.current?.focus();
+
+    const getFocusableElements = () => dialog
+      ? Array.from(dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+        ))
+      : [];
+
+    const handleTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements();
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleTab);
+    return () => {
+      releaseBodyScrollLock();
+      window.removeEventListener('keydown', handleTab);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
+    };
+  }, [isPhotoLightboxOpen]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -1811,6 +1858,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       {/* Photo Lightbox Overlay */}
       {lightboxIndex !== null && photoMedia[lightboxIndex] && (
         <div
+          ref={lightboxDialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Pratinjau foto Talent"
@@ -1818,6 +1867,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <button
+            ref={lightboxCloseButtonRef}
             type="button"
             onClick={() => setLightboxIndex(null)}
             aria-label="Tutup galeri foto"

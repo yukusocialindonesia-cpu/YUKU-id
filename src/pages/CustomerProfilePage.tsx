@@ -270,7 +270,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
   if (isAuthLoading || isLoading) {
     return (
-      <div className="min-h-[55vh] flex items-center justify-center px-4">
+      <div className="yuku-customer-profile-state min-h-[55vh] flex items-center justify-center px-4">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin" />
           Memuat profil...
@@ -281,7 +281,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
   if (!user || !profile) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-12">
+      <div className="yuku-customer-profile-state max-w-xl mx-auto px-4 py-12">
         {errorMessage && (
           <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
             <AlertCircle className="w-5 h-5 shrink-0" />

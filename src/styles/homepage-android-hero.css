@@ -555,8 +555,8 @@
     bottom: -34px !important;
     z-index: 8 !important;
     box-sizing: border-box !important;
-    min-height: 52px !important;
-    padding: 0 15px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
     border: 1px solid rgba(255, 255, 255, .62) !important;
     border-radius: 16px !important;
     background: rgba(255, 255, 255, .28) !important;
@@ -571,7 +571,7 @@
   }
 
   .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input {
-    min-height: 50px !important;
+    min-height: 42px !important;
     color: #292431 !important;
     font-size: 13px !important;
   }

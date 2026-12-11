@@ -369,11 +369,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }, [talentId]);
 
   const photoMedia = mediaItems.filter((m) => m.media_type === 'photo');
+  const isPhotoLightboxOpen = lightboxIndex !== null;
   const videoMedia = mediaItems.filter((m) => m.media_type === 'video');
   const voiceMedia = mediaItems.filter((m) => m.media_type === 'voice');
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isPhotoLightboxOpen) return;
 
     const previouslyFocusedElement = document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -413,7 +414,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       window.removeEventListener('keydown', handleTab);
       if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
     };
-  }, [lightboxIndex !== null]);
+  }, [isPhotoLightboxOpen]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;

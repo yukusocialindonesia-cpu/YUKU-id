@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
@@ -12,33 +12,81 @@ interface ModalProps {
 }
 
 export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, footer, closeOnEscape = true }) => {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && closeOnEscape) onClose();
+    if (!isOpen) return;
+
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const panel = panelRef.current;
+    const releaseBodyScrollLock = acquireBodyScrollLock();
+
+    const getFocusableElements = () => panel
+      ? Array.from(panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
+        )).filter((element) => element.getAttribute('aria-hidden') !== 'true')
+      : [];
+
+    // Focus the dialog itself first. This keeps keyboard navigation inside the
+    // modal without unexpectedly opening the mobile software keyboard.
+    panel?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && closeOnEscape) {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusableElements = getFocusableElements();
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        panel?.focus();
+        return;
+      }
+
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+      if (event.shiftKey && (activeElement === first || activeElement === panel || !panel?.contains(activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (activeElement === last || !panel?.contains(activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    let releaseBodyScrollLock: (() => void) | undefined;
-    if (isOpen) {
-      releaseBodyScrollLock = acquireBodyScrollLock();
-      window.addEventListener('keydown', handleKeyDown);
-    }
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      releaseBodyScrollLock?.();
+      releaseBodyScrollLock();
       window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocusedElement?.isConnected) previouslyFocusedElement.focus();
     };
-  }, [isOpen, onClose, closeOnEscape]);
+  }, [isOpen, closeOnEscape]);
 
   if (!isOpen) return null;
 
   return (
     <div className="yuku-modal-overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
       <div
+        ref={panelRef}
+        tabIndex={-1}
+        aria-labelledby={titleId}
         className="yuku-modal-panel relative bg-white rounded-t-[1.5rem] sm:rounded-[1.75rem] max-w-lg w-full max-h-[calc(100dvh_-_max(0.5rem,_var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))_-_max(0.5rem,_env(safe-area-inset-bottom)))] sm:max-h-[90dvh] min-h-0 flex flex-col shadow-[0_24px_64px_-28px_rgba(15,23,42,0.45)] border border-white/90 overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100/90 bg-white/70 shrink-0">
-          <h3 className="min-w-0 flex-1 break-words font-bold text-base sm:text-lg text-slate-900 pr-2">{title}</h3>
+          <h3 id={titleId} className="min-w-0 flex-1 break-words font-bold text-base sm:text-lg text-slate-900 pr-2">{title}</h3>
           <button
+            type="button"
             onClick={onClose}
             className="h-11 w-11 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100/90 transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
             aria-label="Tutup modal"

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
 interface PhotoCropEditorProps {
   file: File;
@@ -22,6 +23,8 @@ export const PhotoCropEditor: React.FC<PhotoCropEditorProps> = ({
   const imageRef = useRef<HTMLImageElement>(null);
   const dragRef = useRef({ x: 0, y: 0, originX: 0, originY: 0 });
   const frameRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => acquireBodyScrollLock(), []);
 
   useEffect(() => {
     const url = URL.createObjectURL(file);

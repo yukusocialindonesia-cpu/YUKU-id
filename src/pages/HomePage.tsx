@@ -109,8 +109,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': String(homeAppearance.home_bg_zoom / 100), '--yuku-home-text-align': homeAppearance.home_text_align, '--yuku-home-text-width': homeAppearance.home_text_width + 'px', '--yuku-home-title-size': homeAppearance.home_title_size + 'px', '--yuku-home-description-size': homeAppearance.home_description_size + 'px', '--yuku-home-content-offset-y': homeAppearance.home_content_offset_y + 'px' } as React.CSSProperties;
   const [isHomeHeaderScrolled, setIsHomeHeaderScrolled] = useState(false);
   useEffect(() => {
-    if (Capacitor.getPlatform() !== 'android') return;
-    const scrollPort = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
+    // Match Android and mobile web behavior without changing native iOS header behavior.
+    if (Capacitor.isNativePlatform() && Capacitor.getPlatform() !== 'android') return;
+    const scrollPort = document.querySelector<HTMLElement>('.yuku-app-shell > main');
     if (!scrollPort) return;
     const updateHeader = () => setIsHomeHeaderScrolled(scrollPort.scrollTop > 8);
     updateHeader();
@@ -323,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         userId={user?.id ?? null}
         userRole={role}
         onNavigate={onNavigate}
-        scrolled={Capacitor.getPlatform() === 'android' && isHomeHeaderScrolled}
+        scrolled={isHomeHeaderScrolled}
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>

@@ -52,8 +52,10 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
     };
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && isOpen) {
+        event.preventDefault();
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
@@ -63,14 +65,15 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, []);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => searchInputRef.current?.focus(), 30);
-    } else {
-      setCitySearch('');
+      const focusTimer = window.setTimeout(() => searchInputRef.current?.focus(), 30);
+      return () => window.clearTimeout(focusTimer);
     }
+
+    setCitySearch('');
   }, [isOpen]);
   useEffect(() => {
     if (!isOpen) return;
@@ -103,6 +106,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
   const handleSelect = (city: string) => {
     onChangeCity(city);
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   return (

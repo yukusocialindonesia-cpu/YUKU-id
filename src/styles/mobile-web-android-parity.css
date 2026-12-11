@@ -729,3 +729,72 @@
     box-shadow: 0 8px 24px rgba(75, 35, 110, .06) !important;
   }
 }
+
+
+/* PHASE 4 — talent onboarding and remaining admin review workspaces. */
+@media (max-width: 767px) {
+  /* Become Talent: neutral mobile canvas with the existing white content cards. */
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"] [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Admin invitation setup: compact white form on a clean surface. */
+  html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form input,
+  html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form select,
+  html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form textarea {
+    min-height: 44px;
+    border-color: #E5D9EF !important;
+  }
+
+  /* Admin professional service review: retain purple header, simplify workspace. */
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main.min-h-screen[class*="bg-[#F7F7F8]"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main input,
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main select,
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main textarea {
+    min-height: 40px;
+    border-color: #E5D9EF !important;
+  }
+
+  /* Professional service application: keep the branded header and status messaging. */
+  html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main.min-h-screen {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main input,
+  html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main select,
+  html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main textarea {
+    min-height: 40px;
+    background: #FFFFFF !important;
+    border-color: #E5D9EF !important;
+    color: #292333 !important;
+  }
+
+  /* Admin review tables remain scrollable without compressing their columns. */
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main [class*="overflow-x-auto"] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main button,
+  html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main a {
+    touch-action: manipulation;
+  }
+}

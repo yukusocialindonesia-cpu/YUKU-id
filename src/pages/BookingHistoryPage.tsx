@@ -627,7 +627,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (isCheckingAuth) {
     return (
-      <div className="py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
+      <div className="yuku-booking-history-state py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin text-[#53169D]" />
           <span>Memeriksa sesi pengguna...</span>
@@ -638,7 +638,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (!currentUser) {
     return (
-      <div className="py-16 bg-[#F7F7F8] min-h-[60vh]">
+      <div className="yuku-booking-history-state py-16 bg-[#F7F7F8] min-h-[60vh]">
         <div className="max-w-md mx-auto px-4 text-center bg-white p-8 rounded-3xl border border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] space-y-4">
           <div className="w-14 h-14 bg-[#6819C8] text-white rounded-full flex items-center justify-center mx-auto">
             <ShoppingBag className="w-7 h-7" />

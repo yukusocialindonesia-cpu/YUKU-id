@@ -45,7 +45,7 @@ export const ForgotPasswordPage: React.FC<ForgotPasswordPageProps> = ({ onNaviga
   };
 
   return (
-    <div className="relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
+    <div className="yuku-auth-page yuku-forgot-password-page relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-[#F7F7F8]">
       <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8 space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />

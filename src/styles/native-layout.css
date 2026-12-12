@@ -1297,11 +1297,16 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
     min-height: 38px !important;
   }
+  .native-app .yuku-app-explore div:has(> #jelajah-advanced-filters) {
+    margin-top: 4px !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
   .native-app .yuku-app-explore #jelajah-advanced-filters {
     gap: 8px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters button {
-    min-height: 34px !important;
+    min-height: 38px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters input,
   .native-app .yuku-app-explore #jelajah-advanced-filters select {

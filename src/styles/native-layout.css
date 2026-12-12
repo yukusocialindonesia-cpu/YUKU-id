@@ -1277,3 +1277,65 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     min-height: 180px !important;
   }
 }
+
+/* Jelajah Android compact pass: keep discovery controls and promotion in proportion
+   on phone-sized WebViews, including devices reporting a wide CSS viewport. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky {
+    padding-top: 4px !important;
+    padding-bottom: 6px !important;
+  }
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky > div {
+    row-gap: 6px !important;
+  }
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky input[type="text"] {
+    height: 40px !important;
+    min-height: 40px !important;
+    font-size: 13px !important;
+  }
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-controls="jelajah-advanced-filters"],
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
+    min-height: 38px !important;
+  }
+  .native-app .yuku-app-explore #jelajah-advanced-filters {
+    gap: 8px !important;
+  }
+  .native-app .yuku-app-explore #jelajah-advanced-filters button {
+    min-height: 34px !important;
+  }
+  .native-app .yuku-app-explore #jelajah-advanced-filters input,
+  .native-app .yuku-app-explore #jelajah-advanced-filters select {
+    min-height: 38px !important;
+  }
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] {
+    margin-top: 6px !important;
+    padding-top: 2px !important;
+  }
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
+    margin-bottom: 5px !important;
+  }
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button {
+    min-height: 70px !important;
+  }
+  .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] {
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+  }
+  .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] button {
+    min-height: 36px !important;
+  }
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
+    max-height: 124px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    overflow: hidden !important;
+  }
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
+    max-height: 124px !important;
+  }
+  .native-app .yuku-app-explore h1 {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+}
+

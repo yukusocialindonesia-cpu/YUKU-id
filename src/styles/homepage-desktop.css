@@ -49,9 +49,7 @@
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar nav,
-  html:not(.native-app) .yuku-home-desktop-navbar nav button,
-  html:not(.native-app) .yuku-home-desktop-navbar button,
-  html:not(.native-app) .yuku-home-desktop-navbar a {
+  html:not(.native-app) .yuku-home-desktop-navbar nav button {
     color: #FFFFFF !important;
   }
 

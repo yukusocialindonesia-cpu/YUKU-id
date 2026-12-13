@@ -59,7 +59,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="yuku-auth-page yuku-register-page relative isolate py-12 sm:py-16 px-4 flex items-center justify-center bg-white">
+    <div className="yuku-auth-page yuku-register-page relative isolate flex w-full min-w-0 items-center justify-center bg-white px-4 py-12 sm:py-16">
       <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_28px_80px_-30px_rgba(76,29,149,0.32)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">

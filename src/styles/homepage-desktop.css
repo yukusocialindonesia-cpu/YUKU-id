@@ -78,47 +78,19 @@
     margin: 0 !important;
   }
 
+  /* HeroSection owns the desktop 12:5 aspect ratio and its artwork layer
+     already fills the section with lg:absolute + lg:inset-0 + lg:h-full.
+     Keep this stylesheet focused on desktop presentation; do not override
+     those structural dimensions here. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
     width: 100% !important;
     max-width: none !important;
-  }
-
-  /* Give the desktop hero a definite 12:5 stage height. The previous
-     content-sized stage made its absolutely positioned artwork depend on
-     percentage-height resolution, which could leave the image undersized. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    height: clamp(480px, 41.667vw, 800px) !important;
-    min-height: 0 !important;
-    position: relative !important;
-    display: block !important;
-    aspect-ratio: auto !important;
-    margin: 0 !important;
     border-radius: 0 !important;
     overflow: hidden !important;
     background-color: #32145F !important;
     background-image: none !important;
     box-shadow: none !important;
   }
-
-  /* One artwork layer fills the now-definite hero box edge to edge. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div {
-    width: 100% !important;
-    height: 100% !important;
-  }
-
-  /* The selected Admin background is also painted on the hero section itself,
-     so it always covers the full area behind text, even if the artwork layer
-     has no intrinsic height. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section img.yuku-home-hero-image {
     object-fit: cover !important;
     object-position: center center !important;

@@ -40,7 +40,7 @@
     inset: 0 !important;
     z-index: 0 !important;
     pointer-events: none !important;
-    background: var(--yuku-home-background, #6819C8) !important;
+    background: var(--yuku-home-stage-background, var(--yuku-home-background, #6819C8)) !important;
     background-size: 100% 100%, cover !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
     background-repeat: no-repeat, no-repeat !important;
@@ -240,7 +240,7 @@
     inset: 0 !important;
     z-index: 0 !important;
     pointer-events: none !important;
-    background: var(--yuku-home-background, #6819C8) !important;
+    background: var(--yuku-home-stage-background, var(--yuku-home-background, #6819C8)) !important;
     background-size: 100% 100%, cover !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
     background-repeat: no-repeat, no-repeat !important;

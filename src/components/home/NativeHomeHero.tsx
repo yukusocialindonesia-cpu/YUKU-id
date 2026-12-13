@@ -52,7 +52,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       borderRadius: 22,
       backgroundColor: '#6819C8',
       backgroundImage: backgroundImageUrl
-        ? `linear-gradient(rgba(20, 5, 40, 0.28), rgba(20, 5, 40, 0.28)), url("${backgroundImageUrl}")`
+        ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
         : 'none',
       backgroundSize: 'cover',
       backgroundPosition,

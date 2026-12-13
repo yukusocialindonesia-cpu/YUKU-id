@@ -326,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   return (
     <LazyMotion features={() => import('../lib/motionFeatures').then((module) => module.default)}>
     <div
-      className="yuku-app-home yuku-home-feed relative isolate flex min-h-screen flex-col gap-1 overflow-x-clip bg-white text-[#24212A]"
+      className="yuku-app-home yuku-home-feed relative isolate flex w-full min-w-0 min-h-screen flex-col gap-1 overflow-x-clip bg-white text-[#24212A]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}

@@ -102,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
-      className="relative overflow-visible bg-transparent"
+      className="relative overflow-visible bg-transparent md:mx-auto md:my-5 md:h-[clamp(380px,36vw,500px)] md:max-w-[min(1280px,calc(100%-48px))] md:overflow-hidden md:rounded-[28px] md:border md:border-white/80 md:shadow-[0_18px_48px_rgba(36,33,42,0.12)] md:ring-1 md:ring-[#6819C8]/10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -123,7 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Gambar slide (crossfade): banner rasio tetap di HP, lapisan penuh di layar lebar.
           Rasio 12:5 sama dengan gambar desktop 1920x800, jadi foto tampil utuh di HP. */}
       {/* HP: banner foto di atas (tanpa teks menimpa wajah). md ke atas: lapisan penuh seperti semula. */}
-      <div className="relative mx-3 mt-2 h-[280px] sm:mx-6 sm:h-[280px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(104, 25, 200,0.12)] ring-1 ring-[#6819C8]/15 md:absolute md:inset-0 md:m-0 md:h-auto md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:ring-0">
+      <div className="relative mx-3 mt-2 h-[280px] sm:mx-6 sm:h-[280px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(104, 25, 200,0.12)] ring-1 ring-[#6819C8]/15 md:absolute md:inset-0 md:m-0 md:h-full md:rounded-[inherit] md:overflow-hidden md:border-0 md:shadow-none md:ring-0">
         {total > 0 ? (
           slides.map((slide, index) => {
             // Slides share one viewport-sized box; mount only the current slide

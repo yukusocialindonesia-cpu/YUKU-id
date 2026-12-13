@@ -12,10 +12,10 @@
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     width: 100vw !important;
     max-width: none !important;
+    padding: 0;
+    margin: 0 !important;
     margin-left: calc(50% - 50vw) !important;
     margin-right: calc(50% - 50vw) !important;
-    padding: 0;
-    margin: 0;
     background: #32145F !important;
     background-image: none !important;
   }

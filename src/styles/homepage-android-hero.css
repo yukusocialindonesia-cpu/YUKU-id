@@ -72,6 +72,7 @@
     z-index: 5 !important;
     padding: 10px 16px 30px !important;
     padding-top: 10px !important;
+    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;
   }
@@ -83,7 +84,6 @@
   .native-android .yuku-app-home .yuku-android-home-copy {
     width: min(100%, var(--yuku-home-text-width, 420px)) !important;
     margin: 0 !important;
-    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-hero h1 {
@@ -269,6 +269,7 @@
     position: relative !important;
     z-index: 5 !important;
     padding: 8px 14px 18px !important;
+    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;
   }

@@ -367,6 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             slidesLoaded={heroSlidesLoaded}
             fallbackBackground={homeBackground}
             fallbackBackgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
+            appearance={homeAppearance}
           />
         </m.div>
       )}

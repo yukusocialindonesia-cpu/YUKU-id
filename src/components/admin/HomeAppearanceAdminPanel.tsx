@@ -285,7 +285,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
       <div className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-[#32145F] shadow-inner">
-        <div className="relative flex aspect-[12/5] min-h-0 items-center overflow-hidden" style={{ backgroundColor: settings.home_bg_color }}>
+        <div className="relative flex min-h-[250px] items-center overflow-hidden sm:min-h-[300px]" style={{ backgroundColor: settings.home_bg_color }}>
           {settings.home_bg_mode === 'image' && imageUrl && (
             <div aria-hidden="true" className="absolute inset-0" style={{
               background: previewBackground,

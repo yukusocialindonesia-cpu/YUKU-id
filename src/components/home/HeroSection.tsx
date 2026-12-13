@@ -120,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
-      className="relative overflow-visible bg-transparent md:mx-auto md:my-5 md:aspect-[12/5] md:h-auto md:max-w-[min(1280px,calc(100%-48px))] md:overflow-hidden md:rounded-[28px] md:border md:border-white/80 md:shadow-[0_18px_48px_rgba(36,33,42,0.12)] md:ring-1 md:ring-[#6819C8]/10"
+      className="relative overflow-visible bg-transparent md:mx-auto md:my-0 md:aspect-[12/5] md:h-auto md:max-w-none md:overflow-hidden md:rounded-none md:border-0 md:shadow-none md:ring-0"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -190,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:block' : 'hidden h-full w-full object-cover object-[70%_20%] md:block'}
+                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:block' : 'hidden h-full w-full object-contain object-center md:block'}
                   />
                   )}
                   </>
@@ -204,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 md:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'cover', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
+          <div aria-hidden="true" className="absolute inset-0 md:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'contain', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

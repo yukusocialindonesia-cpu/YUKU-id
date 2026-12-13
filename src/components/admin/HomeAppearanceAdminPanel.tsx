@@ -293,6 +293,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
                 searchValue=""
                 onSearchValueChange={() => undefined}
                 onSearch={() => undefined}
+                backgroundImageUrl={settings.home_bg_mode === 'image' ? imageUrl : null}
+                backgroundPosition={settings.home_bg_x + '% ' + settings.home_bg_y + '%'}
               />
             </div>
           </div>

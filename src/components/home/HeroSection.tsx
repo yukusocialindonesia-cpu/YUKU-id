@@ -190,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] lg:block' : 'yuku-home-hero-image hidden h-full w-full object-cover object-center lg:block'}
+                    className={isDesktopPopout ? 'absolute inset-0 hidden h-full w-full object-contain object-center drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] lg:block' : 'yuku-home-hero-image hidden h-full w-full object-cover object-center lg:block'}
                   />
                   )}
                   </>

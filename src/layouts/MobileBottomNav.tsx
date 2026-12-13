@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
@@ -161,7 +162,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
   ];
 
-  return (
+  // Render fixed overlays at document.body level. A transformed/contained app shell
+  // can otherwise become the containing block for position:fixed and shift/crop the dock.
+  return createPortal((
     <>
     {isMenuOpen && (
       <div ref={menuDialogRef} tabIndex={-1} className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
@@ -234,5 +237,5 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       </ul>
     </nav>
     </>
-  );
+  ), document.body);
 };

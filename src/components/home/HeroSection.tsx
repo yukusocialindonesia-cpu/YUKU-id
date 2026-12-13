@@ -12,6 +12,9 @@ interface HeroSectionProps {
   onSlideLinkClick?: (path: string) => void;
   slides: HeroSlideRow[];
   slidesLoaded: boolean;
+  /** Admin Beranda appearance image/color used when no active Hero Slide exists. */
+  fallbackBackground: string;
+  fallbackBackgroundPosition?: string;
 }
 
 const SLIDE_INTERVAL_MS = 6000;
@@ -38,6 +41,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSlideLinkClick,
   slides,
   slidesLoaded,
+  fallbackBackground,
+  fallbackBackgroundPosition = 'center',
 }) => {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -186,7 +191,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 bg-[#6418B8] md:rounded-l-[8rem]" />
+          <div aria-hidden="true" className="absolute inset-0 md:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'cover', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

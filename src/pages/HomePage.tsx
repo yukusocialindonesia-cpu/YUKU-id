@@ -365,6 +365,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
             slides={heroSlides}
             slidesLoaded={heroSlidesLoaded}
+            fallbackBackground={homeBackground}
+            fallbackBackgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
           />
         </m.div>
       )}

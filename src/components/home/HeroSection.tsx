@@ -38,6 +38,7 @@ function isTransparentPopoutUrl(value: string | null | undefined): boolean {
  * Jika belum ada slide aktif, memakai /hero-home.jpg atau gradasi bermerek.
  */
 export const HeroSection: React.FC<HeroSectionProps> = ({
+  onExploreClick,
   onSearch,
   onRegisterCustomerClick,
   onSlideLinkClick,

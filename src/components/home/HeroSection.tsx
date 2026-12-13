@@ -116,6 +116,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     if (isInternal && onSlideLinkClick) onSlideLinkClick(currentLink);
   };
 
+  const searchControls = (
+    <>
+
+          <SearchActivityWidget onSearch={onSearch} />
+          {/* HP: tiga poin keamanan dalam satu baris (huruf kecil), tombol daftar satu baris penuh di bawahnya.
+              Layar sangat sempit: poin boleh turun baris. Layar lebar: satu baris seperti semula. */}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 lg:justify-start lg:gap-x-5 lg:gap-y-1.5 lg:text-xs">
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
+            <div className="basis-full flex flex-wrap items-center gap-2 lg:basis-auto">
+              <button
+                type="button"
+                onClick={onExploreClick}
+                className="w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {appearance.home_cta_text || 'Mulai jelajah'}
+              </button>
+              <button
+                type="button"
+                onClick={onRegisterCustomerClick}
+                className="w-full lg:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+              >
+                Daftar gratis
+              </button>
+            </div>
+          </div>
+    </>
+  );
+
   return (
     <>
     <section
@@ -321,32 +351,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
     </section>
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 lg:py-6 pointer-events-auto">
-          <SearchActivityWidget onSearch={onSearch} />
-          {/* HP: tiga poin keamanan dalam satu baris (huruf kecil), tombol daftar satu baris penuh di bawahnya.
-              Layar sangat sempit: poin boleh turun baris. Layar lebar: satu baris seperti semula. */}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 lg:justify-start lg:gap-x-5 lg:gap-y-1.5 lg:text-xs">
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
-            <div className="basis-full flex flex-wrap items-center gap-2 lg:basis-auto">
-              <button
-                type="button"
-                onClick={onExploreClick}
-                className="w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {appearance.home_cta_text || 'Mulai jelajah'}
-              </button>
-              <button
-                type="button"
-                onClick={onRegisterCustomerClick}
-                className="w-full lg:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
-              >
-                Daftar gratis
-              </button>
-            </div>
-          </div>
-        </div>
+    {isDesktop && (
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 lg:py-6 pointer-events-auto">
+        {searchControls}
+      </div>
+    )}
+            {!isDesktop && (
+              <div className="mt-2 lg:mt-6 lg:max-w-3xl pointer-events-auto">
+                {searchControls}
+              </div>
+            )}
     </>
   );
 };

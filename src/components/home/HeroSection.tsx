@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { SearchActivityWidget } from './SearchActivityWidget';
 import { HeroSlideRow } from '../../types/database';
+import type { NativeHomeHeroSettings } from './NativeHomeHero';
 
 interface HeroSectionProps {
   onExploreClick: () => void;
@@ -15,6 +16,7 @@ interface HeroSectionProps {
   /** Admin Beranda appearance image/color used when no active Hero Slide exists. */
   fallbackBackground: string;
   fallbackBackgroundPosition?: string;
+  appearance: NativeHomeHeroSettings;
 }
 
 const SLIDE_INTERVAL_MS = 6000;
@@ -43,6 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   slidesLoaded,
   fallbackBackground,
   fallbackBackgroundPosition = 'center',
+  appearance,
 }) => {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -267,15 +270,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div
         className="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 md:pt-14 md:pb-14"
       >
-        <div className="md:max-w-xl">
-
-          <h1 className="text-[clamp(1.55rem,4.8vw,3.4rem)] leading-[1.06] font-black text-[#3D1174] tracking-tight mb-1 md:mb-4">
-            <span className="hero-slogan-enter">Cari teman</span>{' '}
-            <span className="hero-slogan-enter hero-slogan-enter-delay text-[#6819C8]">untuk setiap momen.</span>
+        <div
+          className="yuku-home-hero-copy md:max-w-xl"
+          style={{
+            maxWidth: appearance.home_text_width,
+            marginInline: appearance.home_text_align === 'center' ? 'auto' : undefined,
+            textAlign: appearance.home_text_align,
+            color: appearance.home_text_color,
+            transform: `translateY(${appearance.home_content_offset_y}px)`,
+          }}
+        >
+          {appearance.home_eyebrow.trim() && (
+            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.16em]" style={{ color: appearance.home_text_color, opacity: 0.82 }}>
+              {appearance.home_eyebrow}
+            </p>
+          )}
+          <h1
+            className="mb-2 whitespace-pre-line font-black tracking-tight md:mb-4"
+            style={{ color: appearance.home_text_color, fontSize: appearance.home_title_size, lineHeight: 1.06 }}
+          >
+            {appearance.home_title.trim()}
           </h1>
-
-          <p className="max-w-2xl text-[14px] leading-relaxed sm:text-base md:text-lg md:leading-relaxed text-slate-700">
-            Temukan teman aktivitas dan layanan pilihan dalam satu tempat.
+          <p
+            className="max-w-2xl leading-relaxed"
+            style={{ color: appearance.home_text_color, opacity: 0.9, fontSize: appearance.home_description_size }}
+          >
+            {appearance.home_description}
           </p>
         </div>
 
@@ -287,13 +307,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
             <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
             <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
-            <button
-              type="button"
-              onClick={onRegisterCustomerClick}
-              className="basis-full mt-0 md:mt-0 md:basis-auto w-full md:w-auto text-xs px-4 py-2 md:py-1.5 rounded-full border border-[#6819C8]/25 bg-white/90 hover:bg-white font-bold text-[#3D1174] hover:text-[#3D1174] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
-            >
-              Daftar gratis
-            </button>
+            <div className="basis-full flex flex-wrap items-center gap-2 md:basis-auto">
+              <button
+                type="button"
+                onClick={onExploreClick}
+                className="w-full md:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {appearance.home_cta_text || 'Mulai jelajah'}
+              </button>
+              <button
+                type="button"
+                onClick={onRegisterCustomerClick}
+                className="w-full md:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+              >
+                Daftar gratis
+              </button>
+            </div>
           </div>
         </div>
       </div>

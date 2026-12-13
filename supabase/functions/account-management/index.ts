@@ -96,6 +96,14 @@ Deno.serve(async (req: Request) => {
       if (!target || !['customer', 'talent'].includes(target.role)) {
         return json({ error: 'Akun Member/Talent tidak ditemukan.' }, 404);
       }
+
+      // Fail closed: preflight currently reports permanentDeletionEnabled=false.
+      // Keep the server-side gate authoritative so direct function calls cannot
+      // bypass the disabled UI while retention and manual-review rules are pending.
+      return json({
+        error: 'Penghapusan akun permanen sedang dinonaktifkan. Selesaikan audit kewajiban, retensi data, dan tinjauan manual sebelum fitur ini diaktifkan.',
+      }, 409);
+
       if (body.confirmation !== `HAPUS ${target.email}`) {
         return json({ error: 'Konfirmasi tidak cocok. Tidak ada perubahan.' }, 400);
       }

@@ -7,8 +7,13 @@
     color: #24212A;
   }
 
+  /* Make the desktop banner stage span the actual viewport, not a centered
+     content rail. This closes the right-side gutter as well as the left. */
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
-    width: 100%;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
     padding: 0;
     margin: 0;
     background: #32145F !important;
@@ -65,9 +70,20 @@
   /* Desktop hero is edge-to-edge: remove the old 24px gutters, 1280px cap,
      outer margins and rounded-card frame that left visible empty space. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero {
-    width: 100%;
-    max-width: none;
-    margin: 0;
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child,
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div {
+    width: 100% !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section {

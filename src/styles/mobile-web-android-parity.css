@@ -1064,137 +1064,8 @@
 
 /* PHASE 9 — make the Home activity grid match the Android category treatment. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-home-activity-panel {
-    padding: 10px !important;
-    border: 1px solid #E7E7EB !important;
-    border-radius: 22px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
-  }
 
-  html:not(.native-app) .yuku-home-activity-panel > div:first-child {
-    margin-bottom: 10px !important;
-    padding-inline: 2px !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-panel h2 > svg {
-    display: none !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-grid,
-  html:not(.native-app) .yuku-home-activity-skeleton {
-    gap: 6px !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-card,
-  html:not(.native-app) .yuku-home-activity-skeleton-card {
-    min-height: 92px !important;
-    gap: 6px !important;
-    padding: 8px 4px !important;
-    border: 1px solid #E7E7EB !important;
-    border-radius: 15px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 2px 8px rgba(27, 20, 37, .045) !important;
-    transform: none !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-card:active {
-    transform: scale(.98) !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon {
-    box-sizing: border-box !important;
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    flex-basis: 48px !important;
-    border: 1px solid #8B45DF !important;
-    border-radius: 15px !important;
-    background: linear-gradient(135deg, #6819C8 0%, #8528D8 100%) !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 10px rgba(65, 20, 110, .20) !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon svg,
-  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon img {
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    filter: brightness(0) invert(1) !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-card > span:last-child {
-    min-height: 28px !important;
-    font-size: 11px !important;
-    line-height: 1.2 !important;
-    color: #30243D !important;
-  }
-
-  html:not(.native-app) .yuku-home-activity-skeleton-card > span:first-child {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 15px !important;
-    background: #F1E8FF !important;
-  }
-}
-
-
-/* PHASE 10 — booking history auth/loading states use the same page canvas. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-booking-history-state {
-    min-height: 60vh;
-    padding-top: 28px !important;
-    padding-bottom: max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
-    background: #FFFFFF !important;
-    color: #292333 !important;
-  }
-
-  html:not(.native-app) .yuku-booking-history-state > div.max-w-md {
-    max-width: 28rem;
-    margin-inline: auto;
-    border-color: #E7E7EB !important;
-    border-radius: 20px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
-  }
-
-  html:not(.native-app) .yuku-booking-history-state button {
-    min-height: 44px;
-    touch-action: manipulation;
-  }
-}
-
-
-/* PHASE 11 — Admin professional review access states match the mobile canvas. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-admin-professional-services-state {
-    min-height: 55vh;
-    padding: 28px 16px max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
-    background: #FFFFFF !important;
-    color: #292333 !important;
-  }
-
-  html:not(.native-app) .yuku-admin-professional-services-state > div {
-    max-width: 32rem;
-    margin-inline: auto;
-    border-color: #E7E7EB !important;
-    border-radius: 20px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
-  }
-
-  html:not(.native-app) .yuku-admin-professional-services-state button {
-    min-height: 44px;
-    touch-action: manipulation;
-  }
-}
-
-
-/* BERANDA — match the compact Android Offline/Online selector and activity tiles.
-   These rules are web-mobile only; native Android and desktop are untouched. */
-@media (max-width: 767px) {
+  /* Offline / Online cards: same compact standalone controls as Android. */
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
@@ -1268,10 +1139,130 @@
     color: #6819C8 !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+  html:not(.native-app) .yuku-home-activity-panel {
+    padding: 8px 8px 9px !important;
+    border: 1px solid #E7E7EB !important;
+    border-radius: 17px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-panel > div:first-child {
+    margin-bottom: 6px !important;
+    padding-inline: 2px !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-panel h2 > svg {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-grid,
+  html:not(.native-app) .yuku-home-activity-skeleton {
+    gap: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-card,
+  html:not(.native-app) .yuku-home-activity-skeleton-card {
     min-height: 78px !important;
     gap: 4px !important;
     padding: 6px 3px !important;
+    border: 1px solid #E7E7EB !important;
     border-radius: 13px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(27, 20, 37, .045) !important;
+    transform: none !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-card:active {
+    transform: scale(.98) !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon {
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    flex-basis: 36px !important;
+    border: 1px solid #8B45DF !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #6819C8 0%, #8528D8 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 10px rgba(65, 20, 110, .20) !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon svg,
+  html:not(.native-app) .yuku-home-activity-card .yuku-activity-icon img {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    filter: brightness(0) invert(1) !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-card > span:last-child {
+    min-height: 24px !important;
+    max-height: 25px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    color: #30243D !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-skeleton-card > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 12px !important;
+    background: #F1E8FF !important;
+  }
+}
+
+
+/* PHASE 10 — booking history auth/loading states use the same page canvas. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-booking-history-state {
+    min-height: 60vh;
+    padding-top: 28px !important;
+    padding-bottom: max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history-state > div.max-w-md {
+    max-width: 28rem;
+    margin-inline: auto;
+    border-color: #E7E7EB !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history-state button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+
+/* PHASE 11 — Admin professional review access states match the mobile canvas. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-admin-professional-services-state {
+    min-height: 55vh;
+    padding: 28px 16px max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
+    background: #FFFFFF !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-admin-professional-services-state > div {
+    max-width: 32rem;
+    margin-inline: auto;
+    border-color: #E7E7EB !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
+  }
+
+  html:not(.native-app) .yuku-admin-professional-services-state button {
+    min-height: 44px;
+    touch-action: manipulation;
   }
 }

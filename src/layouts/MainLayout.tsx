@@ -73,7 +73,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       }`}
     >
       {/* Header desktop */}
-      <div className="hidden lg:block">
+      <div className={`${currentPath === '/' ? 'yuku-home-desktop-header' : ''} hidden lg:block`}>
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
 

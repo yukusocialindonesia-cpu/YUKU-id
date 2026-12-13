@@ -82,15 +82,14 @@
     box-shadow: none !important;
   }
 
-  /* Preserve the full uploaded desktop artwork; fill unused ratio space with
-     the brand background rather than cropping the subject with object-fit:cover. */
+  /* Fill the complete desktop banner width and height edge-to-edge. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section img {
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center center !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div[aria-hidden="true"] {
-    background-size: contain !important;
+    background-size: cover !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
   }

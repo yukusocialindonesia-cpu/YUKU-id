@@ -271,12 +271,11 @@ html, body, #root {
 
 
 /* =========================================================
-   ANDROID/NATIVE BERANDA — logo permanen tanpa header.
-   Tidak ada bar header: hanya logo (dan lonceng notifikasi) yang menempel
-   di atas layar saat scroll, memakai warna kanvas yang sama dengan halaman.
-   Pola sama dengan filter Jelajah: main tanpa padding atas, baris logo
-   sendiri yang menanggung jarak status bar. Hanya berlaku di .native-app.
-   Menu tersedia di tab "Menu" pada bar bawah.
+   ANDROID/NATIVE BERANDA — compact overlay brand header.
+   HomePage owns the fixed logo, notification, and hamburger actions;
+   the hamburger opens the existing shared mobile menu sheet.
+   The header owns its status-bar safe area; the main scrollport starts
+   at the top so the hero artwork remains behind the brand row.
    ========================================================= */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
   padding-top: 0 !important;

@@ -44,6 +44,9 @@ jobs:
           mv supabase/migrations/48_admin_access_foundation.sql supabase/migrations/20261121080000_admin_access_foundation_legacy_replay.sql
           # The clean-replay branding restoration creates the Storage policies that migration 53 alters.
           # Move it before migration 53 only in this disposable CI checkout.
+          # Legacy migration 38 creates the hero Storage policies that migration 53 hardens.
+          # Its two-digit prefix sorts after timestamped migrations, so move it earlier only for this disposable replay.
+          mv supabase/migrations/38_hero_slides.sql supabase/migrations/20261121081522_hero_slides_legacy_replay.sql
           mv supabase/migrations/20261128100000_restore_site_branding_schema_for_clean_replay.sql supabase/migrations/20261121081525_restore_site_branding_schema_for_clean_replay.sql
 
       - name: Start disposable local Supabase stack

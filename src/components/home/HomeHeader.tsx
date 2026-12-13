@@ -1,4 +1,5 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import { Menu } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { NotificationBell } from '../common/NotificationBell';
@@ -20,7 +21,10 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   userRole,
   onNavigate,
   scrolled = false,
-}) => (
+}) => {
+  const isNativeAndroid = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+
+  return (
   <header
     className={`yuku-native-home-brand yuku-home-brand-row hidden items-center justify-between gap-3 px-4${scrolled ? ' yuku-home-brand-scrolled' : ''}`}
     aria-label="Header YUKU"
@@ -39,15 +43,18 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
       ) : (
         <span className="yuku-home-header-action-placeholder" aria-hidden="true" />
       )}
-      <button
-        type="button"
-        className="yuku-home-header-menu"
-        aria-label="Buka menu YUKU"
-        aria-haspopup="dialog"
-        onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))}
-      >
-        <Menu aria-hidden="true" className="h-[18px] w-[18px]" />
-      </button>
+      {!isNativeAndroid && (
+        <button
+          type="button"
+          className="yuku-home-header-menu"
+          aria-label="Buka menu YUKU"
+          aria-haspopup="dialog"
+          onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))}
+        >
+          <Menu aria-hidden="true" className="h-[18px] w-[18px]" />
+        </button>
+      )}
     </div>
   </header>
-);
+  );
+};

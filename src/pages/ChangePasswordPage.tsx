@@ -82,7 +82,7 @@ export const ChangePasswordPage: React.FC<ChangePasswordPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="yuku-auth-page yuku-change-password-page relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[#F7F7F8]">
+    <div className="yuku-auth-page yuku-change-password-page relative isolate flex w-full min-w-0 items-center justify-center bg-[#F7F7F8] px-3 py-7 sm:px-4 sm:py-12">
       <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />

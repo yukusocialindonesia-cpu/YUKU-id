@@ -35,6 +35,17 @@
     padding: 58px 64px 48px !important;
   }
 
+  /* Keep the search and CTA controls inside the desktop hero genuinely interactive. */
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child > div:last-child {
+    width: min(100%, 900px) !important;
+    max-width: 900px !important;
+    pointer-events: auto !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero [role="tablist"] {
+    display: none !important;
+  }
+
   html:not(.native-app) .yuku-app-home .yuku-home-hero-copy {
     width: 100%;
   }

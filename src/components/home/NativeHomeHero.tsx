@@ -48,8 +48,9 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       zIndex: 1,
       padding: '14px 18px 62px',
       transform: 'translateY(' + settings.home_content_offset_y + 'px)',
-      margin: '0 14px',
-      borderRadius: 22,
+      width: '100%',
+      margin: 0,
+      borderRadius: 0,
       backgroundColor: '#6819C8',
       backgroundImage: backgroundImageUrl
         ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`

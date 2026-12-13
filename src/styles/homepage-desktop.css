@@ -110,6 +110,11 @@
     border-radius: 0 !important;
     overflow: hidden !important;
     background-color: #32145F !important;
+    /* Desktop fallback photo: show the complete source image across the hero,
+       rather than cropping it with cover at the top/bottom or sides. */
+    background-size: 100% 100% !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
     box-shadow: none !important;
   }
 

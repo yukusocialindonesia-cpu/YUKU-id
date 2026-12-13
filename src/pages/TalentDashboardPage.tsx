@@ -2129,7 +2129,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Navigasi utama disederhanakan: empat menu, fitur pendukung di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="grid grid-cols-4 gap-1">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },

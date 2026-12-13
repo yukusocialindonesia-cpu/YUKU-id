@@ -284,8 +284,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         </div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
-      <div className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-[#32145F] shadow-inner">
-        <div className="relative flex min-h-[250px] items-center overflow-hidden sm:min-h-[300px]" style={{ backgroundColor: settings.home_bg_color }}>
+      <div className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-inner">
+        <div className="relative flex h-[260px] items-center overflow-hidden sm:h-[300px]" style={{ backgroundColor: settings.home_bg_color }}>
           {settings.home_bg_mode === 'image' && imageUrl && (
             <div aria-hidden="true" className="absolute inset-0" style={{
               background: previewBackground,
@@ -295,7 +295,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
               transform: 'scale(' + settings.home_bg_zoom / 100 + ')',
             }} />
           )}
-          <div className="relative z-10 w-full px-6 py-10 sm:px-10" style={{
+          <div className="relative z-10 w-full px-6 pb-8 pt-14 sm:px-10" style={{
             color: settings.home_text_color,
             textAlign: settings.home_text_align,
             transform: 'translateY(' + settings.home_content_offset_y + 'px)',
@@ -304,15 +304,17 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
               <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">{settings.home_eyebrow}</p>
               <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title}</h3>
               <p className="mt-3 leading-relaxed opacity-90" style={{ fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
-              <div className="mt-5 flex max-w-[620px] flex-wrap items-center gap-2 rounded-xl border border-white/80 bg-white/95 p-2 text-left text-slate-700 shadow-lg">
-                <div className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs">{settings.home_search_placeholder}</div>
-                <span className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">Cari</span>
-              </div>
-              <span className="mt-3 inline-flex rounded-lg bg-white px-4 py-2 text-xs font-bold text-purple-800 shadow">{settings.home_cta_text}</span>
             </div>
           </div>
         </div>
-        <p className="border-t border-white/15 bg-slate-900/70 px-3 py-2 text-[10px] font-semibold text-white">Preview desktop · satu background penuh · posisi X/Y dan zoom mengikuti pengaturan</p>
+        <div className="max-w-[760px] px-6 py-4 sm:px-10">
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 text-left text-slate-700 shadow-sm">
+            <div className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs">{settings.home_search_placeholder}</div>
+            <span className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">Cari</span>
+          </div>
+          <span className="mt-3 inline-flex rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">{settings.home_cta_text}</span>
+        </div>
+        <p className="border-t border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-600">Preview desktop · foto dan teks di area hero; pencarian berada tepat di bawah foto.</p>
       </div>
       <div ref={editorRef} role="application" aria-label="Preview Beranda dan editor posisi foto" onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mx-auto w-full max-w-[390px] select-none overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner" style={{ touchAction: 'none' }}>
         <div className="native-android yuku-home-appearance-preview" style={{ '--yuku-native-safe-top': '0px' } as React.CSSProperties}>

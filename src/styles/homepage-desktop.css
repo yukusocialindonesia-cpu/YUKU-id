@@ -100,13 +100,13 @@
 
   /* Keep the complete uploaded 1920x800 artwork visible. With the 12:5 hero ratio,
      the recommended source image fills the full width without cropping. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section img {
-    object-fit: contain !important;
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section img.yuku-home-hero-image {
+    object-fit: cover !important;
     object-position: center center !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div[aria-hidden="true"] {
-    background-size: contain !important;
+    background-size: cover !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
   }

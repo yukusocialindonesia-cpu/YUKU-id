@@ -345,3 +345,14 @@ html, body, #root {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   }
 }
+
+/* DESKTOP WEB NAVIGATION CONTRACT
+   PC uses the horizontal header navigation only. Keep the five-item floating
+   dock exclusive to phone/tablet layouts; never affect native Android/iOS. */
+@media (min-width: 1024px) {
+  html:not(.native-app) .yuku-app-bottom-nav {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}

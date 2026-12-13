@@ -83,28 +83,16 @@
     max-width: none !important;
   }
 
-  /* Pin the desktop artwork layer to all four edges of the hero.
-     Do not use height:100% here: its parent is content-sized, so that
-     percentage can resolve incorrectly and leave the photo at banner height. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div {
-    width: 100% !important;
-    height: 100% !important;
-  }
-
+  /* Give the desktop hero a definite 12:5 stage height. The previous
+     content-sized stage made its absolutely positioned artwork depend on
+     percentage-height resolution, which could leave the image undersized. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
+    box-sizing: border-box !important;
     width: 100% !important;
+    height: clamp(480px, 41.667vw, 800px) !important;
+    min-height: 0 !important;
     position: relative !important;
     display: block !important;
-    height: auto !important;
-    min-height: clamp(480px, 41.667vw, 800px) !important;
     aspect-ratio: auto !important;
     margin: 0 !important;
     border-radius: 0 !important;
@@ -112,6 +100,20 @@
     background-color: #32145F !important;
     background-image: none !important;
     box-shadow: none !important;
+  }
+
+  /* One artwork layer fills the now-definite hero box edge to edge. */
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div {
+    width: 100% !important;
+    height: 100% !important;
   }
 
   /* The selected Admin background is also painted on the hero section itself,

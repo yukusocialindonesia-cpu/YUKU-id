@@ -65,13 +65,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(min-width: 768px)').matches
+      ? window.matchMedia('(min-width: 1024px)').matches
       : false,
   );
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const media = window.matchMedia('(min-width: 768px)');
+    const media = window.matchMedia('(min-width: 1024px)');
     const listener = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     setIsDesktop(media.matches);
     media.addEventListener('change', listener);
@@ -120,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
-      className="relative overflow-visible bg-transparent md:mx-auto md:my-0 md:aspect-[12/5] md:h-auto md:max-w-none md:overflow-hidden md:rounded-none md:border-0 md:shadow-none md:ring-0"
+      className="relative overflow-visible bg-transparent lg:mx-auto lg:my-0 lg:aspect-[12/5] lg:h-auto lg:max-w-none lg:overflow-hidden lg:rounded-none lg:border-0 lg:shadow-none lg:ring-0"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -141,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Gambar slide (crossfade): banner rasio tetap di HP, lapisan penuh di layar lebar.
           Rasio 12:5 sama dengan gambar desktop 1920x800, jadi foto tampil utuh di HP. */}
       {/* HP: banner foto di atas (tanpa teks menimpa wajah). md ke atas: lapisan penuh seperti semula. */}
-      <div className="relative mx-3 mt-2 h-[280px] sm:mx-6 sm:h-[280px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(104, 25, 200,0.12)] ring-1 ring-[#6819C8]/15 md:absolute md:inset-0 md:m-0 md:h-full md:rounded-[inherit] md:overflow-hidden md:border-0 md:shadow-none md:ring-0">
+      <div className="relative mx-3 mt-2 h-[280px] sm:mx-6 sm:h-[280px] rounded-[20px] sm:rounded-[26px] overflow-hidden border border-white/80 shadow-[0_14px_34px_rgba(104, 25, 200,0.12)] ring-1 ring-[#6819C8]/15 lg:absolute lg:inset-0 lg:m-0 lg:h-full lg:rounded-[inherit] lg:overflow-hidden lg:border-0 lg:shadow-none lg:ring-0">
         {total > 0 ? (
           slides.map((slide, index) => {
             // Slides share one viewport-sized box; mount only the current slide
@@ -167,8 +167,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="w-full h-full bg-[#3D1174]" />
                 ) : (
                   <>
-                  {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 md:hidden bg-[#6418B8]" />}
-                  {isDesktopPopout && <div aria-hidden="true" className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#35105F] via-[#6819C8] to-[#F45B88]" />}
+                  {isMobilePopout && <div aria-hidden="true" className="absolute inset-0 lg:hidden bg-[#6418B8]" />}
+                  {isDesktopPopout && <div aria-hidden="true" className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#35105F] via-[#6819C8] to-[#F45B88]" />}
                   {!isDesktop && (
                   <img
                     src={mobileImageUrl}
@@ -178,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:hidden' : 'absolute inset-0 h-full w-full object-contain object-center md:hidden'}
+                    className={isMobilePopout ? 'absolute bottom-0 right-0 h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] lg:hidden' : 'absolute inset-0 h-full w-full object-contain object-center lg:hidden'}
                   />
                   )}
                   {isDesktop && (
@@ -190,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     decoding="async"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     onError={() => setBroken((p) => ({ ...p, [slide.id]: true }))}
-                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] md:block' : 'hidden h-full w-full object-contain object-center md:block'}
+                    className={isDesktopPopout ? 'absolute bottom-0 right-0 hidden h-[118%] w-[64%] object-contain object-bottom drop-shadow-[0_18px_24px_rgba(20,5,45,0.35)] lg:block' : 'hidden h-full w-full object-contain object-center lg:block'}
                   />
                   )}
                   </>
@@ -204,14 +204,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 md:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'contain', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
+          <div aria-hidden="true" className="absolute inset-0 lg:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'contain', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}
         {(total > 0 || slidesLoaded) && (
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 hidden w-[62%] md:block md:bg-gradient-to-r ${useDarkTextScrim ? 'md:from-black/65 md:via-black/30 md:to-transparent' : 'md:from-white/90 md:via-white/55 md:to-transparent'}`}
+            className={`pointer-events-none absolute inset-0 hidden w-[62%] lg:block lg:bg-gradient-to-r ${useDarkTextScrim ? 'lg:from-black/65 lg:via-black/30 lg:to-transparent' : 'lg:from-white/90 lg:via-white/55 lg:to-transparent'}`}
           />
         )}
 
@@ -236,7 +236,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Kontrol slide: panah + titik */}
         {total > 1 && (
-          <div className="absolute z-20 bottom-2 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-5 md:right-6 flex items-center gap-2">
+          <div className="absolute z-20 bottom-2 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:bottom-5 lg:right-6 flex items-center gap-2">
             <div role="tablist" aria-label="Pilih slide" className="flex items-center mr-1">
               {slides.map((slide, index) => {
                 const isCurrent = index === active;
@@ -263,7 +263,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               type="button"
               onClick={prev}
               aria-label="Slide sebelumnya"
-              className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+              className="hidden lg:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -271,7 +271,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               type="button"
               onClick={next}
               aria-label="Slide berikutnya"
-              className="hidden md:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+              className="hidden lg:inline-flex w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#3D1174] shadow items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -281,10 +281,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Konten tetap di depan slide */}
       <div
-        className="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 md:pt-14 md:pb-14"
+        className="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 lg:pt-14 lg:pb-14"
       >
         <div
-          className="yuku-home-hero-copy md:max-w-xl"
+          className="yuku-home-hero-copy lg:max-w-xl"
           style={{
             maxWidth: appearance.home_text_width,
             marginInline: appearance.home_text_align === 'center' ? 'auto' : undefined,
@@ -299,7 +299,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </p>
           )}
           <h1
-            className="mb-2 whitespace-pre-line font-black tracking-tight md:mb-4"
+            className="mb-2 whitespace-pre-line font-black tracking-tight lg:mb-4"
             style={{ color: appearance.home_text_color, fontSize: appearance.home_title_size, lineHeight: 1.06 }}
           >
             {appearance.home_title.trim()}
@@ -312,26 +312,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
         </div>
 
-        <div className="mt-2 md:mt-6 md:max-w-3xl pointer-events-auto">
+        <div className="mt-2 lg:mt-6 lg:max-w-3xl pointer-events-auto">
           <SearchActivityWidget onSearch={onSearch} />
           {/* HP: tiga poin keamanan dalam satu baris (huruf kecil), tombol daftar satu baris penuh di bawahnya.
               Layar sangat sempit: poin boleh turun baris. Layar lebar: satu baris seperti semula. */}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 md:justify-start md:gap-x-5 md:gap-y-1.5 md:text-xs">
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
-            <span className="flex items-center gap-1 md:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
-            <div className="basis-full flex flex-wrap items-center gap-2 md:basis-auto">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 lg:justify-start lg:gap-x-5 lg:gap-y-1.5 lg:text-xs">
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
+            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
+            <div className="basis-full flex flex-wrap items-center gap-2 lg:basis-auto">
               <button
                 type="button"
                 onClick={onExploreClick}
-                className="w-full md:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {appearance.home_cta_text || 'Mulai jelajah'}
               </button>
               <button
                 type="button"
                 onClick={onRegisterCustomerClick}
-                className="w-full md:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+                className="w-full lg:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
               >
                 Daftar gratis
               </button>

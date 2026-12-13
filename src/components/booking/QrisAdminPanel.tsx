@@ -6,7 +6,7 @@ import { formatRupiah } from '../../utils/formatters';
 
 export const QrisAdminPanel: React.FC = () => {
   const loadRequestIdRef = useRef(0);
-  const [config, setConfig] = useState<any>(null); const [rows, setRows] = useState<any[]>([]);
+  const [config, setConfig] = useState<any>(null); const [rows, setRows] = useState<any[]>([]); const [history, setHistory] = useState<any[]>([]);
   const [file, setFile] = useState<File | null>(null); const [merchant, setMerchant] = useState(''); const [identifier, setIdentifier] = useState('');
   const [instructions, setInstructions] = useState('Scan QRIS, bayar sesuai nominal, lalu unggah bukti pembayaran.');
   const [bookingStatus, setBookingStatus] = useState<Record<string, string>>({});
@@ -19,13 +19,15 @@ export const QrisAdminPanel: React.FC = () => {
     try {
       const [cfgResult, submissionsResult] = await Promise.all([
         db.from('qris_payment_settings').select('*').eq('id', true).maybeSingle(),
-        db.from('qris_payment_submissions').select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at').eq('status', 'pending_review').order('created_at', { ascending: true }),
+        db.from('qris_payment_submissions').select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,admin_notes,created_at,reviewed_at').order('created_at', { ascending: false }).limit(50),
       ]);
       if (cfgResult.error) throw cfgResult.error;
       if (submissionsResult.error) throw submissionsResult.error;
       if (requestId !== loadRequestIdRef.current) return;
       const cfg = cfgResult.data;
-      const submissions = submissionsResult.data || [];
+      const allSubmissions = submissionsResult.data || [];
+      const submissions = allSubmissions.filter((r: any) => r.status === 'pending_review');
+      const reviewedSubmissions = allSubmissions.filter((r: any) => r.status !== 'pending_review');
       const ids = Array.from(new Set(submissions.map((r: any) => r.booking_id)));
       const map: Record<string, string> = {};
       if (ids.length > 0) {
@@ -34,7 +36,7 @@ export const QrisAdminPanel: React.FC = () => {
         if (requestId !== loadRequestIdRef.current) return;
         (bks || []).forEach((b: any) => { map[b.id] = b.status; });
       }
-      setConfig(cfg); setRows(submissions); setBookingStatus(map);
+      setConfig(cfg); setRows(submissions); setHistory(reviewedSubmissions); setBookingStatus(map);
       if (cfg) { setMerchant(cfg.merchant_name || ''); setIdentifier(cfg.merchant_identifier || ''); setInstructions(cfg.instructions || ''); setActive(!!cfg.is_active); }
       setLoadError('');
     } catch (e: any) {
@@ -110,6 +112,24 @@ export const QrisAdminPanel: React.FC = () => {
       <p className="text-xs text-slate-500">Booking ini sudah dibatalkan atau kedaluwarsa sehingga tidak bisa diverifikasi. Jika Customer sudah terlanjur membayar, tangani lewat proses refund.</p>
       {staleRows.map(row => <QrisReviewCard key={row.id} row={row} busy={busy} onReview={openDialog} inactiveStatus={bookingStatus[row.booking_id] || 'tidak diketahui'} />)}
     </section>}
+    <section className="space-y-3">
+      <h3 className="font-extrabold text-slate-900">Riwayat Verifikasi QRIS (50 terbaru)</h3>
+      {history.length === 0 ? (
+        <p className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">Belum ada bukti QRIS yang selesai diperiksa.</p>
+      ) : history.map(row => (
+        <article key={row.id} className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <strong className="break-all">Booking: {row.booking_id}</strong>
+            <span className={row.status === 'approved' ? 'font-bold text-emerald-700' : 'font-bold text-rose-700'}>
+              {row.status === 'approved' ? 'Disetujui' : 'Ditolak'}
+            </span>
+          </div>
+          <p className="mt-1">Nominal: <strong>{formatRupiah(Number(row.claimed_amount))}</strong>{row.transfer_reference ? ` • Referensi: ${row.transfer_reference}` : ''}</p>
+          {row.admin_notes && <p className="mt-1 text-slate-500">Catatan Finance: {row.admin_notes}</p>}
+          <p className="mt-1 text-[10px] text-slate-400">Diajukan: {new Date(row.created_at).toLocaleString('id-ID')}{row.reviewed_at ? ` • Diperiksa: ${new Date(row.reviewed_at).toLocaleString('id-ID')}` : ''}</p>
+        </article>
+      ))}
+    </section>
     <Modal
       isOpen={Boolean(dialog)}
       onClose={closeDialog}

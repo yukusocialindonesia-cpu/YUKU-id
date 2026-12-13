@@ -173,7 +173,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 {talent.headline}
               </p>
             )}
-            {showPrice && displayedRate > 0 && (
+            {showPrice && typeof displayedRate === 'number' && displayedRate > 0 && (
               <div className="mt-2 hidden items-center gap-1.5 lg:inline-flex" aria-label={`Tarif ${formatRupiah(displayedRate)} per jam`}>
                 <span className="rounded-full border border-white/35 bg-[#260D3D]/75 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm backdrop-blur">
                   {formatRupiah(displayedRate)}<span className="ml-1 text-[9px] font-semibold text-white/85">/ jam</span>

@@ -502,7 +502,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className="mx-auto max-w-screen-2xl px-3 sm:px-6 lg:px-8 2xl:px-10">
-        <div className={`yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
+        <div className={`yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] min-[1440px]:top-[88px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}

@@ -281,7 +281,6 @@
   html:not(.native-app) .yuku-app-home .yuku-android-home-copy {
     width: min(100%, var(--yuku-home-text-width, 420px)) !important;
     margin: 0 !important;
-    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-android-home-hero h1 {

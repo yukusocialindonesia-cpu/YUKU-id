@@ -1,4 +1,5 @@
 import React from 'react';
+import { Menu } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { NotificationBell } from '../common/NotificationBell';
 import { AppRoute } from '../../types/navigation';
@@ -33,12 +34,21 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         onClick={() => onNavigate('/')}
       />
     </div>
-    <div className="yuku-home-header-actions" aria-label={userId ? 'Notifikasi' : undefined}>
+    <div className="yuku-home-header-actions" aria-label="Aksi header">
       {userId ? (
         <NotificationBell userId={userId} userRole={userRole} onNavigate={onNavigate} />
       ) : (
         <span className="yuku-home-header-action-placeholder" aria-hidden="true" />
       )}
+      <button
+        type="button"
+        className="yuku-home-header-menu"
+        aria-label="Buka menu YUKU"
+        aria-haspopup="dialog"
+        onClick={() => window.dispatchEvent(new Event('yuku:open-mobile-menu'))}
+      >
+        <Menu aria-hidden="true" className="h-[18px] w-[18px]" />
+      </button>
     </div>
   </header>
 );

@@ -26,7 +26,7 @@ export const QrisAdminPanel: React.FC = () => {
       if (requestId !== loadRequestIdRef.current) return;
       const cfg = cfgResult.data;
       const allSubmissions = submissionsResult.data || [];
-      const submissions = allSubmissions.filter((r: any) => r.status === 'pending_review');
+      const submissions = allSubmissions.filter((r: any) => r.status === 'pending_review').sort((a: any, b: any) => Date.parse(a.created_at) - Date.parse(b.created_at));
       const reviewedSubmissions = allSubmissions.filter((r: any) => r.status !== 'pending_review');
       const ids = Array.from(new Set(submissions.map((r: any) => r.booking_id)));
       const map: Record<string, string> = {};

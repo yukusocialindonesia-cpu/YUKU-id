@@ -136,12 +136,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
   }, []);
-  // Track viewport changes so only the hero variant for the current device is mounted.
+  // Keep tablet widths on the mobile-web hero. Desktop hero, its image loader, and desktop CSS all start at 1024px.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
   );
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 767px)');
+    const media = window.matchMedia('(max-width: 1023px)');
     const updateViewport = () => setIsMobileViewport(media.matches);
     updateViewport();
     media.addEventListener('change', updateViewport);

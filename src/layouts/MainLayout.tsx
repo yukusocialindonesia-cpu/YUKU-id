@@ -31,9 +31,9 @@ const HIDE_BOTTOM_NAV: string[] = [
 ];
 
 /**
- * Layout utama. TIDAK memeriksa auth sendiri:
- * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari AuthContext.
- * <Navbar> adalah satu-satunya <header> di seluruh aplikasi.
+ * Layout utama. Status login/role dibaca dari AuthContext oleh komponen navigasi.
+ * Navbar menangani desktop dan rute mobile non-Beranda; HomePage memiliki
+ * header overlay khusus untuk Beranda mobile agar guest/login tetap identik.
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
   // Use both Capacitor runtime detection and the early boot marker. This avoids

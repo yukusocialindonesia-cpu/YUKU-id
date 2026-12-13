@@ -89,7 +89,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       </div>
       {(isNativeApp || (currentPath !== '/' && currentPath !== '/talent')) && (
         <div className="hidden md:block lg:hidden">
-          <Navbar currentPath={currentPath} onNavigate={onNavigate} drawerHost drawerTopOffset="54px" />
+          <Navbar currentPath={currentPath} onNavigate={onNavigate} drawerHost drawerTopOffset={isNativeApp && (currentPath === '/' || currentPath === '/talent') ? '48px' : '54px'} />
         </div>
       )}
 

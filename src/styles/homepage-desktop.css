@@ -126,10 +126,19 @@
     padding: 116px 64px 0 !important;
   }
 
-  /* Keep the search and CTA controls inside the desktop hero genuinely interactive. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child > div:last-child {
+  /* Search and actions are a separate flow block below the photo boundary. */
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding: 20px 64px 28px !important;
+    pointer-events: auto !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > div > div {
     width: min(100%, 900px) !important;
     max-width: 900px !important;
+    margin: 0 !important;
     pointer-events: auto !important;
   }
 

@@ -204,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 lg:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'contain', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
+          <div aria-hidden="true" className="absolute inset-0 lg:rounded-l-[8rem]" style={{ background: fallbackBackground, backgroundSize: 'cover', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

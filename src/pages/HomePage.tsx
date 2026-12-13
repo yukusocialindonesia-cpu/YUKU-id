@@ -104,10 +104,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
   const [homeAppearance, setHomeAppearance] = useState(readHomeAppearanceCache);
-  const homeBackground = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
-    ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl}")`
+  const homeBackgroundImageUrl = homeAppearance.home_bg_mode === 'image' && homeAppearance.home_bg_image_path
+    ? supabase.storage.from('branding').getPublicUrl(homeAppearance.home_bg_image_path).data.publicUrl
+    : null;
+  const homeBackground = homeBackgroundImageUrl
+    ? `linear-gradient(rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100}), rgba(20, 5, 40, ${homeAppearance.home_bg_overlay / 100})), url("${homeBackgroundImageUrl}")`
     : homeAppearance.home_bg_color;
-  const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': String(homeAppearance.home_bg_zoom / 100), '--yuku-home-text-align': homeAppearance.home_text_align, '--yuku-home-text-width': homeAppearance.home_text_width + 'px', '--yuku-home-title-size': homeAppearance.home_title_size + 'px', '--yuku-home-description-size': homeAppearance.home_description_size + 'px', '--yuku-home-content-offset-y': homeAppearance.home_content_offset_y + 'px' } as React.CSSProperties;
+  // Mobile hero artwork belongs to the rounded banner card, not the full-width purple stage.
+  const homeBackgroundStyle = { '--yuku-home-background': homeAppearance.home_bg_color, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': String(homeAppearance.home_bg_zoom / 100), '--yuku-home-text-align': homeAppearance.home_text_align, '--yuku-home-text-width': homeAppearance.home_text_width + 'px', '--yuku-home-title-size': homeAppearance.home_title_size + 'px', '--yuku-home-description-size': homeAppearance.home_description_size + 'px', '--yuku-home-content-offset-y': homeAppearance.home_content_offset_y + 'px' } as React.CSSProperties;
   const [isHomeHeaderScrolled, setIsHomeHeaderScrolled] = useState(false);
   useEffect(() => {
     // Android scrolls inside MainLayout's main; mobile web scrolls the document.
@@ -345,6 +349,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       {(Capacitor.getPlatform() === 'android' || isMobileViewport) && (
         <NativeHomeHero
           settings={homeAppearance}
+          backgroundImageUrl={homeBackgroundImageUrl}
+          backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
           searchValue={androidSearchQuery}
           onSearchValueChange={setAndroidSearchQuery}
           onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}

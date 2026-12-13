@@ -100,8 +100,9 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
-    width: 100%;
+    width: 100% !important;
     position: relative !important;
+    display: block !important;
     height: auto !important;
     min-height: clamp(680px, 48vw, 820px) !important;
     aspect-ratio: auto !important;
@@ -333,10 +334,3 @@
   }
 }
 
-@media (min-width: 1600px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
-    height: auto !important;
-    min-height: clamp(680px, 48vw, 820px) !important;
-    aspect-ratio: auto !important;
-  }
-}

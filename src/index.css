@@ -239,3 +239,5 @@
     color: #292333 !important;
   }
 }
+
+/* Production release marker: keep the committed web bundle deployable from main. */

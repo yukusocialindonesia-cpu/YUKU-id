@@ -177,6 +177,62 @@
   }
 }
 
+/* YUKU premium Talent profile — mobile web parity with Android */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-talent-detail {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #292333 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="border-[#E8DDF8]"],
+  html:not(.native-app) .yuku-talent-detail [class*="border-purple-100"],
+  html:not(.native-app) .yuku-talent-detail [class*="border-slate-100"] {
+    border-color: #E9DDF3 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="bg-[#F6F1FF]"],
+  html:not(.native-app) .yuku-talent-detail [class*="bg-purple-50"],
+  html:not(.native-app) .yuku-talent-detail [class*="bg-purple-50/"] {
+    background: #F8F3FC !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="bg-white/85"],
+  html:not(.native-app) .yuku-talent-detail [class*="bg-white/95"] {
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="bg-gradient-to-r"][class*="border-[#E8DDF8]"] {
+    background: #F4F4F6 !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail [class*="bg-gradient-to-br"][class*="border-[#E8DDF8]"] {
+    background: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail h1 {
+    color: #292333;
+  }
+
+  html:not(.native-app) .yuku-talent-detail > .mx-auto {
+    padding-bottom: 1.5rem;
+  }
+
+  html:not(.native-app) .yuku-talent-mobile-cta {
+    background: #FFFFFF !important;
+    border-top: 1px solid #E9DDF3 !important;
+    box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
 /* YUKU Jelajah — compact mobile controls and content rhythm.
    Android only: preserve every filter/action, card imagery, branding and bottom navigation. */
 @media (max-width: 767px) {

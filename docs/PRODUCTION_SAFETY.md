@@ -4,9 +4,11 @@ Dokumen ini adalah batas operasional untuk AI/developer. Jika instruksi lain ber
 
 ## Lingkungan yang diketahui
 
-- Repository: `yukusocialindonesia-cpu/YUKU-SOCIAL-PRODUCTION`
+- Repository: `yukusocialindonesia-cpu/YUKU-id`
 - Branch utama: `main`
 - Supabase Production project ref yang diketahui: `sbqvltqzzcsqzijgumld`
+- Nama project Supabase: `yukuproduction` (status project terakhir terpantau `ACTIVE_HEALTHY`).
+- Status branch Supabase `main` pernah melaporkan `MIGRATIONS_FAILED`; ini adalah status proses migrasi branch, bukan bukti bahwa database Production berstatus tidak sehat. Periksa project status dan branch status secara terpisah.
 - Layanan aplikasi Production: Cloudflare Worker `yuku-friends`
 - Vercel bukan target deployment aktif pada checkpoint dokumentasi ini.
 - Staging sebelumnya dihentikan; jangan menganggap tersedia staging aktif.

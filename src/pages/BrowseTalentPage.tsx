@@ -501,7 +501,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-3 sm:px-6 lg:px-8 lg:px-10">
         <div className={`yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
@@ -773,7 +773,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Results Grid */}
         {loading && talents.length === 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2 sm:gap-6 2xl:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className={`${isAndroidNative ? "aspect-[5/6] rounded-2xl" : "aspect-[4/5] rounded-[18px]"} w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
             ))}
@@ -794,7 +794,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className="space-y-2 pb-3 sm:pb-0">
-            <div className={`grid grid-cols-2 ${isAndroidNative ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3`}>
+            <div className={`grid grid-cols-2 ${isAndroidNative ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${isAndroidNative ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

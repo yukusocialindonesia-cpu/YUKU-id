@@ -120,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
-      className="relative overflow-visible bg-transparent md:mx-auto md:my-5 md:h-[clamp(380px,36vw,500px)] md:max-w-[min(1280px,calc(100%-48px))] md:overflow-hidden md:rounded-[28px] md:border md:border-white/80 md:shadow-[0_18px_48px_rgba(36,33,42,0.12)] md:ring-1 md:ring-[#6819C8]/10"
+      className="relative overflow-visible bg-transparent md:mx-auto md:my-5 md:aspect-[12/5] md:h-auto md:max-w-[min(1280px,calc(100%-48px))] md:overflow-hidden md:rounded-[28px] md:border md:border-white/80 md:shadow-[0_18px_48px_rgba(36,33,42,0.12)] md:ring-1 md:ring-[#6819C8]/10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {

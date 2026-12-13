@@ -97,15 +97,13 @@ Deno.serve(async (req: Request) => {
         return json({ error: 'Akun Member/Talent tidak ditemukan.' }, 404);
       }
 
-      // Fail closed by default. The preflight/UI remains disabled until the
-      // deletion workflow has a complete retention and manual-review approval path.
-      // This server-side environment gate prevents direct function calls from
-      // bypassing the disabled UI. Do not enable it before backend checks are added.
-      if (Deno.env.get('YUKU_ENABLE_PERMANENT_ACCOUNT_DELETION') !== 'true') {
-        return json({
-          error: 'Penghapusan akun permanen sedang dinonaktifkan. Selesaikan audit kewajiban, retensi data, dan tinjauan manual sebelum fitur ini diaktifkan.',
-        }, 409);
-      }
+      // Permanent deletion stays hard-disabled until a complete server-side
+      // preflight, retention approval, and atomic/recoverable deletion workflow
+      // is implemented. Do not add an environment override: direct API calls
+      // must remain blocked even if deployment secrets are changed.
+      return json({
+        error: 'Penghapusan akun permanen belum tersedia. Gunakan penonaktifan akun; penghapusan baru boleh dibuka setelah audit kewajiban, retensi data, dan alur pemulihan selesai.',
+      }, 409);
 
       if (body.confirmation !== `HAPUS ${target.email}`) {
         return json({ error: 'Konfirmasi tidak cocok. Tidak ada perubahan.' }, 400);

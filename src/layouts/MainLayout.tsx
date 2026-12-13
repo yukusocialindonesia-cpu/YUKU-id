@@ -68,7 +68,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
   return (
     <div
-      className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24212A] ${
+      className={`yuku-app-shell min-h-screen flex w-full min-w-0 flex-col bg-transparent text-[#24212A] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >
@@ -109,7 +109,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </header>
       )}
 
-      <main className="flex-1">
+      <main className="min-w-0 w-full flex-1">
         {children}
         {currentPath !== '/' && <SafetyPledgeBanner />}
       </main>

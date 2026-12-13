@@ -104,7 +104,7 @@
     position: relative !important;
     display: block !important;
     height: auto !important;
-    min-height: clamp(680px, 48vw, 820px) !important;
+    min-height: clamp(480px, 41.667vw, 800px) !important;
     aspect-ratio: auto !important;
     margin: 0 !important;
     border-radius: 0 !important;

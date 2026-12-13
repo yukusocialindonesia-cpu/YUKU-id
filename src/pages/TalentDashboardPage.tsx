@@ -1866,7 +1866,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     <div className="yuku-talent-dashboard relative isolate min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
-      <div className="mx-auto w-full max-w-7xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-10">
         {/* Top Notification Alerts */}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">

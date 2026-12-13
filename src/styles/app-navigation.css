@@ -214,15 +214,18 @@ html, body, #root {
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-bottom-nav {
     position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    inset-inline: auto !important;
+    /* Anchor both viewport edges instead of centering with translateX.
+       Mobile browsers can report a visual viewport offset after toolbar
+       collapse; left:50% can then push half of the dock outside the screen. */
+    left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    width: min(560px, calc(100vw - 24px)) !important;
+    width: auto !important;
     max-width: 560px !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     box-sizing: border-box !important;
-    transform: translateX(-50%) !important;
+    transform: none !important;
     padding: 6px 8px !important;
     border: 1px solid rgba(36, 33, 42, .10) !important;
     border-radius: 22px !important;

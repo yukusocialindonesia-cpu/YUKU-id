@@ -101,7 +101,8 @@
     gap: 8px !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-header-actions > *,
+  /* Do not let the generic action-slot rule make Android's hidden menu visible. */
+  .native-android .yuku-app-home .yuku-home-header-actions > :not(.yuku-home-header-menu),
   .native-android .yuku-app-home .yuku-home-header-action-placeholder,
   html:not(.native-app) .yuku-app-home .yuku-home-header-actions > *,
   html:not(.native-app) .yuku-app-home .yuku-home-header-action-placeholder {
@@ -137,7 +138,6 @@
     color: #FFFFFF !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu,
   html:not(.native-app) .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu {
     display: inline-flex !important;
     width: 38px !important;
@@ -154,7 +154,6 @@
     touch-action: manipulation;
   }
 
-  .native-android .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu > svg,
   html:not(.native-app) .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu > svg {
     width: 18px !important;
     height: 18px !important;
@@ -183,14 +182,12 @@
     color: #6819C8 !important;
   }
 
-  .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu {
     border-color: rgba(104, 25, 200, .14) !important;
     background: #F7F3FC !important;
     color: #6819C8 !important;
   }
 
-  .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu > svg,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu > svg {
     color: #6819C8 !important;
   }

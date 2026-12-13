@@ -36,7 +36,7 @@ export const ServiceModeSection: React.FC<ServiceModeSectionProps> = ({ onSelect
           </div>
         </div>
 
-        <div className={`grid grid-cols-2 gap-2.5 sm:gap-4 ${isAndroidNative ? 'yuku-home-mode-joined' : ''}`}>
+        <div className="yuku-home-mode-joined grid grid-cols-2 gap-2.5 sm:gap-4">
           {modes.map(({ id, title, description, iconName }) => (
             <button
               key={id}

@@ -4,7 +4,54 @@ import { supabase } from '../../lib/supabase';
 import { NativeHomeHero } from '../home/NativeHomeHero';
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
+const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+
+async function prepareHomeBackgroundImage(source: File): Promise<File> {
+  if (!source.type.startsWith('image/')) {
+    throw new Error('File yang dipilih bukan gambar. Pilih foto JPG, PNG, atau WebP.');
+  }
+  if (source.size > MAX_SOURCE_BYTES) {
+    throw new Error('Ukuran foto asli terlalu besar (maksimal 20 MB). Pilih foto lain atau kecilkan ukurannya.');
+  }
+
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(source);
+  } catch {
+    throw new Error('Foto tidak bisa dibaca. Ubah foto ke JPG, PNG, atau WebP lalu coba lagi.');
+  }
+
+  try {
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Browser tidak dapat memproses foto. Coba gunakan JPG.');
+
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const toBlob = (type: string, quality: number) => new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Foto gagal dikompres. Coba pilih foto lain.')), type, quality);
+    });
+
+    let blob = await toBlob('image/webp', 0.86);
+    let type = 'image/webp';
+    let extension = 'webp';
+    if (blob.size > MAX_BYTES) {
+      blob = await toBlob('image/jpeg', 0.78);
+      type = 'image/jpeg';
+      extension = 'jpg';
+    }
+    if (blob.size > MAX_BYTES) {
+      throw new Error('Foto masih lebih dari 5 MB setelah dikompres. Pilih foto lain.');
+    }
+
+    const baseName = source.name.replace(/\\.[^.]+$/, '') || 'yuku-home-banner';
+    return new File([blob], baseName + '.' + extension, { type, lastModified: Date.now() });
+  } finally {
+    bitmap.close();
+  }
+}
 const DEFAULTS = {
   home_bg_mode: 'color',
   home_bg_color: '#6819C8',
@@ -134,19 +181,22 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     try {
       let next = { ...settings };
       if (settings.home_bg_mode === 'image' && imageFile) {
-        const ext = (imageFile.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-        const validExtension = ['png', 'jpg', 'jpeg', 'webp'].includes(ext);
-        const validMime = !imageFile.type || ALLOWED.includes(imageFile.type) || imageFile.type === 'application/octet-stream';
-        if (!validExtension || !validMime) throw new Error('Pilih gambar PNG, JPG, atau WebP.');
-        if (imageFile.size > MAX_BYTES) throw new Error('Ukuran foto maksimal 5 MB.');
-        const contentType = ALLOWED.includes(imageFile.type)
-          ? imageFile.type
-          : ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+        const preparedImage = await prepareHomeBackgroundImage(imageFile);
+        const ext = preparedImage.name.split('.').pop() || 'webp';
         uploadedPath = `homeBackground/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-        const { error: uploadError } = await supabase.storage.from('branding').upload(uploadedPath, imageFile, {
-          upsert: false, contentType,
+        const { error: uploadError } = await supabase.storage.from('branding').upload(uploadedPath, preparedImage, {
+          upsert: false, contentType: preparedImage.type, cacheControl: '3600',
         });
-        if (uploadError) throw uploadError;
+        if (uploadError) {
+          const message = uploadError.message || 'Upload foto gagal.';
+          if (/row-level security|permission denied|not authorized|unauthorized/i.test(message)) {
+            throw new Error('Upload ditolak oleh izin Supabase. Pastikan akun yang digunakan adalah Super Admin aktif.');
+          }
+          if (/size|payload|too large/i.test(message)) {
+            throw new Error('Foto melewati batas ukuran penyimpanan. Pilih foto yang lebih kecil.');
+          }
+          throw new Error('Upload foto gagal: ' + message);
+        }
         next = { ...next, home_bg_mode: 'image', home_bg_image_path: uploadedPath };
       }
       if (next.home_bg_mode === 'image' && !next.home_bg_image_path) throw new Error('Pilih foto background terlebih dahulu.');
@@ -168,7 +218,10 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         const { error: cleanupError } = await supabase.storage.from('branding').remove([uploadedPath]);
         if (cleanupError) console.warn('YUKU: foto background baru belum terhapus', cleanupError);
       }
-      setError(e?.message || 'Gagal menyimpan tampilan Beranda.');
+      const rawMessage = e?.message || 'Gagal menyimpan tampilan Beranda.';
+      setError(/row-level security|permission denied|not authorized|unauthorized/i.test(rawMessage)
+        ? 'Akses ditolak Supabase. Pengaturan background hanya bisa diubah oleh Super Admin aktif.'
+        : rawMessage);
     } finally {
       setBusy(false);
     }
@@ -273,9 +326,15 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           </label>
         ) : (
           <div className="space-y-3">
-            <label className={labelClass}>Upload foto background (JPG, PNG, WebP · maksimal 5 MB)
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => setImageFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs font-normal" />
+            <label className={labelClass}>Pilih foto background dari galeri (JPG, PNG, WebP)
+              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { setError(''); setMessage(''); setImageFile(e.target.files?.[0] || null); }} className="mt-2 block w-full text-xs font-normal" />
             </label>
+            {imageFile && (
+              <p className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">
+                Foto dipilih: <strong>{imageFile.name}</strong> · {(imageFile.size / 1024 / 1024).toFixed(2)} MB.
+                Foto akan otomatis diperkecil maksimal 1920 px dan dikompres saat disimpan (maksimal 5 MB).
+              </p>
+            )}
             <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-3 space-y-2">
               <p className="text-xs text-slate-600">Preview selalu tampil di atas. Geser area preview untuk mengatur posisi foto; gunakan dua jari untuk zoom.</p>
               <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%

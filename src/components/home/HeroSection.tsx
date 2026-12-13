@@ -208,7 +208,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}
-        {total > 0 && (
+        {(total > 0 || slidesLoaded) && (
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 hidden w-[62%] md:block md:bg-gradient-to-r ${useDarkTextScrim ? 'md:from-black/65 md:via-black/30 md:to-transparent' : 'md:from-white/90 md:via-white/55 md:to-transparent'}`}

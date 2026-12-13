@@ -109,12 +109,13 @@
     margin: 0 !important;
     border-radius: 0 !important;
     overflow: hidden !important;
-    background: #32145F !important;
+    background-color: #32145F !important;
     box-shadow: none !important;
   }
 
-  /* Keep the complete uploaded 1920x800 artwork visible. With the 12:5 hero ratio,
-     the recommended source image fills the full width without cropping. */
+  /* The selected Admin background is also painted on the hero section itself,
+     so it always covers the full area behind text, even if the artwork layer
+     has no intrinsic height. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section img.yuku-home-hero-image {
     object-fit: cover !important;
     object-position: center center !important;

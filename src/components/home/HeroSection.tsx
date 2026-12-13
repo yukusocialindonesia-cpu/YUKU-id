@@ -349,18 +349,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
 
       </div>
-
+      {!isDesktop && (
+        <div className="mt-2 lg:mt-6 lg:max-w-3xl pointer-events-auto">
+          {searchControls}
+        </div>
+      )}
     </section>
     {isDesktop && (
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 lg:py-6 pointer-events-auto">
         {searchControls}
       </div>
     )}
-            {!isDesktop && (
-              <div className="mt-2 lg:mt-6 lg:max-w-3xl pointer-events-auto">
-                {searchControls}
-              </div>
-            )}
     </>
   );
 };

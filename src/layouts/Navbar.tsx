@@ -8,12 +8,9 @@ import { useAuth } from '../contexts/AuthContext';
 interface NavbarProps {
   currentPath: string;
   onNavigate: (path: AppRoute) => void;
-  /** Render only the shared drawer host; another responsive header owns the visible top bar. */
-  drawerHost?: boolean;
-  drawerTopOffset?: '44px' | '48px' | '54px';
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerHost = false, drawerTopOffset = '54px' }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const { user: currentUser, role: userRole, adminAccess, accessSnapshot, isAuthLoading, signOut } = useAuth();
@@ -34,13 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerH
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
-  // Beranda mobile owns its compact header, but the navigation drawer stays
-  // owned by Navbar. Bridge the header action to this single drawer state.
-  useEffect(() => {
-    const openMobileMenu = () => setIsMobileMenuOpen(true);
-    window.addEventListener('yuku:open-mobile-menu', openMobileMenu);
-    return () => window.removeEventListener('yuku:open-mobile-menu', openMobileMenu);
-  }, []);
 
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -97,10 +87,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerH
   if (isAuthLoading) {
     return (
       <header
-        className={drawerHost ? 'fixed inset-x-0 z-50 w-full pointer-events-none' : 'sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto'} style={drawerHost ? { top: 'calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + '+drawerTopOffset+')' } : undefined}
+        className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto"
         aria-busy="true"
       >
-        <div className={drawerHost ? 'hidden' : 'mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8'}>
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3 xl:gap-5 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
             <div className="shrink-0 flex items-center">
               <BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
@@ -112,8 +102,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerH
   }
 
   return (
-    <header className={drawerHost ? 'fixed inset-x-0 z-50 w-full pointer-events-none' : 'sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[#E7E7EB] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto'} style={drawerHost ? { top: 'calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + '+drawerTopOffset+')' } : undefined}>
-      <div className={drawerHost ? 'hidden' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
+    <header className="sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[#E7E7EB] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-4 xl:gap-6 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
           {/* Zone 1: Single Brand Element */}
@@ -454,7 +444,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerH
       {isMobileMenuOpen && (
         <div
           id="yuku-mobile-navigation"
-          className="lg:hidden pointer-events-auto border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(104, 25, 200,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
+          className="lg:hidden border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(104, 25, 200,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {currentUser && (
             <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-[0_10px_25px_-18px_rgba(104, 25, 200,0.14)]">

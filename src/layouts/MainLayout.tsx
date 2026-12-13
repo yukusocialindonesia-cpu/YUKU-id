@@ -77,6 +77,22 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
 
+      {/* Drawer host for compact headers. The visible header stays owned by
+          HomeHeader or the route header; Navbar owns one shared role-aware drawer. */}
+      <div className="md:hidden">
+        <Navbar
+          currentPath={currentPath}
+          onNavigate={onNavigate}
+          drawerHost
+          drawerTopOffset={currentPath === '/' || currentPath === '/talent' ? '44px' : '54px'}
+        />
+      </div>
+      {(isNativeApp || (currentPath !== '/' && currentPath !== '/talent')) && (
+        <div className="hidden md:block lg:hidden">
+          <Navbar currentPath={currentPath} onNavigate={onNavigate} drawerHost drawerTopOffset="54px" />
+        </div>
+      )}
+
       {/* Beranda dan Jelajah memakai header khusus di HP. Pada tablet web (768–1023px),
           header khusus tersebut berhenti tampil sebelum Navbar desktop aktif. Tampilkan
           Navbar versi ringkas di rentang tablet agar identitas dan akses menu tidak hilang. */}

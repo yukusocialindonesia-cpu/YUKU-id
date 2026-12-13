@@ -13,6 +13,7 @@ export interface NativeHomeHeroSettings {
   home_title_size: number;
   home_description_size: number;
   home_content_offset_y: number;
+  home_bg_overlay?: number;
 }
 
 interface NativeHomeHeroProps {
@@ -20,6 +21,8 @@ interface NativeHomeHeroProps {
   searchValue: string;
   onSearchValueChange: (value: string) => void;
   onSearch: () => void;
+  backgroundImageUrl?: string | null;
+  backgroundPosition?: string;
 }
 
 /**
@@ -32,6 +35,8 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   searchValue,
   onSearchValueChange,
   onSearch,
+  backgroundImageUrl,
+  backgroundPosition = '50% 50%',
 }) => (
   <section
     className="yuku-android-home-hero"
@@ -43,6 +48,16 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       zIndex: 1,
       padding: '14px 18px 62px',
       transform: 'translateY(' + settings.home_content_offset_y + 'px)',
+      margin: '0 14px',
+      borderRadius: 22,
+      backgroundColor: '#6819C8',
+      backgroundImage: backgroundImageUrl
+        ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
+        : 'none',
+      backgroundSize: 'cover',
+      backgroundPosition,
+      backgroundRepeat: 'no-repeat',
+      boxSizing: 'border-box',
     }}
   >
     <div

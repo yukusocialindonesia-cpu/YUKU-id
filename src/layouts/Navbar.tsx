@@ -31,6 +31,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
+  // Beranda mobile owns its compact header, but the navigation drawer stays
+  // owned by Navbar. Bridge the header action to this single drawer state.
+  useEffect(() => {
+    const openMobileMenu = () => setIsMobileMenuOpen(true);
+    window.addEventListener('yuku:open-mobile-menu', openMobileMenu);
+    return () => window.removeEventListener('yuku:open-mobile-menu', openMobileMenu);
+  }, []);
+
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

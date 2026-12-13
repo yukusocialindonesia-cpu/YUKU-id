@@ -9,6 +9,7 @@
 @import "./styles/homepage-android-hero.css";
 @import "./styles/mobile-web-android-parity.css";
 @import "./styles/home-header.css";
+@import "./styles/homepage-desktop.css";
 
 
 /* Ported mobile identity rules from legacy PR #618 onto current main. */

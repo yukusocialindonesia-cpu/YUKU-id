@@ -1190,3 +1190,88 @@
     touch-action: manipulation;
   }
 }
+
+
+/* BERANDA — match the compact Android Offline/Online selector and activity tiles.
+   These rules are web-mobile only; native Android and desktop are untouched. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode > div > div:first-child {
+    margin-bottom: 6px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode h2 {
+    font-size: 18px !important;
+    line-height: 1.15 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {
+    min-width: 0 !important;
+    min-height: 62px !important;
+    gap: 5px !important;
+    padding: 6px !important;
+    border: 1px solid #E7E7EB !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(42, 24, 61, .055) !important;
+    transform: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+    border: 1px solid #E6D7F5 !important;
+    border-radius: 10px !important;
+    background: #F2E8FC !important;
+    color: #6418B8 !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-service-mode-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option > span:nth-child(2) span:first-child {
+    color: #292333 !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option > span:nth-child(2) span:last-child {
+    margin-top: 2px !important;
+    color: #77727E !important;
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option > svg {
+    width: 14px !important;
+    height: 14px !important;
+    color: #6819C8 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+    min-height: 78px !important;
+    gap: 4px !important;
+    padding: 6px 3px !important;
+    border-radius: 13px !important;
+  }
+}

@@ -21,7 +21,9 @@
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    margin: 0 !important;
+    /* Pull the stage behind the fixed transparent header; the padding keeps
+       the hero's own top edge flush with the top of the viewport. */
+    margin: calc(-1 * (var(--yuku-native-safe-top) + 44px)) 0 0 !important;
     padding: calc(var(--yuku-native-safe-top) + 44px) 0 12px !important;
     display: block !important;
     position: relative !important;
@@ -74,7 +76,7 @@
     min-height: clamp(232px, 62vw, 270px) !important;
     box-sizing: border-box !important;
     padding: 10px 16px 30px !important;
-    padding-top: 10px !important;
+    padding-top: calc(var(--yuku-native-safe-top) + 58px) !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;
@@ -223,7 +225,8 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
-    margin: 0 !important;
+    /* Same full-bleed header overlap as Android, without a white strip above. */
+    margin: calc(-1 * (var(--yuku-web-home-safe-top) + 44px)) 0 0 !important;
     padding: calc(var(--yuku-web-home-safe-top) + 44px) 0 8px !important;
     display: block !important;
     position: relative !important;
@@ -276,7 +279,7 @@
     /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
     min-height: clamp(232px, 62vw, 270px) !important;
     box-sizing: border-box !important;
-    padding: 8px 14px 18px !important;
+    padding: calc(var(--yuku-web-home-safe-top) + 58px) 14px 18px !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;

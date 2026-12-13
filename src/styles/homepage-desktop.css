@@ -108,7 +108,7 @@
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div[aria-hidden="true"] {
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    background-position: center center !important;
+    background-position: var(--yuku-home-background-position, center center) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {

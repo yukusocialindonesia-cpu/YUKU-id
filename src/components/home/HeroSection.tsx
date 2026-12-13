@@ -21,6 +21,14 @@ interface HeroSectionProps {
 
 const SLIDE_INTERVAL_MS = 6000;
 
+function isLightTextColor(value: string): boolean {
+  const match = /^#?([0-9a-f]{6})$/i.exec(value.trim());
+  if (!match) return true;
+  const channels = [0, 2, 4].map((index) => parseInt(match[1].slice(index, index + 2), 16) / 255);
+  const luminance = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2));
+  return 0.2126 * luminance[0] + 0.7152 * luminance[1] + 0.0722 * luminance[2] > 0.55;
+}
+
 /** Uploads marked by the admin only when the PNG really contains transparent pixels. */
 function isTransparentPopoutUrl(value: string | null | undefined): boolean {
   if (!value) return false;
@@ -80,6 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, []);
 
   const total = slides.length;
+  const useDarkTextScrim = isLightTextColor(appearance.home_text_color);
   const activeImageUrl = total > 0 ? slides[active]?.image_url || '' : '';
 
   useEffect(() => {
@@ -200,7 +209,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}
         {total > 0 && (
-          <div className={`hidden md:block absolute inset-0 pointer-events-none md:bg-gradient-to-r md:from-white/90 md:via-white/55 md:to-transparent md:w-[62%]`} />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 hidden w-[62%] md:block md:bg-gradient-to-r ${useDarkTextScrim ? 'md:from-black/65 md:via-black/30 md:to-transparent' : 'md:from-white/90 md:via-white/55 md:to-transparent'}`}
+          />
         )}
 
         {/* Area klik slide (di belakang konten) */}

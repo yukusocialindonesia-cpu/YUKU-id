@@ -226,7 +226,9 @@
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
-    z-index: 4 !important;
+    /* Keep the hero stacking context above the following white feed so the
+       floating search field can cross the banner/feed boundary visibly. */
+    z-index: 6 !important;
     background: var(--yuku-home-header-background, #6819C8) !important;
     background-image: none !important;
   }

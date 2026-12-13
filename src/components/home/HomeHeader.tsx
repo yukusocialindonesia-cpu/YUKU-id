@@ -12,9 +12,8 @@ interface HomeHeaderProps {
 }
 
 /**
- * One native home header for both guest and authenticated sessions.
- * The action slot is always 44px wide so authentication never changes
- * the brand's horizontal position or the header's measured height.
+ * One mobile home header for guest and authenticated sessions.
+ * Both action slots stay mounted so login never shifts the brand position.
  */
 export const HomeHeader: React.FC<HomeHeaderProps> = ({
   userId,

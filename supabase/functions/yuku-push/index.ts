@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "@supabase/supabase-js";
 import webpush from "web-push";
+import { resolvePushAction } from "./webhook.ts";
 
 const allowedOrigin = Deno.env.get("APP_ORIGIN")?.replace(/\/$/, "");
 
@@ -60,7 +61,7 @@ Deno.serve(async (request) => {
     return json({ ok: false, message: "Invalid JSON body." }, 400, origin);
   }
 
-  const action = payload.action;
+  const action = resolvePushAction(payload);
 
   if (action === "subscribe" || action === "unsubscribe" || action === "status") {
     const authorization = request.headers.get("Authorization");

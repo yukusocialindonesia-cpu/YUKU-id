@@ -25,7 +25,7 @@ interface AccountPreflight {
   blockers: number;
   manualReviews: number;
   checks: PreflightCheck[];
-  permanentDeletionEnabled: false;
+  permanentDeletionEnabled: boolean;
   note: string;
 }
 
@@ -109,8 +109,8 @@ export const AccountManagementPanel: React.FC = () => {
 
   const beginSingleDelete = (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight) {
-      setError('Periksa kelayakan akun terlebih dahulu. Akun dengan kewajiban terbuka tidak dapat dihapus.');
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0) {
+      setError('Penghapusan permanen saat ini dinonaktifkan. Selesaikan seluruh kewajiban dan tinjauan manual terlebih dahulu.');
       return;
     }
     setError(null);
@@ -119,8 +119,8 @@ export const AccountManagementPanel: React.FC = () => {
 
   const deleteOneAccount = async (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight || singleDeleteConfirmId !== account.id) {
-      setError('Periksa kelayakan akun dan buka konfirmasi penghapusan terlebih dahulu.');
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 || singleDeleteConfirmId !== account.id) {
+      setError('Penghapusan permanen belum diizinkan. Periksa kembali kelayakan akun dan status pengaman penghapusan.');
       return;
     }
     const confirmation = `HAPUS ${account.email}`;
@@ -269,8 +269,8 @@ export const AccountManagementPanel: React.FC = () => {
                       ))}
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
-                    {false ? (
-                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan diblokir sampai seluruh kewajiban selesai dan catatan yang wajib dipertahankan—termasuk kasus pembatalan—ditinjau manual. Riwayat transaksi tidak akan dihapus untuk melewati pengaman ini.</p>
+                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 ? (
+                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan permanen dinonaktifkan. {preflight.blockers > 0 ? `${preflight.blockers} kewajiban/penghalang masih ditemukan. ` : ''}{preflight.manualReviews > 0 ? `${preflight.manualReviews} catatan memerlukan tinjauan manual. ` : ''}Jangan hapus akun sampai proses retensi, kewajiban, dan audit dinyatakan aman.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
                         <p className="text-[11px] leading-relaxed text-slate-700">Akun akan dihapus dari YUKU. Data pribadi, dokumen KTP/selfie, dan media profil akan dihapus atau dianonimkan. Riwayat booking, transaksi, saldo, refund, dan audit tetap dipertahankan.</p>

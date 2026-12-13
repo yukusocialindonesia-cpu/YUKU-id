@@ -31,9 +31,9 @@ const HIDE_BOTTOM_NAV: string[] = [
 ];
 
 /**
- * Layout utama. TIDAK memeriksa auth sendiri:
- * status login/role diambil oleh <Navbar> dan <MobileBottomNav> dari AuthContext.
- * <Navbar> adalah satu-satunya <header> di seluruh aplikasi.
+ * Layout utama. Status login/role dibaca dari AuthContext oleh komponen navigasi.
+ * Navbar menangani desktop dan rute mobile non-Beranda; HomePage memiliki
+ * header overlay khusus untuk Beranda mobile agar guest/login tetap identik.
  */
 export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate, children }) => {
   // Use both Capacitor runtime detection and the early boot marker. This avoids
@@ -68,7 +68,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
   return (
     <div
-      className={`yuku-app-shell min-h-screen flex flex-col bg-transparent text-[#24212A] ${
+      className={`yuku-app-shell min-h-screen flex w-full min-w-0 flex-col bg-transparent text-[#24212A] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >
@@ -76,6 +76,15 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       <div className="hidden lg:block">
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
+
+      {/* Beranda dan Jelajah memakai header khusus di HP. Pada tablet web (768–1023px),
+          header khusus tersebut berhenti tampil sebelum Navbar desktop aktif. Tampilkan
+          Navbar versi ringkas di rentang tablet agar identitas dan akses menu tidak hilang. */}
+      {!isNativeApp && (currentPath === '/' || currentPath === '/talent') && (
+        <div className="hidden md:block lg:hidden">
+          <Navbar currentPath={currentPath} onNavigate={onNavigate} />
+        </div>
+      )}
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
       {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && (
@@ -100,7 +109,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </header>
       )}
 
-      <main className="flex-1">
+      <main className="min-w-0 w-full flex-1">
         {children}
         {currentPath !== '/' && <SafetyPledgeBanner />}
       </main>

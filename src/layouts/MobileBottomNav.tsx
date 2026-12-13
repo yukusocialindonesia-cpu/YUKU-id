@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
@@ -120,10 +121,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+4px)] z-50 mx-auto w-auto max-w-xl rounded-[19px] border border-[#E7E7EB] bg-white shadow-[0_6px_18px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,1)] px-1.5 py-0.5';
 
   if (isAuthLoading) {
-    return (
+    // Keep the loading placeholder in the same viewport-level portal as the
+    // interactive dock. Otherwise the first auth frame can still be positioned
+    // relative to a transformed app shell before the real dock mounts.
+    return createPortal(
       <nav aria-hidden="true" className={navShell}>
         <div className="grid min-h-[48px] grid-cols-5" />
-      </nav>
+      </nav>,
+      document.body,
     );
   }
 
@@ -161,7 +166,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     { label: 'Kebijakan Privasi', path: '/kebijakan-privasi', icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
   ];
 
-  return (
+  // Render fixed overlays at document.body level. A transformed/contained app shell
+  // can otherwise become the containing block for position:fixed and shift/crop the dock.
+  return createPortal((
     <>
     {isMenuOpen && (
       <div ref={menuDialogRef} tabIndex={-1} className={`fixed inset-0 z-[60] ${isNativeApp ? '' : 'lg:hidden'}`} role="dialog" aria-modal="true" aria-label="Menu YUKU">
@@ -234,5 +241,5 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       </ul>
     </nav>
     </>
-  );
+  ), document.body);
 };

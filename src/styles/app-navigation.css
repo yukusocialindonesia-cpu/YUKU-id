@@ -144,13 +144,16 @@ html, body, #root {
    All legacy native dock overrides above have been removed or web-scoped. */
 .native-app .yuku-app-bottom-nav {
   position: fixed !important;
-  left: 12px !important;
-  right: 12px !important;
-  inset-inline: 12px !important;
+  /* Anchor both edges to the real viewport. Avoid translateX centering:
+     Android WebView can report a visual viewport narrower than its layout
+     viewport while fixed elements are promoted/composited. */
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
   width: auto !important;
   max-width: 560px !important;
-  margin-inline: auto !important;
+  margin: 0 auto !important;
   box-sizing: border-box !important;
   transform: none !important;
   padding: 3px 8px 3px !important;
@@ -211,15 +214,15 @@ html, body, #root {
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-bottom-nav {
     position: fixed !important;
-    left: 12px !important;
-    right: 12px !important;
-    inset-inline: 12px !important;
+    left: 50% !important;
+    right: auto !important;
+    inset-inline: auto !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    width: auto !important;
+    width: min(560px, calc(100vw - 24px)) !important;
     max-width: 560px !important;
-    margin-inline: auto !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
-    transform: none !important;
+    transform: translateX(-50%) !important;
     padding: 6px 8px !important;
     border: 1px solid rgba(36, 33, 42, .10) !important;
     border-radius: 22px !important;
@@ -271,12 +274,11 @@ html, body, #root {
 
 
 /* =========================================================
-   ANDROID/NATIVE BERANDA — logo permanen tanpa header.
-   Tidak ada bar header: hanya logo (dan lonceng notifikasi) yang menempel
-   di atas layar saat scroll, memakai warna kanvas yang sama dengan halaman.
-   Pola sama dengan filter Jelajah: main tanpa padding atas, baris logo
-   sendiri yang menanggung jarak status bar. Hanya berlaku di .native-app.
-   Menu tersedia di tab "Menu" pada bar bawah.
+   ANDROID/NATIVE BERANDA — compact overlay brand header.
+   HomePage owns the fixed logo, notification, and hamburger actions;
+   the hamburger opens the existing shared mobile menu sheet.
+   The header owns its status-bar safe area; the main scrollport starts
+   at the top so the hero artwork remains behind the brand row.
    ========================================================= */
 .native-app .yuku-app-shell:has(.yuku-app-home) > main {
   padding-top: 0 !important;

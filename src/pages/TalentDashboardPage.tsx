@@ -1863,10 +1863,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="yuku-talent-dashboard relative isolate min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
+    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
-      <div className="mx-auto w-full max-w-7xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-10">
         {/* Top Notification Alerts */}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
@@ -2129,7 +2129,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Navigasi utama disederhanakan: empat menu, fitur pendukung di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="grid grid-cols-4 gap-1">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },

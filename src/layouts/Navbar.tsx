@@ -31,6 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
+
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

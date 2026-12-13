@@ -35,3 +35,5 @@ jobs:
           deno-version: v2.1.4
       - name: Type-check Supabase Edge Function
         run: deno check --config supabase/functions/yuku-push/deno.json --node-modules-dir=auto supabase/functions/yuku-push/index.ts
+      - name: Test notification webhook routing
+        run: deno test --config supabase/functions/yuku-push/deno.json --node-modules-dir=auto supabase/functions/yuku-push/webhook_test.ts

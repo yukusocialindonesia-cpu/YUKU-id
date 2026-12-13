@@ -28,7 +28,7 @@ export const TalentApplicationStatusPage: React.FC<TalentApplicationStatusPagePr
   }
 
   return (
-    <main className="yuku-talent-application-status max-w-lg mx-auto px-4 py-12 sm:py-16">
+    <main className="yuku-talent-application-status mx-auto w-full min-w-0 max-w-lg px-4 py-12 sm:py-16">
       <section className="rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-sm sm:p-8">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#6819C8] text-white"><Clock className="h-8 w-8"/></div>
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#6819C8]">Pendaftaran Talent</p>

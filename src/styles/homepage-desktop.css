@@ -35,15 +35,18 @@
     padding: 58px 64px 48px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-hero h1 {
+  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy {
+    width: 100%;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy h1 {
     max-width: 600px;
-    font-size: clamp(42px, 4vw, 58px) !important;
     line-height: 1.04 !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-hero p {
+  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy > p:last-child {
     max-width: 540px;
-    font-size: 17px !important;
+    line-height: 1.55 !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero form {
@@ -185,10 +188,10 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: 260px !important;
-    min-width: 260px !important;
-    max-width: 260px !important;
-    flex: 0 0 260px !important;
+    width: calc((100% - 54px) / 4) !important;
+    min-width: 220px !important;
+    max-width: none !important;
+    flex: 0 0 calc((100% - 54px) / 4) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid {

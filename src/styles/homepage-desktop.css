@@ -10,12 +10,14 @@
   /* Make the desktop banner stage span the actual viewport, not a centered
      content rail. This closes the right-side gutter as well as the left. */
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
-    width: 100vw !important;
+    /* MainLayout and the home feed already span the available browser width.
+       Use that containing block instead of 100vw, which includes the desktop
+       scrollbar gutter and can clip the banner's right edge. */
+    position: relative !important;
+    width: 100% !important;
     max-width: none !important;
     padding: 0;
     margin: 0 !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
     background: #32145F !important;
     background-image: none !important;
   }

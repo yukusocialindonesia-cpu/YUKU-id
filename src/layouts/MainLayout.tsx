@@ -77,6 +77,15 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       </div>
 
+      {/* Beranda dan Jelajah memakai header khusus di HP. Pada tablet web (768–1023px),
+          header khusus tersebut berhenti tampil sebelum Navbar desktop aktif. Tampilkan
+          Navbar versi ringkas di rentang tablet agar identitas dan akses menu tidak hilang. */}
+      {!isNativeApp && (currentPath === '/' || currentPath === '/talent') && (
+        <div className="hidden md:block lg:hidden">
+          <Navbar currentPath={currentPath} onNavigate={onNavigate} />
+        </div>
+      )}
+
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
       {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && (
         <header className="yuku-app-header lg:hidden sticky top-0 z-40 border-b border-[#ECECEF] bg-white px-4 pt-[env(safe-area-inset-top)]">

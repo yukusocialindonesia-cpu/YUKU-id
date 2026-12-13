@@ -279,8 +279,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     <section className="sticky top-2 z-30 rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
       <div className="mb-2 flex items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-extrabold text-slate-900">Preview Beranda Android</p>
-          <p className="text-[10px] text-slate-500">Menggunakan komponen hero yang sama dengan Beranda asli</p>
+          <p className="text-xs font-extrabold text-slate-900">Preview Pengaturan Background</p>
+          <p className="text-[10px] text-slate-500">Preview HP ditampilkan di bawah; desktop memakai satu foto penuh di belakang konten.</p>
         </div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
@@ -313,7 +313,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Foto dan Warna Background <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
         <div>
           <h3 className="font-extrabold text-slate-900">Foto dan Warna Background</h3>
-          <p className="mt-1 text-xs text-slate-500">Khusus area ungu besar di Beranda Android. Tidak mengubah banner, logo, kapsul putih, atau navbar.</p>
+          <p className="mt-1 text-xs text-slate-500">Mengatur background utama Beranda. Pada desktop, foto menjadi satu lapisan di belakang judul, pencarian, dan tombol. Posisi X/Y serta zoom mengikuti pengaturan ini. Komposisi HP/Android tetap terpisah.</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={() => update('home_bg_mode', 'color')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'color' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Warna / gradasi bawaan</button>

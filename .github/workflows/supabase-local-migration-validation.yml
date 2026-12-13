@@ -31,6 +31,15 @@ jobs:
         with:
           version: 3.4.0
 
+      # Legacy migration 28 is the QRIS table foundation. In a clean replay it
+      # must run after the 01-08 base schema and before timestamped migration 42.
+      # Rename only in this disposable CI checkout; do not rewrite Production history.
+      - name: Order legacy QRIS foundation for clean local replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mv supabase/migrations/28_manual_qris_payment_workflow.sql supabase/migrations/09_manual_qris_payment_workflow.sql
+
       - name: Start disposable local Supabase stack
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,inbucket
 

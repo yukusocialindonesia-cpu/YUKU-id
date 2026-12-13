@@ -85,7 +85,7 @@
     width: 100% !important;
     max-width: none !important;
     height: auto !important;
-    min-height: clamp(340px, 34vw, 460px) !important;
+    min-height: clamp(400px, 36vw, 520px) !important;
     aspect-ratio: auto !important;
     border-radius: 0 !important;
     overflow: hidden !important;
@@ -126,8 +126,12 @@
     display: flex !important;
     align-items: center !important;
     min-height: inherit !important;
-    max-width: 1280px;
-    padding: 100px 64px 40px !important;
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding: clamp(112px, 10vw, 144px) 64px 52px !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
   }
 
   /* Search and actions are a separate flow block below the photo boundary. */
@@ -135,7 +139,8 @@
     width: 100% !important;
     max-width: 1280px !important;
     margin-inline: auto !important;
-    padding: 20px 64px 28px !important;
+    padding: 24px 64px 32px !important;
+    box-sizing: border-box !important;
     pointer-events: auto !important;
   }
 
@@ -155,13 +160,15 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero-copy h1 {
-    max-width: 600px;
+    max-width: 620px !important;
     line-height: 1.04 !important;
+    text-wrap: balance;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero-copy > p:last-child {
-    max-width: 540px;
+    max-width: 560px !important;
     line-height: 1.55 !important;
+    text-wrap: pretty;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero form {
@@ -341,48 +348,5 @@
   html:not(.native-app) .yuku-app-shell > header,
   html:not(.native-app) .yuku-app-shell > div > header {
     width: calc(100% - 32px) !important;
-  }
-}
-
-/* Final desktop hero composition: align copy and protect legibility. Desktop only. */
-@media (min-width: 1024px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
-    min-height: clamp(400px, 36vw, 520px) !important;
-    height: auto !important;
-  }
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 1280px !important;
-    min-height: inherit !important;
-    margin-inline: auto !important;
-    padding: clamp(112px, 10vw, 144px) 64px 52px !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    box-sizing: border-box !important;
-  }
-  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy {
-    position: relative !important;
-    z-index: 2 !important;
-    text-shadow: 0 2px 14px rgba(20, 5, 40, .24);
-  }
-  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy h1 {
-    max-width: 620px !important;
-    text-wrap: balance;
-  }
-  html:not(.native-app) .yuku-app-home .yuku-home-hero-copy > p:last-child {
-    max-width: 560px !important;
-    text-wrap: pretty;
-  }
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
-    max-width: 1280px !important;
-    padding: 24px 64px 32px !important;
-    box-sizing: border-box !important;
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child,
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
-    padding-inline: 40px !important;
   }
 }

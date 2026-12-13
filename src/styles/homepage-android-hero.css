@@ -70,6 +70,9 @@
   .native-android .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 5 !important;
+    /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
+    min-height: clamp(232px, 62vw, 270px) !important;
+    box-sizing: border-box !important;
     padding: 10px 16px 30px !important;
     padding-top: 10px !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
@@ -270,6 +273,9 @@
   html:not(.native-app) .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 5 !important;
+    /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
+    min-height: clamp(232px, 62vw, 270px) !important;
+    box-sizing: border-box !important;
     padding: 8px 14px 18px !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;

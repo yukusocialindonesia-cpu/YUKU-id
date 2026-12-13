@@ -42,6 +42,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       position: 'relative',
       zIndex: 1,
       padding: '14px 18px 62px',
+      transform: 'translateY(' + settings.home_content_offset_y + 'px)',
     }}
   >
     <div
@@ -49,7 +50,6 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       style={{
         maxWidth: settings.home_text_width + 'px',
         margin: settings.home_text_align === 'center' ? '0 auto' : '0',
-        transform: 'translateY(' + settings.home_content_offset_y + 'px)',
       }}
     >
       <p

@@ -257,14 +257,6 @@
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
   }
 
-  /* Floating navigation already shares Android geometry; match its compact sizing. */
-  html:not(.native-app) .yuku-app-bottom-nav {
-    padding: 3px 8px !important;
-  }
-
-  html:not(.native-app) .yuku-app-bottom-nav button {
-    min-height: 46px !important;
-  }
 }
 
 /* Desktop web and all native apps are deliberately outside this stylesheet. */

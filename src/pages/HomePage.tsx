@@ -73,8 +73,9 @@ function writeHomeAppearanceCache(value: typeof DEFAULT_HOME_APPEARANCE) {
  * starts when the actual content area is at its top.
  */
 function getHomeScrollTop(): number {
-  const nativeMain = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
-  if (nativeMain) return nativeMain.scrollTop;
+  // Both native Android and mobile web Beranda scroll inside the shell's main.
+  const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
+  if (homeMain) return homeMain.scrollTop;
 
   return document.scrollingElement?.scrollTop ?? window.scrollY;
 }
@@ -113,18 +114,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     // Keep native iOS on its existing header behavior.
     if (Capacitor.isNativePlatform() && Capacitor.getPlatform() !== 'android') return;
 
-    const nativeMain = document.querySelector<HTMLElement>('.native-app .yuku-app-shell > main');
+    // Beranda uses the shell's <main> as its scrollport on Android and mobile web.
+    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
     const updateHeader = () => {
-      const scrollTop = nativeMain
-        ? nativeMain.scrollTop
+      const scrollTop = homeMain
+        ? homeMain.scrollTop
         : (document.scrollingElement?.scrollTop ?? window.scrollY);
       setIsHomeHeaderScrolled(scrollTop > 8);
     };
 
     updateHeader();
-    if (nativeMain) {
-      nativeMain.addEventListener('scroll', updateHeader, { passive: true });
-      return () => nativeMain.removeEventListener('scroll', updateHeader);
+    if (homeMain) {
+      homeMain.addEventListener('scroll', updateHeader, { passive: true });
+      return () => homeMain.removeEventListener('scroll', updateHeader);
     }
 
     window.addEventListener('scroll', updateHeader, { passive: true });

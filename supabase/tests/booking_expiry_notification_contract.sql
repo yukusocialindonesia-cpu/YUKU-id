@@ -14,11 +14,11 @@ BEGIN
     RAISE EXCEPTION 'Expired booking notification branch is missing';
   END IF;
 
-  IF position('Batas waktu pembayaran 15 menit telah berakhir' IN v_definition) = 0 THEN
+  IF position('batas waktu pembayaran 15 menit telah berakhir' IN v_definition) = 0 THEN
     RAISE EXCEPTION 'Expired booking notification does not explain the 15-minute reservation expiry';
   END IF;
 
-  IF position('Dana 80%% akan tersedia di saldo Talent setelah pelepasan escrow selesai' IN v_definition) = 0 THEN
+  IF position('Dana 80% akan tersedia di saldo Talent setelah pelepasan escrow selesai' IN v_definition) = 0 THEN
     RAISE EXCEPTION 'Talent escrow notification copy is not up to date';
   END IF;
 

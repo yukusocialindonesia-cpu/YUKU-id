@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { SearchActivityWidget } from './SearchActivityWidget';
@@ -62,6 +62,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroCopyRef = useRef<HTMLDivElement | null>(null);
   // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -77,6 +79,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     media.addEventListener('change', listener);
     return () => media.removeEventListener('change', listener);
   }, []);
+
+  // Desktop photo height follows the actual headline + description height.
+  // This keeps the photo edge directly below the copy, regardless of title wrapping,
+  // Admin typography settings, or desktop viewport width. Mobile layout is untouched.
+  useEffect(() => {
+    if (!isDesktop) return;
+    const section = heroSectionRef.current;
+    const copy = heroCopyRef.current;
+    const imageLayer = section?.firstElementChild as HTMLElement | null;
+    if (!section || !copy || !imageLayer) return;
+
+    const updateImageHeight = () => {
+      const sectionTop = section.getBoundingClientRect().top;
+      const copyBottom = copy.getBoundingClientRect().bottom;
+      const height = Math.max(180, Math.ceil(copyBottom - sectionTop + 18));
+      imageLayer.style.height = `${height}px`;
+    };
+
+    updateImageHeight();
+    const observer = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateImageHeight)
+      : null;
+    observer?.observe(copy);
+    window.addEventListener('resize', updateImageHeight);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateImageHeight);
+    };
+  }, [isDesktop, appearance.home_title, appearance.home_description, appearance.home_eyebrow, appearance.home_title_size, appearance.home_description_size, appearance.home_content_offset_y, appearance.home_text_width]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -118,6 +149,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section
+      ref={heroSectionRef}
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
       className="relative overflow-visible bg-transparent lg:mx-auto lg:my-0 lg:aspect-[12/5] lg:h-auto lg:max-w-none lg:overflow-hidden lg:rounded-none lg:border-0 lg:shadow-none lg:ring-0"
@@ -288,6 +320,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="relative z-10 pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-4 lg:pt-14 lg:pb-14"
       >
         <div
+          ref={heroCopyRef}
           className="yuku-home-hero-copy lg:max-w-xl"
           style={{
             maxWidth: appearance.home_text_width,

@@ -356,3 +356,14 @@ html, body, #root {
     pointer-events: none !important;
   }
 }
+
+
+/* Web tablet/desktop: the floating five-item dock is phone-only.
+   The previous lg breakpoint left it visible in the 768–1023px desktop range. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-app-bottom-nav {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}

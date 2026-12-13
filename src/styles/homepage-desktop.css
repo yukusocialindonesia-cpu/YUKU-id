@@ -110,11 +110,7 @@
     border-radius: 0 !important;
     overflow: hidden !important;
     background-color: #32145F !important;
-    /* Desktop fallback photo: show the complete source image across the hero,
-       rather than cropping it with cover at the top/bottom or sides. */
-    background-size: 100% 100% !important;
-    background-position: center top !important;
-    background-repeat: no-repeat !important;
+    background-image: none !important;
     box-shadow: none !important;
   }
 
@@ -126,12 +122,19 @@
     object-position: center center !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child > div[aria-hidden="true"] {
+  /* Exactly one desktop fallback image layer. Position and zoom are driven
+     by the same Admin values stored in site_branding; preserve photo ratio. */
+  html:not(.native-app) .yuku-app-home .yuku-home-hero .yuku-home-admin-background {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    background-position: center top !important;
+    background-position: var(--yuku-home-background-position, 50% 50%) !important;
     transform: scale(var(--yuku-home-background-zoom, 1)) !important;
-    transform-origin: var(--yuku-home-background-position, center center) !important;
+    transform-origin: center center !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {

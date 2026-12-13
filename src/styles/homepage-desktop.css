@@ -78,13 +78,15 @@
     margin: 0 !important;
   }
 
-  /* HeroSection owns the desktop 12:5 aspect ratio and its artwork layer
-     already fills the section with lg:absolute + lg:inset-0 + lg:h-full.
-     Keep this stylesheet focused on desktop presentation; do not override
-     those structural dimensions here. */
+  /* Give the desktop hero a definite, generous height. The image layer is
+     absolutely inset inside this section, so a definite height guarantees
+     the artwork fills the complete desktop banner instead of depending on
+     the content's intrinsic height. Scoped to desktop web only. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
     width: 100% !important;
     max-width: none !important;
+    height: clamp(520px, 48vw, 760px) !important;
+    aspect-ratio: auto !important;
     border-radius: 0 !important;
     overflow: hidden !important;
     background-color: #32145F !important;

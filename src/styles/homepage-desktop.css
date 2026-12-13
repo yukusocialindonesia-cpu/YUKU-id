@@ -88,7 +88,7 @@
     min-height: 0 !important;
     aspect-ratio: auto !important;
     border-radius: 0 !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     background: transparent !important;
     box-shadow: none !important;
   }
@@ -96,9 +96,10 @@
   /* The single Admin-selected image is a top hero backdrop, not a full-height
      layer behind the search panel and the rest of the page. */
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:first-child {
-    inset: 0 0 auto 0 !important;
-    /* Height is measured from the rendered desktop headline and description in HeroSection. */
-    bottom: auto !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: auto !important;
     overflow: hidden !important;
   }
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section img.yuku-home-hero-image {
@@ -123,13 +124,22 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {
     max-width: 1280px;
-    padding: 116px 64px 0 !important;
+    padding: 116px 64px 24px !important;
   }
 
-  /* Keep the search and CTA controls inside the desktop hero genuinely interactive. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child > div:last-child {
+  /* Search and actions are a separate flow block below the photo boundary. */
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding: 20px 64px 28px !important;
+    pointer-events: auto !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > div > div {
     width: min(100%, 900px) !important;
     max-width: 900px !important;
+    margin: 0 !important;
     pointer-events: auto !important;
   }
 
@@ -318,7 +328,11 @@
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {
-    padding: 48px 40px 40px !important;
+    padding: 48px 40px 24px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
+    padding: 20px 40px 28px !important;
   }
 
   html:not(.native-app) .yuku-app-shell > header,

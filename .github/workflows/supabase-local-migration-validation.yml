@@ -51,6 +51,9 @@ jobs:
           # Migration 56 drops/recreates get_admin_user_summaries; the scoped base definition is introduced on Nov 27.
           # Keep migration 56 after that definition in the disposable clean replay.
           mv supabase/migrations/20261121081532_56_include_user_role_in_admin_summary.sql supabase/migrations/20261127000601_56_include_user_role_in_admin_summary.sql
+          # Payment-route foundation adds bookings.payment_route before the bank-transfer workflow constrains it.
+          # Move it earlier only in disposable replay; enum provider is already introduced at 20261124144625.
+          mv supabase/migrations/20261124165800_replay_payment_route_foundation.sql supabase/migrations/20261124144630_replay_payment_route_foundation.sql
 
       - name: Start disposable local Supabase stack
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,inbucket

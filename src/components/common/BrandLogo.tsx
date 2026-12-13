@@ -1,5 +1,5 @@
 import React from 'react';
-import { useBranding } from '../../utils/branding';
+import { DEFAULT_ICON, DEFAULT_LOGO, useBranding } from '../../utils/branding';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -12,9 +12,20 @@ interface BrandLogoProps {
   onClick?: () => void;
 }
 
-const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
-  // Never replace a failed current brand asset with an obsolete bundled logo.
-  event.currentTarget.style.visibility = 'hidden';
+const fallbackBrokenImage = (
+  event: React.SyntheticEvent<HTMLImageElement>,
+  fallback: string,
+) => {
+  const image = event.currentTarget;
+  // A failed Admin-uploaded asset must not make the brand disappear.
+  // Retry once with the bundled YUKU asset; hide only if that also fails.
+  if (image.dataset.fallbackAttempted !== 'true' && image.src !== new URL(fallback, window.location.href).href) {
+    image.dataset.fallbackAttempted = 'true';
+    image.src = fallback;
+    image.style.visibility = 'visible';
+    return;
+  }
+  image.style.visibility = 'hidden';
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -56,7 +67,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           alt="YUKU"
           className={`${iconSizes[size]} object-contain transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
           loading="eager"
-          onError={hideBrokenImage}
+          onError={(event) => fallbackBrokenImage(event, DEFAULT_ICON)}
         />
       </div>
     );
@@ -78,7 +89,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             alt="YUKU — Real Friends. Real Moments."
             className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
             loading="eager"
-            onError={hideBrokenImage}
+            onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
           />
         </div>
       </div>
@@ -97,7 +108,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         alt="YUKU — Real Friends. Real Moments."
         className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
         loading="eager"
-        onError={hideBrokenImage}
+        onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
       />
     </div>
   );

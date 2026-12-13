@@ -47,7 +47,7 @@ concurrency:
 
 jobs:
   validate:
-    name: TypeScript, production build, and Cloudflare deploy
+    name: TypeScript and production build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -84,11 +84,4 @@ jobs:
           VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
         run: npm run build
 
-      - name: Deploy built assets to Cloudflare Production
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 8e92427ca4a3a2eb73bf9a910812659e
-          wranglerVersion: "4.168.0"
-          command: deploy --config wrangler.toml --var SUPABASE_URL:${{ secrets.VITE_SUPABASE_URL }} --var SUPABASE_PUBLISHABLE_KEY:${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Build validation only. YUKU production hosting is not Cloudflare.

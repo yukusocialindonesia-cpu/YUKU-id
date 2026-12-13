@@ -13,6 +13,7 @@ export interface NativeHomeHeroSettings {
   home_title_size: number;
   home_description_size: number;
   home_content_offset_y: number;
+  home_bg_overlay?: number;
 }
 
 interface NativeHomeHeroProps {

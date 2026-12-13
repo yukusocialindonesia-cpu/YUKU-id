@@ -800,7 +800,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   key={talent.id}
                   talent={talent}
                   availableToday={availableTodayIds.has(talent.id)}
-                  showPrice={false}
+                  showPrice={true}
                   compact
                   browseCompact={isAndroidNative}
                   showHeadline={false}

@@ -61,7 +61,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       <h1
         style={{ whiteSpace: 'pre-line', margin: '0 0 8px', color: settings.home_text_color, fontSize: settings.home_title_size, fontWeight: 850, lineHeight: 1.08, letterSpacing: '-0.045em' }}
       >
-        {settings.home_title}
+        {settings.home_title.trim()}
       </h1>
       <p
         className="yuku-android-home-description"

@@ -214,16 +214,16 @@ html, body, #root {
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-bottom-nav {
     position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    inset-inline: auto !important;
+    left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    width: min(560px, calc(100vw - 24px)) !important;
+    width: auto !important;
     max-width: 560px !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     box-sizing: border-box !important;
-    transform: translateX(-50%) !important;
-    padding: 6px 8px !important;
+    transform: none !important;
+    padding: 3px 8px !important;
     border: 1px solid rgba(36, 33, 42, .10) !important;
     border-radius: 22px !important;
     background: #FFFFFF !important;
@@ -250,7 +250,7 @@ html, body, #root {
     display: flex !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 50px !important;
+    min-height: 46px !important;
     padding: 4px 1px !important;
     border-radius: 14px !important;
   }
@@ -345,6 +345,3 @@ html, body, #root {
     bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   }
 }
-
-
-

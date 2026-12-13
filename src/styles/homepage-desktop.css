@@ -1,0 +1,195 @@
+/* YUKU desktop Beranda — dedicated wide-screen composition.
+   Keep this file website-only and >=1024px; Android and mobile web are untouched. */
+@media (min-width: 1024px) {
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) {
+    padding-bottom: 0 !important;
+    background: #F7F7F8 !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    width: 100%;
+    min-width: 0;
+    background: #F7F7F8;
+  }
+
+  html:not(.native-app) .yuku-app-home {
+    width: 100%;
+    min-height: 100vh;
+    gap: 0 !important;
+    overflow-x: clip;
+    background: #F7F7F8 !important;
+  }
+
+  /* Desktop hero is a centered editorial banner, never a stretched mobile hero. */
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
+    width: 100%;
+    padding: 1px 24px 0;
+    background: transparent !important;
+    background-image: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
+    width: 100%;
+    height: clamp(390px, 34vw, 460px) !important;
+    margin: 22px auto 28px !important;
+    border-radius: 28px !important;
+    overflow: hidden !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:nth-child(2) {
+    padding-top: clamp(52px, 5vw, 76px) !important;
+    padding-bottom: 48px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:nth-child(2) > div:first-child {
+    max-width: 560px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero h1 {
+    max-width: 540px;
+    font-size: clamp(42px, 4vw, 58px) !important;
+    line-height: 1.04 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero p {
+    max-width: 500px;
+    font-size: 17px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-hero form {
+    max-width: 760px !important;
+    padding: 12px !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.88) !important;
+    border-color: rgba(255,255,255,.9) !important;
+    box-shadow: 0 12px 32px rgba(35, 16, 58, .14) !important;
+    backdrop-filter: blur(12px) saturate(130%);
+  }
+
+  /* Keep the homepage sections aligned to one shared desktop content rail. */
+  html:not(.native-app) .yuku-app-home .yuku-home-section > section > div,
+  html:not(.native-app) .yuku-app-home .yuku-home-promo > div {
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding-inline: 24px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode {
+    padding-top: 4px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined {
+    gap: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-option {
+    min-height: 112px !important;
+    padding: 20px 22px !important;
+    border-radius: 20px !important;
+  }
+
+  /* Nine official activity categories form a balanced 3 × 3 desktop grid. */
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel {
+    padding: 24px !important;
+    border-radius: 24px !important;
+    background: #FFFFFF !important;
+    border-color: #E9E3EF !important;
+    box-shadow: 0 6px 22px rgba(36, 24, 50, .045) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+    min-height: 88px !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 14px 18px !important;
+    border: 1px solid #E9E5ED !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(36, 24, 50, .035) !important;
+    text-align: left !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card:hover {
+    transform: translateY(-2px);
+    border-color: #D7C3EB !important;
+    box-shadow: 0 8px 20px rgba(65, 25, 105, .08) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card .yuku-activity-icon {
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
+    border-radius: 14px !important;
+    background: #6819C8 !important;
+    color: #FFFFFF !important;
+    border-color: #6819C8 !important;
+    box-shadow: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card > span:last-child {
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    color: #30243D !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services,
+  html:not(.native-app) .yuku-app-home .yuku-home-promo {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x {
+    gap: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 260px !important;
+    min-width: 260px !important;
+    flex-basis: 260px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi lainnya"] {
+    max-width: 1280px;
+    margin: 24px auto 36px !important;
+    padding: 16px 24px !important;
+    border-color: #E9E3EF !important;
+    border-radius: 16px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Laptop-width header: keep brand, five primary links and account actions readable. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html:not(.native-app) .yuku-app-shell > header,
+  html:not(.native-app) .yuku-app-shell > div > header {
+    width: calc(100% - 32px) !important;
+  }
+
+  html:not(.native-app) .yuku-app-shell > div > header nav {
+    gap: 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Extra-wide screens gain breathing room without stretching the content rail. */
+@media (min-width: 1600px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-hero > section {
+    height: 480px !important;
+  }
+}

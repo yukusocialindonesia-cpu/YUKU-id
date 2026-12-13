@@ -5,7 +5,6 @@ import { NativeHomeHero } from '../home/NativeHomeHero';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
-const ALLOWED = ['image/png', 'image/jpeg', 'image/webp'];
 
 async function prepareHomeBackgroundImage(source: File): Promise<File> {
   if (!source.type.startsWith('image/')) {

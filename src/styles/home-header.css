@@ -85,27 +85,20 @@
     gap: 0 !important;
   }
 
-  /* Android home header intentionally has only the YUKU logo and notification bell. */
-  .native-android .yuku-app-home .yuku-home-header-menu {
-    display: none !important;
-  }
-
   html:not(.native-app) .yuku-app-home .yuku-home-header-actions {
     display: flex !important;
-    width: 96px !important;
-    min-width: 96px !important;
+    width: 44px !important;
+    min-width: 44px !important;
     height: 44px !important;
-    flex: 0 0 96px !important;
+    flex: 0 0 44px !important;
     align-items: center !important;
     justify-content: flex-end !important;
     gap: 8px !important;
   }
 
-  /* Do not let the generic action-slot rule make Android's hidden menu visible. */
-  .native-android .yuku-app-home .yuku-home-header-actions > :not(.yuku-home-header-menu),
-  .native-android .yuku-app-home .yuku-home-header-action-placeholder,
-  html:not(.native-app) .yuku-app-home .yuku-home-header-actions > *,
-  html:not(.native-app) .yuku-app-home .yuku-home-header-action-placeholder {
+  /* Keep one right-aligned 44px slot for the notification action (or guest placeholder). */
+  .native-android .yuku-app-home .yuku-home-header-actions > *,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-actions > * {
     display: flex !important;
     width: 44px !important;
     min-width: 44px !important;
@@ -138,28 +131,6 @@
     color: #FFFFFF !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu {
-    display: inline-flex !important;
-    width: 38px !important;
-    min-width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: 1px solid rgba(255,255,255,.28) !important;
-    border-radius: 12px !important;
-    background: rgba(255,255,255,.16) !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-    touch-action: manipulation;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-header-actions button.yuku-home-header-menu > svg {
-    width: 18px !important;
-    height: 18px !important;
-    color: #FFFFFF !important;
-  }
-
   /* One shared scrolled state: solid white header and purple notification action. */
   .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
@@ -182,15 +153,6 @@
     color: #6819C8 !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu {
-    border-color: rgba(104, 25, 200, .14) !important;
-    background: #F7F3FC !important;
-    color: #6819C8 !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled button.yuku-home-header-menu > svg {
-    color: #6819C8 !important;
-  }
 }
 
 /* Native tablet header retains its existing sticky, non-phone geometry. */

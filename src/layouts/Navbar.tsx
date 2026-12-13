@@ -10,7 +10,7 @@ interface NavbarProps {
   onNavigate: (path: AppRoute) => void;
   /** Render only the shared drawer host; another responsive header owns the visible top bar. */
   drawerHost?: boolean;
-  drawerTopOffset?: '44px' | '54px';
+  drawerTopOffset?: '44px' | '48px' | '54px';
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerHost = false, drawerTopOffset = '54px' }) => {
@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, drawerH
   if (isAuthLoading) {
     return (
       <header
-        className={drawerHost ? 'fixed inset-x-0 z-50 w-full pointer-events-none' : 'sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto'}
+        className={drawerHost ? 'fixed inset-x-0 z-50 w-full pointer-events-none' : 'sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto'} style={drawerHost ? { top: 'calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + '+drawerTopOffset+')' } : undefined}
         aria-busy="true"
       >
         <div className={drawerHost ? 'hidden' : 'mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8'}>

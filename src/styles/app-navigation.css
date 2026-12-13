@@ -214,13 +214,13 @@ html, body, #root {
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-bottom-nav {
     position: fixed !important;
-    left: max(12px, env(safe-area-inset-left, 0px)) !important;
-    right: max(12px, env(safe-area-inset-right, 0px)) !important;
-    inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    inset-inline: 12px !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    width: auto !important;
-    max-width: 560px !important;
-    margin: 0 auto !important;
+    width: calc(100vw - 24px) !important;
+    max-width: none !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
     transform: none !important;
     padding: 3px 8px !important;

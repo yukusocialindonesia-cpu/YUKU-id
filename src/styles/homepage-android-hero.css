@@ -221,7 +221,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: calc(var(--yuku-web-home-safe-top) + 44px) 0 12px !important;
+    padding: calc(var(--yuku-web-home-safe-top) + 30px) 0 8px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -268,7 +268,7 @@
   html:not(.native-app) .yuku-app-home .yuku-android-home-hero {
     position: relative !important;
     z-index: 5 !important;
-    padding: 10px 16px 30px !important;
+    padding: 8px 14px 18px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     text-align: var(--yuku-home-text-align, left) !important;
   }
@@ -287,14 +287,14 @@
     white-space: pre-line !important;
     margin: 0 0 8px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: min(var(--yuku-home-title-size, 32px), 28px) !important;
+    font-size: min(var(--yuku-home-title-size, 32px), 24px) !important;
     font-weight: 850 !important;
     line-height: 1.08 !important;
     letter-spacing: -.045em !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-android-home-description {
-    margin: 0 0 10px !important;
+    margin: 0 0 8px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     opacity: .9 !important;
     font-size: min(var(--yuku-home-description-size, 12px), 11px) !important;
@@ -304,7 +304,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-android-home-search {
     display: flex !important;
-    min-height: 42px !important;
+    min-height: 38px !important;
     align-items: center !important;
     gap: 10px !important;
     padding: 0 13px !important;
@@ -320,7 +320,7 @@
   html:not(.native-app) .yuku-app-home .yuku-android-home-search input {
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 40px !important;
+    min-height: 36px !important;
     padding: 0 !important;
     border: 0 !important;
     outline: 0 !important;
@@ -339,7 +339,7 @@
     display: inline-flex !important;
     position: relative !important;
     z-index: 6 !important;
-    min-height: 32px !important;
+    min-height: 26px !important;
     align-items: center !important;
     gap: 7px !important;
     margin-top: 6px !important;

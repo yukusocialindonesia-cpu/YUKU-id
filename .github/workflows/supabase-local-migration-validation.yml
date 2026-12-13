@@ -39,6 +39,9 @@ jobs:
         run: |
           set -euo pipefail
           mv supabase/migrations/28_manual_qris_payment_workflow.sql supabase/migrations/09_manual_qris_payment_workflow.sql
+          # Admin permission helpers are required by the 20261121081503 policy migration.
+          # Keep the legacy foundation before that migration in this disposable replay.
+          mv supabase/migrations/48_admin_access_foundation.sql supabase/migrations/20261121080000_admin_access_foundation_legacy_replay.sql
 
       - name: Start disposable local Supabase stack
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,inbucket

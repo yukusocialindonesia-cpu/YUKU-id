@@ -28,7 +28,7 @@
     isolation: isolate !important;
     overflow: visible !important;
     z-index: 4 !important;
-    background: var(--yuku-home-header-background, #6819C8) !important;
+    background: #FFFFFF !important;
     background-image: none !important;
   }
 
@@ -40,7 +40,7 @@
     inset: 0 !important;
     z-index: 0 !important;
     pointer-events: none !important;
-    background: var(--yuku-home-stage-background, var(--yuku-home-background, #6819C8)) !important;
+    background: none !important;
     background-size: 100% 100%, cover !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
     background-repeat: no-repeat, no-repeat !important;
@@ -232,7 +232,7 @@
     /* Keep the hero stacking context above the following white feed so the
        floating search field can cross the banner/feed boundary visibly. */
     z-index: 6 !important;
-    background: var(--yuku-home-header-background, #6819C8) !important;
+    background: #FFFFFF !important;
     background-image: none !important;
   }
 
@@ -243,7 +243,7 @@
     inset: 0 !important;
     z-index: 0 !important;
     pointer-events: none !important;
-    background: var(--yuku-home-stage-background, var(--yuku-home-background, #6819C8)) !important;
+    background: none !important;
     background-size: 100% 100%, cover !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
     background-repeat: no-repeat, no-repeat !important;

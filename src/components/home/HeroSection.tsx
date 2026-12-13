@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       aria-roledescription="carousel"
       aria-label="Sorotan YUKU"
       className="relative overflow-visible bg-transparent lg:mx-auto lg:my-0 lg:aspect-[12/5] lg:h-auto lg:max-w-none lg:overflow-hidden lg:rounded-none lg:border-0 lg:shadow-none lg:ring-0"
-      style={total === 0 ? {
+      style={isDesktop && total === 0 ? {
         background: fallbackBackground,
         backgroundSize: 'cover',
         backgroundPosition: fallbackBackgroundPosition,
@@ -210,7 +210,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="absolute inset-0 bg-slate-200/70 animate-pulse motion-reduce:animate-none"
           />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 lg:hidden" style={{ background: fallbackBackground, backgroundSize: 'cover', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
+          <div aria-hidden="true" className="absolute inset-0 lg:hidden" style={{ background: fallbackBackground, backgroundSize: 'contain', backgroundPosition: fallbackBackgroundPosition, backgroundRepeat: 'no-repeat' }} />
         )}
 
         {/* Scrim kiri agar teks tetap terbaca di atas gambar apa pun */}

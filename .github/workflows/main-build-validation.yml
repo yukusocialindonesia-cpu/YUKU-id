@@ -84,4 +84,12 @@ jobs:
           VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
         run: npm run build
 
-      # Build validation only. YUKU production hosting is not Cloudflare.
+      - name: Deploy built assets to Cloudflare Production
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 8e92427ca4a3a2eb73bf9a910812659e
+          wranglerVersion: "4.168.0"
+          command: deploy --config wrangler.toml
+

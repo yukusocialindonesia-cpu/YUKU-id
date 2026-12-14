@@ -1,4 +1,5 @@
 import { INDONESIA_REGENCY_CITIES } from './indonesiaRegencies';
+import { INDONESIA_CITIES } from './cities';
 
 // Canonical 514 kabupaten/kota list is grouped by province in indonesiaRegencies.ts.
 // Keep this mapping aligned with the source list; unknown city values fail closed.
@@ -44,34 +45,6 @@ const WITA_CITIES = new Set<string>([
   "Kabupaten Sabu Raijua",
   "Kabupaten Malaka",
   "Kota Kupang",
-  "Kabupaten Sambas",
-  "Kabupaten Mempawah",
-  "Kabupaten Sanggau",
-  "Kabupaten Ketapang",
-  "Kabupaten Sintang",
-  "Kabupaten Kapuas Hulu",
-  "Kabupaten Bengkayang",
-  "Kabupaten Landak",
-  "Kabupaten Sekadau",
-  "Kabupaten Melawi",
-  "Kabupaten Kayong Utara",
-  "Kabupaten Kubu Raya",
-  "Kota Pontianak",
-  "Kota Singkawang",
-  "Kabupaten Kotawaringin Barat",
-  "Kabupaten Kotawaringin Timur",
-  "Kabupaten Kapuas",
-  "Kabupaten Barito Selatan",
-  "Kabupaten Barito Utara",
-  "Kabupaten Katingan",
-  "Kabupaten Seruyan",
-  "Kabupaten Sukamara",
-  "Kabupaten Lamandau",
-  "Kabupaten Gunung Mas",
-  "Kabupaten Pulang Pisau",
-  "Kabupaten Murung Raya",
-  "Kabupaten Barito Timur",
-  "Kota Palangkaraya",
   "Kabupaten Tanah Laut",
   "Kabupaten Kotabaru",
   "Kabupaten Banjar",
@@ -180,7 +153,21 @@ const WITA_CITIES = new Set<string>([
   "Kabupaten Mamasa",
   "Kabupaten Polewali Mandar",
   "Kabupaten Majene",
-  "Kabupaten Mamuju Tengah"
+  "Kabupaten Mamuju Tengah",
+  "Denpasar",
+  "Badung",
+  "Ubud",
+  "Mataram",
+  "Kupang",
+  "Banjarmasin",
+  "Balikpapan",
+  "Samarinda",
+  "Tarakan",
+  "Makassar",
+  "Manado",
+  "Palu",
+  "Kendari",
+  "Gorontalo"
 ]);
 const WIT_CITIES = new Set<string>([
   "Kabupaten Maluku Tengah",
@@ -245,17 +232,23 @@ const WIT_CITIES = new Set<string>([
   "Kabupaten Raja Ampat",
   "Kabupaten Tambrauw",
   "Kabupaten Maybrat",
-  "Kota Sorong"
+  "Kota Sorong",
+  "Ambon",
+  "Ternate",
+  "Sorong",
+  "Jayapura"
 ]);
+const WITA_CITY_ALIASES = new Set<string>(["Denpasar", "Badung", "Ubud", "Mataram", "Kupang", "Banjarmasin", "Balikpapan", "Samarinda", "Tarakan", "Makassar", "Manado", "Palu", "Kendari", "Gorontalo"]);
+const WIT_CITY_ALIASES = new Set<string>(["Ambon", "Ternate", "Sorong", "Jayapura"]);
 
 export type IndonesiaTimezone = 'Asia/Jakarta' | 'Asia/Makassar' | 'Asia/Jayapura';
 export type IndonesiaTimeLabel = 'WIB' | 'WITA' | 'WIT';
 
 export function getIndonesiaTimezone(city?: string | null): IndonesiaTimezone | null {
   const value = city?.trim() ?? '';
-  if (WITA_CITIES.has(value)) return 'Asia/Makassar';
-  if (WIT_CITIES.has(value)) return 'Asia/Jayapura';
-  if (INDONESIA_REGENCY_CITIES.includes(value)) return 'Asia/Jakarta';
+  if (WITA_CITIES.has(value) || WITA_CITY_ALIASES.has(value)) return 'Asia/Makassar';
+  if (WIT_CITIES.has(value) || WIT_CITY_ALIASES.has(value)) return 'Asia/Jayapura';
+  if (INDONESIA_REGENCY_CITIES.includes(value) || INDONESIA_CITIES.includes(value)) return 'Asia/Jakarta';
   return null;
 }
 

@@ -8,9 +8,9 @@ Scope: read-only inspection of public-schema SECURITY DEFINER functions, execute
 
 The inspected public SECURITY DEFINER inventory does not show an unauthenticated route to Admin mutation functions. Admin RPCs checked require the relevant module permission or Super Admin status. All inspected functions have an explicit function-level `search_path`; the few using `search_path=public` are trigger-only functions whose EXECUTE ACL is restricted to the database owner.
 
-The audit did identify one operational audit-trail gap in KTP review and several public helper functions whose exposure is intentional and should remain narrow.
+The original audit identified a KTP review audit-trail gap and an unnecessary `service_role` grant. A Production follow-up on 2026-12-15 confirmed that the audit-trail gap has since been closed: the live `admin_review_ktp` function records actor, target, prior/new status, decision, and normalized rejection reason in `admin_audit_logs`; the live `b_require_ktp_rejection_reason` trigger rejects NULL, empty, and whitespace-only reasons. PR #1255 added regression coverage for the trigger. The remaining service-role grant is addressed by the forward-only migration in this PR.
 
-## Confirmed findings
+## Confirmed findings (original 2026-11-26 snapshot; see follow-up above)
 
 ### P2 — KTP review decisions are not written to admin_audit_logs
 

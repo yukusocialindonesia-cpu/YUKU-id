@@ -37,6 +37,13 @@ jobs:
       - name: Replay the complete migration history
         run: supabase db reset --local
 
+      - name: Run Talent local timezone availability contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/talent_local_timezone_contract.sql
+
       - name: Run Super Admin single-account cleanup contract
         shell: bash
         run: |

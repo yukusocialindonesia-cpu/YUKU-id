@@ -34,6 +34,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }, [isMobileMenuOpen]);
 
 
+  // Tutup semua menu ketika sesi sedang dipulihkan atau identitas akun berubah.
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setIsAccountMenuOpen(false);
+  }, [currentUser?.id, isAuthLoading]);
+
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

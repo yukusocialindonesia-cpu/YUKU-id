@@ -1,5 +1,7 @@
 -- KTP review is an authenticated, permission-scoped Admin action.
--- A service-role caller has no Admin session identity and has no documented
--- backend use case for this RPC, so remove the unnecessary direct grant.
-REVOKE EXECUTE ON FUNCTION public.admin_review_ktp(uuid, public.ktp_status_type, text)
-  FROM service_role;
+-- PostgreSQL grants EXECUTE to PUBLIC by default for newly created functions;
+-- revoke inherited/public access explicitly, then grant only authenticated.
+REVOKE ALL ON FUNCTION public.admin_review_ktp(uuid, public.ktp_status_type, text)
+  FROM PUBLIC, anon, service_role;
+GRANT EXECUTE ON FUNCTION public.admin_review_ktp(uuid, public.ktp_status_type, text)
+  TO authenticated;

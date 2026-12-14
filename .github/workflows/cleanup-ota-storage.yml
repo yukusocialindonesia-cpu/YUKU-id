@@ -1,0 +1,58 @@
+name: YUKU OTA Storage Retention Cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Start with dry-run. Choose delete only after reviewing the dry-run artifact."
+        required: true
+        type: choice
+        options:
+          - dry-run
+          - delete
+        default: dry-run
+      confirmation:
+        description: "Required only for delete: DELETE_OLD_OTA_OBJECTS"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yuku-ota-storage-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Inspect and clean old OTA objects
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      YUKU_OTA_DRY_RUN: ${{ inputs.mode != 'delete' }}
+      YUKU_OTA_CONFIRM: ${{ inputs.confirmation }}
+      YUKU_OTA_KEEP_INACTIVE: "5"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate cleanup script
+        run: node --check scripts/cleanup-ota-storage.mjs
+      - name: Inspect and optionally delete old OTA objects
+        run: node scripts/cleanup-ota-storage.mjs
+      - name: Upload cleanup plan
+        if: always() && hashFiles('ota-cleanup-plan.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: yuku-ota-storage-cleanup-plan
+          path: ota-cleanup-plan.json
+          if-no-files-found: error
+          retention-days: 14

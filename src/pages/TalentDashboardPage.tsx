@@ -284,18 +284,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   });
   const [availabilityPickerOpen, setAvailabilityPickerOpen] = useState<'day' | 'status' | null>(null);
 
-  const talentTimezone = getIndonesiaTimezone(profile?.city) ?? 'Asia/Jakarta';
+  const talentTimezone = getIndonesiaTimezone(profile?.city);
   const talentTimeLabel = getIndonesiaTimeLabel(profile?.city) ?? 'Zona waktu belum terverifikasi';
-  const minimumAvailabilityDate = getZonedDateString(new Date(), talentTimezone);
+  const minimumAvailabilityDate = talentTimezone ? getZonedDateString(new Date(), talentTimezone) : '';
 
   useEffect(() => {
-    if (profile?.city) {
+    if (talentTimezone) {
       setAvailabilityForm((current) => ({
         ...current,
         specificDate: getZonedDateString(new Date(), talentTimezone),
       }));
     }
-  }, [profile?.city]);
+  }, [talentTimezone]);
 
   // Modals
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
@@ -2674,6 +2674,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       type="time"
                       step={900}
                       required
+                      style={{ colorScheme: 'light' }}
                       value={availabilityForm.endTime}
                       onChange={(e) =>
                         setAvailabilityForm({ ...availabilityForm, endTime: e.target.value })

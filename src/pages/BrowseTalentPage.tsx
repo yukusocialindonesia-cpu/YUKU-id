@@ -65,7 +65,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   isActive = true,
   onNavigate,
 }) => {
-  const { user } = useAuth();
+  const { user, accessSnapshot } = useAuth();
   // Keep Android Jelajah category artwork identical to the Android Beranda pictograms.
   const isAndroidNative = Capacitor.getPlatform() === 'android' || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
   const { iconUrl } = useBranding();
@@ -116,7 +116,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   const handleUseMyLocation = () => {
     // GPS discovery is a Customer feature; public keyword/city discovery remains available to guests.
-    if (user?.role !== 'customer') {
+    if (!user || accessSnapshot?.capabilities.customer.available !== true || accessSnapshot.accountStatus !== 'active') {
       setGpsMessage('Masuk sebagai Customer untuk menggunakan pencarian berdasarkan GPS. Pencarian kota dan aktivitas tetap tersedia tanpa login.');
       return;
     }

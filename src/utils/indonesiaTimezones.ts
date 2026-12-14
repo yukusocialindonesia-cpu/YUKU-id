@@ -1,7 +1,7 @@
 import { INDONESIA_REGENCY_CITIES } from './indonesiaRegencies';
 
 // Canonical 514 kabupaten/kota list is grouped by province in indonesiaRegencies.ts.
-// Keep this mapping aligned with the source list; unknown legacy values default to WIB.
+// Keep this mapping aligned with the source list; unknown city values fail closed.
 const WITA_CITIES = new Set<string>([
   "Kabupaten Jembrana",
   "Kabupaten Tabanan",

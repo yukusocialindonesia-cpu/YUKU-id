@@ -79,10 +79,18 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted ON public.qris_payment_submissions;
-CREATE TRIGGER trg_notify_admin_qris_submitted
-AFTER INSERT ON public.qris_payment_submissions
-FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();
+-- QRIS is introduced by a later timestamped replay foundation on a clean
+-- database. Existing installations may already have the legacy table.
+DO $
+BEGIN
+  IF to_regclass('public.qris_payment_submissions') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted
+      ON public.qris_payment_submissions;
+    CREATE TRIGGER trg_notify_admin_qris_submitted
+      AFTER INSERT ON public.qris_payment_submissions
+      FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();
+  END IF;
+END $;
 
 -- 4. ADMIN: pembayaran Xendit (otomatis) berhasil masuk ---------------------------
 CREATE OR REPLACE FUNCTION public.notify_admin_xendit_payment_settled()

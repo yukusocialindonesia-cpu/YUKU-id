@@ -291,3 +291,11 @@ CREATE POLICY admin_read_cancellation_case_decisions
   ON public.customer_cancellation_case_decisions FOR SELECT TO authenticated
   USING (public.is_admin());
 GRANT SELECT ON public.customer_cancellation_case_decisions TO authenticated;
+
+-- Migration 42 defines this notification function before the QRIS table exists
+-- in a timestamp-only clean replay. Attach the trigger after table creation.
+DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted
+  ON public.qris_payment_submissions;
+CREATE TRIGGER trg_notify_admin_qris_submitted
+  AFTER INSERT ON public.qris_payment_submissions
+  FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();

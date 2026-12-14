@@ -995,7 +995,7 @@
      trigger, contents, unread state, or notification actions. */
   html:not(.native-app) .yuku-notification-dropdown {
     z-index: 90 !important;
-    max-height: min(78dvh, 38rem) !important;
+    max-height: min(60dvh, 30rem) !important;
     border-color: #E7E7EB !important;
     background: #FFFFFF !important;
     -webkit-backdrop-filter: none !important;

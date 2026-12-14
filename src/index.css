@@ -244,107 +244,35 @@
 /* Production release marker: keep the committed web bundle deployable from main. */
 
 
-/* Talent dashboard Android: clear hierarchy and thumb-friendly priority cards. */
+/* Talent dashboard Android: compact, balanced layout without duplicate summary cards. */
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard {
-    background: #FFFFFF !important;
-    color: #292333;
-    padding-top: .5rem;
+    padding-bottom: max(6.5rem, calc(1rem + env(safe-area-inset-bottom, 0px))) !important;
   }
-  .native-app .yuku-talent-dashboard .yuku-talent-mobile-priority {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: .65rem;
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > :nth-child(4) {
+    grid-column: 1 / -1;
   }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-card,
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking {
-    min-width: 0;
-    padding: .9rem;
-    border: 1px solid #E9E0F3;
-    border-radius: 1rem;
-    background: #FFFFFF;
-    box-shadow: 0 3px 14px rgba(41, 35, 51, .045);
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-card {
-    border-color: #E3D4F2;
-    background: #FBF8FF;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-heading,
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-title {
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: .65rem;
-    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: .15rem .05rem .45rem;
+    margin-inline: -.1rem;
   }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-icon {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters::-webkit-scrollbar { display: none; }
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters > button {
     flex: 0 0 auto;
-    place-items: center;
-    border-radius: .75rem;
-    background: #7024C9;
-    color: #FFFFFF;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-heading h2,
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-title h2 {
-    color: #292333;
-    font-size: .88rem;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-heading p,
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-meta,
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-empty {
-    margin-top: .2rem;
-    color: #6B6474;
-    font-size: .72rem;
-    line-height: 1.45;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-count {
-    margin-left: auto;
-    color: #7024C9;
-    font-size: 1.35rem;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-action {
-    display: flex;
-    width: 100%;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    gap: .35rem;
-    margin-top: .75rem;
-    border-radius: .75rem;
-    background: #7024C9;
-    color: #FFFFFF;
-    font-size: .78rem;
-    font-weight: 800;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-title {
-    color: #7024C9;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-next-booking-name {
-    margin-top: .65rem;
-    color: #292333;
-    font-size: .84rem;
-    font-weight: 800;
-    line-height: 1.35;
-  }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-link {
-    display: inline-flex;
     min-height: 2.5rem;
-    align-items: center;
-    gap: .25rem;
-    margin-top: .45rem;
-    color: #7024C9;
-    font-size: .74rem;
-    font-weight: 800;
+    white-space: nowrap;
+    padding-inline: .8rem;
   }
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-action:focus-visible,
-  .native-app .yuku-talent-dashboard .yuku-talent-priority-link:focus-visible {
-    outline: 3px solid rgba(112, 36, 201, .3);
-    outline-offset: 2px;
+  .native-app .yuku-talent-dashboard .yuku-talent-empty-state {
+    padding: 1.5rem 1rem !important;
+    gap: .55rem;
   }
+  .native-app .yuku-talent-dashboard .yuku-talent-empty-state svg { width: 2rem; height: 2rem; }
 }

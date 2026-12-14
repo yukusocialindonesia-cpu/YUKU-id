@@ -1,6 +1,6 @@
 -- Talent availability wall-clock time is defined by the Talent service city.
--- City mapping is synchronized with src/utils/indonesiaRegencies.ts and
--- src/utils/indonesiaTimezones.ts (514 supported kabupaten/kota).
+-- Includes the 514 official regency/city options plus the legacy short city aliases
+-- from src/utils/cities.ts. Keep both frontend and SQL maps synchronized.
 CREATE OR REPLACE FUNCTION public.indonesia_timezone_for_city(p_city text)
 RETURNS text
 LANGUAGE sql
@@ -51,34 +51,6 @@ AS $function$
     'Kabupaten Sabu Raijua',
     'Kabupaten Malaka',
     'Kota Kupang',
-    'Kabupaten Sambas',
-    'Kabupaten Mempawah',
-    'Kabupaten Sanggau',
-    'Kabupaten Ketapang',
-    'Kabupaten Sintang',
-    'Kabupaten Kapuas Hulu',
-    'Kabupaten Bengkayang',
-    'Kabupaten Landak',
-    'Kabupaten Sekadau',
-    'Kabupaten Melawi',
-    'Kabupaten Kayong Utara',
-    'Kabupaten Kubu Raya',
-    'Kota Pontianak',
-    'Kota Singkawang',
-    'Kabupaten Kotawaringin Barat',
-    'Kabupaten Kotawaringin Timur',
-    'Kabupaten Kapuas',
-    'Kabupaten Barito Selatan',
-    'Kabupaten Barito Utara',
-    'Kabupaten Katingan',
-    'Kabupaten Seruyan',
-    'Kabupaten Sukamara',
-    'Kabupaten Lamandau',
-    'Kabupaten Gunung Mas',
-    'Kabupaten Pulang Pisau',
-    'Kabupaten Murung Raya',
-    'Kabupaten Barito Timur',
-    'Kota Palangkaraya',
     'Kabupaten Tanah Laut',
     'Kabupaten Kotabaru',
     'Kabupaten Banjar',
@@ -187,7 +159,21 @@ AS $function$
     'Kabupaten Mamasa',
     'Kabupaten Polewali Mandar',
     'Kabupaten Majene',
-    'Kabupaten Mamuju Tengah'
+    'Kabupaten Mamuju Tengah',
+    'Denpasar',
+    'Badung',
+    'Ubud',
+    'Mataram',
+    'Kupang',
+    'Banjarmasin',
+    'Balikpapan',
+    'Samarinda',
+    'Tarakan',
+    'Makassar',
+    'Manado',
+    'Palu',
+    'Kendari',
+    'Gorontalo'
     ]::text[]) THEN 'Asia/Makassar'
     WHEN p_city = ANY (ARRAY[
     'Kabupaten Maluku Tengah',
@@ -252,7 +238,11 @@ AS $function$
     'Kabupaten Raja Ampat',
     'Kabupaten Tambrauw',
     'Kabupaten Maybrat',
-    'Kota Sorong'
+    'Kota Sorong',
+    'Ambon',
+    'Ternate',
+    'Sorong',
+    'Jayapura'
     ]::text[]) THEN 'Asia/Jayapura'
     WHEN p_city = ANY (ARRAY[
     'Kabupaten Aceh Selatan',
@@ -527,7 +517,198 @@ AS $function$
     'Kota Tangerang',
     'Kota Cilegon',
     'Kota Serang',
-    'Kota Tangerang Selatan'
+    'Kota Tangerang Selatan',
+    'Kabupaten Sambas',
+    'Kabupaten Mempawah',
+    'Kabupaten Sanggau',
+    'Kabupaten Ketapang',
+    'Kabupaten Sintang',
+    'Kabupaten Kapuas Hulu',
+    'Kabupaten Bengkayang',
+    'Kabupaten Landak',
+    'Kabupaten Sekadau',
+    'Kabupaten Melawi',
+    'Kabupaten Kayong Utara',
+    'Kabupaten Kubu Raya',
+    'Kota Pontianak',
+    'Kota Singkawang',
+    'Kabupaten Kotawaringin Barat',
+    'Kabupaten Kotawaringin Timur',
+    'Kabupaten Kapuas',
+    'Kabupaten Barito Selatan',
+    'Kabupaten Barito Utara',
+    'Kabupaten Katingan',
+    'Kabupaten Seruyan',
+    'Kabupaten Sukamara',
+    'Kabupaten Lamandau',
+    'Kabupaten Gunung Mas',
+    'Kabupaten Pulang Pisau',
+    'Kabupaten Murung Raya',
+    'Kabupaten Barito Timur',
+    'Kota Palangkaraya',
+    'Jabodetabek',
+    'Jakarta',
+    'Jakarta Pusat',
+    'Jakarta Selatan',
+    'Jakarta Barat',
+    'Jakarta Timur',
+    'Jakarta Utara',
+    'Bogor',
+    'Depok',
+    'Tangerang',
+    'Tangerang Selatan',
+    'Bekasi',
+    'Jawa Barat & Banten',
+    'Bandung',
+    'Cimahi',
+    'Cirebon',
+    'Tasikmalaya',
+    'Sukabumi',
+    'Karawang',
+    'Serang',
+    'Cilegon',
+    'Jawa Tengah & DIY',
+    'Yogyakarta',
+    'Sleman',
+    'Semarang',
+    'Solo',
+    'Surakarta',
+    'Magelang',
+    'Purwokerto',
+    'Tegal',
+    'Pekalongan',
+    'Jawa Timur',
+    'Surabaya',
+    'Sidoarjo',
+    'Gresik',
+    'Malang',
+    'Batu',
+    'Kediri',
+    'Madiun',
+    'Jember',
+    'Banyuwangi',
+    'Bali & Nusa Tenggara',
+    'Sumatra',
+    'Medan',
+    'Binjai',
+    'Banda Aceh',
+    'Padang',
+    'Pekanbaru',
+    'Batam',
+    'Jambi',
+    'Palembang',
+    'Pangkalpinang',
+    'Bengkulu',
+    'Bandar Lampung',
+    'Kalimantan',
+    'Pontianak',
+    'Palangkaraya',
+    'Sulawesi',
+    'Maluku & Papua',
+    'id',
+    'surakarta',
+    'solo',
+    'bali',
+    'kuta',
+    'seminyak',
+    'canggu',
+    'jogja',
+    'jogjakarta',
+    'diy',
+    'jakarta selatan',
+    'jaksel',
+    'jakarta pusat',
+    'jakpus',
+    'jakarta barat',
+    'jakbar',
+    'jakarta timur',
+    'jaktim',
+    'jakarta utara',
+    'jakut',
+    'tangerang selatan',
+    'tangsel',
+    'bsd',
+    'bintaro',
+    'semua kota',
+    'Semua Kota',
+    ').trim().toLowerCase();
+  if (!talentCity) return false;
+
+  const filterCity = selectedCity.trim().toLowerCase();
+  if (talentCity === filterCity || talentCity.includes(filterCity)) {
+    return true;
+  }
+
+  const aliases = CITY_SEARCH_ALIASES[filterCity] || [];
+  return aliases.some((alias) => talentCity.includes(alias));
+}
+
+export function doesCityOptionMatchQuery(cityName: string, regionName: string, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  if (cityName.toLowerCase().includes(q) || regionName.toLowerCase().includes(q)) {
+    return true;
+  }
+  const aliases = CITY_SEARCH_ALIASES[cityName.toLowerCase()] || [];
+  return aliases.some((alias) => alias.includes(q));
+}
+
+export function buildGroupedCityOptions(
+  talentCities: Array<string | undefined | null>
+): DynamicCityGroup[] {
+  const countsMap = new Map<string, number>();
+  const customCities = new Map<string, string>();
+
+  const knownLowerSet = new Set(INDONESIA_CITIES.map((c) => c.toLowerCase()));
+
+  talentCities.forEach((raw) => {
+    const cleaned = (raw || ',
+    ').trim();
+    if (!cleaned) return;
+    const key = cleaned.toLowerCase();
+    countsMap.set(key, (countsMap.get(key) || 0) + 1);
+    if (!knownLowerSet.has(key) && !customCities.has(key)) {
+      customCities.set(key, cleaned);
+    }
+  });
+
+  const groups: DynamicCityGroup[] = INDONESIA_CITY_REGIONS.map((group) => ({
+    region: group.region,
+    items: group.cities.map((city) => ({
+      name: city,
+      region: group.region,
+      talentCount: countsMap.get(city.toLowerCase()) || 0,
+    })),
+  }));
+
+  if (customCities.size > 0) {
+    groups.push({
+      region: ',
+    ',
+      items: Array.from(customCities.values())
+        .sort((a, b) => a.localeCompare(b, ',
+    '))
+        .map((city) => ({
+          name: city,
+          region: ',
+    ',
+          talentCount: countsMap.get(city.toLowerCase()) || 0,
+        })),
+    });
+  }
+
+  return groups;
+}
+
+export function buildCityFilterOptions(talentCities: Array<string | undefined | null>): string[] {
+  const citySet = new Set<string>(INDONESIA_CITIES);
+  talentCities.forEach((city) => {
+    if (city && city.trim()) {
+      citySet.add(city.trim());
+    }
+  });
+  return [',
+    ', ...Array.from(citySet).sort((a, b) => a.localeCompare(b, '
     ]::text[]) THEN 'Asia/Jakarta'
     ELSE NULL
   END;

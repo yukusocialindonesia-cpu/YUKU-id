@@ -125,7 +125,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const detailRequestRef = useRef(0);
 
   // Auth state for booking
-  const { user: currentUser, role, accountStatus, accessSnapshot } = useAuth();
+  const { user: currentUser, role, accountStatus, accessSnapshot, isAuthLoading } = useAuth();
   const canBookAsCustomer = accessSnapshot
     ? accessSnapshot.capabilities.customer.available && accessSnapshot.accountStatus === 'active'
     : role === 'customer' && accountStatus === 'active';
@@ -448,6 +448,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     if (!talent) return;
 
     // 1. Auth Guard
+    if (isAuthLoading) return;
     if (!talentTimezone) {
       setBookingError('Lokasi layanan Talent belum valid. Booking belum dapat diproses.');
       return;
@@ -1512,7 +1513,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       >
         {!createdBooking ? (
           <div>
-            {!currentUser ? (
+            {isAuthLoading ? (
+              <div className="py-8 text-center space-y-3 text-xs" role="status" aria-live="polite">
+                <Loader2 className="mx-auto h-7 w-7 animate-spin text-[#6819C8]" />
+                <p className="font-semibold text-slate-700">Memeriksa sesi akun...</p>
+                <p className="text-slate-500">Mohon tunggu sebelum melanjutkan reservasi.</p>
+              </div>
+            ) : !currentUser ? (
               <div className="py-6 text-center space-y-4 text-xs">
                 <div className="w-12 h-12 bg-[#F4F4F6] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
                   <Lock className="w-6 h-6" />

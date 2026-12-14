@@ -1097,8 +1097,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser || !profileAvatarFile) return;
 
     if (profileAvatarFile.size > 10 * 1024 * 1024) {
-      setErrorMessage('Ukuran foto profil maksimal 10 MB.');
-      return;    }
+      setErrorMessage('Ukuran foto profil maksimal 10 MB.');      return;
+    }
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(profileAvatarFile.type)) {
       setErrorMessage('Format foto profil harus JPG, PNG, atau WebP.');
       return;
@@ -2197,8 +2197,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     {serviceLocation.updated_at && <span className="block mt-1">Diperbarui: {new Date(serviceLocation.updated_at).toLocaleString('id-ID')}</span>}
                     {isStale && <span className="mt-2 block font-semibold text-amber-700">Lokasi lebih dari 90 hari tidak ditampilkan dalam pencarian GPS. Simpan ulang dari titik publik untuk mengaktifkannya kembali.</span>}
                   </>;
-                })()}              </> : 'Belum ada titik layanan yang disimpan.'}
-            </div>
+                })()}
+              </> : 'Belum ada titik layanan yang disimpan.'}            </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <button type="button" onClick={handleSaveServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{isSavingLocation ? 'Memproses...' : 'Gunakan Lokasi Saya & Aktifkan'}</button>
               {serviceLocation && <button type="button" onClick={handleToggleServiceLocation} disabled={isSavingLocation} className="min-h-11 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-50">{serviceLocation.is_active ? 'Nonaktifkan GPS' : 'Aktifkan GPS'}</button>}
@@ -3297,8 +3297,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               >
                                 Hapus
                               </button>
-                              <button
-                                type="button"
+                              <button                                type="button"
                                 onClick={() => setConfirmDeleteMediaId(null)}
                                 className="px-1.5 py-0.5 bg-slate-200 text-slate-700 text-[10px] font-semibold rounded cursor-pointer"
                               >
@@ -3355,7 +3354,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           {confirmDeleteMediaId === vid.id ? (
                             <div className="flex items-center gap-1 shrink-0">
                               <button
-                                type="button"                                onClick={() => handleDeleteMedia(vid)}
+                                type="button"
+                                onClick={() => handleDeleteMedia(vid)}
                                 disabled={deletingMediaId === vid.id}
                                 className="px-2.5 py-1 bg-rose-600 text-white text-[11px] font-bold rounded-lg cursor-pointer"
                               >

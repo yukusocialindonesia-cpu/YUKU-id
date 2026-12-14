@@ -20,7 +20,7 @@ The current `public.create_booking` RPC:
 - Derives online/offline mode from the legacy category and Talent profile.
 - Uses hourly pricing, calculates a 20% YUKU fee / 80% Talent share, and accepts a maximum duration of five hours.
 - Requires a start time at least two hours in the future.
-- Uses Asia/Jakarta daily availability slots; configured schedules cannot cross midnight.
+- Interprets daily availability slots in the Talent service city's IANA timezone (WIB/WITA/WIT); configured schedules cannot cross local midnight. The same timezone is enforced by both `create_booking()` and the booking availability trigger.
 - Rejects creation if the customer already has any unexpired pending-payment booking.
 
 These rules cannot represent professional service units such as per-session, per-day, or per-project without changing the booking contract.

@@ -4,6 +4,7 @@ import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { BookingMessageRow } from '../../types/database';
 import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
+import { getIndonesiaTimezone, getIndonesiaTimeLabel, formatZonedDateTime } from '../../utils/indonesiaTimezones';
 
 export interface ChatBookingSummary {
   id: string;
@@ -13,6 +14,7 @@ export interface ChatBookingSummary {
   duration_hours: number;
   meeting_location_name: string;
   activity_title?: string;
+  talent_city?: string;
 }
 
 interface BookingChatModalProps {
@@ -368,13 +370,10 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   if (!isOpen || !booking || !CHAT_VISIBLE_STATUSES.includes(booking.status as (typeof CHAT_VISIBLE_STATUSES)[number])) return null;
   const isReadOnlyChat = ['completed', 'disputed_hold'].includes(booking.status);
 
-  const scheduleText = new Date(booking.start_time).toLocaleString('id-ID', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  const scheduleTimezone = getIndonesiaTimezone(booking.talent_city);
+  const scheduleText = scheduleTimezone
+    ? `${formatZonedDateTime(booking.start_time, scheduleTimezone)} ${getIndonesiaTimeLabel(booking.talent_city)}`
+    : `${new Date(booking.start_time).toLocaleString('id-ID')} (zona waktu layanan belum terverifikasi)`;
 
   return (
     <div

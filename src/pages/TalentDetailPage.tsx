@@ -38,6 +38,7 @@ import { PhotoLightbox } from '../components/common/PhotoLightbox';
 import { VerifiedBadge } from '../components/talent/VerifiedBadge';
 import { fetchTalentByIdFromSupabase, fetchCategoriesFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
+import { getIndonesiaTimezone, getIndonesiaTimeLabel, getZonedDateString, zonedDateTimeToIso } from '../utils/indonesiaTimezones';
 import { useAuth } from '../contexts/AuthContext';
 import { TalentAvailabilityRow, TalentMediaRow } from '../types/database';
 import {
@@ -82,13 +83,6 @@ function avatarGradient(seed: string): string {
 }
 function isValidUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
-}
-
-function toLocalDateString(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
 }
 
 function avatarInitials(name: string): string {
@@ -157,9 +151,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       : 'offline';
 
   // Tomorrow date string as minimum booking date
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowStr = toLocalDateString(tomorrow);
+  const talentTimezone = getIndonesiaTimezone(talent?.city);
+  const talentTimeLabel = getIndonesiaTimeLabel(talent?.city) ?? 'Zona waktu belum terverifikasi';
+  const tomorrowStr = talentTimezone
+    ? getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone)
+    : '';
 
   const [bookingDate, setBookingDate] = useState(tomorrowStr);
   const [bookingTime, setBookingTime] = useState('14:00');
@@ -171,10 +167,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         const minutes = index * 15;
         return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
       }).filter((time) =>
-        checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours).isAvailable
+        checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours, talent?.city).isAvailable
       ),
-    [availabilitySlots, bookingDate, durationHours]
+    [availabilitySlots, bookingDate, durationHours, talent?.city]
   );
+
+  useEffect(() => {
+    if (talentTimezone) {
+      setBookingDate(getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone));
+    }
+  }, [talentTimezone]);
 
   useEffect(() => {
     if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
@@ -446,6 +448,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     if (!talent) return;
 
     // 1. Auth Guard
+    if (!talentTimezone) {
+      setBookingError('Lokasi layanan Talent belum valid. Booking belum dapat diproses.');
+      return;
+    }
+
     if (!currentUser) {
       setBookingError('Anda harus masuk (login) terlebih dahulu untuk mengajukan reservasi.');
       return;
@@ -492,7 +499,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     }
 
     // 5. Date & Time Validation
-    const startDateTime = new Date(`${bookingDate}T${bookingTime}:00`);
+    const startDateTime = new Date(zonedDateTimeToIso(bookingDate, bookingTime, talentTimezone));
     if (isNaN(startDateTime.getTime())) {
       setBookingError('Tanggal atau jam pertemuan tidak valid.');
       return;
@@ -515,7 +522,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       availabilitySlots,
       bookingDate,
       bookingTime,
-      durationHours
+      durationHours,
+      talent?.city
     );
     if (!availCheck.isAvailable) {
       setBookingError(
@@ -1246,7 +1254,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     const weeklyActive = availabilitySlots.filter(
                       (s) => s.day_of_week !== null && s.specific_date === null && s.is_available
                     );
-                    const todayIso = toLocalDateString(new Date());
+                    const todayIso = talentTimezone ? getZonedDateString(new Date(), talentTimezone) : '9999-12-31';
                     const specificUpcoming = availabilitySlots.filter(
                       (s) => s.specific_date && s.specific_date >= todayIso
                     );
@@ -1268,7 +1276,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                                     {daySlots
                                       .map((s) => `${formatTimeShort(s.start_time)}–${formatTimeShort(s.end_time)}`)
                                       .join(', ')}{' '}
-                                    WIB
+                                    {talentTimeLabel}
                                   </span>
                                 </div>
                               );
@@ -1296,7 +1304,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                                     month: 'short',
                                     year: 'numeric',
                                   })}{' '}
-                                  • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} WIB{' '}
+                                  • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} {talentTimeLabel}{' '}
                                   {s.is_available ? '(Available)' : '(Unavailable)'}
                                 </span>
                               ))}
@@ -1654,7 +1662,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       min={tomorrowStr}
                       value={bookingDate}
                       onChange={(e) => setBookingDate(e.target.value)}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      style={{ colorScheme: 'light' }}
+                      className="w-full min-h-12 p-3 bg-white text-slate-900 border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     />
                   </div>
 
@@ -1671,7 +1680,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       {availableBookingTimes.length === 0 ? (
                         <option value="">Tidak ada jam tersedia</option>
                       ) : (
-                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} WIB</option>)
+                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} {talentTimeLabel}</option>)
                       )}
                     </select>
                   </div>
@@ -1682,7 +1691,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     availabilitySlots,
                     bookingDate,
                     bookingTime,
-                    durationHours
+                    durationHours,
+                    talent?.city
                   );
                   return (
                     <div

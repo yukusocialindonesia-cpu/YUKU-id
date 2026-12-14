@@ -308,3 +308,14 @@ export function zonedDateTimeToIso(dateString: string, timeString: string, timez
   if (Number.isNaN(result.getTime())) throw new Error('Tanggal atau jam tidak valid.');
   return result.toISOString();
 }
+
+
+/** Format an absolute booking instant in the Talent service location timezone. */
+export function formatZonedDateTime(value: string | Date, timezone: string): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return typeof value === 'string' ? value : '';
+  return new Intl.DateTimeFormat('id-ID', {
+    timeZone: timezone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(date);
+}

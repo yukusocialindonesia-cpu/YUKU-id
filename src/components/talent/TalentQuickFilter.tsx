@@ -19,6 +19,7 @@ function toMinutes(timeStr: string): number {
  */
 export function isAvailableToday(slots: TalentAvailabilityRow[], now: Date = new Date(), city?: string | null): boolean {
   const timezone = getIndonesiaTimezone(city);
+  if (!timezone) return false;
   const today = getZonedDateString(now, timezone);
   const nowMin = getZonedMinutes(now, timezone);
   const stillOpen = (s: TalentAvailabilityRow) => s.is_available && toMinutes(s.end_time) > nowMin;
@@ -35,7 +36,7 @@ export function isAvailableToday(slots: TalentAvailabilityRow[], now: Date = new
 export function useAvailableTodayIds(talents: TalentProfile[]) {
   const [availableTodayIds, setAvailableTodayIds] = useState<Set<string>>(new Set());
   const [todayReady, setTodayReady] = useState(false);
-  const idsKey = talents.map((t) => t.id).join(',');
+  const idsKey = talents.map((t) => `${t.id}:${t.city ?? ''}`).join(',');
 
   useEffect(() => {
     let alive = true;

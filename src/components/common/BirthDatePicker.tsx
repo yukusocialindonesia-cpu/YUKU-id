@@ -34,6 +34,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
   const max = parseLocalDate(maxDate) ?? new Date();
   const selected = parseLocalDate(value);
   const [open, setOpen] = useState(false);
+  const [showYearPicker, setShowYearPicker] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [popupPosition, setPopupPosition] = useState<{ top: number; left: number; width: number } | null>(null);
 
@@ -89,6 +90,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
     const chosen = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), day);
     if (chosen > max) return;
     onChange(toDateValue(chosen));
+    setShowYearPicker(false);
     setOpen(false);
   };
 
@@ -103,6 +105,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
           if (!open) {
             const initial = selected ?? max;
             setVisibleMonth(new Date(initial.getFullYear(), initial.getMonth(), 1));
+            setShowYearPicker(false);
           }
           setOpen((current) => !current);
         }}
@@ -133,24 +136,18 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
               <ChevronLeft className="h-4 w-4" />
             </button>
             <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-              <select
-                aria-label="Bulan"
-                value={visibleMonth.getMonth()}
-                onChange={(event) => setVisibleMonth(new Date(visibleMonth.getFullYear(), Number(event.target.value), 1))}
-                className="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-800"
+              <span className="rounded-lg bg-violet-50 px-2.5 py-2 text-xs font-bold text-slate-800">
+                {MONTHS[visibleMonth.getMonth()]}
+              </span>
+              <button
+                type="button"
+                aria-label="Pilih tahun"
+                aria-expanded={showYearPicker}
+                onClick={() => setShowYearPicker((current) => !current)}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800"
               >
-                {MONTHS.map((month, index) => (
-                  <option key={month} value={index}>{month}</option>
-                ))}
-              </select>
-              <select
-                aria-label="Tahun"
-                value={visibleMonth.getFullYear()}
-                onChange={(event) => setVisibleMonth(new Date(Number(event.target.value), visibleMonth.getMonth(), 1))}
-                className="w-[88px] rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-800"
-              >
-                {yearOptions.map((year) => <option key={year} value={year}>{year}</option>)}
-              </select>
+                {visibleMonth.getFullYear()}
+              </button>
             </div>
             <button
               type="button"
@@ -162,6 +159,26 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
+
+          {showYearPicker && (
+            <div className="mb-3 max-h-40 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2" aria-label="Daftar tahun">
+              <div className="grid grid-cols-4 gap-1">
+                {yearOptions.map((year) => (
+                  <button
+                    key={year}
+                    type="button"
+                    onClick={() => {
+                      setVisibleMonth(new Date(year, visibleMonth.getMonth(), 1));
+                      setShowYearPicker(false);
+                    }}
+                    className={`rounded-lg px-2 py-2 text-xs font-semibold ${visibleMonth.getFullYear() === year ? 'bg-[#7024C9] text-white' : 'text-slate-700 hover:bg-violet-50'}`}
+                  >
+                    {year}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mb-1 grid grid-cols-7 gap-1">
             {WEEKDAYS.map((day) => (

@@ -361,6 +361,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
     setIsSubmitting(true);
 
+    // Keep cleanup tracking outside try so the catch handler can access it.
+    const uploadedEvidencePaths: string[] = [];
+
     try {
       let activeUserId = currentSessionUser?.id;
 
@@ -584,10 +587,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         ['pending_review', 'verified'].includes(existingIdentity.ktp_verification_status)
       );
 
-      // Track only newly uploaded private evidence until its database paths are saved.
-      // If a later upload or identity write fails, remove these unreferenced objects.
-      const uploadedEvidencePaths: string[] = [];
-
+      // Newly uploaded evidence is retained only after its database paths are saved.
       if (!identityAlreadySubmitted) {
         // Upload KTP and selfie only while identity evidence is still editable.
         let uploadedKtpPath: string | null = null;

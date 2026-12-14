@@ -49,6 +49,13 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
   const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+
+  // Keep each Android registration stage aligned to the top of the screen.
+  useEffect(() => {
+    if (isAndroidApp) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [talentStep, isAndroidApp]);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
     talentId: string;
@@ -1231,7 +1238,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </div>
                   </>}
 
-                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 2)) && <div className="space-y-2 pt-2 border-t border-slate-100">
+                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 3)) && <div className="space-y-2 pt-2 border-t border-slate-100">
                     <label className="flex items-start gap-2 text-slate-700 cursor-pointer">
                       <input
                         type="checkbox"
@@ -1346,12 +1353,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
                     >
                       Lihat Katalog Talent
-                    </button>
-                    <button
-                      onClick={() => setSuccessInfo(null)}
-                      className="px-4 py-2.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-200 cursor-pointer"
-                    >
-                      Daftar Akun Lain
                     </button>
                   </div>
                 </div>

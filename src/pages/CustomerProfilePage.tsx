@@ -37,8 +37,6 @@ interface CustomerProfile {
 const GENDER_OPTIONS: GenderType[] = [
   'Pria',
   'Wanita',
-  'Lainnya',
-  'Pilih tidak menyebutkan',
 ];
 
 export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavigate }) => {

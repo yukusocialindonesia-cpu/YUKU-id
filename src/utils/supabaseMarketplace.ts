@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { TalentProfile, ActivityCategory, ActivityCategoryId } from '../types/talent';
+import { TalentProfile, ActivityCategory, ActivityCategoryId, TalentGenderType } from '../types/talent';
 import { PromotionRow, HeroSlideRow } from '../types/database';
 import { getTalentCityFilterPatterns } from './cities';
 
@@ -17,7 +17,7 @@ export function mapSupabaseTalent(row: any, servicesCategoryIds: string[] = [], 
     name: row.display_name ?? '',
     createdAt: row.created_at ?? undefined,
     city: row.city ?? '',
-    gender: row.gender === 'Pria' ? 'Pria' : row.gender === 'Wanita' ? 'Wanita' : undefined,
+    gender: ['Pria', 'Wanita'].includes(row.gender) ? row.gender as TalentGenderType : undefined,
     headline: row.headline ?? '',
     bio: row.bio ?? '',
     rating: row.rating_average == null ? undefined : Number(row.rating_average),
@@ -252,7 +252,7 @@ export async function fetchAllPublicTalentCities(): Promise<string[]> {
 export interface MarketplaceTalentFilters {
   activity?: string;
   city?: string;
-  gender?: 'Semua' | 'Pria' | 'Wanita';
+  gender?: 'Semua' | TalentGenderType;
   mode?: 'all' | 'online' | 'offline';
   sortBy?: 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc';
   minPrice?: number;

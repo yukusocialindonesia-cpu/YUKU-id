@@ -14,7 +14,8 @@ export interface ActivityCategory {
   isOfflineAvailable: boolean;
 }
 
-export type GenderType = 'Pria' | 'Wanita' | 'Semua';
+export type TalentGenderType = 'Pria' | 'Wanita';
+export type GenderType = TalentGenderType | 'Semua';
 
 export interface TalentServiceOffer {
   /** Stable UUID of the approved talent_services offer. */
@@ -31,7 +32,7 @@ export interface TalentProfile {
   city?: string;
   /** Approximate straight-line distance from the Customer's current location, in km. */
   distanceKm?: number;
-  gender?: 'Pria' | 'Wanita';
+  gender?: TalentGenderType;
   headline?: string;
   bio?: string;
   rating?: number;

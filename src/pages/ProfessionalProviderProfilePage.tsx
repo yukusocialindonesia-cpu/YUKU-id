@@ -29,7 +29,7 @@ interface ProviderProfile {
   review_count: number;
   completed_hours: number;
   languages: string[];
-  is_approved: boolean;
+  is_profile_complete: boolean;
 }
 const verificationLabel: Record<string, string> = { identity: 'Standar pemeriksaan identitas', reference: 'Standar pemeriksaan referensi', credential: 'Standar pemeriksaan kompetensi', license: 'Wajib pemeriksaan izin profesi' };
 
@@ -46,9 +46,9 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
       setError('');
       const { data, error: queryError } = await supabase
         .from('professional_talent_services')
-        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, category:professional_service_categories!inner(title)), provider:talent_profiles!inner(id, display_name, avatar_url, city, headline, bio, rating_average, review_count, completed_hours, languages, is_approved)')
+        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, category:professional_service_categories!inner(title)), provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, bio, is_profile_complete)')
         .eq('provider_id', providerId)
-        .eq('provider.is_approved', true)
+        .eq('provider.is_profile_complete', true)
         .eq('approval_status', 'approved')
         .eq('is_active', true);
 
@@ -64,7 +64,19 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
       } else {
         const first = data[0] as any;
         const provider = Array.isArray(first.provider) ? first.provider[0] : first.provider;
-        setProfile(provider || null);
+        setProfile(provider ? {
+          id: provider.user_id,
+          display_name: provider.display_name || '',
+          avatar_url: provider.avatar_url || '',
+          city: provider.city || '',
+          headline: provider.headline || '',
+          bio: provider.bio || '',
+          rating_average: 0,
+          review_count: 0,
+          completed_hours: 0,
+          languages: [],
+          is_profile_complete: provider.is_profile_complete === true,
+        } : null);
         setServices(data.map((row: any) => ({
           id: row.id,
           service_description: row.service_description,
@@ -106,7 +118,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-lg font-extrabold tracking-tight sm:text-2xl">{profile.display_name}</h1>
-                {profile.is_approved && <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[10px] font-bold"><BadgeCheck className="h-3 w-3"/> Profil Talent disetujui</span>}
+                {profile.is_profile_complete && <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[10px] font-bold"><BadgeCheck className="h-3 w-3"/> Profil penyedia lengkap</span>}
               </div>
               <p className="mt-1 text-xs text-violet-100">{profile.headline || 'Penyedia jasa profesional'}</p>
               <p className="mt-2 flex items-center gap-1 text-[11px] text-violet-100"><MapPin className="h-3 w-3"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
@@ -114,7 +126,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[10px]"><Star className="h-3 w-3"/> {profile.review_count > 0 ? `${Number(profile.rating_average || 0).toFixed(1)} (${profile.review_count} ulasan)` : 'Belum ada ulasan'}</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[10px]"><BriefcaseBusiness className="h-3 w-3"/> {profile.completed_hours || 0} jam pengalaman layanan tercatat</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[10px]"><BriefcaseBusiness className="h-3 w-3"/> Profil jasa profesional</span>
           </div>
         </div>
       </div>

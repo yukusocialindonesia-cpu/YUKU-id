@@ -116,18 +116,29 @@ const normalizeAccessSnapshot = (value: unknown): AccountAccessSnapshot | null =
 
 const multiProfileSnapshotEnabled = import.meta.env.VITE_ENABLE_MULTI_PROFILE_ACCESS !== 'false';
 
-async function fetchAccessSnapshot(): Promise<AccountAccessSnapshot | null> {
-  // The Production Provider/Merchant schema and account snapshot RPC are now deployed.
-  // Legacy role navigation remains the fallback if a preview environment has not been migrated.
+async function fetchAccessSnapshot(accountStatus: AccountStatus | null): Promise<AccountAccessSnapshot | null> {
+  // Hanya mode kompatibilitas eksplisit yang boleh memakai navigasi role lama.
   if (!multiProfileSnapshotEnabled) return null;
+
+  const denyUnverifiedCapabilities = (): AccountAccessSnapshot => ({
+    accountStatus: normalizeAccountStatus(accountStatus) ?? 'pending_verification',
+    capabilities: {
+      customer: { available: false },
+      talent: null,
+      professionalProvider: null,
+      merchantMemberships: [],
+    },
+  });
+
   try {
     const { data, error } = await supabase.rpc('get_my_account_access_snapshot');
     if (error) throw error;
-    return normalizeAccessSnapshot(data);
+    // Respons kosong/tidak valid tidak boleh mengaktifkan fallback role lama.
+    return normalizeAccessSnapshot(data) ?? denyUnverifiedCapabilities();
   } catch (error) {
-    // Compatibility window: legacy role-based navigation remains until the RPC migration is deployed.
-    console.warn('YUKU: snapshot multi-profile belum tersedia', error);
-    return null;
+    // Production sudah memiliki RPC ini. Jika gagal, cabut capability client sampai verifikasi pulih.
+    console.warn('YUKU: snapshot multi-profile gagal diverifikasi; akses capability ditutup sementara', error);
+    return denyUnverifiedCapabilities();
   }
 }
 
@@ -165,7 +176,7 @@ async function fetchUserAccess(userId: string): Promise<{ role: UserRole | null;
       .eq('id', userId)
       .maybeSingle();
     if (error) throw error;
-    const accessSnapshot = await fetchAccessSnapshot();
+    const accessSnapshot = await fetchAccessSnapshot(normalizeAccountStatus(data?.account_status));
     return {
       role: normalizeRole(data?.role),
       accountStatus: normalizeAccountStatus(data?.account_status),

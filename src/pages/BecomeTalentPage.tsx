@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   Sparkles,
   CheckCircle2,
@@ -46,7 +47,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const { user: currentSessionUser } = useAuth();
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [talentStep, setTalentStep] = useState<2 | 3>(2);
+  const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
+  const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
     talentId: string;
@@ -280,84 +282,71 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       return;
     }
 
-    // Validasi profil hanya setelah pengguna login.
-    if (!INDONESIA_REGENCY_CITIES.includes(formData.city.trim())) {
+    // Validasi bertahap agar tiap layar hanya meminta data yang relevan.
+    const isProfileStep = talentStep === 2;
+    const isServiceStep = isAndroidApp ? talentStep === 3 : talentStep === 2;
+    const isIdentityStep = isAndroidApp ? talentStep === 4 : talentStep === 3;
+
+    if (isProfileStep && !INDONESIA_REGENCY_CITIES.includes(formData.city.trim())) {
       setSubmitError('Pilih Lokasi Layanan dari daftar kabupaten/kota yang tersedia.');
       return;
     }
-    if (!formData.agreeAge18 || !formData.agreeTerms) {
+    if (isIdentityStep && (!formData.agreeAge18 || !formData.agreeTerms)) {
       setSubmitError('Harap setujui pernyataan usia minimal 18 tahun dan kepatuhan norma komunitas YUKU.');
       return;
     }
-
-    if (formData.selectedActivities.length === 0) {
-      setSubmitError('Pilih minimal satu kategori aktivitas yang ingin Anda temani.');
-      return;
+    if (isProfileStep) {
+      if (!formData.dateOfBirth) {
+        setSubmitError('Masukkan tanggal lahir sesuai KTP untuk verifikasi usia minimal 18 tahun.');
+        return;
+      }
+      const [birthYear, birthMonth, birthDay] = formData.dateOfBirth.split('-').map(Number);
+      const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
+      if (Number.isNaN(birthDate.getTime())) {
+        setSubmitError('Format tanggal lahir tidak valid. Silakan pilih tanggal lahir kembali.');
+        return;
+      }
+      const today = new Date();
+      let ageCalc = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) ageCalc--;
+      if (ageCalc < 18) {
+        setSubmitError('Pendaftaran ditolak: Usia minimal Talent adalah 18 tahun.');
+        return;
+      }
     }
 
-    const rateNum = parseInt(formData.hourlyRate, 10);
-    if (isNaN(rateNum) || rateNum < 50000) {
-      setSubmitError('Usulan tarif minimal adalah Rp 50.000 / jam.');
-      return;
-    }
-
-    // Mode profil mengikuti irisan kemampuan semua kategori yang dipilih.
-    // Jika seluruh kategori hanya mendukung Offline, profil otomatis Offline Only.
     const selectedCategoryRows = categories.filter((category) => formData.selectedActivities.includes(category.id));
     const supportsOffline = selectedCategoryRows.some((category) => category.isOfflineAvailable);
     const supportsOnline = selectedCategoryRows.some((category) => category.isOnlineAvailable);
-    if (selectedCategoryRows.length === 0 || (!supportsOffline && !supportsOnline)) {
-      setSubmitError('Kategori yang dipilih belum memiliki mode layanan yang tersedia. Silakan pilih kategori lain.');
-      return;
-    }
-    const derivedServiceMode = supportsOffline && supportsOnline
-      ? 'Offline & Online'
-      : supportsOffline
-        ? 'Offline Only'
-        : 'Online Only';
-
-    if (!avatarFile) {
-      setSubmitError('Unggah foto profil utama (JPG, PNG, atau WebP).');
-      return;
-    }
-    if (avatarFile.size > 10 * 1024 * 1024) {
-      setSubmitError('Ukuran foto profil maksimal 10 MB.');
-      return;
-    }
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(avatarFile.type)) {
-      setSubmitError('Format foto profil harus JPG, PNG, atau WebP.');
-      return;
-    }
-
-    // Check age on client
-    if (!formData.dateOfBirth) {
-      setSubmitError('Masukkan tanggal lahir sesuai KTP untuk verifikasi usia minimal 18 tahun.');
-      return;
-    }
-    const [birthYear, birthMonth, birthDay] = formData.dateOfBirth.split('-').map(Number);
-    const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
-    if (Number.isNaN(birthDate.getTime())) {
-      setSubmitError('Format tanggal lahir tidak valid. Silakan pilih tanggal lahir kembali.');
-      return;
-    }
-    const today = new Date();
-    let ageCalc = today.getFullYear() - birthDate.getFullYear();
-    const m = today.getMonth() - birthDate.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-      ageCalc--;
-    }
-    if (ageCalc < 18) {
-      setSubmitError('Pendaftaran ditolak: Usia minimal Talent adalah 18 tahun.');
-      return;
+    const derivedServiceMode = supportsOffline && supportsOnline ? 'Offline & Online' : supportsOffline ? 'Offline Only' : 'Online Only';
+    if (isServiceStep || isIdentityStep) {
+      if (formData.selectedActivities.length === 0 || selectedCategoryRows.length === 0 || (!supportsOffline && !supportsOnline)) {
+        setSubmitError('Pilih minimal satu kategori aktivitas yang memiliki mode layanan tersedia.');
+        return;
+      }
+      const rateNum = parseInt(formData.hourlyRate, 10);
+      if (isNaN(rateNum) || rateNum < 50000) {
+        setSubmitError('Usulan tarif minimal adalah Rp 50.000 / jam.');
+        return;
+      }
+      if (!avatarFile) {
+        setSubmitError('Unggah foto profil utama (JPG, PNG, atau WebP).');
+        return;
+      }
+      if (avatarFile.size > 10 * 1024 * 1024) {
+        setSubmitError('Ukuran foto profil maksimal 10 MB.');
+        return;
+      }
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(avatarFile.type)) {
+        setSubmitError('Format foto profil harus JPG, PNG, atau WebP.');
+        return;
+      }
     }
 
-    // Tahap profil disimpan sebagai draf di formulir. Lanjutkan ke verifikasi identitas
-    // setelah data profil lengkap, tanpa mengirim data setengah jadi ke backend.
-    if (currentSessionUser && talentStep === 2) {
-      setTalentStep(3);
-      setSubmitError(null);
-      return;
-    }
+    if (currentSessionUser && isAndroidApp && talentStep === 2) { setTalentStep(3); setSubmitError(null); return; }
+    if (currentSessionUser && isAndroidApp && talentStep === 3) { setTalentStep(4); setSubmitError(null); return; }
+    if (currentSessionUser && !isAndroidApp && talentStep === 2) { setTalentStep(3); setSubmitError(null); return; }
 
     setIsSubmitting(true);
 
@@ -803,11 +792,11 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  {currentSessionUser ? (talentStep === 2 ? 'Lengkapi Profil Talent' : 'Verifikasi Identitas') : 'Buat Akun Talent'}
+                  {currentSessionUser ? (talentStep === 2 ? 'Lengkapi Profil Talent' : (isAndroidApp && talentStep === 3 ? 'Atur Layanan Talent' : 'Verifikasi Identitas')) : 'Buat Akun Talent'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
                   {currentSessionUser
-                    ? (talentStep === 2 ? 'Lengkapi informasi profil dan layanan Anda. Data akan dikirim setelah verifikasi identitas.' : 'Masukkan data identitas dan unggah dokumen untuk menyelesaikan pendaftaran.')
+                    ? (talentStep === 2 ? 'Lengkapi informasi dasar profil Anda.' : (isAndroidApp && talentStep === 3 ? 'Pilih aktivitas dan lengkapi informasi layanan Anda.' : 'Masukkan data identitas dan unggah dokumen untuk menyelesaikan pendaftaran.'))
                     : 'Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda login, lengkapi profil serta data Talent.'}
                 </p>
               </div>
@@ -1022,7 +1011,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </>}
 
                   {/* NIK e-KTP, foto KTP, dan selfie biasa */}
-                  {talentStep === 3 && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 3)) && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor Induk Kependudukan (NIK e-KTP)
@@ -1072,7 +1061,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   </div>}
 
-                  {talentStep === 2 && <>
+                  {((isAndroidApp && talentStep === 3) || (!isAndroidApp && talentStep === 2)) && <>
                   {/* Headline & Foto Profil */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -1214,7 +1203,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </div>
                   </>}
 
-                  {talentStep === 2 && <div className="space-y-2 pt-2 border-t border-slate-100">
+                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 2)) && <div className="space-y-2 pt-2 border-t border-slate-100">
                     <label className="flex items-start gap-2 text-slate-700 cursor-pointer">
                       <input
                         type="checkbox"
@@ -1260,7 +1249,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>{currentSessionUser ? (talentStep === 2 ? 'Lanjut ke Verifikasi Identitas' : 'Kirim Pendaftaran Talent') : 'Buat Akun & Lanjutkan'}</span>
+                        <span>{currentSessionUser ? (isAndroidApp ? (talentStep === 2 ? 'Lanjut ke Layanan' : talentStep === 3 ? 'Lanjut ke Verifikasi' : 'Kirim Pendaftaran Talent') : (talentStep === 2 ? 'Lanjut ke Verifikasi Identitas' : 'Kirim Pendaftaran Talent')) : 'Buat Akun & Lanjutkan'}</span>
                       </>
                     )}
                   </button>

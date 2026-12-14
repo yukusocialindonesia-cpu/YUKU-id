@@ -282,7 +282,9 @@ export function getZonedMinutes(date: Date, timezone: string): number {
 
 export function getDateStringDayOfWeek(dateString: string): number {
   const [year, month, day] = dateString.split('-').map(Number);
-  return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return Number.NaN;
+  return date.getUTCDay();
 }
 
 /** Convert a Talent-local wall-clock date/time into an absolute UTC instant. */

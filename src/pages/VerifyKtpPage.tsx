@@ -630,6 +630,7 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
                       value={dateOfBirth}
                       maxDate={maxDobString}
                       onChange={setDateOfBirth}
+                      legacyMonthYearSelects
                     />
                   </div>
 

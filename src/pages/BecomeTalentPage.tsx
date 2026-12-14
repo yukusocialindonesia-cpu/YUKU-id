@@ -61,7 +61,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   // Maximum date of birth for age 18+ (today minus 18 years)
   const maxDobDate = new Date();
   maxDobDate.setFullYear(maxDobDate.getFullYear() - 18);
-  const maxDobString = maxDobDate.toISOString().split('T')[0];
+  const maxDobString = `${String(maxDobDate.getFullYear())}-${String(maxDobDate.getMonth() + 1).padStart(2, '0')}-${String(maxDobDate.getDate()).padStart(2, '0')}`;
 
   const [ktpFile, setKtpFile] = useState<File | null>(null);
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
@@ -334,7 +334,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       setSubmitError('Masukkan tanggal lahir sesuai KTP untuk verifikasi usia minimal 18 tahun.');
       return;
     }
-    const birthDate = new Date(formData.dateOfBirth);
+    const [birthYear, birthMonth, birthDay] = formData.dateOfBirth.split('-').map(Number);
+    const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
     if (Number.isNaN(birthDate.getTime())) {
       setSubmitError('Format tanggal lahir tidak valid. Silakan pilih tanggal lahir kembali.');
       return;

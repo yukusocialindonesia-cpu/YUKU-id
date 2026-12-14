@@ -1254,7 +1254,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     const weeklyActive = availabilitySlots.filter(
                       (s) => s.day_of_week !== null && s.specific_date === null && s.is_available
                     );
-                    const todayIso = getZonedDateString(new Date(), talentTimezone);
+                    const todayIso = talentTimezone ? getZonedDateString(new Date(), talentTimezone) : '9999-12-31';
                     const specificUpcoming = availabilitySlots.filter(
                       (s) => s.specific_date && s.specific_date >= todayIso
                     );

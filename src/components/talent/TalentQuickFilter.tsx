@@ -3,6 +3,7 @@ import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { TalentProfile } from '../../types/talent';
 import { TalentAvailabilityRow } from '../../types/database';
+import { getIndonesiaTimezone, getZonedDateString, getZonedMinutes, getDateStringDayOfWeek } from '../../utils/indonesiaTimezones';
 
 export type QuickFilter = 'all' | 'today' | 'offline' | 'online';
 
@@ -22,16 +23,17 @@ function toLocalDateString(d: Date): string {
  * Talent dianggap "tersedia hari ini" jika masih punya jam buka yang belum lewat.
  * Jadwal tanggal khusus menimpa jadwal mingguan. Talent tanpa jadwal tidak dihitung.
  */
-export function isAvailableToday(slots: TalentAvailabilityRow[], now: Date = new Date()): boolean {
-  const today = toLocalDateString(now);
-  const nowMin = now.getHours() * 60 + now.getMinutes();
+export function isAvailableToday(slots: TalentAvailabilityRow[], now: Date = new Date(), city?: string | null): boolean {
+  const timezone = getIndonesiaTimezone(city);
+  const today = getZonedDateString(now, timezone);
+  const nowMin = getZonedMinutes(now, timezone);
   const stillOpen = (s: TalentAvailabilityRow) => s.is_available && toMinutes(s.end_time) > nowMin;
 
   const specific = slots.filter((s) => s.specific_date === today);
   if (specific.length > 0) return specific.some(stillOpen);
 
   return slots
-    .filter((s) => s.specific_date === null && s.day_of_week === now.getDay())
+    .filter((s) => s.specific_date === null && s.day_of_week === getDateStringDayOfWeek(today))
     .some(stillOpen);
 }
 
@@ -97,6 +99,7 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
 
       if (!alive) return;
       const byTalent = new Map<string, TalentAvailabilityRow[]>();
+      const cityByTalent = new Map(talents.map((talent) => [talent.id, talent.city]));
       availabilityRows.forEach((row) => {
         const list = byTalent.get(row.talent_id) ?? [];
         list.push(row);
@@ -108,7 +111,7 @@ export function useAvailableTodayIds(talents: TalentProfile[]) {
         const now = new Date();
         const result = new Set<string>();
         byTalent.forEach((slots, talentId) => {
-          if (isAvailableToday(slots, now)) result.add(talentId);
+          if (isAvailableToday(slots, now, cityByTalent.get(talentId))) result.add(talentId);
         });
         setAvailableTodayIds(result);
         setTodayReady(true);

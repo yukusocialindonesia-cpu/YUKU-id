@@ -795,8 +795,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           )}
 
           {/* Right Column: Registration Form Mockup */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8">
+          <div className={isAndroidApp ? "w-full min-w-0" : "lg:col-span-7"}>
+            <div className={`rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 ${isAndroidApp ? "p-4" : "p-6 backdrop-blur-2xl sm:p-8"}`}>
               <div className={isAndroidApp ? "mb-4" : "mb-6"}>
                 <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
                   Formulir Pendaftaran Talent

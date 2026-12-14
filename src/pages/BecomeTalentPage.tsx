@@ -49,9 +49,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
-  const filteredCityOptions = INDONESIA_REGENCY_CITIES
-    .filter((city) => city.toLocaleLowerCase('id').includes(formData.city.trim().toLocaleLowerCase('id')))
-    .slice(0, 60);
   const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 
   // Keep each Android registration stage aligned to the top of the screen.
@@ -99,6 +96,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     agreeTerms: false,
     agreeAge18: false,
   });
+  const filteredCityOptions = INDONESIA_REGENCY_CITIES
+    .filter((city) => city.toLocaleLowerCase('id').includes(formData.city.trim().toLocaleLowerCase('id')))
+    .slice(0, 60);
 
   // Auto-fill referral code from ?ref= query parameter or pending sessionStorage
   useEffect(() => {

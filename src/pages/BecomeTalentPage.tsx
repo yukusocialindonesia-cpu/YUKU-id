@@ -83,7 +83,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     password: '',
     phone: '',
     city: '',
-    gender: 'Wanita' as 'Wanita' | 'Pria',
+    gender: '' as '' | 'Pria' | 'Wanita' | 'Lainnya' | 'Pilih tidak menyebutkan',
     dateOfBirth: '',
     ktpNumber: '',
     headline: 'Teman ramah, sopan, dan asik diajak mengobrol santai',
@@ -152,7 +152,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         email: draftEmail,
         phone: typeof draft.phone === 'string' ? draft.phone : prev.phone,
         city: typeof draft.city === 'string' ? draft.city : prev.city,
-        gender: draft.gender === 'Pria' || draft.gender === 'Wanita' ? draft.gender : prev.gender,
+        gender: draft.gender === 'Pria' || draft.gender === 'Wanita' || draft.gender === 'Lainnya' || draft.gender === 'Pilih tidak menyebutkan' ? draft.gender : prev.gender,
         dateOfBirth: typeof draft.dateOfBirth === 'string' ? draft.dateOfBirth : prev.dateOfBirth,
         headline: typeof draft.headline === 'string' ? draft.headline : prev.headline,
         avatarUrl: typeof draft.avatarUrl === 'string' ? draft.avatarUrl : prev.avatarUrl,
@@ -294,6 +294,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     const isServiceStep = isAndroidApp ? talentStep === 3 : talentStep === 2;
     const isIdentityStep = isAndroidApp ? talentStep === 4 : talentStep === 3;
 
+    if (isProfileStep && !['Pria', 'Wanita', 'Lainnya', 'Pilih tidak menyebutkan'].includes(formData.gender)) {
+      setSubmitError('Pilih gender terlebih dahulu.');
+      return;
+    }
     if (isProfileStep && !INDONESIA_REGENCY_CITIES.includes(formData.city.trim())) {
       setSubmitError('Pilih Lokasi Layanan dari daftar kabupaten/kota yang tersedia.');
       return;
@@ -1010,12 +1014,16 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">Gender *</label>
                       <select
+                        required
                         value={formData.gender}
-                        onChange={(e) => setFormData({ ...formData, gender: e.target.value as 'Wanita' | 'Pria' })}
+                        onChange={(e) => setFormData({ ...formData, gender: e.target.value as typeof formData.gender })}
                         className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
                       >
+                        <option value="" disabled>Pilih gender</option>
                         <option value="Wanita">Wanita</option>
                         <option value="Pria">Pria</option>
+                        <option value="Lainnya">Lainnya</option>
+                        <option value="Pilih tidak menyebutkan">Pilih tidak menyebutkan</option>
                       </select>
                     </div>
                     <div>

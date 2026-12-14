@@ -14,7 +14,7 @@ export interface ActivityCategory {
   isOfflineAvailable: boolean;
 }
 
-export type TalentGenderType = 'Pria' | 'Wanita' | 'Lainnya' | 'Pilih tidak menyebutkan';
+export type TalentGenderType = 'Pria' | 'Wanita';
 export type GenderType = TalentGenderType | 'Semua';
 
 export interface TalentServiceOffer {

@@ -103,8 +103,16 @@ BEGIN
   INTO v_ktp_review;
 
   IF position('admin_audit_logs' IN v_ktp_review) = 0
-     OR position('admin_review_ktp' IN v_ktp_review) = 0 THEN
-    RAISE EXCEPTION 'KTP review RPC must write a Super Admin-visible audit log.';
+     OR position('admin_review_ktp' IN v_ktp_review) = 0
+     OR position('rejection_reason' IN v_ktp_review) = 0
+     OR position('NULLIF(trim(COALESCE(p_reason' IN v_ktp_review) = 0 THEN
+    RAISE EXCEPTION 'KTP review RPC must write the normalized rejection reason to the Admin audit log.';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated', 'public.admin_review_ktp(uuid,public.ktp_status_type,text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.admin_review_ktp(uuid,public.ktp_status_type,text)', 'EXECUTE')
+     OR has_function_privilege('service_role', 'public.admin_review_ktp(uuid,public.ktp_status_type,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'KTP review RPC must be executable only by authenticated callers; service_role and anon must not have direct access.';
   END IF;
 
   -- The deployed forward migration enforces rejection reasons at the table boundary.

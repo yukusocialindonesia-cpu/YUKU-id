@@ -44,7 +44,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const [categoryError, setCategoryError] = useState<string | null>(null);
 
   // Authentication check
-  const { user: currentSessionUser, refreshRole } = useAuth();
+  const { user: currentSessionUser, refreshRole, isAuthLoading } = useAuth();
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
@@ -717,6 +717,16 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       setIsSubmitting(false);
     }
   };
+
+  if (isAuthLoading) return (
+    <main className="flex min-h-[70vh] items-center justify-center bg-[#F7F7F8] px-4 py-12" aria-live="polite">
+      <section className="rounded-2xl border border-[#E7E7EB] bg-white p-6 text-center shadow-sm">
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#6819C8]" />
+        <h1 className="mt-3 text-base font-extrabold text-slate-900">Memeriksa sesi akun...</h1>
+        <p className="mt-2 text-sm text-slate-500">Mohon tunggu sebelum melanjutkan pendaftaran Talent.</p>
+      </section>
+    </main>
+  );
 
   return (
     <>

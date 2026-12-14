@@ -2053,13 +2053,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </p>
         </section>
 
-        {/* Ringkasan tindakan cepat — khusus aplikasi Android, memakai data booking aktual. */}
-        <section className="yuku-talent-mobile-priority hidden" aria-label="Prioritas Talent">
-          <div className="yuku-talent-priority-card">
-            <div className="yuku-talent-priority-heading">
-              <span className="yuku-talent-priority-icon"><AlertCircle className="h-5 w-5" /></span>
-              <div className="min-w-0">
-      
+        {/* 4 Financial & Operational Metric Cards */}
+        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+          {/* Card 1: Available Balance */}
+          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
               <DollarSign className="w-4 h-4 text-amber-400" />

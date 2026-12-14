@@ -540,7 +540,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       if (rpcError) {
         const rawMessage = rpcError.message || '';
         if (rpcError.code === '23P01') {
-          throw new Error('jadwal talent bentrok');
+          throw new Error('Jadwal tersebut baru saja terisi. Silakan pilih waktu lain.');
         }
         if (rawMessage.includes('Payment gateway YUKU belum aktif')) {
           throw new Error('Pemesanan berbayar YUKU sementara belum tersedia. Silakan coba kembali nanti.');
@@ -557,8 +557,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         if (rawMessage.includes('Customer account is not eligible')) {
           throw new Error('akun belum memenuhi syarat');
         }
+        if (rawMessage.includes('Talent sedang tidak menerima booking')) {
+          throw new Error('Talent sedang tidak menerima booking saat ini. Silakan pilih Talent lain atau coba kembali nanti.');
+        }
         if (rawMessage.includes('Talent is not available')) {
-          throw new Error('talent sedang tidak tersedia');
+          throw new Error('Talent atau jadwal tersebut sedang tidak tersedia. Silakan pilih waktu lain.');
         }
         if (rawMessage.includes('Talent does not offer online sessions')) {
           throw new Error('Talent ini belum menyediakan sesi online.');
@@ -572,9 +575,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         if (rawMessage.includes('Invalid booking schedule or duration')) {
           throw new Error('Periksa kembali tanggal, jam, dan durasi booking Anda.');
         }
-        if (rawMessage.includes('Talent is not available')) {
-          throw new Error('Jadwal tersebut baru saja tidak tersedia. Silakan pilih waktu lain.');
-        }
         throw new Error('Booking belum dapat diproses. Silakan periksa data dan coba kembali.');
       }
 
@@ -585,7 +585,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       setCreatedBooking(createdRow);
     } catch (err: any) {
-      setBookingError('Booking belum dapat diproses. Silakan periksa data dan coba kembali.');
+      // Tampilkan pesan validasi yang sudah disanitasi di atas; jangan menimpanya
+      // dengan pesan generik karena Customer perlu tahu apa yang harus diperbaiki.
+      setBookingError(
+        err instanceof Error && err.message.trim()
+          ? err.message
+          : 'Booking belum dapat diproses. Silakan periksa data dan coba kembali.'
+      );
     } finally {
       setIsSubmittingBooking(false);
     }

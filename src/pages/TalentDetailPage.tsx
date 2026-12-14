@@ -178,13 +178,16 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   );
 
   useEffect(() => {
-    if (talent) {
+    if (talent?.city) {
       setBookingDate(getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone));
     }
+  }, [talent?.city]);
+
+  useEffect(() => {
     if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
       setBookingTime(availableBookingTimes[0]);
     }
-  }, [availableBookingTimes, bookingTime, talent?.city]);
+  }, [availableBookingTimes, bookingTime]);
 
   // Submission & Result States
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
@@ -1301,7 +1304,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                                     month: 'short',
                                     year: 'numeric',
                                   })}{' '}
-                                  • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} WIB{' '}
+                                  • {formatTimeShort(s.start_time)}–{formatTimeShort(s.end_time)} {talentTimeLabel}{' '}
                                   {s.is_available ? '(Available)' : '(Unavailable)'}
                                 </span>
                               ))}
@@ -1676,7 +1679,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       {availableBookingTimes.length === 0 ? (
                         <option value="">Tidak ada jam tersedia</option>
                       ) : (
-                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} WIB</option>)
+                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} {talentTimeLabel}</option>)
                       )}
                     </select>
                   </div>

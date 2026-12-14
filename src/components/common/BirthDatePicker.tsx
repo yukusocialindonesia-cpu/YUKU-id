@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface BirthDatePickerProps {
@@ -33,6 +34,32 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
   const max = parseLocalDate(maxDate) ?? new Date();
   const selected = parseLocalDate(value);
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [popupPosition, setPopupPosition] = useState<{ top: number; left: number; width: number } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(340, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+      const estimatedHeight = 360;
+      const below = window.innerHeight - rect.bottom;
+      const top = below >= estimatedHeight + 12
+        ? rect.bottom + 8
+        : Math.max(12, rect.top - estimatedHeight - 8);
+      setPopupPosition({ top, left, width });
+    };
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [open]);
   const [visibleMonth, setVisibleMonth] = useState(() => {
     const initial = selected ?? max;
     return new Date(initial.getFullYear(), initial.getMonth(), 1);
@@ -68,6 +95,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
   return (
     <div className="relative w-full">
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -87,11 +115,12 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
         <span className="ml-auto text-[10px] font-semibold text-slate-400">Pilih tanggal</span>
       </button>
 
-      {open && (
+      {open && popupPosition && createPortal((
         <div
           role="dialog"
           aria-label="Pilih tanggal lahir"
-          className="absolute left-0 top-full z-[100] mt-2 w-[min(100%,340px)] rounded-2xl border border-violet-100 bg-white p-3 shadow-[0_18px_50px_-18px_rgba(49,16,87,0.35)]"
+          style={{ position: "fixed", top: popupPosition.top, left: popupPosition.left, width: popupPosition.width, zIndex: 2147483000, maxHeight: "calc(100dvh - 24px)", overflowY: "auto" }}
+          className="rounded-2xl border border-violet-100 bg-white p-3 shadow-[0_18px_50px_-18px_rgba(49,16,87,0.35)]"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <button
@@ -165,7 +194,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
             <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-3 py-1.5 text-[11px] font-bold text-[#7024C9] hover:bg-violet-50">Tutup</button>
           </div>
         </div>
-      )}
+      ), document.body)}
     </div>
   );
 };

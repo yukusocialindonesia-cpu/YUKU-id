@@ -151,9 +151,11 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       : 'offline';
 
   // Tomorrow date string as minimum booking date
-  const talentTimezone = getIndonesiaTimezone(talent?.city) ?? 'Asia/Jakarta';
+  const talentTimezone = getIndonesiaTimezone(talent?.city);
   const talentTimeLabel = getIndonesiaTimeLabel(talent?.city) ?? 'Zona waktu belum terverifikasi';
-  const tomorrowStr = getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone);
+  const tomorrowStr = talentTimezone
+    ? getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone)
+    : '';
 
   const [bookingDate, setBookingDate] = useState(tomorrowStr);
   const [bookingTime, setBookingTime] = useState('14:00');
@@ -171,10 +173,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   );
 
   useEffect(() => {
-    if (talent?.city) {
+    if (talentTimezone) {
       setBookingDate(getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone));
     }
-  }, [talent?.city]);
+  }, [talentTimezone]);
 
   useEffect(() => {
     if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
@@ -446,7 +448,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     if (!talent) return;
 
     // 1. Auth Guard
-    if (!getIndonesiaTimezone(talent?.city)) {
+    if (!talentTimezone) {
       setBookingError('Lokasi layanan Talent belum valid. Booking belum dapat diproses.');
       return;
     }

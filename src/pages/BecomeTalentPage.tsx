@@ -1011,21 +1011,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         onChange={(date) => setFormData((current) => ({ ...current, dateOfBirth: date }))}
                       />
                     </div>
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1">
-                        Tarif per Jam (Rp) *
-                      </label>
-                      <p className="text-[10px] text-slate-500 mb-1">Satu tarif berlaku untuk semua kategori aktivitas.</p>
-                      <input
-                        type="number"
-                        step="10000"
-                        min="50000"
-                        required
-                        value={formData.hourlyRate}
-                        onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                      />
-                    </div>
                   </div>
 
                   </>}
@@ -1082,6 +1067,19 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </div>}
 
                   {((isAndroidApp && talentStep === 3) || (!isAndroidApp && talentStep === 2)) && <>
+                  <div className="max-w-sm">
+                    <label className="block font-bold text-slate-700 mb-1">Tarif per Jam (Rp) *</label>
+                    <p className="text-[10px] text-slate-500 mb-1">Satu tarif berlaku untuk semua kategori aktivitas.</p>
+                    <input
+                      type="number"
+                      step="10000"
+                      min="50000"
+                      required
+                      value={formData.hourlyRate}
+                      onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                    />
+                  </div>
                   {/* Headline & Foto Profil */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

@@ -64,7 +64,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     });
   }, [currentPath]);
 
-  const { user, role } = useAuth();
+  const { user, role, isAuthLoading } = useAuth();
 
   return (
     <div
@@ -92,7 +92,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
-              {user && <NotificationBell userId={user.id} userRole={role} onNavigate={onNavigate} />}
+              {!isAuthLoading && user && <NotificationBell key={user.id} userId={user.id} userRole={role} onNavigate={onNavigate} />}
               {showBottomNav && (
                 <button
                   type="button"

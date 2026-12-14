@@ -681,6 +681,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
     <div className={`relative isolate w-full min-w-0 bg-[#F7F7F8] ${isAndroidApp ? "py-4 pt-[72px]" : "py-7 sm:py-12"}`}>
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
+        {!isAndroidApp && (
+          <>
         {/* Header */}
         <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-5 px-4 py-4" : "mb-7 px-4 py-6 sm:px-9 sm:py-8"}`}>
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
@@ -739,10 +741,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           </div>
         </div>
 
+          </>
+        )}
+
         {/* Main 2-Column: Information vs Form */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-7 items-start">
-          {/* Left Column: Requirements & Safety */}
-          <div className="lg:col-span-5 space-y-6">
+        <div className={`grid grid-cols-1 gap-3 items-start ${isAndroidApp ? "" : "lg:grid-cols-12 lg:gap-7"}`}>
+          {!isAndroidApp && (
+            <>
+              {/* Left Column: Requirements & Safety */}
+              <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-slate-200/70 backdrop-blur-xl">
               <h2 className="text-lg font-bold text-slate-900 mb-4">
                 Syarat Menjadi Talent
@@ -784,10 +791,13 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             </div>
           </div>
 
+            </>
+          )}
+
           {/* Right Column: Registration Form Mockup */}
           <div className="lg:col-span-7">
             <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8">
-              <div className="mb-6">
+              <div className={isAndroidApp ? "mb-4" : "mb-6"}>
                 <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
                   Formulir Pendaftaran Talent
                 </span>

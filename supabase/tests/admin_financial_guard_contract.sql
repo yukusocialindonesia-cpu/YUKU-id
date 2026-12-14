@@ -107,6 +107,38 @@ BEGIN
     RAISE EXCEPTION 'KTP review RPC must write a Super Admin-visible audit log.';
   END IF;
 
+  -- The deployed forward migration enforces rejection reasons at the table boundary.
+  -- Assert the active trigger, its non-empty check, and restricted direct execution.
+  IF to_regprocedure('public.require_ktp_rejection_reason()') IS NULL THEN
+    RAISE EXCEPTION 'KTP rejection reason guard function is missing.';
+  END IF;
+
+  IF position('NEW.ktp_verification_status = ''rejected''' IN
+       pg_get_functiondef('public.require_ktp_rejection_reason()'::regprocedure)) = 0
+     OR position('NULLIF(BTRIM(COALESCE(NEW.ktp_rejection_reason' IN
+       pg_get_functiondef('public.require_ktp_rejection_reason()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'KTP rejection reason guard must reject NULL, empty, and whitespace-only reasons.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'user_identities'
+      AND t.tgname = 'b_require_ktp_rejection_reason'
+      AND NOT t.tgisinternal
+      AND t.tgenabled = 'O'
+  ) THEN
+    RAISE EXCEPTION 'KTP rejection reason trigger must be enabled on user_identities.';
+  END IF;
+
+  IF has_function_privilege('authenticated', 'public.require_ktp_rejection_reason()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.require_ktp_rejection_reason()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'KTP rejection reason trigger function must not be directly executable through the API.';
+  END IF;
+
   SELECT pg_get_functiondef('public.guard_professional_application_revision()'::regprocedure)
   INTO v_professional_revision_guard;
 

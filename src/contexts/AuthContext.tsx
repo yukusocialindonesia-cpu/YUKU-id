@@ -223,7 +223,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     currentUserIdRef.current = nextUser.id;
-    if (!sameUser) setIsAuthLoading(true);
+    if (!sameUser) {
+      // Jangan biarkan role, izin, atau identitas akun sebelumnya tampil selama
+      // profil akun baru sedang diverifikasi.
+      setIsAuthLoading(true);
+      setUser(null);
+      setRole(null);
+      setAdminAccess(null);
+      setAccountStatus(null);
+      setAccessSnapshot(null);
+    }
 
     const nextAccess = await fetchUserAccess(nextUser.id);
     if (requestId !== requestIdRef.current || authEventVersion !== authEventVersionRef.current) return;

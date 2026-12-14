@@ -148,6 +148,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
   const menuLinks: { label: string; path: AppRoute; icon: React.ReactNode }[] = [
     ...(adminWorkspaceAvailable ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> }] : []),
+    ...(adminAccess?.isSuperAdmin ? [{ label: 'Review Merchant', path: '/admin/merchant-partners' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> }] : []),
     ...(accessSnapshot?.capabilities.talent?.status === 'approved' || (!accessSnapshot && role === 'talent')
       ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
     ...(talentApplicationPending

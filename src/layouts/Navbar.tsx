@@ -19,6 +19,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : userRole === 'talent';
   const professionalWorkspaceAvailable = Boolean(accessSnapshot?.capabilities.professionalProvider);
+  const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
+  const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => (membership.status === 'active' || membership.status === 'invited')) ?? false;
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -152,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <div className="hidden lg:flex items-center gap-3">
             {currentUser ? (
               <div className="flex items-center gap-2.5">
-                {userRole === 'admin' && (
+                {adminWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/admin')}
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 cursor-pointer ${
@@ -197,6 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   </button>
                 )}
 
+{merchantWorkspaceAvailable && (
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
@@ -209,6 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <Store className="w-3.5 h-3.5" />
                   <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                 </button>
+                )}
 
                 {professionalWorkspaceAvailable && (
                   <button
@@ -300,7 +304,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             <span>{talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya'}</span>
                           </button>
                         )}
-                        {userRole === 'admin' && (
+                        {adminWorkspaceAvailable && (
                         <button
                           type="button"
                           role="menuitem"
@@ -320,6 +324,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                           <span>Dashboard Talent</span>
+                        </button>
+                        )}
+                        {accessSnapshot?.capabilities.talent?.status === 'pending_review' && (
+                        <button type="button" role="menuitem" onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          <span>Status Pendaftaran Talent</span>
                         </button>
                         )}
                         {customerAvailable && (
@@ -344,6 +354,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           <span>Review Merchant</span>
                         </button>
                         )}
+{merchantWorkspaceAvailable && (
                         <button
                           type="button"
                           role="menuitem"
@@ -353,6 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           <Store className="w-3.5 h-3.5 text-[#6819C8]" />
                           <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                         </button>
+                )}
                         {professionalWorkspaceAvailable && (
                         <button
                           type="button"
@@ -465,7 +477,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <nav aria-label="Navigasi utama YUKU" className="flex flex-col gap-1 mb-3">
             {currentUser && (
               <>
-                {userRole === 'admin' && (
+                {adminWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/admin')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
@@ -505,6 +517,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   </button>
                 )}
 
+                {accessSnapshot?.capabilities.talent?.status === 'pending_review' && (
+                  <button onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    <span>Status Pendaftaran Talent</span>
+                  </button>
+                )}
+
                 {customerAvailable && (
                   <>
                     <button
@@ -514,7 +533,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       }`}
                     >
                       <User className="w-4 h-4 text-[#6819C8]" />
-                      <span>Profil Saya</span>
+                      <span>{talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya'}</span>
                     </button>
                     <button
                       onClick={() => handleLinkClick('/riwayat-booking')}
@@ -542,6 +561,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   </>
                 )}
 
+{merchantWorkspaceAvailable && (
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
@@ -551,6 +571,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <Store className="w-4 h-4 text-[#6819C8]" />
                   <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                 </button>
+                )}
 
                 {professionalWorkspaceAvailable && (
                   <button
@@ -578,10 +599,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </>
             )}
 
-            {(currentUser
-              ? navLinks.filter((link) => !['/', '/talent', '/komunitas'].includes(link.href))
-              : visitorNavLinks
-            ).map((link) => (
+            {(currentUser ? [] : visitorNavLinks).map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleLinkClick(link.href)}

@@ -92,7 +92,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
     if(filter === 'pending_review') query = query.eq('review_status','pending_review');
     if(filter === 'approved') query = query.eq('review_status','approved');
     const {data,error:queryError}=await query;
-    if(queryError){setError('Antrean Merchant belum tersedia. Pastikan migrasi Merchant Partner sudah diterapkan di staging.');setRows([]);setLocations([]);setHistory([]);setLoading(false);return;}
+    if(queryError){setError('Antrean Merchant belum tersedia. Pastikan fitur Merchant Partner sudah aktif di Production.');setRows([]);setLocations([]);setHistory([]);setLoading(false);return;}
     const businesses=(data||[]) as MerchantRow[];
     setRows(businesses);
     const ids=businesses.map((item)=>item.id);
@@ -119,7 +119,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       .limit(200);
     if (offerError) {
       setOfferRows([]); setOfferHistory([]);
-      setError('Antrean promo belum tersedia. Pastikan migrasi Merchant Offers diterapkan di staging.');
+      setError('Antrean promo belum tersedia. Pastikan fitur Merchant Offers sudah aktif di Production.');
       setOfferLoading(false); return;
     }
     const offers=(data||[]) as Omit<OfferRow,'business_name'>[];

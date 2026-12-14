@@ -802,33 +802,53 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </div>
 
               {currentSessionUser && (
-                <div className="mb-5 rounded-2xl border border-violet-100 bg-violet-50/60 p-4">
+                <div className="mb-5 rounded-2xl border border-violet-100 bg-violet-50/60 p-3 sm:p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <span className="text-[11px] font-extrabold tracking-wide text-[#53169D]">PENDAFTARAN TALENT</span>
                     <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#6819C8]">
-                      {talentStep === 2 ? 'Langkah 1 dari 2' : 'Langkah 2 dari 2'}
+                      {isAndroidApp
+                        ? (talentStep === 2 ? 'Langkah 1 dari 3' : talentStep === 3 ? 'Langkah 2 dari 3' : 'Langkah 3 dari 3')
+                        : (talentStep === 2 ? 'Langkah 1 dari 2' : 'Langkah 2 dari 2')}
                     </span>
                   </div>
-                  <div className="mb-3 grid grid-cols-2 gap-2" aria-label="Progres pendaftaran">
-                    <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#6819C8] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
-                      <div className={`mb-1 flex items-center gap-1.5 text-[10px] font-bold ${talentStep === 3 ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
-                        {talentStep === 3 ? <CheckCircle2 className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />} LANGKAH 1
-                      </div>
-                      <p className="text-xs font-bold text-slate-800">Profil & layanan</p>
+                  {isAndroidApp ? (
+                    <div className="grid grid-cols-3 gap-2" aria-label="Progres pendaftaran">
+                      {[
+                        { step: 2, label: 'Profil', Icon: User },
+                        { step: 3, label: 'Layanan', Icon: Sparkles },
+                        { step: 4, label: 'Verifikasi', Icon: ShieldCheck },
+                      ].map(({ step, label, Icon }) => (
+                        <div key={step} className={`min-w-0 rounded-xl border p-2.5 ${talentStep === step ? 'border-[#6819C8] bg-white' : talentStep > step ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white/70'}`}>
+                          <div className={`mb-1 flex items-center gap-1 text-[10px] font-bold ${talentStep > step ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
+                            {talentStep > step ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> : <Icon className="h-3.5 w-3.5 shrink-0" />}
+                            <span>0{step - 1}</span>
+                          </div>
+                          <p className="truncate text-[11px] font-bold text-slate-800">{label}</p>
+                        </div>
+                      ))}
                     </div>
-                    <div className={`rounded-xl border p-3 ${talentStep === 3 ? 'border-[#6819C8] bg-white' : 'border-slate-200 bg-white/70'}`}>
-                      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-[#6819C8]">
-                        <ShieldCheck className="h-3.5 w-3.5" /> LANGKAH 2
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2" aria-label="Progres pendaftaran">
+                      <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#6819C8] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
+                        <div className={`mb-1 flex items-center gap-1.5 text-[10px] font-bold ${talentStep === 3 ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
+                          {talentStep === 3 ? <CheckCircle2 className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />} LANGKAH 1
+                        </div>
+                        <p className="text-xs font-bold text-slate-800">Profil & layanan</p>
                       </div>
-                      <p className="text-xs font-bold text-slate-800">Verifikasi identitas</p>
+                      <div className={`rounded-xl border p-3 ${talentStep === 3 ? 'border-[#6819C8] bg-white' : 'border-slate-200 bg-white/70'}`}>
+                        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-[#6819C8]">
+                          <ShieldCheck className="h-3.5 w-3.5" /> LANGKAH 2
+                        </div>
+                        <p className="text-xs font-bold text-slate-800">Verifikasi identitas</p>
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-slate-600">
-                    {talentStep === 2
-                      ? 'Isi informasi profil dan layanan terlebih dahulu. Setelah itu, lanjutkan ke verifikasi identitas.'
-                      : 'Masukkan NIK dan unggah e-KTP serta selfie. Dokumen ini bersifat privat dan hanya digunakan untuk pemeriksaan Admin.'}
+                  )}
+                  <p className="mt-3 text-[11px] leading-relaxed text-slate-600">
+                    {isAndroidApp
+                      ? (talentStep === 2 ? 'Isi data dasar profil terlebih dahulu.' : talentStep === 3 ? 'Lengkapi layanan yang ingin Anda tawarkan.' : 'Unggah dokumen identitas untuk pemeriksaan Admin YUKU.')
+                      : (talentStep === 2 ? 'Isi informasi profil dan layanan terlebih dahulu. Setelah itu, lanjutkan ke verifikasi identitas.' : 'Masukkan NIK dan unggah e-KTP serta selfie. Dokumen ini bersifat privat dan hanya digunakan untuk pemeriksaan Admin.')}
                   </p>
-                  {talentStep === 3 && <button type="button" onClick={() => { setTalentStep(2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline underline-offset-2">← Kembali ke profil</button>}
+                  {talentStep > 2 && <button type="button" onClick={() => { setTalentStep((current) => current === 4 ? 3 : 2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline underline-offset-2">← Kembali ke langkah sebelumnya</button>}
                 </div>
               )}
 

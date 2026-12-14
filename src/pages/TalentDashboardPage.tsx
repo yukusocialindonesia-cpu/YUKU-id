@@ -284,8 +284,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   });
   const [availabilityPickerOpen, setAvailabilityPickerOpen] = useState<'day' | 'status' | null>(null);
 
-  const talentTimezone = getIndonesiaTimezone(profile?.city);
-  const talentTimeLabel = getIndonesiaTimeLabel(profile?.city);
+  const talentTimezone = getIndonesiaTimezone(profile?.city) ?? 'Asia/Jakarta';
+  const talentTimeLabel = getIndonesiaTimeLabel(profile?.city) ?? 'Zona waktu belum terverifikasi';
   const minimumAvailabilityDate = getZonedDateString(new Date(), talentTimezone);
 
   useEffect(() => {
@@ -1325,6 +1325,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const handleAddAvailabilitySlot = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) return;
+    if (!getIndonesiaTimezone(profile?.city)) {
+      setErrorMessage('Lengkapi dan pilih kabupaten/kota layanan yang valid sebelum mengatur jadwal.');
+      return;
+    }
 
     if (availabilityForm.endTime <= availabilityForm.startTime) {
       setErrorMessage('Jam selesai harus lebih akhir dari jam mulai.');

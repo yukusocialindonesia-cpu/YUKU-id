@@ -1011,16 +1011,19 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">Gender *</label>
-                      <select
-                        required
-                        value={formData.gender}
-                        onChange={(e) => setFormData({ ...formData, gender: e.target.value as typeof formData.gender })}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                      >
-                        <option value="" disabled>Pilih gender</option>
-                        <option value="Wanita">Wanita</option>
-                        <option value="Pria">Pria</option>
-                      </select>
+                      <div role="group" aria-label="Pilih gender" className="grid grid-cols-2 gap-2">
+                        {(['Pria', 'Wanita'] as const).map((gender) => (
+                          <button
+                            key={gender}
+                            type="button"
+                            aria-pressed={formData.gender === gender}
+                            onClick={() => setFormData((current) => ({ ...current, gender }))}
+                            className={`min-h-11 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#7024C9]/30 ${formData.gender === gender ? 'border-[#7024C9] bg-violet-50 text-[#53169D]' : 'border-slate-200 bg-slate-50 text-slate-600'}`}
+                          >
+                            {gender}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">

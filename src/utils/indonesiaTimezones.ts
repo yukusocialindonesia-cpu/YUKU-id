@@ -1,3 +1,5 @@
+import { INDONESIA_REGENCY_CITIES } from './indonesiaRegencies';
+
 // Canonical 514 kabupaten/kota list is grouped by province in indonesiaRegencies.ts.
 // Keep this mapping aligned with the source list; unknown legacy values default to WIB.
 const WITA_CITIES = new Set<string>([
@@ -249,16 +251,17 @@ const WIT_CITIES = new Set<string>([
 export type IndonesiaTimezone = 'Asia/Jakarta' | 'Asia/Makassar' | 'Asia/Jayapura';
 export type IndonesiaTimeLabel = 'WIB' | 'WITA' | 'WIT';
 
-export function getIndonesiaTimezone(city?: string | null): IndonesiaTimezone {
+export function getIndonesiaTimezone(city?: string | null): IndonesiaTimezone | null {
   const value = city?.trim() ?? '';
   if (WITA_CITIES.has(value)) return 'Asia/Makassar';
   if (WIT_CITIES.has(value)) return 'Asia/Jayapura';
-  return 'Asia/Jakarta';
+  if (INDONESIA_REGENCY_CITIES.includes(value)) return 'Asia/Jakarta';
+  return null;
 }
 
-export function getIndonesiaTimeLabel(city?: string | null): IndonesiaTimeLabel {
+export function getIndonesiaTimeLabel(city?: string | null): IndonesiaTimeLabel | null {
   const timezone = getIndonesiaTimezone(city);
-  return timezone === 'Asia/Makassar' ? 'WITA' : timezone === 'Asia/Jayapura' ? 'WIT' : 'WIB';
+  return timezone === 'Asia/Makassar' ? 'WITA' : timezone === 'Asia/Jayapura' ? 'WIT' : timezone === 'Asia/Jakarta' ? 'WIB' : null;
 }
 
 function getZonedParts(date: Date, timezone: string) {

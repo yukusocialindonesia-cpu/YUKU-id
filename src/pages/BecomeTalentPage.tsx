@@ -83,7 +83,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     password: '',
     phone: '',
     city: '',
-    gender: '' as '' | 'Pria' | 'Wanita' | 'Lainnya' | 'Pilih tidak menyebutkan',
+    gender: '' as '' | 'Pria' | 'Wanita',
     dateOfBirth: '',
     ktpNumber: '',
     headline: 'Teman ramah, sopan, dan asik diajak mengobrol santai',
@@ -152,7 +152,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         email: draftEmail,
         phone: typeof draft.phone === 'string' ? draft.phone : prev.phone,
         city: typeof draft.city === 'string' ? draft.city : prev.city,
-        gender: draft.gender === 'Pria' || draft.gender === 'Wanita' || draft.gender === 'Lainnya' || draft.gender === 'Pilih tidak menyebutkan' ? draft.gender : prev.gender,
+        gender: draft.gender === 'Pria' || draft.gender === 'Wanita' ? draft.gender : prev.gender,
         dateOfBirth: typeof draft.dateOfBirth === 'string' ? draft.dateOfBirth : prev.dateOfBirth,
         headline: typeof draft.headline === 'string' ? draft.headline : prev.headline,
         avatarUrl: typeof draft.avatarUrl === 'string' ? draft.avatarUrl : prev.avatarUrl,
@@ -294,7 +294,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     const isServiceStep = isAndroidApp ? talentStep === 3 : talentStep === 2;
     const isIdentityStep = isAndroidApp ? talentStep === 4 : talentStep === 3;
 
-    if (isProfileStep && !['Pria', 'Wanita', 'Lainnya', 'Pilih tidak menyebutkan'].includes(formData.gender)) {
+    if (isProfileStep && !['Pria', 'Wanita'].includes(formData.gender)) {
       setSubmitError('Pilih gender terlebih dahulu.');
       return;
     }
@@ -1022,8 +1022,6 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <option value="" disabled>Pilih gender</option>
                         <option value="Wanita">Wanita</option>
                         <option value="Pria">Pria</option>
-                        <option value="Lainnya">Lainnya</option>
-                        <option value="Pilih tidak menyebutkan">Pilih tidak menyebutkan</option>
                       </select>
                     </div>
                     <div>

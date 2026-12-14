@@ -85,13 +85,6 @@ function isValidUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-function toLocalDateString(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
 function avatarInitials(name: string): string {
   const parts = (name || '?').trim().split(/\s+/).slice(0, 2);
   return parts.map((w) => w.charAt(0).toUpperCase()).join('') || '?';
@@ -1662,7 +1655,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       min={tomorrowStr}
                       value={bookingDate}
                       onChange={(e) => setBookingDate(e.target.value)}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                      style={{ colorScheme: 'light' }}
+                      className="w-full min-h-12 p-3 bg-white text-slate-900 border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
                     />
                   </div>
 

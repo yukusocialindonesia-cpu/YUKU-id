@@ -2613,7 +2613,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       onChange={(e) =>
                         setAvailabilityForm({ ...availabilityForm, specificDate: e.target.value })
                       }
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600"
+                      style={{ colorScheme: 'light' }}
+                      className="w-full p-2.5 bg-white text-slate-900 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600"
                     />
                   </div>
                 )}
@@ -2632,7 +2633,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       onChange={(e) =>
                         setAvailabilityForm({ ...availabilityForm, startTime: e.target.value })
                       }
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600"
+                      style={{ colorScheme: 'light' }}
+                      className="w-full p-2.5 bg-white text-slate-900 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600"
                     />
                   </div>
                   <div>

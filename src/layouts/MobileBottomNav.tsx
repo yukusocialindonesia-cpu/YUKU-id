@@ -94,7 +94,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
           ? '/profil-saya'
           : accessSnapshot?.capabilities.professionalProvider
             ? '/daftar-jasa-profesional'
-            : accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active')
+            : merchantWorkspaceAvailable
               ? '/merchant-center'
               : null;
 

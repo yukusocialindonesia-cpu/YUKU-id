@@ -281,12 +281,12 @@ BEGIN
     'public.enforce_talent_booking_availability()'::regprocedure
   ) INTO v_definition;
   v_updated := replace(v_definition,
-    'DECLARE' || E'\\n' || '  v_start_local TIMESTAMP;',
-    'DECLARE' || E'\\n' || '  v_timezone text;' || E'\\n' || '  v_start_local TIMESTAMP;'
+    'DECLARE' || E'\n' || '  v_start_local TIMESTAMP;',
+    'DECLARE' || E'\n' || '  v_timezone text;' || E'\n' || '  v_start_local TIMESTAMP;'
   );
   v_updated := replace(v_updated,
-    'BEGIN' || E'\\n' || '  v_start_local := NEW.start_time AT TIME ZONE ''Asia/Jakarta'';' || E'\\n' || '  v_end_local := NEW.end_time AT TIME ZONE ''Asia/Jakarta'';',
-    'BEGIN' || E'\\n' || '  SELECT public.indonesia_timezone_for_city(tp.city) INTO v_timezone FROM public.talent_profiles tp WHERE tp.id = NEW.talent_id;' || E'\\n' || '  v_timezone := COALESCE(v_timezone, ''Asia/Jakarta'');' || E'\\n' || '  v_start_local := NEW.start_time AT TIME ZONE v_timezone;' || E'\\n' || '  v_end_local := NEW.end_time AT TIME ZONE v_timezone;'
+    'BEGIN' || E'\n' || '  v_start_local := NEW.start_time AT TIME ZONE ''Asia/Jakarta'';' || E'\n' || '  v_end_local := NEW.end_time AT TIME ZONE ''Asia/Jakarta'';',
+    'BEGIN' || E'\n' || '  SELECT public.indonesia_timezone_for_city(tp.city) INTO v_timezone FROM public.talent_profiles tp WHERE tp.id = NEW.talent_id;' || E'\n' || '  v_timezone := COALESCE(v_timezone, ''Asia/Jakarta'');' || E'\n' || '  v_start_local := NEW.start_time AT TIME ZONE v_timezone;' || E'\n' || '  v_end_local := NEW.end_time AT TIME ZONE v_timezone;'
   );
   IF v_updated = v_definition OR position('v_timezone' in v_updated) = 0 THEN
     RAISE EXCEPTION 'Could not safely patch enforce_talent_booking_availability timezone expressions';

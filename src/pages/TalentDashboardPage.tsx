@@ -49,6 +49,7 @@ import { formatRupiah } from '../utils/formatters';
 import { sortActivityCategories } from '../utils/supabaseMarketplace';
 import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
+import { TalentAvailabilityDatePicker } from '../components/talent/TalentAvailabilityDatePicker';
 import { Modal } from '../components/common/Modal';
 import { PhotoCropEditor } from '../components/common/PhotoCropEditor';
 import { BookingChatModal } from '../components/chat/BookingChatModal';
@@ -2626,17 +2627,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <label htmlFor="avail-date" className="block font-bold text-slate-700 mb-1">
                       Tanggal Spesifik *
                     </label>
-                    <input
-                      id="avail-date"
-                      type="date"
-                      required
-                      min={minimumAvailabilityDate}
-                      style={{ colorScheme: 'light' }}
+                    <TalentAvailabilityDatePicker
                       value={availabilityForm.specificDate}
-                      onChange={(e) =>
-                        setAvailabilityForm({ ...availabilityForm, specificDate: e.target.value })
+                      minDate={minimumAvailabilityDate}
+                      onChange={(specificDate) =>
+                        setAvailabilityForm((current) => ({ ...current, specificDate }))
                       }
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600"
                     />
                   </div>
                 )}

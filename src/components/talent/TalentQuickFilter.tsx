@@ -13,12 +13,6 @@ function toMinutes(timeStr: string): number {
   return h * 60 + m;
 }
 
-function toLocalDateString(d: Date): string {
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${mm}-${dd}`;
-}
-
 /**
  * Talent dianggap "tersedia hari ini" jika masih punya jam buka yang belum lewat.
  * Jadwal tanggal khusus menimpa jadwal mingguan. Talent tanpa jadwal tidak dihitung.

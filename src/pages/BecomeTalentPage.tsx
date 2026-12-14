@@ -217,7 +217,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       } finally {
         if (isMounted) {
           setIsLoadingCategories(false);
-        }      }
+        }
+      }
     }
     loadCategories();
     return () => {
@@ -436,7 +437,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
           email: formData.email.trim(),
           password: formData.password,
-          options: {            data: {
+          options: {
+            data: {
               full_name: formData.fullName.trim(),
               phone_number: formData.phone.trim(),
               user_role: 'talent', // Niat onboarding saja; role database tetap Customer sampai RPC.
@@ -664,7 +666,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             typeof rpcData === 'object' && rpcData !== null && 'referrer_name' in rpcData
               ? String((rpcData as Record<string, unknown>).referrer_name)
               : 'Talent YUKU';
-          referralStatus = {            ok: true,
+          referralStatus = {
+            ok: true,
             message: `Kode referral ${trimmedReferral} berhasil ditautkan (diundang oleh ${refName}).`,
           };
           try {
@@ -913,3 +916,486 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <span className="text-[10px] bg-[#E7E7EB] text-[#53169D] font-bold px-2 py-0.5 rounded-full">
                     Sesi Aktif
                   </span>
+                </div>
+              )}
+
+              {!successInfo ? (
+                <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                  {/* Name & Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Nama Lengkap (sesuai KTP) *
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          required
+                          placeholder="Contoh: Sarah Dian Pratami"
+                          value={formData.fullName}
+                          disabled={Boolean(currentSessionUser)}
+                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Alamat Email Aktif *
+                      </label>
+                      <div className="relative">
+                        <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="email"
+                          required
+                          disabled={Boolean(currentSessionUser)}
+                          placeholder="nama@email.com"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Password & WhatsApp */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Nomor WhatsApp Aktif *
+                      </label>
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="tel"
+                          required
+                          placeholder="08123456789"
+                          value={formData.phone}
+                          disabled={Boolean(currentSessionUser)}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                        />
+                      </div>
+                      <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                        Digunakan untuk komunikasi resmi dan pemberitahuan dari YUKU. Nomor WhatsApp tidak ditampilkan kepada Customer.
+                      </p>
+                    </div>
+
+                    {!currentSessionUser && (
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">
+                          Kata Sandi Akun Baru * (min. 8 karakter)
+                        </label>
+                        <div className="relative">
+                          <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <input
+                            type="password"
+                            required
+                            minLength={8}
+                            placeholder="Minimal 8 karakter"
+                            value={formData.password}
+                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                            className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {currentSessionUser && talentStep === 2 && (
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">
+                          Lokasi Layanan *
+                        </label>
+                        <p className="text-[10px] text-slate-500 mb-1">Pilih kabupaten/kota tempat Anda menyediakan layanan.</p>
+                        <div className="relative">
+                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <input
+                            type="text"
+                            list="indonesia-regencies-list"
+                            required
+                            placeholder="Ketik atau pilih kabupaten/kota"
+                            autoComplete="off"
+                            value={formData.city}
+                            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                            className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <datalist id="indonesia-regencies-list">
+                    {INDONESIA_REGENCY_CITIES.map((city) => (
+                      <option key={city} value={city} />
+                    ))}
+                  </datalist>
+
+                  {currentSessionUser && (
+                    <>
+                  {talentStep === 2 && <>
+                  {/* Gender, Tanggal Lahir (KTP 18+), Hourly Rate */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Gender *</label>
+                      <div role="group" aria-label="Pilih gender" className="grid grid-cols-2 gap-2">
+                        {(['Pria', 'Wanita'] as const).map((gender) => (
+                          <button
+                            key={gender}
+                            type="button"
+                            aria-pressed={formData.gender === gender}
+                            onClick={() => setFormData((current) => ({ ...current, gender }))}
+                            className={`min-h-11 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#7024C9]/30 ${formData.gender === gender ? 'border-[#7024C9] bg-violet-50 text-[#53169D]' : 'border-slate-200 bg-slate-50 text-slate-600'}`}
+                          >
+                            {gender}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Tanggal Lahir Sesuai KTP *
+                      </label>
+                      <BirthDatePicker
+                        value={formData.dateOfBirth}
+                        maxDate={maxDobString}
+                        onChange={(date) => setFormData((current) => ({ ...current, dateOfBirth: date }))}
+                      />
+                    </div>
+                  </div>
+
+                  </>}
+
+                  {/* NIK e-KTP, foto KTP, dan selfie biasa */}
+                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 3)) && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Nomor Induk Kependudukan (NIK e-KTP)
+                      </label>
+                      <input
+                        type="password"
+                        inputMode="numeric"
+                        maxLength={16}
+                        placeholder="16 digit NIK e-KTP"
+                        value={formData.ktpNumber}
+                        onChange={(e) => setFormData({ ...formData, ktpNumber: e.target.value.replace(/\D/g, '') })}
+                        className="w-full p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                      />
+                      <p className="text-[10px] text-slate-500 mt-1">Masukkan 16 digit NIK sesuai e-KTP. Angka tidak ditampilkan saat diketik.</p>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Unggah Foto e-KTP (Dokumen Privat)
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            setKtpFile(e.target.files[0]);
+                          }
+                        }}
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                      />
+                      <span className="text-[10px] text-slate-500 mt-1 block">
+                        Pastikan seluruh bagian KTP terlihat dan tulisan terbaca jelas, tidak silau atau tertutup. Dokumen disimpan secara privat dan hanya diperiksa Admin YUKU.
+                      </span>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Unggah Foto Selfie Wajah (Dokumen Privat)
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                      />
+                      <span className="text-[10px] text-slate-500 mt-1 block">
+                        Ambil foto wajah dengan pencahayaan cukup dan wajah terlihat jelas. Tidak perlu memegang KTP. Foto bersifat privat dan hanya diperiksa Admin berwenang.
+                      </span>
+                    </div>
+                  </div>}
+
+                  {((isAndroidApp && talentStep === 3) || (!isAndroidApp && talentStep === 2)) && <>
+                  <div className="max-w-sm">
+                    <label className="block font-bold text-slate-700 mb-1">Tarif per Jam (Rp) *</label>
+                    <p className="text-[10px] text-slate-500 mb-1">Satu tarif berlaku untuk semua kategori aktivitas.</p>
+                    <input
+                      type="number"
+                      step="10000"
+                      min="50000"
+                      required
+                      value={formData.hourlyRate}
+                      onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                    />
+                  </div>
+                  {/* Headline & Foto Profil */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Deskripsi Singkat *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={150}
+                        placeholder="Contoh: Teman ngobrol asik & kulineran seru"
+                        value={formData.headline}
+                        onChange={(e) => setFormData({ ...formData, headline: e.target.value })}
+                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">
+                        Foto Profil Utama * <span className="font-normal text-slate-500">(JPG/PNG/WebP, maks. 10 MB; otomatis dikompres WebP)</span>
+                      </label>
+                      <div className="relative">
+                        <ImageIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={(e) => { const selected = e.target.files?.[0] || null; if (selected) setPendingAvatarFile(selected); e.target.value = ''; }}
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                        />
+                      </div>
+                      <p className="text-[10px] text-slate-500 mt-1">Gunakan foto yang jelas agar calon pengguna mudah mengenali profil Anda.</p>
+                      {avatarFile && (
+                        <p className="text-[11px] text-emerald-700 mt-1">Dipilih: {avatarFile.name}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Activity Checkboxes */}
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      Pilih Aktivitas yang Ingin Kamu Temani:
+                    </label>
+                    <p className="text-[10px] text-slate-500 mb-2">Pilih aktivitas yang sesuai dengan minat Anda. Contoh pada tiap kategori dapat membantu memberi gambaran layanan.</p>
+                    {isLoadingCategories ? (
+                      <div className="flex items-center gap-2 p-4 text-xs text-slate-500 bg-slate-50 rounded-lg">
+                        <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+                        <span>Memuat pilihan aktivitas...</span>
+                      </div>
+                    ) : categoryError ? (
+                      <div className="p-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg">
+                        {categoryError}
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {([
+                          { title: 'OFFLINE', description: 'Aktivitas bertemu langsung', items: categories.filter((act) => act.isOfflineAvailable) },
+                          { title: 'ONLINE', description: 'Aktivitas melalui chat, voice call, atau internet', items: categories.filter((act) => act.isOnlineAvailable) },
+                        ] as const).map((group) => (
+                          group.items.length > 0 && (
+                            <section key={group.title} className="space-y-2">
+                              <div>
+                                <h4 className="text-[11px] font-extrabold tracking-wider text-[#53169D]">{group.title}</h4>
+                                <p className="text-[11px] text-slate-500">{group.description}</p>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {group.items.map((act) => {
+                                  const isChecked = formData.selectedActivities.includes(act.id);
+                                  return (
+                                    <label
+                                      key={act.id}
+                                      className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
+                                        isChecked
+                                          ? 'bg-[#F4F4F6] border-[#6819C8] text-[#53169D] font-semibold'
+                                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                                      }`}
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={isChecked}
+                                        onChange={() => handleActivityToggle(act.id)}
+                                        className="accent-purple-700 rounded"
+                                      />
+                                      <span className="min-w-0 flex-1">
+                                        <span className="block">{act.title}</span>
+                                        {act.description && <span className="mt-0.5 block text-[10px] font-normal leading-snug text-slate-500">{act.description}</span>}
+                                        {act.examples.length > 0 && <span className="mt-0.5 block text-[10px] font-normal leading-snug text-slate-400">Contoh: {act.examples.join(', ')}</span>}
+                                      </span>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </section>
+                          )
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Short Bio */}
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      Tentang Dirimu *
+                    </label>
+                    <textarea
+                      rows={3}
+                      required
+                      placeholder="Ceritakan hobi, minat, dan aktivitas yang kamu sukai."
+                      value={formData.bio}
+                      onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                    />
+                  </div>
+
+                  {/* Optional Referral Code */}
+                  <div className="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200/80">
+                    <label
+                      htmlFor="talent-referral-code"
+                      className="flex items-center gap-1.5 font-bold text-slate-800 mb-1"
+                    >
+                      <Gift className="w-3.5 h-3.5 text-amber-600" />
+                      <span>Kode Referral Talent Pengundang (Opsional)</span>
+                    </label>
+                    <input
+                      id="talent-referral-code"
+                      type="text"
+                      maxLength={20}
+                      placeholder="Contoh: YUKU-A1B2C3D4"
+                      value={formData.referralCode}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          referralCode: e.target.value.toUpperCase().replace(/\s+/g, ''),
+                        })
+                      }
+                      className="w-full p-2.5 bg-white border border-amber-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs font-mono uppercase"
+                    />
+                    <p className="text-[10px] text-slate-500 mt-1">
+                      Isi jika Anda diundang bergabung oleh sesama Talent YUKU (hanya berlaku 1 kali & permanen).
+                    </p>
+                  </div>
+                  </>}
+
+                  {((isAndroidApp && talentStep === 4) || (!isAndroidApp && talentStep === 3)) && <div className="space-y-2 pt-2 border-t border-slate-100">
+                    <label className="flex items-start gap-2 text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={formData.agreeAge18}
+                        onChange={(e) => setFormData({ ...formData, agreeAge18: e.target.checked })}
+                        className="accent-purple-700 rounded mt-0.5"
+                      />
+                      <span>
+                        Saya menyatakan telah <strong>berusia minimal 18 tahun</strong> dan bersedia
+                        melakukan verifikasi KTP resmi.
+                      </span>
+                    </label>
+
+                    <label className="flex items-start gap-2 text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={formData.agreeTerms}
+                        onChange={(e) => setFormData({ ...formData, agreeTerms: e.target.checked })}
+                        className="accent-purple-700 rounded mt-0.5"
+                      />
+                      <span>
+                        Saya memahami bahwa YUKU <strong>bukan aplikasi kencan</strong> dan menyetujui
+                        seluruh Syarat & Ketentuan serta kebijakan anti-layanan seksual.
+                      </span>
+                    </label>
+                  </div>}
+
+                    </>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full min-h-12 px-4 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>{currentSessionUser ? 'Mengirim Pendaftaran Talent...' : 'Membuat Akun YUKU...'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>{currentSessionUser ? (isAndroidApp ? (talentStep === 2 ? 'Lanjut ke Layanan' : talentStep === 3 ? 'Lanjut ke Verifikasi' : 'Kirim Pendaftaran Talent') : (talentStep === 2 ? 'Lanjut ke Verifikasi Identitas' : 'Kirim Pendaftaran Talent')) : 'Buat Akun & Lanjutkan'}</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              ) : (
+                <div className="py-8 text-center space-y-4">
+                  <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-9 h-9" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    {successInfo.emailNeedsConfirmation
+                      ? 'Akun Berhasil Dibuat. Tinggal Satu Langkah Lagi!'
+                      : 'Pendaftaran Talent Berhasil Dikirim'}
+                  </h3>
+                  <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+                    {successInfo.emailNeedsConfirmation ? (
+                      <>
+                        Akun Anda (<code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-purple-900">{successInfo.email}</code>) sudah dibuat. Tahap profil dan dokumen Talent <strong>belum dikirim</strong>; lanjutkan setelah email dikonfirmasi dan Anda masuk kembali.
+                      </>
+                    ) : (
+                      <>
+                        Data pendaftaran Talent Anda sudah kami terima. Tim YUKU akan meninjau profil dan dokumen identitas Anda sebelum profil ditampilkan di katalog publik.
+                      </>
+                    )}
+                  </p>
+
+                  {successInfo.emailNeedsConfirmation ? (
+                    <div className="p-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
+                      <div className="font-bold flex items-center gap-1.5">
+                        <Mail className="w-4 h-4 text-amber-700" />
+                        <span>Konfirmasi Email Anda</span>
+                      </div>
+                      <p className="text-[11px] text-amber-800 leading-relaxed">
+                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, login dengan akun yang sama. Nama, email, dan WhatsApp tidak perlu diisi ulang. Anda akan melanjutkan ke data profil, tanggal lahir, persetujuan, foto profil, dan dokumen KTP.
+                      </p>
+                      <ResendConfirmation email={successInfo.email} startCooldown />
+                    </div>
+                  ) : (
+                    <div className="p-4 bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
+                      <div className="font-bold flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
+                        <span>Tahap Kurasi & Verifikasi Identitas</span>
+                      </div>
+                      <p className="text-[11px] text-[#53169D] leading-relaxed">
+                        Pendaftaran Anda sedang menunggu pemeriksaan. Tim YUKU akan meninjau kelengkapan identitas resmi sebelum profil ditampilkan di katalog publik.
+                      </p>
+                    </div>
+                  )}
+
+                  {successInfo.referralStatus && (
+                    <div
+                      className={`p-3.5 rounded-xl border text-xs text-left max-w-md mx-auto flex items-start gap-2 ${
+                        successInfo.referralStatus.ok
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                          : 'bg-amber-50 border-amber-200 text-amber-900'
+                      }`}
+                    >
+                      <Gift className="w-4 h-4 shrink-0 mt-0.5" />
+                      <p className="leading-relaxed">{successInfo.referralStatus.message}</p>
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button
+                      onClick={() => onNavigate('/talent')}
+                      className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
+                    >
+                      Lihat Katalog Talent
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </>
+  );
+};

@@ -1,4 +1,5 @@
 import { TalentAvailabilityRow } from '../types/database';
+import { getDateStringDayOfWeek, getIndonesiaTimeLabel } from './indonesiaTimezones';
 
 export const DAY_OF_WEEK_OPTIONS: { value: number; label: string; shortLabel: string }[] = [
   { value: 1, label: 'Senin', shortLabel: 'Sen' },
@@ -39,17 +40,19 @@ export function checkBookingAgainstAvailability(
   slots: TalentAvailabilityRow[],
   bookingDate: string,
   bookingTime: string,
-  durationHours: number
+  durationHours: number,
+  city?: string | null
 ): AvailabilityCheckResult {
   if (!slots || slots.length === 0) {
     return { hasSchedule: false, isAvailable: false, reason: 'Talent belum mengatur jadwal ketersediaan.' };
   }
 
-  const parsedDate = new Date(`${bookingDate}T00:00:00`);
-  if (Number.isNaN(parsedDate.getTime())) {
+  const dateParts = bookingDate.split('-').map(Number);
+  if (dateParts.length !== 3 || dateParts.some((part) => !Number.isFinite(part)) || getDateStringDayOfWeek(bookingDate) < 0) {
     return { hasSchedule: true, isAvailable: false, reason: 'Tanggal pertemuan tidak valid.' };
   }
 
+  const timeLabel = getIndonesiaTimeLabel(city);
   const startMin = toMinutes(bookingTime);
   const endMin = startMin + durationHours * 60;
 
@@ -79,7 +82,7 @@ export function checkBookingAgainstAvailability(
       return {
         hasSchedule: true,
         isAvailable: false,
-        reason: `Pada tanggal ini Talent hanya tersedia pukul ${windows} WIB.`,
+        reason: `Pada tanggal ini Talent hanya tersedia pukul ${windows} ${timeLabel}.`,
       };
     }
 
@@ -101,7 +104,7 @@ export function checkBookingAgainstAvailability(
     return { hasSchedule: true, isAvailable: false, reason: 'Talent belum mengatur jadwal rutin. Pemesanan hanya tersedia pada tanggal khusus yang tercantum.' };
   }
 
-  const dayOfWeek = parsedDate.getDay();
+  const dayOfWeek = getDateStringDayOfWeek(bookingDate);
   const matchingDaySlots = weeklySlots.filter((s) => s.day_of_week === dayOfWeek);
   const matchingDayAvailable = matchingDaySlots.filter((s) => s.is_available);
   const blockedWeeklyOverlap = matchingDaySlots.some(
@@ -131,7 +134,7 @@ export function checkBookingAgainstAvailability(
     return {
       hasSchedule: true,
       isAvailable: false,
-      reason: `Pada hari ${getDayOfWeekLabel(dayOfWeek)}, Talent tersedia pukul ${windows} WIB.`,
+      reason: `Pada hari ${getDayOfWeekLabel(dayOfWeek)}, Talent tersedia pukul ${windows} ${timeLabel}.`,
     };
   }
 

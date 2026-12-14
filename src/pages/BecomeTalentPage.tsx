@@ -15,7 +15,6 @@ import {
   User,
   Phone,
   MapPin,
-  Calendar,
   Image as ImageIcon,
 } from 'lucide-react';
 import { YUKU_BUSINESS_RULES } from '../utils/businessRules';
@@ -28,6 +27,7 @@ import { getEmailConfirmationRedirect } from '../lib/authRedirect';
 import { useAuth } from '../contexts/AuthContext';
 import { INDONESIA_REGENCY_CITIES } from '../utils/indonesiaRegencies';
 import { PhotoCropEditor } from '../components/common/PhotoCropEditor';
+import { BirthDatePicker } from '../components/common/BirthDatePicker';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { ResendConfirmation } from '../components/auth/ResendConfirmation';
 
@@ -995,17 +995,11 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       <label className="block font-bold text-slate-700 mb-1">
                         Tanggal Lahir Sesuai KTP *
                       </label>
-                      <div className="relative">
-                        <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="date"
-                          max={maxDobString}
-                          required
-                          value={formData.dateOfBirth}
-                          onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                        />
-                      </div>
+                      <BirthDatePicker
+                        value={formData.dateOfBirth}
+                        maxDate={maxDobString}
+                        onChange={(date) => setFormData((current) => ({ ...current, dateOfBirth: date }))}
+                      />
                     </div>
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">

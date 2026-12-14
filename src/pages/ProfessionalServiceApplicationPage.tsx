@@ -58,7 +58,7 @@ const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'
 const maxFileSize = 10 * 1024 * 1024;
 
 export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate }) => {
-  const { user } = useAuth();
+  const { user, isAuthLoading } = useAuth();
   const [categories, setCategories] = useState<{ id: string; title: string; items: Subcategory[] }[]>([]);
   const [profileName, setProfileName] = useState('');
   const [profileCity, setProfileCity] = useState('');
@@ -361,6 +361,16 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setSubmitting(false);
     }
   };
+
+  if (isAuthLoading) return (
+    <main className="yuku-professional-application-state min-h-[70vh] bg-[#F7F7F8] px-3 py-7 sm:px-4 sm:py-10" aria-live="polite">
+      <section className="mx-auto max-w-lg rounded-3xl border border-[#E7E7EB] bg-white p-5 text-center shadow-sm sm:p-6">
+        <Loader2 className="mx-auto h-9 w-9 animate-spin text-violet-700" />
+        <h1 className="mt-3 text-lg font-extrabold text-slate-900">Memeriksa sesi akun...</h1>
+        <p className="mt-2 text-sm text-slate-500">Mohon tunggu sebentar.</p>
+      </section>
+    </main>
+  );
 
   if (user && !loading && !providerSchemaReady) return (
     <main className="yuku-professional-application-state min-h-[70vh] bg-[#F7F7F8] px-3 py-7 sm:px-4 sm:py-10">

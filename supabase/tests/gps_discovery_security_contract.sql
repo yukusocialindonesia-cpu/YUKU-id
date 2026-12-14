@@ -11,9 +11,7 @@ BEGIN
   IF position('security definer' in lower(v_nearest_def)) = 0
      OR position('auth.uid()' in lower(v_nearest_def)) = 0
      OR position('customer_profiles' in lower(v_nearest_def)) = 0
-     OR position('account_status' in lower(v_nearest_def)) = 0
      OR position('u.role::text = ''customer''' in lower(v_nearest_def)) > 0
-     OR position('account_status' in lower(v_nearest_def)) = 0
      OR position('is_talent_profile_publicly_visible' in lower(v_nearest_def)) = 0
      OR position('is_accepting_bookings' in lower(v_nearest_def)) = 0
      OR position('approval_status' in lower(v_nearest_def)) = 0

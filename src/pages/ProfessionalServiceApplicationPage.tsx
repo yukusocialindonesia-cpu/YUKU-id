@@ -80,6 +80,18 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [supportingFile, setSupportingFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
   const [providerSchemaReady, setProviderSchemaReady] = useState(true);
+  const [eligibility, setEligibility] = useState<{
+    loading: boolean;
+    accountStatus: string | null;
+    ageVerified: boolean;
+    ktpStatus: string | null;
+    error: string | null;
+  }>({ loading: true, accountStatus: null, ageVerified: false, ktpStatus: null, error: null });
+  const canSubmitApplication = !eligibility.loading
+    && !eligibility.error
+    && eligibility.accountStatus === 'active'
+    && eligibility.ageVerified
+    && eligibility.ktpStatus === 'verified';
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -106,10 +118,12 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setExistingSupportingPath(null);
       setCredentialFile(null);
       setSupportingFile(null);
+      setEligibility({ loading: false, accountStatus: null, ageVerified: false, ktpStatus: null, error: null });
       setLoading(false);
       return;
     }
     setLoading(true);
+    setEligibility({ loading: true, accountStatus: null, ageVerified: false, ktpStatus: null, error: null });
     setCategories([]);
     setApplications([]);
     setStatusHistory({});
@@ -119,7 +133,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     setProfileBio('');
     setError('');
     setSuccess('');
-    const [{ data: categoryRows, error: categoryError }, { data: applicationRows, error: applicationError }, { data: professionalProfile, error: professionalProfileError }] = await Promise.all([
+    const [{ data: categoryRows, error: categoryError }, { data: applicationRows, error: applicationError }, { data: professionalProfile, error: professionalProfileError }, { data: accountRow, error: accountError }, { data: identityRow, error: identityError }] = await Promise.all([
       supabase.from('professional_service_categories')
         .select('id,title,professional_service_subcategories(id,title,description,verification_level,delivery_modes,category_id)')
         .eq('is_active', true)
@@ -130,8 +144,17 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         .eq('applicant_id', user.id)
         .order('created_at', { ascending: false }),
       supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio').eq('user_id', user.id).maybeSingle(),
+      supabase.from('users').select('account_status,is_verified_18').eq('id', user.id).maybeSingle(),
+      supabase.from('user_identities').select('ktp_verification_status').eq('id', user.id).maybeSingle(),
     ]);
     if (!isCurrent()) return;
+    setEligibility({
+      loading: false,
+      accountStatus: accountRow?.account_status || null,
+      ageVerified: accountRow?.is_verified_18 === true,
+      ktpStatus: identityRow?.ktp_verification_status || null,
+      error: accountError || identityError ? 'Status akun dan verifikasi belum dapat diperiksa. Muat ulang halaman sebelum mengirim pengajuan.' : null,
+    });
     const ownedApplicationIds = (applicationRows || []).map((application) => application.id);
     const { data: historyRows, error: historyError } = ownedApplicationIds.length
       ? await supabase.from('professional_service_application_status_history')
@@ -208,6 +231,10 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     setError('');
     setSuccess('');
     if (!user) { setError('Silakan masuk ke akun YUKU terlebih dahulu.'); return; }
+    if (!canSubmitApplication) {
+      setError('Selesaikan verifikasi akun, usia 18+, dan KTP terlebih dahulu sebelum mengirim atau memperbaiki pengajuan.');
+      return;
+    }
     if (profileName.trim().length < 2) { setError('Isi nama tampilan profesional minimal 2 karakter.'); return; }
     if (profileCity.trim().length < 2) { setError('Isi kota domisili profil profesional.'); return; }
     if (profileHeadline.trim().length < 3) { setError('Isi judul keahlian profesional minimal 3 karakter.'); return; }
@@ -370,8 +397,16 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       <div className="mx-auto mt-4 max-w-3xl space-y-3 px-3 sm:mt-5 sm:space-y-4 sm:px-4">
         {success && <div className="flex gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900"><CheckCircle2 className="h-4 w-4 shrink-0"/>{success}</div>}
         {error && <div className="flex gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900"><AlertCircle className="h-4 w-4 shrink-0"/>{error}</div>}
+        {eligibility.loading
+          ? <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600">Memeriksa status akun dan verifikasi sebelum pengajuan...</div>
+          : eligibility.error
+            ? <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Verifikasi belum dapat diperiksa.</strong><p className="mt-1">{eligibility.error}</p><button type="button" onClick={() => void load()} className="mt-3 rounded-lg bg-amber-900 px-3 py-2 font-bold text-white">Periksa kembali</button></div>
+            : !canSubmitApplication
+              ? <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Selesaikan verifikasi sebelum mendaftar.</strong><ul className="mt-2 list-disc space-y-1 pl-4">{eligibility.accountStatus !== 'active' && <li>Akun harus berstatus aktif.</li>}{!eligibility.ageVerified && <li>Verifikasi usia 18+ belum selesai.</li>}{eligibility.ktpStatus !== 'verified' && <li>Verifikasi KTP {eligibility.ktpStatus === 'pending_review' ? 'sedang diperiksa' : eligibility.ktpStatus === 'rejected' ? 'ditolak dan perlu diperbaiki' : 'belum selesai'}.</li>}</ul><button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="mt-3 rounded-lg bg-[#6819C8] px-3 py-2 font-bold text-white">Buka Verifikasi Identitas</button></div>
+              : <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><ShieldCheck className="mr-1 inline h-4 w-4"/> Verifikasi akun, usia, dan KTP sudah memenuhi syarat pengajuan.</div>}
 
         <form onSubmit={submit} className="space-y-4 rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-6">
+          <fieldset disabled={!canSubmitApplication || submitting || loading} className="min-w-0 space-y-4 disabled:cursor-not-allowed">
           <section><h2 className="text-sm font-extrabold text-slate-900">Profil penyedia profesional</h2><p className="mt-1 text-[11px] text-slate-500">Profil ini berdiri sendiri dan tidak membuat profil Companion. Profil baru tampil publik setelah layanan disetujui Admin.</p></section>
           <label className="block text-xs font-bold text-slate-700">Nama tampilan profesional<input value={profileName} onChange={(e) => setProfileName(e.target.value)} maxLength={100} required placeholder="Nama yang ingin ditampilkan" className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100" /></label>
           <label className="block text-xs font-bold text-slate-700">Kota domisili<input value={profileCity} onChange={(e) => setProfileCity(e.target.value)} maxLength={100} required placeholder="Contoh: Bogor" className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs outline-none focus:border-violet-500" /></label>
@@ -403,7 +438,8 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
           <label className="block rounded-xl border border-dashed border-violet-300 bg-[#F4F4F6] p-3.5 sm:p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><Upload className="h-4 w-4 text-violet-700"/> Sertifikat, izin, SIM, atau bukti kompetensi {requiresCredential ? '(wajib)' : '(jika ada)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setCredentialFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{credentialFile ? <span className="mt-2 block text-[10px] text-emerald-700">{credentialFile.name}</span> : existingCredentialPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <label className="block rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><FileCheck2 className="h-4 w-4 text-violet-700"/> Portofolio, bukti pengalaman, atau dokumen referensi {requiresSupportingEvidence ? '(wajib untuk verifikasi referensi)' : '(opsional)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setSupportingFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{supportingFile ? <span className="mt-2 block text-[10px] text-emerald-700">{supportingFile.name}</span> : existingSupportingPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <div className="rounded-xl bg-amber-50 p-3 text-[10px] leading-relaxed text-amber-900"><strong>Catatan:</strong> Unggah hanya dokumen milik Anda dan tutupi nomor/data yang tidak diperlukan bila memungkinkan. Untuk profesi berizin, dokumen harus masih berlaku dan sesuai ruang lingkup layanan. Persetujuan YUKU bukan pengganti izin resmi, dan pengajuan yang disetujui belum otomatis membuka pemesanan.</div>
-          <button disabled={submitting || loading} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] text-xs font-extrabold text-white disabled:opacity-50">{submitting ? <><Loader2 className="h-4 w-4 animate-spin"/> Mengirim pengajuan...</> : editingApplicationId ? 'Kirim ulang setelah perbaikan' : 'Kirim pengajuan untuk diperiksa'}</button>
+          <button disabled={!canSubmitApplication || submitting || loading} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] text-xs font-extrabold text-white disabled:opacity-50">{submitting ? <><Loader2 className="h-4 w-4 animate-spin"/> Mengirim pengajuan...</> : editingApplicationId ? 'Kirim ulang setelah perbaikan' : 'Kirim pengajuan untuk diperiksa'}</button>
+          </fieldset>
         </form>
 
         <section className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-5">

@@ -361,6 +361,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
     setIsSubmitting(true);
 
+    // Track newly uploaded identity evidence until its database paths are saved.
+    const uploadedIdentityEvidencePaths: string[] = [];
+    let identityEvidenceSaved = false;
+
     try {
       let activeUserId = currentSessionUser?.id;
 
@@ -598,6 +602,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             throw new Error(`Gagal mengunggah dokumen KTP: ${uploadError?.message || 'Upload gagal'}`);
           }
           uploadedKtpPath = storagePath;
+          uploadedIdentityEvidencePaths.push(storagePath);
         }
 
         let uploadedSelfiePath: string | null = null;
@@ -612,6 +617,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
           }
           uploadedSelfiePath = selfiePath;
+          uploadedIdentityEvidencePaths.push(selfiePath);
         }
 
         const identityFields: Record<string, any> = {
@@ -637,6 +643,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         if (identityError) {
           throw new Error(`Gagal menyimpan data identitas legal: ${identityError.message}`);
         }
+        identityEvidenceSaved = true;
       }
 
       // 7. Apply optional referral code (1-tier permanent, anti self-referral)
@@ -690,6 +697,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         referralStatus,
       });
     } catch (err: any) {
+      if (!identityEvidenceSaved && uploadedIdentityEvidencePaths.length > 0) {
+        const { error: cleanupError } = await supabase.storage
+          .from('ktp-documents')
+          .remove(uploadedIdentityEvidencePaths);
+        if (cleanupError) {
+          console.warn('Berkas identitas Talent yang gagal disimpan perlu dibersihkan:', cleanupError.message);
+        }
+      }
       setSubmitError(err?.message || 'Terjadi kesalahan sistem saat memproses pendaftaran.');
     } finally {
       setIsSubmitting(false);

@@ -679,14 +679,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className={`relative isolate w-full min-w-0 bg-[#F7F7F8] py-7 sm:py-12 ${isAndroidApp ? "pt-[72px]" : ""}`}>
+    <div className={`relative isolate w-full min-w-0 bg-[#F7F7F8] ${isAndroidApp ? "py-4 pt-[72px]" : "py-7 sm:py-12"}`}>
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-7 max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white px-4 py-6 text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9 sm:py-8">
+        <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-5 px-4 py-4" : "mb-7 px-4 py-6 sm:px-9 sm:py-8"}`}>
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
             Peluang Karier Fleksibel
           </span>
-          <h1 className="text-[clamp(1.45rem,5.4vw,3rem)] leading-tight font-black text-[#1E0938] tracking-tight mb-4">
+          <h1 className={`leading-tight font-black text-[#1E0938] tracking-tight ${isAndroidApp ? "mb-3 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
             Daftar Jadi Talent YUKU
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -695,22 +695,22 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         </div>
 
         {/* Business Rules Spec Box (Transparent earnings) */}
-        <div className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 mb-7">
-          <div className="h-full min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)]">
+        <div className={`grid grid-cols-2 items-stretch sm:grid-cols-2 lg:grid-cols-4 ${isAndroidApp ? "gap-2 mb-5" : "gap-3 sm:gap-4 mb-7"}`}>
+          <div className={`h-full min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] ${isAndroidApp ? "p-3" : "p-4 sm:p-5"}`}>
             <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Sistem Penghasilan
             </span>
-            <div className="mt-2 text-[clamp(1rem,3.8vw,1.25rem)] leading-tight font-extrabold tracking-tight text-[#6819C8]">Adil & Transparan</div>
+            <div className={`mt-2 leading-tight font-extrabold tracking-tight text-[#6819C8] ${isAndroidApp ? "text-[clamp(.9rem,3.5vw,1.05rem)]" : "text-[clamp(1rem,3.8vw,1.25rem)]"}`}>Adil & Transparan</div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Dapatkan penghasilan dari setiap sesi aktivitas.
             </p>
           </div>
 
-          <div className="h-full min-w-0 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] sm:p-5">
+          <div className={`h-full min-w-0 rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_18px_45px_-30px_rgba(76,29,149,0.35)] ring-1 ring-slate-200/70 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(76,29,149,0.4)] ${isAndroidApp ? "p-3" : "p-4 sm:p-5"}`}>
             <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Program Komunitas
             </span>
-            <div className="mt-2 text-[clamp(1rem,3.8vw,1.25rem)] leading-tight font-extrabold tracking-tight text-amber-600">Apresiasi Rekan</div>
+            <div className={`mt-2 leading-tight font-extrabold tracking-tight text-amber-600 ${isAndroidApp ? "text-[clamp(.9rem,3.5vw,1.05rem)]" : "text-[clamp(1rem,3.8vw,1.25rem)]"}`}>Apresiasi Rekan</div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Raih bonus dengan mengajak rekan bergabung sebagai Talent.
             </p>
@@ -720,7 +720,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Minimal Pencairan
             </span>
-            <div className="mt-2 whitespace-nowrap text-[clamp(1.05rem,4vw,1.5rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <div className={`mt-2 whitespace-nowrap leading-tight font-extrabold tracking-tight text-slate-900 ${isAndroidApp ? "text-[clamp(1rem,3.8vw,1.2rem)]" : "text-[clamp(1.05rem,4vw,1.5rem)]"}`}>
               {formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
@@ -732,7 +732,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Kepatuhan Usia
             </span>
-            <div className="mt-2 text-[clamp(1.1rem,4vw,1.5rem)] leading-tight font-extrabold tracking-tight text-fuchsia-700">18+ Tahun</div>
+            <div className={`mt-2 leading-tight font-extrabold tracking-tight text-fuchsia-700 ${isAndroidApp ? "text-[clamp(1rem,3.8vw,1.2rem)]" : "text-[clamp(1.1rem,4vw,1.5rem)]"}`}>18+ Tahun</div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Verifikasi menggunakan e-KTP.
             </p>

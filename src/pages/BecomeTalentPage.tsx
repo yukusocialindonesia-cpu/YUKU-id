@@ -320,12 +320,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     const supportsOffline = selectedCategoryRows.some((category) => category.isOfflineAvailable);
     const supportsOnline = selectedCategoryRows.some((category) => category.isOnlineAvailable);
     const derivedServiceMode = supportsOffline && supportsOnline ? 'Offline & Online' : supportsOffline ? 'Offline Only' : 'Online Only';
+    const rateNum = parseInt(formData.hourlyRate, 10);
     if (isServiceStep || isIdentityStep) {
       if (formData.selectedActivities.length === 0 || selectedCategoryRows.length === 0 || (!supportsOffline && !supportsOnline)) {
         setSubmitError('Pilih minimal satu kategori aktivitas yang memiliki mode layanan tersedia.');
         return;
       }
-      const rateNum = parseInt(formData.hourlyRate, 10);
       if (isNaN(rateNum) || rateNum < 50000) {
         setSubmitError('Usulan tarif minimal adalah Rp 50.000 / jam.');
         return;

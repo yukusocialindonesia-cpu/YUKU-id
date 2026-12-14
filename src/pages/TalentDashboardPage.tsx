@@ -749,12 +749,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Financial Calculations (derived from talent_earnings ledger)
   const completedBookings = bookings.filter((b) => b.status === 'completed');
 
-  // Ringkasan prioritas Android: gunakan data booking aktual, tanpa angka contoh.
-  const pendingActionBookings = bookings.filter((booking) => booking.status === 'paid_held_in_escrow');
-  const nextConfirmedBooking = bookings
-    .filter((booking) => booking.status === 'confirmed_by_talent' && new Date(booking.start_time).getTime() >= Date.now())
-    .sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime())[0] ?? null;
-
   const availableBookingBalance = earnings
     .filter((e) => e.status === 'available_for_payout' || e.status === 'partially_paid_out')
     .reduce(
@@ -2065,41 +2059,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <div className="yuku-talent-priority-heading">
               <span className="yuku-talent-priority-icon"><AlertCircle className="h-5 w-5" /></span>
               <div className="min-w-0">
-                <h2>Pesanan Perlu Tindakan</h2>
-                <p>{pendingActionBookings.length > 0 ? `${pendingActionBookings.length} pesanan sudah dibayar dan menunggu konfirmasi kamu.` : 'Tidak ada pesanan yang menunggu konfirmasi saat ini.'}</p>
-              </div>
-              <strong className="yuku-talent-priority-count">{pendingActionBookings.length}</strong>
-            </div>
-            <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="yuku-talent-priority-action">
-              {pendingActionBookings.length > 0 ? 'Periksa pesanan' : 'Lihat pesanan'} <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="yuku-talent-next-booking">
-            <div className="yuku-talent-next-booking-title">
-              <Calendar className="h-5 w-5" />
-              <h2>Jadwal Terdekat</h2>
-            </div>
-            {nextConfirmedBooking ? (
-              <>
-                <p className="yuku-talent-next-booking-name">{nextConfirmedBooking.activity_title || 'Aktivitas YUKU'}</p>
-                <p className="yuku-talent-next-booking-meta">
-                  {new Date(nextConfirmedBooking.start_time).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
-                </p>
-                <p className="yuku-talent-next-booking-meta">{nextConfirmedBooking.meeting_location_name || 'Lokasi mengikuti detail pesanan'}</p>
-              </>
-            ) : (
-              <p className="yuku-talent-next-booking-empty">Belum ada jadwal terkonfirmasi mendatang.</p>
-            )}
-            <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="yuku-talent-priority-link">
-              Buka jadwal dan detail pesanan <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </section>
-
-        {/* 4 Financial & Operational Metric Cards */}
-        <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-          {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
+      
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
               <DollarSign className="w-4 h-4 text-amber-400" />
@@ -2276,7 +2236,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {activeTab === 'bookings' && (
           <div className="space-y-4">
             {/* Filter Sub-nav */}
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <div className="yuku-talent-booking-filters flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-400 font-semibold mr-1">Filter:</span>
               {[
                 { label: 'Semua', val: 'all' },
@@ -2311,7 +2271,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <p className="text-xs text-slate-500">Memuat daftar pesanan...</p>
               </div>
             ) : filteredBookings.length === 0 ? (
-              <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
+              <div className="yuku-talent-empty-state py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
                 <Calendar className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-sm font-bold text-slate-800">
                   Tidak Ada Pesanan Pada Kategori Ini

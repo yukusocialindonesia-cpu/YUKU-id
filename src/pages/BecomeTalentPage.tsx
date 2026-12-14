@@ -361,6 +361,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
     setIsSubmitting(true);
 
+    // Keep cleanup tracking outside try so the catch handler can access it.
+    const uploadedEvidencePaths: string[] = [];
+
     try {
       let activeUserId = currentSessionUser?.id;
 
@@ -584,6 +587,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         ['pending_review', 'verified'].includes(existingIdentity.ktp_verification_status)
       );
 
+      // Newly uploaded evidence is retained only after its database paths are saved.
       if (!identityAlreadySubmitted) {
         // Upload KTP and selfie only while identity evidence is still editable.
         let uploadedKtpPath: string | null = null;
@@ -598,6 +602,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             throw new Error(`Gagal mengunggah dokumen KTP: ${uploadError?.message || 'Upload gagal'}`);
           }
           uploadedKtpPath = storagePath;
+          uploadedEvidencePaths.push(storagePath);
         }
 
         let uploadedSelfiePath: string | null = null;
@@ -612,6 +617,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             throw new Error(`Gagal mengunggah foto selfie: ${selfieUploadError?.message || 'Upload gagal'}`);
           }
           uploadedSelfiePath = selfiePath;
+          uploadedEvidencePaths.push(selfiePath);
         }
 
         const identityFields: Record<string, any> = {
@@ -637,6 +643,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         if (identityError) {
           throw new Error(`Gagal menyimpan data identitas legal: ${identityError.message}`);
         }
+
+        // The identity row now references both objects; retain them permanently.
+        uploadedEvidencePaths.length = 0;
       }
 
       // 7. Apply optional referral code (1-tier permanent, anti self-referral)
@@ -690,6 +699,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         referralStatus,
       });
     } catch (err: any) {
+      // Avoid orphaning private KTP/selfie files when the second upload or DB save fails.
+      if (uploadedEvidencePaths.length > 0) {
+        const { error: cleanupError } = await supabase.storage
+          .from('ktp-documents')
+          .remove(uploadedEvidencePaths);
+        if (cleanupError) {
+          console.warn('Berkas identitas yang gagal disimpan perlu dibersihkan:', cleanupError.message);
+        }
+      }
       setSubmitError(err?.message || 'Terjadi kesalahan sistem saat memproses pendaftaran.');
     } finally {
       setIsSubmitting(false);

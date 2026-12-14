@@ -749,6 +749,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Financial Calculations (derived from talent_earnings ledger)
   const completedBookings = bookings.filter((b) => b.status === 'completed');
 
+  // Ringkasan prioritas Android: gunakan data booking aktual, tanpa angka contoh.
+  const pendingActionBookings = bookings.filter((booking) => booking.status === 'paid_held_in_escrow');
+  const nextConfirmedBooking = bookings
+    .filter((booking) => booking.status === 'confirmed_by_talent' && new Date(booking.start_time).getTime() >= Date.now())
+    .sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime())[0] ?? null;
+
   const availableBookingBalance = earnings
     .filter((e) => e.status === 'available_for_payout' || e.status === 'partially_paid_out')
     .reduce(
@@ -2051,6 +2057,43 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
             Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
           </p>
+        </section>
+
+        {/* Ringkasan tindakan cepat — khusus aplikasi Android, memakai data booking aktual. */}
+        <section className="yuku-talent-mobile-priority hidden" aria-label="Prioritas Talent">
+          <div className="yuku-talent-priority-card">
+            <div className="yuku-talent-priority-heading">
+              <span className="yuku-talent-priority-icon"><AlertCircle className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <h2>Pesanan Perlu Tindakan</h2>
+                <p>{pendingActionBookings.length > 0 ? `${pendingActionBookings.length} pesanan sudah dibayar dan menunggu konfirmasi kamu.` : 'Tidak ada pesanan yang menunggu konfirmasi saat ini.'}</p>
+              </div>
+              <strong className="yuku-talent-priority-count">{pendingActionBookings.length}</strong>
+            </div>
+            <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="yuku-talent-priority-action">
+              {pendingActionBookings.length > 0 ? 'Periksa pesanan' : 'Lihat pesanan'} <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="yuku-talent-next-booking">
+            <div className="yuku-talent-next-booking-title">
+              <Calendar className="h-5 w-5" />
+              <h2>Jadwal Terdekat</h2>
+            </div>
+            {nextConfirmedBooking ? (
+              <>
+                <p className="yuku-talent-next-booking-name">{nextConfirmedBooking.activity_title || 'Aktivitas YUKU'}</p>
+                <p className="yuku-talent-next-booking-meta">
+                  {new Date(nextConfirmedBooking.start_time).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                </p>
+                <p className="yuku-talent-next-booking-meta">{nextConfirmedBooking.meeting_location_name || 'Lokasi mengikuti detail pesanan'}</p>
+              </>
+            ) : (
+              <p className="yuku-talent-next-booking-empty">Belum ada jadwal terkonfirmasi mendatang.</p>
+            )}
+            <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="yuku-talent-priority-link">
+              Buka jadwal dan detail pesanan <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </section>
 
         {/* 4 Financial & Operational Metric Cards */}

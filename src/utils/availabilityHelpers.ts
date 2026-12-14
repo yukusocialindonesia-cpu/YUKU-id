@@ -48,7 +48,7 @@ export function checkBookingAgainstAvailability(
   }
 
   const dateParts = bookingDate.split('-').map(Number);
-  if (dateParts.length !== 3 || dateParts.some((part) => !Number.isFinite(part)) || getDateStringDayOfWeek(bookingDate) < 0) {
+  if (dateParts.length !== 3 || dateParts.some((part) => !Number.isFinite(part)) || Number.isNaN(getDateStringDayOfWeek(bookingDate))) {
     return { hasSchedule: true, isAvailable: false, reason: 'Tanggal pertemuan tidak valid.' };
   }
 

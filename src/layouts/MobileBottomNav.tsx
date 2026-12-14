@@ -152,8 +152,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
     ...(talentApplicationPending
       ? [{ label: 'Status Pendaftaran Talent', path: '/status-pendaftaran-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
-    ...(customerAvailable && talentWorkspaceAvailable
-      ? [{ label: 'Profil Customer', path: '/profil-saya' as AppRoute, icon: <User className="h-4 w-4" /> }]
+    ...(customerAvailable
+      ? [{ label: talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya', path: '/profil-saya' as AppRoute, icon: <User className="h-4 w-4" /> }]
       : []),
     ...(customerAvailable ? [
       { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },

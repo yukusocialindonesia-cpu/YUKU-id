@@ -7,19 +7,6 @@ on:
         description: "Optional OTA bundle version (for example 2.0.15). Leave blank to auto-generate."
         required: false
         type: string
-  push:
-    branches:
-      - main
-    paths:
-      - "src/**"
-      - "public/**"
-      - "index.html"
-      - "package.json"
-      - "package-lock.json"
-      - "vite.config.*"
-      - "tsconfig*.json"
-      - "scripts/publish-ota.mjs"
-      - ".github/workflows/publish-ota.yml"
 
 permissions:
   contents: read
@@ -41,8 +28,7 @@ jobs:
       # Keep Android OTA checkout gate aligned with Production manual QRIS.
       VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      # Use a supplied semantic version for manual runs; otherwise use the
-      # unique GitHub run ID so every automatic OTA version increases safely.
+      # Manual runs use the supplied semantic version or a unique GitHub run ID.
       YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.{0}', github.run_id) }}
     steps:
       - uses: actions/checkout@v4

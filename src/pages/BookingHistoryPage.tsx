@@ -290,6 +290,15 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       });
 
       setBookings(enriched);
+
+      // Jika akun hanya memiliki booking sebagai Talent, buka tab Pesanan Masuk
+      // secara otomatis agar halaman tidak tampak kosong pada tab Member.
+      const hasOwnCustomerBookings = enriched.some((booking) => booking.customer_id === currentUser.id);
+      const hasOwnTalentBookings = enriched.some((booking) => booking.talent_id === currentUser.id);
+      if (!hasOwnCustomerBookings && hasOwnTalentBookings) {
+        setRoleFilter('talent');
+      }
+
       hasLoadedOnceRef.current = true;
     } catch (err: any) {
       setErrorMsg(err.message || 'Terjadi kesalahan saat mengambil riwayat booking.');

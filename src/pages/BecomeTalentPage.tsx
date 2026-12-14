@@ -44,7 +44,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const [categoryError, setCategoryError] = useState<string | null>(null);
 
   // Authentication check
-  const { user: currentSessionUser } = useAuth();
+  const { user: currentSessionUser, refreshRole } = useAuth();
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
@@ -674,6 +674,15 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       } catch {
         // Abaikan
       }
+
+      // Profil Talent sudah tersimpan. Segarkan role/capabilities dari server agar
+      // navigasi langsung mencerminkan akses terbaru tanpa mengharuskan logout.
+      try {
+        await refreshRole();
+      } catch (refreshError) {
+        console.error('YUKU: gagal menyegarkan akses setelah pendaftaran Talent', refreshError);
+      }
+
       setSuccessInfo({
         talentId: activeUserId,
         emailNeedsConfirmation: false,

@@ -527,3 +527,20 @@ Production checks were read-only catalog/function/policy/constraint inspection. 
 - Production `notify_on_report_status_change()` currently includes internal `admin_notes` in the reporter notification. The branch-only migration `20261127001000_stop_leaking_internal_report_notes.sql` fixes the message but has not been applied to Production.
 - Production `notify_all_admins()` fans operational notifications out to every active Admin; branch migration `20261127001100_scope_admin_notifications_and_private_booking_chat.sql` narrows them by module permission but is not yet in Production.
 - No Production writes were made. Keep both items as launch blockers until the forward migrations are reviewed and negative tests pass in Staging.
+
+
+## Correction — Customer-to-Talent role transition rechecked against Production — 14 December 2026
+
+This section supersedes the 26 November 2026 finding above that stated Production blocks `become_talent()`.
+
+A later read-only inspection of the **active Production database** confirmed that the narrow self-service exception is already deployed and recorded in migration history:
+
+- Active `public.prevent_user_security_column_tampering()` permits only the caller's own Customer-to-Talent transition, while preserving the protected identity, verification and account-status fields.
+- `public.become_talent()` exists and is executable by `authenticated`; it is not executable by `anon`.
+- The guard trigger is active.
+- The authenticated role cannot execute the guard function directly.
+- Migration `20261201070034_restore_self_service_customer_to_talent_after_guard_hardening` is recorded in `supabase_migrations.schema_migrations`.
+
+**Current conclusion:** the previously documented Production blocker for Customer-to-Talent self-service transition is resolved. The older paragraphs above are historical findings and must not be used as the current Production status.
+
+**Validation boundary:** this was a read-only Production catalog/function/grant/migration-history check. No Production data, function, trigger, grant, migration, or account was changed. End-to-end signup and email-confirmation behavior still requires runtime testing on Staging and real clients.

@@ -107,6 +107,11 @@ BEGIN
     RAISE EXCEPTION 'KTP review RPC must write a Super Admin-visible audit log.';
   END IF;
 
+  IF position('Alasan penolakan KTP wajib diisi.' IN v_ktp_review) = 0
+     OR position('NULLIF(trim(COALESCE(p_reason' IN v_ktp_review) = 0 THEN
+    RAISE EXCEPTION 'KTP rejection RPC must reject a missing or blank reason.';
+  END IF;
+
   SELECT pg_get_functiondef('public.guard_professional_application_revision()'::regprocedure)
   INTO v_professional_revision_guard;
 

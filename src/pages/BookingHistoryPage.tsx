@@ -22,6 +22,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
+import { getIndonesiaTimezone, getIndonesiaTimeLabel, formatZonedDateTime } from '../utils/indonesiaTimezones';
 import { Modal } from '../components/common/Modal';
 import { BookingChatModal } from '../components/chat/BookingChatModal';
 import { QrisCustomerPaymentPanel } from '../components/booking/QrisCustomerPaymentPanel';
@@ -613,6 +614,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     }
   };
 
+  const formatBookingDateTime = (isoString: string, city?: string) => {
+    const timezone = getIndonesiaTimezone(city);
+    return timezone
+      ? `${formatZonedDateTime(isoString, timezone)} ${getIndonesiaTimeLabel(city)}`
+      : `${formatDateTime(isoString)} (zona waktu layanan belum terverifikasi)`;
+  };
+
   // Filter Bookings by Role & Status
   const filteredBookings = bookings.filter((b) => {
     const isAsCustomer = b.customer_id === currentUser?.id;
@@ -875,7 +883,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#6819C8] shrink-0" />
                       <span>
-                        <strong>Jadwal:</strong> {formatDateTime(item.start_time)} ({item.duration_hours} Jam)
+                        <strong>Jadwal:</strong> {formatBookingDateTime(item.start_time, item.talentCity)} ({item.duration_hours} Jam)
                       </span>
                     </div>
                     <div className="flex items-start gap-2">
@@ -1197,7 +1205,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   {reviewTarget.talentName}
                 </p>
                 <p className="text-[11px] text-slate-500">
-                  {reviewTarget.activityTitle} • {formatDateTime(reviewTarget.start_time)}
+                  {reviewTarget.activityTitle} • {formatBookingDateTime(reviewTarget.start_time, reviewTarget.talentCity)}
                 </p>
               </div>
             </div>
@@ -1405,6 +1413,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   duration_hours: chatTarget.duration_hours,
                   meeting_location_name: chatTarget.meeting_location_name,
                   activity_title: chatTarget.activityTitle,
+                  talent_city: chatTarget.talentCity,
                 }
               : null
           }

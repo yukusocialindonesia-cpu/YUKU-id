@@ -112,10 +112,5 @@ $function$;
 revoke all on function public.find_nearest_talents(double precision, double precision, integer) from public, anon;
 grant execute on function public.find_nearest_talents(double precision, double precision, integer) to authenticated;
 
--- Toggling GPS must not refresh the location timestamp; only saving fresh coordinates does that.
-
-revoke all on function public.find_nearest_talents(double precision, double precision, integer) from public, anon;
-grant execute on function public.find_nearest_talents(double precision, double precision, integer) to authenticated;
-
 comment on function public.find_nearest_talents(double precision, double precision, integer) is
   'Returns approximate, rate-limited nearest bookable offline Talent only; requires an active account with Customer capability, verified public Talent eligibility, active approved offline service, and a service point refreshed within 90 days.';

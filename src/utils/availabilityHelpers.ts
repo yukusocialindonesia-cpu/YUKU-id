@@ -53,6 +53,7 @@ export function checkBookingAgainstAvailability(
   }
 
   const timeLabel = getIndonesiaTimeLabel(city);
+  if (!timeLabel) return { hasSchedule: true, isAvailable: false, reason: 'Lokasi layanan Talent belum memiliki zona waktu Indonesia yang valid.' };
   const startMin = toMinutes(bookingTime);
   const endMin = startMin + durationHours * 60;
 

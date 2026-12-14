@@ -53,11 +53,11 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
   // Max DOB for 18+
   const maxDobDate = new Date();
   maxDobDate.setFullYear(maxDobDate.getFullYear() - 18);
-  const maxDobString = maxDobDate.toISOString().split('T')[0];
+  const maxDobString = `${String(maxDobDate.getFullYear())}-${String(maxDobDate.getMonth() + 1).padStart(2, '0')}-${String(maxDobDate.getDate()).padStart(2, '0')}`;
 
   // Form state
   const [fullLegalName, setFullLegalName] = useState('');
-  const [dateOfBirth, setDateOfBirth] = useState('2000-01-15');
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [ktpNumber, setKtpNumber] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
   const [ktpFile, setKtpFile] = useState<File | null>(null);
@@ -214,8 +214,13 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
       return;
     }
 
-    // Age 18+ validation
-    const birthDate = new Date(dateOfBirth);
+    // Age 18+ validation; keep date-only values in local time to avoid UTC shifts.
+    if (!dateOfBirth) {
+      setErrorMessage('Tanggal lahir sesuai e-KTP wajib dipilih.');
+      return;
+    }
+    const [birthYear, birthMonth, birthDay] = dateOfBirth.split('-').map(Number);
+    const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
     if (isNaN(birthDate.getTime())) {
       setErrorMessage('Tanggal lahir tidak valid.');
       return;

@@ -83,7 +83,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     : role === 'talent';
   const talentApplicationPending = accessSnapshot?.capabilities.talent?.status === 'pending_review';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
-  const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active') ?? false;
+  const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => (membership.status === 'active' || membership.status === 'invited')) ?? false;
   const profileRoute: AppRoute | null = !loggedIn
     ? '/login'
     : adminWorkspaceAvailable
@@ -152,6 +152,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       ? [{ label: 'Dashboard Talent', path: '/dashboard-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
     ...(talentApplicationPending
       ? [{ label: 'Status Pendaftaran Talent', path: '/status-pendaftaran-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }] : []),
+    ...(customerAvailable && talentWorkspaceAvailable
+      ? [{ label: 'Profil Customer', path: '/profil-saya' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="profile" className="h-4 w-4" /> : <User className="h-4 w-4" /> }]
+      : []),
     ...(customerAvailable ? [
       { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
       { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> },

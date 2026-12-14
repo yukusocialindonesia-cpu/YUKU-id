@@ -281,6 +281,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     endTime: '18:00',
     isAvailable: true,
   });
+  const [availabilityPickerOpen, setAvailabilityPickerOpen] = useState<'day' | 'status' | null>(null);
 
   // Modals
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
@@ -2570,20 +2571,43 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <label htmlFor="avail-day" className="block font-bold text-slate-700 mb-1">
                       Hari *
                     </label>
-                    <select
-                      id="avail-day"
-                      value={availabilityForm.dayOfWeek}
-                      onChange={(e) =>
-                        setAvailabilityForm({ ...availabilityForm, dayOfWeek: Number(e.target.value) })
-                      }
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 font-semibold"
-                    >
-                      {DAY_OF_WEEK_OPTIONS.map((d) => (
-                        <option key={d.value} value={d.value}>
-                          {d.label}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <button
+                        id="avail-day"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded={availabilityPickerOpen === 'day'}
+                        aria-controls="avail-day-options"
+                        onClick={() => setAvailabilityPickerOpen((open) => open === 'day' ? null : 'day')}
+                        className="flex min-h-12 w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-left text-sm font-semibold text-slate-900 transition-colors hover:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                      >
+                        <span>{getDayOfWeekLabel(availabilityForm.dayOfWeek)}</span>
+                        <ChevronRight className={`h-4 w-4 text-slate-500 transition-transform ${availabilityPickerOpen === 'day' ? 'rotate-90' : 'rotate-0'}`} />
+                      </button>
+                      {availabilityPickerOpen === 'day' && (
+                        <div id="avail-day-options" role="listbox" aria-label="Pilih hari" className="mt-2 grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-3">
+                          {DAY_OF_WEEK_OPTIONS.map((day) => (
+                            <button
+                              key={day.value}
+                              type="button"
+                              role="option"
+                              aria-selected={availabilityForm.dayOfWeek === day.value}
+                              onClick={() => {
+                                setAvailabilityForm((current) => ({ ...current, dayOfWeek: day.value }));
+                                setAvailabilityPickerOpen(null);
+                              }}
+                              className={`min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                                availabilityForm.dayOfWeek === day.value
+                                  ? 'border-purple-600 bg-purple-50 text-purple-900'
+                                  : 'border-slate-200 bg-white text-slate-700 hover:border-purple-300'
+                              }`}
+                            >
+                              {day.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 ) : (
                   <div>
@@ -2643,19 +2667,55 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <label className="block font-bold text-slate-700 mb-1">
                     Status Ketersediaan
                   </label>
-                  <select
-                    value={availabilityForm.isAvailable ? 'available' : 'blocked'}
-                    onChange={(e) =>
-                      setAvailabilityForm({
-                        ...availabilityForm,
-                        isAvailable: e.target.value === 'available',
-                      })
-                    }
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 font-semibold"
-                  >
-                    <option value="available">Tersedia untuk Dipesan</option>
-                    <option value="blocked">Tandai Tidak Tersedia / Libur</option>
-                  </select>
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded={availabilityPickerOpen === 'status'}
+                      aria-controls="avail-status-options"
+                      onClick={() => setAvailabilityPickerOpen((open) => open === 'status' ? null : 'status')}
+                      className="flex min-h-12 w-full items-center justify-between rounded-xl border border-purple-300 bg-slate-50 px-3.5 py-3 text-left text-sm font-semibold text-slate-900 transition-colors hover:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                    >
+                      <span>{availabilityForm.isAvailable ? 'Tersedia untuk Dipesan' : 'Tandai Tidak Tersedia / Libur'}</span>
+                      <ChevronRight className={`h-4 w-4 text-slate-500 transition-transform ${availabilityPickerOpen === 'status' ? 'rotate-90' : 'rotate-0'}`} />
+                    </button>
+                    {availabilityPickerOpen === 'status' && (
+                      <div id="avail-status-options" role="listbox" aria-label="Pilih status ketersediaan" className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={availabilityForm.isAvailable}
+                          onClick={() => {
+                            setAvailabilityForm((current) => ({ ...current, isAvailable: true }));
+                            setAvailabilityPickerOpen(null);
+                          }}
+                          className={`min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                            availabilityForm.isAvailable
+                              ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'
+                          }`}
+                        >
+                          Tersedia untuk Dipesan
+                        </button>
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={!availabilityForm.isAvailable}
+                          onClick={() => {
+                            setAvailabilityForm((current) => ({ ...current, isAvailable: false }));
+                            setAvailabilityPickerOpen(null);
+                          }}
+                          className={`min-h-11 rounded-lg border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                            !availabilityForm.isAvailable
+                              ? 'border-slate-400 bg-slate-100 text-slate-800'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                          }`}
+                        >
+                          Tandai Tidak Tersedia / Libur
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <button

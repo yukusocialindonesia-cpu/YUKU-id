@@ -48,6 +48,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const currentSessionUserId = currentSessionUser?.id ?? null;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
+  const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 
   // Keep each Android registration stage aligned to the top of the screen.
@@ -95,6 +96,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     agreeTerms: false,
     agreeAge18: false,
   });
+  const filteredCityOptions = INDONESIA_REGENCY_CITIES
+    .filter((city) => city.toLocaleLowerCase('id').includes(formData.city.trim().toLocaleLowerCase('id')))
+    .slice(0, 60);
 
   // Auto-fill referral code from ?ref= query parameter or pending sessionStorage
   useEffect(() => {
@@ -1009,27 +1013,60 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         </label>
                         <p className="text-[10px] text-slate-500 mb-1">Pilih kabupaten/kota tempat Anda menyediakan layanan.</p>
                         <div className="relative">
-                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
-                            list="indonesia-regencies-list"
                             required
+                            role="combobox"
+                            aria-autocomplete="list"
+                            aria-expanded={cityDropdownOpen}
+                            aria-controls="talent-city-options"
                             placeholder="Ketik atau pilih kabupaten/kota"
                             autoComplete="off"
                             value={formData.city}
-                            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                            onFocus={() => setCityDropdownOpen(true)}
+                            onBlur={() => setTimeout(() => setCityDropdownOpen(false), 120)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Escape') setCityDropdownOpen(false);
+                            }}
+                            onChange={(e) => {
+                              setFormData((current) => ({ ...current, city: e.target.value }));
+                              setCityDropdownOpen(true);
+                            }}
+                            className="w-full pl-9 pr-10 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#7024C9] focus:ring-2 focus:ring-[#7024C9]/15 text-sm text-slate-700 placeholder:text-slate-400"
                           />
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">▾</span>
+                          {cityDropdownOpen && (
+                            <div
+                              id="talent-city-options"
+                              role="listbox"
+                              className="absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
+                            >
+                              {filteredCityOptions.length > 0 ? filteredCityOptions.map((city) => (
+                                <button
+                                  key={city}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={formData.city === city}
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setFormData((current) => ({ ...current, city }));
+                                    setCityDropdownOpen(false);
+                                  }}
+                                  className="block w-full px-4 py-3 text-left text-sm text-slate-700 hover:bg-violet-50 active:bg-violet-100"
+                                >
+                                  {city}
+                                </button>
+                              )) : (
+                                <p className="px-4 py-3 text-sm text-slate-500">Kabupaten/kota tidak ditemukan.</p>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <datalist id="indonesia-regencies-list">
-                    {INDONESIA_REGENCY_CITIES.map((city) => (
-                      <option key={city} value={city} />
-                    ))}
-                  </datalist>
 
                   {currentSessionUser && (
                     <>

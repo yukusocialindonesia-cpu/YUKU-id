@@ -29,13 +29,18 @@ export const TalentAvailabilityDatePicker: React.FC<TalentAvailabilityDatePicker
   minDate,
   onChange,
 }) => {
+  const getVisibleMonthAnchor = () =>
+    value && (!minDate || value >= minDate) ? value : minDate || getTodayKey();
+
   const [visibleMonth, setVisibleMonth] = useState(() =>
-    monthStartFromKey(value || minDate || getTodayKey())
+    monthStartFromKey(getVisibleMonthAnchor())
   );
 
   useEffect(() => {
-    if (value) setVisibleMonth(monthStartFromKey(value));
-  }, [value]);
+    // City changes can move the Talent's local minimum date across a month
+    // boundary. Keep the calendar on a selectable month after timezone changes.
+    setVisibleMonth(monthStartFromKey(getVisibleMonthAnchor()));
+  }, [value, minDate]);
 
   const monthLabel = useMemo(
     () => new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(visibleMonth),

@@ -67,6 +67,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
+          # Only main-branch production APKs may enable paid booking checkout.
+          VITE_PAYMENT_CHECKOUT_ENABLED: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
         run: |
           test -n "$VITE_SUPABASE_URL" || { echo "::error::Missing VITE_SUPABASE_URL"; exit 1; }
           test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo "::error::Missing VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1; }

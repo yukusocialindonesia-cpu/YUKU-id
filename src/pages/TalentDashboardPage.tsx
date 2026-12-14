@@ -42,7 +42,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { getIndonesiaTimezone, getIndonesiaTimeLabel, getZonedDateString } from '../utils/indonesiaTimezones';
+import { getIndonesiaTimezone, getIndonesiaTimeLabel, getZonedDateString, formatZonedDateTime } from '../utils/indonesiaTimezones';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
@@ -2378,13 +2378,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           <div className="font-medium text-slate-900 flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-slate-400" />
                             <span>
-                              {startDate.toLocaleDateString('id-ID', {
-                                weekday: 'short',
-                                day: 'numeric',
-                                month: 'short',
-                                year: 'numeric',
-                              })}
-                              , {startDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} ({b.duration_hours} Jam)
+                              {talentTimezone ? `${formatZonedDateTime(b.start_time, talentTimezone)} ${talentTimeLabel}` : 'Zona waktu layanan belum terverifikasi'} ({b.duration_hours} Jam)
                             </span>
                           </div>
                         </div>
@@ -4268,6 +4262,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   duration_hours: chatTargetBooking.duration_hours,
                   meeting_location_name: chatTargetBooking.meeting_location_name,
                   activity_title: chatTargetBooking.activity_title,
+                  talent_city: profile?.city,
                 }
               : null
           }

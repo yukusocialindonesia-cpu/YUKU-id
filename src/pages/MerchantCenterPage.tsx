@@ -83,7 +83,7 @@ const toLocalDateTimeInput = (value: string | null) => {
 };
 
 export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
-  const { user, accessSnapshot, refreshRole } = useAuth();
+  const { user, accessSnapshot, refreshRole, isAuthLoading } = useAuth();
   const [businesses, setBusinesses] = useState<MerchantBusiness[]>([]);
   const [locations, setLocations] = useState<MerchantLocation[]>([]);
   const [activeBusinessId, setActiveBusinessId] = useState('');
@@ -619,6 +619,16 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     if (isWorkspaceCurrent(workspace)) setSaving(false);
   };
+
+  if (isAuthLoading) {
+    return (
+      <section className="mx-auto max-w-xl px-4 py-16 text-center" aria-live="polite">
+        <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-[#53169D]" />
+        <h1 className="text-xl font-black text-slate-900">Memeriksa sesi akun...</h1>
+        <p className="mt-2 text-sm text-slate-600">Mohon tunggu sebentar.</p>
+      </section>
+    );
+  }
 
   if (!user) {
     return (

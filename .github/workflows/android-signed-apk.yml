@@ -107,7 +107,14 @@ jobs:
           set -euo pipefail
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
-          apksigner verify --verbose "$APK"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          mapfile -t APKSIGNER_CANDIDATES < <(find "$SDK_ROOT/build-tools" -type f -name apksigner -print 2>/dev/null | sort -V)
+          if (( ${#APKSIGNER_CANDIDATES[@]} == 0 )); then
+            echo "::error::Android SDK build-tools apksigner was not found"
+            exit 1
+          fi
+          APKSIGNER="${APKSIGNER_CANDIDATES[-1]}"
+          "$APKSIGNER" verify --verbose "$APK"
       - uses: actions/upload-artifact@v4
         name: Archive signed release APK
         with:

@@ -45,3 +45,8 @@ ALTER POLICY talent_media_bucket_owner_delete ON storage.objects
       OR public.has_admin_permission('talent')
     )
   );
+
+-- The admin summary RPC is introduced by the later scoped-RPC migration.
+-- Apply its grants only after that function exists in the replay history.
+REVOKE ALL ON FUNCTION public.get_admin_user_summaries(uuid[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_admin_user_summaries(uuid[]) TO authenticated;

@@ -354,3 +354,22 @@ BEGIN
   END LOOP;
 END
 $migration$;
+
+
+-- Storage policy refinements must follow creation of the QRIS tables and
+-- baseline Storage policies; migration 53 sorts before this foundation.
+ALTER POLICY qris_proof_read_owner_or_admin ON storage.objects
+  USING (bucket_id = 'qris-payment-proofs' AND (
+    public.has_admin_permission('finance') OR EXISTS (
+      SELECT 1 FROM public.qris_payment_submissions s
+      WHERE s.proof_storage_path = objects.name AND s.customer_id = auth.uid()
+    )
+  ));
+ALTER POLICY qris_display_admin_upload ON storage.objects
+  WITH CHECK (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'));
+ALTER POLICY qris_display_admin_update ON storage.objects
+  USING (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'))
+  WITH CHECK (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'));

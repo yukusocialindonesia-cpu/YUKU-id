@@ -313,7 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             }`}
                           >
                             <User className="w-3.5 h-3.5 text-[#6819C8]" />
-                            <span>{talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya'}</span>
+                            <span>{talentWorkspaceAvailable ? 'Ruang Customer' : 'Profil Saya'}</span>
                           </button>
                         )}
                         {adminWorkspaceAvailable && (

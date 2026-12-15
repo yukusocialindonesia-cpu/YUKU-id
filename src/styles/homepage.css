@@ -1213,7 +1213,7 @@
   .native-app.native-android .yuku-app-home .yuku-home-featured { padding: 8px 0 !important; }
   .native-app.native-android .yuku-app-home .yuku-home-featured > div > div:first-child { margin-bottom: 6px !important; }
   .native-app.native-android .yuku-app-home .yuku-home-featured h2 { font-size: 17px !important; }
-    .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x { gap: 8px !important; padding-bottom: 8px !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x { gap: 8px !important; padding-bottom: 8px !important; }
 
   .native-app.native-android .yuku-app-home .yuku-home-professional-services { padding-block: 4px !important; }
   .native-app.native-android .yuku-app-home .yuku-home-professional-services > div > div:first-child { margin-bottom: 6px !important; }

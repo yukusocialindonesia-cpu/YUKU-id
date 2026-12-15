@@ -323,10 +323,7 @@ html {
   padding-top: 8px !important;
   padding-bottom: 24px !important;
 }
-.native-app .yuku-app-home .yuku-home-featured > section {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
-}
+/* Featured section vertical spacing is defined by the canonical rule above. */
 
 
 /* Native homepage: keep the mode cards fully scrollable above the fixed nav.

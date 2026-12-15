@@ -1,8 +1,8 @@
 -- ============================================================================
 -- YUKU — POST-DEPLOY CHECKS (read-only)
--- Jalankan di Supabase SQL Editor SETELAH migrasi 01-23 diterapkan (staging dulu,
--- lalu produksi). Semua baris harus berstatus PASS. WARN = tinjau manual.
--- Skrip ini tidak mengubah data.
+-- Jalankan di Supabase SQL Editor pada project target setelah deployment.
+-- Read-only: tidak menjalankan migrasi dan tidak mengubah data.
+-- PASS = pemeriksaan otomatis lulus; WARN/FAIL = perlu ditinjau.
 -- ============================================================================
 WITH expected_tables(name) AS (VALUES ('activity_categories'),('admin_audit_logs'),('booking_messages'),('booking_status_history'),('bookings'),('commission_records'),('customer_profiles'),('financial_adjustments_reversals'),('notifications'),('payments'),('payout_earnings_allocations'),('payout_requests'),('promotions'),('referral_relationships'),('referral_rewards'),('refunds'),('reports_complaints'),('reviews'),('system_feature_flags'),('talent_availability'),('talent_earnings'),('talent_media'),('talent_profiles'),('talent_services'),('user_identities'),('users')),
 expected_fns(name) AS (VALUES ('admin_process_payout'),('admin_process_refund'),('admin_resolve_report'),('admin_review_ktp'),('admin_review_talent'),('allocate_payout_earnings_after_insert'),('apply_talent_referral_code'),('auto_generate_booking_financial_ledgers'),('calculate_booking_financials'),('confirm_booking_completion'),('create_booking'),('create_in_app_notification'),('expire_stale_booking_reservations'),('force_manual_payout_provider'),('generate_talent_referral_code'),('get_admin_dashboard_overview'),('get_current_user_role'),('get_my_referral_network'),('guard_booking_insert_status'),('guard_booking_message_update'),('guard_booking_status_actor'),('guard_payout_completion_during_dispute'),('handle_booking_refund_financials'),('handle_new_user'),('handle_payout_status_update'),('hold_booking_when_reported'),('is_admin'),('is_talent_publicly_visible'),('notify_on_booking_status_change'),('notify_on_ktp_status_change'),('notify_on_payout_status_change'),('notify_on_referral_reward_change'),('notify_on_report_status_change'),('prevent_user_security_column_tampering'),('process_escrow_release'),('protect_and_verify_user_identities'),('provision_admin_user'),('request_talent_cancellation'),('restrict_notification_update'),('set_booking_completion_timestamps'),('set_promotions_updated_at'),('settle_booking_payment'),('sync_talent_rating_stats'),('validate_booking_report_and_hold'),('validate_booking_update'),('validate_payout_request_before_insert'),('validate_referral_relationship'),('validate_review_insert'),('validate_user_age_18_plus')),
@@ -91,11 +91,14 @@ checks AS (
   FROM storage.buckets WHERE public = TRUE AND file_size_limit IS NULL
 
   UNION ALL
-  -- 10. Daftar admin (tinjau: hanya akun resmi YUKU)
+  -- 10. Harus ada tepat satu Super Admin aktif dan minimal satu Admin aktif
   SELECT '10 akun admin',
-         CASE WHEN COUNT(*) BETWEEN 1 AND 3 THEN 'WARN' ELSE 'FAIL' END,
-         COUNT(*) || ' admin: ' || COALESCE(string_agg(email, ', '), '-')
-  FROM public.users WHERE role = 'admin'
+         CASE WHEN COUNT(*) FILTER (WHERE admin_level = 'super_admin' AND is_active) = 1
+                    AND COUNT(*) FILTER (WHERE admin_level = 'admin' AND is_active) >= 1
+              THEN 'PASS' ELSE 'FAIL' END,
+         COUNT(*) FILTER (WHERE admin_level = 'super_admin' AND is_active) || ' Super Admin aktif; ' ||
+         COUNT(*) FILTER (WHERE admin_level = 'admin' AND is_active) || ' Admin aktif'
+  FROM private.admin_accounts
 
   UNION ALL
   -- 11. Status flag pembayaran
@@ -104,10 +107,19 @@ checks AS (
          COALESCE((SELECT CASE WHEN enabled THEN 'ON' ELSE 'OFF' END FROM public.system_feature_flags WHERE flag_key = 'payment_checkout'), 'flag tidak ada')
 
   UNION ALL
-  -- 12. Job pg_cron terpasang
+  -- 12. Kedua job otomatis booking dan escrow harus aktif
   SELECT '12 pg_cron escrow & expire',
-         CASE WHEN to_regclass('cron.job') IS NULL THEN 'FAIL' ELSE 'INFO' END,
+         CASE WHEN to_regclass('cron.job') IS NOT NULL
+                   AND (SELECT COUNT(*) FROM cron.job
+                        WHERE active
+                          AND jobname IN ('expire-stale-booking-reservations',
+                                          'release-escrow-completed-bookings')) = 2
+              THEN 'PASS' ELSE 'FAIL' END,
          CASE WHEN to_regclass('cron.job') IS NULL THEN 'pg_cron belum aktif'
-              ELSE 'Periksa manual: SELECT jobname, schedule FROM cron.job;' END
+              ELSE (SELECT COUNT(*) FROM cron.job
+                    WHERE active
+                      AND jobname IN ('expire-stale-booking-reservations',
+                                      'release-escrow-completed-bookings')) ||
+                   ' dari 2 job wajib aktif' END
 )
 SELECT * FROM checks ORDER BY check_name;

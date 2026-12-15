@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Capacitor } from '@capacitor/core';
 import { ArrowRight, AlertCircle, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { m, useReducedMotion } from 'motion/react';
 import { TalentProfile } from '../../types/talent';

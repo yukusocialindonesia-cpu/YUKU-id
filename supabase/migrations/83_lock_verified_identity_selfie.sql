@@ -97,3 +97,94 @@ $function$;
 
 COMMENT ON FUNCTION public.protect_and_verify_user_identities() IS
   'Preserves role-aware complete KTP/selfie evidence validation; locks legal identity and both evidence paths while pending/verified; rejected owners may replace complete evidence to restart review.';
+
+
+-- Keep verification evidence rules aligned with Customer profile capability.
+-- Every account must provide an owned KTP document; selfie is mandatory for
+-- accounts with a Customer profile and, when supplied, must always be owned.
+CREATE OR REPLACE FUNCTION public.guard_ktp_verified_requires_valid_identity()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_has_customer_profile boolean;
+  v_must_validate boolean;
+BEGIN
+  IF NEW.ktp_verification_status <> 'verified'::public.ktp_status_type THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    v_must_validate := true;
+  ELSE
+    v_must_validate :=
+      OLD.ktp_verification_status IS DISTINCT FROM 'verified'::public.ktp_status_type
+      OR NEW.ktp_storage_path IS DISTINCT FROM OLD.ktp_storage_path
+      OR NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path
+      OR NEW.ktp_number IS DISTINCT FROM OLD.ktp_number
+      OR NEW.full_legal_name IS DISTINCT FROM OLD.full_legal_name
+      OR NEW.date_of_birth IS DISTINCT FROM OLD.date_of_birth;
+  END IF;
+
+  IF NOT v_must_validate THEN
+    RETURN NEW;
+  END IF;
+
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.customer_profiles cp
+    WHERE cp.id = NEW.id
+  ) INTO v_has_customer_profile;
+
+  IF NEW.date_of_birth IS NULL
+     OR NEW.date_of_birth > (current_date - interval '18 years')::date THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: pemilik harus berusia minimal 18 tahun.';
+  END IF;
+
+  IF NULLIF(TRIM(COALESCE(NEW.full_legal_name, '')), '') IS NULL
+     OR NULLIF(TRIM(COALESCE(NEW.ktp_number, '')), '') IS NULL
+     OR NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NULL THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: nama legal, nomor identitas, tanggal lahir, dan dokumen wajib tersedia.';
+  END IF;
+
+  IF LEFT(NEW.ktp_storage_path, char_length(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: lokasi dokumen tidak sesuai dengan pemilik akun.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM storage.objects o
+    WHERE o.bucket_id = 'ktp-documents'
+      AND o.name = NEW.ktp_storage_path
+      AND (o.owner = NEW.id OR o.owner_id = NEW.id::text)
+  ) THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: file tidak ditemukan atau bukan milik akun tersebut.';
+  END IF;
+
+  IF v_has_customer_profile
+     AND NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NULL THEN
+    RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: foto selfie wajib tersedia untuk profil Customer.';
+  END IF;
+
+  IF NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NOT NULL THEN
+    IF NEW.selfie_storage_path = NEW.ktp_storage_path
+       OR LEFT(NEW.selfie_storage_path, char_length(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
+      RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: lokasi selfie tidak sesuai atau menggunakan file KTP yang sama.';
+    END IF;
+
+    IF NOT EXISTS (
+      SELECT 1
+      FROM storage.objects o
+      WHERE o.bucket_id = 'ktp-documents'
+        AND o.name = NEW.selfie_storage_path
+        AND (o.owner = NEW.id OR o.owner_id = NEW.id::text)
+    ) THEN
+      RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: selfie tidak ditemukan atau bukan milik akun tersebut.';
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;

@@ -51,22 +51,34 @@ export const computeNotificationPanelPosition = (
   );
 
   const gap = safeWidth >= 640 ? 12 : 8;
+  // Native Android can draw the WebView underneath the system status bar.
+  // Keep the dropdown below that area instead of using the generic 12px margin.
+  const safeTop = isNativeAndroid ? 36 : margin;
   const bottomLimit = Math.max(
-    margin,
+    safeTop,
     bottomNavTop !== null
       ? Math.min(safeHeight - margin, bottomNavTop - 8)
       : safeHeight - margin,
   );
-  const belowTop = trigger.bottom + gap;
+  const belowTop = Math.max(safeTop, trigger.bottom + gap);
   const availableBelow = Math.max(0, bottomLimit - belowTop);
-  const availableAbove = Math.max(0, trigger.top - gap - margin);
-  const minimumHeight = Math.min(PANEL_MIN_HEIGHT, Math.max(80, safeHeight - margin * 2));
-  const placeBelow = availableBelow >= minimumHeight || availableBelow >= availableAbove;
+  const availableAbove = Math.max(0, trigger.top - gap - safeTop);
+  const minimumHeight = Math.min(
+    PANEL_MIN_HEIGHT,
+    Math.max(80, safeHeight - safeTop - margin),
+  );
+  const placeBelow =
+    availableBelow >= minimumHeight ||
+    (availableBelow > 0 && availableBelow >= availableAbove);
   const availableHeight = placeBelow ? availableBelow : availableAbove;
-  const maxHeight = Math.min(PANEL_MAX_HEIGHT, availableHeight);
+  const maxHeight = Math.min(
+    PANEL_MAX_HEIGHT,
+    availableHeight,
+    Math.max(0, safeHeight - safeTop - margin),
+  );
   const top = placeBelow
     ? belowTop
-    : Math.max(margin, trigger.top - gap - maxHeight);
+    : Math.max(safeTop, trigger.top - gap - maxHeight);
 
   return { top, left, width, maxHeight };
 };

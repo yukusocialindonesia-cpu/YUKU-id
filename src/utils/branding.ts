@@ -6,6 +6,16 @@ export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 const BRANDING_CACHE_KEY = 'yuku_branding_cache_v4';
 
+// Remove the obsolete branding cache left by previous app versions.
+// Android WebView localStorage survives APK updates, so this must run on startup.
+try {
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem('yuku_branding_cache_v3');
+  }
+} catch {
+  // Storage may be unavailable; the versioned cache key prevents stale reads.
+}
+
 function readBrandingCache(): Branding | null {
   try {
     if (typeof window === 'undefined') return null;

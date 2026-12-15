@@ -416,7 +416,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     );
 
     // Persist read state in the background; navigation does not wait for it.
-    void supabase
+    void Promise.resolve(supabase
       .from('notifications')
       .update({ is_read: true })
       .in('id', unreadItems.map((notification) => notification.id))
@@ -436,7 +436,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
             unreadIds.has(notification.id) ? { ...notification, is_read: false } : notification
           )
         );
-      });
+      }));
   };
 
   const handleMarkAllRead = async () => {

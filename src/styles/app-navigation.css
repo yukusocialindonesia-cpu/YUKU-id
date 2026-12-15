@@ -342,7 +342,7 @@ html, body, #root {
   /* Home scroll clearance is centralized in homepage-android-hero.css. */
 
   .native-android .yuku-app-bottom-nav {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+    bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   }
 }
 

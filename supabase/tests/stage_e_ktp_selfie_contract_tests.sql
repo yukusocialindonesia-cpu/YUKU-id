@@ -36,7 +36,7 @@ BEGIN
   IF position('selfie_storage_path' IN lower(v_protect)) = 0
      OR position('v_has_required_evidence' IN lower(v_protect)) = 0
      OR position('v_user_role' IN lower(v_protect)) > 0 THEN
-    RAISE EXCEPTION 'STAGE E failed: identity protection must require separate KTP/selfie evidence without trusting legacy primary role.';
+    RAISE EXCEPTION 'STAGE E failed: identity protection must require KTP evidence and preserve role-independent validation.';
   END IF;
 
   SELECT pg_get_functiondef('public.guard_ktp_verified_requires_valid_identity()'::regprocedure)
@@ -72,8 +72,8 @@ BEGIN
 END;
 $stage_e_contract$;
 
--- The status-verification trigger must require an exact 16-digit NIK and
--- separate selfie evidence, independent of the legacy primary role.
+-- KTP is required for all accounts. A separate selfie is required only for
+-- accounts with a Customer profile; submitted selfie objects must be owned.
 DO $stage_e_verification$
 DECLARE
   v_guard TEXT;
@@ -84,19 +84,7 @@ BEGIN
   );
   IF position('customer_profiles' IN lower(v_guard)) = 0
      OR position('v_has_customer_profile' IN lower(v_guard)) = 0
-     OR position('^[0-9]{16}
-
-  v_sanction := pg_get_functiondef(
-    'public.prevent_scoped_admin_sanction_override()'::regprocedure
-  );
-  IF position('suspended' IN lower(v_sanction)) = 0
-     OR position('banned' IN lower(v_sanction)) = 0
-     OR position('is_super_admin' IN lower(v_sanction)) = 0 THEN
-    RAISE EXCEPTION 'Sanction guard must protect suspended/banned accounts from non-Super-Admin changes';
-  END IF;
-END;
-$stage_e_verification$;
- IN v_guard) = 0
+     OR position('^[0-9]{16}$' IN lower(v_guard)) = 0
      OR position('char_length(new.ktp_number)' IN lower(v_guard)) = 0
      OR position('selfie_storage_path' IN lower(v_guard)) = 0 THEN
     RAISE EXCEPTION 'KTP evidence guard must validate exact 16-digit NIK for every account and require separate selfie evidence only for Customer profiles';

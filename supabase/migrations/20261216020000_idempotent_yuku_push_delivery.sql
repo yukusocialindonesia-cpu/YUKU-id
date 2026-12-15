@@ -41,7 +41,7 @@ begin
   )
   on conflict (notification_id, endpoint) do update
     set status = 'processing',
-        attempts = public.yuku_push_deliveries.attempts + 1,
+        attempts = yuku_push_deliveries.attempts + 1,
         claim_token = excluded.claim_token,
         claimed_at = now(),
         last_error = null

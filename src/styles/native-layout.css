@@ -187,13 +187,6 @@ html {
     padding-right: var(--yuku-mobile-gutter);
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav button {
-    min-width: 0;
-    padding-left: 1px;
-    padding-right: 1px;
-    -webkit-tap-highlight-color: transparent;
-  }
-
   /* Prevent long labels, cards and form rows from widening the viewport. */
   .yuku-app-shell > main :where(section, article, form, nav, aside) {
     min-width: 0;
@@ -256,18 +249,11 @@ html {
 @media (min-width: 431px) and (max-width: 767px) {
   :root { --yuku-mobile-gutter: 16px; }
 
-  html:not(.native-app) .yuku-app-bottom-nav ul {
-    max-width: 520px;
-  }
 }
 
 /* Landscape phones have little vertical room: keep sticky controls compact
    and let the page, not the bottom bar, own vertical scrolling. */
 @media (max-width: 900px) and (orientation: landscape) {
-  html:not(.native-app) .yuku-app-bottom-nav button {
-    min-height: 46px;
-  }
-
   .yuku-app-shell > main {
     min-height: 0;
   }

@@ -194,23 +194,66 @@ Deno.serve(async (request) => {
 
     let sent = 0;
     let expired = 0;
+    let skipped = 0;
+    const deliveryErrors: string[] = [];
     for (const subscription of subscriptions ?? []) {
+      const claimToken = crypto.randomUUID();
+      const { data: claimed, error: claimError } = await admin.rpc("claim_yuku_push_delivery", {
+        p_notification_id: notification.id,
+        p_endpoint: subscription.endpoint,
+        p_claim_token: claimToken,
+      });
+      if (claimError) {
+        deliveryErrors.push("claim_failed");
+        continue;
+      }
+      if (claimed !== true) {
+        skipped += 1;
+        continue;
+      }
+
       try {
         await webpush.sendNotification({
           endpoint: subscription.endpoint,
           keys: { p256dh: subscription.p256dh, auth: subscription.auth },
         }, pushPayload);
-        sent += 1;
+        const { error: completeError } = await admin
+          .from("yuku_push_deliveries")
+          .update({ status: "sent", sent_at: new Date().toISOString(), last_error: null })
+          .eq("notification_id", notification.id)
+          .eq("endpoint", subscription.endpoint)
+          .eq("claim_token", claimToken);
+        if (completeError) deliveryErrors.push("completion_record_failed");
+        else sent += 1;
       } catch (error) {
         const statusCode = (error as { statusCode?: number }).statusCode;
+        const message = error instanceof Error ? error.message.slice(0, 500) : "Push delivery failed";
         if (statusCode === 404 || statusCode === 410) {
           await admin.from("push_subscriptions").delete().eq("endpoint", subscription.endpoint);
+          await admin.from("yuku_push_deliveries")
+            .update({ status: "sent", sent_at: new Date().toISOString(), last_error: "subscription_expired" })
+            .eq("notification_id", notification.id)
+            .eq("endpoint", subscription.endpoint)
+            .eq("claim_token", claimToken);
           expired += 1;
+        } else {
+          await admin.from("yuku_push_deliveries")
+            .update({ status: "failed", last_error: message })
+            .eq("notification_id", notification.id)
+            .eq("endpoint", subscription.endpoint)
+            .eq("claim_token", claimToken);
+          deliveryErrors.push("delivery_failed");
         }
       }
     }
 
-    return json({ ok: true, sent, expired }, 200, origin);
+    return json({
+      ok: deliveryErrors.length === 0,
+      sent,
+      expired,
+      skipped,
+      failed: deliveryErrors.length,
+    }, deliveryErrors.length === 0 ? 200 : 500, origin);
   }
 
   return json({ ok: false, message: "Unknown action." }, 400, origin);

@@ -65,7 +65,8 @@ using (auth.uid()=reporter_id or public.has_admin_permission('support'));
 -- Moderation must go through the audited admin_resolve_report() RPC.
 
 -- SUPER ADMIN only
-alter policy admin_audit_logs_select_admin on public.admin_audit_logs using (public.is_super_admin());
+-- admin_audit_logs policy is created by legacy migration 39, which replays later by filename.
+-- Its Super Admin scope is applied in migration 99 after that baseline policy exists.
 -- activity_categories has only separate anon/authenticated SELECT policies in
 -- 20261121110017_fix_activity_categories_anon_read.sql. It has no admin
 -- INSERT/UPDATE/DELETE policies to alter here; do not invent or broaden them.

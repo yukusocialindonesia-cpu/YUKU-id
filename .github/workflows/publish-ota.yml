@@ -5,8 +5,16 @@ on:
     branches:
       - main
     paths:
-      - src/components/common/NotificationBell.tsx
-      - src/styles/native-layout.css
+      # OTA carries the web layer only. Native Android/iOS project changes
+      # still require a native build and must not be published as web-only OTA.
+      - src/**
+      - public/**
+      - index.html
+      - package.json
+      - package-lock.json
+      - vite.config.*
+      - tsconfig*.json
+      - scripts/publish-ota.mjs
       - .github/workflows/publish-ota.yml
   workflow_dispatch:
     inputs:

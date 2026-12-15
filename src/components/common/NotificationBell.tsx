@@ -34,6 +34,9 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   const [soundEnabled, setSoundEnabled] = useState(false);
   const seenNotificationIds = useRef<Set<string> | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const bellButtonRef = useRef<HTMLButtonElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const [dropdownPosition, setDropdownPosition] = useState<{ top: number; left: number } | null>(null);
   // Prevent a late response for a previous account from populating this bell
   // after a shared-device account switch or sign-out/sign-in race.
   const activeUserIdRef = useRef(userId);
@@ -162,6 +165,49 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     };
   }, [userId, loadNotifications]);
 
+  // Position the notification panel from the actual bell rectangle, not its
+  // nearest CSS ancestor. Clamp to the viewport and flip above the bell when needed.
+  useEffect(() => {
+    if (!isOpen) {
+      setDropdownPosition(null);
+      return;
+    }
+
+    const updateDropdownPosition = () => {
+      const bell = bellButtonRef.current;
+      const dropdown = dropdownRef.current;
+      if (!bell || !dropdown) return;
+
+      const bellRect = bell.getBoundingClientRect();
+      const dropdownRect = dropdown.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.innerHeight;
+      const edge = 12;
+      const left = Math.max(
+        edge,
+        Math.min(bellRect.right - dropdownRect.width, viewportWidth - dropdownRect.width - edge)
+      );
+
+      let top = bellRect.bottom + edge;
+      if (top + dropdownRect.height > viewportHeight - edge) {
+        const aboveTop = bellRect.top - dropdownRect.height - edge;
+        top = aboveTop >= edge
+          ? aboveTop
+          : Math.max(edge, viewportHeight - dropdownRect.height - edge);
+      }
+
+      setDropdownPosition({ top, left });
+    };
+
+    updateDropdownPosition();
+    window.addEventListener('resize', updateDropdownPosition);
+    window.addEventListener('scroll', updateDropdownPosition, true);
+    return () => {
+      window.removeEventListener('resize', updateDropdownPosition);
+      window.removeEventListener('scroll', updateDropdownPosition, true);
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -272,6 +318,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   return (
     <div className="relative" ref={containerRef}>
       <button
+        ref={bellButtonRef}
         type="button"
         onClick={() => {
           const next = !isOpen;
@@ -291,7 +338,15 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       </button>
 
       {isOpen && (
-        <div className="yuku-notification-dropdown absolute right-0 z-50 mt-2 max-h-[min(60dvh,30rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:mt-3 sm:w-96">
+        <div
+          ref={dropdownRef}
+          className="yuku-notification-dropdown fixed z-50 max-h-[min(60dvh,30rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:w-96"
+          style={{
+            top: dropdownPosition?.top ?? 0,
+            left: dropdownPosition?.left ?? 0,
+            visibility: dropdownPosition ? 'visible' : 'hidden',
+          }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>

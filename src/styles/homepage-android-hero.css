@@ -8,7 +8,8 @@
   .native-android body:has(.yuku-app-home),
   .native-android #root:has(.yuku-app-home),
   .native-android .yuku-app-shell:has(.yuku-app-home),
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+  .native-android .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-android .yuku-home-feed {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     background-image: none !important;
@@ -424,29 +425,15 @@
 }
 
 
-/* Android Home — canonical bottom canvas and dock clearance.
-   Keep the scrollport, Home feed, and shell on the same white surface so
-   the reserved scroll area cannot reveal the shared gray app canvas.
-   The clearance is defined once and retains the existing dock/safe-area space. */
+/* Android Home dock clearance; canvas colors are defined in the canonical
+   page-surface block above. Keep the existing safe-area spacing unchanged. */
 @media (max-width: 767px) {
-  .native-android body:has(.yuku-app-home),
-  .native-android #root:has(.yuku-app-home),
-  .native-android .yuku-app-shell:has(.yuku-app-home),
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main,
-  .native-android .yuku-app-home,
-  .native-android .yuku-home-feed {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    background-image: none !important;
-  }
-
   .native-android .yuku-app-shell:has(.yuku-app-home) > main {
     padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
 
- 
 /* Android Home promo — reduce vertical footprint without changing poster
    artwork, carousel behavior, or the shared Jelajah poster dimensions. */
 @media (max-width: 767px) {

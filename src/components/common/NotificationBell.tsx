@@ -394,26 +394,49 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     }
   };
 
-  const handleNotificationClick = async (group: NotificationGroup) => {
-    const unreadItems = group.items.filter((item) => !item.is_read);
-    if (unreadItems.length > 0) {
-      const unreadIds = new Set(unreadItems.map((item) => item.id));
-      setNotifications((prev) =>
-        prev.map((n) => (unreadIds.has(n.id) ? { ...n, is_read: true } : n))
-      );
-      await supabase
-        .from('notifications')
-        .update({ is_read: true })
-        .in('id', unreadItems.map((item) => item.id))
-        .eq('user_id', userId);
-    }
-
+  const handleNotificationClick = (group: NotificationGroup) => {
     const item = group.latest;
     const targetRoute = getTargetRoute(item);
+
+    // Navigate immediately on tap. A slow or blocked Supabase update must
+    // never make a notification appear unclickable on native Android.
     if (targetRoute) {
       setIsOpen(false);
       onNavigate(targetRoute);
     }
+
+    const unreadItems = group.items.filter((notification) => !notification.is_read);
+    if (unreadItems.length === 0) return;
+
+    const unreadIds = new Set(unreadItems.map((notification) => notification.id));
+    setNotifications((previous) =>
+      previous.map((notification) =>
+        unreadIds.has(notification.id) ? { ...notification, is_read: true } : notification
+      )
+    );
+
+    // Persist read state in the background; navigation does not wait for it.
+    void supabase
+      .from('notifications')
+      .update({ is_read: true })
+      .in('id', unreadItems.map((notification) => notification.id))
+      .eq('user_id', userId)
+      .then(({ error }) => {
+        if (error) {
+          setNotifications((previous) =>
+            previous.map((notification) =>
+              unreadIds.has(notification.id) ? { ...notification, is_read: false } : notification
+            )
+          );
+        }
+      })
+      .catch(() => {
+        setNotifications((previous) =>
+          previous.map((notification) =>
+            unreadIds.has(notification.id) ? { ...notification, is_read: false } : notification
+          )
+        );
+      });
   };
 
   const handleMarkAllRead = async () => {

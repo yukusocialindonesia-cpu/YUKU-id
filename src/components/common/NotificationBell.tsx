@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import { Capacitor } from '@capacitor/core';
 import {
   Bell,
   CheckCheck,
@@ -15,6 +17,42 @@ import { supabase } from '../../lib/supabase';
 import { NotificationRow, NotificationType } from '../../types/database';
 import { AppRoute } from '../../types/navigation';
 import { PushNotificationToggle } from './PushNotificationToggle';
+
+interface PanelPosition {
+  top: number;
+  left: number;
+  width: number;
+  maxHeight: number;
+}
+
+// Viewport-level placement for the notification panel. The panel is rendered in
+// a portal and positioned from the bell's own rectangle, so it cannot depend on
+// which header (home, navbar, layout) or transformed ancestor hosts the bell.
+const PANEL_VIEWPORT_MARGIN = 12;
+const PANEL_MIN_HEIGHT = 160;
+const PANEL_MAX_HEIGHT = 480; // 30rem
+const PANEL_Z_INDEX = 90;
+
+export const computeNotificationPanelPosition = (
+  trigger: DOMRect,
+  viewportWidth: number,
+  viewportHeight: number,
+  bottomNavTop: number | null,
+  isNativeAndroid: boolean,
+): PanelPosition => {
+  const margin = PANEL_VIEWPORT_MARGIN;
+  const preferredWidth = isNativeAndroid ? 304 : viewportWidth >= 640 ? 384 : 352;
+  const width = Math.max(0, Math.min(preferredWidth, viewportWidth - margin * 2));
+  // Align the panel's right edge with the bell, then keep it inside the viewport.
+  const left = Math.min(Math.max(margin, trigger.right - width), Math.max(margin, viewportWidth - width - margin));
+  const gap = viewportWidth >= 640 ? 12 : 8;
+  const bottomLimit = bottomNavTop !== null
+    ? Math.min(viewportHeight - margin, bottomNavTop - 8)
+    : viewportHeight - margin;
+  const top = Math.max(margin, Math.min(trigger.bottom + gap, bottomLimit - PANEL_MIN_HEIGHT));
+  const maxHeight = Math.max(PANEL_MIN_HEIGHT, Math.min(PANEL_MAX_HEIGHT, bottomLimit - top));
+  return { top, left, width, maxHeight };
+};
 
 interface NotificationBellProps {
   userId: string;
@@ -34,6 +72,9 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   const [soundEnabled, setSoundEnabled] = useState(false);
   const seenNotificationIds = useRef<Set<string> | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const [panelPosition, setPanelPosition] = useState<PanelPosition | null>(null);
   // Prevent a late response for a previous account from populating this bell
   // after a shared-device account switch or sign-out/sign-in race.
   const activeUserIdRef = useRef(userId);
@@ -164,13 +205,61 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const insideBell = containerRef.current?.contains(target) ?? false;
+      const insidePanel = panelRef.current?.contains(target) ?? false;
+      if (containerRef.current && !insideBell && !insidePanel) {
         setIsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Measure the bell before paint so the panel never flashes at a wrong place,
+  // and keep it aligned on resize, rotation, scroll and visual-viewport changes.
+  useLayoutEffect(() => {
+    if (!isOpen) {
+      setPanelPosition(null);
+      return;
+    }
+    const update = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      // A bell inside a hidden header (display: none) has no box: show nothing.
+      if (rect.width === 0 && rect.height === 0) {
+        setPanelPosition(null);
+        return;
+      }
+      const nav = document.querySelector<HTMLElement>('.yuku-app-bottom-nav');
+      const navRect = nav ? nav.getBoundingClientRect() : null;
+      const navTop = navRect && navRect.height > 0 && navRect.top < window.innerHeight ? navRect.top : null;
+      const next = computeNotificationPanelPosition(
+        rect,
+        document.documentElement.clientWidth || window.innerWidth,
+        window.innerHeight,
+        navTop,
+        Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android',
+      );
+      setPanelPosition((prev) => (
+        prev && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.maxHeight === next.maxHeight
+          ? prev
+          : next
+      ));
+    };
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    window.addEventListener('scroll', update, true);
+    window.visualViewport?.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+      window.removeEventListener('scroll', update, true);
+      window.visualViewport?.removeEventListener('resize', update);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     const openBell = () => setIsOpen(true);
@@ -272,6 +361,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   return (
     <div className="relative" ref={containerRef}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
           const next = !isOpen;
@@ -290,9 +380,21 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         )}
       </button>
 
-      {isOpen && (
-        <div className="yuku-notification-dropdown absolute right-0 z-50 mt-2 max-h-[min(60dvh,30rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:mt-3 sm:w-96">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
+      {isOpen && panelPosition && createPortal(
+        <div
+          ref={panelRef}
+          role="dialog"
+          aria-label="Notifikasi"
+          style={{
+            position: 'fixed',
+            top: panelPosition.top,
+            left: panelPosition.left,
+            width: panelPosition.width,
+            maxHeight: panelPosition.maxHeight,
+            zIndex: PANEL_Z_INDEX,
+          }}
+          className="yuku-notification-dropdown flex flex-col overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>
               {unreadCount > 0 && (
@@ -337,7 +439,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
           <PushNotificationToggle />
 
-          <div className="max-h-[calc(min(60dvh,30rem)-7.5rem)] divide-y divide-[#E7E7EB] overflow-y-auto overscroll-contain bg-white">
+          <div className="min-h-0 flex-1 divide-y divide-[#E7E7EB] overflow-y-auto overscroll-contain bg-white">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6819C8]" />
@@ -386,7 +488,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
               ))
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

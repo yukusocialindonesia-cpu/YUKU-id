@@ -991,11 +991,9 @@
     padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* Keep the notification popover above app navigation without changing its
-     trigger, contents, unread state, or notification actions. */
+  /* Notification popover placement (position, size, max-height, z-index) is owned
+     by NotificationBell.tsx via the bell's rect; this rule only owns surface style. */
   html:not(.native-app) .yuku-notification-dropdown {
-    z-index: 90 !important;
-    max-height: min(60dvh, 30rem) !important;
     border-color: #E7E7EB !important;
     background: #FFFFFF !important;
     -webkit-backdrop-filter: none !important;

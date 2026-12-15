@@ -314,3 +314,43 @@ ALTER POLICY qris_settings_read_active_or_admin ON public.qris_payment_settings
   USING (is_active OR public.has_admin_permission('finance'));
 ALTER POLICY qris_submissions_read_owner_or_admin ON public.qris_payment_submissions
   USING (customer_id = auth.uid() OR public.has_admin_permission('finance'));
+
+
+-- Scope the QRIS Admin RPCs only after this migration creates them.
+-- Migration 51 runs earlier in timestamp order and must not reference
+-- functions that do not exist yet.
+DO $migration$
+DECLARE
+  v_name TEXT;
+  v_oid OID;
+  v_def TEXT;
+BEGIN
+  FOREACH v_name IN ARRAY ARRAY[
+    'admin_review_qris_payment',
+    'admin_update_qris_settings'
+  ]
+  LOOP
+    SELECT p.oid INTO v_oid
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = v_name
+      AND p.prokind = 'f';
+
+    IF v_oid IS NULL THEN
+      RAISE EXCEPTION 'RPC % tidak ditemukan setelah fondasi QRIS dibuat', v_name;
+    END IF;
+
+    v_def := pg_get_functiondef(v_oid);
+    IF position('NOT public.is_admin()' IN v_def) > 0 THEN
+      EXECUTE replace(
+        v_def,
+        'NOT public.is_admin()',
+        'NOT public.has_admin_permission(''finance'')'
+      );
+    ELSIF position('NOT public.has_admin_permission(''finance'')' IN v_def) = 0 THEN
+      RAISE EXCEPTION 'Guard Finance tidak ditemukan pada RPC %', v_name;
+    END IF;
+  END LOOP;
+END
+$migration$;

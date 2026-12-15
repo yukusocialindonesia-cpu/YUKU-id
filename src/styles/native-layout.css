@@ -1140,7 +1140,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
   .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
     max-height: 124px !important;
-    margin-top: 8px !important;
     margin-bottom: 8px !important;
     overflow: hidden !important;
   }

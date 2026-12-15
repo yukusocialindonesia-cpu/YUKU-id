@@ -579,7 +579,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   border-bottom: 0;
   box-shadow: none;
-  isolation: isolate !important;
 }
 
 /* Android Beranda: lift the full homepage stack so the last category row

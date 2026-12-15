@@ -25,7 +25,7 @@
     /* Pull the stage behind the fixed transparent header; the padding keeps
        the hero's own top edge flush with the top of the viewport. */
     margin: calc(-1 * (var(--yuku-native-safe-top) + 44px)) 0 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 44px) 0 12px !important;
+    padding: calc(var(--yuku-native-safe-top) + 44px) 0 8px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -76,7 +76,7 @@
     /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
     min-height: clamp(232px, 62vw, 270px) !important;
     box-sizing: border-box !important;
-    padding: 10px 16px 30px !important;
+    padding: 8px 14px 22px !important;
     padding-top: calc(var(--yuku-native-safe-top) + 58px) !important;
     transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
@@ -94,31 +94,31 @@
 
   .native-android .yuku-app-home .yuku-android-home-hero h1 {
     white-space: pre-line !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 6px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: min(var(--yuku-home-title-size, 32px), 28px) !important;
+    font-size: min(var(--yuku-home-title-size, 32px), 25px) !important;
     font-weight: 850 !important;
     line-height: 1.08 !important;
     letter-spacing: -.045em !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-description {
-    margin: 0 0 10px !important;
+    margin: 0 0 8px !important;
     color: var(--yuku-home-text-color, #FFFFFF) !important;
     opacity: .9 !important;
-    font-size: min(var(--yuku-home-description-size, 12px), 11px) !important;
+    font-size: min(var(--yuku-home-description-size, 12px), 10.5px) !important;
     font-weight: 500 !important;
     line-height: 1.4 !important;
   }
 
   .native-android .yuku-app-home .yuku-android-home-search {
     display: flex !important;
-    min-height: 42px !important;
+    min-height: 38px !important;
     align-items: center !important;
-    gap: 10px !important;
-    padding: 0 13px !important;
+    gap: 8px !important;
+    padding: 0 11px !important;
     border: 1px solid rgba(255,255,255,.62) !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
     background: transparent !important;
     color: #FFFFFF !important;
     box-shadow: none !important;
@@ -129,13 +129,13 @@
   .native-android .yuku-app-home .yuku-android-home-search input {
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 40px !important;
+    min-height: 36px !important;
     padding: 0 !important;
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     color: #FFFFFF !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
     box-shadow: none !important;
   }
 
@@ -148,15 +148,15 @@
     display: inline-flex !important;
     position: relative !important;
     z-index: 6 !important;
-    min-height: 32px !important;
+    min-height: 26px !important;
     align-items: center !important;
     gap: 7px !important;
-    margin-top: 6px !important;
+    margin-top: 4px !important;
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;
     color: #FFFFFF !important;
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 800 !important;
     line-height: 1.25 !important;
     text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
@@ -438,33 +438,17 @@
    artwork, carousel behavior, or the shared Jelajah poster dimensions. */
 @media (max-width: 767px) {
   .native-android .yuku-app-home .yuku-home-promo {
-    padding-block: 8px !important;
+    padding-block: 6px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-promo [class~="h-[140px]"] {
-    height: 112px !important;
+    height: 100px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] {
-    min-height: 88px !important;
-    padding-block: 10px !important;
+    min-height: 78px !important;
+    padding-block: 8px !important;
   }
-}
-
-
-/* Android Home density pass 2: reduce vertical footprint while preserving
-   the purple identity, search affordance, promo presence, and tap behavior. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-home-purple-stage { padding-bottom: 8px !important; }
-  .native-android .yuku-app-home .yuku-android-home-hero { padding: 8px 14px 22px !important; padding-top: calc(var(--yuku-native-safe-top) + 58px) !important; }
-  .native-android .yuku-app-home .yuku-android-home-hero h1 { font-size: min(var(--yuku-home-title-size, 32px), 25px) !important; margin-bottom: 6px !important; }
-  .native-android .yuku-app-home .yuku-android-home-description { margin-bottom: 8px !important; font-size: min(var(--yuku-home-description-size, 12px), 10.5px) !important; }
-  .native-android .yuku-app-home .yuku-android-home-search { min-height: 38px !important; gap: 8px !important; padding-inline: 11px !important; border-radius: 12px !important; }
-  .native-android .yuku-app-home .yuku-android-home-search input { min-height: 36px !important; font-size: 11px !important; }
-  .native-android .yuku-app-home .yuku-android-home-cta { min-height: 26px !important; margin-top: 4px !important; font-size: 10.5px !important; }
-  .native-android .yuku-app-home .yuku-home-promo { padding-block: 6px !important; }
-  .native-android .yuku-app-home .yuku-home-promo [class~="h-[140px]"] { height: 100px !important; }
-  .native-android .yuku-app-home .yuku-home-promo [class~="min-h-[104px]"] { min-height: 78px !important; padding-block: 8px !important; }
 }
 
 

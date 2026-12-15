@@ -47,16 +47,7 @@ alter policy commission_records_admin_only on public.commission_records
 using (public.has_admin_permission('finance')) with check (public.has_admin_permission('finance'));
 alter policy financial_adjustments_admin_only on public.financial_adjustments_reversals
 using (public.has_admin_permission('finance')) with check (public.has_admin_permission('finance'));
-alter policy qris_audit_read_admin on public.qris_payment_audit_logs
-using (public.has_admin_permission('finance'));
-alter policy qris_settings_admin_insert on public.qris_payment_settings
-with check (public.has_admin_permission('finance'));
-alter policy qris_settings_admin_update on public.qris_payment_settings
-using (public.has_admin_permission('finance')) with check (public.has_admin_permission('finance'));
-alter policy qris_settings_read_active_or_admin on public.qris_payment_settings
-using (is_active or public.has_admin_permission('finance'));
-alter policy qris_submissions_read_owner_or_admin on public.qris_payment_submissions
-using (customer_id=auth.uid() or public.has_admin_permission('finance'));
+-- QRIS policies are scoped after the timestamped QRIS foundation creates these tables.
 alter policy referral_relationships_select_parties on public.referral_relationships
 using (auth.uid()=referrer_id or auth.uid()=referee_talent_id or public.has_admin_permission('finance'));
 alter policy referral_rewards_select_referrer_or_admin on public.referral_rewards

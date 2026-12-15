@@ -107,18 +107,23 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         if (alive) setAvailablePaymentMethods({ qris: false, bankTransfer: false, loading: false });
         return;
       }
-      const db = supabase as any;
-      const [qrisResult, bankResult] = await Promise.all([
-        db.from('qris_payment_settings').select('is_active').eq('id', true).maybeSingle(),
-        db.from('bank_transfer_settings').select('is_active').eq('id', true).maybeSingle(),
-      ]);
-      if (alive) {
-        // Fail closed: a method is offered only when its active setting is readable.
-        setAvailablePaymentMethods({
-          qris: !qrisResult.error && qrisResult.data?.is_active === true,
-          bankTransfer: !bankResult.error && bankResult.data?.is_active === true,
-          loading: false,
-        });
+      try {
+        const db = supabase as any;
+        const [qrisResult, bankResult] = await Promise.all([
+          db.from('qris_payment_settings').select('is_active').eq('id', true).maybeSingle(),
+          db.from('bank_transfer_settings').select('is_active').eq('id', true).maybeSingle(),
+        ]);
+        if (alive) {
+          // Fail closed: a method is offered only when its active setting is readable.
+          setAvailablePaymentMethods({
+            qris: !qrisResult.error && qrisResult.data?.is_active === true,
+            bankTransfer: !bankResult.error && bankResult.data?.is_active === true,
+            loading: false,
+          });
+        }
+      } catch (error) {
+        console.warn('YUKU: pengaturan metode pembayaran booking tidak dapat dimuat.', error);
+        if (alive) setAvailablePaymentMethods({ qris: false, bankTransfer: false, loading: false });
       }
     };
     loadPaymentMethods();

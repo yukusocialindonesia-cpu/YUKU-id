@@ -36,19 +36,19 @@ BEGIN
   SELECT pg_get_functiondef('public.protect_and_verify_user_identities()'::regprocedure)
     INTO v_protect;
   IF position('selfie_storage_path' IN lower(v_protect)) = 0
-     OR position('public.customer_profiles' IN lower(v_protect)) = 0
+     OR position('v_has_required_evidence' IN lower(v_protect)) = 0
      OR position('v_user_role' IN lower(v_protect)) > 0 THEN
-    RAISE EXCEPTION 'STAGE E failed: identity protection must require selfie by Customer profile, not legacy primary role.';
+    RAISE EXCEPTION 'STAGE E failed: identity protection must require separate KTP/selfie evidence without trusting legacy primary role.';
   END IF;
 
   SELECT pg_get_functiondef('public.guard_ktp_verified_requires_valid_identity()'::regprocedure)
     INTO v_guard;
   IF position('selfie_storage_path' IN lower(v_guard)) = 0
-     OR position('public.customer_profiles' IN lower(v_guard)) = 0
-     OR position('v_user_role' IN lower(v_guard)) > 0
+     OR position('public.customer_profiles' IN lower(v_guard)) > 0
+     OR position('v_is_customer' IN lower(v_guard)) > 0
      OR position('o.owner = new.id' IN lower(v_guard)) = 0
      OR position('o.owner_id = new.id::text' IN lower(v_guard)) = 0 THEN
-    RAISE EXCEPTION 'STAGE E failed: verified identity guard lacks Customer-profile selfie/Storage ownership checks.';
+    RAISE EXCEPTION 'STAGE E failed: verified identity guard must require separately owned KTP and selfie objects for every account role.';
   END IF;
 
   SELECT qual INTO v_delete_policy
@@ -87,10 +87,22 @@ BEGIN
   v_guard := pg_get_functiondef(
     'public.require_complete_ktp_evidence_before_verification()'::regprocedure
   );
-  IF position('customer_profiles' IN v_guard) = 0
-     OR position('^[0-9]{16}$' IN v_guard) = 0
+  IF position('customer_profiles' IN v_guard) > 0
+     OR position('^[0-9]{16}
+
+  v_sanction := pg_get_functiondef(
+    'public.prevent_scoped_admin_sanction_override()'::regprocedure
+  );
+  IF position('suspended' IN v_sanction) = 0
+     OR position('banned' IN v_sanction) = 0
+     OR position('is_super_admin' IN v_sanction) = 0 THEN
+    RAISE EXCEPTION 'Sanction guard must protect suspended/banned accounts from non-Super-Admin changes';
+  END IF;
+END;
+$$;
+ IN v_guard) = 0
      OR position('selfie_storage_path' IN v_guard) = 0 THEN
-    RAISE EXCEPTION 'KTP evidence guard must validate 16-digit NIK and Customer selfie profile capability';
+    RAISE EXCEPTION 'KTP evidence guard must validate 16-digit NIK and separate selfie evidence for every account role';
   END IF;
 
   v_sanction := pg_get_functiondef(

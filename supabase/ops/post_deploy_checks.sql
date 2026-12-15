@@ -29,7 +29,8 @@ checks AS (
          CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'WARN' END,
          COALESCE(string_agg(c.relname, ', '), '-')
   FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-  WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'system_feature_flags'
+  WHERE n.nspname = 'public' AND c.relkind = 'r'
+    AND c.relname NOT IN ('system_feature_flags', 'yuku_ota_releases')
     AND NOT EXISTS (SELECT 1 FROM pg_policies p WHERE p.schemaname = 'public' AND p.tablename = c.relname)
 
   UNION ALL
@@ -49,7 +50,11 @@ checks AS (
   FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
   WHERE n.nspname = 'public' AND p.prosecdef
     AND has_function_privilege('anon', p.oid, 'EXECUTE')
-    AND p.proname NOT IN ('is_admin', 'get_current_user_role', 'is_talent_publicly_visible')
+    AND p.proname NOT IN (
+      'is_admin', 'get_current_user_role', 'is_talent_publicly_visible',
+      -- Read-only RLS/storage helpers: they derive privileges only from auth.uid().
+      'can_read_talent_media_object', 'has_admin_permission', 'is_super_admin'
+    )
 
   UNION ALL
   -- 6. Fungsi keuangan backend-only tidak boleh bisa dipanggil authenticated

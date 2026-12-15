@@ -183,13 +183,25 @@ Deno.serve(async (request) => {
     const isBookingChatNotification =
       typeof metadata?.message_id === "string" &&
       typeof metadata?.booking_id === "string";
+    const eventKey = typeof metadata?.event_key === "string" ? metadata.event_key : null;
+    const notificationTitle = typeof notification.title === "string"
+      ? notification.title.trim().slice(0, 72)
+      : "Notifikasi YUKU";
+    const notificationBody = isBookingChatNotification
+      ? "Ada pesan baru. Buka YUKU untuk membaca percakapan."
+      : typeof notification.message === "string"
+        ? notification.message.trim().slice(0, 140)
+        : "Ada pembaruan baru di akun YUKU Anda.";
     const pushPayload = JSON.stringify({
-      title: notification.title,
-      body: isBookingChatNotification
-        ? "Anda menerima pesan baru. Buka YUKU untuk membaca percakapan."
-        : notification.message,
+      title: notificationTitle,
+      body: notificationBody,
+      icon: "/yuku-app-icon-transparent.png",
+      badge: "/icon-192.png",
       url: typeof route === "string" && route.startsWith("/") ? route : "/",
-      tag: notification.id,
+      // One event key replaces repeated OS cards for the same logical event.
+      // Distinct events retain their own notification identity.
+      tag: eventKey ?? notification.id,
+      renotify: false,
     });
 
     let sent = 0;

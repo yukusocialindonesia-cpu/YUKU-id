@@ -12,7 +12,7 @@ self.addEventListener('push', (event) => {
   const title = typeof payload.title === 'string' ? payload.title : 'Notifikasi YUKU';
   const options = {
     body: typeof payload.body === 'string' ? payload.body : 'Ada pembaruan baru di akun YUKU Anda.',
-    icon: '/icon-192.png',
+    icon: '/yuku-app-icon-transparent.png',
     badge: '/icon-192.png',
     tag: typeof payload.tag === 'string' ? payload.tag : 'yuku-notification',
     data: { url: typeof payload.url === 'string' && payload.url.startsWith('/') && !payload.url.startsWith('//') ? payload.url : '/' },

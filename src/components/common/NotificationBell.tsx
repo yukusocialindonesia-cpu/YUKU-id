@@ -29,8 +29,8 @@ interface PanelPosition {
 // a portal and positioned from the bell's own rectangle, so it cannot depend on
 // which header (home, navbar, layout) or transformed ancestor hosts the bell.
 const PANEL_VIEWPORT_MARGIN = 12;
-const PANEL_MIN_HEIGHT = 140;
-const PANEL_MAX_HEIGHT = 360; // Compact notification panel
+const PANEL_MIN_HEIGHT = 160;
+const PANEL_MAX_HEIGHT = 480; // 30rem
 const PANEL_Z_INDEX = 90;
 
 export const computeNotificationPanelPosition = (
@@ -43,7 +43,7 @@ export const computeNotificationPanelPosition = (
   const margin = PANEL_VIEWPORT_MARGIN;
   const safeWidth = Math.max(0, viewportWidth);
   const safeHeight = Math.max(0, viewportHeight);
-  const preferredWidth = isNativeAndroid ? 288 : safeWidth >= 640 ? 360 : 320;
+  const preferredWidth = isNativeAndroid ? 304 : safeWidth >= 640 ? 384 : 320;
   const width = Math.min(preferredWidth, Math.max(0, safeWidth - margin * 2));
   const left = Math.min(
     Math.max(margin, trigger.right - width),
@@ -420,8 +420,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
             maxHeight: panelPosition.maxHeight,
             zIndex: PANEL_Z_INDEX,
           }}
-          className="yuku-notification-dropdown flex flex-col overflow-hidden rounded-2xl border border-[#E7E7EB] bg-white shadow-[0_10px_28px_rgba(36,33,42,0.12)]">
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#E7E7EB] bg-white px-3 py-2.5">
+          className="yuku-notification-dropdown flex flex-col overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#E7E7EB] bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-extrabold text-slate-900">Notifikasi</span>
               {unreadCount > 0 && (
@@ -443,7 +443,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 }
                 if (next) void playNotificationSound('booking_update', true);
               }}
-              className="inline-flex min-h-8 items-center gap-1 rounded-lg px-1.5 text-[10px] font-semibold text-slate-600 transition-colors hover:bg-[#F4F4F6] hover:text-[#53169D] cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-slate-600 transition-colors hover:bg-[#F4F4F6] hover:text-[#53169D] cursor-pointer"
               aria-label={soundEnabled ? 'Matikan suara notifikasi' : 'Aktifkan suara notifikasi'}
               title={soundEnabled ? 'Suara notifikasi aktif' : 'Suara notifikasi mati'}
             >
@@ -456,7 +456,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={isMarkingAll}
-                className="inline-flex min-h-8 items-center gap-1 rounded-lg px-1.5 text-[10px] font-semibold text-[#6819C8] transition-colors hover:bg-[#F4F4F6] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2 text-[11px] font-bold text-[#6819C8] transition-colors hover:bg-[#F4F4F6] hover:text-[#3D1174] cursor-pointer disabled:opacity-50"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Tandai semua dibaca</span>
@@ -486,28 +486,28 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNotificationClick(item)}
-                  className={`flex min-h-[62px] w-full cursor-pointer items-start gap-2 px-3 py-2.5 text-left transition-colors ${
+                  className={`flex min-h-[76px] w-full cursor-pointer items-start gap-2.5 px-3.5 py-3.5 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
                     item.is_read
                       ? 'bg-white/70 hover:bg-[#F4F4F6]/70'
                       : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6819C8] hover:bg-[#F4F4F6]'
                   }`}
                 >
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white sm:h-10 sm:w-10 sm:rounded-2xl">
                     {renderIcon(item.type)}
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[11px] font-bold text-slate-900 leading-snug">
+                      <p className="text-xs font-bold text-slate-900 leading-snug">
                         {item.title}
                       </p>
                       {!item.is_read && (
                         <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6819C8] shadow-[0_0_0_3px_rgba(104, 25, 200,0.12)]" />
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-600 leading-snug line-clamp-2">
+                    <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
                       {item.message}
                     </p>
-                    <p className="text-[9px] text-slate-400">
+                    <p className="text-[10px] text-slate-400">
                       {formatTime(item.created_at)}
                     </p>
                   </div>

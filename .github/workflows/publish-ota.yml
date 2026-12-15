@@ -1,6 +1,12 @@
 name: YUKU Publish OTA bundle
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - src/components/common/NotificationBell.tsx
+      - .github/workflows/publish-ota.yml
   workflow_dispatch:
     inputs:
       version:

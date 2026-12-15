@@ -18,15 +18,6 @@ alter policy user_identities_owner_or_admin_update on public.user_identities
 using (auth.uid()=id) with check (auth.uid()=id);
 alter policy ktp_documents_owner_or_admin_select on storage.objects
 using (bucket_id='ktp-documents' and (auth.uid()::text=(storage.foldername(name))[1] or public.can_admin_access_ktp(((storage.foldername(name))[1])::uuid)));
-alter policy qris_proof_read_owner_or_admin on storage.objects
-using (bucket_id='qris-payment-proofs' and (public.has_admin_permission('finance') or exists (
-  select 1 from public.qris_payment_submissions s where s.proof_storage_path=objects.name and s.customer_id=auth.uid()
-)));
-alter policy qris_display_admin_upload on storage.objects
-with check (bucket_id='qris-payment-display' and public.has_admin_permission('finance'));
-alter policy qris_display_admin_update on storage.objects
-using (bucket_id='qris-payment-display' and public.has_admin_permission('finance'))
-with check (bucket_id='qris-payment-display' and public.has_admin_permission('finance'));
 alter policy branding_admin_insert on storage.objects with check (bucket_id='branding' and public.is_super_admin());
 alter policy branding_admin_update on storage.objects
 using (bucket_id='branding' and public.is_super_admin()) with check (bucket_id='branding' and public.is_super_admin());

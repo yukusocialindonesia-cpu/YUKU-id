@@ -77,6 +77,56 @@ interface NotificationBellProps {
   onNavigate: (path: AppRoute) => void;
 }
 
+interface NotificationGroup {
+  key: string;
+  latest: NotificationRow;
+  items: NotificationRow[];
+  unreadCount: number;
+}
+
+export const groupNotifications = (rows: NotificationRow[]): NotificationGroup[] => {
+  const groups = new Map<string, NotificationRow[]>();
+
+  rows.forEach((row) => {
+    const eventKey = typeof row.metadata?.event_key === 'string'
+      ? row.metadata.event_key
+      : null;
+    const talentId = typeof row.metadata?.talent_id === 'string'
+      ? row.metadata.talent_id
+      : null;
+    const bookingId = typeof row.metadata?.booking_id === 'string'
+      ? row.metadata.booking_id
+      : null;
+
+    let key: string;
+    if (eventKey) {
+      key = `event:${eventKey}`;
+    } else if (talentId) {
+      key = `talent:${talentId}:${row.title}`;
+    } else if (bookingId) {
+      key = `booking:${bookingId}:${row.title}`;
+    } else {
+      key = `exact:${row.type}:${row.title}:${row.message}`;
+    }
+
+    const existing = groups.get(key);
+    if (existing) existing.push(row);
+    else groups.set(key, [row]);
+  });
+
+  return Array.from(groups.entries()).map(([key, items]) => {
+    const ordered = [...items].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+    return {
+      key,
+      latest: ordered[0],
+      items: ordered,
+      unreadCount: ordered.filter((item) => !item.is_read).length,
+    };
+  });
+};
+
 export const NotificationBell: React.FC<NotificationBellProps> = ({
   userId,
   userRole,
@@ -294,7 +344,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     return () => window.removeEventListener('yuku:open-notifications', openBell);
   }, []);
 
-  const unreadCount = notifications.filter((n) => !n.is_read).length;
+  const notificationGroups = groupNotifications(notifications);
+  const unreadCount = notificationGroups.reduce(
+    (total, group) => total + (group.unreadCount > 0 ? 1 : 0),
+    0,
+  );
 
   const getTargetRoute = (item: NotificationRow): AppRoute | null => {
     const metaRoute = item.metadata?.route;
@@ -319,18 +373,21 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     }
   };
 
-  const handleNotificationClick = async (item: NotificationRow) => {
-    if (!item.is_read) {
+  const handleNotificationClick = async (group: NotificationGroup) => {
+    const unreadItems = group.items.filter((item) => !item.is_read);
+    if (unreadItems.length > 0) {
+      const unreadIds = new Set(unreadItems.map((item) => item.id));
       setNotifications((prev) =>
-        prev.map((n) => (n.id === item.id ? { ...n, is_read: true } : n))
+        prev.map((n) => (unreadIds.has(n.id) ? { ...n, is_read: true } : n))
       );
       await supabase
         .from('notifications')
         .update({ is_read: true })
-        .eq('id', item.id)
+        .in('id', unreadItems.map((item) => item.id))
         .eq('user_id', userId);
     }
 
+    const item = group.latest;
     const targetRoute = getTargetRoute(item);
     if (targetRoute) {
       setIsOpen(false);
@@ -481,13 +538,15 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 </p>
               </div>
             ) : (
-              notifications.map((item) => (
+              notificationGroups.map((group) => {
+                const item = group.latest;
+                return (
                 <button
-                  key={item.id}
+                  key={group.key}
                   type="button"
-                  onClick={() => handleNotificationClick(item)}
+                  onClick={() => handleNotificationClick(group)}
                   className={`flex min-h-[76px] w-full cursor-pointer items-start gap-2.5 px-3.5 py-3.5 text-left transition-all duration-200 sm:gap-3 sm:px-4 sm:py-3.5 ${
-                    item.is_read
+                    group.unreadCount === 0
                       ? 'bg-white/70 hover:bg-[#F4F4F6]/70'
                       : 'bg-[#F4F4F6] shadow-[inset_3px_0_0_#6819C8] hover:bg-[#F4F4F6]'
                   }`}
@@ -497,14 +556,21 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-bold text-slate-900 leading-snug">
-                        {item.title}
-                      </p>
-                      {!item.is_read && (
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <p className="text-xs font-bold text-slate-900 leading-snug">
+                          {item.title}
+                        </p>
+                        {group.items.length > 1 && (
+                          <span className="shrink-0 rounded-full bg-[#EEE6F7] px-1.5 py-0.5 text-[9px] font-extrabold text-[#6819C8]">
+                            {group.items.length}
+                          </span>
+                        )}
+                      </div>
+                      {group.unreadCount > 0 && (
                         <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6819C8] shadow-[0_0_0_3px_rgba(104, 25, 200,0.12)]" />
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
+                    <p className="break-words text-[11px] leading-relaxed text-slate-600">
                       {item.message}
                     </p>
                     <p className="text-[10px] text-slate-400">
@@ -512,7 +578,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                     </p>
                   </div>
                 </button>
-              ))
+                );
+              })
             )}
           </div>
         </div>,

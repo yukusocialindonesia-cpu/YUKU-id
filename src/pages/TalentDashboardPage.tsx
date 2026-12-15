@@ -65,8 +65,11 @@ import {
   formatTimeShort,
 } from '../utils/availabilityHelpers';
 
+type TalentDashboardTab = 'bookings' | 'availability' | 'services' | 'media' | 'referral' | 'payouts' | 'profile' | 'safety' | 'location';
+
 interface TalentDashboardPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
+  initialTab?: TalentDashboardTab;
 }
 
 interface TalentProfileData {
@@ -208,7 +211,7 @@ type BookingStatusFilter =
   | 'refunded'
   | 'expired';
 
-export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavigate }) => {
+export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavigate, initialTab = 'bookings' }) => {
   const { user: currentUser, role, accessSnapshot, isAuthLoading: isCheckingAuth } = useAuth();
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -247,9 +250,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Active Dashboard Tab
-  const [activeTab, setActiveTab] = useState<
-    'bookings' | 'availability' | 'services' | 'media' | 'referral' | 'payouts' | 'profile' | 'safety' | 'location'
-  >('bookings');
+  const [activeTab, setActiveTab] = useState<TalentDashboardTab>(initialTab);
   const [bookingFilter, setBookingFilter] = useState<BookingStatusFilter>('all');
 
   // Media Gallery & Voice Intro State

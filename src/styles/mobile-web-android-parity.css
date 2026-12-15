@@ -1064,11 +1064,6 @@
 
 /* PHASE 9 — compact the actual Home activity category markup on mobile web. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-  }
-
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-panel {
     padding: 8px !important;
     border-radius: 17px !important;

@@ -35,8 +35,8 @@ html, body, #root {
 }
 
 /* Beranda owns a pure-white canvas; keep the shared app shell from tinting it gray.
-   This rule lives after the generic native canvas rules because app-navigation.css
-   is imported last in index.css. */
+   This rule follows the generic native canvas rules inside this file. The file is
+   imported after homepage.css, but before the Android hero, parity, header and desktop styles. */
 @media (max-width: 767px) {
   .native-app body:has(.yuku-app-home),
   .native-app #root:has(.yuku-app-home),

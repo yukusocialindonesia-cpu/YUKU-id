@@ -759,10 +759,6 @@
   }
 
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: 60vw !important;
-    min-width: 166px !important;
-    max-width: 220px !important;
-    flex: 0 0 60vw !important;
     border-radius: 17px !important;
   }
 
@@ -1119,14 +1115,6 @@
 
   .native-app.native-android .yuku-app-home .yuku-home-featured h2 {
     font-size: 18px !important;
-  }
-
-  /* Match mobile web card geometry exactly; retain Android-only surrounding layout. */
-  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: clamp(156px, 48vw, 184px) !important;
-    min-width: 156px !important;
-    max-width: 184px !important;
-    flex: 0 0 clamp(156px, 48vw, 184px) !important;
   }
 
   .native-app.native-android .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {

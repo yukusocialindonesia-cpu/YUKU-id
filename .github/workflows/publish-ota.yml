@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - src/components/common/NotificationBell.tsx
+      - src/styles/native-layout.css
       - .github/workflows/publish-ota.yml
   workflow_dispatch:
     inputs:

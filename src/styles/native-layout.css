@@ -1070,7 +1070,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 /* Native notification component contract: compact panel and readable tap rows. */
 @media (max-width: 767px) {
   .native-app .yuku-notification-dropdown {
-    top: calc(100% + 12px) !important;
     margin-top: 0 !important;
     width: min(19rem, calc(100vw - 1.5rem));
     max-height: min(48dvh, 24rem);

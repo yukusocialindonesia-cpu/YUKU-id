@@ -1123,12 +1123,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   /* Dock geometry and spacing are centralized in app-navigation.css. */
 
-  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
-    color: #6819C8 !important;
-    background: #F2EEF7 !important;
-    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
-  }
-
 
   /* Same neutral page canvas and the same framed banner as native Android. */
   html:not(.native-app) .yuku-app-home {

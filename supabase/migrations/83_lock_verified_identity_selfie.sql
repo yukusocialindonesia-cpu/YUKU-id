@@ -13,14 +13,21 @@ DECLARE
     session_user IN ('postgres', 'supabase_admin')
     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
     OR public.can_admin_access_ktp(NEW.id);
+  v_has_customer_profile boolean;
   v_has_required_evidence boolean;
 BEGIN
-  -- The current identity policy requires a KTP and a separate selfie for
-  -- every account role; keep this rule when replacing the trigger function.
+  -- Selfie is required by Customer capability, not the mutable primary role.
+  SELECT EXISTS (
+    SELECT 1 FROM public.customer_profiles cp WHERE cp.id = NEW.id
+  ) INTO v_has_customer_profile;
+
   v_has_required_evidence :=
     NEW.ktp_number IS NOT NULL
     AND NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NOT NULL
-    AND NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NOT NULL;
+    AND (
+      NOT v_has_customer_profile
+      OR NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NOT NULL
+    );
 
   IF TG_OP = 'INSERT' THEN
     IF NOT v_can_review THEN

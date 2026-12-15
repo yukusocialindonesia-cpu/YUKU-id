@@ -297,6 +297,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       </div>
 
                       <div className="py-1">
+                        {talentWorkspaceAvailable && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                            <Sparkles className="w-3.5 h-3.5 text-[#6819C8]" />
+                            <span>Profil Talent</span>
+                          </button>
+                        )}
                         {customerAvailable && (
                           <button
                             type="button"
@@ -527,6 +533,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <button onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500" />
                     <span>Status Pendaftaran Talent</span>
+                  </button>
+                )}
+
+                {talentWorkspaceAvailable && (
+                  <button
+                    onClick={() => handleLinkClick('/profil-talent')}
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${currentPath === '/profil-talent' ? 'bg-[#6819C8] text-white' : 'bg-[#F4F4F6] text-[#53169D] hover:bg-[#EEE5FF]'}`}
+                  >
+                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    <span>Profil Talent</span>
                   </button>
                 )}
 

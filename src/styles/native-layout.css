@@ -55,27 +55,8 @@
 .native-app .yuku-app-community {
   padding: 8px 0 0 !important;
 }
-.native-app .yuku-app-community section {
-  border-color: #E7E7EB !important;
-  border-radius: 16px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 2px 9px rgba(40, 19, 61, .045) !important;
-  backdrop-filter: none !important;
-}
-.native-app .yuku-app-community input,
-.native-app .yuku-app-community textarea,
-.native-app .yuku-app-community select {
-  border-radius: 11px !important;
-  background: #FBF9FE !important;
-}
 .native-app .yuku-app-profile {
   padding: 12px 0 0 !important;
-}
-.native-app .yuku-app-profile form {
-  border-radius: 18px !important;
-  border-color: #E7E7EB !important;
-  box-shadow: 0 3px 12px rgba(40, 19, 61, .05) !important;
-  backdrop-filter: none !important;
 }
 .native-app :where(button, a) { touch-action: manipulation; }
 .native-app input,

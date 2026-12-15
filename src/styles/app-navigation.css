@@ -177,7 +177,7 @@ html, body, #root {
   min-width: 0 !important;
 }
 .native-app .yuku-app-bottom-nav button {
-  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
   display: flex !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -305,8 +305,7 @@ html, body, #root {
   -webkit-tap-highlight-color: transparent !important;
 }
 
-.native-app .yuku-app-home .yuku-home-categories button.group,
-.native-app .yuku-app-bottom-nav button {
+.native-app .yuku-app-home .yuku-home-categories button.group {
   transition-property: color, background-color, border-color, box-shadow !important;
 }
 

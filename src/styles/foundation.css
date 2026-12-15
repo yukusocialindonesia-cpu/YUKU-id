@@ -246,20 +246,20 @@ body:has(.yuku-home-feed) #root {
 
 /* Prevent legacy 9–11px utilities from making essential mobile UI unreadable.
    Keep the existing hierarchy; only raise undersized text to the 12px floor. */
-[class*="text-[9px]"],
-[class*="text-[10px]"],
-[class*="text-[10.5px]"],
-[class*="text-[11px]"],
-[class*="text-[11.5px]"],
-[class*="sm:text-[9px]"],
-[class*="sm:text-[10px]"],
-[class*="sm:text-[11px]"],
-[class*="md:text-[9px]"],
-[class*="md:text-[10px]"],
-[class*="md:text-[11px]"],
-[class*="lg:text-[9px]"],
-[class*="lg:text-[10px]"],
-[class*="lg:text-[11px]"] {
+.native-app [class*="text-[9px]"],
+.native-app [class*="text-[10px]"],
+.native-app [class*="text-[10.5px]"],
+.native-app [class*="text-[11px]"],
+.native-app [class*="text-[11.5px]"],
+.native-app [class*="sm:text-[9px]"],
+.native-app [class*="sm:text-[10px]"],
+.native-app [class*="sm:text-[11px]"],
+.native-app [class*="md:text-[9px]"],
+.native-app [class*="md:text-[10px]"],
+.native-app [class*="md:text-[11px]"],
+.native-app [class*="lg:text-[9px]"],
+.native-app [class*="lg:text-[10px]"],
+.native-app [class*="lg:text-[11px]"] {
   font-size: var(--yuku-font-label) !important;
 }
 
@@ -273,14 +273,7 @@ body:has(.yuku-home-feed) #root {
 }
 
 
-/* Paragraphs are reading content, not micro-labels: keep them at body size. */
-p[class*="text-[9px]"],
-p[class*="text-[10px]"],
-p[class*="text-[10.5px]"],
-p[class*="text-[11px]"],
-p[class*="text-[11.5px]"] {
-  font-size: var(--yuku-font-body) !important;
-}
+/* Paragraph utility sizes remain component-owned; do not inflate compact metadata to body size. */
 
 
 /* Shared YUKU interaction and surface rules. Page-specific layouts remain intact. */

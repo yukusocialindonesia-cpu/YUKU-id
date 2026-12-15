@@ -52,7 +52,8 @@ BEGIN
   );
 
   IF position('new.ktp_number' IN lower(v_identity_guard)) = 0
-     OR position('^[0-9]{16}$' IN v_identity_guard) = 0
+     OR position('^[0-9]{16}' IN v_identity_guard) = 0
+     OR position('char_length(new.ktp_number)' IN lower(v_identity_guard)) = 0
      OR position('new.ktp_storage_path' IN lower(v_identity_guard)) = 0
      OR position('new.selfie_storage_path' IN lower(v_identity_guard)) = 0
      OR position('storage.objects' IN lower(v_identity_guard)) = 0 THEN

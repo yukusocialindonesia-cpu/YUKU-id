@@ -39,6 +39,7 @@ export const computeNotificationPanelPosition = (
   viewportHeight: number,
   bottomNavTop: number | null,
   isNativeAndroid: boolean,
+  safeAreaTopInset = 36,
 ): PanelPosition => {
   const margin = PANEL_VIEWPORT_MARGIN;
   const safeWidth = Math.max(0, viewportWidth);
@@ -53,7 +54,7 @@ export const computeNotificationPanelPosition = (
   const gap = safeWidth >= 640 ? 12 : 8;
   // Native Android can draw the WebView underneath the system status bar.
   // Keep the dropdown below that area instead of using the generic 12px margin.
-  const safeTop = isNativeAndroid ? 36 : margin;
+  const safeTop = isNativeAndroid ? Math.max(36, safeAreaTopInset + 8) : margin;
   const bottomLimit = Math.max(
     safeTop,
     bottomNavTop !== null
@@ -316,12 +317,20 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       const navTop = navRect && navRect.height > 0 && navRect.top < window.innerHeight
         ? navRect.top
         : null;
+      const isNativeAndroid = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+      const safeAreaTopInset = isNativeAndroid
+        ? Number.parseFloat(
+            window.getComputedStyle(document.documentElement)
+              .getPropertyValue('--yuku-safe-area-top'),
+          ) || 0
+        : 0;
       const next = computeNotificationPanelPosition(
         rect,
         document.documentElement.clientWidth || window.innerWidth,
         window.innerHeight,
         navTop,
-        Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android',
+        isNativeAndroid,
+        safeAreaTopInset || 36,
       );
       setPanelPosition((previous) => (
         previous &&

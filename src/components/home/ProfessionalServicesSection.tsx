@@ -47,8 +47,10 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
-  // Keep Android-native card density separate from responsive mobile web.
-  const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  // Preserve the approved compact treatment on mobile Beranda; Jelajah keeps
+  // its own explicit Android-vs-mobile-web layout rules.
+  const isAndroidNative = Capacitor.getPlatform() === 'android'
+    || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
 
   const sectionRef = React.useRef<HTMLElement | null>(null);
 

@@ -530,8 +530,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     overflow-x: clip !important;
     overflow-y: auto !important;
     padding-top: 0 !important;
-    padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), 24px));
     -webkit-overflow-scrolling: touch;
   }
 
@@ -790,9 +788,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   /* Android shows each activity in its own soft white tile, not as a
      floating icon on the page canvas. Preserve the existing 3-column grid. */
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
-    min-height: 100px !important;
-    padding: 10px 6px !important;
-    gap: 7px !important;
     border: 1px solid rgba(36, 33, 42, .045) !important;
     border-radius: 18px !important;
     background: #FFFFFF !important;
@@ -899,26 +894,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 }
 
 
-/* MOBILE HOMEPAGE FINAL FIX
-   A single in-feed Android-style brand row is rendered by HomePage.
-   Reserve enough scroll space for the fixed five-tab dock on browser phones. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(156px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
-    padding-bottom: 16px !important;
-    scroll-margin-bottom: 156px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
-    padding-bottom: 12px !important;
-  }
-}
-
-
 /* FINAL MOBILE WEB HOMEPAGE POLISH — fix card text width and dock overlap.
    Scoped to browser mobile only; native Android and desktop remain unchanged. */
 @media (max-width: 767px) {
@@ -951,17 +926,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
     padding-top: 0 !important;
-    padding-bottom: 10px !important;
-  }
-
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
-    padding-bottom: calc(184px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(184px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
-    padding-bottom: 24px !important;
-    scroll-margin-bottom: 184px !important;
   }
 
 }

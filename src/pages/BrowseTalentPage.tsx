@@ -525,7 +525,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className={`relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${isAndroidNative ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
+            className={`relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white px-3 text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -540,7 +540,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className={`inline-flex min-h-11 shrink-0 items-center justify-center ${isAndroidNative ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2.5 rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : customerLocation ? (isAndroidNative ? 'GPS aktif' : 'Lokasi Aktif') : (isAndroidNative ? 'Pakai GPS' : 'Gunakan Lokasi Saya')}</span>
@@ -659,7 +659,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex min-h-[88px] w-[116px] gap-1 px-2 py-2 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <span className={`flex ${isAndroidNative ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} shrink-0 items-center justify-center border border-[#ECE7F2] bg-white`}>
                   <img src={iconUrl} alt="YUKU" className={`${isAndroidNative ? "h-6 w-6" : "h-8 w-8"} object-contain`} loading="eager" />
@@ -675,7 +675,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex min-h-[88px] w-[116px] gap-1 px-2 py-2 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}
@@ -684,7 +684,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={isAndroidNative}
                       variant={isAndroidNative ? "compact" : "default"}
                     />
-                    <span className={`relative line-clamp-2 flex ${isAndroidNative ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex min-h-8 h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}
@@ -775,7 +775,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {loading && talents.length === 0 ? (
           <div className={`grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6 ${isAndroidNative ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className={`${isAndroidNative ? "aspect-[5/6] rounded-2xl" : "aspect-[4/5] rounded-[18px]"} w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
+              <div key={i} className={`aspect-[4/5] rounded-[18px] w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
             ))}
           </div>
         ) : errorMsg ? (
@@ -836,12 +836,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             )}
           </section>
         ) : (
-          <div className={`mb-4 text-center bg-white/85 border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 backdrop-blur-xl ${isAndroidNative ? "rounded-2xl px-4 py-5" : "rounded-[28px] p-5 py-8 sm:py-16 sm:p-8"}`}>
-            <Users className={`${isAndroidNative ? "h-10 w-10 mb-2" : "h-12 w-12 mb-3"} text-slate-300 mx-auto`} />
-            <h3 className={`font-bold text-slate-800 mb-1 ${isAndroidNative ? "text-sm" : "text-base"}`}>
+          <div className={`mb-4 text-center bg-white/85 border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 backdrop-blur-xl rounded-[28px] p-5 py-8 sm:py-16 sm:p-8`}>
+            <Users className={`h-12 w-12 mb-3 text-slate-300 mx-auto`} />
+            <h3 className={`font-bold text-slate-800 mb-1 text-base`}>
               Tidak Ada Talent yang Sesuai Filter
             </h3>
-            <p className={`text-xs text-slate-500 max-w-sm mx-auto ${isAndroidNative ? "mb-3" : "mb-4"}`}>
+            <p className={`text-xs text-slate-500 max-w-sm mx-auto mb-4`}>
               Coba ganti kategori aktivitas, pilih kota lain, atau reset filter untuk melihat seluruh profil.
             </p>
             <div className="flex flex-col items-center gap-2">

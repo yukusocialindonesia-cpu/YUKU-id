@@ -649,9 +649,9 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #F7F7F8 !important;
   background-image: none !important;
-  border-bottom: 0 !important;
+  border-bottom: 0;
   opacity: 1 !important;
-  box-shadow: none !important;
+  box-shadow: none;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   isolation: isolate !important;

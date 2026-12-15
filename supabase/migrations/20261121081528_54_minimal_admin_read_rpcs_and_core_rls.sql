@@ -30,10 +30,8 @@ $function$;
 
 revoke all on function public.get_admin_bookings() from public,anon;
 revoke all on function public.get_admin_customer_labels(uuid[]) from public,anon;
-revoke all on function public.get_admin_user_summaries(uuid[]) from public,anon;
 grant execute on function public.get_admin_bookings() to authenticated;
 grant execute on function public.get_admin_customer_labels(uuid[]) to authenticated;
-grant execute on function public.get_admin_user_summaries(uuid[]) to authenticated;
 
 alter policy users_select_self_or_admin on public.users using (auth.uid()=id or public.is_super_admin());
 alter policy users_update_self_or_admin on public.users using (auth.uid()=id) with check (auth.uid()=id);

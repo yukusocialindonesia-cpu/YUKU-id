@@ -43,8 +43,10 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
   const reduceMotion = useReducedMotion();
-  // Android card actions are native-only; mobile web keeps its own responsive card controls.
-  const useAndroidMobileCards = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  // Preserve the already-approved compact action treatment on mobile Beranda.
+  // Platform-specific sizing is handled on Jelajah; do not change Beranda in this pass.
+  const isMobileExperience = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+  const useAndroidMobileCards = isMobileExperience || document.querySelector('.native-app') !== null;
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const scrollByCards = (dir: 1 | -1) => {
     const el = scrollRef.current;

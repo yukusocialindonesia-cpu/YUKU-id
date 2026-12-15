@@ -2149,18 +2149,24 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         </div>
 
-        {/* Navigasi utama disederhanakan: empat menu, fitur pendukung di Profil */}
+        {/* Navigasi Talent: seluruh fitur inti dapat dibuka langsung tanpa ditumpuk di Profil */}
         <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
-          <div className="grid grid-cols-4 gap-1">
+          <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
               { id: 'availability', label: 'Jadwal', icon: <Clock className="h-4 w-4" /> },
               { id: 'services', label: 'Layanan', icon: <Settings className="h-4 w-4" /> },
+              { id: 'media', label: 'Galeri', icon: <ImageIcon className="h-4 w-4" /> },
+              { id: 'payouts', label: 'Pendapatan', icon: <DollarSign className="h-4 w-4" /> },
+              { id: 'location', label: 'Area Layanan', icon: <MapPin className="h-4 w-4" /> },
+              { id: 'referral', label: 'Referral', icon: <Gift className="h-4 w-4" /> },
+              { id: 'safety', label: 'Keamanan', icon: <ShieldCheck className="h-4 w-4" /> },
               { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
-                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold transition-colors sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
-                {item.icon}<span>{item.label}</span>
+                aria-current={activeTab === item.id ? 'page' : undefined}
+                className={`flex min-h-12 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                {item.icon}<span className="whitespace-nowrap">{item.label}</span>
               </button>
             ))}
           </div>

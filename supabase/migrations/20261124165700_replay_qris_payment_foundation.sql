@@ -291,3 +291,85 @@ CREATE POLICY admin_read_cancellation_case_decisions
   ON public.customer_cancellation_case_decisions FOR SELECT TO authenticated
   USING (public.is_admin());
 GRANT SELECT ON public.customer_cancellation_case_decisions TO authenticated;
+
+-- Migration 42 defines this notification function before the QRIS table exists
+-- in a timestamp-only clean replay. Attach the trigger after table creation.
+DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted
+  ON public.qris_payment_submissions;
+CREATE TRIGGER trg_notify_admin_qris_submitted
+  AFTER INSERT ON public.qris_payment_submissions
+  FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();
+
+-- Apply the Finance-scoped Admin policy predicates after this migration has
+-- created the QRIS tables and their baseline policies. Migration 49 runs earlier
+-- in timestamp order, so it must not reference these relations.
+ALTER POLICY qris_audit_read_admin ON public.qris_payment_audit_logs
+  USING (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_admin_insert ON public.qris_payment_settings
+  WITH CHECK (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_admin_update ON public.qris_payment_settings
+  USING (public.has_admin_permission('finance'))
+  WITH CHECK (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_read_active_or_admin ON public.qris_payment_settings
+  USING (is_active OR public.has_admin_permission('finance'));
+ALTER POLICY qris_submissions_read_owner_or_admin ON public.qris_payment_submissions
+  USING (customer_id = auth.uid() OR public.has_admin_permission('finance'));
+
+
+-- Scope the QRIS Admin RPCs only after this migration creates them.
+-- Migration 51 runs earlier in timestamp order and must not reference
+-- functions that do not exist yet.
+DO $migration$
+DECLARE
+  v_name TEXT;
+  v_oid OID;
+  v_def TEXT;
+BEGIN
+  FOREACH v_name IN ARRAY ARRAY[
+    'admin_review_qris_payment',
+    'admin_update_qris_settings'
+  ]
+  LOOP
+    SELECT p.oid INTO v_oid
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = v_name
+      AND p.prokind = 'f';
+
+    IF v_oid IS NULL THEN
+      RAISE EXCEPTION 'RPC % tidak ditemukan setelah fondasi QRIS dibuat', v_name;
+    END IF;
+
+    v_def := pg_get_functiondef(v_oid);
+    IF position('NOT public.is_admin()' IN v_def) > 0 THEN
+      EXECUTE replace(
+        v_def,
+        'NOT public.is_admin()',
+        'NOT public.has_admin_permission(''finance'')'
+      );
+    ELSIF position('NOT public.has_admin_permission(''finance'')' IN v_def) = 0 THEN
+      RAISE EXCEPTION 'Guard Finance tidak ditemukan pada RPC %', v_name;
+    END IF;
+  END LOOP;
+END
+$migration$;
+
+
+-- Storage policy refinements must follow creation of the QRIS tables and
+-- baseline Storage policies; migration 53 sorts before this foundation.
+ALTER POLICY qris_proof_read_owner_or_admin ON storage.objects
+  USING (bucket_id = 'qris-payment-proofs' AND (
+    public.has_admin_permission('finance') OR EXISTS (
+      SELECT 1 FROM public.qris_payment_submissions s
+      WHERE s.proof_storage_path = objects.name AND s.customer_id = auth.uid()
+    )
+  ));
+ALTER POLICY qris_display_admin_upload ON storage.objects
+  WITH CHECK (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'));
+ALTER POLICY qris_display_admin_update ON storage.objects
+  USING (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'))
+  WITH CHECK (bucket_id = 'qris-payment-display'
+    AND public.has_admin_permission('finance'));

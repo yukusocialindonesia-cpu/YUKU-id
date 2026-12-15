@@ -79,10 +79,7 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted ON public.qris_payment_submissions;
-CREATE TRIGGER trg_notify_admin_qris_submitted
-AFTER INSERT ON public.qris_payment_submissions
-FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();
+-- QRIS trigger attachment is deferred until the replay foundation creates its table.
 
 -- 4. ADMIN: pembayaran Xendit (otomatis) berhasil masuk ---------------------------
 CREATE OR REPLACE FUNCTION public.notify_admin_xendit_payment_settled()

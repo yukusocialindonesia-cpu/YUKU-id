@@ -10,8 +10,6 @@ begin
       ('admin_resolve_customer_cancellation_case','NOT public.is_admin()','NOT public.has_admin_permission(''finance'')'),
       ('admin_resolve_report','IF NOT public.is_admin() THEN','IF NOT public.has_admin_permission(''support'') THEN'),
       ('admin_review_talent','IF NOT public.is_admin() THEN','IF NOT public.has_admin_permission(''talent'') THEN'),
-      ('admin_review_qris_payment','NOT public.is_admin()','NOT public.has_admin_permission(''finance'')'),
-      ('admin_update_qris_settings','NOT public.is_admin()','NOT public.has_admin_permission(''finance'')'),
       ('get_admin_dashboard_overview','IF NOT public.is_admin() THEN','IF NOT public.is_super_admin() THEN'),
       ('review_talent_identity_change','IF NOT public.is_admin() THEN','IF NOT public.has_admin_permission(''talent'') THEN'),
       ('review_talent_service','IF NOT public.is_admin() THEN','IF NOT public.has_admin_permission(''talent'') THEN')

@@ -74,5 +74,3 @@ alter policy promotions_admin_delete on public.promotions using (public.is_super
 alter policy promotions_admin_insert on public.promotions with check (public.is_super_admin());
 alter policy promotions_admin_update on public.promotions using (public.is_super_admin()) with check (public.is_super_admin());
 alter policy promotions_select_public on public.promotions using (is_active or public.is_super_admin());
-alter policy site_branding_admin_insert on public.site_branding with check (public.is_super_admin());
-alter policy site_branding_admin_update on public.site_branding using (public.is_super_admin()) with check (public.is_super_admin());

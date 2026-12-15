@@ -70,10 +70,6 @@ using (auth.uid()=reporter_id or public.has_admin_permission('support'));
 -- activity_categories has only separate anon/authenticated SELECT policies in
 -- 20261121110017_fix_activity_categories_anon_read.sql. It has no admin
 -- INSERT/UPDATE/DELETE policies to alter here; do not invent or broaden them.
-alter policy hero_slides_admin_delete on public.hero_slides using (public.is_super_admin());
-alter policy hero_slides_admin_insert on public.hero_slides with check (public.is_super_admin());
-alter policy hero_slides_admin_update on public.hero_slides using (public.is_super_admin()) with check (public.is_super_admin());
-alter policy hero_slides_select_public on public.hero_slides using (is_active or public.is_super_admin());
 alter policy promotions_admin_delete on public.promotions using (public.is_super_admin());
 alter policy promotions_admin_insert on public.promotions with check (public.is_super_admin());
 alter policy promotions_admin_update on public.promotions using (public.is_super_admin()) with check (public.is_super_admin());

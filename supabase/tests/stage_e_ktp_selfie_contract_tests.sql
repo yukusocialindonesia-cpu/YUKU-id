@@ -35,8 +35,10 @@ BEGIN
     INTO v_protect;
   IF position('selfie_storage_path' IN lower(v_protect)) = 0
      OR position('v_has_required_evidence' IN lower(v_protect)) = 0
+     OR position('v_has_customer_profile' IN lower(v_protect)) = 0
+     OR position('not v_has_customer_profile' IN lower(v_protect)) = 0
      OR position('v_user_role' IN lower(v_protect)) > 0 THEN
-    RAISE EXCEPTION 'STAGE E failed: identity protection must require KTP evidence and preserve role-independent validation.';
+    RAISE EXCEPTION 'STAGE E failed: identity protection must require KTP for all accounts and selfie only for Customer profiles.';
   END IF;
 
   SELECT pg_get_functiondef('public.guard_ktp_verified_requires_valid_identity()'::regprocedure)

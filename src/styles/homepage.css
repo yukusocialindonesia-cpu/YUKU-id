@@ -1086,15 +1086,16 @@
     font-size: 18px !important;
   }
 
+  /* Match mobile web card geometry exactly; retain Android-only surrounding layout. */
   .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: clamp(164px, 52vw, 196px) !important;
+    width: clamp(164px, 54vw, 204px) !important;
     min-width: 164px !important;
-    max-width: 196px !important;
-    flex: 0 0 clamp(164px, 52vw, 196px) !important;
+    max-width: 204px !important;
+    flex: 0 0 clamp(164px, 54vw, 204px) !important;
   }
 
   .native-app.native-android .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: 4 / 5 !important;
   }
 
   /* Talent cards retain their existing subtle elevation. */
@@ -1212,7 +1213,7 @@
   .native-app.native-android .yuku-app-home .yuku-home-featured { padding: 8px 0 !important; }
   .native-app.native-android .yuku-app-home .yuku-home-featured > div > div:first-child { margin-bottom: 6px !important; }
   .native-app.native-android .yuku-app-home .yuku-home-featured h2 { font-size: 17px !important; }
-  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div { width: clamp(156px, 48vw, 184px) !important; min-width: 156px !important; max-width: 184px !important; flex: 0 0 clamp(156px, 48vw, 184px) !important; }
+  .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x > div { width: clamp(164px, 54vw, 204px) !important; min-width: 164px !important; max-width: 204px !important; flex: 0 0 clamp(164px, 54vw, 204px) !important; }
   .native-app.native-android .yuku-app-home .yuku-home-featured .snap-x { gap: 8px !important; padding-bottom: 8px !important; }
 
   .native-app.native-android .yuku-app-home .yuku-home-professional-services { padding-block: 4px !important; }

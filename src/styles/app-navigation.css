@@ -272,6 +272,17 @@ html, body, #root {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
+    color: #6819C8 !important;
+    background: #F2EEF7 !important;
+    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
+    color: #6819C8 !important;
+    stroke-width: 2.4 !important;
+  }
 }
 
 @media (max-width: 360px) {

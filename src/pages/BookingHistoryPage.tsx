@@ -107,18 +107,23 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         if (alive) setAvailablePaymentMethods({ qris: false, bankTransfer: false, loading: false });
         return;
       }
-      const db = supabase as any;
-      const [qrisResult, bankResult] = await Promise.all([
-        db.from('qris_payment_settings').select('is_active').eq('id', true).maybeSingle(),
-        db.from('bank_transfer_settings').select('is_active').eq('id', true).maybeSingle(),
-      ]);
-      if (alive) {
-        // Fail closed: a method is offered only when its active setting is readable.
-        setAvailablePaymentMethods({
-          qris: !qrisResult.error && qrisResult.data?.is_active === true,
-          bankTransfer: !bankResult.error && bankResult.data?.is_active === true,
-          loading: false,
-        });
+      try {
+        const db = supabase as any;
+        const [qrisResult, bankResult] = await Promise.all([
+          db.from('qris_payment_settings').select('is_active').eq('id', true).maybeSingle(),
+          db.from('bank_transfer_settings').select('is_active').eq('id', true).maybeSingle(),
+        ]);
+        if (alive) {
+          // Fail closed: a method is offered only when its active setting is readable.
+          setAvailablePaymentMethods({
+            qris: !qrisResult.error && qrisResult.data?.is_active === true,
+            bankTransfer: !bankResult.error && bankResult.data?.is_active === true,
+            loading: false,
+          });
+        }
+      } catch (error) {
+        console.warn('YUKU: pengaturan metode pembayaran booking tidak dapat dimuat.', error);
+        if (alive) setAvailablePaymentMethods({ qris: false, bankTransfer: false, loading: false });
       }
     };
     loadPaymentMethods();
@@ -223,28 +228,33 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         { label: 'refund', error: 'error' in refundsRes ? refundsRes.error : null },
       ].filter((item) => item.error);
 
+      // The booking rows are the source of truth for this screen. Enrichment
+      // queries (profiles, category labels, reviews, reports and refunds) are
+      // optional: a permission/schema issue in one must never hide all bookings.
       if (relatedQueryErrors.length > 0) {
-        const firstError = relatedQueryErrors[0];
-        throw new Error('Sebagian informasi booking belum dapat dimuat. Silakan coba lagi.');
+        console.warn(
+          'YUKU: sebagian metadata riwayat booking tidak tersedia; data booking utama tetap ditampilkan.',
+          relatedQueryErrors.map((item) => item.label)
+        );
       }
 
       const talentMap = new Map<string, any>();
-      talentsRes.data?.forEach((t) => talentMap.set(t.id, t));
+      (talentsRes.data ?? []).forEach((t) => talentMap.set(t.id, t));
 
       const customerMap = new Map<string, any>();
-      customersRes.data?.forEach((c) => customerMap.set(c.id, c));
+      (customersRes.data ?? []).forEach((c) => customerMap.set(c.id, c));
 
       const categoryMap = new Map<string, string>();
-      categoriesRes.data?.forEach((c) => categoryMap.set(c.id, c.title));
+      (categoriesRes.data ?? []).forEach((c) => categoryMap.set(c.id, c.title));
 
       const reviewMap = new Map<string, any>();
-      reviewsRes.data?.forEach((r) => reviewMap.set(r.booking_id, r));
+      (reviewsRes.data ?? []).forEach((r) => reviewMap.set(r.booking_id, r));
 
       const refundMap = new Map<string, any>();
-      refundsRes.data?.forEach((refund) => refundMap.set(refund.booking_id, refund));
+      (refundsRes.data ?? []).forEach((refund) => refundMap.set(refund.booking_id, refund));
 
       const reportMap = new Map<string, any>();
-      reportsRes.data?.forEach((rep) => {
+      (reportsRes.data ?? []).forEach((rep) => {
         if (rep.booking_id && !reportMap.has(rep.booking_id)) {
           reportMap.set(rep.booking_id, rep);
         }
@@ -615,10 +625,15 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   };
 
   const formatBookingDateTime = (isoString: string, city?: string) => {
-    const timezone = getIndonesiaTimezone(city);
-    return timezone
-      ? `${formatZonedDateTime(isoString, timezone)} ${getIndonesiaTimeLabel(city)}`
-      : `${formatDateTime(isoString)} (zona waktu layanan belum terverifikasi)`;
+    try {
+      const timezone = getIndonesiaTimezone(city);
+      return timezone
+        ? `${formatZonedDateTime(isoString, timezone)} ${getIndonesiaTimeLabel(city) || ''}`.trim()
+        : `${formatDateTime(isoString)} (zona waktu layanan belum terverifikasi)`;
+    } catch (error) {
+      console.warn('YUKU: format jadwal booking gagal; gunakan waktu perangkat.', error);
+      return formatDateTime(isoString);
+    }
   };
 
   // Filter Bookings by Role & Status
@@ -1399,7 +1414,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       </Modal>
 
       {/* Real-Time Booking Chat Modal */}
-      {currentUser && (
+      {currentUser && chatTarget && (
         <BookingChatModal
           isOpen={Boolean(chatTarget)}
           onClose={() => setChatTarget(null)}

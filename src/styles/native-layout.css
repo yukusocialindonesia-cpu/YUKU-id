@@ -127,14 +127,6 @@
 
 /* The shared main boundary owns the single Android status-bar inset. */
 
-/* Jelajah: opaque sticky surface prevents page content showing through while scrolling. */
- .yuku-explore-filter-sticky {
-  background: #F7F7F8 !important;
-  border-bottom: 0;
-  box-shadow: none;
-  isolation: isolate;
-}
-
 /* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */
 @media (max-width: 400px) {
   .yuku-explore-filter-sticky > section[aria-label="Pilih jenis aktivitas"] button {
@@ -657,7 +649,9 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
   background-color: #F7F7F8 !important;
   background-image: none !important;
+  border-bottom: 0 !important;
   opacity: 1 !important;
+  box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   isolation: isolate !important;

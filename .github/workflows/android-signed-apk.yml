@@ -1,3 +1,4 @@
+# Production release workflow: keep signed APK artifacts aligned with the latest main source.
 name: YUKU Android signed APK release
 
 on:

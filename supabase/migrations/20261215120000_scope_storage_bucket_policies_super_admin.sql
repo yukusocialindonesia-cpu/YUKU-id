@@ -1,6 +1,5 @@
--- Storage policy refinements are deferred to migration 999 because the
--- baseline policies are created by legacy numeric migrations (15, 16, 38)
--- and the site-branding foundation migration. Do not alter them before they exist.
+-- Apply Storage policy refinements after all baseline bucket policies and
+-- the site-branding foundation have been created.
 
 ALTER POLICY ktp_documents_owner_or_admin_select ON storage.objects
   USING (

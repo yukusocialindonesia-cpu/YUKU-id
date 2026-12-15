@@ -660,7 +660,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex min-h-[88px] w-[116px] gap-1 px-2 py-2 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <span className={`flex ${isAndroidNative ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} shrink-0 items-center justify-center border border-[#ECE7F2] bg-white`}>
                   <img src={iconUrl} alt="YUKU" className={`${isAndroidNative ? "h-6 w-6" : "h-8 w-8"} object-contain`} loading="eager" />
@@ -676,7 +676,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex min-h-[88px] w-[116px] gap-1 px-2 py-2 shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}

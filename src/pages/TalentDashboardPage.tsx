@@ -2054,7 +2054,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </section>
 
         {/* 4 Financial & Operational Metric Cards */}
-        <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
           <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
             <div className="flex items-center justify-between mb-2">
@@ -2233,7 +2233,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {activeTab === 'bookings' && (
           <div className="space-y-4">
             {/* Filter Sub-nav */}
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <div className="yuku-talent-booking-filters flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-400 font-semibold mr-1">Filter:</span>
               {[
                 { label: 'Semua', val: 'all' },
@@ -2268,7 +2268,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 <p className="text-xs text-slate-500">Memuat daftar pesanan...</p>
               </div>
             ) : filteredBookings.length === 0 ? (
-              <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
+              <div className="yuku-talent-empty-state py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
                 <Calendar className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-sm font-bold text-slate-800">
                   Tidak Ada Pesanan Pada Kategori Ini

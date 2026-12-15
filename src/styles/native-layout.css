@@ -1189,8 +1189,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 
   .native-app .yuku-notification-dropdown > div:first-child button {
-    min-height: 32px;
-    padding: 4px 7px;
+    min-height: 40px;
+    padding: 5px 8px;
     font-size: 10px;
   }
 

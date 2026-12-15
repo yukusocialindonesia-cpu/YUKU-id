@@ -3,6 +3,100 @@
 -- Preserve the approved identity rule: KTP for every account; selfie only
 -- when the account has a Customer profile. Any submitted selfie is still
 -- validated as a separate object owned by the same account.
+-- Final identity rule: every account submits KTP; a separate selfie is
+-- mandatory only when the account has a Customer profile. Submitted selfies
+-- remain immutable during review/verification and must be owner-controlled
+-- by the dedicated verification guard below.
+CREATE OR REPLACE FUNCTION public.protect_and_verify_user_identities()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $identity_protection$
+DECLARE
+  v_can_review boolean :=
+    session_user IN ('postgres', 'supabase_admin')
+    OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+    OR public.can_admin_access_ktp(NEW.id);
+  v_has_customer_profile boolean;
+  v_has_required_evidence boolean;
+BEGIN
+  SELECT EXISTS (
+    SELECT 1 FROM public.customer_profiles cp WHERE cp.id = NEW.id
+  ) INTO v_has_customer_profile;
+
+  v_has_required_evidence :=
+    NEW.ktp_number IS NOT NULL
+    AND NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NOT NULL
+    AND (
+      NOT v_has_customer_profile
+      OR NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NOT NULL
+    );
+
+  IF TG_OP = 'INSERT' THEN
+    IF NOT v_can_review THEN
+      IF v_has_required_evidence THEN
+        NEW.ktp_verification_status := 'pending_review'::public.ktp_status_type;
+      ELSE
+        NEW.ktp_verification_status := 'unsubmitted'::public.ktp_status_type;
+      END IF;
+      NEW.ktp_rejection_reason := NULL;
+      NEW.verified_at := NULL;
+      NEW.verified_by_admin_id := NULL;
+    END IF;
+
+  ELSIF TG_OP = 'UPDATE' THEN
+    IF (
+      NEW.ktp_verification_status IS DISTINCT FROM OLD.ktp_verification_status
+      OR NEW.ktp_rejection_reason IS DISTINCT FROM OLD.ktp_rejection_reason
+      OR NEW.verified_at IS DISTINCT FROM OLD.verified_at
+      OR NEW.verified_by_admin_id IS DISTINCT FROM OLD.verified_by_admin_id
+    ) AND NOT v_can_review THEN
+      RAISE EXCEPTION 'Akses Ditolak: Keputusan verifikasi KTP memerlukan izin Talent atau Support sesuai jenis akun.';
+    END IF;
+
+    IF NOT v_can_review
+       AND OLD.ktp_verification_status IN (
+         'pending_review'::public.ktp_status_type,
+         'verified'::public.ktp_status_type
+       ) THEN
+      IF NEW.full_legal_name IS DISTINCT FROM OLD.full_legal_name
+         OR NEW.date_of_birth IS DISTINCT FROM OLD.date_of_birth
+         OR NEW.ktp_number IS DISTINCT FROM OLD.ktp_number
+         OR NEW.ktp_storage_path IS DISTINCT FROM OLD.ktp_storage_path
+         OR NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path THEN
+        RAISE EXCEPTION 'Akses Ditolak: Data identitas legal dan bukti selfie yang sedang diproses atau sudah terverifikasi tidak dapat diubah sepihak.';
+      END IF;
+    END IF;
+
+    IF NOT v_can_review
+       AND OLD.ktp_verification_status = 'rejected'::public.ktp_status_type
+       AND (
+         NEW.ktp_number IS DISTINCT FROM OLD.ktp_number
+         OR NEW.ktp_storage_path IS DISTINCT FROM OLD.ktp_storage_path
+         OR NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path
+       )
+       AND v_has_required_evidence THEN
+      NEW.ktp_verification_status := 'pending_review'::public.ktp_status_type;
+      NEW.ktp_rejection_reason := NULL;
+      NEW.verified_at := NULL;
+      NEW.verified_by_admin_id := NULL;
+    END IF;
+
+    IF OLD.ktp_verification_status = 'unsubmitted'::public.ktp_status_type
+       AND NEW.ktp_verification_status = OLD.ktp_verification_status
+       AND v_has_required_evidence THEN
+      NEW.ktp_verification_status := 'pending_review'::public.ktp_status_type;
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$identity_protection$;
+
+COMMENT ON FUNCTION public.protect_and_verify_user_identities() IS
+  'Requires KTP for every account and a separate selfie for Customer profiles; locks identity evidence during pending/verified review and permits rejected owners to resubmit complete evidence.';
+
 CREATE OR REPLACE FUNCTION public.require_complete_ktp_evidence_before_verification()
 RETURNS trigger
 LANGUAGE plpgsql

@@ -47,9 +47,8 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
-  // Mobile web uses the same compact category cards as Android.
-  const isAndroidNative = Capacitor.getPlatform() === 'android'
-    || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+  // Keep Android-native card density separate from responsive mobile web.
+  const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 
   const sectionRef = React.useRef<HTMLElement | null>(null);
 

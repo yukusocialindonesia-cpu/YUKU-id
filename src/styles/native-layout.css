@@ -187,15 +187,6 @@ html {
     padding-right: var(--yuku-mobile-gutter);
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav {
-    padding-left: max(6px, env(safe-area-inset-left));
-    padding-right: max(6px, env(safe-area-inset-right));
-  }
-
-  html:not(.native-app) .yuku-app-bottom-nav ul {
-    gap: clamp(2px, 1vw, 5px);
-  }
-
   html:not(.native-app) .yuku-app-bottom-nav button {
     min-width: 0;
     padding-left: 1px;

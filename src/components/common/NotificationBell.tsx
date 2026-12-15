@@ -345,7 +345,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       {isOpen && (
         <div
           ref={dropdownRef}
-          className="yuku-notification-dropdown fixed z-50 max-h-[min(60dvh,30rem)] w-[min(22rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:w-96"
+          className="yuku-notification-dropdown fixed z-50 max-h-[min(60dvh,30rem)] w-[min(20rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[1.35rem] border border-[#E7E7EB] bg-white shadow-[0_18px_48px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:w-96"
           style={{
             top: dropdownPosition?.top ?? 0,
             left: dropdownPosition?.left ?? 0,

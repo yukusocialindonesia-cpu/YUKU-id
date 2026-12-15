@@ -82,6 +82,9 @@ jobs:
           # Manual QRIS checkout is enabled in Production Supabase.
           # Keep this frontend gate aligned with the server-side feature flag.
           VITE_PAYMENT_CHECKOUT_ENABLED: 'true'
+          # Public VAPID key is safe to embed in the browser bundle.
+          # Keep the matching private key only in Supabase Edge Function secrets.
+          VITE_WEB_PUSH_PUBLIC_KEY: ${{ secrets.VITE_WEB_PUSH_PUBLIC_KEY }}
         run: npm run build
 
       - name: Deploy built assets to Cloudflare Production
@@ -92,4 +95,3 @@ jobs:
           accountId: 8e92427ca4a3a2eb73bf9a910812659e
           wranglerVersion: "4.168.0"
           command: deploy --config wrangler.toml
-

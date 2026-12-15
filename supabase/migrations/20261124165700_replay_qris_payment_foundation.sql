@@ -291,3 +291,26 @@ CREATE POLICY admin_read_cancellation_case_decisions
   ON public.customer_cancellation_case_decisions FOR SELECT TO authenticated
   USING (public.is_admin());
 GRANT SELECT ON public.customer_cancellation_case_decisions TO authenticated;
+
+-- Migration 42 defines this notification function before the QRIS table exists
+-- in a timestamp-only clean replay. Attach the trigger after table creation.
+DROP TRIGGER IF EXISTS trg_notify_admin_qris_submitted
+  ON public.qris_payment_submissions;
+CREATE TRIGGER trg_notify_admin_qris_submitted
+  AFTER INSERT ON public.qris_payment_submissions
+  FOR EACH ROW EXECUTE FUNCTION public.notify_admin_qris_submitted();
+
+-- Apply the Finance-scoped Admin policy predicates after this migration has
+-- created the QRIS tables and their baseline policies. Migration 49 runs earlier
+-- in timestamp order, so it must not reference these relations.
+ALTER POLICY qris_audit_read_admin ON public.qris_payment_audit_logs
+  USING (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_admin_insert ON public.qris_payment_settings
+  WITH CHECK (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_admin_update ON public.qris_payment_settings
+  USING (public.has_admin_permission('finance'))
+  WITH CHECK (public.has_admin_permission('finance'));
+ALTER POLICY qris_settings_read_active_or_admin ON public.qris_payment_settings
+  USING (is_active OR public.has_admin_permission('finance'));
+ALTER POLICY qris_submissions_read_owner_or_admin ON public.qris_payment_submissions
+  USING (customer_id = auth.uid() OR public.has_admin_permission('finance'));

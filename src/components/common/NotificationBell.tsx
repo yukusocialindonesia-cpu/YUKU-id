@@ -196,6 +196,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
           : Math.max(edge, viewportHeight - dropdownRect.height - edge);
       }
 
+      dropdown.style.setProperty('position', 'fixed', 'important');
+      dropdown.style.setProperty('top', `${top}px`, 'important');
+      dropdown.style.setProperty('left', `${left}px`, 'important');
+      dropdown.style.setProperty('right', 'auto', 'important');
+      dropdown.style.setProperty('margin-top', '0', 'important');
       setDropdownPosition({ top, left });
     };
 
@@ -206,7 +211,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       window.removeEventListener('resize', updateDropdownPosition);
       window.removeEventListener('scroll', updateDropdownPosition, true);
     };
-  }, [isOpen]);
+  }, [isOpen, notifications.length, isLoading]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

@@ -1,4 +1,4 @@
-drop function public.get_admin_user_summaries(uuid[]);
+drop function if exists public.get_admin_user_summaries(uuid[]);
 create function public.get_admin_user_summaries(p_user_ids uuid[])
 returns table(id uuid,email varchar,full_name varchar,account_status public.account_status_type,is_verified_18 boolean,role public.user_role_type)
 language plpgsql stable security definer set search_path to ''

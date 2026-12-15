@@ -346,17 +346,8 @@ html, body, #root {
   }
 }
 
-/* DESKTOP WEB NAVIGATION CONTRACT
-   PC uses the horizontal header navigation only. Keep the five-item floating
-   dock exclusive to phone/tablet layouts; never affect native Android/iOS. */
-@media (min-width: 1024px) {
-  html:not(.native-app) .yuku-app-bottom-nav {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-}
-
+/* Desktop web navigation contract is enforced by the >=768px rule below.
+   Native Android/iOS are excluded from that browser-only selector. */
 
 /* Web tablet/desktop: the floating five-item dock is phone-only.
    The previous lg breakpoint left it visible in the 768–1023px desktop range. */

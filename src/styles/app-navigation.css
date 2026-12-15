@@ -35,8 +35,8 @@ html, body, #root {
 }
 
 /* Beranda owns a pure-white canvas; keep the shared app shell from tinting it gray.
-   This rule lives after the generic native canvas rules because app-navigation.css
-   is imported last in index.css. */
+   This rule follows the generic native canvas rules inside this file. The file is
+   imported after homepage.css, but before the Android hero, parity, header and desktop styles. */
 @media (max-width: 767px) {
   .native-app body:has(.yuku-app-home),
   .native-app #root:has(.yuku-app-home),
@@ -187,7 +187,7 @@ html, body, #root {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.native-app .yuku-app-bottom-nav button > span:last-child {
+.native-app .yuku-app-bottom-nav button > span:nth-child(2) {
   max-width: 100%;
   overflow: hidden;
   font-size: 10px !important;
@@ -197,7 +197,7 @@ html, body, #root {
   white-space: nowrap;
 }
 @media (max-width: 360px) {
-  .native-app .yuku-app-bottom-nav button > span:last-child {
+  .native-app .yuku-app-bottom-nav button > span:nth-child(2) {
     font-size: 9px !important;
   }
 }
@@ -255,7 +255,7 @@ html, body, #root {
     border-radius: 14px !important;
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav button > span:last-child {
+  html:not(.native-app) .yuku-app-bottom-nav button > span:nth-child(2) {
     max-width: 100%;
     overflow: hidden;
     font-size: 10px !important;
@@ -267,7 +267,7 @@ html, body, #root {
 }
 
 @media (max-width: 360px) {
-  html:not(.native-app) .yuku-app-bottom-nav button > span:last-child {
+  html:not(.native-app) .yuku-app-bottom-nav button > span:nth-child(2) {
     font-size: 9px !important;
   }
 }
@@ -346,17 +346,8 @@ html, body, #root {
   }
 }
 
-/* DESKTOP WEB NAVIGATION CONTRACT
-   PC uses the horizontal header navigation only. Keep the five-item floating
-   dock exclusive to phone/tablet layouts; never affect native Android/iOS. */
-@media (min-width: 1024px) {
-  html:not(.native-app) .yuku-app-bottom-nav {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-}
-
+/* Desktop web navigation contract is enforced by the >=768px rule below.
+   Native Android/iOS are excluded from that browser-only selector. */
 
 /* Web tablet/desktop: the floating five-item dock is phone-only.
    The previous lg breakpoint left it visible in the 768–1023px desktop range. */

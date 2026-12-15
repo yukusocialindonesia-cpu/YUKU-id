@@ -1104,11 +1104,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    filter surface (homepage.css). Other native routes receive one inset
    at the shared main boundary so content never rises beneath the status bar. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
-    padding-top: var(--yuku-native-safe-top) !important;
-    background-image: none !important;
-  }
-
   .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
     padding-top: 0 !important;
   }

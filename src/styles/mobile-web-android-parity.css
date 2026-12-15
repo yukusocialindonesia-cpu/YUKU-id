@@ -994,6 +994,8 @@
   /* Keep the notification popover above app navigation without changing its
      trigger, contents, unread state, or notification actions. */
   html:not(.native-app) .yuku-notification-dropdown {
+    top: calc(100% + 12px) !important;
+    margin-top: 0 !important;
     z-index: 90 !important;
     max-height: min(60dvh, 30rem) !important;
     border-color: #E7E7EB !important;

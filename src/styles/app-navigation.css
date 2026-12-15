@@ -61,22 +61,30 @@ html, body, #root {
    Jelajah visual rules are owned by homepage.css. */
 @media (max-width: 767px) {
   .native-app .yuku-app-community section {
+    border-radius: 16px !important;
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
     box-shadow: 0 2px 9px rgba(27, 20, 37, .045) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   .native-app .yuku-app-community input,
   .native-app .yuku-app-community textarea,
   .native-app .yuku-app-community select {
+    min-height: 40px;
+    border-radius: 11px !important;
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
   }
 
   .native-app .yuku-app-profile form {
+    border-radius: 18px !important;
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .05) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   .native-app .yuku-app-profile input,
@@ -150,7 +158,7 @@ html, body, #root {
   left: max(12px, env(safe-area-inset-left, 0px)) !important;
   right: max(12px, env(safe-area-inset-right, 0px)) !important;
   inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+  bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   width: auto !important;
   max-width: 560px !important;
   margin: 0 auto !important;
@@ -177,7 +185,7 @@ html, body, #root {
   min-width: 0 !important;
 }
 .native-app .yuku-app-bottom-nav button {
-  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
   display: flex !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -264,6 +272,17 @@ html, body, #root {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
+    color: #6819C8 !important;
+    background: #F2EEF7 !important;
+    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
+    color: #6819C8 !important;
+    stroke-width: 2.4 !important;
+  }
 }
 
 @media (max-width: 360px) {
@@ -305,8 +324,7 @@ html, body, #root {
   -webkit-tap-highlight-color: transparent !important;
 }
 
-.native-app .yuku-app-home .yuku-home-categories button.group,
-.native-app .yuku-app-bottom-nav button {
+.native-app .yuku-app-home .yuku-home-categories button.group {
   transition-property: color, background-color, border-color, box-shadow !important;
 }
 

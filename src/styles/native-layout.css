@@ -55,27 +55,8 @@
 .native-app .yuku-app-community {
   padding: 8px 0 0 !important;
 }
-.native-app .yuku-app-community section {
-  border-color: #E7E7EB !important;
-  border-radius: 16px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 2px 9px rgba(40, 19, 61, .045) !important;
-  backdrop-filter: none !important;
-}
-.native-app .yuku-app-community input,
-.native-app .yuku-app-community textarea,
-.native-app .yuku-app-community select {
-  border-radius: 11px !important;
-  background: #FBF9FE !important;
-}
 .native-app .yuku-app-profile {
   padding: 12px 0 0 !important;
-}
-.native-app .yuku-app-profile form {
-  border-radius: 18px !important;
-  border-color: #E7E7EB !important;
-  box-shadow: 0 3px 12px rgba(40, 19, 61, .05) !important;
-  backdrop-filter: none !important;
 }
 .native-app :where(button, a) { touch-action: manipulation; }
 .native-app input,
@@ -129,12 +110,6 @@
 
 /* Jelajah: compact sticky controls and readable two-column cards on narrow phones. */
 @media (max-width: 400px) {
-  .yuku-explore-filter-sticky > section[aria-label="Pilih jenis aktivitas"] button {
-    min-height: 32px !important;
-  }
-  .yuku-explore-filter-sticky > div[aria-label="Filter mode layanan"] button {
-    min-height: 32px !important;
-  }
   .yuku-talent-card-compact {
     border-radius: 14px !important;
   }
@@ -206,23 +181,6 @@ html {
     padding-right: var(--yuku-mobile-gutter);
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav {
-    padding-left: max(6px, env(safe-area-inset-left));
-    padding-right: max(6px, env(safe-area-inset-right));
-  }
-
-  html:not(.native-app) .yuku-app-bottom-nav ul {
-    gap: clamp(2px, 1vw, 5px);
-  }
-
-  html:not(.native-app) .yuku-app-bottom-nav button {
-    min-width: 0;
-    min-height: 50px;
-    padding-left: 1px;
-    padding-right: 1px;
-    -webkit-tap-highlight-color: transparent;
-  }
-
   /* Prevent long labels, cards and form rows from widening the viewport. */
   .yuku-app-shell > main :where(section, article, form, nav, aside) {
     min-width: 0;
@@ -285,18 +243,11 @@ html {
 @media (min-width: 431px) and (max-width: 767px) {
   :root { --yuku-mobile-gutter: 16px; }
 
-  html:not(.native-app) .yuku-app-bottom-nav ul {
-    max-width: 520px;
-  }
 }
 
 /* Landscape phones have little vertical room: keep sticky controls compact
    and let the page, not the bottom bar, own vertical scrolling. */
 @media (max-width: 900px) and (orientation: landscape) {
-  html:not(.native-app) .yuku-app-bottom-nav button {
-    min-height: 46px;
-  }
-
   .yuku-app-shell > main {
     min-height: 0;
   }
@@ -449,23 +400,7 @@ html:not(.native-app) .yuku-app-home {
   background-image: none !important;
 }
 
-/* Web Jelajah mirrors the native Android canvas and sticky filter background. */
-html:not(.native-app) body:has(.yuku-app-explore) {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
-}
-html:not(.native-app) body:has(.yuku-app-explore) #root,
-html:not(.native-app) body:has(.yuku-app-explore) #root > div,
-html:not(.native-app) .yuku-app-explore {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-html:not(.native-app) .yuku-explore-filter-sticky {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
+/* Web Jelajah pseudo-layer guard remains here; canvas ownership is in mobile-web-android-parity.css. */
 html:not(.native-app) .yuku-explore-filter-sticky::before {
   background: transparent !important;
   backdrop-filter: none !important;
@@ -642,24 +577,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 .native-app .yuku-explore-filter-sticky,
 html:not(.native-app) .yuku-explore-filter-sticky,
 .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
   border-bottom: 0;
-  opacity: 1 !important;
   box-shadow: none;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  isolation: isolate !important;
-}
-.yuku-explore-filter-sticky::before,
-.native-app .yuku-explore-filter-sticky::before,
-html:not(.native-app) .yuku-explore-filter-sticky::before,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky::before {
-  background-color: #F7F7F8 !important;
-  background-image: none !important;
-  opacity: 1 !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 
 /* Android Beranda: lift the full homepage stack so the last category row
@@ -880,17 +799,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     filter: none !important;
   }
 
-  /* Android dock's active destination is visibly stronger than inactive items. */
-  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] {
-    color: #6819C8 !important;
-    background: #F2EEF7 !important;
-    box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .07) !important;
-  }
-
-  html:not(.native-app) .yuku-app-bottom-nav button[aria-current="page"] svg {
-    color: #6819C8 !important;
-    stroke-width: 2.4 !important;
-  }
 }
 
 
@@ -1104,11 +1012,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
    filter surface (homepage.css). Other native routes receive one inset
    at the shared main boundary so content never rises beneath the status bar. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
-    padding-top: var(--yuku-native-safe-top) !important;
-    background-image: none !important;
-  }
-
   .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
     padding-top: 0 !important;
   }
@@ -1143,29 +1046,20 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     gap: 8px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters button {
-    min-height: 38px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters input,
   .native-app .yuku-app-explore #jelajah-advanced-filters select {
-    min-height: 38px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
     margin-bottom: 5px !important;
   }
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button {
-    min-height: 70px !important;
-  }
-  .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] {
-    margin-top: 4px !important;
-    padding-top: 0 !important;
-  }
   .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] button {
-    min-height: 36px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
     max-height: 124px !important;
-    margin-top: 8px !important;
-    margin-bottom: 8px !important;
     overflow: hidden !important;
   }
   .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
@@ -1173,3 +1067,56 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 }
 
+/* Native notification component contract: compact panel and readable tap rows. */
+@media (max-width: 767px) {
+  .native-app .yuku-notification-dropdown {
+    top: calc(100% + 12px) !important;
+    margin-top: 0 !important;
+    width: min(19rem, calc(100vw - 1.5rem));
+    max-height: min(48dvh, 24rem);
+    border-radius: 18px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child {
+    gap: 6px 8px;
+    padding: 10px 12px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child button {
+    min-height: 44px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .native-app .yuku-notification-dropdown > .yuku-push-notification-toggle {
+    margin: 8px 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child {
+    max-height: calc(min(48dvh, 24rem) - 7rem);
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button {
+    min-height: 62px;
+    gap: 9px;
+    padding: 9px 11px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child svg {
+    width: 14px;
+    height: 14px;
+  }
+}

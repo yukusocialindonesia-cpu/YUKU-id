@@ -416,11 +416,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     );
 
     // Persist read state in the background; navigation does not wait for it.
-    void supabase
-      .from('notifications')
-      .update({ is_read: true })
-      .in('id', unreadItems.map((notification) => notification.id))
-      .eq('user_id', userId)
+    void Promise.resolve(
+      supabase
+        .from('notifications')
+        .update({ is_read: true })
+        .in('id', unreadItems.map((notification) => notification.id))
+        .eq('user_id', userId)
+    )
       .then(({ error }) => {
         if (error) {
           setNotifications((previous) =>

@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: yuku-android-signed-apk
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   android-release-apk:

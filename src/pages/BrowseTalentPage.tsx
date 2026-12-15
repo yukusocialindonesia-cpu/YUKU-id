@@ -66,8 +66,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   onNavigate,
 }) => {
   const { user, accessSnapshot } = useAuth();
-  // Keep Android Jelajah category artwork identical to the Android Beranda pictograms.
-  const isAndroidNative = Capacitor.getPlatform() === 'android' || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+  // Platform identity must come from Capacitor, never viewport width.
+  // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
+  const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
   const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);

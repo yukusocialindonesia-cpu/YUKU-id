@@ -43,7 +43,7 @@ export const computeNotificationPanelPosition = (
   const margin = PANEL_VIEWPORT_MARGIN;
   const safeWidth = Math.max(0, viewportWidth);
   const safeHeight = Math.max(0, viewportHeight);
-  const preferredWidth = isNativeAndroid ? 304 : safeWidth >= 640 ? 384 : 352;
+  const preferredWidth = isNativeAndroid ? 304 : safeWidth >= 640 ? 384 : 320;
   const width = Math.min(preferredWidth, Math.max(0, safeWidth - margin * 2));
   const left = Math.min(
     Math.max(margin, trigger.right - width),

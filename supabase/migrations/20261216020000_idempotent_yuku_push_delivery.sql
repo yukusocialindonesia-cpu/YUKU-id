@@ -45,10 +45,10 @@ begin
         claim_token = excluded.claim_token,
         claimed_at = now(),
         last_error = null
-    where public.yuku_push_deliveries.status = 'failed'
+    where yuku_push_deliveries.status = 'failed'
        or (
-         public.yuku_push_deliveries.status = 'processing'
-         and public.yuku_push_deliveries.claimed_at < now() - interval '2 minutes'
+         yuku_push_deliveries.status = 'processing'
+         and yuku_push_deliveries.claimed_at < now() - interval '2 minutes'
        )
   returning true into v_claimed;
 

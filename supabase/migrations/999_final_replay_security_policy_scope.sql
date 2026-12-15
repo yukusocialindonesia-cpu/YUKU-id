@@ -1,3 +1,110 @@
+-- Enforce complete identity evidence at the database boundary for every
+-- account path currently presented by the Customer and Talent forms.
+CREATE OR REPLACE FUNCTION public.require_complete_ktp_evidence_before_verification()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $ktp_complete$
+BEGIN
+  IF NEW.ktp_verification_status = 'verified'::public.ktp_status_type
+     AND OLD.ktp_verification_status IS DISTINCT FROM NEW.ktp_verification_status THEN
+    IF NEW.ktp_number IS NULL
+       OR NEW.ktp_number !~ '^[0-9]{16}'
+       OR char_length(NEW.ktp_number) <> 16
+       OR NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NULL
+       OR NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NULL
+       OR NEW.selfie_storage_path = NEW.ktp_storage_path THEN
+      RAISE EXCEPTION 'Verifikasi ditolak: NIK 16 digit, foto e-KTP, dan selfie terpisah wajib tersedia untuk semua akun.';
+    END IF;
+
+    IF LEFT(NEW.ktp_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/'
+       OR LEFT(NEW.selfie_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
+      RAISE EXCEPTION 'Verifikasi ditolak: lokasi bukti identitas tidak sesuai dengan pemilik akun.';
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$ktp_complete$;
+
+CREATE OR REPLACE FUNCTION public.guard_ktp_verified_requires_valid_identity()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $ktp_guard$
+DECLARE
+  v_must_validate BOOLEAN;
+BEGIN
+  IF NEW.ktp_verification_status <> 'verified'::public.ktp_status_type THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    v_must_validate := TRUE;
+  ELSE
+    v_must_validate :=
+      OLD.ktp_verification_status IS DISTINCT FROM 'verified'::public.ktp_status_type
+      OR NEW.full_legal_name IS DISTINCT FROM OLD.full_legal_name
+      OR NEW.date_of_birth IS DISTINCT FROM OLD.date_of_birth
+      OR NEW.ktp_number IS DISTINCT FROM OLD.ktp_number
+      OR NEW.ktp_storage_path IS DISTINCT FROM OLD.ktp_storage_path
+      OR NEW.selfie_storage_path IS DISTINCT FROM OLD.selfie_storage_path;
+  END IF;
+
+  IF NOT v_must_validate THEN
+    RETURN NEW;
+  END IF;
+
+  IF NEW.date_of_birth IS NULL
+     OR NEW.date_of_birth > (CURRENT_DATE - INTERVAL '18 years')::date THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: pemilik harus berusia minimal 18 tahun.';
+  END IF;
+
+  IF NULLIF(TRIM(COALESCE(NEW.full_legal_name, '')), '') IS NULL
+     OR NEW.ktp_number IS NULL
+     OR NEW.ktp_number !~ '^[0-9]{16}'
+     OR char_length(NEW.ktp_number) <> 16
+     OR NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NULL THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: nama legal, NIK 16 digit, dan dokumen KTP wajib tersedia.';
+  END IF;
+
+  IF LEFT(NEW.ktp_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: lokasi dokumen tidak sesuai dengan pemilik akun.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.objects o
+    WHERE o.bucket_id = 'ktp-documents'
+      AND o.name = NEW.ktp_storage_path
+      AND (o.owner = NEW.id OR o.owner_id = NEW.id::text)
+  ) THEN
+    RAISE EXCEPTION 'KTP tidak dapat diverifikasi: file tidak ditemukan atau bukan milik akun tersebut.';
+  END IF;
+
+  IF NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NULL
+     OR NEW.selfie_storage_path = NEW.ktp_storage_path THEN
+    RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: selfie terpisah wajib tersedia untuk semua akun.';
+  END IF;
+
+  IF LEFT(NEW.selfie_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
+    RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: lokasi selfie tidak sesuai dengan pemilik akun.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.objects o
+    WHERE o.bucket_id = 'ktp-documents'
+      AND o.name = NEW.selfie_storage_path
+      AND (o.owner = NEW.id OR o.owner_id = NEW.id::text)
+  ) THEN
+    RAISE EXCEPTION 'Verifikasi identitas tidak dapat diselesaikan: selfie tidak ditemukan atau bukan milik akun tersebut.';
+  END IF;
+
+  RETURN NEW;
+END;
+$ktp_guard$;
+
 -- FINAL replay hardening: this short-version migration runs after the
 -- timestamped files and legacy numbered migrations (including 28, 38 and 39)
 -- in the repository's Supabase CLI clean-replay order.
@@ -320,48 +427,5 @@ BEGIN
   WHERE id = v_booking.id;
 
   RETURN TRUE;
-END;
-$function$;
-
--- Enforce complete identity evidence at verification time. A Customer profile
--- requires a selfie; Talent-only accounts are not forced into Customer evidence.
-CREATE OR REPLACE FUNCTION public.require_complete_ktp_evidence_before_verification()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = ''
-AS $function$
-DECLARE
-  v_has_customer_profile boolean;
-BEGIN
-  IF NEW.ktp_verification_status = 'verified'::public.ktp_status_type
-     AND (TG_OP = 'INSERT'
-          OR OLD.ktp_verification_status IS DISTINCT FROM NEW.ktp_verification_status) THEN
-    SELECT EXISTS (
-      SELECT 1 FROM public.customer_profiles cp WHERE cp.id = NEW.id
-    ) INTO v_has_customer_profile;
-
-    IF NEW.ktp_number IS NULL OR NEW.ktp_number !~ '^[0-9]{16}$'
-       OR NULLIF(TRIM(COALESCE(NEW.ktp_storage_path, '')), '') IS NULL THEN
-      RAISE EXCEPTION 'Verifikasi ditolak: NIK 16 digit dan dokumen KTP wajib tersedia.';
-    END IF;
-
-    IF v_has_customer_profile
-       AND (NULLIF(TRIM(COALESCE(NEW.selfie_storage_path, '')), '') IS NULL
-            OR NEW.selfie_storage_path = NEW.ktp_storage_path) THEN
-      RAISE EXCEPTION 'Verifikasi ditolak: selfie terpisah wajib tersedia untuk profil Customer.';
-    END IF;
-
-    IF LEFT(NEW.ktp_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
-      RAISE EXCEPTION 'Verifikasi ditolak: lokasi KTP tidak sesuai dengan pemilik akun.';
-    END IF;
-
-    IF v_has_customer_profile
-       AND LEFT(NEW.selfie_storage_path, CHAR_LENGTH(NEW.id::text || '/')) <> NEW.id::text || '/' THEN
-      RAISE EXCEPTION 'Verifikasi ditolak: lokasi selfie tidak sesuai dengan pemilik akun.';
-    END IF;
-  END IF;
-
-  RETURN NEW;
 END;
 $function$;

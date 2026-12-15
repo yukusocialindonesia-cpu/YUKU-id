@@ -271,10 +271,6 @@
     padding-top: 5px !important;
   }
 
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
-    margin-bottom: 5px !important;
-  }
-
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child p {
     font-size: 11px !important;
   }

@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 // The single primary logo and the small app icon are loaded from Admin branding.
 export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
-const BRANDING_CACHE_KEY = 'yuku_branding_cache_v3';
+const BRANDING_CACHE_KEY = 'yuku_branding_cache_v4';
 
 function readBrandingCache(): Branding | null {
   try {
@@ -51,7 +51,9 @@ let current: Branding = readBrandingCache() ?? {
   logoUrl: DEFAULT_LOGO,
   iconUrl: DEFAULT_ICON,
 };
-let loaded = true;
+// Do not reveal a persisted logo before the current Admin branding has been checked.
+// APK updates do not clear WebView localStorage, so older cache entries can survive installs.
+let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 

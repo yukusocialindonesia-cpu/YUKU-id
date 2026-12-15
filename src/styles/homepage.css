@@ -381,11 +381,6 @@
     letter-spacing: -.025em !important;
   }
 
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] {
-    margin-top: 6px !important;
-    padding-top: 5px !important;
-  }
-
   html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
     margin-bottom: 5px !important;
   }
@@ -414,11 +409,7 @@
 
   html:not(.native-app) .yuku-app-explore [aria-label="Filter mode layanan"] button {
     box-sizing: border-box !important;
-    height: 38px !important;
-    min-height: 38px !important;
     margin: 0 !important;
-    border-radius: 10px !important;
-    font-size: 11px !important;
     line-height: 1.1 !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;

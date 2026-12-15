@@ -150,7 +150,7 @@ html, body, #root {
   left: max(12px, env(safe-area-inset-left, 0px)) !important;
   right: max(12px, env(safe-area-inset-right, 0px)) !important;
   inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+  bottom: calc(max(env(safe-area-inset-bottom, 0px), 8px) + 8px) !important;
   width: auto !important;
   max-width: 560px !important;
   margin: 0 auto !important;

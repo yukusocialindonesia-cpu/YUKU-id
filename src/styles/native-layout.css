@@ -1143,24 +1143,24 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
     gap: 8px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters button {
-    min-height: 38px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore #jelajah-advanced-filters input,
   .native-app .yuku-app-explore #jelajah-advanced-filters select {
-    min-height: 38px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
     margin-bottom: 5px !important;
   }
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button {
-    min-height: 70px !important;
+    min-height: 76px !important;
   }
   .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] {
     margin-top: 4px !important;
     padding-top: 0 !important;
   }
   .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] button {
-    min-height: 36px !important;
+    min-height: 44px !important;
   }
   .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
     max-height: 124px !important;
@@ -1173,3 +1173,54 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 }
 
+/* Native notification component contract: compact panel and readable tap rows. */
+@media (max-width: 767px) {
+  .native-app .yuku-notification-dropdown {
+    width: min(19rem, calc(100vw - 1.5rem));
+    max-height: min(48dvh, 24rem);
+    border-radius: 18px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child {
+    gap: 6px 8px;
+    padding: 10px 12px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child button {
+    min-height: 44px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .native-app .yuku-notification-dropdown > .yuku-push-notification-toggle {
+    margin: 8px 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child {
+    max-height: calc(min(48dvh, 24rem) - 7rem);
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button {
+    min-height: 62px;
+    gap: 9px;
+    padding: 9px 11px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child svg {
+    width: 14px;
+    height: 14px;
+  }
+}

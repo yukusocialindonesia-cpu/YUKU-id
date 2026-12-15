@@ -44,6 +44,48 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/payment_methods_security_contract.sql
 
+      - name: Run payment route retirement contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_d_payment_route_lock_tests.sql
+
+      - name: Run KTP and selfie evidence contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_e_ktp_selfie_contract_tests.sql
+
+      - name: Run Talent management privilege contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/stage_e_talent_management_security_tests.sql
+
+      - name: Run internal moderation column-access contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/internal_moderation_column_access.sql
+
+      - name: Run Admin-controlled Affiliate rate contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/affiliate_admin_rate_contract.sql
+
+      - name: Run account access snapshot contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/account_access_snapshot_contract.sql
+
       - name: Run Talent local timezone availability contract
         shell: bash
         run: |

@@ -1173,3 +1173,55 @@ html:not(.native-app) .yuku-explore-filter-sticky::before,
   }
 }
 
+/* Android notification panel: compact native density, isolated from web. */
+@media (max-width: 767px) {
+  .native-app .yuku-notification-dropdown {
+    width: min(19rem, calc(100vw - 1.5rem)) !important;
+    max-width: calc(100vw - 1.5rem) !important;
+    max-height: min(48dvh, 24rem) !important;
+    border-radius: 18px !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child {
+    gap: 6px 8px !important;
+    padding: 10px 12px !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:first-child button {
+    min-height: 32px !important;
+    padding: 4px 7px !important;
+    font-size: 10px !important;
+  }
+
+  .native-app .yuku-notification-dropdown > .yuku-push-notification-toggle {
+    margin: 8px 10px !important;
+    padding: 9px 10px !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child {
+    max-height: calc(min(48dvh, 24rem) - 7rem) !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button {
+    min-height: 62px !important;
+    gap: 9px !important;
+    padding: 9px 11px !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+  }
+
+  .native-app .yuku-notification-dropdown > div:last-child > button > div:first-child svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}

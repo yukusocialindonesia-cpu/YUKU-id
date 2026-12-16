@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 
@@ -73,7 +74,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div className="yuku-modal-overlay fixed inset-0 z-[1000] flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
       <div
         ref={panelRef}
@@ -97,6 +98,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
         <div className="yuku-modal-content min-h-0 flex-1 p-4 sm:p-6 overflow-y-auto overscroll-contain">{children}</div>
         {footer && <div className="yuku-modal-footer shrink-0 border-t border-slate-200 bg-white px-4 py-3 sm:px-6 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -357,7 +357,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard {
     padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
-    padding-bottom: max(7rem, calc(1.5rem + env(safe-area-inset-bottom, 0px))) !important;
+    padding-bottom: 1rem !important;
     background: #fff !important;
   }
   .native-app .yuku-talent-dashboard .yuku-talent-android-overview button:disabled { cursor: not-allowed; }

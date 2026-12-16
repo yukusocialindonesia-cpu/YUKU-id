@@ -333,6 +333,7 @@
 
 
 /* Android native Talent dashboard: mockup-aligned overview, isolated from desktop and mobile web. */
+.yuku-talent-dashboard .yuku-talent-android-overview { display: none; }
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard .yuku-talent-dashboard-heading,
   .native-app .yuku-talent-dashboard .yuku-talent-legacy-profile,

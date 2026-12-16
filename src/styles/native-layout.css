@@ -317,6 +317,11 @@ html {
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
+  /* The advanced filter panel is inserted directly below the sticky surface.
+     Disable WebView scroll anchoring on this scrollport so expanding/collapsing
+     that panel cannot compensate scrollTop and pull the sticky controls toward
+     the Android status-bar area. User-driven scrolling remains fully enabled. */
+  overflow-anchor: none !important;
   /* Reserve only the actual native tab-bar height so the final pledge
      can scroll fully above it without leaving an oversized blank tail. */
   padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;

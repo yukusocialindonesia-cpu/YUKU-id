@@ -74,7 +74,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
   if (!isOpen) return null;
 
   return (
-    <div className="yuku-modal-overlay fixed inset-0 z-[70] flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
+    <div className="yuku-modal-overlay fixed inset-0 z-[1000] flex items-end sm:items-center justify-center px-2 pt-[max(0.5rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/55 animate-in fade-in duration-200">
       <div
         ref={panelRef}
         tabIndex={-1}

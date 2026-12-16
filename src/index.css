@@ -10,6 +10,8 @@
 @import "./styles/mobile-web-android-parity.css";
 @import "./styles/home-header.css";
 @import "./styles/homepage-desktop.css";
+/* Jelajah is the final visual authority after shared mobile/desktop styles. */
+@import "./styles/jelajah.css";
 
 
 /* Ported mobile identity rules from legacy PR #618 onto current main. */

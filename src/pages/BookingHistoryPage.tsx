@@ -828,7 +828,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               <>
                 <h3 className="text-lg font-bold text-slate-800">Tidak Ada Booking dengan Status Ini</h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                  Belum ada pesanan {roleFilter === 'customer' ? 'milik Anda' : 'yang masuk ke akun Talent Anda'} dengan status “{statusFilterOptions.find((option) => option.value === statusFilter)?.label ?? statusFilter}”. Data booking lainnya tetap tersimpan.
+                  Belum ada pesanan {roleFilter === 'customer' ? 'milik Anda' : 'yang masuk ke akun Talent Anda'} dengan status “{statusFilter.replace(/_/g, ' ')}”. Data booking lainnya tetap tersimpan.
                 </p>
                 <button
                   type="button"

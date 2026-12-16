@@ -4229,14 +4229,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">Minimal durasi pemesanan *</label>
-              <div className="relative">
-                <button type="button" aria-haspopup="listbox" aria-expanded={profilePickerOpen === 'duration'} onClick={() => setProfilePickerOpen(profilePickerOpen === 'duration' ? null : 'duration')} className="flex min-h-11 w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-base text-slate-900">
-                  <span>{profileForm.minimumBookingHours} jam</span><ChevronRight className={`h-4 w-4 text-slate-500 transition-transform ${profilePickerOpen === 'duration' ? 'rotate-90' : ''}`} />
-                </button>
-                {profilePickerOpen === 'duration' && <div role="listbox" className="absolute inset-x-0 top-full z-[80] mt-1 max-h-52 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-xl">
-                  {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <button key={hours} type="button" role="option" aria-selected={String(hours) === profileForm.minimumBookingHours} onClick={() => { setProfileForm({ ...profileForm, minimumBookingHours: String(hours) }); setProfilePickerOpen(null); }} className={`block min-h-10 w-full rounded-md px-3 text-left text-sm ${String(hours) === profileForm.minimumBookingHours ? 'bg-purple-50 font-bold text-purple-800' : 'text-slate-800 hover:bg-slate-50'}`}>{hours} jam</button>)}
-                </div>}
-              </div>
+              <select
+                required
+                value={profileForm.minimumBookingHours}
+                onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
+                className="min-h-11 w-full min-w-0 appearance-auto rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 [color-scheme:light] focus:border-purple-600 focus:outline-none sm:text-xs"
+              >
+                {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours} className="bg-white text-slate-900">{hours} jam</option>)}
+              </select>
               <p className="mt-1 text-[10px] text-slate-500">Member wajib memesan minimal sesuai pilihan ini.</p>
             </div>
           </div>
@@ -4246,27 +4246,28 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <label className="block font-bold text-slate-700 mb-1">Lokasi Layanan *</label>
               <input
                 type="text"
+                list="talent-dashboard-cities-list"
                 required
                 value={profileForm.city}
-                onFocus={() => setProfileCitySuggestionsOpen(true)}
-                onChange={(e) => { setProfileForm({ ...profileForm, city: e.target.value }); setProfileCitySuggestionsOpen(true); }}
-                className="min-h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 focus:border-purple-600 focus:outline-none sm:text-xs"
+                onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 [color-scheme:light] focus:border-purple-600 focus:outline-none sm:text-xs"
               />
-              {profileCitySuggestionsOpen && <div className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
-                {INDONESIA_CITIES.filter((city) => city.toLowerCase().includes(profileForm.city.trim().toLowerCase())).slice(0, 30).map((city) => <button key={city} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setProfileForm({ ...profileForm, city }); setProfileCitySuggestionsOpen(false); }} className="block min-h-10 w-full rounded-md px-3 text-left text-sm text-slate-800 hover:bg-purple-50">{city}</button>)}
-              </div>}
+              <datalist id="talent-dashboard-cities-list">
+                {INDONESIA_CITIES.map((city) => <option key={city} value={city} />)}
+              </datalist>
             </div>
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">Mode Layanan *</label>
-              <div className="relative">
-                <button type="button" aria-haspopup="listbox" aria-expanded={profilePickerOpen === 'serviceMode'} onClick={() => setProfilePickerOpen(profilePickerOpen === 'serviceMode' ? null : 'serviceMode')} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-base text-slate-900">
-                  <span className="min-w-0">{profileForm.serviceMode === 'Offline & Online' ? 'Offline (IRL) & Online' : profileForm.serviceMode === 'Offline Only' ? 'Hanya Offline (IRL) di Tempat Publik' : 'Hanya Teman Online (Chat/Video)'}</span><ChevronRight className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${profilePickerOpen === 'serviceMode' ? 'rotate-90' : ''}`} />
-                </button>
-                {profilePickerOpen === 'serviceMode' && <div role="listbox" className="absolute inset-x-0 top-full z-[80] mt-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl">
-                  {([{ value: 'Offline & Online', label: 'Offline (IRL) & Online' }, { value: 'Offline Only', label: 'Hanya Offline (IRL) di Tempat Publik' }, { value: 'Online Only', label: 'Hanya Teman Online (Chat/Video)' }] as const).map((option) => <button key={option.value} type="button" role="option" aria-selected={profileForm.serviceMode === option.value} onClick={() => { setProfileForm({ ...profileForm, serviceMode: option.value }); setProfilePickerOpen(null); }} className={`block min-h-11 w-full rounded-md px-3 py-2 text-left text-sm ${profileForm.serviceMode === option.value ? 'bg-purple-50 font-bold text-purple-800' : 'text-slate-800 hover:bg-slate-50'}`}>{option.label}</button>)}
-                </div>}
-              </div>
+              <select
+                value={profileForm.serviceMode}
+                onChange={(e) => setProfileForm({ ...profileForm, serviceMode: e.target.value })}
+                className="min-h-11 w-full min-w-0 appearance-auto rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 [color-scheme:light] focus:border-purple-600 focus:outline-none sm:text-xs"
+              >
+                <option value="Offline & Online" className="bg-white text-slate-900">Offline (IRL) & Online</option>
+                <option value="Offline Only" className="bg-white text-slate-900">Hanya Offline (IRL) di Tempat Publik</option>
+                <option value="Online Only" className="bg-white text-slate-900">Hanya Teman Online (Chat/Video)</option>
+              </select>
             </div>
           </div>
 

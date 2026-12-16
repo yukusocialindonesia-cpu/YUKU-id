@@ -2031,12 +2031,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs text-slate-500">
                 <span className="flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{profile?.city || 'Jakarta'}</span>
+                  <span>{profile?.city || 'Lokasi belum diatur'}</span>
                 </span>
                 <span>•</span>
-                <span>Tarif: <strong className="text-slate-900 font-bold">{formatRupiah(profile?.hourly_rate || 150000)}/jam</strong></span>
+                <span>Tarif: <strong className="text-slate-900 font-bold">{profile?.hourly_rate != null ? `${formatRupiah(profile.hourly_rate)}/jam` : 'Belum diatur'}</strong></span>
                 <span>•</span>
-                <span>Total Selesai: <strong>{profile?.completed_hours || 0} Jam</strong></span>
+                <span>Total Selesai: <strong>{profile?.completed_hours != null ? `${profile.completed_hours} Jam` : '—'}</strong></span>
               </div>
             </div>
           </div>

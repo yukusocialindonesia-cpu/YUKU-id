@@ -4097,7 +4097,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.hourlyRate}
                 onChange={(e) => setProfileForm({ ...profileForm, hourlyRate: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               />
             </div>
 
@@ -4107,7 +4107,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.minimumBookingHours}
                 onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
                 {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
               </select>
@@ -4124,7 +4124,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.city}
                 onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               />
               <datalist id="talent-dashboard-cities-list">
                 {INDONESIA_CITIES.map((city) => (
@@ -4138,7 +4138,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <select
                 value={profileForm.serviceMode}
                 onChange={(e) => setProfileForm({ ...profileForm, serviceMode: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
                 <option value="Offline & Online">Offline (IRL) & Online</option>
                 <option value="Offline Only">Hanya Offline (IRL) di Tempat Publik</option>
@@ -4157,7 +4157,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               maxLength={150}
               value={profileForm.headline}
               onChange={(e) => setProfileForm({ ...profileForm, headline: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
@@ -4170,15 +4170,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               required
               value={profileForm.bio}
               onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
-          <div className="pt-3 grid grid-cols-1 gap-2 border-t border-slate-100 sm:flex sm:items-center sm:justify-end sm:gap-2">
+          <div className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(15,23,42,0.08)] sm:static sm:mx-0 sm:mb-0 sm:mt-0 sm:flex sm:justify-end sm:border-0 sm:p-0 sm:shadow-none">
             <button
               type="button"
               onClick={() => setIsEditProfileModalOpen(false)}
-              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
+              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
             >
               Batal
             </button>

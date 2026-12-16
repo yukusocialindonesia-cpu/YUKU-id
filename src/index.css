@@ -332,7 +332,7 @@
 }
 
 
-/* Android native Talent dashboard: mockup-aligned overview, isolated from desktop and mobile web. */
+/* Talent dashboard: keep the shared mobile overview hidden outside the mobile breakpoint. */
 .yuku-talent-dashboard .yuku-talent-android-overview { display: none; }
 
 /* Shared compact Talent dashboard layout for native Android and mobile web. */

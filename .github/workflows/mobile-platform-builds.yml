@@ -145,8 +145,15 @@ jobs:
           if old_name not in content:
               raise SystemExit("Expected YUKU app label in strings.xml")
           strings.write_text(content.replace(old_name, new_name, 1))
+          # Firebase is registered for the production package yuku.app only.
+          # A PR preview uses yuku.app.preview, so do not apply the production
+          # google-services.json to that isolated preview APK.
+          firebase_config = Path("app/google-services.json")
+          if firebase_config.exists():
+              firebase_config.rename(Path("app/google-services.json.preview-disabled"))
           PY
           grep -F 'applicationId "yuku.app.preview"' app/build.gradle
+          test ! -f app/google-services.json
           grep -F '<string name="app_name">YUKU Preview</string>' app/src/main/res/values/strings.xml
 
       - name: Build debug APK

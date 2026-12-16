@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "625551755623",
+    "project_id": "yukufriends-4067d",
+    "storage_bucket": "yukufriends-4067d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:625551755623:android:beb8f720a994eb835f47c2",
+        "android_client_info": {
+          "package_name": "yuku.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANe5eGzGdxoqCVx9i587eHG29zMdNf3_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

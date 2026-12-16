@@ -343,6 +343,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [applySession]);
 
   const signOut = useCallback(async () => {
+    // Remove the device-to-account FCM association while the current session is still valid.
+    try {
+      const nativePush = await import('../lib/nativePush');
+      if (nativePush.isNativePushPlatform()) await nativePush.disableNativeYukuPush();
+    } catch (error) {
+      console.warn('YUKU: could not unregister native push before sign-out.', error);
+    }
     await supabase.auth.signOut();
     await applySession(null);
   }, [applySession]);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BellRing, BellOff, Loader2 } from 'lucide-react';
 import { disableYukuPush, enableYukuPush, getYukuPushStatus } from '../../lib/webPush';
+import { disableNativeYukuPush, enableNativeYukuPush, getNativePushStatus, isNativePushPlatform } from '../../lib/nativePush';
 import { useAuth } from '../../contexts/AuthContext';
 
 type PushStatus = 'checking' | 'unsupported' | 'enabled' | 'disabled' | 'permission-denied';
@@ -12,7 +13,7 @@ export const PushNotificationToggle: React.FC = () => {
   const [message, setMessage] = useState('');
 
   const refreshStatus = async () => {
-    const next = await getYukuPushStatus();
+    const next = isNativePushPlatform() ? await getNativePushStatus() : await getYukuPushStatus();
     setStatus(next);
   };
 
@@ -23,7 +24,7 @@ export const PushNotificationToggle: React.FC = () => {
     }
     let active = true;
     setStatus('checking');
-    void getYukuPushStatus().then((next) => {
+    void (isNativePushPlatform() ? getNativePushStatus() : getYukuPushStatus()).then((next) => {
       if (active) setStatus(next);
     });
     return () => {
@@ -36,9 +37,9 @@ export const PushNotificationToggle: React.FC = () => {
     setIsBusy(true);
     setMessage('');
     try {
-      const result = status === 'enabled'
-        ? await disableYukuPush()
-        : await enableYukuPush();
+      const result = isNativePushPlatform()
+        ? (status === 'enabled' ? await disableNativeYukuPush() : await enableNativeYukuPush())
+        : (status === 'enabled' ? await disableYukuPush() : await enableYukuPush());
       setMessage(result.message);
       await refreshStatus();
     } catch (error) {

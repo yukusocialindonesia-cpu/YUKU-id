@@ -2196,6 +2196,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>
           </button>
 
+          {activeTab !== 'safety' && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex items-start gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><ShieldCheck className="h-7 w-7" /></span>
@@ -2205,6 +2206,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <span>⊘ Bukan Aplikasi Kencan</span><span>♡ Bukan Layanan Seksual</span><span>♙ Wajib 18+ Tahun</span><span>♧ Ruang Publik & Aman</span>
             </div>
           </section>
+          )}
+
         </section>
 
         {/* 4 Financial & Operational Metric Cards */}

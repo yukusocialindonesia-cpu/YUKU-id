@@ -4244,17 +4244,61 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block font-bold text-slate-700 mb-1">Lokasi Layanan *</label>
-              <input
-                type="text"
-                list="talent-dashboard-cities-list"
-                required
-                value={profileForm.city}
-                onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 [color-scheme:light] focus:border-purple-600 focus:outline-none sm:text-xs"
-              />
-              <datalist id="talent-dashboard-cities-list">
-                {INDONESIA_CITIES.map((city) => <option key={city} value={city} />)}
-              </datalist>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  autoComplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={profileCitySuggestionsOpen}
+                  aria-controls="talent-dashboard-cities-list"
+                  placeholder="Cari atau pilih kota"
+                  value={profileForm.city}
+                  onFocus={() => setProfileCitySuggestionsOpen(true)}
+                  onChange={(e) => {
+                    setProfileForm({ ...profileForm, city: e.target.value });
+                    setProfileCitySuggestionsOpen(true);
+                  }}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) {
+                      setProfileCitySuggestionsOpen(false);
+                    }
+                  }}
+                  className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-purple-600 focus:outline-none sm:text-xs"
+                />
+                {profileCitySuggestionsOpen && (
+                  <div
+                    id="talent-dashboard-cities-list"
+                    role="listbox"
+                    aria-label="Pilihan kota layanan"
+                    className="absolute inset-x-0 top-full z-30 mt-1 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1 shadow-xl"
+                  >
+                    {INDONESIA_CITIES
+                      .filter((city) => city.toLocaleLowerCase('id-ID').includes(profileForm.city.trim().toLocaleLowerCase('id-ID')))
+                      .slice(0, 30)
+                      .map((city) => (
+                        <button
+                          key={city}
+                          type="button"
+                          role="option"
+                          aria-selected={profileForm.city === city}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => {
+                            setProfileForm((current) => ({ ...current, city }));
+                            setProfileCitySuggestionsOpen(false);
+                          }}
+                          className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-800 hover:bg-purple-50 focus:bg-purple-50 focus:outline-none"
+                        >
+                          {city}
+                        </button>
+                      ))}
+                    {INDONESIA_CITIES.filter((city) => city.toLocaleLowerCase('id-ID').includes(profileForm.city.trim().toLocaleLowerCase('id-ID'))).length === 0 && (
+                      <p className="px-3 py-3 text-sm text-slate-500">Kota tidak ditemukan. Periksa ejaan kota.</p>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>

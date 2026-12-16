@@ -7,12 +7,14 @@ import {
 } from '../../utils/cities';
 
 interface LocationFilterProps {
+  isAndroidNative?: boolean;
   selectedCity: string;
   talentCities: Array<string | undefined | null>;
   onChangeCity: (city: string) => void;
 }
 
 export const LocationFilter: React.FC<LocationFilterProps> = ({
+  isAndroidNative = false,
   selectedCity,
   talentCities,
   onChangeCity,
@@ -125,7 +127,7 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label="Filter lokasi kota"
-          className={`w-full min-h-11 sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-[12px] sm:text-sm bg-white border border-[#DDCBEF] rounded-xl text-left shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+          className={`w-full ${isAndroidNative ? 'min-h-10' : 'min-h-11'} sm:min-h-[46px] pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2.5 text-[12px] sm:text-sm bg-white border border-[#DDCBEF] rounded-xl text-left shadow-sm transition-all duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
             isOpen
               ? 'border-purple-400 bg-[#F8F5FC]'
               : selectedCity !== 'Semua Kota'

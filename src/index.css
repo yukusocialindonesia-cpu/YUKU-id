@@ -403,3 +403,23 @@
     display: none;
   }
 }
+
+
+/* Keep Android booking filter rail inside the viewport while preserving every status. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    scroll-padding-inline: .75rem;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters > span,
+  .native-app .yuku-talent-dashboard .yuku-talent-booking-filters > button {
+    flex: 0 0 auto;
+  }
+}

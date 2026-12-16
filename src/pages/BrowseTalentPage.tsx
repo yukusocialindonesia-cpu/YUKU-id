@@ -111,6 +111,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
   const [nearestTalentDistances, setNearestTalentDistances] = useState<Record<string, number> | null>(null);
   const [sortBy, setSortBy] = useState<'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc'>('popular');
+  const [showSortMenu, setShowSortMenu] = useState(false);
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [minRating, setMinRating] = useState('');
@@ -759,17 +760,55 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
         <div className="mb-2 mt-2 flex items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
-          <label className="relative inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
+          <div className="relative z-[80] inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
-            <select aria-label="Urutkan talent" value={sortBy} onChange={(event) => setSortBy(event.target.value as 'popular' | 'rating' | 'newest' | 'price_asc' | 'price_desc')} className="min-h-11 appearance-none rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-7 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200">
-              <option value="popular">Terpopuler</option>
-              <option value="rating">Rating tertinggi</option>
-              <option value="newest">Terbaru</option>
-              <option value="price_asc" disabled={selectedMode !== 'offline'}>Harga termurah</option>
-              <option value="price_desc" disabled={selectedMode !== 'offline'}>Harga termahal</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3" />
-          </label>
+            <button
+              type="button"
+              aria-label="Urutkan talent"
+              aria-haspopup="listbox"
+              aria-expanded={showSortMenu}
+              onClick={() => setShowSortMenu((open) => !open)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#E7E7EB] bg-white py-1 pl-2.5 pr-2.5 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200"
+            >
+              <span>{({ popular: 'Terpopuler', rating: 'Rating tertinggi', newest: 'Terbaru', price_asc: 'Harga termurah', price_desc: 'Harga termahal' } as const)[sortBy]}</span>
+              <ChevronDown className={`h-3 w-3 transition-transform ${showSortMenu ? 'rotate-180' : ''}`} />
+            </button>
+            {showSortMenu && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Tutup pilihan pengurutan"
+                  onClick={() => setShowSortMenu(false)}
+                  className="fixed inset-0 z-[70] cursor-default bg-transparent"
+                />
+                <div role="listbox" aria-label="Pilihan urutan Talent" className="absolute right-0 top-full z-[90] mt-1.5 w-[min(168px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[#E7E7EB] bg-white p-1 text-left shadow-[0_8px_20px_rgba(30,18,45,0.16)]">
+                  {([
+                    { value: 'popular', label: 'Terpopuler' },
+                    { value: 'rating', label: 'Rating tertinggi' },
+                    { value: 'newest', label: 'Terbaru' },
+                    { value: 'price_asc', label: 'Harga termurah', disabled: selectedMode !== 'offline' },
+                    { value: 'price_desc', label: 'Harga termahal', disabled: selectedMode !== 'offline' },
+                  ] as const).map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="option"
+                      aria-selected={sortBy === option.value}
+                      disabled={'disabled' in option && option.disabled}
+                      onClick={() => {
+                        setSortBy(option.value);
+                        setShowSortMenu(false);
+                      }}
+                      className={`flex min-h-9 w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:text-slate-300 ${sortBy === option.value ? 'bg-[#F1E8FC] text-[#53169D]' : 'text-slate-700 hover:bg-[#F7F4FA]'}`}
+                    >
+                      <span>{option.label}</span>
+                      {sortBy === option.value && <span aria-hidden="true" className="font-extrabold text-[#6819C8]">✓</span>}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Results Grid */}

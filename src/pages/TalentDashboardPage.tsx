@@ -1936,7 +1936,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
+    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
       <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-10">
@@ -2011,8 +2011,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="mt-3.5 rounded-xl bg-slate-50 p-2.5 sm:p-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 sm:p-3">
+            <div className="flex flex-col items-start gap-2">
               <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'text-emerald-700' : 'text-slate-600'}`}>
                 <span className={`h-2 w-2 rounded-full ${profile?.is_accepting_bookings ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                 {profile?.is_accepting_bookings ? 'Tersedia menerima booking' : 'Tidak menerima booking'}
@@ -2021,7 +2021,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 type="button"
                 onClick={handleToggleBookingAvailability}
                 disabled={isSubmittingAction || !profile}
-                className={`min-h-9 rounded-lg px-3 py-2 text-[11px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}
+                className={`inline-flex min-h-8 w-auto items-center rounded-lg px-3 py-1.5 text-[10px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}
               >
                 {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Booking'}
               </button>
@@ -2052,7 +2052,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="button"
               onClick={() => setIsEditProfileModalOpen(true)}
-              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6819C8] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#53169D]"
+              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#5B13A6] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#471080]"
             >
               <Settings className="h-3.5 w-3.5" />
               <span>Ubah Tarif & Bio</span>

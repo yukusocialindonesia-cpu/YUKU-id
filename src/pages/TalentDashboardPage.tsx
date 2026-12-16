@@ -4063,7 +4063,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         title="Ubah Tarif Layanan & Bio Profil"
       >
         <form id="talent-profile-edit-form" onSubmit={handleProfileUpdate} className="space-y-3 text-xs">
-          <div className="flex-1 space-y-3 pb-3">
           <div>
             <label className="block font-bold text-slate-700 mb-1">
               Ganti Foto Profil <span className="font-normal text-slate-500">(JPG/PNG/WebP, maks. 10 MB; otomatis dikompres WebP)</span>

@@ -2147,24 +2147,26 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[20px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3 text-white shadow-[0_18px_42px_-20px_rgba(49,18,88,0.36)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-purple-100">Saldo Siap Dicairkan</span>
-              <DollarSign className="w-4 h-4 text-amber-400" />
+          <div className="relative col-span-2 flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[22px] border border-[#E8DDF6] bg-[#F0E7FC] p-4 text-[#35105F] shadow-[0_10px_28px_-20px_rgba(76,29,149,0.25)] sm:rounded-[28px] sm:p-5 lg:col-span-1">
+            <div className="flex min-w-0 items-start gap-3">
+              <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C1DC9] text-white">
+                <DollarSign className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-slate-700 sm:text-sm">Saldo Siap Dicairkan</p>
+                <p className="mt-0.5 break-words text-2xl font-black leading-tight tracking-tight text-[#5B13A6] tabular-nums sm:text-3xl">
+                  {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-slate-600">Saldo mengikuti data pencairan aktual.</p>
+              </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums break-words">
-              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
-            </div>
-            <p className="text-[11px] leading-snug text-purple-200 mt-1 line-clamp-2">
-              Termasuk penghasilan booking dan bonus Affiliate yang sudah tersedia.
-            </p>
             <button
+              type="button"
               onClick={() => setIsPayoutModalOpen(true)}
               disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
-              className="mt-2.5 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
+              className="flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-full bg-[#E2D0F8] px-3 py-2 text-xs font-bold text-[#5B13A6] transition-colors hover:bg-[#D8C0F2] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <CreditCard className="w-3.5 h-3.5" />
-              <span>Tarik Saldo (Min. Rp100k)</span>
+              Lihat Detail <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 

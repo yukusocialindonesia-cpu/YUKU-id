@@ -47,7 +47,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
 import { sortActivityCategories } from '../utils/supabaseMarketplace';
-import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { TalentAvailabilityDatePicker } from '../components/talent/TalentAvailabilityDatePicker';
 import { Modal } from '../components/common/Modal';

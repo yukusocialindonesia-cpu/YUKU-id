@@ -694,7 +694,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
         </section>
-        <div className="${isAndroidNative ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block" aria-label="Filter mode layanan">
+        <div className={`${isAndroidNative ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-1 sm:flex-none">
             {[
@@ -759,7 +759,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className="${isAndroidNative ? "mb-1.5 mt-1.5" : "mb-2 mt-2"} flex items-center justify-between gap-2">
+        <div className={`${isAndroidNative ? "mb-1.5 mt-1.5" : "mb-2 mt-2"} flex items-center justify-between gap-2`}>
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <div className="relative z-[80] inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
@@ -834,7 +834,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         ) : filteredTalents.length > 0 ? (
-          <section aria-label="Daftar Talent" className="${isAndroidNative ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0">
+          <section aria-label="Daftar Talent" className={`${isAndroidNative ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
             <div className={`grid grid-cols-2 ${isAndroidNative ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${isAndroidNative ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard

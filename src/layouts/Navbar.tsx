@@ -60,13 +60,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Cara Kerja', href: '/cara-kerja' },
   ];
 
-  // Public visitor menu leads with YUKU's core products, then supporting information.
-  const visitorNavLinks: { label: string; href: AppRoute }[] = [
-    { label: 'Teman Aktivitas', href: '/talent' },
-    { label: 'Jasa Profesional', href: '/jasa-profesional' },
-    { label: 'Komunitas', href: '/komunitas' },
+  // Visitor navigation mirrors the five primary desktop destinations.
+  const visitorNavLinks = navLinks;
+  const visitorInfoLinks: { label: string; href: AppRoute }[] = [
     { label: 'Merchant Partner', href: '/merchant-partner' },
-    { label: 'Cara Kerja', href: '/cara-kerja' },
     { label: 'Tentang YUKU', href: '/tentang' },
     { label: 'Pusat Bantuan', href: '/bantuan' },
     { label: 'FAQ', href: '/faq' },
@@ -621,20 +618,39 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </>
             )}
 
-            {(currentUser ? [] : visitorNavLinks).map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleLinkClick(link.href)}
-                aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}
-                className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                  currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                    ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
-                    : 'text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
+            {!currentUser && (
+              <>
+                {visitorNavLinks.map((link) => (
+                  <button
+                    key={link.href}
+                    onClick={() => handleLinkClick(link.href)}
+                    aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                      currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+                        ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+                <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Informasi YUKU</div>
+                {visitorInfoLinks.map((link) => (
+                  <button
+                    key={link.href}
+                    onClick={() => handleLinkClick(link.href)}
+                    aria-current={currentPath === link.href || currentPath.startsWith(link.href) ? 'page' : undefined}
+                    className={`text-left min-h-10 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                      currentPath === link.href || currentPath.startsWith(link.href)
+                        ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
+                        : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </>
+            )}
           </nav>
 
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">

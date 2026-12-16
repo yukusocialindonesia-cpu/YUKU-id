@@ -576,16 +576,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 }
 
-/* Jelajah sticky filter stays opaque on the neutral canvas.
-   Background-image is disabled, so no image-positioning rules are needed. */
-.yuku-explore-filter-sticky,
-.native-app .yuku-explore-filter-sticky,
-html:not(.native-app) .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
-  border-bottom: 0;
-  box-shadow: none;
-}
-
 /* Android Beranda: lift the full homepage stack so the last category row
    clears the fixed bottom navigation. Preserve logo/banner/card dimensions
    and keep desktop + mobile web untouched. */
@@ -1029,59 +1019,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
     aspect-ratio: 16 / 9 !important;
     min-height: 180px !important;
-  }
-}
-
-/* Jelajah native compact pass: keep the sticky search surface, but make the
-   expanded advanced-filter panel dense enough to avoid consuming the screen.
-   Preserve comfortable touch targets and every existing filter action. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky > div {
-    row-gap: 5px !important;
-  }
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-controls="jelajah-advanced-filters"] {
-    min-height: 38px !important;
-  }
-  .native-app .yuku-app-explore div:has(> #jelajah-advanced-filters) {
-    margin-top: 3px !important;
-    padding: 6px !important;
-    border-radius: 14px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters {
-    gap: 5px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters button {
-    min-height: 40px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters input,
-  .native-app .yuku-app-explore #jelajah-advanced-filters select {
-    min-height: 40px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters label {
-    line-height: 1.2 !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters label > input,
-  .native-app .yuku-app-explore #jelajah-advanced-filters label > select {
-    margin-top: 3px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters > div:first-child {
-    padding-top: 3px !important;
-  }
-  .native-app .yuku-app-explore #jelajah-advanced-filters .lg\\:hidden {
-    padding-top: 5px !important;
-  }
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child {
-    margin-bottom: 5px !important;
-  }
-  .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] button {
-    min-height: 40px !important;
-  }
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
-    max-height: 124px !important;
-    overflow: hidden !important;
-  }
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    max-height: 124px !important;
   }
 }
 

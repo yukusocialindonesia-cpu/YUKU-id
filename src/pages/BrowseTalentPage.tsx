@@ -628,7 +628,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </label>
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga maksimum (Rp/jam)
-              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
+              <input type="number" min={minPrice || 0} step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-10 sm:min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
             </label>
           </div>
           {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}

@@ -594,7 +594,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       setAvailabilitySlots((availabilityRows as TalentAvailabilityRow[]) || []);
 
-      const [{ data: serviceRows, error: serviceError }, { data: categoryRows }, { data: nameRequests }] = await Promise.all([
+      const [
+        { data: serviceRows, error: serviceError },
+        { data: categoryRows, error: categoryError },
+        { data: nameRequests, error: nameRequestsError },
+      ] = await Promise.all([
         supabase.rpc('talent_list_own_services'),
         supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
@@ -604,6 +608,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         setDataLoadWarnings((current) => [...current, 'Daftar layanan belum berhasil dimuat.']);
       }
       setTalentServices(serviceRows || []);
+      if (categoryError) {
+        console.warn('Gagal membaca kategori layanan:', categoryError.message);
+        setDataLoadWarnings((current) => [...current, 'Kategori layanan belum berhasil dimuat.']);
+      }
+      if (nameRequestsError) {
+        console.warn('Gagal membaca permintaan perubahan identitas:', nameRequestsError.message);
+        setDataLoadWarnings((current) => [...current, 'Riwayat perubahan identitas belum berhasil dimuat.']);
+      }
       setServiceCategories(sortActivityCategories(categoryRows || []));
       setIdentityChangeRequests(nameRequests || []);
       setRequestedDisplayName(profData?.display_name || '');
@@ -613,13 +625,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       if (!rpcReferralsErr && Array.isArray(rpcReferrals)) {
         setReferrals(rpcReferrals as ReferralNetworkItem[]);
       } else {
-        const { data: rawReferrals } = await supabase
+        const { data: rawReferrals, error: rawReferralsError } = await supabase
           .from('referral_relationships')
           .select('id, referee_talent_id, referral_code_used, is_active, created_at')
           .eq('referrer_id', userId)
           .order('created_at', { ascending: false });
 
-        if (rawReferrals && rawReferrals.length > 0) {
+        if (rawReferralsError) {
+          console.warn('Gagal membaca jaringan referral:', rawReferralsError.message);
+          setDataLoadWarnings((current) => [...current, 'Jaringan referral belum berhasil dimuat.']);
+          setReferrals([]);
+        } else if (rawReferrals && rawReferrals.length > 0) {
           const refereeIds = rawReferrals.map((r) => r.referee_talent_id);
           const { data: refereeProfiles } = await supabase
             .from('talent_profiles')
@@ -648,7 +664,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         }
       }
 
-      const [{ data: myRefData }, { data: rewardRows, error: rewardErr }] = await Promise.all([
+      const [
+        { data: myRefData, error: myRefError },
+        { data: rewardRows, error: rewardErr },
+      ] = await Promise.all([
         supabase
           .from('referral_relationships')
           .select('id, referrer_id, referral_code_used, created_at')
@@ -663,9 +682,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .order('created_at', { ascending: false }),
       ]);
 
+      if (myRefError) {
+        console.warn('Gagal membaca relasi referral pribadi:', myRefError.message);
+        setDataLoadWarnings((current) => [...current, 'Informasi relasi kode referral belum berhasil dimuat.']);
+      }
       setMyReferrer((myRefData as MyReferrerInfo | null) ?? null);
       if (rewardErr) {
         console.warn('Gagal membaca riwayat bonus referral:', rewardErr.message);
+        setDataLoadWarnings((current) => [...current, 'Riwayat bonus referral belum berhasil dimuat.']);
       }
       setReferralRewards((rewardRows as ReferralRewardItem[]) || []);
 
@@ -686,6 +710,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           setMediaMigrationMissing(true);
         } else {
           console.warn('Gagal membaca galeri media talent:', mediaErr.message);
+          setDataLoadWarnings((current) => [...current, 'Galeri media belum berhasil dimuat.']);
         }
         setMediaItems([]);
       } else {
@@ -699,6 +724,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .createSignedUrl(item.storage_path, 1800);
           if (signedError || !signedData?.signedUrl) {
             console.warn('Gagal membuat URL media pribadi:', signedError?.message || item.id);
+            setDataLoadWarnings((current) => current.includes('Sebagian media galeri tidak dapat ditampilkan.') ? current : [...current, 'Sebagian media galeri tidak dapat ditampilkan.']);
             return { ...item, media_url: '' };
           }
           return { ...item, media_url: signedData.signedUrl };

@@ -420,3 +420,9 @@
     flex: 0 0 auto;
   }
 }
+
+
+/* Match native dashboard: keep the safety pledge in its dedicated tab on mobile web too. */
+@media (max-width: 767px) {
+  .yuku-talent-dashboard-safety-banner { display: none; }
+}

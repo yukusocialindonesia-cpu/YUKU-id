@@ -768,7 +768,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-haspopup="listbox"
               aria-expanded={showSortMenu}
               onClick={() => setShowSortMenu((open) => !open)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E7E7EB] bg-white py-1 pl-3 pr-3 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#E7E7EB] bg-white py-1 pl-2.5 pr-2.5 text-[10px] font-semibold text-purple-700 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-purple-200"
             >
               <span>{({ popular: 'Terpopuler', rating: 'Rating tertinggi', newest: 'Terbaru', price_asc: 'Harga termurah', price_desc: 'Harga termahal' } as const)[sortBy]}</span>
               <ChevronDown className={`h-3 w-3 transition-transform ${showSortMenu ? 'rotate-180' : ''}`} />
@@ -781,7 +781,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   onClick={() => setShowSortMenu(false)}
                   className="fixed inset-0 z-[70] cursor-default bg-transparent"
                 />
-                <div role="listbox" aria-label="Pilihan urutan Talent" className="absolute right-0 top-full z-[90] mt-2 min-w-[190px] overflow-hidden rounded-2xl border border-[#E7E7EB] bg-white p-1.5 text-left shadow-[0_12px_32px_rgba(30,18,45,0.22)]">
+                <div role="listbox" aria-label="Pilihan urutan Talent" className="absolute right-0 top-full z-[90] mt-1.5 w-[min(168px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[#E7E7EB] bg-white p-1 text-left shadow-[0_8px_20px_rgba(30,18,45,0.16)]">
                   {([
                     { value: 'popular', label: 'Terpopuler' },
                     { value: 'rating', label: 'Rating tertinggi' },
@@ -799,7 +799,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                         setSortBy(option.value);
                         setShowSortMenu(false);
                       }}
-                      className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:text-slate-300 ${sortBy === option.value ? 'bg-[#F1E8FC] text-[#53169D]' : 'text-slate-700 hover:bg-[#F7F4FA]'}`}
+                      className={`flex min-h-9 w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:text-slate-300 ${sortBy === option.value ? 'bg-[#F1E8FC] text-[#53169D]' : 'text-slate-700 hover:bg-[#F7F4FA]'}`}
                     >
                       <span>{option.label}</span>
                       {sortBy === option.value && <span aria-hidden="true" className="font-extrabold text-[#6819C8]">✓</span>}

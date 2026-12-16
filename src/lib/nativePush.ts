@@ -4,18 +4,48 @@ import { supabase } from './supabase';
 
 const TOKEN_STORAGE_KEY = 'yuku.native.push.token';
 let listenersReady: Promise<void> | null = null;
+let registrationWaiter: { resolve: () => void; reject: (error: Error) => void } | null = null;
+
+function waitForTokenRegistration(timeoutMs = 25000): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const finish = (error?: Error) => {
+      clearTimeout(timeout);
+      registrationWaiter = null;
+      if (error) reject(error);
+      else resolve();
+    };
+    const timeout = setTimeout(
+      () => finish(new Error('Firebase belum mengirim token perangkat. Periksa koneksi internet dan coba lagi.')),
+      timeoutMs,
+    );
+    registrationWaiter = {
+      resolve: () => finish(),
+      reject: (error) => finish(error),
+    };
+  });
+}
 
 async function registerListeners(): Promise<void> {
   if (listenersReady) return listenersReady;
   listenersReady = (async () => {
     await PushNotifications.addListener('registration', async (token: Token) => {
-      localStorage.setItem(TOKEN_STORAGE_KEY, token.value);
-      const { error } = await supabase.functions.invoke('yuku-push', {
-        body: { action: 'native_register', token: token.value },
-      });
-      if (error) console.error('YUKU FCM token registration failed:', error.message);
+      try {
+        const { data, error } = await supabase.functions.invoke('yuku-push', {
+          body: { action: 'native_register', token: token.value },
+        });
+        if (error || data?.ok !== true) {
+          throw new Error(error?.message || data?.message || 'Token Firebase gagal didaftarkan ke server YUKU.');
+        }
+        localStorage.setItem(TOKEN_STORAGE_KEY, token.value);
+        registrationWaiter?.resolve();
+      } catch (error) {
+        registrationWaiter?.reject(error instanceof Error ? error : new Error('Pendaftaran token Firebase gagal.'));
+        console.error('YUKU FCM token registration failed:', error);
+      }
     });
     await PushNotifications.addListener('registrationError', (error) => {
+      const message = error instanceof Error ? error.message : 'Firebase gagal menerbitkan token perangkat.';
+      registrationWaiter?.reject(new Error(message));
       console.error('YUKU FCM registration error:', error);
     });
     await PushNotifications.addListener('pushNotificationActionPerformed', (event: ActionPerformed) => {
@@ -69,8 +99,21 @@ export async function enableNativeYukuPush(): Promise<{ ok: boolean; message: st
       visibility: 1,
       vibration: true,
     });
-    await PushNotifications.register();
-    return { ok: true, message: 'Permintaan aktivasi dikirim. Perangkat akan terdaftar setelah token Firebase diterima.' };
+
+    const tokenRegistration = waitForTokenRegistration();
+    try {
+      await PushNotifications.register();
+      await tokenRegistration;
+    } catch (error) {
+      registrationWaiter?.reject(error instanceof Error ? error : new Error('Registrasi Firebase gagal.'));
+      throw error;
+    }
+
+    const status = await getNativePushStatus();
+    if (status !== 'enabled') {
+      return { ok: false, message: 'Token Firebase diterima, tetapi status perangkat belum terkonfirmasi oleh server YUKU. Coba aktifkan kembali.' };
+    }
+    return { ok: true, message: 'Notifikasi aktif. Perangkat ini sudah terdaftar di YUKU.' };
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : 'Gagal mengaktifkan notifikasi Android.' };
   }

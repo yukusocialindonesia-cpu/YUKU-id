@@ -33,6 +33,10 @@ const config: CapacitorConfig = {
     CapacitorHttp: {
       enabled: true,
     },
+    PushNotifications: {
+      // Show incoming notifications while YUKU is in the foreground on Android.
+      presentationOptions: ["alert", "sound"],
+    },
     CapacitorUpdater: isPreviewBuild
       ? {
           // Prevent the preview APK from fetching or applying Production OTA bundles.

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
 import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
@@ -116,6 +117,57 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [maxPrice, setMaxPrice] = useState('');
   const [minRating, setMinRating] = useState('');
   const [showRatingOptions, setShowRatingOptions] = useState(false);
+  const ratingTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const ratingMenuRef = useRef<HTMLDivElement | null>(null);
+  const [ratingMenuPosition, setRatingMenuPosition] = useState<{ left: number; top: number; width: number; maxHeight: number } | null>(null);
+
+  useEffect(() => {
+    if (!showRatingOptions) {
+      setRatingMenuPosition(null);
+      return;
+    }
+
+    const updatePosition = () => {
+      const trigger = ratingTriggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.innerHeight;
+      const width = Math.min(rect.width, Math.max(0, viewportWidth - 16));
+      const left = Math.min(Math.max(8, rect.left), Math.max(8, viewportWidth - width - 8));
+      const spaceBelow = Math.max(0, viewportHeight - rect.bottom - 8);
+      const spaceAbove = Math.max(0, rect.top - 8);
+      const openAbove = spaceBelow < 184 && spaceAbove > spaceBelow;
+      const availableSpace = openAbove ? spaceAbove : spaceBelow;
+      const maxHeight = Math.max(96, Math.min(224, availableSpace));
+      const top = openAbove
+        ? Math.max(8, rect.top - Math.min(224, availableSpace) - 6)
+        : Math.min(viewportHeight - 8, rect.bottom + 6);
+      setRatingMenuPosition({ left, top, width, maxHeight });
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && !ratingTriggerRef.current?.contains(target) && !ratingMenuRef.current?.contains(target)) {
+        setShowRatingOptions(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowRatingOptions(false);
+    };
+
+    updatePosition();
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [showRatingOptions]);
 
   const handleUseMyLocation = () => {
     // GPS discovery is a Customer feature; public keyword/city discovery remains available to guests.
@@ -631,6 +683,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="relative block w-full max-w-[220px] text-[10px] font-semibold text-slate-500">
             <span id="jelajah-rating-label">Rating minimum</span>
             <button
+              ref={ratingTriggerRef}
               type="button"
               aria-labelledby="jelajah-rating-label"
               aria-haspopup="listbox"
@@ -641,8 +694,22 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <span>{minRating === '4.5' ? '4,5 ke atas' : minRating === '4' ? '4 ke atas' : minRating === '3' ? '3 ke atas' : 'Semua rating'}</span>
               <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-[#6819C8] transition-transform ${showRatingOptions ? 'rotate-180' : ''}`} />
             </button>
-            {showRatingOptions && (
-              <div role="listbox" aria-labelledby="jelajah-rating-label" className="absolute left-0 right-0 top-full z-[100] mt-1 overflow-hidden rounded-xl border border-[#E7E7EB] bg-white p-1 text-xs text-[#292333] shadow-[0_8px_24px_rgba(30,18,45,0.18)]">
+            {showRatingOptions && ratingMenuPosition && createPortal(
+              <div
+                ref={ratingMenuRef}
+                role="listbox"
+                aria-labelledby="jelajah-rating-label"
+                className="overflow-y-auto rounded-xl border border-[#E7E7EB] bg-white p-1 text-xs text-[#292333] shadow-[0_8px_24px_rgba(30,18,45,0.18)]"
+                style={{
+                  position: 'fixed',
+                  zIndex: 10000,
+                  left: ratingMenuPosition.left,
+                  top: ratingMenuPosition.top,
+                  width: ratingMenuPosition.width,
+                  maxHeight: ratingMenuPosition.maxHeight,
+                  overscrollBehavior: 'contain',
+                }}
+              >
                 {[
                   { value: '', label: 'Semua rating' },
                   { value: '4.5', label: '4,5 ke atas' },
@@ -658,13 +725,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       setMinRating(option.value);
                       setShowRatingOptions(false);
                     }}
-                    className={`flex min-h-10 w-full items-center justify-between rounded-lg px-3 py-2 text-left font-semibold transition-colors hover:bg-[#F5EEFC] ${minRating === option.value ? 'bg-[#F1E8FC] text-[#53169D]' : 'text-[#292333]'}`}
+                    className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-left font-semibold transition-colors hover:bg-[#F5EEFC] focus:bg-[#F5EEFC] focus:outline-none ${minRating === option.value ? 'bg-[#F1E8FC] text-[#53169D]' : 'text-[#292333]'}`}
                   >
                     <span>{option.label}</span>
                     {minRating === option.value && <span aria-hidden="true" className="font-extrabold text-[#6819C8]">✓</span>}
                   </button>
                 ))}
-              </div>
+              </div>,
+              document.body
             )}
           </div>
             <div className="lg:hidden flex items-center gap-2 border-t border-[#E7E7EB] bg-white pt-2">

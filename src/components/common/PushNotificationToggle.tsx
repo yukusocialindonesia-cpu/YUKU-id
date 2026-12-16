@@ -40,8 +40,14 @@ export const PushNotificationToggle: React.FC = () => {
       const result = isNativePushPlatform()
         ? (status === 'enabled' ? await disableNativeYukuPush() : await enableNativeYukuPush())
         : (status === 'enabled' ? await disableYukuPush() : await enableYukuPush());
-      setMessage(result.message);
       await refreshStatus();
+      setMessage(
+        result.ok
+          ? (result.message.includes('dinonaktifkan')
+              ? 'Notifikasi di HP ini sudah dimatikan.'
+              : 'Notifikasi berhasil diaktifkan. HP ini siap menerima pemberitahuan dari YUKU.')
+          : result.message,
+      );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Terjadi kesalahan. Coba lagi.');
     } finally {
@@ -60,7 +66,7 @@ export const PushNotificationToggle: React.FC = () => {
           <p className="text-xs font-bold text-slate-900">Notifikasi di HP</p>
           <p className="mt-0.5 text-[11px] text-slate-600">
             {status === 'checking' ? 'Memeriksa perangkat...' :
-              status === 'enabled' ? 'Aktif di perangkat ini' :
+              status === 'enabled' ? 'Notifikasi aktif di HP ini' :
               status === 'permission-denied' ? 'Izin diblokir di pengaturan browser' :
               status === 'unsupported' ? 'Browser ini belum mendukung push' :
               'Terima kabar meski YUKU tidak sedang dibuka'}
@@ -77,7 +83,7 @@ export const PushNotificationToggle: React.FC = () => {
             : status === 'enabled'
               ? <BellOff className="h-3.5 w-3.5" />
               : <BellRing className="h-3.5 w-3.5" />}
-          {isBusy ? 'Tunggu...' : status === 'enabled' ? 'Matikan' : 'Aktifkan'}
+          {isBusy ? 'Tunggu...' : status === 'enabled' ? 'Nonaktifkan' : 'Aktifkan'}
         </button>
       </div>
       {message && <p role="status" className="mt-2 text-[11px] text-slate-600">{message}</p>}

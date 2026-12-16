@@ -340,7 +340,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     minimumBookingHours: '1',
     headline: '',
     bio: '',
-    city: 'Jakarta',
+    city: '',
     serviceMode: 'Offline & Online',
   });
 
@@ -395,7 +395,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           minimumBookingHours: String(profData.minimum_booking_hours ?? 1),
           headline: profData.headline || '',
           bio: profData.bio || '',
-          city: profData.city || 'Jakarta',
+          city: profData.city || '',
           serviceMode: profData.service_mode || 'Offline & Online',
         });
       }
@@ -4026,7 +4026,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
           </div>
 
-          </div>
           <div className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(15,23,42,0.08)] sm:static sm:mx-0 sm:mb-0 sm:mt-0 sm:flex sm:justify-end sm:border-0 sm:p-0 sm:shadow-none">
             <button
               type="button"

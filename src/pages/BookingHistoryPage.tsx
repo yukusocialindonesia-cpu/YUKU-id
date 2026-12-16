@@ -824,22 +824,40 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <div className="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
               <CalendarCheck className="w-8 h-8" />
             </div>
-            <h3 className="text-lg font-bold text-slate-800">
-              Belum Ada Reservasi {roleFilter === 'customer' ? 'Pesanan' : 'Masuk'}
-            </h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-              {roleFilter === 'customer'
-                ? 'Anda belum memiliki riwayat reservasi aktif. Jelajahi katalog Talent untuk menemukan teman aktivitas sosial positif.'
-                : 'Belum ada pesanan yang masuk ke profil Talent Anda saat ini.'}
-            </p>
-            {roleFilter === 'customer' && (
-              <button
-                onClick={() => onNavigate('/talent')}
-                className="px-5 py-2.5 bg-[#53169D] text-white text-xs font-bold rounded-xl hover:bg-purple-800 shadow-xs cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <span>Cari Teman Aktivitas</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+            {statusFilter !== 'all' ? (
+              <>
+                <h3 className="text-lg font-bold text-slate-800">Tidak Ada Booking dengan Status Ini</h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                  Belum ada pesanan {roleFilter === 'customer' ? 'milik Anda' : 'yang masuk ke akun Talent Anda'} dengan status “{statusFilter.replace(/_/g, ' ')}”. Data booking lainnya tetap tersimpan.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('all')}
+                  className="px-5 py-2.5 bg-[#53169D] text-white text-xs font-bold rounded-xl hover:bg-purple-800 shadow-xs cursor-pointer"
+                >
+                  Tampilkan Semua Status
+                </button>
+              </>
+            ) : (
+              <>
+                <h3 className="text-lg font-bold text-slate-800">
+                  Belum Ada Reservasi {roleFilter === 'customer' ? 'Pesanan' : 'Masuk'}
+                </h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                  {roleFilter === 'customer'
+                    ? 'Anda belum memiliki riwayat reservasi aktif. Jelajahi katalog Talent untuk menemukan teman aktivitas sosial positif.'
+                    : 'Belum ada pesanan yang masuk ke profil Talent Anda saat ini.'}
+                </p>
+                {roleFilter === 'customer' && (
+                  <button
+                    onClick={() => onNavigate('/talent')}
+                    className="px-5 py-2.5 bg-[#53169D] text-white text-xs font-bold rounded-xl hover:bg-purple-800 shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <span>Cari Teman Aktivitas</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </>
             )}
           </div>
         ) : (

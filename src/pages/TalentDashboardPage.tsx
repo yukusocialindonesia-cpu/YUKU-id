@@ -2196,17 +2196,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>
           </button>
 
-          {activeTab !== 'safety' && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><ShieldCheck className="h-7 w-7" /></span>
-              <div className="min-w-0"><h2 className="text-sm font-extrabold text-slate-900">Komitmen Integritas & Keselamatan YUKU</h2><p className="mt-1 text-xs leading-relaxed text-slate-500">Social Experience & Paid Companionship Marketplace yang aman dan beradab di Indonesia.</p></div>
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[10px] font-medium text-slate-700">
-              <span>⊘ Bukan Aplikasi Kencan</span><span>♡ Bukan Layanan Seksual</span><span>♙ Wajib 18+ Tahun</span><span>♧ Ruang Publik & Aman</span>
-            </div>
-          </section>
-          )}
+          {/* Safety commitments remain in the dedicated Keamanan tab; avoid a duplicate overview card. */}
 
         </section>
 

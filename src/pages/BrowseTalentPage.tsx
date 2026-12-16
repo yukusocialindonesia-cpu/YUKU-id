@@ -591,7 +591,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        <div className={`${showMoreFilters ? "absolute left-0 right-0 top-[88px] z-[60] max-h-[min(40dvh,320px)] overflow-y-auto overscroll-contain shadow-[0_12px_30px_rgba(30,18,45,0.20)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:relative sm:inset-auto sm:z-auto sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
+        <div className={`${showMoreFilters ? "relative z-10 w-full shadow-[0_3px_12px_rgba(30,18,45,0.10)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:relative sm:inset-auto sm:z-auto sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
           <div id="jelajah-advanced-filters" className="space-y-1.5 sm:space-y-4">
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-1 sm:pt-4 border-t border-[#E7E7EB]/80 flex flex-wrap items-center justify-between gap-1 sm:gap-4 text-xs">

@@ -504,7 +504,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className={`mx-auto max-w-screen-2xl ${isAndroidNative ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
-        <div className={`${showMoreFilters ? "relative z-40 top-[68px] -mb-[68px] min-[431px]:top-[72px] min-[431px]:-mb-[72px] lg:top-[76px] lg:-mb-[76px] min-[1440px]:top-[88px] min-[1440px]:-mb-[88px]" : "yuku-explore-filter-sticky sticky relative top-[68px] min-[431px]:top-[72px] lg:top-[76px] min-[1440px]:top-[88px] z-40"} w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
+        <div className={`relative z-30 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
@@ -591,7 +591,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        <div className={`${showMoreFilters ? "relative z-10 w-full shadow-[0_3px_12px_rgba(30,18,45,0.10)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:relative sm:inset-auto sm:z-auto sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
+        <div className={`${showMoreFilters ? "relative z-20 block w-full shadow-[0_3px_12px_rgba(30,18,45,0.10)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
           <div id="jelajah-advanced-filters" className="space-y-1.5 sm:space-y-4">
           {/* Row 3: Secondary Filters (Gender & Mode) */}
           <div className="pt-1 sm:pt-4 border-t border-[#E7E7EB]/80 flex flex-wrap items-center justify-between gap-1 sm:gap-4 text-xs">

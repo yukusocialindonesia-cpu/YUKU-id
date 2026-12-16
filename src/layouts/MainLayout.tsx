@@ -100,7 +100,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       <main className="min-w-0 w-full flex-1">
         {children}
-        {currentPath !== '/' && <SafetyPledgeBanner />}
+        {currentPath !== '/' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && <SafetyPledgeBanner />}
       </main>
 
       {/* Footer lengkap hanya untuk desktop; web HP memakai tautan Download di menu agar konten tidak tertutup footer panjang. */}

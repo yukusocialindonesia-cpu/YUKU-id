@@ -154,6 +154,8 @@ jobs:
           gh release upload android-latest YUKU-Android.apk \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
+      - name: Prepare public APK filename
+        run: cp android/app/build/outputs/apk/release/app-release.apk YUKU-Android.apk
       - name: Publish permanent Android APK release
         uses: softprops/action-gh-release@v2
         with:
@@ -164,7 +166,7 @@ jobs:
             Official signed Android APK for YUKU.
             Download YUKU-Android.apk and install it on your Android device.
           files: |
-            android/app/build/outputs/apk/release/app-release.apk
+            YUKU-Android.apk
           overwrite_files: true
           make_latest: true
           fail_on_unmatched_files: true

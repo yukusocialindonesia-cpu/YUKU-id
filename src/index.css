@@ -311,3 +311,16 @@
     padding-inline: .8rem;
   }
 }
+
+
+/* Android Talent dashboard: respect the status-bar safe area and keep the
+   fixed bottom navigation clear of the last dashboard cards. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard {
+    padding-top: max(2.75rem, calc(env(safe-area-inset-top, 0px) + 1.5rem)) !important;
+    padding-bottom: max(9.5rem, calc(2rem + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  .native-app .yuku-talent-dashboard > .mx-auto > .px-1:first-of-type {
+    padding-top: .25rem;
+  }
+}

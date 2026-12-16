@@ -504,12 +504,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className={`mx-auto max-w-screen-2xl ${isAndroidNative ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
-        <div className="mb-1.5 flex items-center justify-between gap-2 px-0.5 sm:mb-2">
-          <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
-            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
-          </div>
-        </div>
         <div className={`yuku-explore-filter-surface yuku-explore-filter-sticky sticky top-0 z-40 w-full bg-[#F4F4F6] lg:static ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
@@ -657,6 +651,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 Selesai
               </button>
             </div>
+          </div>
+        </div>
+        <div className="mb-1.5 mt-1.5 flex items-center justify-between gap-2 px-0.5 sm:mb-2 sm:mt-2">
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-tight text-[#3D1174] sm:text-xl">Temukan Teman Aktivitasmu</h1>
+            <p className="text-[11px] leading-tight text-slate-500 sm:text-xs">Jelajahi Talent sesuai aktivitas dan lokasi.</p>
           </div>
         </div>
         {/* Horizontal Jelajah carousel memakai gaya kartu kategori Beranda. */}

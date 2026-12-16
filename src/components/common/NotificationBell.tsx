@@ -148,6 +148,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationRow[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [isMarkingAll, setIsMarkingAll] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const seenNotificationIds = useRef<Set<string> | null>(null);
@@ -215,6 +216,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     if (!requestedUserId || activeUserIdRef.current !== requestedUserId) return;
     const requestId = ++notificationLoadIdRef.current;
     setIsLoading(true);
+    setLoadError(null);
     try {
       const { data, error } = await supabase
         .from('notifications')
@@ -229,7 +231,12 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         activeUserIdRef.current !== requestedUserId
       ) return;
 
-      if (!error && data) {
+      if (error) {
+        setLoadError('Notifikasi belum dapat dimuat. Periksa koneksi lalu coba lagi.');
+        return;
+      }
+
+      if (data) {
         const rows = data as NotificationRow[];
         const previousIds = seenNotificationIds.current;
         if (previousIds && playForNew) {
@@ -238,6 +245,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
         }
         seenNotificationIds.current = new Set(rows.map((item) => item.id));
         setNotifications(rows);
+      }
+    } catch {
+      if (
+        requestId === notificationLoadIdRef.current &&
+        activeUserIdRef.current === requestedUserId
+      ) {
+        setLoadError('Notifikasi belum dapat dimuat. Periksa koneksi lalu coba lagi.');
       }
     } finally {
       if (
@@ -253,6 +267,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     notificationLoadIdRef.current += 1;
     seenNotificationIds.current = null;
     setNotifications([]);
+    setLoadError(null);
     setIsLoading(false);
 
     if (!userId) return;
@@ -575,6 +590,20 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 <Loader2 className="w-4 h-4 animate-spin text-[#6819C8]" />
                 <span>Memuat notifikasi...</span>
               </div>
+            ) : loadError && notifications.length === 0 ? (
+              <div className="space-y-3 px-5 py-12 text-center" role="alert">
+                <Bell className="w-7 h-7 text-amber-500 mx-auto" strokeWidth={2} />
+                <p className="text-xs font-bold text-slate-800">Notifikasi gagal dimuat</p>
+                <p className="text-[11px] leading-relaxed text-slate-500">{loadError}</p>
+                <button
+                  type="button"
+                  onClick={() => void loadNotifications()}
+                  disabled={isLoading}
+                  className="min-h-10 rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                >
+                  {isLoading ? 'Memuat...' : 'Coba lagi'}
+                </button>
+              </div>
             ) : notifications.length === 0 ? (
               <div className="space-y-2 px-5 py-12 text-center">
                 <Bell className="w-7 h-7 text-slate-300 mx-auto" strokeWidth={2} />
@@ -584,7 +613,21 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 </p>
               </div>
             ) : (
-              notificationGroups.map((group) => {
+              <>
+                {loadError && (
+                  <div className="flex items-center justify-between gap-3 bg-amber-50 px-3 py-2.5 text-[11px] text-amber-900" role="alert">
+                    <span>{loadError}</span>
+                    <button
+                      type="button"
+                      onClick={() => void loadNotifications()}
+                      disabled={isLoading}
+                      className="shrink-0 font-bold underline disabled:opacity-50"
+                    >
+                      Coba lagi
+                    </button>
+                  </div>
+                )}
+                {notificationGroups.map((group) => {
                 const item = group.latest;
                 return (
                 <button
@@ -625,7 +668,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                   </div>
                 </button>
                 );
-              })
+                })}
+              </>
             )}
           </div>
         </div>,

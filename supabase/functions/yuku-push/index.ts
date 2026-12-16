@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "@supabase/supabase-js";
 import webpush from "web-push";
+import { SignJWT, importPKCS8 } from "npm:jose@5.9.6";
 import { resolvePushAction } from "./webhook.ts";
 
 const allowedOrigin = Deno.env.get("APP_ORIGIN")?.replace(/\/$/, "");
@@ -20,6 +21,52 @@ function responseHeaders(origin: string | null): Headers {
 
 const json = (body: Record<string, unknown>, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), { status, headers: responseHeaders(origin) });
+
+async function sendFcmMessage(token: string, title: string, body: string, url: string): Promise<void> {
+  const raw = Deno.env.get("FCM_SERVICE_ACCOUNT_JSON");
+  if (!raw) throw new Error("FCM service account is not configured.");
+  const account = JSON.parse(raw) as { project_id?: string; client_email?: string; private_key?: string; token_uri?: string };
+  if (!account.project_id || !account.client_email || !account.private_key) {
+    throw new Error("FCM service account JSON is incomplete.");
+  }
+  const key = await importPKCS8(account.private_key, "RS256");
+  const now = Math.floor(Date.now() / 1000);
+  const assertion = await new SignJWT({ scope: "https://www.googleapis.com/auth/firebase.messaging" })
+    .setProtectedHeader({ alg: "RS256", typ: "JWT" })
+    .setIssuer(account.client_email)
+    .setSubject(account.client_email)
+    .setAudience(account.token_uri || "https://oauth2.googleapis.com/token")
+    .setIssuedAt(now)
+    .setExpirationTime(now + 3600)
+    .sign(key);
+  const tokenResponse = await fetch(account.token_uri || "https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion,
+    }),
+  });
+  const tokenData = await tokenResponse.json() as { access_token?: string };
+  if (!tokenResponse.ok || !tokenData.access_token) throw new Error("FCM OAuth token request failed.");
+  const response = await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${tokenData.access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: {
+        token,
+        notification: { title, body },
+        data: { url },
+        android: {
+          priority: "HIGH",
+          notification: { channel_id: "yuku_notifications", sound: "default" },
+        },
+      },
+    }),
+  });
+  if (!response.ok) throw new Error(`FCM send failed with HTTP ${response.status}.`);
+}
+
 
 function getDefaultSecretKey(variable: string): string | null {
   const raw = Deno.env.get(variable);
@@ -63,7 +110,7 @@ Deno.serve(async (request) => {
 
   const action = resolvePushAction(payload);
 
-  if (action === "subscribe" || action === "unsubscribe" || action === "status") {
+  if (action === "subscribe" || action === "unsubscribe" || action === "status" || action === "native_register" || action === "native_unregister" || action === "native_status") {
     const authorization = request.headers.get("Authorization");
     const anonKey = getDefaultSecretKey("SUPABASE_PUBLISHABLE_KEYS") ?? Deno.env.get("SUPABASE_ANON_KEY");
     if (!authorization || !anonKey) return json({ ok: false, message: "Authentication required." }, 401, origin);
@@ -85,6 +132,36 @@ Deno.serve(async (request) => {
       .maybeSingle();
     if (accountError || !account || !["active", "pending_verification"].includes(account.account_status)) {
       return json({ ok: false, message: "Akun sedang dinonaktifkan dan tidak dapat mengelola notifikasi." }, 403, origin);
+    }
+
+
+    if (action === "native_register" || action === "native_unregister" || action === "native_status") {
+      const token = typeof payload.token === "string" ? payload.token.trim() : "";
+      if (token.length < 20 || token.length > 4096) {
+        return json({ ok: false, message: "Token FCM perangkat tidak valid." }, 400, origin);
+      }
+      if (action === "native_status") {
+        const { data: owned, error } = await admin.from("native_push_tokens")
+          .select("user_id").eq("token", token).maybeSingle();
+        if (error) return json({ ok: false, message: "Tidak dapat memeriksa status perangkat." }, 500, origin);
+        return json({ ok: true, enabled: owned?.user_id === userId }, 200, origin);
+      }
+      if (action === "native_register") {
+        const { data: existing, error: lookupError } = await admin.from("native_push_tokens")
+          .select("user_id").eq("token", token).maybeSingle();
+        if (lookupError) return json({ ok: false, message: "Gagal memeriksa token perangkat." }, 500, origin);
+        if (existing && existing.user_id !== userId) {
+          await admin.from("native_push_tokens").delete().eq("token", token);
+        }
+        const { error } = await admin.from("native_push_tokens").upsert({
+          user_id: userId, token, platform: "android", updated_at: new Date().toISOString(),
+        }, { onConflict: "token" });
+        if (error) return json({ ok: false, message: "Gagal menyimpan token FCM." }, 500, origin);
+        return json({ ok: true }, 200, origin);
+      }
+      const { error } = await admin.from("native_push_tokens").delete().eq("user_id", userId).eq("token", token);
+      if (error) return json({ ok: false, message: "Gagal menghapus token perangkat." }, 500, origin);
+      return json({ ok: true }, 200, origin);
     }
 
     if (action === "status") {
@@ -259,11 +336,42 @@ Deno.serve(async (request) => {
       }
     }
 
+
+    let nativeSent = 0;
+    let nativeFailed = 0;
+    const { data: nativeTokens, error: nativeTokensError } = await admin
+      .from("native_push_tokens")
+      .select("token")
+      .eq("user_id", notification.user_id);
+    if (nativeTokensError) {
+      deliveryErrors.push("native_token_lookup_failed");
+    } else {
+      for (const device of nativeTokens ?? []) {
+        try {
+          await sendFcmMessage(
+            device.token,
+            notificationTitle,
+            notificationBody,
+            typeof route === "string" && route.startsWith("/") ? route : "/",
+          );
+          nativeSent += 1;
+        } catch (error) {
+          nativeFailed += 1;
+          const message = error instanceof Error ? error.message : "FCM delivery failed";
+          deliveryErrors.push(message.includes("not configured") ? "fcm_not_configured" : "fcm_delivery_failed");
+          // FCM INVALID_ARGUMENT/UNREGISTERED responses should be pruned once their
+          // structured error code is available; retain tokens on transient failures.
+        }
+      }
+    }
+
     return json({
       ok: deliveryErrors.length === 0,
       sent,
       expired,
       skipped,
+      native_sent: nativeSent,
+      native_failed: nativeFailed,
       failed: deliveryErrors.length,
     }, deliveryErrors.length === 0 ? 200 : 500, origin);
   }

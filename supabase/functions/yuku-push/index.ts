@@ -5,6 +5,9 @@ import { SignJWT, importPKCS8 } from "npm:jose@5.9.6";
 import { resolvePushAction } from "./webhook.ts";
 
 const allowedOrigin = Deno.env.get("APP_ORIGIN")?.replace(/\/$/, "");
+const capacitorOrigins = new Set(["capacitor://localhost", "http://localhost", "https://localhost"]);
+const isAllowedOrigin = (origin: string | null): boolean =>
+  !origin || Boolean((allowedOrigin && origin === allowedOrigin) || capacitorOrigins.has(origin));
 
 function responseHeaders(origin: string | null): Headers {
   const headers = new Headers({
@@ -13,8 +16,8 @@ function responseHeaders(origin: string | null): Headers {
     "Content-Type": "application/json",
     "Vary": "Origin",
   });
-  if (origin && allowedOrigin && origin === allowedOrigin) {
-    headers.set("Access-Control-Allow-Origin", allowedOrigin);
+  if (origin && ((allowedOrigin && origin === allowedOrigin) || capacitorOrigins.has(origin))) {
+    headers.set("Access-Control-Allow-Origin", origin);
   }
   return headers;
 }
@@ -82,11 +85,11 @@ function getDefaultSecretKey(variable: string): string | null {
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin");
-  if (origin && (!allowedOrigin || origin !== allowedOrigin)) {
+  if (!isAllowedOrigin(origin)) {
     return json({ ok: false, message: "Origin not allowed." }, 403);
   }
   if (request.method === "OPTIONS") {
-    if (!origin || !allowedOrigin) return new Response("CORS is not configured.", { status: 403 });
+    if (!origin || !isAllowedOrigin(origin)) return new Response("CORS is not configured.", { status: 403 });
     return new Response("ok", { headers: responseHeaders(origin) });
   }
   if (request.method !== "POST") return json({ ok: false, message: "Method not allowed" }, 405, origin);

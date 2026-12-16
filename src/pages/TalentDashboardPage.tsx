@@ -2146,10 +2146,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button type="button" onClick={() => setActiveTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-slate-200 rounded-xl bg-white py-2.5 text-center">
-            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="text-[11px] text-slate-500">Total Selesai</span></div>
-            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="text-[11px] text-slate-500">Jam</span></div>
-            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="text-[11px] text-slate-500">Pesanan</span></div>
+          <div className="grid min-h-[96px] grid-cols-3 items-center divide-x divide-slate-200 rounded-xl bg-white py-3 text-center">
+            <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Total Selesai</span></div>
+            <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Jam</span></div>
+            <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Pesanan</span></div>
           </div>
 
           <button type="button" onClick={() => setIsEditProfileModalOpen(true)} disabled={isLoadingData || profileDataUnavailable} className="yuku-talent-hourly-banner flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-[#7024C9] via-[#6B20C8] to-[#4D12A8] p-4 text-left text-white shadow-md disabled:opacity-60">
@@ -2159,24 +2159,24 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <ChevronRight className="h-5 w-5 shrink-0" />
           </button>
 
-          <div className="grid grid-cols-3 gap-2">
-            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-              <span className="text-[10px] font-semibold leading-snug text-slate-500">Saldo Siap Dicairkan</span>
-              <strong className="mt-2 break-words text-xl font-black text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
-              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000} className="mt-auto pt-3 text-left text-[11px] font-bold text-[#6819C8] disabled:opacity-40">Tarik Saldo <ChevronRight className="inline h-3 w-3" /></button>
+          <div className="grid grid-cols-3 items-stretch gap-2">
+            <div className="flex min-h-[170px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <span className="text-[13px] font-semibold leading-snug text-slate-500">Saldo Siap Dicairkan</span>
+              <strong className="mt-2 break-words text-[clamp(1.05rem,4.8vw,1.5rem)] font-black leading-tight tracking-tight text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
+              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000} className="mt-auto pt-3 text-left text-[12px] font-bold text-[#6819C8] disabled:opacity-40">Tarik Saldo <ChevronRight className="inline h-3 w-3" /></button>
             </div>
-            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-              <span className="text-[10px] font-semibold leading-snug text-slate-500">Total Pendapatan</span>
-              <strong className="mt-2 break-words text-xl font-black text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(totalEarnedShare)}</strong>
-              <span className="mt-1 text-[10px] leading-snug text-slate-500">Dari {bookingsDataUnavailable ? '—' : completedBookings.length} order selesai</span>
-              <span className="mt-auto pt-2 text-[9px] leading-snug text-emerald-700">Dicairkan: {payoutDataUnavailable ? '—' : formatRupiah(totalPaidOut)}</span>
-              <span className="text-[9px] leading-snug text-amber-700">Escrow: {financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</span>
+            <div className="flex min-h-[170px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <span className="text-[13px] font-semibold leading-snug text-slate-500">Total Pendapatan</span>
+              <strong className="mt-2 break-words text-[clamp(1.05rem,4.8vw,1.5rem)] font-black leading-tight tracking-tight text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(totalEarnedShare)}</strong>
+              <span className="mt-1 text-[11px] leading-snug text-slate-500">Dari {bookingsDataUnavailable ? '—' : completedBookings.length} order selesai</span>
+              <span className="mt-auto pt-2 text-[11px] leading-snug text-emerald-700">Dicairkan: {payoutDataUnavailable ? '—' : formatRupiah(totalPaidOut)}</span>
+              <span className="text-[11px] leading-snug text-amber-700">Escrow: {financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</span>
             </div>
-            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-              <span className="text-[10px] font-semibold leading-snug text-slate-500">Perlu Tanggapan</span>
-              <strong className="mt-2 text-xl font-black text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
-              <span className="mt-1 text-[10px] leading-snug text-slate-500">Reservasi menunggu persetujuan.</span>
-              <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="mt-auto pt-2 text-left text-[11px] font-bold text-[#6819C8]">Tinjau <ChevronRight className="inline h-3 w-3" /></button>
+            <div className="flex min-h-[170px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+              <span className="text-[13px] font-semibold leading-snug text-slate-500">Perlu Tanggapan</span>
+              <strong className="mt-2 text-[28px] font-black leading-tight text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
+              <span className="mt-1 text-[11px] leading-snug text-slate-500">Reservasi menunggu persetujuan.</span>
+              <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="mt-auto pt-2 text-left text-[12px] font-bold text-[#6819C8]">Tinjau <ChevronRight className="inline h-3 w-3" /></button>
             </div>
           </div>
 

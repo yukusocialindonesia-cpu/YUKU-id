@@ -120,7 +120,7 @@ jobs:
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/yuku-upload-key.jks" >> "$GITHUB_ENV"
       - name: Build signed release APK
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: timeout --signal=TERM --kill-after=60s 30m ./gradlew assembleRelease --no-daemon --stacktrace --console=plain
       - name: Verify signed APK
         run: |
           set -euo pipefail

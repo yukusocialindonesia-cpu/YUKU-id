@@ -336,7 +336,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Edit Profile Form State
   const [profileForm, setProfileForm] = useState({
-    hourlyRate: '150000',
+    hourlyRate: '',
     minimumBookingHours: '1',
     headline: '',
     bio: '',
@@ -391,7 +391,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       if (profData) {
         setProfile(profData as TalentProfileData);
         setProfileForm({
-          hourlyRate: String(profData.hourly_rate || 150000),
+          hourlyRate: profData.hourly_rate != null ? String(profData.hourly_rate) : '',
           minimumBookingHours: String(profData.minimum_booking_hours ?? 1),
           headline: profData.headline || '',
           bio: profData.bio || '',
@@ -1235,7 +1235,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     e.preventDefault();
     if (!currentUser) return;
 
-    const rateNum = parseInt(profileForm.hourlyRate, 10);
+    const rateNum = profileForm.hourlyRate.trim() === '' ? NaN : Number(profileForm.hourlyRate);
     const minimumHoursNum = parseInt(profileForm.minimumBookingHours, 10);
 
     if (isNaN(rateNum) || rateNum < 50000) {
@@ -3992,7 +3992,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               placeholder="Contoh: 1234567890 / 08123456789"
               value={payoutForm.accountNumber}
               onChange={(e) => setPayoutForm({ ...payoutForm, accountNumber: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
@@ -4026,7 +4026,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
           </div>
 
-          <div className="pt-3 grid grid-cols-1 gap-2 border-t border-slate-100 sm:flex sm:items-center sm:justify-end sm:gap-2">
+          </div>
+          <div className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(15,23,42,0.08)] sm:static sm:mx-0 sm:mb-0 sm:mt-0 sm:flex sm:justify-end sm:border-0 sm:p-0 sm:shadow-none">
             <button
               type="button"
               onClick={() => setIsPayoutModalOpen(false)}
@@ -4058,7 +4059,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         onClose={() => setIsEditProfileModalOpen(false)}
         title="Ubah Tarif Layanan & Bio Profil"
       >
-        <form onSubmit={handleProfileUpdate} className="space-y-4 text-xs">
+        <form onSubmit={handleProfileUpdate} className="flex min-h-full flex-col text-xs">
+          <div className="flex-1 space-y-3 pb-3">
           <div>
             <label className="block font-bold text-slate-700 mb-1">
               Ganti Foto Profil <span className="font-normal text-slate-500">(JPG/PNG/WebP, maks. 10 MB; otomatis dikompres WebP)</span>
@@ -4067,7 +4069,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(e) => { const selected = e.target.files?.[0] || null; if (selected) setPendingProfileAvatarFile(selected); e.target.value = ''; }}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg text-base sm:text-xs"
             />
             {profileAvatarFile && (
               <p className="text-[11px] text-emerald-700 mt-1">Dipilih: {profileAvatarFile.name}</p>
@@ -4083,7 +4085,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </button>
             )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block font-bold text-slate-700 mb-1">
                 Tarif per jam (berlaku untuk semua kategori) *
@@ -4113,7 +4115,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block font-bold text-slate-700 mb-1">Lokasi Layanan *</label>
               <input
@@ -4183,7 +4185,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="submit"
               disabled={isSubmittingAction}
-              className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               {isSubmittingAction ? (
                 <>
@@ -4195,6 +4197,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               )}
             </button>
           </div>
+        </div>
         </form>
       </Modal>
 

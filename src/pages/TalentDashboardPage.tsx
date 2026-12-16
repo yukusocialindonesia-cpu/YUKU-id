@@ -1971,15 +1971,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        <div className="px-1 pt-0">
-          <h2 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">Dashboard Talent</h2>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 sm:text-xs">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
+        <div className="flex items-start justify-between gap-3 px-1 pt-0">
+          <div className="min-w-0">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#5B13A6] sm:text-2xl">Dashboard Talent</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
+          </div>
         </div>
 
         {/* Talent Profile Header Card */}
-        <section className="min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-3 shadow-[0_12px_30px_-22px_rgba(76,29,149,0.24)] sm:rounded-[28px] sm:p-5">
+        <section className="min-w-0 rounded-[24px] border border-[#E9E1F5] bg-white p-3 shadow-[0_10px_28px_-20px_rgba(76,29,149,0.28)] sm:rounded-[28px] sm:p-5">
           <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
-            <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-sm sm:h-20 sm:w-20">
+            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-sm sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
                 <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" />
               ) : (
@@ -1988,15 +1990,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             <div className="min-w-0 flex-1">
-              <h1 className="break-words text-base font-black leading-tight text-slate-900 sm:text-xl">
+              <h1 className="break-words text-lg font-black leading-tight text-slate-950 sm:text-2xl">
                 {profile?.display_name || 'Talent YUKU'}
               </h1>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800">
                   <CheckCircle2 className="h-3 w-3" /> Disetujui Admin
                 </span>
                 {isKtpVerified ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-900">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F1E8FF] px-2.5 py-1.5 text-[11px] font-bold text-purple-900">
                     <ShieldCheck className="h-3 w-3" /> KTP Terverifikasi 18+
                   </span>
                 ) : (
@@ -2005,15 +2007,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   </span>
                 )}
               </div>
-              <p className="mt-2 line-clamp-2 text-xs font-semibold leading-relaxed text-[#6819C8]">
+              <p className="mt-2.5 line-clamp-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
                 {profile?.headline || 'Teman pendamping ramah & menyenangkan'}
               </p>
             </div>
           </div>
 
-          <div className="mt-2.5 rounded-xl bg-slate-50 px-3 py-2 sm:p-3">
+          <div className="mt-4 rounded-2xl bg-[#E8F8EF] px-3 py-3 sm:p-4">
             <div className="flex flex-row flex-wrap items-center justify-between gap-2">
-              <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'text-emerald-700' : 'text-slate-600'}`}>
+              <span className={`inline-flex min-w-0 items-center gap-2 text-xs font-bold sm:text-sm ${profile?.is_accepting_bookings ? 'text-emerald-800' : 'text-slate-600'}`}>
                 <span className={`h-2 w-2 rounded-full ${profile?.is_accepting_bookings ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                 {profile?.is_accepting_bookings ? 'Tersedia menerima booking' : 'Tidak menerima booking'}
               </span>
@@ -2021,22 +2023,22 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 type="button"
                 onClick={handleToggleBookingAvailability}
                 disabled={isSubmittingAction || !profile}
-                className={`inline-flex min-h-8 w-auto items-center rounded-lg px-3 py-1.5 text-[10px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-xl border border-[#6819C8] bg-white px-3 py-2 text-[11px] font-bold text-[#5B13A6] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${profile?.is_accepting_bookings ? 'hover:bg-purple-50' : 'hover:bg-purple-50'}`}
               >
                 {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Booking'}
               </button>
             </div>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+          <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-700 sm:text-base">
             <MapPin className="h-4 w-4 shrink-0 text-[#6819C8]" />
             <span>{profile?.city || 'Lokasi belum diatur'}</span>
           </div>
 
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <div className="min-w-0 rounded-xl border border-slate-100 bg-white p-2.5">
-              <p className="text-[10px] font-medium text-slate-500">Tarif per jam</p>
-              <p className="mt-0.5 break-words text-sm font-extrabold text-slate-900">
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            <div className="min-w-0 rounded-2xl border border-[#F0E8FA] bg-[#F5EEFC] p-3">
+              <p className="text-xs font-medium text-slate-600">Tarif per jam</p>
+              <p className="mt-0.5 break-words text-lg font-extrabold text-slate-950">
                 {profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'}
               </p>
             </div>
@@ -2048,11 +2050,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsEditProfileModalOpen(true)}
-              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#5B13A6] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#471080]"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#6819C8] px-3 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#53169D]"
             >
               <Settings className="h-3.5 w-3.5" />
               <span>Ubah Tarif & Bio</span>
@@ -2061,7 +2063,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               type="button"
               onClick={() => currentUser && loadDashboardData(currentUser.id)}
               disabled={isLoadingData}
-              className="flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="flex min-h-12 min-w-12 items-center justify-center rounded-2xl border border-[#E4D5F6] bg-[#F5EEFC] text-[#5B13A6] transition-colors hover:bg-[#EEE2FC] disabled:opacity-50"
               title="Perbarui data"
               aria-label="Perbarui data dashboard"
             >

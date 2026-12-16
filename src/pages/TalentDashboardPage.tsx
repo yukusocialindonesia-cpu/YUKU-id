@@ -248,6 +248,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
+  const [profileDataUnavailable, setProfileDataUnavailable] = useState(true);
   const [financialDataUnavailable, setFinancialDataUnavailable] = useState(false);
   const [payoutDataUnavailable, setPayoutDataUnavailable] = useState(false);
   const [bookingsDataUnavailable, setBookingsDataUnavailable] = useState(false);
@@ -356,6 +357,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setIsLoadingData(true);
     setErrorMessage(null);
     setDataLoadWarnings([]);
+    setProfileDataUnavailable(true);
     setFinancialDataUnavailable(false);
     setPayoutDataUnavailable(false);
     setBookingsDataUnavailable(false);
@@ -368,8 +370,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .eq('id', userId)
         .maybeSingle();
 
-      if (profError) {
-        console.warn('Gagal membaca profil talent:', profError.message);
+      if (profError || !profData) {
+        console.warn('Gagal membaca profil talent:', profError?.message || 'Profil tidak ditemukan.');
         setDataLoadWarnings((current) => [...current, 'Data profil Talent belum berhasil dimuat. Periksa kembali informasi profil sebelum mengubahnya.']);
       }
 
@@ -389,6 +391,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       }
 
       if (profData) {
+        setProfileDataUnavailable(false);
         setProfile(profData as TalentProfileData);
         setProfileForm({
           hourlyRate: profData.hourly_rate != null ? String(profData.hourly_rate) : '',
@@ -2054,6 +2057,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="button"
               onClick={() => setIsEditProfileModalOpen(true)}
+              disabled={isLoadingData || profileDataUnavailable}
               className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#6819C8] px-3 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#53169D]"
             >
               <Settings className="h-3.5 w-3.5" />
@@ -4058,7 +4062,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         onClose={() => setIsEditProfileModalOpen(false)}
         title="Ubah Tarif Layanan & Bio Profil"
       >
-        <form onSubmit={handleProfileUpdate} className="flex min-h-full flex-col text-xs">
+        <form id="talent-profile-edit-form" onSubmit={handleProfileUpdate} className="space-y-3 text-xs">
           <div className="flex-1 space-y-3 pb-3">
           <div>
             <label className="block font-bold text-slate-700 mb-1">
@@ -4173,31 +4177,31 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
           </div>
 
-          <div className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(15,23,42,0.08)] sm:static sm:mx-0 sm:mb-0 sm:mt-0 sm:flex sm:justify-end sm:border-0 sm:p-0 sm:shadow-none">
-            <button
-              type="button"
-              onClick={() => setIsEditProfileModalOpen(false)}
-              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmittingAction}
-              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
-            >
-              {isSubmittingAction ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Menyimpan...</span>
-                </>
-              ) : (
-                <span>Simpan Perubahan</span>
-              )}
-            </button>
-          </div>
+      </form>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+          <button
+            type="button"
+            onClick={() => setIsEditProfileModalOpen(false)}
+            className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            form="talent-profile-edit-form"
+            disabled={isSubmittingAction}
+            className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+          >
+            {isSubmittingAction ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Menyimpan...</span>
+              </>
+            ) : (
+              <span>Simpan Perubahan</span>
+            )}
+          </button>
         </div>
-        </form>
       </Modal>
 
       {/* Booking completion confirmation */}

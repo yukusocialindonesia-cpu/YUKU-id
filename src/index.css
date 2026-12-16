@@ -248,9 +248,6 @@
 
 /* Talent dashboard Android: compact, balanced layout without duplicate summary cards. */
 @media (max-width: 767px) {
-  .native-app .yuku-talent-dashboard {
-    padding-bottom: max(6.5rem, calc(1rem + env(safe-area-inset-bottom, 0px))) !important;
-  }
   .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > :nth-child(4) {
     grid-column: 1 / -1;
   }
@@ -315,10 +312,6 @@
 
 /* Single Android dashboard safe-area rule: avoid stacked overrides and excessive blank space. */
 @media (max-width: 767px) {
-  .native-app .yuku-talent-dashboard {
-    padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1rem)) !important;
-    padding-bottom: 1rem !important;
-  }
   .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics {
     align-items: stretch;
     row-gap: .75rem;
@@ -356,8 +349,6 @@
 
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard {
-    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
-    padding-bottom: 1rem !important;
     background: #fff !important;
   }
   .native-app .yuku-talent-dashboard .yuku-talent-android-overview button:disabled { cursor: not-allowed; }

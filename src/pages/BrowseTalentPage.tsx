@@ -920,6 +920,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
         )}
+      </div>
     </div>
   );
 };

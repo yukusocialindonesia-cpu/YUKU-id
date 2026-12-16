@@ -174,7 +174,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
           { label: 'Merchant Partner', path: '/merchant-partner' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> },
           { label: 'Cara Kerja', path: '/cara-kerja' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" /> },
           { label: 'Tentang YUKU', path: '/tentang' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="info" className="h-4 w-4" /> : <Info className="h-4 w-4" /> },
-          { label: 'Pusat Bantuan & FAQ', path: '/bantuan' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" /> },
+          { label: 'Pusat Bantuan', path: '/bantuan' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="help" className="h-4 w-4" /> : <CircleHelp className="h-4 w-4" /> },
           { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
           { label: 'Kebijakan Privasi', path: '/kebijakan-privasi' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="document" className="h-4 w-4" /> : <FileText className="h-4 w-4" /> },
     ] : []),

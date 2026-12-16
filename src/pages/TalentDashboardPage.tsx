@@ -2192,7 +2192,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { label: 'Layanan', icon: <Sparkles className="h-6 w-6" />, action: () => setActiveTab('services'), tone: 'violet' },
             ].map((item) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                <span className={`flex h-14 w-14 items-center justify-center rounded-full text-white shadow-md yuku-talent-shortcut-${item.tone}`}>{item.icon}</span>
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
                 <span className="min-h-8 text-[10px] font-semibold leading-tight text-slate-800">{item.label}</span>
               </button>
             ))}

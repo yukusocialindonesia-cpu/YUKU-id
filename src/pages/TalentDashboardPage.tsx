@@ -2122,7 +2122,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        {/* Android-only Talent dashboard layout. Existing desktop/mobile-web workspace remains below unchanged. */}
+        {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
         <section className="yuku-talent-android-overview space-y-3" aria-label="Ringkasan Dashboard Talent">
           <div className="flex items-center gap-3 rounded-2xl bg-white p-3">
             <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">

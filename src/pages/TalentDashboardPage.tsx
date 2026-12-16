@@ -1974,7 +1974,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        <div className="flex items-start justify-between gap-3 px-1 pt-0">
+        <div className="yuku-talent-dashboard-heading flex items-start justify-between gap-3 px-1 pt-0">
           <div className="min-w-0">
             <h2 className="text-xl font-extrabold tracking-tight text-[#5B13A6] sm:text-2xl">Dashboard Talent</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
@@ -1982,7 +1982,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Talent Profile: compact, Android-first hierarchy */}
-        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5">
+        <section className="yuku-talent-legacy-profile min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-slate-50 sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
@@ -2076,7 +2076,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </section>
 
         {/* Balance is a separate, immediately visible section under the profile */}
-        <section className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
+        <section className="yuku-talent-legacy-balance flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold text-slate-500">SALDO SIAP DICAIRKAN</p>
             <p className="mt-1 break-words text-xl font-black leading-tight tracking-tight text-[#5B13A6] tabular-nums">
@@ -2112,6 +2112,95 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
         )}
+
+        {/* Android-only Talent dashboard layout. Existing desktop/mobile-web workspace remains below unchanged. */}
+        <section className="yuku-talent-android-overview space-y-3" aria-label="Ringkasan Dashboard Talent">
+          <div className="flex items-center gap-3 rounded-2xl bg-white p-3">
+            <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
+              {profile?.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" /> : <User className="m-auto mt-5 h-8 w-8 text-[#6819C8]" />}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h1 className="text-lg font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
+                <span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="mr-1 inline h-3 w-3" />Disetujui Admin</span>
+              </div>
+              <div className="mt-1">
+                {isKtpVerified ? <span className="rounded-full bg-purple-100 px-2 py-1 text-[10px] font-bold text-purple-800"><ShieldCheck className="mr-1 inline h-3 w-3" />KTP Terverifikasi 18+</span> : <span className="text-[10px] font-semibold text-amber-700">KTP: {identity?.ktp_verification_status === 'pending_review' ? 'Menunggu pemeriksaan' : identity?.ktp_verification_status === 'rejected' ? 'Perlu diperbaiki' : 'Belum terverifikasi'}</span>}
+              </div>
+              <p className="mt-1 line-clamp-2 text-xs text-slate-500">{profile?.headline || 'Teman pendamping ramah & menyenangkan'}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700"><MapPin className="h-3.5 w-3.5 shrink-0 text-[#6819C8]" />{profile?.city || 'Lokasi belum diatur'}</p>
+            </div>
+            <button type="button" onClick={() => setActiveTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
+          </div>
+
+          <div className="grid grid-cols-3 divide-x divide-slate-200 rounded-xl bg-white py-2.5 text-center">
+            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="text-[11px] text-slate-500">Total Selesai</span></div>
+            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="text-[11px] text-slate-500">Jam</span></div>
+            <div><strong className="block text-xl font-black text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="text-[11px] text-slate-500">Pesanan</span></div>
+          </div>
+
+          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} disabled={isLoadingData || profileDataUnavailable} className="flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-[#7024C9] via-[#6B20C8] to-[#4D12A8] p-4 text-left text-white shadow-md disabled:opacity-60">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20"><Clock className="h-6 w-6" /></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Tarif per Jam</span><strong className="mt-1 block text-2xl font-black">{profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'} <span className="text-xs font-medium">/ jam</span></strong></span>
+            <span className="rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-[#53169D]">{profile?.is_accepting_bookings ? '● Tersedia menerima booking' : 'Booking dijeda'}</span>
+            <ChevronRight className="h-5 w-5 shrink-0" />
+          </button>
+
+          <div className="grid grid-cols-3 gap-2">
+            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <span className="text-[10px] font-semibold leading-snug text-slate-500">Saldo Siap Dicairkan</span>
+              <strong className="mt-2 break-words text-xl font-black text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
+              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000} className="mt-auto pt-3 text-left text-[11px] font-bold text-[#6819C8] disabled:opacity-40">Tarik Saldo <ChevronRight className="inline h-3 w-3" /></button>
+            </div>
+            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <span className="text-[10px] font-semibold leading-snug text-slate-500">Total Pendapatan</span>
+              <strong className="mt-2 break-words text-xl font-black text-slate-950">{financialDataUnavailable ? '—' : formatRupiah(totalEarnedShare)}</strong>
+              <span className="mt-1 text-[10px] leading-snug text-slate-500">Dari {bookingsDataUnavailable ? '—' : completedBookings.length} order selesai</span>
+              <span className="mt-auto pt-2 text-[9px] leading-snug text-emerald-700">Dicairkan: {payoutDataUnavailable ? '—' : formatRupiah(totalPaidOut)}</span>
+              <span className="text-[9px] leading-snug text-amber-700">Escrow: {financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</span>
+            </div>
+            <div className="flex min-h-[142px] min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <span className="text-[10px] font-semibold leading-snug text-slate-500">Perlu Tanggapan</span>
+              <strong className="mt-2 text-xl font-black text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
+              <span className="mt-1 text-[10px] leading-snug text-slate-500">Reservasi menunggu persetujuan.</span>
+              <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="mt-auto pt-2 text-left text-[11px] font-bold text-[#6819C8]">Tinjau <ChevronRight className="inline h-3 w-3" /></button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4 gap-x-2 gap-y-4 rounded-2xl bg-white px-2 py-3">
+            {[
+              { label: 'Ubah Tarif & Bio', icon: <Settings className="h-6 w-6" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
+              { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-6 w-6" />, action: handleToggleBookingAvailability, tone: 'green' },
+              { label: 'Galeri', icon: <ImageIcon className="h-6 w-6" />, action: () => setActiveTab('media'), tone: 'pink' },
+              { label: 'Pesanan', icon: <Calendar className="h-6 w-6" />, action: () => setActiveTab('bookings'), tone: 'blue' },
+              { label: 'Jadwal Hari Ini', icon: <Clock className="h-6 w-6" />, action: () => setActiveTab('availability'), tone: 'orange' },
+              { label: 'Pendapatan', icon: <TrendingUp className="h-6 w-6" />, action: () => setActiveTab('payouts'), tone: 'teal' },
+              { label: 'Pengaturan', icon: <Settings className="h-6 w-6" />, action: () => setActiveTab('profile'), tone: 'slate' },
+              { label: 'Layanan', icon: <Sparkles className="h-6 w-6" />, action: () => setActiveTab('services'), tone: 'violet' },
+            ].map((item) => (
+              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
+                <span className={`flex h-14 w-14 items-center justify-center rounded-full text-white shadow-md yuku-talent-shortcut-${item.tone}`}>{item.icon}</span>
+                <span className="min-h-8 text-[10px] font-semibold leading-tight text-slate-800">{item.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left shadow-sm">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><FileCheck className="h-6 w-6" /></span>
+            <span className="min-w-0 flex-1"><strong className="block text-sm text-slate-900">Bio</strong><span className="mt-1 block line-clamp-2 text-xs text-slate-500">{profile?.bio || profile?.headline || 'Tambahkan bio agar Member mengenal Anda.'}</span></span>
+            <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>
+          </button>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><ShieldCheck className="h-7 w-7" /></span>
+              <div className="min-w-0"><h2 className="text-sm font-extrabold text-slate-900">Komitmen Integritas & Keselamatan YUKU</h2><p className="mt-1 text-xs leading-relaxed text-slate-500">Social Experience & Paid Companionship Marketplace yang aman dan beradab di Indonesia.</p></div>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[10px] font-medium text-slate-700">
+              <span>⊘ Bukan Aplikasi Kencan</span><span>♡ Bukan Layanan Seksual</span><span>♙ Wajib 18+ Tahun</span><span>♧ Ruang Publik & Aman</span>
+            </div>
+          </section>
+        </section>
 
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
@@ -2240,7 +2329,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {/* Navigasi Talent: seluruh fitur inti dapat dibuka langsung tanpa ditumpuk di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="yuku-talent-legacy-tabs sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },

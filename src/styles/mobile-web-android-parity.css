@@ -64,8 +64,7 @@
     box-shadow: 0 2px 7px rgba(35, 20, 50, .055) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child,
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     box-sizing: border-box !important;
     width: 36px !important;
     height: 36px !important;
@@ -80,9 +79,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img,
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon svg,
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] .yuku-activity-icon img {
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
     width: 24px !important;
     height: 24px !important;
     max-width: 24px !important;

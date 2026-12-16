@@ -1939,7 +1939,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
-      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-10">
         {/* Top Notification Alerts */}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
@@ -1971,13 +1971,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        <div className="px-1 pt-1">
+        <div className="px-1 pt-0">
           <h2 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">Dashboard Talent</h2>
           <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 sm:text-xs">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
         </div>
 
         {/* Talent Profile Header Card */}
-        <section className="min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-3.5 shadow-[0_16px_38px_-24px_rgba(76,29,149,0.28)] sm:rounded-[28px] sm:p-5">
+        <section className="min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-3 shadow-[0_12px_30px_-22px_rgba(76,29,149,0.24)] sm:rounded-[28px] sm:p-5">
           <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
             <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-sm sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
@@ -2011,8 +2011,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 sm:p-3">
-            <div className="flex flex-col items-start gap-2">
+          <div className="mt-2.5 rounded-xl bg-slate-50 px-3 py-2 sm:p-3">
+            <div className="flex flex-row flex-wrap items-center justify-between gap-2">
               <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'text-emerald-700' : 'text-slate-600'}`}>
                 <span className={`h-2 w-2 rounded-full ${profile?.is_accepting_bookings ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                 {profile?.is_accepting_bookings ? 'Tersedia menerima booking' : 'Tidak menerima booking'}
@@ -2028,7 +2028,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+          <div className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
             <MapPin className="h-4 w-4 shrink-0 text-[#6819C8]" />
             <span>{profile?.city || 'Lokasi belum diatur'}</span>
           </div>
@@ -2048,7 +2048,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-2.5 flex items-center gap-2">
             <button
               type="button"
               onClick={() => setIsEditProfileModalOpen(true)}
@@ -2145,21 +2145,21 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
+          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[20px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3 text-white shadow-[0_18px_42px_-20px_rgba(49,18,88,0.36)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
+              <span className="text-xs font-semibold text-purple-100">Saldo Siap Dicairkan</span>
               <DollarSign className="w-4 h-4 text-amber-400" />
             </div>
             <div className="text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums break-words">
               {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
             </div>
-            <p className="text-[11px] text-purple-300 mt-1">
+            <p className="text-[11px] leading-snug text-purple-200 mt-1 line-clamp-2">
               Termasuk penghasilan booking dan bonus Affiliate yang sudah tersedia.
             </p>
             <button
               onClick={() => setIsPayoutModalOpen(true)}
               disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
+              className="mt-2.5 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
             >
               <CreditCard className="w-3.5 h-3.5" />
               <span>Tarik Saldo (Min. Rp100k)</span>
@@ -2167,7 +2167,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
-          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[18px] border border-slate-100 bg-white p-3 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
               <TrendingUp className="w-4 h-4 text-emerald-600" />
@@ -2175,7 +2175,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums break-words">
               {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(totalEarnedShare)}
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] leading-snug text-slate-500 mt-1 line-clamp-3">
               {bookingsDataUnavailable ? 'Data pesanan belum tersedia.' : `Akumulasi dari ${completedBookings.length} order yang telah selesai.`}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">

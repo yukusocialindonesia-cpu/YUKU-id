@@ -216,6 +216,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : role === 'talent';
+  const talentApprovalStatus = accessSnapshot?.capabilities.talent?.status ?? null;
+  const talentApprovalLabel = talentApprovalStatus === 'approved'
+    ? 'Disetujui Admin'
+    : talentApprovalStatus === 'pending_review'
+      ? 'Menunggu Admin'
+      : 'Status Talent belum dimuat';
   const customerWorkspaceAvailable = accessSnapshot?.capabilities.customer.available ?? role === 'customer';
   const onNavigateRef = useRef(onNavigate);
   onNavigateRef.current = onNavigate;
@@ -1996,9 +2002,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 {profile?.display_name || 'Talent YUKU'}
               </h1>
               <div className="mt-1.5 flex flex-wrap items-center gap-1">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800">
-                  <CheckCircle2 className="h-3 w-3" /> Disetujui Admin
-                </span>
+                {talentApprovalStatus === 'approved' ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="h-3 w-3" />{talentApprovalLabel}</span>
+                ) : (
+                  <span className="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-800">{talentApprovalLabel}</span>
+                )}
                 {isKtpVerified ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-800">
                     <ShieldCheck className="h-3 w-3" /> KTP Terverifikasi 18+
@@ -2122,7 +2130,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <h1 className="text-lg font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
-                <span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="mr-1 inline h-3 w-3" />Disetujui Admin</span>
+                {talentApprovalStatus === 'approved' ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="h-3 w-3" />{talentApprovalLabel}</span>
+                ) : (
+                  <span className="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-800">{talentApprovalLabel}</span>
+                )}
               </div>
               <div className="mt-1">
                 {isKtpVerified ? <span className="rounded-full bg-purple-100 px-2 py-1 text-[10px] font-bold text-purple-800"><ShieldCheck className="mr-1 inline h-3 w-3" />KTP Terverifikasi 18+</span> : <span className="text-[10px] font-semibold text-amber-700">KTP: {identity?.ktp_verification_status === 'pending_review' ? 'Menunggu pemeriksaan' : identity?.ktp_verification_status === 'rejected' ? 'Perlu diperbaiki' : 'Belum terverifikasi'}</span>}

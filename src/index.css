@@ -330,3 +330,30 @@
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Android native Talent dashboard: mockup-aligned overview, isolated from desktop and mobile web. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard .yuku-talent-dashboard-heading,
+  .native-app .yuku-talent-dashboard .yuku-talent-legacy-profile,
+  .native-app .yuku-talent-dashboard .yuku-talent-legacy-balance,
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics,
+  .native-app .yuku-talent-dashboard .yuku-talent-legacy-tabs {
+    display: none !important;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-android-overview { display: block; }
+  .native-app .yuku-talent-dashboard {
+    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
+    padding-bottom: max(7rem, calc(1.5rem + env(safe-area-inset-bottom, 0px))) !important;
+    background: #fff !important;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-purple { background: linear-gradient(145deg,#8D4BE3,#5B13B5); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-green { background: linear-gradient(145deg,#55D6A1,#12A875); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-pink { background: linear-gradient(145deg,#F28ACB,#D946A6); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-blue { background: linear-gradient(145deg,#64B5F6,#3578D4); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-orange { background: linear-gradient(145deg,#F5B45D,#D8872E); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-teal { background: linear-gradient(145deg,#51CBB4,#159D8B); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-slate { background: linear-gradient(145deg,#8992B7,#515B8E); }
+  .native-app .yuku-talent-dashboard .yuku-talent-shortcut-violet { background: linear-gradient(145deg,#A66AF1,#7024C9); }
+  .native-app .yuku-talent-dashboard .yuku-talent-android-overview button:disabled { cursor: not-allowed; }
+}

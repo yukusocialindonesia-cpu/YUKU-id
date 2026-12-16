@@ -3955,8 +3955,34 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         isOpen={isPayoutModalOpen}
         onClose={() => setIsPayoutModalOpen(false)}
         title="Ajukan Penarikan Saldo Penghasilan"
+        footer={
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+            <button
+              type="button"
+              onClick={() => setIsPayoutModalOpen(false)}
+              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              form="talent-payout-request-form"
+              disabled={isSubmittingAction || financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+            >
+              {isSubmittingAction ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Memproses...</span>
+                </>
+              ) : (
+                <span>Konfirmasi Penarikan</span>
+              )}
+            </button>
+          </div>
+        }
       >
-        <form onSubmit={handlePayoutSubmit} className="space-y-4 text-xs">
+        <form id="talent-payout-request-form" onSubmit={handlePayoutSubmit} className="space-y-3 text-xs">
           <div className="p-4 bg-slate-50 border border-violet-100 rounded-2xl shadow-inner text-purple-950">
             <span className="text-slate-500 block text-[11px]">Saldo Tersedia Anda:</span>
             <span className="text-xl font-black text-purple-900 tabular-nums">
@@ -4030,29 +4056,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
           </div>
 
-          <div className="sticky bottom-0 z-20 -mx-4 -mb-4 mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(15,23,42,0.08)] sm:static sm:mx-0 sm:mb-0 sm:mt-0 sm:flex sm:justify-end sm:border-0 sm:p-0 sm:shadow-none">
-            <button
-              type="button"
-              onClick={() => setIsPayoutModalOpen(false)}
-              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmittingAction || availableBalance < 100000}
-              className="min-h-11 w-full sm:w-auto justify-center px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
-            >
-              {isSubmittingAction ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Memproses...</span>
-                </>
-              ) : (
-                <span>Konfirmasi Penarikan</span>
-              )}
-            </button>
-          </div>
         </form>
       </Modal>
 

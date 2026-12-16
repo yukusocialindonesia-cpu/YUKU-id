@@ -5,6 +5,7 @@ import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { AuthProvider } from './contexts/AuthContext';
 import './index.css';
 
@@ -136,11 +137,11 @@ function NativeUpdateReady() {
 // share a white top surface; MainLayout applies the matching status-bar icon
 // appearance after React has mounted.
 createRoot(rootElement).render(
-  <>
+  <AppErrorBoundary>
     <NativeUpdateReady />
     <NativeAuthDeepLinkHandler />
     <AuthProvider>
       <App />
     </AuthProvider>
-  </>,
+  </AppErrorBoundary>,
 );

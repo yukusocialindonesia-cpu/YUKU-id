@@ -655,21 +655,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   .yuku-app-shell {
     background: #F7F7F8 !important;
   }
-  .yuku-explore-filter-sticky,
-  .native-app .yuku-explore-filter-sticky,
-  html:not(.native-app) .yuku-explore-filter-sticky {
-    background: #F7F7F8 !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-  }
-  .yuku-explore-filter-sticky::before,
-  .native-app .yuku-explore-filter-sticky::before,
-  html:not(.native-app) .yuku-explore-filter-sticky::before {
-    background: #F7F7F8 !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
   .yuku-app-header {
     background: #FFFFFF !important;
     -webkit-backdrop-filter: none !important;

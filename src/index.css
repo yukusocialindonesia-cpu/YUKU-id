@@ -337,6 +337,11 @@
 
 /* Shared compact Talent dashboard layout for native Android and mobile web. */
 @media (max-width: 767px) {
+  /* Normalize top and bottom spacing for the full mobile Talent dashboard on web and native. */
+  .yuku-talent-dashboard {
+    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
+    padding-bottom: 1rem !important;
+  }
   .yuku-talent-dashboard .yuku-talent-dashboard-heading,
   .yuku-talent-dashboard .yuku-talent-legacy-profile,
   .yuku-talent-dashboard .yuku-talent-legacy-balance,

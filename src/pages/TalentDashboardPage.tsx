@@ -247,6 +247,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [isSubmittingReferral, setIsSubmittingReferral] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Active Dashboard Tab
@@ -351,6 +352,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const loadDashboardData = useCallback(async (userId: string) => {
     setIsLoadingData(true);
     setErrorMessage(null);
+    setDataLoadWarnings([]);
 
     try {
       // 1. Fetch Talent Profile
@@ -532,6 +534,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (payoutErr) {
         console.warn('Gagal membaca riwayat payout:', payoutErr.message);
+        setDataLoadWarnings((current) => [...current, 'Riwayat pencairan belum berhasil dimuat. Coba perbarui dashboard.']);
       }
 
       setPayouts((payoutRows as PayoutItem[]) || []);
@@ -544,6 +547,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (earningErr) {
         console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
+        setDataLoadWarnings((current) => [...current, 'Data penghasilan booking belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
       setEarnings((earningRows as TalentEarningItem[]) || []);
@@ -556,6 +560,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (affiliateEarningErr) {
         console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
+        setDataLoadWarnings((current) => [...current, 'Data bonus Affiliate belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
       setAffiliateEarnings((affiliateEarningRows as TalentAffiliateEarningItem[]) || []);
@@ -571,6 +576,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (availabilityErr) {
         console.warn('Gagal membaca jadwal ketersediaan talent:', availabilityErr.message);
+        setDataLoadWarnings((current) => [...current, 'Jadwal ketersediaan belum berhasil dimuat.']);
       }
 
       setAvailabilitySlots((availabilityRows as TalentAvailabilityRow[]) || []);
@@ -580,7 +586,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
       ]);
-      if (serviceError) console.warn('Gagal membaca layanan Talent:', serviceError.message);
+      if (serviceError) {
+        console.warn('Gagal membaca layanan Talent:', serviceError.message);
+        setDataLoadWarnings((current) => [...current, 'Daftar layanan belum berhasil dimuat.']);
+      }
       setTalentServices(serviceRows || []);
       setServiceCategories(sortActivityCategories(categoryRows || []));
       setIdentityChangeRequests(nameRequests || []);
@@ -2004,7 +2013,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         </div>
 
-        {/* Approved Talent: clear next steps after Admin approval */}
+        {/* Approved Talent: show setup guidance only while setup is incomplete */}
+        {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) && (
         <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
@@ -2053,6 +2063,26 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
           </p>
         </section>
+        )}
+
+        {/* Data loading warnings: never present failed financial reads as a zero balance */}
+        {dataLoadWarnings.length > 0 && (
+          <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <div className="min-w-0">
+                <p className="font-bold">Sebagian data dashboard belum tersedia</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {dataLoadWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+                </ul>
+                <button type="button" onClick={() => currentUser && loadDashboardData(currentUser.id)} disabled={isLoadingData} className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 font-bold text-[#53169D] ring-1 ring-amber-200 disabled:opacity-50">
+                  <RefreshCw className={`h-3.5 w-3.5 ${isLoadingData ? 'animate-spin' : ''}`} />
+                  Coba muat ulang
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">

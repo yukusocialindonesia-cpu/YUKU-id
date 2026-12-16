@@ -324,3 +324,23 @@
     padding-top: .25rem;
   }
 }
+
+
+/* Final Android dashboard spacing: keep the bottom fixed app navigation
+   clear of the last metric cards while reducing unnecessary vertical gaps. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard {
+    padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1.25rem)) !important;
+    padding-bottom: max(12rem, calc(4rem + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics {
+    align-items: stretch;
+    row-gap: .625rem;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > div {
+    min-width: 0;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics p {
+    overflow-wrap: anywhere;
+  }
+}

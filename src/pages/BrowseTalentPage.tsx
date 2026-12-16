@@ -761,7 +761,18 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
         <div className={`${isAndroidNative ? "mb-1.5 mt-1.5" : "mb-2 mt-2"} flex items-center justify-between gap-2`}>
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
-          <div className="relative z-[80] inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700">
+          <div
+            className="relative z-[80] inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700"
+            onBlurCapture={(event) => {
+              const nextFocusedElement = event.relatedTarget as Node | null;
+              if (!nextFocusedElement || !event.currentTarget.contains(nextFocusedElement)) {
+                setShowSortMenu(false);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setShowSortMenu(false);
+            }}
+          >
             <Star className="h-3.5 w-3.5 fill-purple-600 text-purple-600" />
             <button
               type="button"
@@ -776,12 +787,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
             {showSortMenu && (
               <>
-                <button
-                  type="button"
-                  aria-label="Tutup pilihan pengurutan"
-                  onClick={() => setShowSortMenu(false)}
-                  className="fixed inset-0 z-[70] cursor-default bg-transparent"
-                />
                 <div role="listbox" aria-label="Pilihan urutan Talent" className="absolute right-0 top-full z-[90] mt-1.5 w-[min(168px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[#E7E7EB] bg-white p-1 text-left shadow-[0_8px_20px_rgba(30,18,45,0.16)]">
                   {([
                     { value: 'popular', label: 'Terpopuler' },

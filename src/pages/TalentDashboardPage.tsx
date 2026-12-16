@@ -4221,7 +4221,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.hourlyRate}
                 onChange={(e) => setProfileForm({ ...profileForm, hourlyRate: e.target.value })}
-                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 appearance-auto p-2 bg-white text-slate-900 [color-scheme:light] border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               />
             </div>
 
@@ -4264,9 +4264,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 onChange={(e) => setProfileForm({ ...profileForm, serviceMode: e.target.value })}
                 className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
-                <option value="Offline & Online">Offline (IRL) & Online</option>
-                <option value="Offline Only">Hanya Offline (IRL) di Tempat Publik</option>
-                <option value="Online Only">Hanya Teman Online (Chat/Video)</option>
+                <option className="bg-white text-slate-900" value="Offline & Online">Offline (IRL) & Online</option>
+                <option className="bg-white text-slate-900" value="Offline Only">Hanya Offline (IRL) di Tempat Publik</option>
+                <option className="bg-white text-slate-900" value="Online Only">Hanya Teman Online (Chat/Video)</option>
               </select>
             </div>
           </div>

@@ -987,6 +987,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const handlePayoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) return;
+    if (financialDataUnavailable || payoutDataUnavailable) {
+      setErrorMessage('Data saldo atau riwayat pencairan belum berhasil dimuat. Muat ulang dashboard sebelum mengajukan pencairan.');
+      return;
+    }
 
     const amountNum = parseInt(payoutForm.amount, 10);
     if (isNaN(amountNum) || amountNum < 100000) {
@@ -2053,7 +2057,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Approved Talent: show setup guidance only while setup is incomplete */}
-        {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) && (
+        {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&
+          !dataLoadWarnings.some((warning) => warning.includes('Daftar layanan') || warning.includes('Jadwal ketersediaan')) && (
         <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
@@ -2139,7 +2144,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </p>
             <button
               onClick={() => setIsPayoutModalOpen(true)}
-              disabled={financialDataUnavailable || availableBalance < 100000}
+              disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
               className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
             >
               <CreditCard className="w-3.5 h-3.5" />

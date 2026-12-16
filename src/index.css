@@ -317,7 +317,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard {
     padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1rem)) !important;
-    padding-bottom: max(7rem, calc(1.5rem + env(safe-area-inset-bottom, 0px))) !important;
+    padding-bottom: 1rem !important;
   }
   .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics {
     align-items: stretch;
@@ -350,8 +350,8 @@
     display: none !important;
   }
   .yuku-talent-dashboard .yuku-talent-android-overview { display: block; }
-  /* Reserve scroll room so the final shortcut row clears the fixed mobile bottom navigation. */
-  .yuku-talent-dashboard .yuku-talent-android-overview { padding-bottom: 5rem; }
+  /* The app shell already reserves space for the fixed bottom navigation. */
+  .yuku-talent-dashboard .yuku-talent-android-overview { padding-bottom: 1rem; }
 }
 
 @media (max-width: 767px) {

@@ -47,6 +47,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { formatRupiah } from '../utils/formatters';
 import { sortActivityCategories } from '../utils/supabaseMarketplace';
+import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { TalentAvailabilityDatePicker } from '../components/talent/TalentAvailabilityDatePicker';
 import { Modal } from '../components/common/Modal';
@@ -313,6 +314,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
   const [profilePickerOpen, setProfilePickerOpen] = useState<'duration' | 'serviceMode' | null>(null);
+  const [profileCitySuggestionsOpen, setProfileCitySuggestionsOpen] = useState(false);
   const [profileAvatarFile, setProfileAvatarFile] = useState<File | null>(null);
   const [pendingProfileAvatarFile, setPendingProfileAvatarFile] = useState<File | null>(null);
   const [pendingGalleryPhotoFile, setPendingGalleryPhotoFile] = useState<File | null>(null);
@@ -4246,9 +4248,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 type="text"
                 required
                 value={profileForm.city}
-                onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                onFocus={() => setProfileCitySuggestionsOpen(true)}
+                onChange={(e) => { setProfileForm({ ...profileForm, city: e.target.value }); setProfileCitySuggestionsOpen(true); }}
+                className="min-h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-base text-slate-900 focus:border-purple-600 focus:outline-none sm:text-xs"
               />
+              {profileCitySuggestionsOpen && <div className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+                {INDONESIA_CITIES.filter((city) => city.toLowerCase().includes(profileForm.city.trim().toLowerCase())).slice(0, 30).map((city) => <button key={city} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setProfileForm({ ...profileForm, city }); setProfileCitySuggestionsOpen(false); }} className="block min-h-10 w-full rounded-md px-3 text-left text-sm text-slate-800 hover:bg-purple-50">{city}</button>)}
+              </div>}
             </div>
 
             <div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Download, Smartphone, ShieldCheck } from 'lucide-react';
 
-const ANDROID_APK_URL = 'https://github.com/yukusocialindonesia-cpu/YUKU-id/releases/download/android-latest/YUKU-Android.apk';
+const ANDROID_APK_URL = '/downloads/YUKU-Android.apk';
 
 export const DownloadPage: React.FC = () => {
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -27,7 +27,7 @@ export const DownloadPage: React.FC = () => {
 
         <div className="mx-auto mt-6 flex max-w-xl items-start gap-3 rounded-2xl border border-purple-100 bg-white p-4 text-sm text-slate-600">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6C1DC9]" />
-          <p>Untuk keamanan, unduh APK hanya dari website YUKU atau halaman rilis resmi GitHub YUKU. Halaman ini difokuskan untuk Android.</p>
+          <p>Untuk keamanan, pastikan file APK diunduh melalui website resmi YUKU. Halaman ini difokuskan untuk Android.</p>
         </div>
       </div>
     </section>

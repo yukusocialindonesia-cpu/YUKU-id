@@ -9,38 +9,6 @@ import { HomePage } from './pages/HomePage';
 
 // Load secondary routes only when a visitor opens them. Keep the homepage eager
 // so the first screen remains available without an additional route-chunk request.
-type BookingHistoryBoundaryState = { hasError: boolean };
-
-class BookingHistoryErrorBoundary extends React.Component<React.PropsWithChildren, BookingHistoryBoundaryState> {
-  state: BookingHistoryBoundaryState = { hasError: false };
-
-  static getDerivedStateFromError(): BookingHistoryBoundaryState {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error('YUKU: halaman Riwayat Booking gagal dirender.', error, info.componentStack);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <section className="mx-auto my-6 w-full max-w-3xl rounded-2xl border border-rose-200 bg-white p-5 text-slate-800 shadow-sm" role="alert">
-          <div className="flex items-start gap-3">
-            <div className="rounded-full bg-rose-50 p-2 text-rose-600"><span aria-hidden="true">!</span></div>
-            <div className="min-w-0 flex-1">
-              <h1 className="text-lg font-bold">Riwayat Booking belum dapat ditampilkan</h1>
-              <p className="mt-1 text-sm text-slate-600">Halaman mengalami kendala saat menampilkan data. Sesi dan data booking Anda tidak dihapus.</p>
-              <button type="button" onClick={() => window.location.reload()} className="mt-4 min-h-11 rounded-xl bg-[#53169D] px-4 py-2 text-sm font-bold text-white">Muat ulang halaman</button>
-            </div>
-          </div>
-        </section>
-      );
-    }
-    return this.props.children;
-  }
-}
-
 const ProfessionalServicesPage = lazy(() => import('./pages/ProfessionalServicesPage').then((module) => ({ default: module.ProfessionalServicesPage })));
 const ProfessionalProviderProfilePage = lazy(() => import('./pages/ProfessionalProviderProfilePage').then((module) => ({ default: module.ProfessionalProviderProfilePage })));
 const ProfessionalServiceApplicationPage = lazy(() => import('./pages/ProfessionalServiceApplicationPage').then((module) => ({ default: module.ProfessionalServiceApplicationPage })));
@@ -358,7 +326,7 @@ export default function App() {
       case '/status-pendaftaran-talent':
         return <TalentApplicationStatusPage onNavigate={handleNavigate} />;
       case '/riwayat-booking':
-        return <BookingHistoryErrorBoundary><BookingHistoryPage onNavigate={handleNavigate} /></BookingHistoryErrorBoundary>;
+        return <BookingHistoryPage onNavigate={handleNavigate} />;
       case '/profil-saya':
         return <CustomerProfilePage onNavigate={handleNavigate} />;
       case '/admin/jasa-profesional':

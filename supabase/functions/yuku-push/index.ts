@@ -244,9 +244,8 @@ Deno.serve(async (request) => {
     const publicKey = Deno.env.get("VAPID_PUBLIC_KEY");
     const privateKey = Deno.env.get("VAPID_PRIVATE_KEY");
     const subject = Deno.env.get("VAPID_SUBJECT");
-    if (!publicKey || !privateKey || !subject) return json({ ok: false, message: "VAPID keys are not configured." }, 500, origin);
-
-    webpush.setVapidDetails(subject, publicKey, privateKey);
+    const webPushConfigured = Boolean(publicKey && privateKey && subject);
+    if (webPushConfigured) webpush.setVapidDetails(subject!, publicKey!, privateKey!);
     const { data: subscriptions, error: subscriptionsError } = await admin
       .from("push_subscriptions")
       .select("endpoint, p256dh, auth")
@@ -285,7 +284,7 @@ Deno.serve(async (request) => {
     let expired = 0;
     let skipped = 0;
     const deliveryErrors: string[] = [];
-    for (const subscription of subscriptions ?? []) {
+    for (const subscription of (webPushConfigured ? subscriptions ?? [] : [])) {
       const claimToken = crypto.randomUUID();
       const { data: claimed, error: claimError } = await admin.rpc("claim_yuku_push_delivery", {
         p_notification_id: notification.id,

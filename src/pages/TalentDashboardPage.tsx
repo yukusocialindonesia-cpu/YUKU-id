@@ -370,11 +370,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (profError) {
         console.warn('Gagal membaca profil talent:', profError.message);
+        setDataLoadWarnings((current) => [...current, 'Data profil Talent belum berhasil dimuat. Periksa kembali informasi profil sebelum mengubahnya.']);
       }
 
       const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
       if (ownLocationError) {
         console.warn('Gagal membaca pengaturan lokasi Talent:', ownLocationError.message);
+        setDataLoadWarnings((current) => [...current, 'Pengaturan area layanan belum berhasil dimuat.']);
       } else {
         const savedLocation = Array.isArray(ownLocation) ? ownLocation[0] : null;
         if (savedLocation) {
@@ -2172,7 +2174,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <Calendar className="w-4 h-4 text-[#6819C8]" />
             </div>
             <div className="text-xl sm:text-2xl font-black text-purple-900 tabular-nums">
-              {bookings.filter((b) => b.status === 'confirmed_by_talent').length}
+              {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
               Pertemuan terjadwal yang siap dilaksanakan di tempat publik.
@@ -3745,7 +3747,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
-                disabled={availableBalance < 100000}
+                disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
                 className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
@@ -3755,9 +3757,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             {payouts.length === 0 ? (
               <div className="py-14 bg-white/85 backdrop-blur-xl rounded-[28px] border border-white text-center space-y-3 p-6 shadow-[0_18px_45px_-26px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/80">
                 <CreditCard className="w-8 h-8 text-slate-300 mx-auto" />
-                <h4 className="text-sm font-bold text-slate-800">Belum Ada Riwayat Penarikan Dana</h4>
+                <h4 className="text-sm font-bold text-slate-800">{payoutDataUnavailable ? 'Riwayat Pencairan Belum Tersedia' : 'Belum Ada Riwayat Penarikan Dana'}</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Setelah Anda menyelesaikan sesi aktivitas dan mengumpulkan saldo minimal Rp 100.000, Anda dapat mengajukan pencairan dana di sini.
+                  {payoutDataUnavailable ? 'Riwayat pencairan gagal dimuat. Muat ulang dashboard untuk mencoba kembali.' : 'Setelah Anda menyelesaikan sesi aktivitas dan mengumpulkan saldo minimal Rp 100.000, Anda dapat mengajukan pencairan dana di sini.'}
                 </p>
               </div>
             ) : (
@@ -3792,7 +3794,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             {p.bank_name}
                           </td>
                           <td className="p-3.5 text-slate-600 font-mono">
-                            {p.bank_account_number} ({p.bank_account_holder_name})
+                            {p.bank_account_number ? `••••${String(p.bank_account_number).slice(-4)}` : '—'} ({p.bank_account_holder_name})
                           </td>
                           <td className="p-3.5 font-black text-slate-900 tabular-nums">
                             {formatRupiah(p.amount)}

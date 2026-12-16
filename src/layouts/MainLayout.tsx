@@ -103,8 +103,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         {currentPath !== '/' && <SafetyPledgeBanner />}
       </main>
 
-      {/* Footer website tampil di desktop dan web HP; tetap disembunyikan di aplikasi native. */}
-      {!isNativeApp && <Footer onNavigate={onNavigate} />}
+      {/* Footer lengkap hanya untuk desktop; web HP memakai tautan Download di menu agar konten tidak tertutup footer panjang. */}
+      <div className="hidden lg:block"><Footer onNavigate={onNavigate} /></div>
 
       {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
     </div>

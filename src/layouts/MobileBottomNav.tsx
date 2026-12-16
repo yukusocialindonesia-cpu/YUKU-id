@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info, User } from 'lucide-react';
+import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info, User, Download } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
@@ -147,6 +147,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   };
 
   const menuLinks: { label: string; path: AppRoute; icon: React.ReactNode }[] = [
+    ...(!isNativeApp ? [{ label: 'Download Aplikasi', path: '/download' as AppRoute, icon: <Download className="h-4 w-4" /> }] : []),
     ...(adminWorkspaceAvailable ? [{ label: 'Panel Admin', path: '/admin' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> }] : []),
     ...(adminAccess?.isSuperAdmin ? [{ label: 'Review Merchant', path: '/admin/merchant-partners' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> }] : []),
     ...(accessSnapshot?.capabilities.talent?.status === 'approved' || (!accessSnapshot && role === 'talent')

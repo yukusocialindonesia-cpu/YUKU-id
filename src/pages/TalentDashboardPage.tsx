@@ -248,6 +248,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
+  const [financialDataUnavailable, setFinancialDataUnavailable] = useState(false);
+  const [payoutDataUnavailable, setPayoutDataUnavailable] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Active Dashboard Tab
@@ -353,6 +355,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setIsLoadingData(true);
     setErrorMessage(null);
     setDataLoadWarnings([]);
+    setFinancialDataUnavailable(false);
+    setPayoutDataUnavailable(false);
 
     try {
       // 1. Fetch Talent Profile
@@ -534,7 +538,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (payoutErr) {
         console.warn('Gagal membaca riwayat payout:', payoutErr.message);
-        setDataLoadWarnings((current) => [...current, 'Riwayat pencairan belum berhasil dimuat. Coba perbarui dashboard.']);
+        setPayoutDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Riwayat pencairan belum berhasil dimuat. Total pencairan belum dapat dipastikan.']);
       }
 
       setPayouts((payoutRows as PayoutItem[]) || []);
@@ -547,6 +552,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (earningErr) {
         console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
+        setFinancialDataUnavailable(true);
         setDataLoadWarnings((current) => [...current, 'Data penghasilan booking belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
@@ -560,6 +566,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (affiliateEarningErr) {
         console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
+        setFinancialDataUnavailable(true);
         setDataLoadWarnings((current) => [...current, 'Data bonus Affiliate belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
@@ -2093,14 +2100,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <DollarSign className="w-4 h-4 text-amber-400" />
             </div>
             <div className="text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums break-words">
-              {formatRupiah(availableBalance)}
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
             </div>
             <p className="text-[11px] text-purple-300 mt-1">
               Termasuk penghasilan booking dan bonus Affiliate yang sudah tersedia.
             </p>
             <button
               onClick={() => setIsPayoutModalOpen(true)}
-              disabled={availableBalance < 100000}
+              disabled={financialDataUnavailable || availableBalance < 100000}
               className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
             >
               <CreditCard className="w-3.5 h-3.5" />
@@ -2115,17 +2122,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <TrendingUp className="w-4 h-4 text-emerald-600" />
             </div>
             <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums break-words">
-              {formatRupiah(totalEarnedShare)}
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(totalEarnedShare)}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
               Akumulasi dari {completedBookings.length} order yang telah selesai.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <div className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md font-medium inline-block">
-                Sudah Dicairkan: {formatRupiah(totalPaidOut)}
+                Sudah Dicairkan: {payoutDataUnavailable ? 'Belum tersedia' : formatRupiah(totalPaidOut)}
               </div>
               <div className="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md font-medium inline-block">
-                Dana di Escrow: {formatRupiah(escrowBalance)}
+                Dana di Escrow: {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(escrowBalance)}
               </div>
             </div>
           </div>
@@ -3887,7 +3894,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="p-4 bg-slate-50 border border-violet-100 rounded-2xl shadow-inner text-purple-950">
             <span className="text-slate-500 block text-[11px]">Saldo Tersedia Anda:</span>
             <span className="text-xl font-black text-purple-900 tabular-nums">
-              {formatRupiah(availableBalance)}
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
             </span>
           </div>
 

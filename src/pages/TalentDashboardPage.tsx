@@ -2075,7 +2075,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* Approved Talent: show setup guidance only while setup is incomplete */}
         {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&
           !dataLoadWarnings.some((warning) => warning.includes('Daftar layanan') || warning.includes('Jadwal ketersediaan')) && (
-        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
+        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-3 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
               <CheckCircle2 className="h-5 w-5" />
@@ -2087,8 +2087,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </p>
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[64px] items-center gap-2.5 rounded-xl border border-white bg-white/90 p-2.5 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
@@ -2119,7 +2119,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
           </div>
-          <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-[10px] leading-relaxed text-slate-500">
             Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
           </p>
         </section>
@@ -2127,7 +2127,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* Data loading warnings: never present failed financial reads as a zero balance */}
         {dataLoadWarnings.length > 0 && (
-          <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+          <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
             <div className="flex items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <div className="min-w-0">
@@ -2145,16 +2145,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {/* 4 Financial & Operational Metric Cards */}
-        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[22px] border border-[#E8DDF6] bg-[#F0E7FC] p-4 text-[#35105F] shadow-[0_10px_28px_-20px_rgba(76,29,149,0.25)] sm:rounded-[28px] sm:p-5 lg:col-span-1">
+          <div className="relative col-span-2 flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[20px] border border-[#E8DDF6] bg-[#F0E7FC] p-3 text-[#35105F] shadow-[0_10px_28px_-20px_rgba(76,29,149,0.25)] sm:rounded-[28px] sm:p-5 lg:col-span-1">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C1DC9] text-white">
+              <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6C1DC9] text-white">
                 <DollarSign className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-700 sm:text-sm">Saldo Siap Dicairkan</p>
-                <p className="mt-0.5 break-words text-2xl font-black leading-tight tracking-tight text-[#5B13A6] tabular-nums sm:text-3xl">
+                <p className="mt-0.5 break-words text-xl font-black leading-tight tracking-tight text-[#5B13A6] tabular-nums sm:text-3xl">
                   {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
                 </p>
                 <p className="mt-1 text-[11px] leading-snug text-slate-600">Saldo mengikuti data pencairan aktual.</p>
@@ -2171,12 +2171,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
-          <div className="min-w-0 rounded-[18px] border border-slate-100 bg-white p-3 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[16px] border border-slate-100 bg-white p-2.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
               <TrendingUp className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums break-words">
+            <div className="text-lg sm:text-2xl font-black text-slate-900 tabular-nums break-words">
               {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(totalEarnedShare)}
             </div>
             <p className="text-[11px] leading-snug text-slate-500 mt-1 line-clamp-3">
@@ -2193,12 +2193,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Card 3: Pesanan Menunggu Konfirmasi */}
-          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+          <div className="min-w-0 rounded-[18px] border border-white/90 bg-white/95 p-2.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Perlu Tanggapan</span>
               <Clock className="w-4 h-4 text-amber-600" />
             </div>
-            <div className="text-xl sm:text-2xl font-black text-amber-600 tabular-nums">
+            <div className="text-lg sm:text-2xl font-black text-amber-600 tabular-nums">
               {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
@@ -2209,7 +2209,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 setActiveTab('bookings');
                 setBookingFilter('paid_held_in_escrow');
               }}
-              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
+              className="mt-2 text-[11px] text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
               <span>Tinjau pesanan masuk</span>
               <ArrowRight className="w-3 h-3" />
@@ -2222,7 +2222,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <span className="text-xs font-semibold text-slate-500 uppercase">Jadwal Terkonfirmasi</span>
               <Calendar className="w-4 h-4 text-[#6819C8]" />
             </div>
-            <div className="text-xl sm:text-2xl font-black text-purple-900 tabular-nums">
+            <div className="text-lg sm:text-2xl font-black text-purple-900 tabular-nums">
               {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
@@ -2242,7 +2242,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Navigasi Talent: seluruh fitur inti dapat dibuka langsung tanpa ditumpuk di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
@@ -2257,7 +2257,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
                 aria-current={activeTab === item.id ? 'page' : undefined}
-                className={`flex min-h-12 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                className={`flex min-h-11 min-w-[70px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
                 {item.icon}<span className="whitespace-nowrap">{item.label}</span>
               </button>
             ))}

@@ -605,7 +605,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     type="button"
                     onClick={() => setSelectedGender(gender)}
                     aria-pressed={selectedGender === gender}
-                    className={`min-h-9 sm:min-h-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`min-h-10 sm:min-h-0 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
                       selectedGender === gender
                         ? 'bg-[#6819C8] text-white shadow-sm font-bold'
                         : 'text-slate-600 hover:text-[#53169D]'
@@ -624,7 +624,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga minimum (Rp/jam)
-              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
+              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-10 sm:min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
             </label>
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga maksimum (Rp/jam)
@@ -634,7 +634,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}
           <label className="block max-w-[220px] text-[10px] font-semibold text-slate-500">
             Rating minimum
-            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
+            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-10 sm:min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
               <option value="">Semua rating</option>
               <option value="4.5">4,5 ke atas</option>
               <option value="4">4 ke atas</option>
@@ -645,14 +645,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="min-h-9 flex-1 rounded-xl border border-[#E7E7EB] bg-white px-3 text-[11px] font-semibold text-slate-600"
+                className="min-h-10 sm:min-h-9 flex-1 rounded-xl border border-[#E7E7EB] bg-white px-3 text-[11px] font-semibold text-slate-600"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => setShowMoreFilters(false)}
-                className="min-h-9 flex-1 rounded-xl bg-[#53169D] px-3 text-[11px] font-bold text-white"
+                className="min-h-10 sm:min-h-9 flex-1 rounded-xl bg-[#53169D] px-3 text-[11px] font-bold text-white"
               >
                 Selesai
               </button>

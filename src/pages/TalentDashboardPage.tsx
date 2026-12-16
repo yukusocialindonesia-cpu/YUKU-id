@@ -1971,6 +1971,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
+        <div className="px-1 pt-1">
+          <h2 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">Dashboard Talent</h2>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 sm:text-xs">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
+        </div>
+
         {/* Talent Profile Header Card */}
         <div className="relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">

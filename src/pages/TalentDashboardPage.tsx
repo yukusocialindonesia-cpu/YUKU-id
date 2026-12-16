@@ -2928,7 +2928,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* TAB: GALERI FOTO, VIDEO & VOICE INTRO */}
         {activeTab === 'services' && (
-          <div className="space-y-4 sm:space-y-5">
+          <div className="space-y-3 sm:space-y-4">
             <div className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6819C8]">
@@ -2957,7 +2957,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
-            <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg space-y-4">
+            <form onSubmit={handleRequestNewService} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
                   <Plus className="h-4 w-4" />
@@ -3042,7 +3042,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     ? 'bg-rose-50 text-rose-700'
                     : 'bg-amber-50 text-amber-700';
                 return (
-                  <div key={service.id} className="rounded-[24px] border border-white bg-white/95 p-4 shadow-[0_10px_26px_rgba(76,29,149,0.08)] ring-1 ring-slate-200/80">
+                  <div key={service.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
@@ -3097,7 +3097,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           const voiceItems = mediaItems.filter((m) => m.media_type === 'voice');
 
           return (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {mediaMigrationMissing && (
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -3116,7 +3116,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               )}
 
               {/* Upload / Record Card */}
-              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-5">
+              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
@@ -3519,9 +3519,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .reduce((sum, rw) => sum + Number(rw.reward_amount || 0), 0);
 
           return (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* Referral Hero & Code Share */}
-              <div className="bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white p-6 rounded-2xl border border-purple-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white p-4 sm:p-5 rounded-2xl border border-purple-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
                     <Gift className="w-4 h-4" />
@@ -3791,7 +3791,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 3: PAYOUT HISTORY */}
         {activeTab === 'payouts' && (
           <div className="space-y-4">
-            <div className="bg-white/95 p-5 rounded-[26px] border border-white shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Riwayat Pencairan Penghasilan (Payout Requests)
@@ -3811,7 +3811,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             {payouts.length === 0 ? (
-              <div className="py-14 bg-white/85 backdrop-blur-xl rounded-[28px] border border-white text-center space-y-3 p-6 shadow-[0_18px_45px_-26px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/80">
+              <div className="py-8 bg-white rounded-2xl border border-slate-200 text-center space-y-2 p-4 shadow-sm">
                 <CreditCard className="w-8 h-8 text-slate-300 mx-auto" />
                 <h4 className="text-sm font-bold text-slate-800">{payoutDataUnavailable ? 'Riwayat Pencairan Belum Tersedia' : 'Belum Ada Riwayat Penarikan Dana'}</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">

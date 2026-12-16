@@ -50,6 +50,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- GPS: dipakai filter lokasi (navigator.geolocation) di Jelajah dan Dashboard Talent. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />

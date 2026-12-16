@@ -345,6 +345,8 @@
     display: none !important;
   }
   .yuku-talent-dashboard .yuku-talent-android-overview { display: block; }
+  /* Reserve scroll room so the final shortcut row clears the fixed mobile bottom navigation. */
+  .yuku-talent-dashboard .yuku-talent-android-overview { padding-bottom: 5rem; }
 }
 
 @media (max-width: 767px) {

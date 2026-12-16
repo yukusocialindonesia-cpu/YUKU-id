@@ -652,7 +652,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </div>
         {/* Horizontal Jelajah carousel memakai gaya kartu kategori Beranda. */}
         <section aria-label="Pilih jenis aktivitas" className={`${isAndroidNative ? "mt-1 pt-0.5" : "mt-2 pt-1"} sm:mt-4 sm:pt-3 ${isAndroidNative ? "yuku-explore-category-rail" : ""}`}>
-          <div className="mb-1.5 flex items-center justify-between px-1">
+          <div className={`${isAndroidNative ? "mb-1.5" : "mb-2"} flex items-center justify-between px-1`}>
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
@@ -678,7 +678,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${isAndroidNative ? "min-h-[76px] w-[100px] gap-0.5 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${isAndroidNative ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#D9C2F0] bg-[#F4ECFC] text-[#4F129B] shadow-[0_3px_10px_rgba(104,25,200,0.12)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}

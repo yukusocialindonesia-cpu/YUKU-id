@@ -2352,11 +2352,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="yuku-talent-empty-state py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
                 <Calendar className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-sm font-bold text-slate-800">
-                  Tidak Ada Pesanan Pada Kategori Ini
+                  {bookingsDataUnavailable ? 'Daftar Pesanan Belum Tersedia' : 'Tidak Ada Pesanan Pada Kategori Ini'}
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.
+                  {bookingsDataUnavailable
+                    ? 'Data pesanan gagal dimuat. Coba muat ulang dashboard sebelum menyimpulkan belum ada pesanan.'
+                    : 'Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.'}
                 </p>
+                {bookingsDataUnavailable && (
+                  <button type="button" onClick={() => currentUser && loadDashboardData(currentUser.id)} disabled={isLoadingData} className="min-h-10 rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+                    {isLoadingData ? 'Memuat...' : 'Muat Ulang Pesanan'}
+                  </button>
+                )}
               </div>
             ) : (
               <div className="space-y-3">

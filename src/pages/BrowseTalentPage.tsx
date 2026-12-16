@@ -504,7 +504,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className={`mx-auto max-w-screen-2xl ${isAndroidNative ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
-        <div className={`yuku-explore-filter-sticky sticky top-[68px] min-[431px]:top-[72px] lg:top-[76px] min-[1440px]:top-[88px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
+        <div className={`yuku-explore-filter-sticky sticky relative top-[68px] min-[431px]:top-[72px] lg:top-[76px] min-[1440px]:top-[88px] z-40 w-full bg-[#F4F4F6] ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
@@ -591,10 +591,10 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        <div className={`${showMoreFilters ? "block" : "hidden lg:block"} relative mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:mt-2 sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
+        <div className={`${showMoreFilters ? "absolute left-0 right-0 top-[88px] z-[60] max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain shadow-[0_12px_30px_rgba(30,18,45,0.20)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:relative sm:inset-auto sm:z-auto sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
           <div id="jelajah-advanced-filters" className="space-y-1.5 sm:space-y-4">
           {/* Row 3: Secondary Filters (Gender & Mode) */}
-          <div className="pt-2 sm:pt-4 border-t border-[#E7E7EB]/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 text-xs">
+          <div className="pt-1 sm:pt-4 border-t border-[#E7E7EB]/80 flex flex-wrap items-center justify-between gap-1 sm:gap-4 text-xs">
             {/* Gender Segmented */}
             <div className="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
               <span className="font-semibold text-slate-500">Gender:</span>
@@ -624,7 +624,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           <div className="grid grid-cols-2 gap-2 sm:max-w-md sm:grid-cols-2">
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga minimum (Rp/jam)
-              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
+              <input type="number" min="0" step="1000" inputMode="numeric" disabled={selectedMode !== 'offline'} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={selectedMode === 'offline' ? "Tanpa batas" : "Pilih Offline"} className="mt-1 min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400" />
             </label>
             <label className="min-w-0 text-[10px] font-semibold text-slate-500">
               Harga maksimum (Rp/jam)
@@ -634,7 +634,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           {selectedMode !== 'offline' && <p className="text-[10px] text-slate-500">Filter harga saat ini tersedia untuk layanan Offline. Harga Online memiliki aturan tarif terpisah.</p>}
           <label className="block max-w-[220px] text-[10px] font-semibold text-slate-500">
             Rating minimum
-            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
+            <select value={minRating} onChange={(event) => setMinRating(event.target.value)} className="mt-1 min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100">
               <option value="">Semua rating</option>
               <option value="4.5">4,5 ke atas</option>
               <option value="4">4 ke atas</option>
@@ -644,7 +644,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="lg:hidden min-h-11 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-[11px] font-semibold text-slate-600"
+              className="lg:hidden min-h-9 w-full rounded-xl border border-[#E7E7EB] bg-white px-3 text-[11px] font-semibold text-slate-600"
             >
               Reset semua filter
             </button>

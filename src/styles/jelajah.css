@@ -355,6 +355,7 @@
 
 
 
+  @media (max-width: 767px) {
   /* JELAJAH — compact Android-sized category rail and matching icon tiles.
      Search, GPS, city, sorting, filters, promotions, and result actions remain intact. */
   html:not(.native-app) .yuku-app-explore {
@@ -448,6 +449,8 @@
   }
 
 
+
+  }
 
 /* Jelajah sticky filter stays opaque on the neutral canvas.
    Background-image is disabled, so no image-positioning rules are needed. */

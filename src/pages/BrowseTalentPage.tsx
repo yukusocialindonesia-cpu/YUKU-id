@@ -591,7 +591,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>
         </div>
-        </div>
         <div className={`${showMoreFilters ? "relative z-20 block max-h-[min(60dvh,420px)] w-full overflow-y-auto overscroll-contain shadow-[0_3px_12px_rgba(30,18,45,0.10)]" : "hidden lg:block"} mt-1 rounded-2xl border border-[#E7E7EB] bg-white p-2 sm:mt-2 sm:max-h-none sm:overflow-visible sm:shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:space-y-4 sm:rounded-[22px] sm:p-5 space-y-1.5 min-[401px]:space-y-2`}>
           <div id="jelajah-advanced-filters" className="space-y-1.5 sm:space-y-4">
           {/* Row 3: Secondary Filters (Gender & Mode) */}
@@ -920,6 +919,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </div>
           </div>
         )}
+      </div>
+        </div>
       </div>
     </div>
   );

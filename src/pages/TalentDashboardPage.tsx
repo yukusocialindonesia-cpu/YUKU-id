@@ -1977,89 +1977,98 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Talent Profile Header Card */}
-        <div className="relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-[0_6px_18px_rgba(76,29,149,0.12)] sm:h-20 sm:w-20">
+        <section className="min-w-0 rounded-[22px] border border-slate-200/80 bg-white p-3.5 shadow-[0_16px_38px_-24px_rgba(76,29,149,0.28)] sm:rounded-[28px] sm:p-5">
+          <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
+            <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-sm sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={profile.display_name}
-                  className="w-full h-full object-cover"
-                />
+                <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" />
               ) : (
-                <User className="w-10 h-10 text-purple-400" />
+                <User className="h-9 w-9 text-purple-400" />
               )}
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                <h1 className="text-lg sm:text-2xl font-black text-slate-900 break-words">
-                  {profile?.display_name || 'Talent YUKU'}
-                </h1>
-
-                <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Disetujui Admin</span>
+              <h1 className="break-words text-base font-black leading-tight text-slate-900 sm:text-xl">
+                {profile?.display_name || 'Talent YUKU'}
+              </h1>
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800">
+                  <CheckCircle2 className="h-3 w-3" /> Disetujui Admin
                 </span>
-
-                {/* KTP is a separate identity check, not the Talent application approval. */}
                 {isKtpVerified ? (
-                  <span className="px-2.5 py-0.5 bg-[#F7F7F8] text-purple-900 text-[11px] font-bold rounded-full flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>KTP Terverifikasi 18+</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-900">
+                    <ShieldCheck className="h-3 w-3" /> KTP Terverifikasi 18+
                   </span>
                 ) : (
-                  <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-[11px] font-medium rounded-full">
+                  <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-700">
                     KTP: {identity?.ktp_verification_status === 'pending_review' ? 'Menunggu pemeriksaan' : identity?.ktp_verification_status === 'rejected' ? 'Perlu diperbaiki' : 'Belum terverifikasi'}
                   </span>
                 )}
               </div>
-
-              <p className="text-xs text-[#6819C8] font-semibold line-clamp-1 mb-2">
+              <p className="mt-2 line-clamp-2 text-xs font-semibold leading-relaxed text-[#6819C8]">
                 {profile?.headline || 'Teman pendamping ramah & menyenangkan'}
               </p>
-              <div className="flex flex-wrap items-center gap-2 mt-2">
-                <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>
-                  {profile?.is_accepting_bookings ? '● Tersedia menerima booking' : '○ Tidak menerima booking'}
-                </span>
-                <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile}
-                  className={`min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}>
-                  {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Penerimaan Booking'}
-                </button>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs text-slate-500">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{profile?.city || 'Lokasi belum diatur'}</span>
-                </span>
-                <span>•</span>
-                <span>Tarif: <strong className="text-slate-900 font-bold">{profile?.hourly_rate != null ? `${formatRupiah(profile.hourly_rate)}/jam` : 'Belum diatur'}</strong></span>
-                <span>•</span>
-                <span>Total Selesai: <strong>{profile?.completed_hours != null ? `${profile.completed_hours} Jam` : '—'}</strong></span>
-              </div>
             </div>
           </div>
 
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2 w-full md:w-auto">
+          <div className="mt-3.5 rounded-xl bg-slate-50 p-2.5 sm:p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'text-emerald-700' : 'text-slate-600'}`}>
+                <span className={`h-2 w-2 rounded-full ${profile?.is_accepting_bookings ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                {profile?.is_accepting_bookings ? 'Tersedia menerima booking' : 'Tidak menerima booking'}
+              </span>
+              <button
+                type="button"
+                onClick={handleToggleBookingAvailability}
+                disabled={isSubmittingAction || !profile}
+                className={`min-h-9 rounded-lg px-3 py-2 text-[11px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}
+              >
+                {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Booking'}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <MapPin className="h-4 w-4 shrink-0 text-[#6819C8]" />
+            <span>{profile?.city || 'Lokasi belum diatur'}</span>
+          </div>
+
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="min-w-0 rounded-xl border border-slate-100 bg-white p-2.5">
+              <p className="text-[10px] font-medium text-slate-500">Tarif per jam</p>
+              <p className="mt-0.5 break-words text-sm font-extrabold text-slate-900">
+                {profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'}
+              </p>
+            </div>
+            <div className="min-w-0 rounded-xl border border-slate-100 bg-white p-2.5">
+              <p className="text-[10px] font-medium text-slate-500">Total selesai</p>
+              <p className="mt-0.5 text-sm font-extrabold text-slate-900">
+                {profile?.completed_hours != null ? `${profile.completed_hours} Jam` : '—'}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setIsEditProfileModalOpen(true)}
-              className="flex-1 md:flex-none min-h-11 px-3 sm:px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6819C8] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#53169D]"
             >
-              <Settings className="w-3.5 h-3.5" />
+              <Settings className="h-3.5 w-3.5" />
               <span>Ubah Tarif & Bio</span>
             </button>
             <button
+              type="button"
               onClick={() => currentUser && loadDashboardData(currentUser.id)}
               disabled={isLoadingData}
-              className="min-w-11 min-h-11 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-colors cursor-pointer"
+              className="flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-50"
               title="Perbarui data"
+              aria-label="Perbarui data dashboard"
             >
-              <RefreshCw className={`w-4 h-4 ${isLoadingData ? 'animate-spin text-[#6819C8]' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${isLoadingData ? 'animate-spin text-[#6819C8]' : ''}`} />
             </button>
           </div>
-        </div>
+        </section>
 
         {/* Approved Talent: show setup guidance only while setup is incomplete */}
         {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&

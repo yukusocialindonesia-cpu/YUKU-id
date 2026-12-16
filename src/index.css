@@ -313,29 +313,15 @@
 }
 
 
-/* Android Talent dashboard: respect the status-bar safe area and keep the
-   fixed bottom navigation clear of the last dashboard cards. */
+/* Single Android dashboard safe-area rule: avoid stacked overrides and excessive blank space. */
 @media (max-width: 767px) {
   .native-app .yuku-talent-dashboard {
-    padding-top: max(2.75rem, calc(env(safe-area-inset-top, 0px) + 1.5rem)) !important;
-    padding-bottom: max(9.5rem, calc(2rem + env(safe-area-inset-bottom, 0px))) !important;
-  }
-  .native-app .yuku-talent-dashboard > .mx-auto > .px-1:first-of-type {
-    padding-top: .25rem;
-  }
-}
-
-
-/* Final Android dashboard spacing: keep the bottom fixed app navigation
-   clear of the last metric cards while reducing unnecessary vertical gaps. */
-@media (max-width: 767px) {
-  .native-app .yuku-talent-dashboard {
-    padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1.25rem)) !important;
-    padding-bottom: max(12rem, calc(4rem + env(safe-area-inset-bottom, 0px))) !important;
+    padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1rem)) !important;
+    padding-bottom: max(7rem, calc(1.5rem + env(safe-area-inset-bottom, 0px))) !important;
   }
   .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics {
     align-items: stretch;
-    row-gap: .625rem;
+    row-gap: .75rem;
   }
   .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > div {
     min-width: 0;

@@ -178,15 +178,15 @@
     background: #FFFFFF !important;
   }
 
-  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky {
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-surface {
     background: #FFFFFF !important;
     padding-top: 4px !important;
     padding-bottom: 6px !important;
   }
 
-  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky input[type="text"],
-  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Filter lokasi kota"],
-  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-sticky button[aria-label="Gunakan lokasi GPS saya"] {
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-surface input[type="text"],
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-surface button[aria-label="Filter lokasi kota"],
+  html:not(.native-app) .yuku-app-explore .yuku-explore-filter-surface button[aria-label="Gunakan lokasi GPS saya"] {
     min-height: 40px !important;
     border-radius: 12px !important;
     border-color: #E7E1ED !important;

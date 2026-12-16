@@ -247,6 +247,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [isSubmittingReferral, setIsSubmittingReferral] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
+  const [profileDataUnavailable, setProfileDataUnavailable] = useState(true);
+  const [financialDataUnavailable, setFinancialDataUnavailable] = useState(false);
+  const [payoutDataUnavailable, setPayoutDataUnavailable] = useState(false);
+  const [bookingsDataUnavailable, setBookingsDataUnavailable] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Active Dashboard Tab
@@ -332,11 +337,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Edit Profile Form State
   const [profileForm, setProfileForm] = useState({
-    hourlyRate: '150000',
+    hourlyRate: '',
     minimumBookingHours: '1',
     headline: '',
     bio: '',
-    city: 'Jakarta',
+    city: '',
     serviceMode: 'Offline & Online',
   });
 
@@ -351,6 +356,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const loadDashboardData = useCallback(async (userId: string) => {
     setIsLoadingData(true);
     setErrorMessage(null);
+    setDataLoadWarnings([]);
+    setProfileDataUnavailable(true);
+    setFinancialDataUnavailable(false);
+    setPayoutDataUnavailable(false);
+    setBookingsDataUnavailable(false);
 
     try {
       // 1. Fetch Talent Profile
@@ -360,13 +370,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .eq('id', userId)
         .maybeSingle();
 
-      if (profError) {
-        console.warn('Gagal membaca profil talent:', profError.message);
+      if (profError || !profData) {
+        console.warn('Gagal membaca profil talent:', profError?.message || 'Profil tidak ditemukan.');
+        setDataLoadWarnings((current) => [...current, 'Data profil Talent belum berhasil dimuat. Periksa kembali informasi profil sebelum mengubahnya.']);
       }
 
       const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
       if (ownLocationError) {
         console.warn('Gagal membaca pengaturan lokasi Talent:', ownLocationError.message);
+        setDataLoadWarnings((current) => [...current, 'Pengaturan area layanan belum berhasil dimuat.']);
       } else {
         const savedLocation = Array.isArray(ownLocation) ? ownLocation[0] : null;
         if (savedLocation) {
@@ -379,13 +391,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       }
 
       if (profData) {
+        setProfileDataUnavailable(false);
         setProfile(profData as TalentProfileData);
         setProfileForm({
-          hourlyRate: String(profData.hourly_rate || 150000),
+          hourlyRate: profData.hourly_rate != null ? String(profData.hourly_rate) : '',
           minimumBookingHours: String(profData.minimum_booking_hours ?? 1),
           headline: profData.headline || '',
           bio: profData.bio || '',
-          city: profData.city || 'Jakarta',
+          city: profData.city || '',
           serviceMode: profData.service_mode || 'Offline & Online',
         });
       }
@@ -463,6 +476,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (bookingErr) {
         console.warn('Gagal membaca pesanan talent:', bookingErr.message);
+        setBookingsDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Daftar pesanan belum berhasil dimuat. Angka pesanan dan status booking belum dapat dipastikan.']);
       }
 
       // Enrich with customer profiles, activities, and talent-submitted reports
@@ -532,6 +547,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (payoutErr) {
         console.warn('Gagal membaca riwayat payout:', payoutErr.message);
+        setPayoutDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Riwayat pencairan belum berhasil dimuat. Total pencairan belum dapat dipastikan.']);
       }
 
       setPayouts((payoutRows as PayoutItem[]) || []);
@@ -544,6 +561,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (earningErr) {
         console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
+        setFinancialDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Data penghasilan booking belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
       setEarnings((earningRows as TalentEarningItem[]) || []);
@@ -556,6 +575,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (affiliateEarningErr) {
         console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
+        setFinancialDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Data bonus Affiliate belum berhasil dimuat. Saldo belum dapat dipastikan.']);
       }
 
       setAffiliateEarnings((affiliateEarningRows as TalentAffiliateEarningItem[]) || []);
@@ -571,17 +592,33 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (availabilityErr) {
         console.warn('Gagal membaca jadwal ketersediaan talent:', availabilityErr.message);
+        setDataLoadWarnings((current) => [...current, 'Jadwal ketersediaan belum berhasil dimuat.']);
       }
 
       setAvailabilitySlots((availabilityRows as TalentAvailabilityRow[]) || []);
 
-      const [{ data: serviceRows, error: serviceError }, { data: categoryRows }, { data: nameRequests }] = await Promise.all([
+      const [
+        { data: serviceRows, error: serviceError },
+        { data: categoryRows, error: categoryError },
+        { data: nameRequests, error: nameRequestsError },
+      ] = await Promise.all([
         supabase.rpc('talent_list_own_services'),
         supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
       ]);
-      if (serviceError) console.warn('Gagal membaca layanan Talent:', serviceError.message);
+      if (serviceError) {
+        console.warn('Gagal membaca layanan Talent:', serviceError.message);
+        setDataLoadWarnings((current) => [...current, 'Daftar layanan belum berhasil dimuat.']);
+      }
       setTalentServices(serviceRows || []);
+      if (categoryError) {
+        console.warn('Gagal membaca kategori layanan:', categoryError.message);
+        setDataLoadWarnings((current) => [...current, 'Kategori layanan belum berhasil dimuat.']);
+      }
+      if (nameRequestsError) {
+        console.warn('Gagal membaca permintaan perubahan identitas:', nameRequestsError.message);
+        setDataLoadWarnings((current) => [...current, 'Riwayat perubahan identitas belum berhasil dimuat.']);
+      }
       setServiceCategories(sortActivityCategories(categoryRows || []));
       setIdentityChangeRequests(nameRequests || []);
       setRequestedDisplayName(profData?.display_name || '');
@@ -591,13 +628,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       if (!rpcReferralsErr && Array.isArray(rpcReferrals)) {
         setReferrals(rpcReferrals as ReferralNetworkItem[]);
       } else {
-        const { data: rawReferrals } = await supabase
+        const { data: rawReferrals, error: rawReferralsError } = await supabase
           .from('referral_relationships')
           .select('id, referee_talent_id, referral_code_used, is_active, created_at')
           .eq('referrer_id', userId)
           .order('created_at', { ascending: false });
 
-        if (rawReferrals && rawReferrals.length > 0) {
+        if (rawReferralsError) {
+          console.warn('Gagal membaca jaringan referral:', rawReferralsError.message);
+          setDataLoadWarnings((current) => [...current, 'Jaringan referral belum berhasil dimuat.']);
+          setReferrals([]);
+        } else if (rawReferrals && rawReferrals.length > 0) {
           const refereeIds = rawReferrals.map((r) => r.referee_talent_id);
           const { data: refereeProfiles } = await supabase
             .from('talent_profiles')
@@ -626,7 +667,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         }
       }
 
-      const [{ data: myRefData }, { data: rewardRows, error: rewardErr }] = await Promise.all([
+      const [
+        { data: myRefData, error: myRefError },
+        { data: rewardRows, error: rewardErr },
+      ] = await Promise.all([
         supabase
           .from('referral_relationships')
           .select('id, referrer_id, referral_code_used, created_at')
@@ -641,9 +685,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .order('created_at', { ascending: false }),
       ]);
 
+      if (myRefError) {
+        console.warn('Gagal membaca relasi referral pribadi:', myRefError.message);
+        setDataLoadWarnings((current) => [...current, 'Informasi relasi kode referral belum berhasil dimuat.']);
+      }
       setMyReferrer((myRefData as MyReferrerInfo | null) ?? null);
       if (rewardErr) {
         console.warn('Gagal membaca riwayat bonus referral:', rewardErr.message);
+        setDataLoadWarnings((current) => [...current, 'Riwayat bonus referral belum berhasil dimuat.']);
       }
       setReferralRewards((rewardRows as ReferralRewardItem[]) || []);
 
@@ -664,6 +713,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           setMediaMigrationMissing(true);
         } else {
           console.warn('Gagal membaca galeri media talent:', mediaErr.message);
+          setDataLoadWarnings((current) => [...current, 'Galeri media belum berhasil dimuat.']);
         }
         setMediaItems([]);
       } else {
@@ -677,6 +727,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .createSignedUrl(item.storage_path, 1800);
           if (signedError || !signedData?.signedUrl) {
             console.warn('Gagal membuat URL media pribadi:', signedError?.message || item.id);
+            setDataLoadWarnings((current) => current.includes('Sebagian media galeri tidak dapat ditampilkan.') ? current : [...current, 'Sebagian media galeri tidak dapat ditampilkan.']);
             return { ...item, media_url: '' };
           }
           return { ...item, media_url: signedData.signedUrl };
@@ -939,6 +990,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const handlePayoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) return;
+    if (financialDataUnavailable || payoutDataUnavailable) {
+      setErrorMessage('Data saldo atau riwayat pencairan belum berhasil dimuat. Muat ulang dashboard sebelum mengajukan pencairan.');
+      return;
+    }
 
     const amountNum = parseInt(payoutForm.amount, 10);
     if (isNaN(amountNum) || amountNum < 100000) {
@@ -1183,7 +1238,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     e.preventDefault();
     if (!currentUser) return;
 
-    const rateNum = parseInt(profileForm.hourlyRate, 10);
+    const rateNum = profileForm.hourlyRate.trim() === '' ? NaN : Number(profileForm.hourlyRate);
     const minimumHoursNum = parseInt(profileForm.minimumBookingHours, 10);
 
     if (isNaN(rateNum) || rateNum < 50000) {
@@ -1884,10 +1939,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:py-7">
+    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[max(1rem,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
-      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3.5 px-3 sm:space-y-6 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-10">
         {/* Top Notification Alerts */}
         {errorMessage && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start justify-between gap-3 shadow-xs">
@@ -1919,93 +1974,222 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        {/* Talent Profile Header Card */}
-        <div className="relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-[22px] border border-white/90 bg-white/95 p-3 shadow-[0_20px_48px_-24px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl sm:gap-6 sm:rounded-[30px] sm:p-6 md:flex-row md:items-center">
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0 w-full md:w-auto">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#DCC9F5] bg-[#F7F7F8] shadow-[0_6px_18px_rgba(76,29,149,0.12)] sm:h-20 sm:w-20">
+        <div className="flex items-start justify-between gap-3 px-1 pt-0">
+          <div className="min-w-0">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#5B13A6] sm:text-2xl">Dashboard Talent</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">Ringkasan aktivitas, pesanan, dan penghasilan Anda.</p>
+          </div>
+        </div>
+
+        {/* Talent Profile: compact, Android-first hierarchy */}
+        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-slate-50 sm:h-20 sm:w-20">
               {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={profile.display_name}
-                  className="w-full h-full object-cover"
-                />
+                <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" />
               ) : (
-                <User className="w-10 h-10 text-purple-400" />
+                <User className="m-auto h-8 w-8 text-purple-400" />
               )}
             </div>
-
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                <h1 className="text-lg sm:text-2xl font-black text-slate-900 break-words">
-                  {profile?.display_name || 'Talent YUKU'}
-                </h1>
-
-                <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Disetujui Admin</span>
+              <h1 className="break-words text-base font-extrabold leading-tight text-slate-950 sm:text-xl">
+                {profile?.display_name || 'Talent YUKU'}
+              </h1>
+              <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800">
+                  <CheckCircle2 className="h-3 w-3" /> Disetujui Admin
                 </span>
-
-                {/* KTP is a separate identity check, not the Talent application approval. */}
                 {isKtpVerified ? (
-                  <span className="px-2.5 py-0.5 bg-[#F7F7F8] text-purple-900 text-[11px] font-bold rounded-full flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>KTP Terverifikasi 18+</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-800">
+                    <ShieldCheck className="h-3 w-3" /> KTP Terverifikasi 18+
                   </span>
                 ) : (
-                  <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-[11px] font-medium rounded-full">
+                  <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600">
                     KTP: {identity?.ktp_verification_status === 'pending_review' ? 'Menunggu pemeriksaan' : identity?.ktp_verification_status === 'rejected' ? 'Perlu diperbaiki' : 'Belum terverifikasi'}
                   </span>
                 )}
               </div>
-
-              <p className="text-xs text-[#6819C8] font-semibold line-clamp-1 mb-2">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                 {profile?.headline || 'Teman pendamping ramah & menyenangkan'}
               </p>
-              <div className="flex flex-wrap items-center gap-2 mt-2">
-                <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${profile?.is_accepting_bookings ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>
-                  {profile?.is_accepting_bookings ? '● Tersedia menerima booking' : '○ Tidak menerima booking'}
-                </span>
-                <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile}
-                  className={`min-h-10 rounded-xl px-4 py-2 text-xs font-bold text-white disabled:opacity-50 ${profile?.is_accepting_bookings ? 'bg-slate-700 hover:bg-slate-800' : 'bg-[#6819C8] hover:bg-[#53169D]'}`}>
-                  {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Penerimaan Booking' : 'Aktifkan Penerimaan Booking'}
+            </div>
+          </div>
+
+          <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5">
+            <span className={`inline-flex min-w-0 items-center gap-2 text-xs font-bold ${profile?.is_accepting_bookings ? 'text-emerald-800' : 'text-slate-600'}`}>
+              <span className={`h-2 w-2 shrink-0 rounded-full ${profile?.is_accepting_bookings ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+              {profile?.is_accepting_bookings ? 'Tersedia menerima booking' : 'Tidak menerima booking'}
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleBookingAvailability}
+              disabled={isSubmittingAction || !profile}
+              className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-purple-200 bg-white px-3 py-2 text-[11px] font-bold text-[#5B13A6] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking'}
+            </button>
+          </div>
+
+          <div className="mt-3 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-100 bg-white py-2.5">
+            <div className="min-w-0 px-2">
+              <p className="truncate text-[10px] font-medium text-slate-500">Lokasi layanan</p>
+              <p className="mt-1 flex items-center gap-1 text-xs font-bold text-slate-800">
+                <MapPin className="h-3 w-3 shrink-0 text-[#6819C8]" />
+                <span className="truncate">{profile?.city || 'Belum diatur'}</span>
+              </p>
+            </div>
+            <div className="min-w-0 px-2">
+              <p className="truncate text-[10px] font-medium text-slate-500">Tarif / jam</p>
+              <p className="mt-1 truncate text-xs font-extrabold text-slate-900">
+                {profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'}
+              </p>
+            </div>
+            <div className="min-w-0 px-2">
+              <p className="truncate text-[10px] font-medium text-slate-500">Total selesai</p>
+              <p className="mt-1 truncate text-xs font-extrabold text-slate-900">
+                {profile?.completed_hours != null ? `${profile.completed_hours} jam` : '—'}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsEditProfileModalOpen(true)}
+              disabled={isLoadingData || profileDataUnavailable}
+              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-3 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] disabled:opacity-50"
+            >
+              <Settings className="h-4 w-4" />
+              Ubah Tarif & Bio
+            </button>
+            <button
+              type="button"
+              onClick={() => currentUser && loadDashboardData(currentUser.id)}
+              disabled={isLoadingData}
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-purple-100 bg-purple-50 text-[#5B13A6] disabled:opacity-50"
+              title="Perbarui data"
+              aria-label="Perbarui data dashboard"
+            >
+              <RefreshCw className={`h-4 w-4 ${isLoadingData ? 'animate-spin' : ''}`} />
+            </button>
+          </div>
+        </section>
+
+        {/* Balance is a separate, immediately visible section under the profile */}
+        <section className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold text-slate-500">SALDO SIAP DICAIRKAN</p>
+            <p className="mt-1 break-words text-xl font-black leading-tight tracking-tight text-[#5B13A6] tabular-nums">
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
+            </p>
+            <p className="mt-1 text-[10px] text-slate-500">Mengikuti data pencairan aktual.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsPayoutModalOpen(true)}
+            disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Tarik Saldo
+          </button>
+        </section>
+
+        {/* Data loading warnings: never present failed financial reads as a zero balance */}
+        {dataLoadWarnings.length > 0 && (
+          <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <div className="min-w-0">
+                <p className="font-bold">Sebagian data dashboard belum tersedia</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {dataLoadWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+                </ul>
+                <button type="button" onClick={() => currentUser && loadDashboardData(currentUser.id)} disabled={isLoadingData} className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white px-3 font-bold text-[#53169D] ring-1 ring-amber-200 disabled:opacity-50">
+                  <RefreshCw className={`h-3.5 w-3.5 ${isLoadingData ? 'animate-spin' : ''}`} />
+                  Coba muat ulang
                 </button>
               </div>
+            </div>
+          </div>
+        )}
 
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-xs text-slate-500">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-amber-600" />
-                  <span>{profile?.city || 'Jakarta'}</span>
-                </span>
-                <span>•</span>
-                <span>Tarif: <strong className="text-slate-900 font-bold">{formatRupiah(profile?.hourly_rate || 150000)}/jam</strong></span>
-                <span>•</span>
-                <span>Total Selesai: <strong>{profile?.completed_hours || 0} Jam</strong></span>
+        {/* 4 Financial & Operational Metric Cards */}
+        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+          {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
+          <div className="min-w-0 rounded-[16px] border border-slate-100 bg-white p-2.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
+              <TrendingUp className="w-4 h-4 text-emerald-600" />
+            </div>
+            <div className="text-lg sm:text-2xl font-black text-slate-900 tabular-nums break-words">
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(totalEarnedShare)}
+            </div>
+            <p className="text-[11px] leading-snug text-slate-500 mt-1 line-clamp-3">
+              {bookingsDataUnavailable ? 'Data pesanan belum tersedia.' : `Akumulasi dari ${completedBookings.length} order yang telah selesai.`}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md font-medium inline-block">
+                Sudah Dicairkan: {payoutDataUnavailable ? 'Belum tersedia' : formatRupiah(totalPaidOut)}
+              </div>
+              <div className="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md font-medium inline-block">
+                Dana di Escrow: {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(escrowBalance)}
               </div>
             </div>
           </div>
 
-          {/* Quick Actions */}
-          <div className="flex items-center gap-2 w-full md:w-auto">
+          {/* Card 3: Pesanan Menunggu Konfirmasi */}
+          <div className="min-w-0 rounded-[18px] border border-white/90 bg-white/95 p-2.5 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-slate-500 uppercase">Perlu Tanggapan</span>
+              <Clock className="w-4 h-4 text-amber-600" />
+            </div>
+            <div className="text-lg sm:text-2xl font-black text-amber-600 tabular-nums">
+              {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Permintaan reservasi Member menunggu persetujuan Anda.
+            </p>
             <button
-              onClick={() => setIsEditProfileModalOpen(true)}
-              className="flex-1 md:flex-none min-h-11 px-3 sm:px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                setActiveTab('bookings');
+                setBookingFilter('paid_held_in_escrow');
+              }}
+              className="mt-2 text-[11px] text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Ubah Tarif & Bio</span>
+              <span>Tinjau pesanan masuk</span>
+              <ArrowRight className="w-3 h-3" />
             </button>
+          </div>
+
+          {/* Card 4: Jadwal Aktif Mendatang */}
+          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-slate-500 uppercase">Jadwal Terkonfirmasi</span>
+              <Calendar className="w-4 h-4 text-[#6819C8]" />
+            </div>
+            <div className="text-lg sm:text-2xl font-black text-purple-900 tabular-nums">
+              {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length}
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Pertemuan terjadwal yang siap dilaksanakan di tempat publik.
+            </p>
             <button
-              onClick={() => currentUser && loadDashboardData(currentUser.id)}
-              disabled={isLoadingData}
-              className="min-w-11 min-h-11 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-colors cursor-pointer"
-              title="Perbarui data"
+              onClick={() => {
+                setActiveTab('bookings');
+                setBookingFilter('confirmed_by_talent');
+              }}
+              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
-              <RefreshCw className={`w-4 h-4 ${isLoadingData ? 'animate-spin text-[#6819C8]' : ''}`} />
+              <span>Lihat jadwal aktif</span>
+              <ArrowRight className="w-3 h-3" />
             </button>
           </div>
         </div>
 
-        {/* Approved Talent: clear next steps after Admin approval */}
-        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-4 shadow-sm sm:rounded-[26px] sm:p-5">
+        {/* Approved Talent: show setup guidance only while setup is incomplete */}
+        {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&
+          !dataLoadWarnings.some((warning) => warning.includes('Daftar layanan') || warning.includes('Jadwal ketersediaan')) && (
+        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-3 shadow-sm sm:rounded-[26px] sm:p-5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
               <CheckCircle2 className="h-5 w-5" />
@@ -2017,8 +2201,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </p>
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[64px] items-center gap-2.5 rounded-xl border border-white bg-white/90 p-2.5 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
@@ -2049,108 +2233,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
           </div>
-          <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-[10px] leading-relaxed text-slate-500">
             Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
           </p>
         </section>
-
-        {/* 4 Financial & Operational Metric Cards */}
-        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-          {/* Card 1: Available Balance */}
-          <div className="relative col-span-2 min-w-0 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-3.5 text-white shadow-[0_24px_55px_-18px_rgba(49,18,88,0.42)] ring-1 ring-white/20 sm:rounded-[30px] sm:p-6 lg:col-span-1">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-purple-200">Saldo Siap Dicairkan</span>
-              <DollarSign className="w-4 h-4 text-amber-400" />
-            </div>
-            <div className="text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums break-words">
-              {formatRupiah(availableBalance)}
-            </div>
-            <p className="text-[11px] text-purple-300 mt-1">
-              Termasuk penghasilan booking dan bonus Affiliate yang sudah tersedia.
-            </p>
-            <button
-              onClick={() => setIsPayoutModalOpen(true)}
-              disabled={availableBalance < 100000}
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-3 text-xs font-black text-[#53169D] shadow-lg shadow-purple-950/15 ring-1 ring-white/70 transition-all hover:-translate-y-0.5 hover:bg-[#F7F7F8] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 sm:mt-4 sm:rounded-2xl"
-            >
-              <CreditCard className="w-3.5 h-3.5" />
-              <span>Tarik Saldo (Min. Rp100k)</span>
-            </button>
-          </div>
-
-          {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
-          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
-              <TrendingUp className="w-4 h-4 text-emerald-600" />
-            </div>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums break-words">
-              {formatRupiah(totalEarnedShare)}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Akumulasi dari {completedBookings.length} order yang telah selesai.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <div className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md font-medium inline-block">
-                Sudah Dicairkan: {formatRupiah(totalPaidOut)}
-              </div>
-              <div className="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md font-medium inline-block">
-                Dana di Escrow: {formatRupiah(escrowBalance)}
-              </div>
-            </div>
-          </div>
-
-          {/* Card 3: Pesanan Menunggu Konfirmasi */}
-          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Perlu Tanggapan</span>
-              <Clock className="w-4 h-4 text-amber-600" />
-            </div>
-            <div className="text-xl sm:text-2xl font-black text-amber-600 tabular-nums">
-              {bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Permintaan reservasi Member menunggu persetujuan Anda.
-            </p>
-            <button
-              onClick={() => {
-                setActiveTab('bookings');
-                setBookingFilter('paid_held_in_escrow');
-              }}
-              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Tinjau pesanan masuk</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
-          </div>
-
-          {/* Card 4: Jadwal Aktif Mendatang */}
-          <div className="min-w-0 rounded-[20px] border border-white/90 bg-white/95 p-3 shadow-[0_16px_38px_-22px_rgba(76,29,149,0.22)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Jadwal Terkonfirmasi</span>
-              <Calendar className="w-4 h-4 text-[#6819C8]" />
-            </div>
-            <div className="text-xl sm:text-2xl font-black text-purple-900 tabular-nums">
-              {bookings.filter((b) => b.status === 'confirmed_by_talent').length}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Pertemuan terjadwal yang siap dilaksanakan di tempat publik.
-            </p>
-            <button
-              onClick={() => {
-                setActiveTab('bookings');
-                setBookingFilter('confirmed_by_talent');
-              }}
-              className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Lihat jadwal aktif</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
-          </div>
-        </div>
+        )}
 
         {/* Navigasi Talent: seluruh fitur inti dapat dibuka langsung tanpa ditumpuk di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
+        <nav aria-label="Menu Dashboard Talent" className="sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
@@ -2165,7 +2255,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
                 aria-current={activeTab === item.id ? 'page' : undefined}
-                className={`flex min-h-12 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                className={`flex min-h-11 min-w-[70px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
                 {item.icon}<span className="whitespace-nowrap">{item.label}</span>
               </button>
             ))}
@@ -2278,11 +2368,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="yuku-talent-empty-state py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-3 p-6">
                 <Calendar className="w-10 h-10 text-slate-300 mx-auto" />
                 <h3 className="text-sm font-bold text-slate-800">
-                  Tidak Ada Pesanan Pada Kategori Ini
+                  {bookingsDataUnavailable ? 'Daftar Pesanan Belum Tersedia' : 'Tidak Ada Pesanan Pada Kategori Ini'}
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.
+                  {bookingsDataUnavailable
+                    ? 'Data pesanan gagal dimuat. Coba muat ulang dashboard sebelum menyimpulkan belum ada pesanan.'
+                    : 'Belum ada permintaan booking dengan status tersebut. Pastikan profil Anda sudah diatur ke status aktif agar Member dapat menemukan Anda di katalog publik.'}
                 </p>
+                {bookingsDataUnavailable && (
+                  <button type="button" onClick={() => currentUser && loadDashboardData(currentUser.id)} disabled={isLoadingData} className="min-h-10 rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+                    {isLoadingData ? 'Memuat...' : 'Muat Ulang Pesanan'}
+                  </button>
+                )}
               </div>
             ) : (
               <div className="space-y-3">
@@ -2829,7 +2926,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* TAB: GALERI FOTO, VIDEO & VOICE INTRO */}
         {activeTab === 'services' && (
-          <div className="space-y-4 sm:space-y-5">
+          <div className="space-y-3 sm:space-y-4">
             <div className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6819C8]">
@@ -2858,7 +2955,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
-            <form onSubmit={handleRequestNewService} className="rounded-[26px] border border-white bg-white/95 p-4 sm:p-5 shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg space-y-4">
+            <form onSubmit={handleRequestNewService} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
                   <Plus className="h-4 w-4" />
@@ -2943,7 +3040,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     ? 'bg-rose-50 text-rose-700'
                     : 'bg-amber-50 text-amber-700';
                 return (
-                  <div key={service.id} className="rounded-[24px] border border-white bg-white/95 p-4 shadow-[0_10px_26px_rgba(76,29,149,0.08)] ring-1 ring-slate-200/80">
+                  <div key={service.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h4 className="break-words text-sm font-bold leading-snug text-slate-900">{service.custom_title || category?.title || service.activity_category_id}</h4>
@@ -2998,7 +3095,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           const voiceItems = mediaItems.filter((m) => m.media_type === 'voice');
 
           return (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {mediaMigrationMissing && (
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -3017,7 +3114,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               )}
 
               {/* Upload / Record Card */}
-              <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-5">
+              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
@@ -3420,9 +3517,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .reduce((sum, rw) => sum + Number(rw.reward_amount || 0), 0);
 
           return (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* Referral Hero & Code Share */}
-              <div className="bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white p-6 rounded-2xl border border-purple-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white p-4 sm:p-5 rounded-2xl border border-purple-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
                     <Gift className="w-4 h-4" />
@@ -3692,7 +3789,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 3: PAYOUT HISTORY */}
         {activeTab === 'payouts' && (
           <div className="space-y-4">
-            <div className="bg-white/95 p-5 rounded-[26px] border border-white shadow-[0_14px_34px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 backdrop-blur-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Riwayat Pencairan Penghasilan (Payout Requests)
@@ -3704,7 +3801,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
-                disabled={availableBalance < 100000}
+                disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
                 className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
@@ -3712,11 +3809,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             {payouts.length === 0 ? (
-              <div className="py-14 bg-white/85 backdrop-blur-xl rounded-[28px] border border-white text-center space-y-3 p-6 shadow-[0_18px_45px_-26px_rgba(76,29,149,0.35)] ring-1 ring-violet-100/80">
+              <div className="py-8 bg-white rounded-2xl border border-slate-200 text-center space-y-2 p-4 shadow-sm">
                 <CreditCard className="w-8 h-8 text-slate-300 mx-auto" />
-                <h4 className="text-sm font-bold text-slate-800">Belum Ada Riwayat Penarikan Dana</h4>
+                <h4 className="text-sm font-bold text-slate-800">{payoutDataUnavailable ? 'Riwayat Pencairan Belum Tersedia' : 'Belum Ada Riwayat Penarikan Dana'}</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Setelah Anda menyelesaikan sesi aktivitas dan mengumpulkan saldo minimal Rp 100.000, Anda dapat mengajukan pencairan dana di sini.
+                  {payoutDataUnavailable ? 'Riwayat pencairan gagal dimuat. Muat ulang dashboard untuk mencoba kembali.' : 'Setelah Anda menyelesaikan sesi aktivitas dan mengumpulkan saldo minimal Rp 100.000, Anda dapat mengajukan pencairan dana di sini.'}
                 </p>
               </div>
             ) : (
@@ -3751,7 +3848,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             {p.bank_name}
                           </td>
                           <td className="p-3.5 text-slate-600 font-mono">
-                            {p.bank_account_number} ({p.bank_account_holder_name})
+                            {p.bank_account_number ? `••••${String(p.bank_account_number).slice(-4)}` : '—'} ({p.bank_account_holder_name})
                           </td>
                           <td className="p-3.5 font-black text-slate-900 tabular-nums">
                             {formatRupiah(p.amount)}
@@ -3852,12 +3949,38 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         isOpen={isPayoutModalOpen}
         onClose={() => setIsPayoutModalOpen(false)}
         title="Ajukan Penarikan Saldo Penghasilan"
+        footer={
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+            <button
+              type="button"
+              onClick={() => setIsPayoutModalOpen(false)}
+              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              form="talent-payout-request-form"
+              disabled={isSubmittingAction || financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+            >
+              {isSubmittingAction ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Memproses...</span>
+                </>
+              ) : (
+                <span>Konfirmasi Penarikan</span>
+              )}
+            </button>
+          </div>
+        }
       >
-        <form onSubmit={handlePayoutSubmit} className="space-y-4 text-xs">
+        <form id="talent-payout-request-form" onSubmit={handlePayoutSubmit} className="space-y-3 text-xs">
           <div className="p-4 bg-slate-50 border border-violet-100 rounded-2xl shadow-inner text-purple-950">
             <span className="text-slate-500 block text-[11px]">Saldo Tersedia Anda:</span>
             <span className="text-xl font-black text-purple-900 tabular-nums">
-              {formatRupiah(availableBalance)}
+              {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(availableBalance)}
             </span>
           </div>
 
@@ -3893,7 +4016,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               placeholder="Contoh: 1234567890 / 08123456789"
               value={payoutForm.accountNumber}
               onChange={(e) => setPayoutForm({ ...payoutForm, accountNumber: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
@@ -3927,29 +4050,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             />
           </div>
 
-          <div className="pt-3 grid grid-cols-1 gap-2 border-t border-slate-100 sm:flex sm:items-center sm:justify-end sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setIsPayoutModalOpen(false)}
-              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmittingAction || availableBalance < 100000}
-              className="min-h-11 w-full sm:w-auto justify-center px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
-            >
-              {isSubmittingAction ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Memproses...</span>
-                </>
-              ) : (
-                <span>Konfirmasi Penarikan</span>
-              )}
-            </button>
-          </div>
         </form>
       </Modal>
 
@@ -3958,8 +4058,34 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         isOpen={isEditProfileModalOpen}
         onClose={() => setIsEditProfileModalOpen(false)}
         title="Ubah Tarif Layanan & Bio Profil"
+        footer={
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+            <button
+              type="button"
+              onClick={() => setIsEditProfileModalOpen(false)}
+              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              form="talent-profile-edit-form"
+              disabled={isSubmittingAction}
+              className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+            >
+              {isSubmittingAction ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Menyimpan...</span>
+                </>
+              ) : (
+                <span>Simpan Perubahan</span>
+              )}
+            </button>
+          </div>
+        }
       >
-        <form onSubmit={handleProfileUpdate} className="space-y-4 text-xs">
+        <form id="talent-profile-edit-form" onSubmit={handleProfileUpdate} className="space-y-3 text-xs">
           <div>
             <label className="block font-bold text-slate-700 mb-1">
               Ganti Foto Profil <span className="font-normal text-slate-500">(JPG/PNG/WebP, maks. 10 MB; otomatis dikompres WebP)</span>
@@ -3968,7 +4094,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(e) => { const selected = e.target.files?.[0] || null; if (selected) setPendingProfileAvatarFile(selected); e.target.value = ''; }}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg text-base sm:text-xs"
             />
             {profileAvatarFile && (
               <p className="text-[11px] text-emerald-700 mt-1">Dipilih: {profileAvatarFile.name}</p>
@@ -3984,7 +4110,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </button>
             )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block font-bold text-slate-700 mb-1">
                 Tarif per jam (berlaku untuk semua kategori) *
@@ -3996,7 +4122,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.hourlyRate}
                 onChange={(e) => setProfileForm({ ...profileForm, hourlyRate: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               />
             </div>
 
@@ -4006,7 +4132,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.minimumBookingHours}
                 onChange={(e) => setProfileForm({ ...profileForm, minimumBookingHours: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
                 {Array.from({ length: 23 }, (_, index) => index + 1).map((hours) => <option key={hours} value={hours}>{hours} jam</option>)}
               </select>
@@ -4014,7 +4140,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label className="block font-bold text-slate-700 mb-1">Lokasi Layanan *</label>
               <input
@@ -4023,7 +4149,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 required
                 value={profileForm.city}
                 onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               />
               <datalist id="talent-dashboard-cities-list">
                 {INDONESIA_CITIES.map((city) => (
@@ -4037,7 +4163,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <select
                 value={profileForm.serviceMode}
                 onChange={(e) => setProfileForm({ ...profileForm, serviceMode: e.target.value })}
-                className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+                className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
               >
                 <option value="Offline & Online">Offline (IRL) & Online</option>
                 <option value="Offline Only">Hanya Offline (IRL) di Tempat Publik</option>
@@ -4056,7 +4182,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               maxLength={150}
               value={profileForm.headline}
               onChange={(e) => setProfileForm({ ...profileForm, headline: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
@@ -4069,34 +4195,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               required
               value={profileForm.bio}
               onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
+              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
             />
           </div>
 
-          <div className="pt-3 grid grid-cols-1 gap-2 border-t border-slate-100 sm:flex sm:items-center sm:justify-end sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setIsEditProfileModalOpen(false)}
-              className="min-h-11 w-full sm:w-auto px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-lg cursor-pointer text-center"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmittingAction}
-              className="px-5 py-2.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
-            >
-              {isSubmittingAction ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Menyimpan...</span>
-                </>
-              ) : (
-                <span>Simpan Perubahan</span>
-              )}
-            </button>
-          </div>
-        </form>
+      </form>
       </Modal>
 
       {/* Booking completion confirmation */}

@@ -283,3 +283,50 @@
 :root {
   --yuku-safe-area-top: env(safe-area-inset-top, 0px);
 }
+
+/* Talent dashboard mobile parity: keep booking filters and summary cards consistent
+   between the Android container and mobile web. */
+@media (max-width: 767px) {
+  .yuku-talent-dashboard .yuku-talent-mobile-metrics > :nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .yuku-talent-dashboard .yuku-talent-booking-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: .15rem .05rem .45rem;
+    margin-inline: -.1rem;
+  }
+  .yuku-talent-dashboard .yuku-talent-booking-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .yuku-talent-dashboard .yuku-talent-booking-filters > button {
+    flex: 0 0 auto;
+    min-height: 2.5rem;
+    white-space: nowrap;
+    padding-inline: .8rem;
+  }
+}
+
+
+/* Single Android dashboard safe-area rule: avoid stacked overrides and excessive blank space. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard {
+    padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 1rem)) !important;
+    padding-bottom: max(7rem, calc(1.5rem + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics {
+    align-items: stretch;
+    row-gap: .75rem;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > div {
+    min-width: 0;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics p {
+    overflow-wrap: anywhere;
+  }
+}

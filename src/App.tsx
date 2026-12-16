@@ -21,6 +21,7 @@ const BrowseTalentPage = lazy(() => import('./pages/BrowseTalentPage').then((mod
 const TalentDetailPage = lazy(() => import('./pages/TalentDetailPage').then((module) => ({ default: module.TalentDetailPage })));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then((module) => ({ default: module.HowItWorksPage })));
 const BecomeTalentPage = lazy(() => import('./pages/BecomeTalentPage').then((module) => ({ default: module.BecomeTalentPage })));
+const DownloadPage = lazy(() => import('./pages/DownloadPage').then((module) => ({ default: module.DownloadPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then((module) => ({ default: module.FaqPage })));
 const HelpCenterPage = lazy(() => import('./pages/HelpCenterPage').then((module) => ({ default: module.HelpCenterPage })));
@@ -66,6 +67,7 @@ export default function App() {
     if (pathname === '/profil-saya') return '/profil-saya';
     if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
     if (pathname === '/admin') return '/admin';
+    if (pathname === '/download') return '/download';
     if (pathname === '/tentang') return '/tentang';
     if (pathname === '/faq') return '/faq';
     if (pathname === '/bantuan') return '/bantuan';
@@ -148,6 +150,8 @@ export default function App() {
       setCurrentPath('/admin/jasa-profesional');
     } else if (pathname === '/admin') {
       setCurrentPath('/admin');
+    } else if (pathname === '/download') {
+      setCurrentPath('/download');
     } else if (pathname === '/tentang') {
       setCurrentPath('/tentang');
     } else if (pathname === '/faq') {
@@ -333,6 +337,8 @@ export default function App() {
         return <AdminProfessionalServicesPage onNavigate={handleNavigate} />;
       case '/admin':
         return <AdminPage onNavigate={handleNavigate} />;
+      case '/download':
+        return <DownloadPage />;
       case '/tentang':
         return <AboutPage onNavigate={handleNavigate} />;
       case '/faq':

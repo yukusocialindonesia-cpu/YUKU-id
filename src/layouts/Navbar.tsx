@@ -58,6 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Jasa Profesional', href: '/jasa-profesional' },
     { label: 'Komunitas', href: '/komunitas' },
     { label: 'Cara Kerja', href: '/cara-kerja' },
+    { label: 'Download', href: '/download' },
   ];
 
   // Visitor navigation mirrors the five primary desktop destinations.

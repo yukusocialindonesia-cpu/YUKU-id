@@ -79,6 +79,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
+          {/* Download App Col */}
+          <div>
+            <h4 className="text-[13px] sm:text-sm font-bold text-white uppercase tracking-wider mb-3 md:mb-4">Aplikasi YUKU</h4>
+            <ul className="space-y-2 sm:space-y-3 text-sm text-white">
+              <li><button onClick={() => onNavigate('/download')} className="inline-flex min-h-11 items-center !text-white font-semibold hover:!text-[#E7D8F7] transition-colors cursor-pointer">Download Aplikasi</button></li>
+            </ul>
+          </div>
+
           {/* Company & Support Col */}
           <div>
             <h4 className="text-[13px] sm:text-sm font-bold text-white uppercase tracking-wider mb-3 md:mb-4">

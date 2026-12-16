@@ -22,6 +22,7 @@ export type AppRoute =
   | '/profil-saya'
   | '/admin'
   | '/admin/jasa-profesional'
+  | '/download'
   | '/tentang'
   | '/faq'
   | '/bantuan'

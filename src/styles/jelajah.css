@@ -514,3 +514,13 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   }
 }
 
+
+
+/* Mobile-web sticky layer: no synthetic blur or decorative overlay. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-explore-filter-sticky::before {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

@@ -358,3 +358,48 @@
   .native-app .yuku-talent-dashboard .yuku-talent-shortcut-violet { background: linear-gradient(145deg,#A66AF1,#7024C9); }
   .native-app .yuku-talent-dashboard .yuku-talent-android-overview button:disabled { cursor: not-allowed; }
 }
+
+
+/* Android Talent hourly-rate banner: keep the price readable on narrow phones. */
+@media (max-width: 767px) {
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner {
+    display: grid !important;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: .75rem;
+    row-gap: .55rem;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > span:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > span:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > span:nth-child(2) strong {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .4rem;
+    font-size: clamp(1.15rem, 5.4vw, 1.55rem);
+    line-height: 1.2;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > span:nth-child(2) strong > span {
+    white-space: nowrap;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > span:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .native-app .yuku-talent-dashboard .yuku-talent-hourly-banner > svg:last-child {
+    display: none;
+  }
+}

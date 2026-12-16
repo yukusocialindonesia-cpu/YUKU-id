@@ -313,7 +313,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Modals
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
-  const [profilePickerOpen, setProfilePickerOpen] = useState<'duration' | 'serviceMode' | null>(null);
   const [profileCitySuggestionsOpen, setProfileCitySuggestionsOpen] = useState(false);
   const [profileAvatarFile, setProfileAvatarFile] = useState<File | null>(null);
   const [pendingProfileAvatarFile, setPendingProfileAvatarFile] = useState<File | null>(null);

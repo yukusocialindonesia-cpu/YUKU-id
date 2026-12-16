@@ -160,6 +160,50 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Serve the signed Android APK through the official YUKU hostname.
+    // Proxy the release asset instead of redirecting so browsers never see
+    // the repository host as the download origin.
+    if (url.pathname === "/downloads/YUKU-Android.apk" && (request.method === "GET" || request.method === "HEAD")) {
+      const upstreamUrl = "https://github.com/yukusocialindonesia-cpu/YUKU-id/releases/download/android-latest/YUKU-Android.apk";
+      const upstreamHeaders = new Headers();
+      for (const header of ["range", "if-range"]) {
+        const value = request.headers.get(header);
+        if (value) upstreamHeaders.set(header, value);
+      }
+
+      let upstream;
+      try {
+        upstream = await fetch(upstreamUrl, {
+          method: request.method,
+          headers: upstreamHeaders,
+          redirect: "follow",
+        });
+      } catch {
+        return new Response("Unduhan APK YUKU sedang tidak tersedia. Silakan coba kembali.", {
+          status: 502,
+          headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+        });
+      }
+
+      if (!upstream.ok) {
+        return new Response("File APK YUKU belum tersedia. Silakan coba kembali nanti.", {
+          status: upstream.status,
+          headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+        });
+      }
+
+      const headers = new Headers(upstream.headers);
+      headers.set("content-type", "application/vnd.android.package-archive");
+      headers.set("content-disposition", 'attachment; filename="YUKU-Android.apk"');
+      headers.set("cache-control", "public, max-age=300");
+      headers.set("x-content-type-options", "nosniff");
+      return new Response(request.method === "HEAD" ? null : upstream.body, {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        headers,
+      });
+    }
+
     const staticBrandAsset = {
       "/og-image.png": "logo",
       "/icon-192.png": "icon",

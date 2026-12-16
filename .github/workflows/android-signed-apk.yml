@@ -16,7 +16,7 @@ on:
       - 'capacitor.config.ts'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: yuku-android-signed-apk
@@ -134,6 +134,26 @@ jobs:
           fi
           APKSIGNER="${APKSIGNER_CANDIDATES[-1]}"
           "$APKSIGNER" verify --verbose "$APK"
+      - name: Publish stable Android download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          cp "$APK" YUKU-Android.apk
+          if gh release view android-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Updating existing YUKU Android download release"
+          else
+            gh release create android-latest \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "YUKU Android" \
+              --notes "Official signed Android APK for YUKU. Download YUKU-Android.apk and install it on your Android device." \
+              --target "$GITHUB_SHA" \
+              --latest=false
+          fi
+          gh release upload android-latest YUKU-Android.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
       - uses: actions/upload-artifact@v4
         name: Archive signed release APK
         with:

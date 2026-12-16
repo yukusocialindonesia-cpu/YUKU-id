@@ -250,6 +250,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
   const [financialDataUnavailable, setFinancialDataUnavailable] = useState(false);
   const [payoutDataUnavailable, setPayoutDataUnavailable] = useState(false);
+  const [bookingsDataUnavailable, setBookingsDataUnavailable] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // Active Dashboard Tab
@@ -357,6 +358,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setDataLoadWarnings([]);
     setFinancialDataUnavailable(false);
     setPayoutDataUnavailable(false);
+    setBookingsDataUnavailable(false);
 
     try {
       // 1. Fetch Talent Profile
@@ -469,6 +471,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       if (bookingErr) {
         console.warn('Gagal membaca pesanan talent:', bookingErr.message);
+        setBookingsDataUnavailable(true);
+        setDataLoadWarnings((current) => [...current, 'Daftar pesanan belum berhasil dimuat. Angka pesanan dan status booking belum dapat dipastikan.']);
       }
 
       // Enrich with customer profiles, activities, and talent-submitted reports
@@ -2125,7 +2129,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(totalEarnedShare)}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
-              Akumulasi dari {completedBookings.length} order yang telah selesai.
+              {bookingsDataUnavailable ? 'Data pesanan belum tersedia.' : `Akumulasi dari ${completedBookings.length} order yang telah selesai.`}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <div className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md font-medium inline-block">
@@ -2144,7 +2148,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <Clock className="w-4 h-4 text-amber-600" />
             </div>
             <div className="text-xl sm:text-2xl font-black text-amber-600 tabular-nums">
-              {bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
+              {bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}
             </div>
             <p className="text-[11px] text-slate-500 mt-1">
               Permintaan reservasi Member menunggu persetujuan Anda.

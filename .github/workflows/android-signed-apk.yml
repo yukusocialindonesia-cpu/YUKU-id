@@ -154,6 +154,20 @@ jobs:
           gh release upload android-latest YUKU-Android.apk \
             --repo "$GITHUB_REPOSITORY" \
             --clobber
+      - name: Publish permanent Android APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: YUKU Android latest
+          target_commitish: main
+          body: |
+            Official signed Android APK for YUKU.
+            Download YUKU-Android.apk and install it on your Android device.
+          files: |
+            android/app/build/outputs/apk/release/app-release.apk
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true
       - uses: actions/upload-artifact@v4
         name: Archive signed release APK
         with:

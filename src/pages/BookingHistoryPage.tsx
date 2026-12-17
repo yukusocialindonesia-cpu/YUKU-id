@@ -47,22 +47,22 @@ interface BookingItem {
   service_id?: string | null;
   service_title_snapshot?: string | null;
   service_description_snapshot?: string | null;
-  booking_mode: 'offline' | 'online';
+  booking_mode?: 'offline' | 'online';
   start_time: string;
-  end_time: string;
+  end_time?: string;
   duration_hours: number;
   meeting_location_name: string;
   meeting_location_address: string | null;
   gross_amount: number;
-  platform_fee_amount: number;
-  talent_gross_share: number;
+  platform_fee_amount?: number;
+  talent_gross_share?: number;
   status: string;
   payment_expires_at: string;
   // Legacy Xendit value remains readable for historical bookings only.
   payment_route: 'xendit' | 'manual_qris' | 'manual_bank_transfer' | null;
-  cancellation_reason: string | null;
+  cancellation_reason?: string | null;
   customer_completed_at: string | null;
-  talent_completed_at: string | null;
+  talent_completed_at?: string | null;
   created_at: string;
   // Enriched metadata
   talentName?: string;

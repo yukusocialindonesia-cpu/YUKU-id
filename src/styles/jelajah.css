@@ -607,3 +607,47 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
   }
 }
+
+/* Jelajah Android: compact category tiles, banner and filter rhythm.
+   Scope is native Jelajah only; Talent cards and other pages remain untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
+    box-sizing: border-box !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    max-height: 68px !important;
+    gap: 2px !important;
+    padding: 3px 4px !important;
+    border-radius: 13px !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button .yuku-activity-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button > span:last-child {
+    min-height: 22px !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky > div {
+    row-gap: 4px !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
+    margin-top: 8px !important;
+    margin-bottom: 6px !important;
+    max-height: 100px !important;
+    overflow: hidden !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+    border-radius: 14px !important;
+  }
+}

@@ -33,9 +33,9 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
     : variant === 'compact'
       ? 'h-9 w-9 rounded-xl'
       : 'h-10 w-10 rounded-xl';
-  // Mobile web Beranda follows Jelajah: white tile with a purple pictogram.
-  // Android-native keeps the purple tile with a white pictogram.
-  const usePurpleOnWhite = !isAndroidNative;
+  // Beranda uses the same purple tile and white pictogram on web and native.
+  // Jelajah keeps its compact white-tile treatment on mobile web.
+  const usePurpleOnWhite = variant !== 'home' && !isAndroidNative;
   const pictogramColor = usePurpleOnWhite ? '#6819C8' : '#FFFFFF';
   const tileClassName = `relative flex ${sizeClassName} shrink-0 items-center justify-center ${usePurpleOnWhite
     ? 'border border-[#ECE7F2] bg-white text-[#6819C8] shadow-[0_3px_9px_rgba(61,35,91,0.10)]'

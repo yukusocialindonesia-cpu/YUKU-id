@@ -100,7 +100,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       <main className="min-w-0 w-full flex-1">
         {children}
-        {currentPath !== '/' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
+        {currentPath !== '/' && currentPath !== '/profil-saya' && currentPath !== '/riwayat-booking' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
           <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>
             <SafetyPledgeBanner />
           </div>

@@ -690,11 +690,6 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
     box-sizing: border-box !important;
     display: flex !important;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    flex: 0 0 36px !important;
     align-items: center !important;
     justify-content: center !important;
     border: 1px solid #8B45DF !important;
@@ -706,10 +701,6 @@
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
     color: #FFFFFF !important;
     filter: brightness(0) invert(1) !important;
     transform: none !important;

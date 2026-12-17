@@ -607,3 +607,25 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
   }
 }
+
+/* Jelajah Android: match the compact mobile-web banner and filter rhythm.
+   Keep native category tiles at their existing 68px size and leave Talent cards untouched. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore .yuku-explore-filter-sticky > div {
+    row-gap: 4px !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
+    margin-top: 8px !important;
+    margin-bottom: 6px !important;
+    max-height: 100px !important;
+    overflow: hidden !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+    border-radius: 14px !important;
+  }
+}

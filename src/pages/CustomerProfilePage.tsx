@@ -13,6 +13,7 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
+  Pencil,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -56,6 +57,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     if (isAuthLoading) return;
@@ -254,6 +256,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         }
       }
       setSuccessMessage('Profil berhasil diperbarui.');
+      setIsEditing(false);
     } catch (error: any) {
       if (newlyUploadedAvatarPath) {
         const { error: cleanupError } = await supabase.storage.from('avatars').remove([newlyUploadedAvatarPath]);
@@ -327,7 +330,40 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           </button>
         </nav>
 
-        <form onSubmit={handleSave} className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]">
+        <section className="mb-4 overflow-hidden rounded-[26px] border border-[#E9E3F1] bg-white shadow-[0_12px_30px_-24px_rgba(45,20,80,0.35)] sm:hidden" aria-label="Ringkasan profil">
+          <div className="bg-gradient-to-r from-[#7024C9] to-[#4F168F] px-4 pb-5 pt-4 text-white">
+            <div className="flex items-center gap-3">
+              <div className="h-[68px] w-[68px] shrink-0 overflow-hidden rounded-2xl border-2 border-white/80 bg-white/15">
+                {currentAvatar ? <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><UserRound className="h-8 w-8 text-white" /></div>}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">Profil Member</p>
+                <h2 className="mt-1 truncate text-lg font-extrabold leading-tight">{profile.display_name || 'Member YUKU'}</h2>
+                <p className="mt-1 truncate text-xs text-white/80">{profile.city || 'Tambahkan kota Anda'}</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => setIsEditing(true)} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#7024C9] shadow-sm active:scale-[0.99]">
+              <Pencil className="h-4 w-4" /> Edit Profil
+            </button>
+          </div>
+          <div className="divide-y divide-[#F0ECF4] px-4">
+            <div className="flex items-center justify-between gap-3 py-3">
+              <span className="text-xs text-slate-500">Email akun</span><span className="max-w-[65%] break-all text-right text-xs font-semibold text-[#28133D]">{user.email || 'Tidak tersedia'}</span>
+            </div>
+            <div className="flex items-center justify-between gap-3 py-3">
+              <span className="text-xs text-slate-500">WhatsApp</span><span className="text-right text-xs font-semibold text-[#28133D]">{phoneNumber || 'Belum tersedia'}</span>
+            </div>
+            <div className="flex items-center justify-between gap-3 py-3">
+              <span className="text-xs text-slate-500">Jenis kelamin</span><span className="text-right text-xs font-semibold text-[#28133D]">{profile.gender || 'Belum diisi'}</span>
+            </div>
+            <div className="py-3">
+              <p className="text-xs text-slate-500">Tentang saya</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#28133D]">{profile.bio || 'Ceritakan sedikit tentang diri Anda.'}</p>
+            </div>
+          </div>
+        </section>
+
+        <form onSubmit={handleSave} className={`${isEditing ? 'block' : 'hidden'} sm:block bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]`}>
           <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">
             <div className="relative shrink-0">
               <div className="w-[76px] h-[76px] sm:w-24 sm:h-24 rounded-2xl sm:rounded-full bg-[#F3ECFB] sm:bg-[#F4F4F6] border-2 sm:border-[5px] border-white shadow-[0_8px_20px_rgba(76,29,149,0.12)] sm:shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-[#E9DDF8] sm:ring-purple-200 overflow-hidden flex items-center justify-center">
@@ -422,7 +458,8 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               </button>
             </div>
 
-            <div className="pt-2">
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+              <button type="button" onClick={() => setIsEditing(false)} className="min-h-11 w-full rounded-xl border border-[#E7E1EC] bg-white px-6 py-3 text-sm font-bold text-[#5B476D] sm:hidden">Batal</button>
               <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-11 sm:min-h-12 px-6 py-3 sm:py-3.5 rounded-xl bg-[#7024C9] hover:bg-[#5F17B7] active:scale-[0.98] text-white text-sm font-bold shadow-[0_8px_18px_-10px_rgba(112,36,201,0.75)] sm:shadow-sm transition-all disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}

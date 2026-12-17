@@ -309,6 +309,24 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-xs sm:text-sm text-white/80 sm:text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
+        <nav aria-label="Akses cepat profil" className="mb-4 grid grid-cols-3 gap-2 sm:hidden">
+          <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
+            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><FileText className="h-4 w-4" /></span>
+            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Riwayat</span>
+            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Booking</span>
+          </button>
+          <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
+            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><CheckCircle2 className="h-4 w-4" /></span>
+            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Verifikasi</span>
+            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Identitas</span>
+          </button>
+          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
+            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><KeyRound className="h-4 w-4" /></span>
+            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Keamanan</span>
+            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Kata sandi</span>
+          </button>
+        </nav>
+
         <form onSubmit={handleSave} className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]">
           <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">
             <div className="relative shrink-0">

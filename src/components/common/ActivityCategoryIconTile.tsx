@@ -43,6 +43,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   const tileStyle: React.CSSProperties = {
     background: 'linear-gradient(145deg, #6819C8 0%, #8528D8 100%)',
     border: '1px solid #8B45DF',
+    borderRadius: '50%',
     color: '#FFFFFF',
     boxShadow: '0 4px 10px rgba(65, 20, 110, 0.20)',
   };

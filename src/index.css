@@ -174,10 +174,6 @@
   .native-app .yuku-app-profile label {
     color: #292333 !important;
   }
-  .native-app .yuku-app-profile [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
 }
 
 
@@ -248,9 +244,6 @@
 
 /* Talent dashboard Android: compact, balanced layout without duplicate summary cards. */
 @media (max-width: 767px) {
-  .native-app .yuku-talent-dashboard .yuku-talent-mobile-metrics > :nth-child(4) {
-    grid-column: 1 / -1;
-  }
   .yuku-talent-dashboard .yuku-talent-booking-filters {
     display: flex;
     flex-wrap: nowrap;
@@ -262,7 +255,6 @@
     padding: .15rem .05rem .45rem;
     margin-inline: -.1rem;
   }
-  .yuku-talent-dashboard .yuku-talent-booking-filters::-webkit-scrollbar { display: none; }
   .yuku-talent-dashboard .yuku-talent-booking-filters > button {
     flex: 0 0 auto;
     min-height: 2.5rem;

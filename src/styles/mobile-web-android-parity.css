@@ -23,12 +23,12 @@
     background-image: none !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
+  html:not(.native-app) .yuku-home-activity-categories {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div {
+  html:not(.native-app) .yuku-home-activity-categories > div > div {
     padding: 8px 8px 9px !important;
     border: 1px solid #EEE5FA !important;
     border-radius: 17px !important;
@@ -36,25 +36,25 @@
     box-shadow: 0 6px 20px rgba(77, 35, 130, .07) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child {
+  html:not(.native-app) .yuku-home-activity-categories > div > div > div:first-child {
     margin-bottom: 6px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 {
+  html:not(.native-app) .yuku-home-activity-categories > div > div > div:first-child h2 {
     font-size: 16px !important;
     color: #4F159B !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > div > div > div:first-child h2 > svg {
+  html:not(.native-app) .yuku-home-activity-categories > div > div > div:first-child h2 > svg {
     display: none !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
+  html:not(.native-app) .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
     grid-auto-rows: minmax(78px, 1fr) !important;
     gap: 6px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
+  html:not(.native-app) .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button {
     min-height: 78px !important;
     gap: 4px !important;
     padding: 6px 3px !important;
@@ -66,7 +66,7 @@
 
   /* Category icon geometry and color are owned by ActivityCategoryIconTile. */
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
+  html:not(.native-app) .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     min-height: 24px !important;
     max-height: 25px !important;
     font-size: 10px !important;
@@ -942,23 +942,23 @@
 
 /* PHASE 9 — compact the actual Home activity category markup on mobile web. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-panel {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-panel {
     padding: 8px !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .055) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-panel > div:first-child {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-panel > div:first-child {
     margin-bottom: 6px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-grid {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 6px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card {
     min-height: 72px !important;
     gap: 4px !important;
     padding: 5px 3px !important;
@@ -967,7 +967,7 @@
 
   /* Category icon size is shared with Android through ActivityCategoryIconTile. */
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
     min-height: 22px !important;
     max-height: 24px !important;
     font-size: 9.5px !important;
@@ -1078,7 +1078,7 @@
    CSS-only and scoped to the Home category grid; native Android/iOS,
    desktop, Talent cards, navigation, and category behavior are untouched. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon {
     width: 42px !important;
     height: 42px !important;
     flex: 0 0 42px !important;
@@ -1089,19 +1089,19 @@
     box-shadow: 0 3px 8px rgba(65, 20, 110, .18) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon svg {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon svg {
     width: 23px !important;
     height: 23px !important;
     color: #FFFFFF !important;
     stroke: #FFFFFF !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card:active {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card:active {
     border-color: #CDAEF2 !important;
     background: #F8F2FF !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
+  html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
     color: #30243D !important;
   }
 }

@@ -766,7 +766,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className="text-[10px] font-medium text-slate-400">{useAndroidMobileLayout ? "Pilih kategori" : "Geser untuk melihat"}</span>
           </div>
           <div className="w-full">
-            <div className={useAndroidMobileLayout ? "grid grid-cols-4 gap-2 px-1" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+            <div className={useAndroidMobileLayout ? "grid grid-cols-3 min-[360px]:grid-cols-4 gap-2 px-1" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}

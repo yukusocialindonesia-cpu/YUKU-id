@@ -1,8 +1,61 @@
 -- Reassert least-privilege for both legacy QRIS Admin RPCs after historical
 -- migrations that may restore authenticated EXECUTE grants.
 --
--- Finance must use the supported wrappers, which check has_admin_permission
--- before invoking the legacy SECURITY DEFINER implementations as their owner.
+-- Clean timestamped migration replay does not include the retired numeric
+-- 999_final_replay_security_policy_scope.sql. Recreate the supported Finance
+-- wrappers here so a clean database has the same callable API as Production.
+CREATE OR REPLACE FUNCTION public.admin_update_qris_settings_finance(
+  p_is_active BOOLEAN,
+  p_image_path TEXT,
+  p_merchant_name TEXT DEFAULT NULL,
+  p_merchant_identifier TEXT DEFAULT NULL,
+  p_instructions TEXT DEFAULT NULL
+) RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: izin Finance diperlukan.';
+  END IF;
+  RETURN public.admin_update_qris_settings(
+    p_is_active, p_image_path, p_merchant_name, p_merchant_identifier, p_instructions
+  );
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.admin_review_qris_payment_finance(
+  p_submission_id UUID,
+  p_approve BOOLEAN,
+  p_admin_notes TEXT,
+  p_transfer_reference TEXT DEFAULT NULL
+) RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: izin Finance diperlukan.';
+  END IF;
+  RETURN public.admin_review_qris_payment(
+    p_submission_id, p_approve, p_admin_notes, p_transfer_reference
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.admin_update_qris_settings_finance(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_update_qris_settings_finance(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
+  TO authenticated;
+REVOKE ALL ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT)
+  TO authenticated;
+
+-- The wrappers above are the only supported authenticated QRIS Admin entry
+-- points. Legacy SECURITY DEFINER implementations remain internal.
 REVOKE ALL ON FUNCTION public.admin_update_qris_settings(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
   FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT)

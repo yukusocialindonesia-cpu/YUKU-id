@@ -450,21 +450,9 @@
     background: #FFFFFF !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
-    display: flex !important;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    flex: 0 0 36px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: 1px solid #E7E7EB !important;
-    border-radius: 11px !important;
-    background: #FFFFFF !important;
-    color: #6819C8 !important;
-    box-shadow: none !important;
-  }
-
+  /* Icon appearance is owned by ProfessionalServicesSection.tsx.
+     Keep layout sizing in this stylesheet, but do not override its purple tile,
+     white pictogram, rounded-xl corners, or raised shadow. */
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child svg {
     width: 20px !important;
     height: 20px !important;

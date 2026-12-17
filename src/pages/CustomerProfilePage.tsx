@@ -202,6 +202,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
     setIsSaving(true);
     let newlyUploadedAvatarPath: string | null = null;
+    let newlyUploadedAvatarUrl: string | null = null;
     try {
       let avatarUrl = profile.avatar_url;
       if (avatarFile) {
@@ -215,6 +216,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
         const { data: publicUrlData } = supabase.storage.from('avatars').getPublicUrl(filePath);
         avatarUrl = publicUrlData.publicUrl;
+        newlyUploadedAvatarUrl = avatarUrl;
       }
 
       const { data, error } = await supabase
@@ -258,7 +260,38 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       setSuccessMessage('Profil berhasil diperbarui.');
       setIsEditing(false);
     } catch (error: any) {
-      if (newlyUploadedAvatarPath) {
+      // The profile UPDATE may have committed even when the client lost its response.
+      // Reconcile before deleting the uploaded avatar to avoid leaving a broken URL.
+      if (newlyUploadedAvatarPath && newlyUploadedAvatarUrl) {
+        try {
+          const { data: reconciledProfile, error: reconcileError } = await supabase
+            .from('customer_profiles')
+            .select('id, display_name, avatar_url, city, gender, bio')
+            .eq('id', user.id)
+            .maybeSingle();
+
+          if (!reconcileError && reconciledProfile?.avatar_url === newlyUploadedAvatarUrl) {
+            setProfile(reconciledProfile as CustomerProfile);
+            setDisplayName(reconciledProfile.display_name || '');
+            setAvatarFile(null);
+            setIsEditing(false);
+            setSuccessMessage('Profil berhasil diperbarui.');
+            return;
+          }
+
+          // If reconciliation failed, preserve the upload rather than risk deleting
+          // a file that the committed profile row may already reference.
+          if (reconcileError) {
+            console.warn('YUKU: status penyimpanan profil belum dapat dipastikan; avatar baru dipertahankan.', reconcileError);
+            setErrorMessage('Status penyimpanan belum dapat dipastikan. Foto tetap disimpan sementara agar tidak merusak profil. Muat ulang halaman untuk memeriksa hasilnya.');
+            return;
+          }
+        } catch (reconcileError) {
+          console.warn('YUKU: status penyimpanan profil belum dapat dipastikan; avatar baru dipertahankan.', reconcileError);
+          setErrorMessage('Status penyimpanan belum dapat dipastikan. Foto tetap disimpan sementara agar tidak merusak profil. Muat ulang halaman untuk memeriksa hasilnya.');
+          return;
+        }
+
         const { error: cleanupError } = await supabase.storage.from('avatars').remove([newlyUploadedAvatarPath]);
         if (cleanupError) console.warn('YUKU: avatar baru gagal dibersihkan setelah penyimpanan profil gagal', cleanupError);
       }

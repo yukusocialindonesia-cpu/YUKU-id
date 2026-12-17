@@ -47,22 +47,22 @@ interface BookingItem {
   service_id?: string | null;
   service_title_snapshot?: string | null;
   service_description_snapshot?: string | null;
-  booking_mode: 'offline' | 'online';
+  booking_mode?: 'offline' | 'online';
   start_time: string;
-  end_time: string;
+  end_time?: string;
   duration_hours: number;
   meeting_location_name: string;
   meeting_location_address: string | null;
   gross_amount: number;
-  platform_fee_amount: number;
-  talent_gross_share: number;
+  platform_fee_amount?: number;
+  talent_gross_share?: number;
   status: string;
   payment_expires_at: string;
   // Legacy Xendit value remains readable for historical bookings only.
   payment_route: 'xendit' | 'manual_qris' | 'manual_bank_transfer' | null;
-  cancellation_reason: string | null;
+  cancellation_reason?: string | null;
   customer_completed_at: string | null;
-  talent_completed_at: string | null;
+  talent_completed_at?: string | null;
   created_at: string;
   // Enriched metadata
   talentName?: string;
@@ -168,7 +168,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       // 1. Fetch bookings for current user (handled safely by RLS)
       const { data: rawBookings, error: bookingsError } = await supabase
         .from('bookings')
-        .select('*')
+        // Request only fields used by the customer/talent history UI and actions.
+        // Avoid transferring unrelated internal booking columns to the browser.
+        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, created_at')
         .order('created_at', { ascending: false });
 
       if (bookingsError) {
@@ -272,7 +274,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           talentCity: talent?.city,
           customerName: customer?.display_name || 'Member YUKU',
           customerAvatar: customer?.avatar_url,
-          activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || b.activity_category_id,
+          activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Aktivitas YUKU',
           refund: refundMap.has(b.id)
             ? {
                 amount: Number(refundMap.get(b.id).refund_amount),
@@ -706,7 +708,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
               Manajemen Reservasi & Transaksi
             </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#1E0938] tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-black text-[#1E0938] tracking-tight">
               Riwayat Booking Saya
             </h1>
             <p className="text-xs text-slate-500 mt-1">

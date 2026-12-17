@@ -651,3 +651,53 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     border-radius: 14px !important;
   }
 }
+
+
+/* Android Jelajah visual polish — decorative only.
+   Preserve component dimensions, interactions, data, and all Talent card styles. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore h1 {
+    color: #292333 !important;
+    letter-spacing: -0.035em !important;
+    font-weight: 800 !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:first-child p {
+    color: #51475E !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
+    border-radius: 16px !important;
+    transition: border-color 160ms ease, box-shadow 160ms ease !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button[aria-pressed="false"] {
+    border-color: #E8E1EF !important;
+    box-shadow: 0 3px 10px rgba(48, 28, 68, 0.07), 0 1px 2px rgba(48, 28, 68, 0.04) !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button[aria-pressed="true"] {
+    background: linear-gradient(145deg, #7626D7 0%, #5A16AE 100%) !important;
+    border-color: #6819C8 !important;
+    box-shadow: 0 5px 13px rgba(104, 25, 200, 0.20) !important;
+  }
+
+  .native-app .yuku-app-explore [aria-label="Filter mode layanan"] button[aria-pressed="true"] {
+    background: linear-gradient(145deg, #7626D7 0%, #5A16AE 100%) !important;
+    box-shadow: 0 3px 9px rgba(104, 25, 200, 0.16) !important;
+  }
+
+  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 5px 15px rgba(48, 28, 68, 0.10) !important;
+  }
+
+  .native-app .yuku-app-explore select[aria-label="Urutkan talent"] {
+    border-radius: 999px !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(48, 28, 68, 0.06) !important;
+  }
+}

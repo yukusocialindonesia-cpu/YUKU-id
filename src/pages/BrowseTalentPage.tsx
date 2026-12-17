@@ -70,7 +70,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Platform identity must come from Capacitor, never viewport width.
   // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
-  const { iconUrl } = useBranding();
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());

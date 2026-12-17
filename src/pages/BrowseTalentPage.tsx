@@ -15,7 +15,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIcons';
 import { ActivityCategoryIconTile } from '../components/common/ActivityCategoryIconTile';
 import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
-import { DEFAULT_ICON } from '../utils/branding';
+
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -772,9 +772,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 aria-pressed={selectedActivity === 'all'}
                 className={`box-border flex ${isAndroidNative ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
-                <span className={`flex ${isAndroidNative ? "h-8 w-8 rounded-lg" : "h-10 w-10 rounded-xl"} shrink-0 items-center justify-center border border-[#ECE7F2] bg-white`}>
-                  <img src={DEFAULT_ICON} alt="YUKU" className={`${isAndroidNative ? "h-6 w-6" : "h-8 w-8"} object-contain`} loading="eager" />
-                </span>
+                <ActivityCategoryIconTile
+                  categoryKey="semua"
+                  iconName="friends"
+                  title="Semua"
+                  isAndroidNative={isAndroidNative}
+                  variant={isAndroidNative ? "compact" : "default"}
+                />
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
               </button>
               {categories.map((cat) => {

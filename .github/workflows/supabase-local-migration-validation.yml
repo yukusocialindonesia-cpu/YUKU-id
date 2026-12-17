@@ -44,6 +44,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/payment_methods_security_contract.sql
 
+      - name: Run QRIS Storage policy lifecycle contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/qris_storage_policy_contract.sql
+
       - name: Run payment route retirement contract
         shell: bash
         run: |

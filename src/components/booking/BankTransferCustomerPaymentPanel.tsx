@@ -131,7 +131,8 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
         setSuccess('Bukti transfer sudah tersimpan dan menunggu pemeriksaan Admin.');
       } else if (reconciliationError) {
         // If the reconciliation read also failed, the RPC may still have committed.
-        // Keep the uploaded object rather than risk deleting a referenced payment proof.
+        // Keep the uploaded object rather than risk deleting a referenced payment proof;
+        // a harmless orphan is safer than destroying evidence attached to a committed payment.
         setError('Status pengiriman belum dapat dipastikan. Bukti tetap disimpan sementara; muat ulang riwayat booking sebelum mencoba lagi.');
       } else {
         if (uploadedPath) {

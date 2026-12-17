@@ -79,6 +79,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/affiliate_admin_rate_contract.sql
 
+      - name: Run Affiliate settings audit contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/affiliate_settings_audit_contract.sql
+
       - name: Run account access snapshot contract
         shell: bash
         run: |

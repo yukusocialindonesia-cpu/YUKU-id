@@ -336,40 +336,40 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
     {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
     <div className="yuku-app-profile yuku-brand-canvas w-full min-w-0 min-h-[65vh] px-3 py-3 sm:px-4 sm:py-10">
       <div className="mx-auto w-full max-w-3xl">
-        <div className="mb-4 sm:mb-6 rounded-3xl bg-gradient-to-br from-[#7024C9] via-[#641DB5] to-[#451078] px-5 py-5 text-white shadow-[0_14px_32px_-20px_rgba(70,20,130,0.65)] sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:text-inherit sm:shadow-none">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-white sm:bg-[#F4F4F6] sm:border-[#E7E7EB] sm:text-[#6819C8]">
-            <UserRound className="w-3.5 h-3.5" />
+        <div className="mb-4 px-1 pt-1 sm:mb-6 sm:px-0 sm:pt-0">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#7024C9]">
+            <UserRound className="h-4 w-4" />
             Akun Member
           </div>
-          <h1 className="mt-3 text-xl sm:text-3xl font-black tracking-tight text-white sm:text-[#1E0938]">Profil Saya</h1>
-          <p className="mt-1 text-xs sm:text-sm text-white/80 sm:text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#241333] sm:text-3xl">Profil Saya</h1>
+          <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <section className="mb-4 overflow-hidden rounded-[26px] border border-[#E9E3F1] bg-white shadow-[0_12px_30px_-24px_rgba(45,20,80,0.35)] sm:hidden" aria-label="Ringkasan profil">
+        <section className="mb-4 overflow-hidden rounded-[24px] border border-[#EAE6EF] bg-white shadow-[0_8px_24px_-20px_rgba(40,19,61,0.35)] sm:hidden" aria-label="Ringkasan profil">
           {successMessage && <div role="status" aria-live="polite" className="mx-4 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800"><CheckCircle2 className="mr-1 inline h-4 w-4" />{successMessage}</div>}
-          <div className="bg-gradient-to-r from-[#7024C9] to-[#4F168F] px-4 pb-5 pt-4 text-white">
-            <div className="flex items-center gap-3">
-              <div className="h-[68px] w-[68px] shrink-0 overflow-hidden rounded-2xl border-2 border-white/80 bg-white/15">
-                {currentAvatar ? <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><UserRound className="h-8 w-8 text-white" /></div>}
+          <div className="p-4">
+            <div className="flex items-center gap-3.5">
+              <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-[#F3EFF8] shadow-[0_0_0_1px_#E8DDF3]">
+                {currentAvatar ? <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><UserRound className="h-8 w-8 text-[#7024C9]" /></div>}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">Profil Member</p>
-                <h2 className="mt-1 truncate text-lg font-extrabold leading-tight">{profile.display_name || 'Member YUKU'}</h2>
-                <p className="mt-1 truncate text-xs text-white/80">{profile.city || 'Tambahkan kota Anda'}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7024C9]">Profil Member</p>
+                <h2 className="mt-1 truncate text-xl font-extrabold leading-tight text-[#241333]">{profile.display_name || 'Member YUKU'}</h2>
+                <p className="mt-1 flex items-center gap-1 truncate text-sm text-slate-500"><MapPin className="h-3.5 w-3.5 shrink-0" />{profile.city || 'Tambahkan kota Anda'}</p>
               </div>
             </div>
-            <button type="button" onClick={() => setIsEditing(true)} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#7024C9] shadow-sm active:scale-[0.99]">
+            <button type="button" onClick={() => setIsEditing(true)} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#DCC9F0] bg-white px-4 text-sm font-bold text-[#6420A8] transition active:scale-[0.99]">
               <Pencil className="h-4 w-4" /> Edit Profil
             </button>
           </div>
-          <div className="divide-y divide-[#F0ECF4] px-4">
-            <div className="flex items-center justify-between gap-3 py-3">
-              <span className="text-xs text-slate-500">Email akun</span><span className="max-w-[65%] break-all text-right text-xs font-semibold text-[#28133D]">{user.email || 'Tidak tersedia'}</span>
+          <div className="border-t border-[#F0ECF3] px-4">
+            <div className="flex items-center justify-between gap-3 border-b border-[#F0ECF3] py-3">
+              <span className="text-xs text-slate-500">Email akun</span><span className="max-w-[68%] break-all text-right text-xs font-semibold text-[#28133D]">{user.email || 'Tidak tersedia'}</span>
             </div>
-            <div className="flex items-center justify-between gap-3 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-[#F0ECF3] py-3">
               <span className="text-xs text-slate-500">WhatsApp</span><span className="text-right text-xs font-semibold text-[#28133D]">{phoneNumber || 'Belum tersedia'}</span>
             </div>
-            <div className="flex items-center justify-between gap-3 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-[#F0ECF3] py-3">
               <span className="text-xs text-slate-500">Jenis kelamin</span><span className="text-right text-xs font-semibold text-[#28133D]">{profile.gender || 'Belum diisi'}</span>
             </div>
             <div className="py-3">
@@ -380,20 +380,20 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         </section>
 
         <nav aria-label="Akses cepat profil" className="mb-4 grid grid-cols-3 gap-2 sm:hidden">
-          <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
-            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><FileText className="h-4 w-4" /></span>
-            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Riwayat</span>
-            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Booking</span>
+          <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><FileText className="h-[18px] w-[18px]" /></span>
+            <span className="block text-xs font-bold leading-tight text-[#28133D]">Riwayat</span>
+            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Booking</span>
           </button>
-          <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
-            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><CheckCircle2 className="h-4 w-4" /></span>
-            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Verifikasi</span>
-            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Identitas</span>
+          <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><CheckCircle2 className="h-[18px] w-[18px]" /></span>
+            <span className="block text-xs font-bold leading-tight text-[#28133D]">Verifikasi</span>
+            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Identitas</span>
           </button>
-          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-w-0 rounded-2xl border border-[#E9E3F1] bg-white px-2.5 py-3 text-left shadow-[0_6px_18px_-16px_rgba(45,20,80,0.35)] transition active:scale-[0.98]">
-            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#7024C9]"><KeyRound className="h-4 w-4" /></span>
-            <span className="block text-[11px] font-bold leading-tight text-[#28133D]">Keamanan</span>
-            <span className="mt-1 block text-[10px] leading-tight text-slate-500">Kata sandi</span>
+          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><KeyRound className="h-[18px] w-[18px]" /></span>
+            <span className="block text-xs font-bold leading-tight text-[#28133D]">Keamanan</span>
+            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Kata sandi</span>
           </button>
         </nav>
 

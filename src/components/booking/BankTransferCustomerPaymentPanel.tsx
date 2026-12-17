@@ -28,6 +28,8 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  // Prevent duplicate submissions from rapid taps before React commits the busy state.
+  const submitLockRef = useRef(false);
   const onRouteClaimedRef = useRef(onRouteClaimed);
   onRouteClaimedRef.current = onRouteClaimed;
 
@@ -70,11 +72,32 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
   const countdown = left === null ? '' : `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
 
   const submit = async () => {
+    if (submitLockRef.current) return;
     if (left !== null && left <= 0) { setError('Waktu pembayaran sudah habis. Buat booking baru untuk melanjutkan.'); return; }
     if (!file) { setError('Pilih bukti transfer terlebih dahulu.'); return; }
+
+    submitLockRef.current = true;
     setBusy(true); setError(''); setSuccess('');
     let uploadedPath = '';
     try {
+      // Reconcile first: a previous request may already have been committed even
+      // if the client did not receive its response.
+      const { data: existingSubmission, error: existingSubmissionError } = await (supabase as any)
+        .from('bank_transfer_submissions')
+        .select('status,admin_notes,created_at')
+        .eq('booking_id', bookingId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (existingSubmissionError) throw existingSubmissionError;
+      if (existingSubmission?.status === 'pending_review') {
+        setSubmission(existingSubmission);
+        setFile(null);
+        setReference('');
+        setSuccess('Bukti transfer sudah terkirim. Tunggu pemeriksaan Admin; Anda tidak perlu mengunggah ulang.');
+        return;
+      }
+
       const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const path = `${bookingId}/${crypto.randomUUID()}.${ext}`;
       const { error: uploadError } = await supabase.storage.from('bank-transfer-payment-proofs')
@@ -90,9 +113,32 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
       setFile(null); setReference('');
       setSuccess('Bukti transfer terkirim. Pembayaran menunggu verifikasi Admin.');
     } catch (e: any) {
-      if (uploadedPath) await supabase.storage.from('bank-transfer-payment-proofs').remove([uploadedPath]);
-      setError(e?.message || 'Gagal mengirim bukti transfer.');
-    } finally { setBusy(false); }
+      // A timeout can occur after the database committed the submission.
+      // Never delete a proof that is already referenced by a saved submission.
+      const { data: confirmedSubmission } = await (supabase as any)
+        .from('bank_transfer_submissions')
+        .select('status,admin_notes,created_at')
+        .eq('booking_id', bookingId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (confirmedSubmission?.status === 'pending_review') {
+        setSubmission(confirmedSubmission);
+        setFile(null);
+        setReference('');
+        setError('');
+        setSuccess('Bukti transfer sudah tersimpan dan menunggu pemeriksaan Admin.');
+      } else {
+        if (uploadedPath) {
+          await supabase.storage.from('bank-transfer-payment-proofs').remove([uploadedPath]);
+        }
+        setError(e?.message || 'Gagal mengirim bukti transfer.');
+      }
+    } finally {
+      submitLockRef.current = false;
+      setBusy(false);
+    }
   };
 
   if (bookingStatus !== 'pending_payment' || (paymentRoute && paymentRoute !== 'manual_bank_transfer')) return null;

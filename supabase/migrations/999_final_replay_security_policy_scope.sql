@@ -641,3 +641,89 @@ BEGIN
   RETURN TRUE;
 END;
 $function$;
+
+
+-- Final QRIS API shape: the legacy numbered migrations recreate the old
+-- four-argument review RPC after timestamped migrations have run. Remove both
+-- old entry points here, after all legacy migrations, while retaining the
+-- five-argument Finance-gated RPC introduced by the QRIS notes separation.
+DROP FUNCTION IF EXISTS public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT);
+DROP FUNCTION IF EXISTS public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT);
+
+DO $$
+BEGIN
+  IF to_regprocedure('public.admin_review_qris_payment(uuid,boolean,text,text)') IS NOT NULL
+     OR to_regprocedure('public.admin_review_qris_payment_finance(uuid,boolean,text,text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'Legacy four-argument QRIS review RPC remains installed after final replay hardening';
+  END IF;
+  IF to_regprocedure('public.admin_review_qris_payment_finance(uuid,boolean,text,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'Supported five-argument Finance QRIS review RPC is missing';
+  END IF;
+END;
+$$;
+
+
+-- Reapply the QRIS customer column allowlist after legacy migration 28,
+-- which revokes table privileges during clean replay after timestamped files.
+-- This must be the final grant state for PostgREST authenticated clients.
+REVOKE ALL ON TABLE public.qris_payment_submissions FROM PUBLIC, anon, authenticated;
+REVOKE SELECT (admin_notes) ON TABLE public.qris_payment_submissions FROM PUBLIC, anon, authenticated;
+GRANT SELECT (
+  id, booking_id, customer_id, proof_storage_path, claimed_amount,
+  transfer_reference, status, reviewed_at, created_at
+) ON TABLE public.qris_payment_submissions TO authenticated;
+
+DO $$
+BEGIN
+  IF has_table_privilege('authenticated', 'public.qris_payment_submissions', 'SELECT')
+     OR has_column_privilege('authenticated', 'public.qris_payment_submissions', 'admin_notes', 'SELECT')
+     OR has_column_privilege('anon', 'public.qris_payment_submissions', 'admin_notes', 'SELECT')
+     OR NOT has_column_privilege('authenticated', 'public.qris_payment_submissions', 'status', 'SELECT') THEN
+    RAISE EXCEPTION 'Final QRIS submission grants are not least-privilege after legacy replay.';
+  END IF;
+END;
+$$;
+
+
+-- Reassert the customer-safe QRIS rejection notification after legacy
+-- numbered migrations, which can recreate the older admin_notes-based body.
+CREATE OR REPLACE FUNCTION public.notify_qris_proof_rejected()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF TG_OP = 'UPDATE'
+     AND NEW.status = 'rejected'
+     AND OLD.status IS DISTINCT FROM NEW.status THEN
+    PERFORM public.create_in_app_notification(
+      NEW.customer_id,
+      'Bukti Pembayaran QRIS Ditolak',
+      COALESCE(
+        NULLIF(trim(NEW.customer_message), ''),
+        'Bukti pembayaran untuk booking Anda ditolak oleh Admin. Silakan periksa kembali bukti pembayaran.'
+      ),
+      'payment_status'::public.notification_type,
+      jsonb_build_object(
+        'booking_id', NEW.booking_id,
+        'submission_id', NEW.id,
+        'route', '/riwayat-booking'
+      )
+    );
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DO $$
+DECLARE
+  v_notification_definition text;
+BEGIN
+  v_notification_definition := pg_get_functiondef('public.notify_qris_proof_rejected()'::regprocedure);
+  IF position('customer_message' IN v_notification_definition) = 0
+     OR position('admin_notes' IN v_notification_definition) > 0 THEN
+    RAISE EXCEPTION 'Final QRIS rejection notification must use only customer_message.';
+  END IF;
+END;
+$$;

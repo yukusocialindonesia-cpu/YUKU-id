@@ -10,7 +10,7 @@ export const QrisAdminPanel: React.FC = () => {
   const [file, setFile] = useState<File | null>(null); const [merchant, setMerchant] = useState(''); const [identifier, setIdentifier] = useState('');
   const [instructions, setInstructions] = useState('Scan QRIS, bayar sesuai nominal, lalu unggah bukti pembayaran.');
   const [bookingStatus, setBookingStatus] = useState<Record<string, string>>({});
-  const [dialog, setDialog] = useState<{ row: any; approve: boolean } | null>(null); const [dialogNotes, setDialogNotes] = useState(''); const [dialogRef, setDialogRef] = useState(''); const [dialogError, setDialogError] = useState('');
+  const [dialog, setDialog] = useState<{ row: any; approve: boolean } | null>(null); const [dialogNotes, setDialogNotes] = useState(''); const [dialogCustomerMessage, setDialogCustomerMessage] = useState(''); const [dialogRef, setDialogRef] = useState(''); const [dialogError, setDialogError] = useState('');
   const [active, setActive] = useState(false); const [busy, setBusy] = useState(false); const [loading, setLoading] = useState(false); const [loadError, setLoadError] = useState(''); const [message, setMessage] = useState(''); const [error, setError] = useState('');
   const load = useCallback(async () => {
     const requestId = ++loadRequestIdRef.current;
@@ -19,13 +19,19 @@ export const QrisAdminPanel: React.FC = () => {
     try {
       const [cfgResult, submissionsResult] = await Promise.all([
         db.from('qris_payment_settings').select('*').eq('id', true).maybeSingle(),
-        db.from('qris_payment_submissions').select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,admin_notes,created_at,reviewed_at').order('created_at', { ascending: false }).limit(50),
+        db.from('qris_payment_submissions').select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at,reviewed_at').order('created_at', { ascending: false }).limit(50),
       ]);
       if (cfgResult.error) throw cfgResult.error;
       if (submissionsResult.error) throw submissionsResult.error;
       if (requestId !== loadRequestIdRef.current) return;
       const cfg = cfgResult.data;
-      const allSubmissions = submissionsResult.data || [];
+      const baseSubmissions = submissionsResult.data || [];
+      const notesResult = baseSubmissions.length > 0
+        ? await db.rpc('admin_list_qris_submission_notes_finance', { p_submission_ids: baseSubmissions.map((r: any) => r.id) })
+        : { data: [], error: null };
+      if (notesResult.error) throw notesResult.error;
+      const notesById = new Map((notesResult.data || []).map((r: any) => [r.submission_id, r.admin_notes]));
+      const allSubmissions = baseSubmissions.map((r: any) => ({ ...r, admin_notes: notesById.get(r.id) || null }));
       const submissions = allSubmissions.filter((r: any) => r.status === 'pending_review').sort((a: any, b: any) => Date.parse(a.created_at) - Date.parse(b.created_at));
       const reviewedSubmissions = allSubmissions.filter((r: any) => r.status !== 'pending_review');
       const ids = Array.from(new Set(submissions.map((r: any) => r.booking_id)));
@@ -62,16 +68,16 @@ export const QrisAdminPanel: React.FC = () => {
       setMessage('Pengaturan QRIS berhasil disimpan. Gambar lama tetap tersimpan sebagai versi historis.'); setFile(null); await load();
     } catch (e: any) { setError(e?.message || 'Gagal menyimpan QRIS.'); } finally { setBusy(false); }
   };
-  const openDialog = (row: any, approve: boolean) => { setDialog({ row, approve }); setDialogNotes(''); setDialogRef(''); setDialogError(''); };
+  const openDialog = (row: any, approve: boolean) => { setDialog({ row, approve }); setDialogNotes(''); setDialogCustomerMessage(''); setDialogRef(''); setDialogError(''); };
   const closeDialog = () => { if (!busy) setDialog(null); };
   const confirmDialog = async () => {
     if (!dialog) return;
     const { row, approve } = dialog;
-    if (!approve && !dialogNotes.trim()) { setDialogError('Alasan penolakan wajib diisi.'); return; }
+    if (!approve && !dialogCustomerMessage.trim()) { setDialogError('Alasan yang ditampilkan kepada Customer wajib diisi.'); return; }
     if (approve && !dialogRef.trim()) { setDialogError('Referensi transaksi wajib diisi.'); return; }
     setBusy(true); setError(''); setMessage(''); setDialogError('');
     try {
-      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim() || null, p_transfer_reference: approve ? dialogRef.trim() : null });
+      const { error: rpcError } = await (supabase as any).rpc('admin_review_qris_payment_finance', { p_submission_id: row.id, p_approve: approve, p_admin_notes: dialogNotes.trim() || null, p_transfer_reference: approve ? dialogRef.trim() : null, p_customer_message: approve ? null : dialogCustomerMessage.trim() });
       if (rpcError) throw rpcError;
       setDialog(null);
       setMessage(approve ? 'Pembayaran disahkan dan masuk escrow.' : 'Bukti ditolak; Customer dapat mengirim bukti baru.');
@@ -142,7 +148,8 @@ export const QrisAdminPanel: React.FC = () => {
     >
       {dialog && <div className="space-y-3">
         <p className="text-xs leading-relaxed text-slate-500">Nominal: <strong>{formatRupiah(Number(dialog.row.claimed_amount))}</strong>{dialog.approve ? ' — pastikan dana benar-benar sudah masuk di akun merchant/bank.' : ''}</p>
-        <label className="block text-xs font-bold text-slate-700">{dialog.approve ? 'Catatan verifikasi (wajib)' : 'Alasan penolakan (wajib)'}<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>
+        <label className="block text-xs font-bold text-slate-700">Catatan internal Finance (opsional, tidak ditampilkan ke Customer)<textarea value={dialogNotes} onChange={e => setDialogNotes(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>
+        {!dialog.approve && <label className="block text-xs font-bold text-slate-700">Alasan penolakan untuk Customer (wajib)<textarea value={dialogCustomerMessage} onChange={e => setDialogCustomerMessage(e.target.value)} rows={3} maxLength={500} className="mt-1 min-h-24 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>}
         {dialog.approve && <label className="block text-xs font-bold text-slate-700">Referensi transaksi di akun merchant/bank (wajib)<input value={dialogRef} onChange={e => setDialogRef(e.target.value)} maxLength={100} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 p-3 text-sm font-normal" /></label>}
         {dialogError && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{dialogError}</p>}
       </div>}

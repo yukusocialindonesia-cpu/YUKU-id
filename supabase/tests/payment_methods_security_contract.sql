@@ -51,7 +51,7 @@ BEGIN
      OR to_regprocedure('public.get_bank_transfer_booking_statuses(uuid[])') IS NULL
      OR to_regprocedure('public.submit_qris_payment_proof(uuid,text,bigint,text)') IS NULL
      OR to_regprocedure('public.admin_update_qris_settings_finance(boolean,text,text,text,text)') IS NULL
-     OR to_regprocedure('public.admin_review_qris_payment_finance(uuid,boolean,text,text)') IS NULL
+     OR to_regprocedure('public.admin_review_qris_payment_finance(uuid,boolean,text,text,text)') IS NULL
   THEN
     RAISE EXCEPTION 'One or more supported manual payment RPCs are missing';
   END IF;
@@ -73,7 +73,7 @@ BEGIN
     'admin_review_bank_transfer_payment(uuid,boolean,text,text)',
     'get_bank_transfer_booking_statuses(uuid[])',
     'admin_update_qris_settings_finance(boolean,text,text,text,text)',
-    'admin_review_qris_payment_finance(uuid,boolean,text,text)'
+    'admin_review_qris_payment_finance(uuid,boolean,text,text,text)'
   ] LOOP
     IF has_function_privilege('anon', 'public.' || v_name, 'EXECUTE')
        OR NOT has_function_privilege('authenticated', 'public.' || v_name, 'EXECUTE') THEN
@@ -93,17 +93,41 @@ BEGIN
   IF position('has_admin_permission' IN v_def) = 0 OR position('finance' IN v_def) = 0 THEN
     RAISE EXCEPTION 'QRIS settings wrapper lacks Finance authorization';
   END IF;
-  v_def := pg_get_functiondef('public.admin_review_qris_payment_finance(uuid,boolean,text,text)'::regprocedure);
+  v_def := pg_get_functiondef('public.admin_review_qris_payment_finance(uuid,boolean,text,text,text)'::regprocedure);
   IF position('has_admin_permission' IN v_def) = 0 OR position('finance' IN v_def) = 0 THEN
     RAISE EXCEPTION 'QRIS review wrapper lacks Finance authorization';
   END IF;
 
-  -- The legacy QRIS Admin RPCs must not remain directly callable by authenticated users.
+  -- Legacy QRIS implementations must not be directly callable by browser roles.
   IF has_function_privilege('anon', 'public.admin_update_qris_settings(boolean,text,text,text,text)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.admin_update_qris_settings(boolean,text,text,text,text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.admin_review_qris_payment(uuid,boolean,text,text,text)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.admin_review_qris_payment(uuid,boolean,text,text,text)', 'EXECUTE')
      OR has_function_privilege('anon', 'public.admin_review_qris_payment(uuid,boolean,text,text)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.admin_review_qris_payment(uuid,boolean,text,text)', 'EXECUTE') THEN
     RAISE EXCEPTION 'Legacy QRIS Admin RPC remains directly executable';
+  END IF;
+
+  IF to_regprocedure('public.admin_review_qris_payment(uuid,boolean,text,text)') IS NOT NULL
+     OR to_regprocedure('public.admin_review_qris_payment_finance(uuid,boolean,text,text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'Legacy four-argument QRIS review RPC remains installed';
+  END IF;
+
+  -- Internal Finance notes are not directly readable by authenticated clients.
+  IF has_table_privilege('authenticated', 'public.qris_payment_submissions', 'SELECT')
+     OR has_column_privilege('authenticated', 'public.qris_payment_submissions', 'admin_notes', 'SELECT')
+     OR has_column_privilege('anon', 'public.qris_payment_submissions', 'admin_notes', 'SELECT')
+     OR NOT has_column_privilege('authenticated', 'public.qris_payment_submissions', 'status', 'SELECT') THEN
+    RAISE EXCEPTION 'QRIS submission column grants are not least-privilege';
+  END IF;
+  IF to_regprocedure('public.admin_list_qris_submission_notes_finance(uuid[])') IS NULL
+     OR has_function_privilege('anon', 'public.admin_list_qris_submission_notes_finance(uuid[])', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.admin_list_qris_submission_notes_finance(uuid[])', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Finance-only QRIS notes reader is missing or incorrectly granted';
+  END IF;
+  v_def := pg_get_functiondef('public.notify_qris_proof_rejected()'::regprocedure);
+  IF position('customer_message' IN v_def) = 0 OR position('admin_notes' IN v_def) > 0 THEN
+    RAISE EXCEPTION 'QRIS rejection notification must use only the customer-facing message';
   END IF;
 
   -- Server settlement must not be callable by browser roles.

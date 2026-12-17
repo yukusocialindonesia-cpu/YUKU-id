@@ -1,51 +1,20 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// The single primary logo and the small app icon are loaded from Admin branding.
-export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
-export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
-const BRANDING_CACHE_KEY = 'yuku_branding_cache_v4';
-
-// Remove the obsolete branding cache left by previous app versions.
-// Android WebView localStorage survives APK updates, so this must run on startup.
+// Remove legacy branding-only cache from Android WebView and mobile browsers.
+// Do not clear unrelated app storage (sessions, drafts, preferences, etc.).
 try {
   if (typeof window !== 'undefined') {
     window.localStorage.removeItem('yuku_branding_cache_v3');
+    window.localStorage.removeItem('yuku_branding_cache_v4');
   }
 } catch {
-  // Storage may be unavailable; the versioned cache key prevents stale reads.
+  // Storage can be unavailable in restricted WebView contexts.
 }
 
-function readBrandingCache(): Branding | null {
-  try {
-    if (typeof window === 'undefined') return null;
-    const raw = window.localStorage.getItem(BRANDING_CACHE_KEY);
-    if (!raw) return null;
-    const value: unknown = JSON.parse(raw);
-    if (!value || typeof value !== 'object') return null;
-    const cached = value as Partial<Branding>;
-    if (
-      typeof cached.logoUrl !== 'string' ||
-      typeof cached.iconUrl !== 'string'
-    ) return null;
-    return {
-      logoUrl: cached.logoUrl,
-      iconUrl: cached.iconUrl,
-    };
-  } catch {
-    return null;
-  }
-}
-
-function writeBrandingCache(value: Branding) {
-  try {
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(BRANDING_CACHE_KEY, JSON.stringify(value));
-    }
-  } catch {
-    // Branding cache is optional; Supabase remains the source of truth.
-  }
-}
+// Do not restore persisted branding before the current Admin value is verified.
+export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
+export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 
 export interface Branding {
   logoUrl: string;
@@ -56,19 +25,14 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Render the latest Admin-uploaded Android header logo immediately, without waiting for Supabase.
-let current: Branding = readBrandingCache() ?? {
-  logoUrl: DEFAULT_LOGO,
-  iconUrl: DEFAULT_ICON,
-};
-// Do not reveal a persisted logo before the current Admin branding has been checked.
-// APK updates do not clear WebView localStorage, so older cache entries can survive installs.
+// Empty URLs keep the logo hidden until a valid Admin asset is available.
+let current: Branding = { logoUrl: '', iconUrl: '' };
 let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
-const toUrl = (path: string | null | undefined, fallback: string, version?: string | null) => {
-  if (!path) return fallback;
+const toUrl = (path: string | null | undefined, version?: string | null) => {
+  if (!path) return '';
   const publicUrl = supabase.storage.from('branding').getPublicUrl(path).data.publicUrl;
   if (!version) return publicUrl;
   const url = new URL(publicUrl);
@@ -88,23 +52,23 @@ export async function refreshBranding(): Promise<void> {
       .eq('id', true)
       .maybeSingle();
 
+    // Fail closed: never reveal a stale WebView cache or a bundled legacy logo.
     if (error || !data) {
-      // Keep the latest known Admin logo visible if branding cannot be fetched.
-      loaded = true;
+      current = { logoUrl: '', iconUrl: '' };
+      loaded = false;
       notifyBranding();
       return;
     }
 
     current = {
-      logoUrl: toUrl(data.logo_path, DEFAULT_LOGO, data.updated_at),
-      iconUrl: toUrl(data.icon_path, DEFAULT_ICON, data.updated_at),
+      logoUrl: toUrl(data.logo_path, data.updated_at),
+      iconUrl: toUrl(data.icon_path, data.updated_at),
     };
-    writeBrandingCache(current);
     loaded = true;
     notifyBranding();
   } catch {
-    // Keep the latest known Admin logo visible if branding cannot be fetched.
-    loaded = true;
+    current = { logoUrl: '', iconUrl: '' };
+    loaded = false;
     notifyBranding();
   } finally {
     inflight = null;

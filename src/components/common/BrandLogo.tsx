@@ -1,5 +1,5 @@
 import React from 'react';
-import { DEFAULT_ICON, DEFAULT_LOGO, useBranding } from '../../utils/branding';
+import { useBranding } from '../../utils/branding';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -12,20 +12,8 @@ interface BrandLogoProps {
   onClick?: () => void;
 }
 
-const fallbackBrokenImage = (
-  event: React.SyntheticEvent<HTMLImageElement>,
-  fallback: string,
-) => {
-  const image = event.currentTarget;
-  // A failed Admin-uploaded asset must not make the brand disappear.
-  // Retry once with the bundled YUKU asset; hide only if that also fails.
-  if (image.dataset.fallbackAttempted !== 'true' && image.src !== new URL(fallback, window.location.href).href) {
-    image.dataset.fallbackAttempted = 'true';
-    image.src = fallback;
-    image.style.visibility = 'visible';
-    return;
-  }
-  image.style.visibility = 'hidden';
+const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+  event.currentTarget.style.visibility = 'hidden';
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -39,7 +27,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   onClick,
 }) => {
   const { logoUrl, iconUrl, isLoaded } = useBranding();
-  // Keep the logo area reserved, but do not flash a stale cached/default logo.
   const heightClasses = {
     sm: 'h-8',
     md: 'h-14',
@@ -62,19 +49,19 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           onClick ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
         } ${className}`}
       >
-        <img
-          src={iconUrl}
-          alt="YUKU"
-          className={`${iconSizes[size]} object-contain transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-          loading="eager"
-          onError={(event) => fallbackBrokenImage(event, DEFAULT_ICON)}
-        />
+        {iconUrl && (
+          <img
+            src={iconUrl}
+            alt="YUKU"
+            className={`${iconSizes[size]} object-contain transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+            loading="eager"
+            onError={hideBrokenImage}
+          />
+        )}
       </div>
     );
   }
 
-  // On dark surfaces (e.g. Footer & dark banners), display the authentic logo inside
-  // a crisp, refined white surface badge to preserve 100% of the authentic brand colors
   if (inverted) {
     return (
       <div
@@ -84,13 +71,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         } ${className}`}
       >
         <div className="bg-white/95 rounded-2xl px-3.5 py-2 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.38)] ring-1 ring-white/70 inline-flex items-center border border-white/80 backdrop-blur-xl">
-          <img
-            src={srcOverride || logoUrl}
-            alt="YUKU — Real Friends. Real Moments."
-            className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
-            loading="eager"
-            onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
-          />
+          {(srcOverride || logoUrl) && (
+            <img
+              src={srcOverride || logoUrl}
+              alt="YUKU — Real Friends. Real Moments."
+              className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
+              loading="eager"
+              onError={hideBrokenImage}
+            />
+          )}
         </div>
       </div>
     );
@@ -103,13 +92,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         onClick ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
       } ${className}`}
     >
-      <img
-        src={logoUrl}
-        alt="YUKU — Real Friends. Real Moments."
-        className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-        loading="eager"
-        onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
-      />
+      {logoUrl && (
+        <img
+          src={logoUrl}
+          alt="YUKU — Real Friends. Real Moments."
+          className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+          loading="eager"
+          onError={hideBrokenImage}
+        />
+      )}
     </div>
   );
 };

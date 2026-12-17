@@ -2124,7 +2124,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
         <section className="yuku-talent-android-overview space-y-3" aria-label="Ringkasan Dashboard Talent">
-          <div className="flex items-center gap-3 rounded-2xl bg-white p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm">
             <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
               {profile?.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" /> : <User className="m-auto mt-5 h-8 w-8 text-[#6819C8]" />}
             </div>
@@ -2146,8 +2146,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button type="button" onClick={() => setActiveTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
 
-          <div className="grid min-h-[96px] grid-cols-3 items-center divide-x divide-slate-200 rounded-xl bg-white py-3 text-center">
-            <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Total Selesai</span></div>
+          <div className="grid min-h-[96px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-3 text-center shadow-sm">
+            <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Total Selesai</span></div>
             <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Jam</span></div>
             <div className="px-1"><strong className="block text-[28px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Pesanan</span></div>
           </div>
@@ -2205,7 +2205,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <ChevronRight className="h-4 w-4 shrink-0 text-[#7024C9]" />
           </button>
 
-          <div className="grid grid-cols-4 gap-x-2 gap-y-4 rounded-2xl bg-white px-2 py-3">
+          <div className="grid grid-cols-4 gap-x-2 gap-y-3 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2.5">
             {[
               { label: 'Ubah Tarif & Bio', icon: <Settings className="h-6 w-6" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
               { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-6 w-6" />, action: handleToggleBookingAvailability, tone: 'green' },
@@ -2216,19 +2216,19 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { label: 'Pengaturan', icon: <Settings className="h-6 w-6" />, action: () => setActiveTab('profile'), tone: 'slate' },
               { label: 'Layanan', icon: <Sparkles className="h-6 w-6" />, action: () => setActiveTab('services'), tone: 'violet' },
             ].map((item) => (
-              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
-                <span className="min-h-8 text-[10px] font-semibold leading-tight text-slate-800">{item.label}</span>
+              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-purple-100 bg-white px-1 py-3 text-center shadow-[0_4px_14px_-12px_rgba(76,29,149,.35)] transition-transform active:scale-[.98]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
+                <span className="min-h-8 text-[11px] font-semibold leading-tight text-slate-800">{item.label}</span>
               </button>
             ))}
           </div>
 
-          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl bg-purple-50 px-3 py-2 text-left text-xs">
+          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-2xl border border-purple-100 bg-[#F8F4FC] px-3.5 py-3 text-left text-xs shadow-sm">
             <span className="font-semibold text-slate-700">Jadwal terkonfirmasi</span>
             <span className="font-extrabold text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length} <ChevronRight className="inline h-3.5 w-3.5" /></span>
           </button>
 
-          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left shadow-sm">
+          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3.5 text-left shadow-sm">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><FileCheck className="h-6 w-6" /></span>
             <span className="min-w-0 flex-1"><strong className="block text-sm text-slate-900">Bio</strong><span className="mt-1 block line-clamp-2 text-xs text-slate-500">{profile?.bio || profile?.headline || 'Tambahkan bio agar Member mengenal Anda.'}</span></span>
             <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>

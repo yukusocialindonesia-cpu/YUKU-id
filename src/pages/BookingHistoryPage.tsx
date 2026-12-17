@@ -168,7 +168,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       // 1. Fetch bookings for current user (handled safely by RLS)
       const { data: rawBookings, error: bookingsError } = await supabase
         .from('bookings')
-        .select('*')
+        // Request only fields used by the customer/talent history UI and actions.
+        // Avoid transferring unrelated internal booking columns to the browser.
+        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_id, service_title_snapshot, service_description_snapshot, booking_mode, start_time, end_time, duration_hours, meeting_location_name, meeting_location_address, gross_amount, platform_fee_amount, talent_gross_share, status, payment_expires_at, payment_route, cancellation_reason, customer_completed_at, talent_completed_at, created_at')
         .order('created_at', { ascending: false });
 
       if (bookingsError) {
@@ -706,7 +708,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
               Manajemen Reservasi & Transaksi
             </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#1E0938] tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-black text-[#1E0938] tracking-tight">
               Riwayat Booking Saya
             </h1>
             <p className="text-xs text-slate-500 mt-1">

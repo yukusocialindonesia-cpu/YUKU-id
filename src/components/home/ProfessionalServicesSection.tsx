@@ -150,7 +150,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                       boxShadow: '0 4px 10px rgba(65, 20, 110, 0.20)',
                     }}
                   >
-                    <YukuIcon name={iconName} className="h-5 w-5 sm:h-6 sm:w-6" variant="tile" />
+                    <YukuIcon name={iconName} className="h-5 w-5 sm:h-6 sm:w-6" variant="plain" />
                   </span>
                   <span className={isAndroidNative ? "min-w-0 flex-1" : "flex w-full items-center justify-between gap-2"}>
                     <span className={isAndroidNative ? "block text-[11px] font-extrabold leading-snug text-[#24212A] sm:text-sm" : "min-w-0 text-[12px] font-extrabold leading-snug text-[#24212A] sm:text-sm"}>{category.title}</span>

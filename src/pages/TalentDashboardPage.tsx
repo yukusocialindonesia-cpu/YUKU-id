@@ -2130,7 +2130,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <h1 className="text-lg font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
+                <h1 className="text-[17px] font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
                 {talentApprovalStatus === 'approved' ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="h-3 w-3" />{talentApprovalLabel}</span>
                 ) : (
@@ -2147,14 +2147,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
 
           <div className="grid min-h-[82px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
-            <div className="px-1"><strong className="block text-[25px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Total Selesai</span></div>
-            <div className="px-1"><strong className="block text-[25px] font-black leading-tight text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Jam</span></div>
-            <div className="px-1"><strong className="block text-[25px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="mt-1 block text-[14px] leading-tight text-slate-500">Pesanan</span></div>
+            <div className="px-1"><strong className="block text-[20px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Total Selesai</span></div>
+            <div className="px-1"><strong className="block text-[20px] font-black leading-tight text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Jam</span></div>
+            <div className="px-1"><strong className="block text-[25px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Pesanan</span></div>
           </div>
 
           <button type="button" onClick={() => setIsEditProfileModalOpen(true)} disabled={isLoadingData || profileDataUnavailable} className="yuku-talent-hourly-banner flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-[#7024C9] via-[#6B20C8] to-[#4D12A8] p-4 text-left text-white shadow-md disabled:opacity-60">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20"><Clock className="h-6 w-6" /></span>
-            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Tarif per Jam</span><strong className="mt-1 block text-2xl font-black">{profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'} <span className="text-xs font-medium">/ jam</span></strong></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Tarif per Jam</span><strong className="mt-1 block text-[23px] font-black">{profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'} <span className="text-xs font-medium">/ jam</span></strong></span>
             <span className="rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-[#53169D]">{profile?.is_accepting_bookings ? '● Tersedia menerima booking' : 'Booking dijeda'}</span>
             <ChevronRight className="h-5 w-5 shrink-0" />
           </button>
@@ -2174,7 +2174,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
             <div className="mt-2.5 rounded-xl bg-[#F8F4FC] p-2.5">
               <span className="block text-xs font-semibold text-slate-500">Saldo siap dicairkan</span>
-              <strong className="mt-1 block break-words text-[clamp(1.3rem,5.5vw,1.65rem)] font-black leading-tight tracking-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
+              <strong className="mt-1 block break-words text-[clamp(1.35rem,5.8vw,1.45rem)] font-black leading-tight tracking-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
               <span className="mt-1 block text-[11px] leading-snug text-slate-500">Minimum pencairan Rp100.000.</span>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -2201,7 +2201,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <strong className="block text-sm font-extrabold text-slate-900">Perlu Tanggapan</strong>
               <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">Reservasi yang menunggu persetujuan</span>
             </span>
-            <strong className="text-2xl font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
+            <strong className="text-[20px] font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
             <ChevronRight className="h-4 w-4 shrink-0 text-[#7024C9]" />
           </button>
 

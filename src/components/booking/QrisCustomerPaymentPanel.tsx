@@ -127,7 +127,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
             .maybeSingle(),
 
           db.from('qris_payment_submissions')
-            .select('status,admin_notes,created_at')
+            .select('status,created_at')
             .eq('booking_id', bookingId)
             .order('created_at', { ascending: false })
             .limit(1)
@@ -217,7 +217,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
       // reached the database even if the client lost its response.
       const { data: existingSubmission, error: existingSubmissionError } = await (supabase as any)
         .from('qris_payment_submissions')
-        .select('status,admin_notes,created_at')
+        .select('status,created_at')
         .eq('booking_id', bookingId)
         .order('created_at', { ascending: false })
         .limit(1)
@@ -292,7 +292,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
       // Never delete a file that is already referenced by a saved submission.
       const { data: confirmedSubmission, error: reconciliationError } = await (supabase as any)
         .from('qris_payment_submissions')
-        .select('status,admin_notes,created_at,proof_storage_path')
+        .select('status,created_at,proof_storage_path')
         .eq('booking_id', bookingId)
         .order('created_at', { ascending: false })
         .limit(1)
@@ -382,12 +382,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
       {submission?.status === 'rejected' && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
           <div className="font-bold">Bukti pembayaran perlu diperbaiki</div>
-          <p className="mt-1">Admin belum dapat memverifikasi bukti sebelumnya. Silakan periksa catatan Admin, lalu kirim bukti yang sesuai.</p>
-          {submission.admin_notes && (
-            <p className="mt-2 rounded-lg bg-white/80 p-2 text-rose-900">
-              <strong>Catatan Admin:</strong> {submission.admin_notes}
-            </p>
-          )}
+          <p className="mt-1">Admin belum dapat memverifikasi bukti sebelumnya. Silakan periksa kembali bukti dan nomor referensi transaksi, lalu kirim bukti yang sesuai.</p>
         </div>
       )}
     <div className="mt-4 space-y-4 rounded-2xl border border-[#E7E7EB] bg-white p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-5">

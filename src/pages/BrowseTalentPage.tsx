@@ -777,7 +777,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   categoryKey="semua"
                   iconName="friends"
                   title="Semua"
-                  useAndroidMobileLayout={useAndroidMobileLayout}
+                  isAndroidNative={useAndroidMobileLayout}
                   variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
@@ -798,7 +798,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       iconName={cat.iconName}
                       title={cat.title}
                       isAndroidNative={useAndroidMobileLayout}
-                      variant={useAndroidCategoryVisuals ? "compact" : "default"}
+                      variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
                     <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>

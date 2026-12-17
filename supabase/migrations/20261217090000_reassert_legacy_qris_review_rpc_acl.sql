@@ -1,15 +1,26 @@
--- Reassert the QRIS legacy RPC restriction after historical migrations that
--- may restore authenticated EXECUTE on the legacy function.
+-- Reassert least-privilege for both legacy QRIS Admin RPCs after historical
+-- migrations that may restore authenticated EXECUTE grants.
 --
--- The supported Finance wrapper remains executable by authenticated users and
--- performs its own has_admin_permission('finance') authorization check before
--- invoking this SECURITY DEFINER function as its owner.
+-- Finance must use the supported wrappers, which check has_admin_permission
+-- before invoking the legacy SECURITY DEFINER implementations as their owner.
+REVOKE ALL ON FUNCTION public.admin_update_qris_settings(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
+  FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT)
   FROM PUBLIC, anon, authenticated;
 
 DO $$
 BEGIN
   IF has_function_privilege(
+       'anon',
+       'public.admin_update_qris_settings(boolean,text,text,text,text)',
+       'EXECUTE'
+     )
+     OR has_function_privilege(
+       'authenticated',
+       'public.admin_update_qris_settings(boolean,text,text,text,text)',
+       'EXECUTE'
+     )
+     OR has_function_privilege(
        'anon',
        'public.admin_review_qris_payment(uuid,boolean,text,text)',
        'EXECUTE'
@@ -24,13 +35,20 @@ BEGIN
 
   IF NOT has_function_privilege(
        'authenticated',
+       'public.admin_update_qris_settings_finance(boolean,text,text,text,text)',
+       'EXECUTE'
+     )
+     OR NOT has_function_privilege(
+       'authenticated',
        'public.admin_review_qris_payment_finance(uuid,boolean,text,text)',
        'EXECUTE'
      ) THEN
-    RAISE EXCEPTION 'Supported Finance QRIS review wrapper is not executable';
+    RAISE EXCEPTION 'Supported Finance QRIS RPC wrapper is not executable';
   END IF;
 END
 $$;
 
+COMMENT ON FUNCTION public.admin_update_qris_settings(BOOLEAN, TEXT, TEXT, TEXT, TEXT) IS
+  'Internal legacy QRIS settings implementation. Direct client execution is revoked; authenticated Finance users must call admin_update_qris_settings_finance.';
 COMMENT ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT) IS
   'Internal legacy QRIS review implementation. Direct client execution is revoked; authenticated Finance users must call admin_review_qris_payment_finance.';

@@ -274,7 +274,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           talentCity: talent?.city,
           customerName: customer?.display_name || 'Member YUKU',
           customerAvatar: customer?.avatar_url,
-          activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || b.activity_category_id,
+          activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Aktivitas YUKU',
           refund: refundMap.has(b.id)
             ? {
                 amount: Number(refundMap.get(b.id).refund_amount),

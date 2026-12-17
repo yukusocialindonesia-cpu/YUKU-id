@@ -2218,7 +2218,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             ].map((item) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-purple-100 bg-white px-1 py-2 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
-                <span className="min-h-7 w-full text-[10px] font-semibold leading-tight text-slate-800 [text-wrap:balance]">{item.label}</span>
+                <span className="min-h-7 w-full whitespace-normal text-[10px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
               </button>
             ))}
           </div>

@@ -765,13 +765,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
-          <div className="w-full overflow-hidden">
-            <div className={`flex snap-x snap-mandatory ${useAndroidMobileLayout ? "gap-1.5 pb-1.5" : "gap-2 pb-2"} overflow-x-auto overscroll-x-contain px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+          <div className="w-full">
+            <div className={useAndroidMobileLayout ? "grid grid-cols-4 gap-2 px-1" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${useAndroidMobileLayout ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "min-h-[76px] w-full gap-1 px-1.5 py-1.5" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"
@@ -780,7 +780,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   isAndroidNative={useAndroidMobileLayout}
                   variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
-                <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
+                <span className="w-full min-h-6 flex items-center justify-center text-center text-[10px] font-semibold leading-tight sm:text-[11px]">Semua</span>
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
@@ -800,7 +800,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[10px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}

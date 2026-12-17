@@ -73,7 +73,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
 
 export type YukuCategoryIconName =
   | 'learning' | 'shopping' | 'gaming' | 'travel' | 'creative'
-  | 'event' | 'food' | 'sports' | 'conversation';
+  | 'event' | 'food' | 'sports' | 'conversation' | 'all';
 
 /** Dedicated category pictograms: one solid, rounded visual family for all nine activities. */
 export const YukuCategoryIcon: React.FC<{
@@ -91,6 +91,7 @@ export const YukuCategoryIcon: React.FC<{
     event: <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><rect x="3.2" y="4.5" width="17.6" height="16.2" rx="2.2"/><path d="M7.5 2.8v3.4m9-3.4v3.4M3.5 8.4h17"/><path d="m12 11.1.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.3 1.8-.3.8-1.6Z"/><path d="M6.5 17.8h3"/></g>,
     food: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4.2 10.2h12.9v3.1a6.45 6.45 0 0 1-12.9 0v-3.1Z"/><path d="M17.1 11.2h1.1a2.8 2.8 0 0 1 0 5.6h-1.4M5.2 21h13.2"/><path d="M7.1 6.6c-.8-.9.7-1.3 0-2.4m3.5 2.4c-.8-.9.7-1.3 0-2.4m3.5 2.4c-.8-.9.7-1.3 0-2.4"/></g>,
     sports: <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="m12 2.7 2.3 4.1 4.6.8 2.4 4.4-3.2 3.5-.1 4.3M12 2.7 9.7 6.8l-4.6.8-2.4 4.4 3.2 3.5.1 4.3M9.7 6.8 12 12l-6.1 3.5m8.4-3.5 6.1 3.5M12 12v9.3"/></g>,
+    all: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="7" r="2.5"/><circle cx="5.2" cy="9" r="1.9"/><circle cx="18.8" cy="9" r="1.9"/><path d="M7.2 19.5c.2-3.2 1.8-5.2 4.8-5.2s4.6 2 4.8 5.2M1.8 18c.2-2.4 1.2-3.8 3.4-4.1 1-.2 1.9.1 2.6.6M22.2 18c-.2-2.4-1.2-3.8-3.4-4.1-1-.2-1.9.1-2.6.6"/></g>,
     conversation: <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><path d="M3.1 5.2A2.2 2.2 0 0 1 5.3 3h11.4a2.2 2.2 0 0 1 2.2 2.2v6.4a2.2 2.2 0 0 1-2.2 2.2H9.8l-4.4 3c-.8.5-1.8 0-1.8-.9v-2.2a2.2 2.2 0 0 1-.5-1.4V5.2Z"/><path d="M8 17h7.3l3.4 2.4c.8.5 1.8 0 1.8-.9v-1.7a2.2 2.2 0 0 0 1-1.8v-4.2"/><circle cx="8" cy="8.7" r=".8" fill="currentColor"/><circle cx="12" cy="8.7" r=".8" fill="currentColor"/><circle cx="16" cy="8.7" r=".8" fill="currentColor"/><path d="m8 17 1.4-1.2"/></g>,
   };
   return <svg viewBox="0 0 24 24" className={`yuku-icon ${className}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" fill="currentColor" style={monochrome ? { filter: 'brightness(0) invert(1)' } : undefined}>{glyphs[name]}</svg>;

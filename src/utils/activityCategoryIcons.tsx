@@ -49,7 +49,8 @@ export const resolveActivityCategoryIcon = (
   if (['dumbbell', 'trophy', 'sports', 'users'].includes(icon)) return 'sports';
   if (['graduationcap', 'education', 'book', 'bookopen'].includes(icon)) return 'learning';
   if (['camera', 'image', 'palette', 'brush'].includes(icon)) return 'creative';
-  if (['friends', 'messagesquare', 'messagecircle', 'chat'].includes(icon)) return 'conversation';
+  if (['friends', 'usersround', 'users'].includes(icon)) return 'all';
+  if (['messagesquare', 'messagecircle', 'chat'].includes(icon)) return 'conversation';
 
   const normalized = title.toLowerCase().replace(/[_-]+/g, ' ');
   for (const [pattern, resolvedIcon] of titlePatterns) {

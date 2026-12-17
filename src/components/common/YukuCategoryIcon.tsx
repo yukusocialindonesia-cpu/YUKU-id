@@ -20,7 +20,7 @@ const iconNameMap: Record<YukuCategoryIconName, SharedYukuCategoryIconName> = {
   event: 'event',
   food: 'food',
   sports: 'sports',
-  friends: 'conversation',
+  friends: 'all',
 };
 
 export const YukuCategoryIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title }) => (

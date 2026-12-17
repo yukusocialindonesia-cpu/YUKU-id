@@ -70,6 +70,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Platform identity must come from Capacitor, never viewport width.
   // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  const useAndroidMobileLayout = isAndroidNative || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
@@ -556,12 +557,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
-      <div className={`mx-auto max-w-screen-2xl ${isAndroidNative ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
-        <div className={`yuku-explore-filter-surface yuku-explore-filter-sticky sticky top-0 z-40 w-full bg-[#F4F4F6] lg:static ${isAndroidNative ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
+      <div className={`mx-auto max-w-screen-2xl ${useAndroidMobileLayout ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
+        <div className={`yuku-explore-filter-surface yuku-explore-filter-sticky sticky top-0 z-40 w-full bg-[#F4F4F6] lg:static ${useAndroidMobileLayout ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
-          <div className={`flex items-center ${isAndroidNative ? "gap-1" : "gap-2"} sm:block`}>
+          <div className={`flex items-center ${useAndroidMobileLayout ? "gap-1" : "gap-2"} sm:block`}>
           <div className="relative min-w-0 flex-1 rounded-xl border border-[#E7E7EB] bg-white shadow-sm sm:w-full sm:flex-none">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 sm:left-4" />
             <input
@@ -570,7 +571,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               aria-label="Cari talent berdasarkan nama atau minat"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`${isAndroidNative ? "h-[40px]" : "h-[42px]"} w-full min-w-0 rounded-xl border-0 bg-transparent py-2 pl-10 pr-2 text-[12px] shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:pr-3 sm:text-sm`}
+              className={`${useAndroidMobileLayout ? "h-[40px]" : "h-[42px]"} w-full min-w-0 rounded-xl border-0 bg-transparent py-2 pl-10 pr-2 text-[12px] shadow-none transition-all placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-200 sm:h-12 sm:pl-11 sm:pr-3 sm:text-sm`}
             />
           </div>
           <button
@@ -580,7 +581,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className={`relative inline-flex ${isAndroidNative ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${isAndroidNative ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
+            className={`relative inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${useAndroidMobileLayout ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -589,20 +590,20 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
 
           {/* Row 2: GPS location and city selector share one line */}
-          <div className={`flex items-center ${isAndroidNative ? "gap-1.5" : "gap-2"}`}>
+          <div className={`flex items-center ${useAndroidMobileLayout ? "gap-1.5" : "gap-2"}`}>
             <button
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Gunakan lokasi GPS saya"
-              className={`inline-flex ${isAndroidNative ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${isAndroidNative ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
+              className={`inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${useAndroidMobileLayout ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (isAndroidNative ? 'GPS aktif' : 'Lokasi Aktif') : (isAndroidNative ? 'Pakai GPS' : 'Gunakan Lokasi Saya')}</span>
+              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (useAndroidMobileLayout ? 'GPS aktif' : 'Lokasi Aktif') : (useAndroidMobileLayout ? 'Pakai GPS' : 'Gunakan Lokasi Saya')}</span>
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter
-                isAndroidNative={isAndroidNative}
+                isAndroidNative={useAndroidMobileLayout}
                 selectedCity={selectedCity}
                 talentCities={talentCities}
                 onChangeCity={setSelectedCity}
@@ -759,25 +760,25 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         </div>
         {/* Horizontal Jelajah carousel memakai gaya kartu kategori Beranda. */}
-        <section aria-label="Pilih jenis aktivitas" className={`${isAndroidNative ? "mt-1 pt-0.5" : "mt-2 pt-1"} sm:mt-4 sm:pt-3 ${isAndroidNative ? "yuku-explore-category-rail" : ""}`}>
-          <div className={`${isAndroidNative ? "mb-1.5" : "mb-2"} flex items-center justify-between px-1`}>
+        <section aria-label="Pilih jenis aktivitas" className={`${useAndroidMobileLayout ? "mt-1 pt-0.5" : "mt-2 pt-1"} sm:mt-4 sm:pt-3 ${useAndroidMobileLayout ? "yuku-explore-category-rail" : ""}`}>
+          <div className={`${useAndroidMobileLayout ? "mb-1.5" : "mb-2"} flex items-center justify-between px-1`}>
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className="text-[10px] font-medium text-slate-400">Geser untuk melihat</span>
           </div>
           <div className="w-full overflow-hidden">
-            <div className={`flex snap-x snap-mandatory ${isAndroidNative ? "gap-1.5 pb-1.5" : "gap-2 pb-2"} overflow-x-auto overscroll-x-contain px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+            <div className={`flex snap-x snap-mandatory ${useAndroidMobileLayout ? "gap-1.5 pb-1.5" : "gap-2 pb-2"} overflow-x-auto overscroll-x-contain px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${isAndroidNative ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"
                   iconName="friends"
                   title="Semua"
-                  isAndroidNative={isAndroidNative}
-                  variant={isAndroidNative ? "compact" : "default"}
+                  isAndroidNative={useAndroidMobileLayout}
+                  variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
               </button>
@@ -790,23 +791,23 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${isAndroidNative ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${useAndroidMobileLayout ? "min-h-[68px] w-[88px] gap-0.5 px-1 py-1" : "min-h-[88px] w-[116px] gap-1 px-2 py-2"} shrink-0 snap-start flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}
                       iconName={cat.iconName}
                       title={cat.title}
-                      isAndroidNative={isAndroidNative}
-                      variant={isAndroidNative ? "compact" : "default"}
+                      isAndroidNative={useAndroidMobileLayout}
+                      variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`relative line-clamp-2 flex ${isAndroidNative ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}
             </div>
           </div>
         </section>
-        <div className={`${isAndroidNative ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">
+        <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
           <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-1 sm:flex-none">
             {[
@@ -819,7 +820,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 onClick={() => setSelectedMode(mode.id)}
                 aria-pressed={selectedMode === mode.id}
-                className={`${isAndroidNative ? "min-h-10" : "min-h-11"} rounded-xl px-2 text-xs font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
+                className={`${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} rounded-xl px-2 text-xs font-bold transition-all sm:min-h-10 ${selectedMode === mode.id ? 'bg-[#53169D] text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`}
               >
                 {mode.label}
               </button>
@@ -829,7 +830,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Satu banner promosi tampil bergantian otomatis; katalog tetap aman jika promosi kosong. */}
         {promotions.length > 0 && (
-          <section aria-label="Promosi YUKU" className={`${isAndroidNative ? "mt-2 mb-2" : "mt-4 mb-2.5"} sm:mt-4 sm:mb-6`}>
+          <section aria-label="Promosi YUKU" className={`${useAndroidMobileLayout ? "mt-2 mb-2" : "mt-4 mb-2.5"} sm:mt-4 sm:mb-6`}>
             {(() => {
               const promotion = promotions[activePromotionIndex] || promotions[0];
               const safeLink = promotion.link_url?.trim() || '';
@@ -871,7 +872,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         )}
 
         {/* Judul ringkas khusus mobile, tepat sebelum kartu talent */}
-        <div className={`${isAndroidNative ? "mb-1.5 mt-1.5" : "mb-2 mt-2"} flex items-center justify-between gap-2`}>
+        <div className={`${useAndroidMobileLayout ? "mb-1.5 mt-1.5" : "mb-2 mt-2"} flex items-center justify-between gap-2`}>
           <h2 className="inline-flex items-center gap-1.5 text-[13px] font-extrabold tracking-tight text-[#3D1174] sm:text-base"><Sparkles className="h-4 w-4 text-[#8B5CF6]" />Jelajahi Talent</h2>
           <div
             className="relative z-[80] inline-flex items-center gap-1 text-[10px] font-semibold text-purple-700"
@@ -931,9 +932,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
         {/* Results Grid */}
         {loading && talents.length === 0 ? (
-          <div className={`grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6 ${isAndroidNative ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
+          <div className={`grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className={`${isAndroidNative ? "aspect-[5/6] rounded-2xl" : "aspect-[4/5] rounded-[18px]"} w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
+              <div key={i} className={`${useAndroidMobileLayout ? "aspect-[5/6] rounded-2xl" : "aspect-[4/5] rounded-[18px]"} w-full border border-[#DDCCFF] bg-white/80 shadow-[0_8px_24px_rgba(104, 25, 200,0.08)] animate-pulse`} />
             ))}
           </div>
         ) : errorMsg ? (
@@ -951,8 +952,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
           </div>
         ) : filteredTalents.length > 0 ? (
-          <section aria-label="Daftar Talent" className={`${isAndroidNative ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
-            <div className={`grid grid-cols-2 ${isAndroidNative ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${isAndroidNative ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
+          <section aria-label="Daftar Talent" className={`${useAndroidMobileLayout ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
+            <div className={`grid grid-cols-2 ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}
@@ -960,7 +961,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   availableToday={availableTodayIds.has(talent.id)}
                   showPrice={true}
                   compact
-                  browseCompact={isAndroidNative}
+                  browseCompact={useAndroidMobileLayout}
                   showHeadline={false}
                   compactCta
                   servicesAfterName
@@ -994,12 +995,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             )}
           </section>
         ) : (
-          <div className={`mb-4 text-center bg-white/85 border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 backdrop-blur-xl ${isAndroidNative ? "rounded-2xl px-4 py-5" : "rounded-[28px] p-5 py-8 sm:py-16 sm:p-8"}`}>
-            <Users className={`${isAndroidNative ? "h-10 w-10 mb-2" : "h-12 w-12 mb-3"} text-slate-300 mx-auto`} />
-            <h3 className={`font-bold text-slate-800 mb-1 ${isAndroidNative ? "text-sm" : "text-base"}`}>
+          <div className={`mb-4 text-center bg-white/85 border border-white shadow-[0_16px_42px_rgba(76,29,149,0.08)] ring-1 ring-purple-100/70 backdrop-blur-xl ${useAndroidMobileLayout ? "rounded-2xl px-4 py-5" : "rounded-[28px] p-5 py-8 sm:py-16 sm:p-8"}`}>
+            <Users className={`${useAndroidMobileLayout ? "h-10 w-10 mb-2" : "h-12 w-12 mb-3"} text-slate-300 mx-auto`} />
+            <h3 className={`font-bold text-slate-800 mb-1 ${useAndroidMobileLayout ? "text-sm" : "text-base"}`}>
               Tidak Ada Talent yang Sesuai Filter
             </h3>
-            <p className={`text-xs text-slate-500 max-w-sm mx-auto ${isAndroidNative ? "mb-3" : "mb-4"}`}>
+            <p className={`text-xs text-slate-500 max-w-sm mx-auto ${useAndroidMobileLayout ? "mb-3" : "mb-4"}`}>
               Coba ganti kategori aktivitas, pilih kota lain, atau reset filter untuk melihat seluruh profil.
             </p>
             <div className="flex flex-col items-center gap-2">

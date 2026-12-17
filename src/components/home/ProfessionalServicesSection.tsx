@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, CalendarDays, CarFront, GraduationCap, HeartHandshake, House, MapPinned, Palette, PawPrint, Sparkles, UserRound, Wrench, ChevronDown, type LucideIcon } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
-import { YukuIcon, type YukuIconName } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 
 interface ServiceSubcategory {
@@ -20,20 +19,20 @@ interface ServiceCategory {
   professional_service_subcategories: ServiceSubcategory[];
 }
 
-const iconMap: Record<string, YukuIconName> = {
-  mappinned: 'location',
-  heartshake: 'friends',
-  hearthandshake: 'friends',
-  userround: 'profile',
-  carfront: 'vehicle',
-  house: 'home',
-  briefcasebusiness: 'professional',
-  palette: 'art',
-  calendardays: 'booking',
-  sparkles: 'favorite',
-  pawprint: 'pets',
-  wrench: 'settings',
-  graduationcap: 'education',
+const iconMap: Record<string, LucideIcon> = {
+  mappinned: MapPinned,
+  heartshake: HeartHandshake,
+  hearthandshake: HeartHandshake,
+  userround: UserRound,
+  carfront: CarFront,
+  house: House,
+  briefcasebusiness: BriefcaseBusiness,
+  palette: Palette,
+  calendardays: CalendarDays,
+  sparkles: Sparkles,
+  pawprint: PawPrint,
+  wrench: Wrench,
+  graduationcap: GraduationCap,
 };
 
 const verificationLabels: Record<string, string> = {
@@ -131,7 +130,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
         <div className={`grid grid-cols-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 ${isAndroidNative ? "gap-2" : "gap-2.5"}`}>
           {(isAndroidNative ? categories.slice(0, 4) : categories).map((category) => {
             const normalizedIconName = category.icon_name.toLowerCase().replace(/[^a-z]/g, '');
-            const iconName = iconMap[normalizedIconName] || 'professional';
+            const CategoryIcon = iconMap[normalizedIconName] || BriefcaseBusiness;
             const expanded = expandedId === category.id;
             return (
               <article key={category.id} className={`group h-fit overflow-hidden rounded-[17px] border bg-white transition-all duration-200 active:scale-[0.99] motion-reduce:transition-none ${expanded ? 'border-[#CDB5E5] shadow-md shadow-[#24212A]/[0.06]' : 'border-[#E7E7EB] shadow-[0_4px_14px_rgba(36,33,42,0.045)]'}`}>
@@ -150,7 +149,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
                       boxShadow: '0 4px 10px rgba(65, 20, 110, 0.20)',
                     }}
                   >
-                    <YukuIcon name={iconName} className="h-5 w-5 sm:h-6 sm:w-6" variant="plain" />
+                    <CategoryIcon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" strokeWidth={2.1} />
                   </span>
                   <span className={isAndroidNative ? "min-w-0 flex-1" : "flex w-full items-center justify-between gap-2"}>
                     <span className={isAndroidNative ? "block text-[11px] font-extrabold leading-snug text-[#24212A] sm:text-sm" : "min-w-0 text-[12px] font-extrabold leading-snug text-[#24212A] sm:text-sm"}>{category.title}</span>

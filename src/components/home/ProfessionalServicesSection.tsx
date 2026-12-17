@@ -121,7 +121,7 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
         ) : categories.length === 0 ? (
           <button type="button" onClick={onViewAll} className="group flex w-full items-center justify-between gap-3 rounded-[20px] border border-[#E7E7EB] bg-white p-4 text-left shadow-[0_8px_24px_rgba(61,17,116,0.06)] transition hover:border-[#661EC8]/35 hover:shadow-[0_12px_28px_rgba(61,17,116,0.10)] sm:p-5">
             <span className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB]"><YukuIcon name="professional" className="h-6 w-6" variant="plain" /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white text-[#6819C8] ring-1 ring-[#E7E7EB]"><BriefcaseBusiness aria-hidden="true" className="h-6 w-6" strokeWidth={2.1} /></span>
               <span className="min-w-0"><span className="block text-sm font-extrabold text-[#24212A]">Jelajahi layanan profesional</span><span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">Lihat kategori layanan yang sedang disiapkan di YUKU.</span></span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1" />

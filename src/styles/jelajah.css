@@ -319,9 +319,6 @@
 
 
 
-  html:not(.native-app) .yuku-app-explore section[aria-label="Daftar Talent"] > div:first-child {
-    gap: 8px !important;
-  }
 
   html:not(.native-app) .yuku-app-explore .yuku-talent-card-compact {
     border-radius: 15px !important;

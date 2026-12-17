@@ -309,17 +309,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-xs sm:text-sm text-white/80 sm:text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <form onSubmit={handleSave} className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden">
-          <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left">
+        <form onSubmit={handleSave} className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]">
+          <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">
             <div className="relative shrink-0">
-              <div className="w-[76px] h-[76px] sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl bg-[#F3ECFB] border-2 border-white shadow-[0_8px_20px_rgba(76,29,149,0.12)] ring-1 ring-[#E9DDF8] overflow-hidden flex items-center justify-center">
+              <div className="w-[76px] h-[76px] sm:w-24 sm:h-24 rounded-2xl sm:rounded-full bg-[#F3ECFB] sm:bg-[#F4F4F6] border-2 sm:border-[5px] border-white shadow-[0_8px_20px_rgba(76,29,149,0.12)] sm:shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-[#E9DDF8] sm:ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
                   <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" />
                 ) : (
                   <UserRound className="w-10 h-10 text-purple-500" />
                 )}
               </div>
-              <label className="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-[#7024C9] text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800 shadow-sm" title="Ubah foto profil">
+              <label className="absolute -bottom-1 -right-1 w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-full bg-[#7024C9] sm:bg-[#53169D] text-white border-2 border-white flex items-center justify-center cursor-pointer hover:bg-purple-800 shadow-sm" title="Ubah foto profil">
                 <Camera className="w-4 h-4" />
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleAvatarChange} className="sr-only" />
               </label>
@@ -347,7 +347,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
 
             <div>
               <label htmlFor="customer-display-name" className="block text-sm font-bold text-slate-700 mb-1.5">Nama Tampilan</label>
-              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-11 w-full min-w-0 rounded-xl border border-[#E7E1EC] bg-[#FCFBFD] px-3.5 py-2.5 text-sm shadow-none transition-all focus:border-[#7024C9] focus:outline-none focus:ring-2 focus:ring-[#7024C9]/10" placeholder="Nama yang ingin ditampilkan" />
+              <input id="customer-display-name" type="text" maxLength={100} required value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="min-h-11 sm:min-h-12 w-full min-w-0 rounded-xl border border-[#E7E1EC] sm:border-[#E7E7EB] bg-[#FCFBFD] sm:bg-white px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base shadow-none sm:shadow-inner transition-all focus:border-[#7024C9] sm:focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#7024C9]/10 sm:focus:ring-[#8B5CF6]/15" placeholder="Nama yang ingin ditampilkan" />
             </div>
 
             <div>
@@ -371,12 +371,12 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <label htmlFor="customer-bio" className="block text-sm font-bold text-slate-700 mb-1.5">
                 <FileText className="inline w-4 h-4 mr-1 text-slate-400" />Tentang Saya
               </label>
-              <textarea id="customer-bio" rows={4} maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full min-w-0 px-3.5 py-3 rounded-xl border border-[#E7E1EC] bg-[#FCFBFD] shadow-none text-sm transition-all focus:outline-none focus:border-[#7024C9] focus:ring-2 focus:ring-[#7024C9]/10 resize-y" placeholder="Ceritakan sedikit tentang diri Anda (opsional)." />
+              <textarea id="customer-bio" rows={4} maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} className="w-full min-w-0 px-3.5 sm:px-4 py-3 rounded-xl sm:rounded-2xl border border-[#E7E1EC] sm:border-[#E7E7EB] bg-[#FCFBFD] sm:bg-white/90 shadow-none sm:shadow-inner text-sm transition-all focus:outline-none focus:border-[#7024C9] sm:focus:border-purple-400 focus:ring-2 focus:ring-[#7024C9]/10 sm:focus:ring-purple-100 resize-y" placeholder="Ceritakan sedikit tentang diri Anda (opsional)." />
               <p className="text-right text-xs text-slate-400 mt-1">{bio.length}/500</p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 sm:gap-4">
-              <div className="p-3.5 rounded-2xl bg-[#FAF8FC] border border-[#EEE8F4] min-w-0">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8FC] sm:bg-[#F8F8F9] border border-[#EEE8F4] sm:border-[#E7E7EB]/80 min-w-0">
                 <p className="text-xs font-bold text-slate-500 mb-1"><Mail className="inline w-3.5 h-3.5 mr-1" />Email Akun</p>
                 <p className="text-sm text-slate-700 break-all">{user.email || 'Tidak tersedia'}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Hubungi bantuan YUKU untuk mengubah email.</p>
@@ -405,7 +405,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             </div>
 
             <div className="pt-2">
-              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-11 px-6 py-3 rounded-xl bg-[#7024C9] hover:bg-[#5F17B7] active:scale-[0.98] text-white text-sm font-bold shadow-[0_8px_18px_-10px_rgba(112,36,201,0.75)] transition-all disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
+              <button type="submit" disabled={isSaving} className="w-full sm:w-auto sm:min-w-48 min-h-11 sm:min-h-12 px-6 py-3 sm:py-3.5 rounded-xl bg-[#7024C9] hover:bg-[#5F17B7] active:scale-[0.98] text-white text-sm font-bold shadow-[0_8px_18px_-10px_rgba(112,36,201,0.75)] sm:shadow-sm transition-all disabled:opacity-60 disabled:translate-y-0 flex items-center justify-center gap-2">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>

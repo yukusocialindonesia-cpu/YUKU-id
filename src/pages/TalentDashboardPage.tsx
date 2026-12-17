@@ -2175,7 +2175,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <div className="mt-4 rounded-xl bg-[#F8F4FC] p-3">
               <span className="block text-xs font-semibold text-slate-500">Saldo siap dicairkan</span>
               <strong className="mt-1 block break-words text-[clamp(1.45rem,6vw,1.9rem)] font-black leading-tight tracking-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
-              <span className="mt-1 block text-[11px] leading-snug text-slate-500">Minimal pencairan mengikuti ketentuan YUKU.</span>
+              <span className="mt-1 block text-[11px] leading-snug text-slate-500">Minimum pencairan Rp100.000.</span>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="min-w-0 rounded-xl border border-slate-100 p-3">

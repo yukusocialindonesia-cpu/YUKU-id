@@ -103,8 +103,7 @@ BEGIN
      OR has_function_privilege('authenticated', 'public.admin_update_qris_settings(boolean,text,text,text,text)', 'EXECUTE')
      OR has_function_privilege('anon', 'public.admin_review_qris_payment(uuid,boolean,text,text,text)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.admin_review_qris_payment(uuid,boolean,text,text,text)', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.admin_review_qris_payment(uuid,boolean,text,text)', 'EXECUTE')
-     OR has_function_privilege('authenticated', 'public.admin_review_qris_payment(uuid,boolean,text,text)', 'EXECUTE') THEN
+ THEN
     RAISE EXCEPTION 'Legacy QRIS Admin RPC remains directly executable';
   END IF;
 

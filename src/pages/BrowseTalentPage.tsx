@@ -71,9 +71,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
   const useAndroidMobileLayout = isAndroidNative || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
-  // Keep the complete Jelajah mobile layout identical across Android and phone browsers.
-  // Capacitor remains the source of truth for native-only behavior; this flag controls presentation only.
-  const useAndroidMobileLayout = useAndroidMobileLayout || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
@@ -606,7 +603,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter
-                useAndroidMobileLayout={useAndroidMobileLayout}
+                isAndroidNative={useAndroidMobileLayout}
                 selectedCity={selectedCity}
                 talentCities={talentCities}
                 onChangeCity={setSelectedCity}
@@ -781,7 +778,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   iconName="friends"
                   title="Semua"
                   useAndroidMobileLayout={useAndroidMobileLayout}
-                  variant={useAndroidCategoryVisuals ? "compact" : "default"}
+                  variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
               </button>
@@ -800,7 +797,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       categoryKey={categoryKey ?? cat.id}
                       iconName={cat.iconName}
                       title={cat.title}
-                      useAndroidMobileLayout={useAndroidCategoryVisuals}
+                      isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidCategoryVisuals ? "compact" : "default"}
                     />
                     <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>

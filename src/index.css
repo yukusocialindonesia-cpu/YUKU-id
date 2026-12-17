@@ -244,23 +244,6 @@
 
 /* Talent dashboard Android: compact, balanced layout without duplicate summary cards. */
 @media (max-width: 767px) {
-  .yuku-talent-dashboard .yuku-talent-booking-filters {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: .15rem .05rem .45rem;
-    margin-inline: -.1rem;
-  }
-  .yuku-talent-dashboard .yuku-talent-booking-filters > button {
-    flex: 0 0 auto;
-    min-height: 2.5rem;
-    white-space: nowrap;
-    padding-inline: .8rem;
-  }
   .native-app .yuku-talent-dashboard .yuku-talent-empty-state {
     padding: 1.5rem 1rem !important;
     gap: .55rem;

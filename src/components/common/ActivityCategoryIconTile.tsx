@@ -45,7 +45,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
     >
       {useMascot
         ? renderActivityCategoryMascot(categoryKey, 'h-6 w-6 object-contain', isAndroidNative)
-        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, isAndroidNative && !isUnifiedHomeIcon)}
+        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, isUnifiedHomeIcon || isAndroidNative)}
     </span>
   );
 };

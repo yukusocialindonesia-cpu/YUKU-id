@@ -693,7 +693,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
      floating icon on the page canvas. Preserve the existing 3-column grid. */
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
     border: 1px solid rgba(36, 33, 42, .045) !important;
-    border-radius: 18px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .035) !important;
   }
@@ -719,17 +718,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     top: 0 !important;
     min-height: 32px !important;
     font-size: 12px !important;
-    line-height: 1.2 !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories h2::after {
-    content: "" !important;
-    display: inline-block !important;
     width: 24px !important;
     height: 4px !important;
     margin-left: 10px !important;
-    vertical-align: middle !important;
-    border-radius: 999px !important;
     background: linear-gradient(90deg, #6819C8, #C58AF4) !important;
   }
 }
@@ -797,11 +791,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
-    min-height: 92px !important;
-    height: 92px !important;
-    padding: 8px 5px !important;
-    gap: 5px !important;
-    justify-content: center !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
@@ -814,7 +803,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
     min-height: 30px !important;
     font-size: 11px !important;
-    line-height: 1.2 !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
@@ -854,11 +842,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories {
     padding-bottom: 16px !important;
-    scroll-margin-bottom: 84px !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
-    padding-bottom: 8px !important;
   }
 
   /* The shell already reserves room for the floating five-tab dock.

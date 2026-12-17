@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
+// Remove legacy branding-only cache from Android WebView and mobile browsers.
+// Do not clear unrelated app storage (sessions, drafts, preferences, etc.).
+try {
+  if (typeof window !== 'undefined') {
+    window.localStorage.removeItem('yuku_branding_cache_v3');
+    window.localStorage.removeItem('yuku_branding_cache_v4');
+  }
+} catch {
+  // Storage can be unavailable in restricted WebView contexts.
+}
+
 // Do not restore persisted branding before the current Admin value is verified.
 export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';

@@ -199,7 +199,6 @@
   html:not(.native-app) .yuku-auth-page select,
   html:not(.native-app) .yuku-auth-page textarea {
     background-color: #FFFFFF !important;
-    border-color: #E5D9EF !important;
     color: #292333 !important;
   }
 

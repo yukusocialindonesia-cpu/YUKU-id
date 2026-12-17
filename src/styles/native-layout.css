@@ -56,7 +56,12 @@
   padding: 8px 0 0 !important;
 }
 .native-app .yuku-app-profile {
-  padding: 12px 0 0 !important;
+  /* Customer profile starts below Android's status bar, even when the WebView
+     reports a zero safe-area inset on edge-to-edge devices. */
+  padding-top: max(32px, calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + 12px)) !important;
+  padding-right: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
 }
 .native-app :where(button, a) { touch-action: manipulation; }
 .native-app input,

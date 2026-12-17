@@ -290,7 +290,7 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
     } catch (e: any) {
       // A timeout can happen after the server committed the submission.
       // Never delete a file that is already referenced by a saved submission.
-      const { data: confirmedSubmission } = await (supabase as any)
+      const { data: confirmedSubmission, error: reconciliationError } = await (supabase as any)
         .from('qris_payment_submissions')
         .select('status,admin_notes,created_at,proof_storage_path')
         .eq('booking_id', bookingId)
@@ -304,6 +304,10 @@ export const QrisCustomerPaymentPanel: React.FC<Props> = ({
         setReference('');
         setError('');
         setSuccess('Bukti pembayaran sudah tersimpan dan menunggu pemeriksaan Admin.');
+      } else if (reconciliationError) {
+        // If the status lookup failed, preserve the upload: the RPC may have
+        // committed even though the client lost its response.
+        setError('Status pengiriman belum dapat dipastikan. Bukti tetap disimpan sementara agar tidak menghapus file yang mungkin sudah tercatat. Muat ulang halaman untuk memeriksa status.');
       } else {
         if (uploadedPath) {
           await supabase.storage

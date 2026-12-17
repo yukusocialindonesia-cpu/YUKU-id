@@ -70,6 +70,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   // Platform identity must come from Capacitor, never viewport width.
   // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  // Mobile web uses Android's category pictograms and tile treatment without changing its platform behavior.
+  const useAndroidCategoryVisuals = isAndroidNative || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
@@ -776,8 +778,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   categoryKey="semua"
                   iconName="friends"
                   title="Semua"
-                  isAndroidNative={isAndroidNative}
-                  variant={isAndroidNative ? "compact" : "default"}
+                  isAndroidNative={useAndroidCategoryVisuals}
+                  variant={useAndroidCategoryVisuals ? "compact" : "default"}
                 />
                 <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight">Semua</span>
               </button>
@@ -796,8 +798,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       categoryKey={categoryKey ?? cat.id}
                       iconName={cat.iconName}
                       title={cat.title}
-                      isAndroidNative={isAndroidNative}
-                      variant={isAndroidNative ? "compact" : "default"}
+                      isAndroidNative={useAndroidCategoryVisuals}
+                      variant={useAndroidCategoryVisuals ? "compact" : "default"}
                     />
                     <span className={`relative line-clamp-2 flex ${isAndroidNative ? "min-h-6" : "min-h-8"} h-auto w-full items-center justify-center break-words text-[11px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>

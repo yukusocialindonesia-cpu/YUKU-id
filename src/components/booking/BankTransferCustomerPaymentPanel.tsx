@@ -115,7 +115,7 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
     } catch (e: any) {
       // A timeout can occur after the database committed the submission.
       // Never delete a proof that is already referenced by a saved submission.
-      const { data: confirmedSubmission } = await (supabase as any)
+      const { data: confirmedSubmission, error: reconciliationError } = await (supabase as any)
         .from('bank_transfer_submissions')
         .select('status,admin_notes,created_at')
         .eq('booking_id', bookingId)
@@ -129,6 +129,10 @@ export const BankTransferCustomerPaymentPanel: React.FC<Props> = ({
         setReference('');
         setError('');
         setSuccess('Bukti transfer sudah tersimpan dan menunggu pemeriksaan Admin.');
+      } else if (reconciliationError) {
+        // If the reconciliation read also failed, the RPC may still have committed.
+        // Keep the uploaded object rather than risk deleting a referenced payment proof.
+        setError('Status pengiriman belum dapat dipastikan. Bukti tetap disimpan sementara; muat ulang riwayat booking sebelum mencoba lagi.');
       } else {
         if (uploadedPath) {
           await supabase.storage.from('bank-transfer-payment-proofs').remove([uploadedPath]);

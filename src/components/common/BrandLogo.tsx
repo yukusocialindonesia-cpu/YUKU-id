@@ -12,13 +12,16 @@ interface BrandLogoProps {
   onClick?: () => void;
 }
 
-const fallbackBrokenImage = (
+const hideBrokenImage = (event: React.SyntheticEvent<HTMLImageElement>) => {
+  // Never substitute the bundled legacy logo for a failed current Admin logo.
+  event.currentTarget.style.visibility = 'hidden';
+};
+
+const fallbackBrokenIcon = (
   event: React.SyntheticEvent<HTMLImageElement>,
   fallback: string,
 ) => {
   const image = event.currentTarget;
-  // A failed Admin-uploaded asset must not make the brand disappear.
-  // Retry once with the bundled YUKU asset; hide only if that also fails.
   if (image.dataset.fallbackAttempted !== 'true' && image.src !== new URL(fallback, window.location.href).href) {
     image.dataset.fallbackAttempted = 'true';
     image.src = fallback;
@@ -39,7 +42,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   onClick,
 }) => {
   const { logoUrl, iconUrl, isLoaded } = useBranding();
-  // Keep the logo area reserved, but do not flash a stale cached/default logo.
   const heightClasses = {
     sm: 'h-8',
     md: 'h-14',
@@ -67,14 +69,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           alt="YUKU"
           className={`${iconSizes[size]} object-contain transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
           loading="eager"
-          onError={(event) => fallbackBrokenImage(event, DEFAULT_ICON)}
+          onError={(event) => fallbackBrokenIcon(event, DEFAULT_ICON)}
         />
       </div>
     );
   }
 
-  // On dark surfaces (e.g. Footer & dark banners), display the authentic logo inside
-  // a crisp, refined white surface badge to preserve 100% of the authentic brand colors
   if (inverted) {
     return (
       <div
@@ -89,7 +89,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             alt="YUKU — Real Friends. Real Moments."
             className={`${heightClasses[size]} w-auto object-contain block ${instant ? 'opacity-100 transition-none' : `transition-opacity duration-150 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}`}
             loading="eager"
-            onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
+            onError={hideBrokenImage}
           />
         </div>
       </div>
@@ -108,7 +108,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         alt="YUKU — Real Friends. Real Moments."
         className={`${heightClasses[size]} w-auto object-contain block transition-opacity duration-150 ${isLoaded ? "opacity-100" : "opacity-0"}`}
         loading="eager"
-        onError={(event) => fallbackBrokenImage(event, DEFAULT_LOGO)}
+        onError={hideBrokenImage}
       />
     </div>
   );

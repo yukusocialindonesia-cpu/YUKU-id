@@ -33,9 +33,10 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
     : variant === 'compact'
       ? 'h-9 w-9 rounded-xl'
       : 'h-10 w-10 rounded-xl';
-  // Mobile web Beranda must use the same white tile + purple pictogram treatment as Jelajah.
-  // Keep the Android-native home treatment unchanged.
+  // Mobile web Beranda follows Jelajah: white tile with a purple pictogram.
+  // Android-native keeps the purple tile with a white pictogram.
   const usePurpleOnWhite = !isAndroidNative;
+  const pictogramColor = usePurpleOnWhite ? '#6819C8' : '#FFFFFF';
   const tileClassName = `relative flex ${sizeClassName} shrink-0 items-center justify-center ${usePurpleOnWhite
     ? 'border border-[#ECE7F2] bg-white text-[#6819C8] shadow-[0_3px_9px_rgba(61,35,91,0.10)]'
     : 'yuku-activity-icon--bold border border-[#8B45DF] bg-gradient-to-br from-[#6819C8] to-[#8528D8] text-white shadow-[0_4px_10px_rgba(65,20,110,0.24)]'}`;
@@ -45,10 +46,11 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
     <span
       className={`yuku-activity-icon yuku-activity-icon--${categoryKey} ${tileClassName}${useMascot ? ' yuku-activity-icon--mascot' : ''}`}
       aria-hidden="true"
+      style={{ color: pictogramColor }}
     >
       {useMascot
         ? renderActivityCategoryMascot(categoryKey, 'h-6 w-6 object-contain', isAndroidNative)
-        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, isAndroidNative)}
+        : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, !usePurpleOnWhite)}
     </span>
   );
 };

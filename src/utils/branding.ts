@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-// Admin branding is the source of truth. Do not restore a persisted logo before
-// the current server value has been verified: Android WebView storage can outlive APK updates.
+// Do not restore persisted branding before the current Admin value is verified.
 export const DEFAULT_LOGO = '/yuku-logo-horizontal.png';
 export const DEFAULT_ICON = '/yuku-app-icon-transparent.png';
 
@@ -15,17 +14,14 @@ export interface BrandingState extends Branding {
   isLoaded: boolean;
 }
 
-// Start with placeholders only. BrandLogo keeps them hidden until the server responds.
-let current: Branding = {
-  logoUrl: DEFAULT_LOGO,
-  iconUrl: DEFAULT_ICON,
-};
+// Empty URLs keep the logo hidden until a valid Admin asset is available.
+let current: Branding = { logoUrl: '', iconUrl: '' };
 let loaded = false;
 let inflight: Promise<void> | null = null;
 const listeners = new Set<(branding: Branding, isLoaded: boolean) => void>();
 
-const toUrl = (path: string | null | undefined, fallback: string, version?: string | null) => {
-  if (!path) return fallback;
+const toUrl = (path: string | null | undefined, version?: string | null) => {
+  if (!path) return '';
   const publicUrl = supabase.storage.from('branding').getPublicUrl(path).data.publicUrl;
   if (!version) return publicUrl;
   const url = new URL(publicUrl);
@@ -45,22 +41,22 @@ export async function refreshBranding(): Promise<void> {
       .eq('id', true)
       .maybeSingle();
 
-    // Fail closed: never reveal a logo left in WebView storage when the current
-    // Admin branding cannot be verified. A later explicit refresh can retry.
+    // Fail closed: never reveal a stale WebView cache or a bundled legacy logo.
     if (error || !data) {
+      current = { logoUrl: '', iconUrl: '' };
       loaded = false;
       notifyBranding();
       return;
     }
 
     current = {
-      logoUrl: toUrl(data.logo_path, DEFAULT_LOGO, data.updated_at),
-      iconUrl: toUrl(data.icon_path, DEFAULT_ICON, data.updated_at),
+      logoUrl: toUrl(data.logo_path, data.updated_at),
+      iconUrl: toUrl(data.icon_path, data.updated_at),
     };
     loaded = true;
     notifyBranding();
   } catch {
-    // Keep branding hidden rather than briefly showing an unverified old asset.
+    current = { logoUrl: '', iconUrl: '' };
     loaded = false;
     notifyBranding();
   } finally {

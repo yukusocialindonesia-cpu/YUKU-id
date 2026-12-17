@@ -64,30 +64,7 @@
     box-shadow: 0 2px 7px rgba(35, 20, 50, .055) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child {
-    box-sizing: border-box !important;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    flex-basis: 36px !important;
-    border: 1px solid #6819C8 !important;
-    border-radius: 12px !important;
-    background: #6819C8 !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 10px rgba(65, 20, 110, .20) !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child svg,
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:first-child img {
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    color: #FFFFFF !important;
-    filter: brightness(0) invert(1) !important;
-    object-fit: contain !important;
-  }
+  /* Category icon geometry and color are owned by ActivityCategoryIconTile. */
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
     min-height: 24px !important;
@@ -988,22 +965,7 @@
     border-radius: 13px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
-    flex: 0 0 34px !important;
-    border-radius: 11px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon svg,
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card .yuku-activity-icon img {
-    width: 21px !important;
-    height: 21px !important;
-    max-width: 21px !important;
-    max-height: 21px !important;
-  }
+  /* Category icon size is shared with Android through ActivityCategoryIconTile. */
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
     min-height: 22px !important;

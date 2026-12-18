@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { Loader2 } from 'lucide-react';
+import { ImagePlus, Loader2, X } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
 import { BookingMessageRow } from '../../types/database';
@@ -30,6 +30,27 @@ interface BookingChatModalProps {
 
 interface UiChatMessage extends BookingMessageRow {
   pending?: boolean;
+}
+
+const CHAT_IMAGE_PREFIX = '[[YUKU_IMAGE]]';
+const CHAT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+const CHAT_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+
+function getChatImagePath(message: string): string | null {
+  if (!message.startsWith(CHAT_IMAGE_PREFIX)) return null;
+  const firstLine = message.slice(CHAT_IMAGE_PREFIX.length).split('\n', 1)[0];
+  return firstLine || null;
+}
+
+function getChatMessageCaption(message: string): string {
+  if (!message.startsWith(CHAT_IMAGE_PREFIX)) return message;
+  return message.slice(CHAT_IMAGE_PREFIX.length).split('\n').slice(1).join('\n').trim();
+}
+
+function getChatImageExtension(file: File): string {
+  if (file.type === 'image/jpeg') return 'jpg';
+  if (file.type === 'image/png') return 'png';
+  return 'webp';
 }
 
 const CHAT_VISIBLE_STATUSES = [
@@ -66,7 +87,11 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   const [migrationMissing, setMigrationMissing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
   const [isSending, setIsSending] = useState(false);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const [connectionState, setConnectionState] = useState<'connecting' | 'connected' | 'reconnecting'>('connecting');
   const [isPartnerOnline, setIsPartnerOnline] = useState(false);
@@ -84,6 +109,27 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         behavior: instant ? 'auto' : 'smooth',
       });
     }, 30);
+  }, []);
+
+  useEffect(() => {
+    if (!selectedImage) {
+      setImagePreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(selectedImage);
+    setImagePreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [selectedImage]);
+
+  const resolveMessageImage = useCallback(async (message: UiChatMessage) => {
+    const path = getChatImagePath(message.message);
+    if (!path || message.pending) return;
+    const { data, error } = await supabase.storage
+      .from('booking-chat-attachments')
+      .createSignedUrl(path, 60 * 60);
+    if (!error && data?.signedUrl) {
+      setImageUrls((prev) => ({ ...prev, [message.id]: data.signedUrl }));
+    }
   }, []);
 
   const markIncomingAsRead = useCallback(
@@ -127,6 +173,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         setMigrationMissing(false);
         const rows = (data as BookingMessageRow[]) || [];
         setMessages(rows);
+        await Promise.all(rows.map((row) => resolveMessageImage(row as UiChatMessage)));
         scrollToBottom(true);
 
         if (rows.some((r) => r.sender_id !== currentUserId && !r.is_read)) {
@@ -138,7 +185,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         setIsLoadingMessages(false);
       }
     },
-    [currentUserId, markIncomingAsRead, scrollToBottom]
+    [currentUserId, markIncomingAsRead, resolveMessageImage, scrollToBottom]
   );
 
   useEffect(() => {
@@ -219,6 +266,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
             }
             return [...prev, incoming];
           });
+          resolveMessageImage(incoming as UiChatMessage);
 
           if (incoming.sender_id !== currentUserId) {
             setIsPartnerTyping(false);
@@ -284,7 +332,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [isOpen, booking?.id, booking?.status, currentUserId, loadMessages, markIncomingAsRead, scrollToBottom]);
+  }, [isOpen, booking?.id, booking?.status, currentUserId, loadMessages, markIncomingAsRead, resolveMessageImage, scrollToBottom]);
 
   const emitTypingStatus = useCallback(
     (isTyping: boolean) => {
@@ -308,7 +356,15 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
     if (!booking || !currentUserId || isSending || !CHAT_SENDABLE_STATUSES.includes(booking.status as (typeof CHAT_SENDABLE_STATUSES)[number])) return;
 
     const cleanText = draft.trim();
-    if (!cleanText) return;
+    if (!cleanText && !selectedImage) return;
+    if (selectedImage && !CHAT_IMAGE_TYPES.includes(selectedImage.type as (typeof CHAT_IMAGE_TYPES)[number])) {
+      setErrorMsg('Format foto harus JPG, PNG, atau WebP.');
+      return;
+    }
+    if (selectedImage && selectedImage.size > CHAT_IMAGE_MAX_BYTES) {
+      setErrorMsg('Ukuran foto maksimal 5 MB.');
+      return;
+    }
     if (cleanText.length > 1000) {
       setErrorMsg('Pesan maksimal 1.000 karakter.');
       return;
@@ -319,11 +375,13 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
     emitTypingStatus(false);
 
     const tempId = `optimistic-${Date.now()}`;
+    let uploadedImagePath: string | null = null;
+    let messageContent = cleanText;
     const optimisticMessage: UiChatMessage = {
       id: tempId,
       booking_id: booking.id,
       sender_id: currentUserId,
-      message: cleanText,
+      message: cleanText || (selectedImage ? 'Foto' : ''),
       is_read: false,
       created_at: new Date().toISOString(),
       pending: true,
@@ -334,12 +392,26 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
     scrollToBottom();
 
     try {
+      if (selectedImage) {
+        const filePath = `${booking.id}/${currentUserId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${getChatImageExtension(selectedImage)}`;
+        const { error: uploadError } = await supabase.storage
+          .from('booking-chat-attachments')
+          .upload(filePath, selectedImage, {
+            cacheControl: '3600',
+            contentType: selectedImage.type,
+            upsert: false,
+          });
+        if (uploadError) throw uploadError;
+        uploadedImagePath = filePath;
+        messageContent = `${CHAT_IMAGE_PREFIX}${filePath}${cleanText ? `\n${cleanText}` : ''}`;
+      }
+
       const { data: insertedRow, error } = await supabase
         .from('booking_messages')
         .insert({
           booking_id: booking.id,
           sender_id: currentUserId,
-          message: cleanText,
+          message: messageContent,
         })
         .select('id, booking_id, sender_id, message, is_read, created_at')
         .single();
@@ -347,6 +419,15 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
       if (error) throw error;
 
       const confirmed = insertedRow as BookingMessageRow;
+      setSelectedImage(null);
+      if (uploadedImagePath) {
+        const { data: signed, error: signedError } = await supabase.storage
+          .from('booking-chat-attachments')
+          .createSignedUrl(uploadedImagePath, 60 * 60);
+        if (!signedError && signed?.signedUrl) {
+          setImageUrls((prev) => ({ ...prev, [confirmed.id]: signed.signedUrl }));
+        }
+      }
       setMessages((prev) => {
         const alreadyInsertedViaRealtime = prev.some((m) => m.id === confirmed.id);
         if (alreadyInsertedViaRealtime) {
@@ -356,6 +437,9 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
       });
     } catch (err: any) {
       setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      if (uploadedImagePath) {
+        await supabase.storage.from('booking-chat-attachments').remove([uploadedImagePath]);
+      }
       setDraft(cleanText);
       const msg = err?.message || 'Gagal mengirim pesan.';
       if (msg.toLowerCase().includes('booking_messages') || msg.toLowerCase().includes('does not exist')) {
@@ -519,6 +603,8 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                 hour: '2-digit',
                 minute: '2-digit',
               });
+              const imagePath = getChatImagePath(msg.message);
+              const messageCaption = getChatMessageCaption(msg.message);
 
               return (
                 <div
@@ -532,9 +618,31 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
                         : 'bg-white/95 text-slate-800 border border-[#6819C8]/15 rounded-bl-sm shadow-[0_8px_22px_rgba(76,29,149,0.06)]'
                     }`}
                   >
-                    <p className="whitespace-pre-wrap break-words leading-relaxed">
-                      {msg.message}
-                    </p>
+                    {imagePath && imageUrls[msg.id] && (
+                      <button
+                        type="button"
+                        onClick={() => window.open(imageUrls[msg.id], '_blank', 'noopener,noreferrer')}
+                        className="block overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-white/70"
+                        aria-label="Buka foto ukuran penuh"
+                      >
+                        <img
+                          src={imageUrls[msg.id]}
+                          alt="Foto dari percakapan booking"
+                          loading="lazy"
+                          className="max-h-64 max-w-full rounded-lg object-cover"
+                        />
+                      </button>
+                    )}
+                    {imagePath && !imageUrls[msg.id] && (
+                      <div className="rounded-lg bg-black/5 px-3 py-5 text-center text-[11px] opacity-70">
+                        Memuat foto...
+                      </div>
+                    )}
+                    {messageCaption && (
+                      <p className="whitespace-pre-wrap break-words leading-relaxed">
+                        {messageCaption}
+                      </p>
+                    )}
                     <div
                       className={`flex items-center justify-end gap-1 text-[10px] tabular-nums ${
                         isMine ? 'text-purple-200' : 'text-slate-400'
@@ -578,10 +686,51 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         )}
 
         {/* Message Input Bar */}
+        {imagePreviewUrl && (
+          <div className="flex shrink-0 items-center gap-2 border-t border-[#6819C8]/10 bg-white px-3 py-2">
+            <img src={imagePreviewUrl} alt="Pratinjau foto yang akan dikirim" className="h-12 w-12 rounded-lg object-cover" />
+            <span className="min-w-0 flex-1 truncate text-[11px] text-slate-600">{selectedImage?.name}</span>
+            <button type="button" onClick={() => setSelectedImage(null)} aria-label="Hapus foto pilihan" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
         <form
           onSubmit={handleSendMessage}
           className="flex shrink-0 items-end gap-2 border-t border-[#6819C8]/15 bg-white/95 px-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl sm:px-3 sm:pb-3 sm:pt-3"
         >
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="hidden"
+            disabled={migrationMissing || isReadOnlyChat || isSending}
+            onChange={(event) => {
+              const file = event.target.files?.[0] || null;
+              event.target.value = '';
+              if (!file) return;
+              if (!CHAT_IMAGE_TYPES.includes(file.type as (typeof CHAT_IMAGE_TYPES)[number])) {
+                setErrorMsg('Format foto harus JPG, PNG, atau WebP.');
+                return;
+              }
+              if (file.size > CHAT_IMAGE_MAX_BYTES) {
+                setErrorMsg('Ukuran foto maksimal 5 MB.');
+                return;
+              }
+              setErrorMsg(null);
+              setSelectedImage(file);
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => imageInputRef.current?.click()}
+            disabled={migrationMissing || isReadOnlyChat || isSending}
+            aria-label="Lampirkan foto"
+            title="Lampirkan foto"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white text-[#6819C8] disabled:opacity-40"
+          >
+            <ImagePlus className="h-5 w-5" />
+          </button>
           <textarea
             rows={1}
             maxLength={1000}
@@ -602,7 +751,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
           />
           <button
             type="submit"
-            disabled={isSending || !draft.trim() || migrationMissing || isReadOnlyChat}
+            disabled={isSending || (!draft.trim() && !selectedImage) || migrationMissing || isReadOnlyChat}
             aria-label="Kirim pesan"
             className="flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6819C8] px-3 text-xs font-bold text-white shadow-[0_6px_16px_rgba(76,29,149,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
           >

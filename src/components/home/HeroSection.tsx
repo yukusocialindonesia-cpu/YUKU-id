@@ -111,27 +111,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   const searchControls = (
-    <>
-
-          <form
-            role="search"
-            onSubmit={(event) => { event.preventDefault(); onSearch(searchValue.trim(), ''); }}
-            className="mx-auto flex w-full max-w-4xl flex-col items-stretch gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
-          >
-            <Search className="h-5 w-5 shrink-0 text-[#6819C8]" aria-hidden="true" />
-            <input
-              type="search"
-              value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
-              placeholder={appearance.home_search_placeholder || 'Cari aktivitas atau kota'}
-              aria-label="Cari aktivitas atau kota"
-              className="min-h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
-            />
-            <button type="submit" className="self-start rounded-full bg-[#6819C8] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]">
-              {appearance.home_cta_text || 'Mulai jelajah'}
-            </button>
-          </form>
-    </>
+    <form
+      role="search"
+      onSubmit={(event) => { event.preventDefault(); onSearch(searchValue.trim(), ''); }}
+      className="mx-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2 shadow-sm"
+    >
+      <Search className="h-5 w-5 shrink-0 text-[#6819C8]" aria-hidden="true" />
+      <input
+        type="search"
+        value={searchValue}
+        onChange={(event) => setSearchValue(event.target.value)}
+        placeholder={appearance.home_search_placeholder || 'Cari aktivitas atau kota'}
+        aria-label="Cari aktivitas atau kota"
+        className="min-h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
+      />
+    </form>
   );
 
   return (
@@ -320,7 +314,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="mb-2 whitespace-pre-line font-black tracking-tight lg:mb-4"
             style={{ color: appearance.home_text_color, fontSize: appearance.home_title_size, lineHeight: 1.06 }}
           >
-            {appearance.home_title.trim()}
+            {appearance.home_title.trim().replace(/[.!?]+$/, '')}
           </h1>
         </div>
 
@@ -333,8 +327,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       )}
     </section>
     {isDesktop && (
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-5 lg:py-6 pointer-events-auto">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 pt-5 pb-6 pointer-events-auto">
         {searchControls}
+        <div className={`mt-3 flex ${appearance.home_text_align === 'center' ? 'justify-center' : 'justify-start'}`}>
+          <button type="button" onClick={() => onSearch(searchValue.trim(), '')} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#6819C8] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]">
+            {appearance.home_cta_text || 'Mulai jelajah'} <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     )}
     </>

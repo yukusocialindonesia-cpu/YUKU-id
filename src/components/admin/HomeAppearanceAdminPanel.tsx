@@ -4,11 +4,14 @@ import { supabase } from '../../lib/supabase';
 import { NativeHomeHero } from '../home/NativeHomeHero';
 
 const MAX_BYTES = 5 * 1024 * 1024;
+const TARGET_BYTES = 1 * 1024 * 1024;
 const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+const MAX_IMAGE_EDGE = 1920;
 
 async function prepareHomeBackgroundImage(source: File): Promise<File> {
-  if (!source.type.startsWith('image/')) {
-    throw new Error('File yang dipilih bukan gambar. Pilih foto JPG, PNG, atau WebP.');
+  const supportedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  if (!supportedTypes.includes(source.type)) {
+    throw new Error('Format foto belum didukung. Pilih JPG, PNG, atau WebP.');
   }
   if (source.size > MAX_SOURCE_BYTES) {
     throw new Error('Ukuran foto asli terlalu besar (maksimal 20 MB). Pilih foto lain atau kecilkan ukurannya.');
@@ -22,7 +25,7 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
   }
 
   try {
-    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -34,17 +37,30 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
       canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Foto gagal dikompres. Coba pilih foto lain.')), type, quality);
     });
 
-    let blob = await toBlob('image/webp', 0.86);
+    let blob: Blob | null = null;
     let type = 'image/webp';
     let extension = 'webp';
-    if (blob.size > MAX_BYTES) {
-      blob = await toBlob('image/jpeg', 0.78);
+    for (const quality of [0.86, 0.78, 0.70, 0.62, 0.55]) {
+      blob = await toBlob('image/webp', quality);
+      if (blob.size <= TARGET_BYTES) break;
+    }
+
+    if (!blob || blob.size > TARGET_BYTES) {
       type = 'image/jpeg';
       extension = 'jpg';
+      for (const quality of [0.82, 0.74, 0.66, 0.58]) {
+        blob = await toBlob('image/jpeg', quality);
+        if (blob.size <= TARGET_BYTES) break;
+      }
     }
-    if (blob.size > MAX_BYTES) {
-      throw new Error('Foto masih lebih dari 5 MB setelah dikompres. Pilih foto lain.');
+
+    if (!blob || blob.size > MAX_BYTES) {
+      throw new Error('Foto masih lebih dari 5 MB setelah dikompres. Pilih foto lain dengan resolusi atau ukuran file lebih kecil.');
     }
+
+    // Use the browser's actual output MIME type in case WebP encoding is unavailable.
+    if (blob.type === 'image/jpeg') { type = 'image/jpeg'; extension = 'jpg'; }
+    else { type = 'image/webp'; extension = 'webp'; }
 
     const baseName = source.name.replace(/\\.[^.]+$/, '') || 'yuku-home-banner';
     return new File([blob], baseName + '.' + extension, { type, lastModified: Date.now() });
@@ -339,13 +355,18 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           </label>
         ) : (
           <div className="space-y-3">
-            <label className={labelClass}>Pilih foto background dari galeri (JPG, PNG, WebP)
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+              <p className="font-extrabold text-slate-800">Panduan ukuran banner YUKU</p>
+              <p className="mt-1">Disarankan <strong>1920 × 1080 px (16:9)</strong> · JPG, PNG, atau WebP.</p>
+              <p className="mt-1">Foto asli maksimal <strong>20 MB</strong>. Saat disimpan, foto otomatis diperkecil (sisi terpanjang maksimal 1920 px) dan dikompres dengan target <strong>≤ 1 MB</strong>; batas akhir <strong>5 MB</strong>. Rasio foto tidak dipotong otomatis—atur posisi dan zoom lewat preview.</p>
+            </div>
+            <label className={labelClass}>Pilih foto banner dari galeri
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { setError(''); setMessage(''); setImageFile(e.target.files?.[0] || null); }} className="mt-2 block w-full text-xs font-normal" />
             </label>
             {imageFile && (
               <p className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">
                 Foto dipilih: <strong>{imageFile.name}</strong> · {(imageFile.size / 1024 / 1024).toFixed(2)} MB.
-                Foto akan otomatis diperkecil maksimal 1920 px dan dikompres saat disimpan (maksimal 5 MB).
+                Foto akan diproses otomatis saat disimpan sesuai batas ukuran di atas.
               </p>
             )}
             <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-3 space-y-2">

@@ -6,9 +6,11 @@
 @import "./styles/native-layout.css";
 @import "./styles/homepage.css";
 @import "./styles/app-navigation.css";
-@import "./styles/homepage-android-hero.css";
-@import "./styles/mobile-web-android-parity.css";
 @import "./styles/home-header.css";
+@import "./styles/mobile-web-android-parity.css";
+/* Load homepage hero overrides after shared header rules so the Android
+   normal-flow brand row wins over the legacy fixed-header geometry. */
+@import "./styles/homepage-android-hero.css";
 @import "./styles/homepage-desktop.css";
 /* Jelajah is the final visual authority after shared mobile/desktop styles. */
 @import "./styles/jelajah.css";

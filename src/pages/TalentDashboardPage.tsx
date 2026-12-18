@@ -2128,14 +2128,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
         {activeTab === 'overview' && (
-        <section className="yuku-talent-android-overview space-y-2.5" aria-label="Ringkasan Dashboard Talent">
-          <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm">
-            <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
+        <section className="yuku-talent-android-overview space-y-2" aria-label="Ringkasan Dashboard Talent">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-purple-100 bg-white p-2.5 shadow-sm">
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
               {profile?.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" /> : <User className="m-auto mt-5 h-8 w-8 text-[#6819C8]" />}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <h1 className="text-[17px] font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
+                <h1 className="text-base font-extrabold text-slate-950">{profile?.display_name || 'Talent YUKU'}</h1>
                 {talentApprovalStatus === 'approved' ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800"><CheckCircle2 className="h-3 w-3" />{talentApprovalLabel}</span>
                 ) : (
@@ -2151,23 +2151,23 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button type="button" onClick={() => setActiveTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
 
-          <div className="grid min-h-[82px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
+          <div className="grid min-h-[68px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
             <div className="px-1"><strong className="block text-[18px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Total Selesai</span></div>
             <div className="px-1"><strong className="block text-[18px] font-black leading-tight text-slate-950 tabular-nums">{profile?.completed_hours ?? '—'}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Jam</span></div>
             <div className="px-1"><strong className="block text-[20px] font-black leading-tight text-slate-950 tabular-nums">{bookingsDataUnavailable ? '—' : bookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Pesanan</span></div>
           </div>
 
-          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} disabled={isLoadingData || profileDataUnavailable} className="yuku-talent-hourly-banner flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-[#7024C9] via-[#6B20C8] to-[#4D12A8] p-4 text-left text-white shadow-md disabled:opacity-60">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20"><Clock className="h-6 w-6" /></span>
-            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Tarif per Jam</span><strong className="mt-1 block text-[20px] font-black">{profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'} <span className="text-xs font-medium">/ jam</span></strong></span>
-            <span className="rounded-xl bg-white px-3 py-2 text-[11px] font-bold text-[#53169D]">{profile?.is_accepting_bookings ? '● Tersedia menerima booking' : 'Booking dijeda'}</span>
+          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} disabled={isLoadingData || profileDataUnavailable} className="yuku-talent-hourly-banner flex w-full items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#7024C9] via-[#6B20C8] to-[#4D12A8] px-3 py-2.5 text-left text-white shadow-md disabled:opacity-60">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20"><Clock className="h-5 w-5" /></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-white/85">Tarif per Jam</span><strong className="mt-0.5 block text-lg font-black">{profile?.hourly_rate != null ? formatRupiah(profile.hourly_rate) : 'Belum diatur'} <span className="text-xs font-medium">/ jam</span></strong></span>
+            <span className="rounded-lg bg-white px-2 py-1.5 text-[10px] font-bold leading-tight text-[#53169D]">{profile?.is_accepting_bookings ? '● Tersedia menerima booking' : 'Booking dijeda'}</span>
             <ChevronRight className="h-5 w-5 shrink-0" />
           </button>
 
-          <section className="yuku-talent-finance-card rounded-2xl border border-purple-100 bg-white p-3 shadow-[0_6px_18px_-16px_rgba(76,29,149,.25)]">
+          <section className="yuku-talent-finance-card rounded-2xl border border-purple-100 bg-white p-2.5 shadow-[0_6px_18px_-16px_rgba(76,29,149,.25)]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]"><CreditCard className="h-5 w-5" /></span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><CreditCard className="h-4 w-4" /></span>
                 <div className="min-w-0">
                   <h2 className="text-sm font-extrabold text-slate-900">Keuangan</h2>
                   <p className="text-[11px] text-slate-500">Ringkasan saldo dan pendapatan</p>
@@ -2177,31 +2177,31 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 Tarik Saldo <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-2.5 rounded-xl bg-[#F8F4FC] p-2.5">
+            <div className="mt-2 rounded-xl bg-[#F8F4FC] p-2">
               <span className="block text-xs font-semibold text-slate-500">Saldo siap dicairkan</span>
               <strong className="mt-1 block break-words text-[clamp(1.2rem,5vw,1.3rem)] font-black leading-tight tracking-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
               <span className="mt-1 block text-[11px] leading-snug text-slate-500">Minimum pencairan Rp100.000.</span>
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <div className="min-w-0 rounded-xl border border-slate-100 p-2.5">
+            <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+              <div className="min-w-0 rounded-xl border border-slate-100 p-2">
                 <span className="block text-[11px] font-semibold leading-snug text-slate-500">Total Pendapatan</span>
                 <strong className="mt-1 block break-words text-base font-extrabold leading-tight text-slate-900 tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(totalEarnedShare)}</strong>
                 <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dari {bookingsDataUnavailable ? '—' : completedBookings.length} order selesai</span>
               </div>
-              <div className="min-w-0 rounded-xl border border-slate-100 p-2.5">
+              <div className="min-w-0 rounded-xl border border-slate-100 p-2">
                 <span className="block text-[11px] font-semibold leading-snug text-slate-500">Dana dalam proses</span>
                 <strong className="mt-1 block break-words text-base font-extrabold leading-tight text-slate-900 tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</strong>
                 <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dana di escrow</span>
               </div>
             </div>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px]">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-1.5 text-[11px]">
               <span className="text-slate-500">Total dicairkan</span>
               <strong className="font-bold text-emerald-700 tabular-nums">{payoutDataUnavailable ? '—' : formatRupiah(totalPaidOut)}</strong>
             </div>
           </section>
 
-          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex w-full items-center gap-2.5 rounded-2xl border border-purple-100 bg-white p-2.5 text-left shadow-sm transition-colors hover:bg-purple-50/50">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]"><AlertCircle className="h-5 w-5" /></span>
+          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex w-full items-center gap-2 rounded-2xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
             <span className="min-w-0 flex-1">
               <strong className="block text-sm font-extrabold text-slate-900">Perlu Tanggapan</strong>
               <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">Reservasi yang menunggu persetujuan</span>
@@ -2210,7 +2210,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <ChevronRight className="h-4 w-4 shrink-0 text-[#7024C9]" />
           </button>
 
-          <div className="grid grid-cols-4 gap-x-2 gap-y-3 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2.5">
+          <div className="grid grid-cols-4 gap-x-1.5 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
             {[
               { label: 'Ubah Tarif & Bio', icon: <Settings className="h-6 w-6" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
               { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-6 w-6" />, action: handleToggleBookingAvailability, tone: 'green' },
@@ -2221,19 +2221,19 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { label: 'Pengaturan', icon: <Settings className="h-6 w-6" />, action: () => setActiveTab('profile'), tone: 'slate' },
               { label: 'Layanan', icon: <Sparkles className="h-6 w-6" />, action: () => setActiveTab('services'), tone: 'violet' },
             ].map((item) => (
-              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-purple-100 bg-white px-1 py-2 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
-                <span className="min-h-7 w-full whitespace-normal text-[10px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
+              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-purple-100 bg-white px-1 py-1.5 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{React.cloneElement(item.icon, { className: "h-5 w-5" })}</span>
+                <span className="min-h-6 w-full whitespace-normal text-[9px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
               </button>
             ))}
           </div>
 
-          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl border border-purple-100 bg-[#F8F4FC] px-3 py-2.5 text-left text-xs shadow-sm">
+          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl border border-purple-100 bg-[#F8F4FC] px-3 py-2 text-left text-xs shadow-sm">
             <span className="font-semibold text-slate-700">Jadwal terkonfirmasi</span>
             <span className="font-extrabold text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length} <ChevronRight className="inline h-3.5 w-3.5" /></span>
           </button>
 
-          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 text-left shadow-sm">
+          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-2.5 rounded-2xl border border-purple-100 bg-white p-2.5 text-left shadow-sm">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><FileCheck className="h-6 w-6" /></span>
             <span className="min-w-0 flex-1"><strong className="block text-sm text-slate-900">Bio</strong><span className="mt-1 block line-clamp-2 text-xs text-slate-500">{profile?.bio || profile?.headline || 'Tambahkan bio agar Member mengenal Anda.'}</span></span>
             <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>

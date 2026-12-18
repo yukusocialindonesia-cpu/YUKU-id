@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import {
   User,
   Calendar,
@@ -2594,6 +2595,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           )}
                         </div>
                       </div>
+
+                      {b.status === 'paid_held_in_escrow' && (
+                        <BookingConfirmationCountdown bookingId={b.id} />
+                      )}
 
                       {/* Middle: Details Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">

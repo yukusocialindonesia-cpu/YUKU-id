@@ -14,6 +14,9 @@ export const BookingConfirmationCountdown: React.FC<BookingConfirmationCountdown
   useEffect(() => {
     let alive = true;
     let intervalId: ReturnType<typeof setInterval> | undefined;
+    setDeadline(null);
+    setRemainingMs(null);
+    setLoadFailed(false);
 
     const loadDeadline = async () => {
       const { data, error } = await (supabase as any).rpc('get_booking_confirmation_deadline', {
@@ -33,7 +36,12 @@ export const BookingConfirmationCountdown: React.FC<BookingConfirmationCountdown
       setRemainingMs(Math.max(0, timestamp - Date.now()));
       intervalId = setInterval(() => {
         if (!alive) return;
-        setRemainingMs(Math.max(0, timestamp - Date.now()));
+        const nextRemainingMs = Math.max(0, timestamp - Date.now());
+        setRemainingMs(nextRemainingMs);
+        if (nextRemainingMs === 0 && intervalId) {
+          clearInterval(intervalId);
+          intervalId = undefined;
+        }
       }, 1000);
     };
 

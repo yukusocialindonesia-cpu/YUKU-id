@@ -285,36 +285,15 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
       <div className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-inner">
-        <div className="relative flex h-[260px] items-center overflow-hidden sm:h-[300px]" style={{ backgroundColor: settings.home_bg_color }}>
-          {settings.home_bg_mode === 'image' && imageUrl && (
-            <div aria-hidden="true" className="absolute inset-0" style={{
-              background: previewBackground,
-              backgroundSize: 'cover',
-              backgroundPosition: settings.home_bg_x + '% ' + settings.home_bg_y + '%',
-              backgroundRepeat: 'no-repeat',
-              transform: 'scale(' + settings.home_bg_zoom / 100 + ')',
-            }} />
-          )}
-          <div className="relative z-10 w-full px-6 pb-8 pt-14 sm:px-10" style={{
-            color: settings.home_text_color,
-            textAlign: settings.home_text_align,
-            transform: 'translateY(' + settings.home_content_offset_y + 'px)',
-          }}>
-            <div style={{ maxWidth: settings.home_text_width + 'px', marginInline: settings.home_text_align === 'center' ? 'auto' : undefined }}>
-              <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title.trim().replace(/[.!?]+$/, '')}</h3>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[760px] px-6 py-4 sm:px-10">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-left text-slate-700 shadow-sm">
-            <span className="text-purple-700" aria-hidden="true">⌕</span>
-            <div className="min-h-10 min-w-0 flex-1 py-2 text-xs">{settings.home_search_placeholder}</div>
-          </div>
-          <div className={`mt-3 flex ${settings.home_text_align === 'center' ? 'justify-center' : 'justify-start'}`}>
-            <span className="inline-flex min-h-9 items-center rounded-full bg-purple-700 px-5 py-2 text-xs font-bold text-white">{settings.home_cta_text}</span>
-          </div>
-        </div>
-        <p className="border-t border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-600">Preview desktop · foto dan teks di area hero; pencarian berada tepat di bawah foto.</p>
+        <NativeHomeHero
+          settings={settings}
+          searchValue=""
+          onSearchValueChange={() => undefined}
+          onSearch={() => undefined}
+          backgroundImageUrl={settings.home_bg_mode === 'image' ? imageUrl : null}
+          backgroundPosition={settings.home_bg_x + '% ' + settings.home_bg_y + '%'}
+        />
+        <p className="border-t border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-600">Preview desktop · komponen yang sama dengan Beranda web dan aplikasi.</p>
       </div>
       <div ref={editorRef} role="application" aria-label="Preview Beranda dan editor posisi foto" onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mx-auto w-full max-w-[390px] select-none overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner" style={{ touchAction: 'none' }}>
         <div className="native-android yuku-home-appearance-preview" style={{ '--yuku-native-safe-top': '0px' } as React.CSSProperties}>

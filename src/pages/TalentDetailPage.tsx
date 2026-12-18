@@ -151,7 +151,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       : 'offline';
 
   // Same-day booking is allowed when the Talent has an open slot and the
-  // selected start time is at least two hours ahead in the Talent's timezone.
+  // selected start time is at least 30 minutes ahead in the Talent's timezone.
   const talentTimezone = getIndonesiaTimezone(talent?.city);
   const talentTimeLabel = getIndonesiaTimeLabel(talent?.city) ?? 'Zona waktu belum terverifikasi';
   const todayStr = talentTimezone
@@ -170,7 +170,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     try {
       const startTime = new Date(zonedDateTimeToIso(bookingDate, bookingTime, talentTimezone)).getTime();
       return Number.isFinite(startTime)
-        && startTime >= Date.now() + 2 * 60 * 60 * 1000
+        && startTime >= Date.now() + 30 * 60 * 1000
         && checkBookingAgainstAvailability(
           availabilitySlots,
           bookingDate,
@@ -511,15 +511,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
-    const minimumStartTime = Date.now() + 2 * 60 * 60 * 1000;
+    const minimumStartTime = Date.now() + 30 * 60 * 1000;
     if (startDateTime.getTime() < minimumStartTime) {
-      setBookingError('Pilih jadwal minimal 2 jam dari sekarang.');
+      setBookingError('Pilih jadwal minimal 30 menit dari sekarang.');
       return;
     }
 
     // 5b. Validate the exact minute selected by the Customer.
     if (!isSelectedBookingTimeAvailable) {
-      setBookingError('Pilih jam mulai yang berada dalam jadwal ketersediaan Talent dan minimal 2 jam dari sekarang.');
+      setBookingError('Pilih jam mulai yang berada dalam jadwal ketersediaan Talent dan minimal 30 menit dari sekarang.');
       return;
     }
 
@@ -562,8 +562,8 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         if (rawMessage.includes('menunggu pembayaran')) {
           throw new Error('Anda masih memiliki booking yang menunggu pembayaran. Selesaikan atau tunggu sampai batas waktunya berakhir.');
         }
-        if (rawMessage.includes('Booking start time must be at least two hours')) {
-          throw new Error('Pilih jadwal minimal 2 jam dari sekarang.');
+        if (rawMessage.includes('Booking start time must be at least 30 minutes')) {
+          throw new Error('Pilih jadwal minimal 30 menit dari sekarang.');
         }
         if (rawMessage.includes('Customer KTP verification required')) {
           throw new Error('KTP Anda belum terverifikasi.');

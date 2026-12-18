@@ -47,6 +47,38 @@ function getChatMessageCaption(message: string): string {
   return message.slice(CHAT_IMAGE_PREFIX.length).split('\n').slice(1).join('\n').trim();
 }
 
+function playIncomingChatNotificationSound(userId: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (window.localStorage.getItem(`yuku-notification-sound:${userId}`) !== 'on') return;
+    const AudioContextClass = window.AudioContext;
+    if (!AudioContextClass) return;
+    const audioContext = new AudioContextClass();
+    void (async () => {
+      try {
+        if (audioContext.state === 'suspended') await audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(740, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(990, audioContext.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.10, audioContext.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.30);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.32);
+        oscillator.onended = () => { void audioContext.close(); };
+      } catch {
+        void audioContext.close();
+      }
+    })();
+  } catch {
+    // Respect the user's sound preference and browser audio restrictions.
+  }
+}
+
 function getChatImageExtension(file: File): string {
   if (file.type === 'image/jpeg') return 'jpg';
   if (file.type === 'image/png') return 'png';
@@ -273,6 +305,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
           resolveMessageImage(incoming as UiChatMessage);
 
           if (incoming.sender_id !== currentUserId) {
+            playIncomingChatNotificationSound(currentUserId);
             setIsPartnerTyping(false);
             markIncomingAsRead(booking.id);
           }

@@ -77,6 +77,7 @@ interface BookingItem {
     amount: number;
     status: 'requested' | 'approved' | 'processed' | 'rejected';
     provider_refund_id: string | null;
+    refund_method: 'bank_transfer' | 'payment_provider' | null;
   } | null;
   review?: {
     id: string;
@@ -218,7 +219,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         bookingIds.length > 0
           ? supabase
               .from('refunds')
-              .select('booking_id, refund_amount, status, provider_refund_id, created_at')
+              .select('booking_id, refund_amount, status, provider_refund_id, refund_method, created_at')
               .in('booking_id', bookingIds)
               .order('created_at', { ascending: false })
           : { data: [] },
@@ -285,6 +286,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 amount: Number(refundMap.get(b.id).refund_amount),
                 status: refundMap.get(b.id).status,
                 provider_refund_id: refundMap.get(b.id).provider_refund_id ?? null,
+                refund_method: refundMap.get(b.id).refund_method ?? null,
               }
             : null,
           review: existingReview
@@ -1061,6 +1063,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         processed: 'Finance mencatat refund telah dikirim; periksa kanal pembayaran asal',
                         rejected: 'Permintaan refund ditolak oleh Finance',
                       }[item.refund.status]}</div>
+                      {item.refund.refund_method && <div>Metode pengembalian: {item.refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran'}</div>}
                       {item.refund.provider_refund_id && <div>Referensi refund: <span className="font-mono">{item.refund.provider_refund_id}</span></div>}
                       {item.refund.status === 'processed' && <div>Catatan: status diproses bukan konfirmasi bahwa dana sudah masuk ke rekening atau saldo Anda. Periksa kanal pembayaran asal dan hubungi Bantuan YUKU jika dana belum diterima.</div>}
                       {item.refund.status === 'requested' && <div>Dana belum dikembalikan. Finance perlu menyelesaikan pengembalian terlebih dahulu.</div>}

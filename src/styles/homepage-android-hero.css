@@ -571,11 +571,11 @@
     z-index: 5 !important;
     display: flex !important;
     width: 100% !important;
-    height: calc(var(--yuku-native-safe-top) + 48px) !important;
-    min-height: calc(var(--yuku-native-safe-top) + 48px) !important;
+    height: calc(env(safe-area-inset-top, 0px) + 48px) !important;
+    min-height: calc(env(safe-area-inset-top, 0px) + 48px) !important;
     max-height: none !important;
     box-sizing: border-box !important;
-    padding: var(--yuku-native-safe-top) 18px 0 !important;
+    padding: env(safe-area-inset-top, 0px) 18px 0 !important;
     margin: 0 !important;
     background: #FFFFFF !important;
     border: 0 !important;

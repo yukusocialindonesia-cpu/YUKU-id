@@ -256,8 +256,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       if (resetError) throw resetError;
       if (!data?.length) throw new Error('Tidak ada izin mengembalikan tampilan bawaan.');
       // Keep old public images so cached clients on other devices do not lose their background.
-      setSettings({ ...DEFAULTS, home_bg_mode: 'image', home_title: 'Cari teman untuk setiap momen', home_eyebrow: '', home_description: '' });
-      setSavedSettings({ ...DEFAULTS, home_bg_mode: 'image', home_title: 'Cari teman untuk setiap momen', home_eyebrow: '', home_description: '' });
+      setSettings(DEFAULTS);
+      setSavedSettings(DEFAULTS);
       setImageFile(null);
       setMessage('Tampilan Beranda dikembalikan ke bawaan YUKU.');
     } catch (e: any) {

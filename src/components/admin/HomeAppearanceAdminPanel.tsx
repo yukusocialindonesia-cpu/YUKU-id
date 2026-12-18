@@ -45,7 +45,7 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
       if (blob.size <= TARGET_BYTES) break;
     }
 
-    if (!blob || blob.size > TARGET_BYTES) {
+    if (!blob || blob.type !== 'image/webp' || blob.size > TARGET_BYTES) {
       type = 'image/jpeg';
       extension = 'jpg';
       for (const quality of [0.82, 0.74, 0.66, 0.58]) {
@@ -62,7 +62,7 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
     if (blob.type === 'image/jpeg') { type = 'image/jpeg'; extension = 'jpg'; }
     else { type = 'image/webp'; extension = 'webp'; }
 
-    const baseName = source.name.replace(/\\.[^.]+$/, '') || 'yuku-home-banner';
+    const baseName = source.name.replace(/\.[^.]+$/, '') || 'yuku-home-banner';
     return new File([blob], baseName + '.' + extension, { type, lastModified: Date.now() });
   } finally {
     bitmap.close();

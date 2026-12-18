@@ -218,8 +218,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         bookingIds.length > 0
           ? supabase
               .from('refunds')
-              .select('booking_id, refund_amount, status, provider_refund_id')
+              .select('booking_id, refund_amount, status, provider_refund_id, created_at')
               .in('booking_id', bookingIds)
+              .order('created_at', { ascending: false })
           : { data: [] },
       ]);
 
@@ -255,7 +256,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       (reviewsRes.data ?? []).forEach((r) => reviewMap.set(r.booking_id, r));
 
       const refundMap = new Map<string, any>();
-      (refundsRes.data ?? []).forEach((refund) => refundMap.set(refund.booking_id, refund));
+      (refundsRes.data ?? []).forEach((refund) => {
+        if (!refundMap.has(refund.booking_id)) refundMap.set(refund.booking_id, refund);
+      });
 
       const reportMap = new Map<string, any>();
       (reportsRes.data ?? []).forEach((rep) => {
@@ -1048,19 +1051,19 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   </div>
                 )}
 
-                {roleFilter === 'customer' && ['cancelled_by_customer', 'cancelled_by_talent'].includes(item.status) && item.refund && (
+                {roleFilter === 'customer' && ['cancelled_by_customer', 'cancelled_by_talent', 'expired'].includes(item.status) && item.refund && (
                   <div className="pt-3 border-t border-slate-100">
                     <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 space-y-1">
                       <div className="font-bold">Informasi refund: {formatRupiah(item.refund.amount)}</div>
                       <div>Status: {{
-                        requested: 'Permintaan refund tercatat, menunggu peninjauan Finance',
+                        requested: 'Permintaan refund tercatat, menunggu Finance mengembalikan dana',
                         approved: 'Refund disetujui, menunggu pelaksanaan oleh Finance',
-                        processed: 'Instruksi refund telah diproses dan referensinya tercatat',
+                        processed: 'Finance mencatat refund telah dikirim; periksa kanal pembayaran asal',
                         rejected: 'Permintaan refund ditolak oleh Finance',
                       }[item.refund.status]}</div>
                       {item.refund.provider_refund_id && <div>Referensi refund: <span className="font-mono">{item.refund.provider_refund_id}</span></div>}
                       {item.refund.status === 'processed' && <div>Catatan: status diproses bukan konfirmasi bahwa dana sudah masuk ke rekening atau saldo Anda. Periksa kanal pembayaran asal dan hubungi Bantuan YUKU jika dana belum diterima.</div>}
-                      {item.refund.status === 'requested' && <div>Dana belum dinyatakan dikembalikan. Tunggu pembaruan dari Finance YUKU.</div>}
+                      {item.refund.status === 'requested' && <div>Dana belum dikembalikan. Finance perlu menyelesaikan pengembalian terlebih dahulu.</div>}
                     </div>
                   </div>
                 )}

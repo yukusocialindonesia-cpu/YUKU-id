@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import {
   User,
+  LayoutDashboard,
   Calendar,
   Clock,
   MapPin,

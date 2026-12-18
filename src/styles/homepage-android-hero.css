@@ -559,3 +559,97 @@
     scroll-snap-align: start !important;
   }
 }
+
+
+/* Native Android homepage correction from device screenshot:
+   give the brand its own row so it never floats over the search control.
+   Mobile web and native iOS retain their existing header behavior. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-native-home-brand {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 5 !important;
+    display: flex !important;
+    width: 100% !important;
+    height: calc(var(--yuku-native-safe-top) + 48px) !important;
+    min-height: calc(var(--yuku-native-safe-top) + 48px) !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    padding: var(--yuku-native-safe-top) 18px 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand img {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  /* The header now occupies normal document flow; do not pull the hero
+     behind it or repeat the status-bar inset. */
+  .native-android .yuku-app-home .yuku-home-purple-stage {
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-actions {
+    padding: 8px 16px 12px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-search {
+    width: 100% !important;
+    min-height: 52px !important;
+    border-radius: 17px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-cta-row {
+    margin-top: 9px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-cta {
+    min-height: 40px !important;
+    padding-inline: 17px !important;
+    font-size: 12px !important;
+  }
+
+  /* Keep the approved campaign artwork and 220–270px banner height. */
+  .native-android .yuku-app-home .yuku-unified-home-banner {
+    min-height: clamp(220px, 62vw, 270px) !important;
+    height: clamp(220px, 62vw, 270px) !important;
+    margin: 0 12px !important;
+    width: calc(100% - 24px) !important;
+    border-radius: 24px !important;
+  }
+
+  /* Give Talent cards enough visual width for portraits and key details.
+     The rail remains horizontally scrollable and all existing actions stay intact. */
+  .native-android .yuku-app-home .yuku-home-featured {
+    padding: 14px 0 22px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-featured > div > div:first-child {
+    margin-bottom: 12px !important;
+    padding-inline: 2px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-featured .snap-x > div {
+    width: 58vw !important;
+    min-width: 176px !important;
+    max-width: 220px !important;
+    flex: 0 0 58vw !important;
+  }
+
+  /* The fixed dock remains floating, while the scrollport reserves enough
+     room for the final Talent/service cards to be fully revealed above it. */
+  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: calc(136px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(136px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  }
+}

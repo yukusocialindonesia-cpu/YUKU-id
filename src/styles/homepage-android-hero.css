@@ -292,6 +292,13 @@
   box-shadow: none;
 }
 .yuku-unified-home-search input::placeholder { color: #77717E; opacity: 1; }
+/* Keep the focus indicator on the complete search control, not on the input
+   alone; this prevents the doubled purple frame seen on Android touch. */
+.yuku-unified-home-search:focus-within {
+  border-color: #6819C8;
+  box-shadow: 0 0 0 2px rgba(104, 25, 200, .14), 0 4px 14px rgba(39, 20, 58, .07);
+}
+.yuku-unified-home-search input:focus-visible { outline: none; }
 .yuku-unified-home-cta-row {
   display: flex;
   width: min(100%, 760px);
@@ -314,8 +321,7 @@
   box-shadow: 0 5px 14px rgba(30, 10, 50, .14);
   cursor: pointer;
 }
-.yuku-unified-home-cta:focus-visible,
-.yuku-unified-home-search input:focus-visible {
+.yuku-unified-home-cta:focus-visible {
   outline: 2px solid #6819C8;
   outline-offset: 3px;
 }
@@ -337,8 +343,8 @@
     line-height: 1.08;
   }
   .yuku-unified-home-actions { padding: 14px 14px 16px; }
-  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
-  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-search { min-height: 52px; border-radius: 15px; }
+  .yuku-unified-home-search input { min-height: 50px; font-size: 14px; }
   .yuku-unified-home-cta-row { margin-top: 10px; }
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }
@@ -368,12 +374,12 @@
   padding: 14px 14px 16px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-search {
-  min-height: 46px !important;
-  border-radius: 13px !important;
+  min-height: 52px !important;
+  border-radius: 15px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-search input {
-  min-height: 44px !important;
-  font-size: 13px !important;
+  min-height: 50px !important;
+  font-size: 14px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-cta-row {
   margin-top: 10px !important;
@@ -399,8 +405,8 @@
     line-height: 1.08;
   }
   .yuku-unified-home-actions { padding: 14px 14px 16px; }
-  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
-  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-search { min-height: 52px; border-radius: 15px; }
+  .yuku-unified-home-search input { min-height: 50px; font-size: 14px; }
   .yuku-unified-home-cta-row { margin-top: 10px; }
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }

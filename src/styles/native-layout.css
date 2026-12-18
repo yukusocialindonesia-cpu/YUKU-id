@@ -56,8 +56,7 @@
   padding: 8px 0 0 !important;
 }
 .native-app .yuku-app-profile {
-  /* Customer profile starts below Android's status bar, even when the WebView
-     reports a zero safe-area inset on edge-to-edge devices. */
+  /* The shared app main owns the status-bar inset; this is content spacing only. */
   padding-top: 12px !important;
   padding-right: 0 !important;
   padding-bottom: 0 !important;

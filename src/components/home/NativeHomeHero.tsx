@@ -15,6 +15,7 @@ export interface NativeHomeHeroSettings {
   home_content_offset_y: number;
   home_bg_overlay?: number;
   home_bg_color?: string;
+  home_bg_zoom?: number;
 }
 
 interface NativeHomeHeroProps {
@@ -48,7 +49,9 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         backgroundImage: backgroundImageUrl
           ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
           : undefined,
-        backgroundSize: 'cover',
+        backgroundSize: (settings.home_bg_zoom ?? 100) > 100
+          ? `${settings.home_bg_zoom}% auto`
+          : 'cover',
         backgroundPosition,
         backgroundRepeat: 'no-repeat',
         '--yuku-home-content-offset-y': `${settings.home_content_offset_y || 0}px`,

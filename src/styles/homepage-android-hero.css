@@ -332,7 +332,7 @@
 @media (max-width: 767px) {
   .yuku-unified-home-hero { gap: 0; }
   .yuku-unified-home-banner {
-    min-height: clamp(220px, 62vw, 270px);
+    min-height: clamp(216px, 58vw, 250px);
     align-items: center;
     padding: 30px 18px;
     border-radius: 0;
@@ -343,8 +343,8 @@
     line-height: 1.08;
   }
   .yuku-unified-home-actions { padding: 14px 14px 16px; }
-  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
-  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-search { min-height: 52px; border-radius: 15px; }
+  .yuku-unified-home-search input { min-height: 50px; font-size: 14px; }
   .yuku-unified-home-cta-row { margin-top: 10px; }
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }
@@ -360,7 +360,7 @@
   content: none !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-banner {
-  min-height: clamp(220px, 62cqw, 270px) !important;
+  min-height: clamp(216px, 58cqw, 250px) !important;
   align-items: center !important;
   padding: 30px 18px !important;
   border-radius: 0 !important;
@@ -374,12 +374,12 @@
   padding: 14px 14px 16px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-search {
-  min-height: 46px !important;
-  border-radius: 13px !important;
+  min-height: 52px !important;
+  border-radius: 15px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-search input {
-  min-height: 44px !important;
-  font-size: 13px !important;
+  min-height: 50px !important;
+  font-size: 14px !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-cta-row {
   margin-top: 10px !important;
@@ -394,7 +394,7 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .yuku-unified-home-hero { gap: 0; }
   .yuku-unified-home-banner {
-    min-height: clamp(220px, 62vw, 270px);
+    min-height: clamp(216px, 58vw, 250px);
     align-items: center;
     padding: 30px 18px;
     border-radius: 0;
@@ -405,8 +405,8 @@
     line-height: 1.08;
   }
   .yuku-unified-home-actions { padding: 14px 14px 16px; }
-  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
-  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-search { min-height: 52px; border-radius: 15px; }
+  .yuku-unified-home-search input { min-height: 50px; font-size: 14px; }
   .yuku-unified-home-cta-row { margin-top: 10px; }
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }

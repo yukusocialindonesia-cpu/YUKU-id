@@ -84,7 +84,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       type="button"
       className="yuku-android-home-cta"
       onClick={onSearch}
-      style={{ display: 'inline-flex', minHeight: 38, alignItems: 'center', gap: 7, marginTop: 9, padding: 0, border: 0, background: 'transparent', color: settings.home_text_color, fontSize: 12, fontWeight: 800, lineHeight: 1.25 }}
+      style={{ display: 'inline-flex', minHeight: 36, alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, padding: '0 16px', border: 0, borderRadius: 999, background: '#6819C8', color: '#FFFFFF', fontSize: 12, fontWeight: 700, lineHeight: 1.25, boxShadow: '0 6px 16px rgba(30,10,50,.18)' }}
     >
       {settings.home_cta_text} <span aria-hidden="true">→</span>
     </button>

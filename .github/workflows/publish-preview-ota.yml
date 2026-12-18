@@ -1,0 +1,75 @@
+name: YUKU Preview OTA
+
+on:
+  push:
+    branches:
+      - feat/android-native-discovery-home
+      - preview/**
+    paths:
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.*"
+      - "tsconfig*.json"
+      - "scripts/publish-ota.mjs"
+      - "capacitor.config.ts"
+      - "supabase/functions/yuku-ota-check/**"
+      - ".github/workflows/publish-preview-ota.yml"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional Preview OTA version; leave blank to auto-generate"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yuku-preview-ota
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish Preview OTA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      YUKU_OTA_APP_ID: yuku.app.preview
+      YUKU_OTA_VERSION: ${{ inputs.version || format('2.0.0-preview.{0}', github.run_id) }}
+      YUKU_PREVIEW_BUILD: 'true'
+      VITE_ENABLE_MULTI_PROFILE_ACCESS: 'true'
+      VITE_PAYMENT_CHECKOUT_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Validate Preview publishing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_URL" || { echo "::error::Missing SUPABASE_URL or VITE_SUPABASE_URL"; exit 1; }
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::Missing SUPABASE_SERVICE_ROLE_KEY"; exit 1; }
+          test -n "$VITE_SUPABASE_URL" || { echo "::error::Missing VITE_SUPABASE_URL"; exit 1; }
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo "::error::Missing VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1; }
+          [[ "$YUKU_OTA_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]] || { echo "::error::Invalid Preview OTA version"; exit 1; }
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate TypeScript
+        run: npm run lint
+      - name: Build Preview web bundle
+        run: npm run build
+      - name: Verify Preview app identity and output
+        run: |
+          test -s dist/index.html
+          grep -F "yuku.app.preview" scripts/publish-ota.mjs >/dev/null
+      - name: Publish isolated Preview OTA bundle
+        run: node scripts/publish-ota.mjs

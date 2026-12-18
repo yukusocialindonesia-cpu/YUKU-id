@@ -548,3 +548,129 @@
     margin: 0 !important;
   }
 }
+
+
+/* Canonical responsive hero shared by Android, mobile web, desktop and Admin. */
+.yuku-unified-home-hero {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+.yuku-unified-home-banner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: clamp(232px, 34vw, 360px);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 56px) clamp(18px, 5vw, 64px);
+  border-radius: 20px;
+}
+.yuku-unified-home-title {
+  width: min(100%, var(--yuku-home-text-width, 420px));
+  margin: 0;
+  transform: translateY(var(--yuku-home-content-offset-y, 0px));
+  color: inherit;
+  font-size: clamp(24px, 3.2vw, var(--yuku-home-title-size, 32px));
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 12px rgba(20, 5, 45, .24);
+}
+.yuku-unified-home-actions {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px clamp(14px, 5vw, 64px) 18px;
+  background: #FFFFFF;
+}
+.yuku-unified-home-search {
+  display: flex;
+  width: min(100%, 760px);
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  padding: 0 16px;
+  border: 1px solid #E5E1EA;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #51465F;
+  box-shadow: 0 4px 14px rgba(39, 20, 58, .07);
+}
+.yuku-unified-home-search > svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  color: #6819C8;
+}
+.yuku-unified-home-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #292431;
+  font-size: 14px;
+  box-shadow: none;
+}
+.yuku-unified-home-search input::placeholder { color: #77717E; opacity: 1; }
+.yuku-unified-home-cta-row {
+  display: flex;
+  width: min(100%, 760px);
+  margin: 12px auto 0;
+}
+.yuku-unified-home-cta {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #6819C8;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 5px 14px rgba(30, 10, 50, .14);
+  cursor: pointer;
+}
+.yuku-unified-home-cta:focus-visible,
+.yuku-unified-home-search input:focus-visible {
+  outline: 2px solid #6819C8;
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  .yuku-unified-home-banner { border-radius: 24px; }
+  .yuku-unified-home-actions { padding-top: 18px; padding-bottom: 24px; }
+}
+@media (max-width: 767px) {
+  .yuku-unified-home-hero { gap: 0; }
+  .yuku-unified-home-banner {
+    min-height: clamp(220px, 62vw, 270px);
+    align-items: center;
+    padding: 30px 18px;
+    border-radius: 0;
+  }
+  .yuku-unified-home-title {
+    max-width: min(100%, 420px);
+    font-size: min(var(--yuku-home-title-size, 32px), 26px);
+    line-height: 1.08;
+  }
+  .yuku-unified-home-actions { padding: 14px 14px 16px; }
+  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
+  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-cta-row { margin-top: 10px; }
+  .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
+}

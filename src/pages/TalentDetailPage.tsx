@@ -159,45 +159,35 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     : '';
 
   const [bookingDate, setBookingDate] = useState(todayStr);
-  const [bookingTime, setBookingTime] = useState('14:00');
+  const [bookingTime, setBookingTime] = useState('');
 
-  // Only offer start times that fit the Talent's schedule and booking lead time.
-  const availableBookingTimes = useMemo(
-    () =>
-      Array.from({ length: 96 }, (_, index) => {
-        const minutes = index * 15;
-        return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-      }).filter((time) => {
-        // The Talent profile loads asynchronously. On the first render after
-        // its city becomes available, bookingDate may still be empty until the
-        // timezone effect runs; never convert an empty date into an ISO value.
-        if (!talentTimezone || !/^\d{4}-\d{2}-\d{2}$/.test(bookingDate)) return false;
+  // Customer may choose any minute; the selected time must still fit the
+  // Talent's configured availability and the existing two-hour lead time.
+  const isSelectedBookingTimeAvailable = useMemo(() => {
+    if (!talentTimezone || !/^\d{4}-\d{2}-\d{2}$/.test(bookingDate)
+      || !/^([01]\d|2[0-3]):[0-5]\d$/.test(bookingTime)) return false;
 
-        let startTime: number;
-        try {
-          startTime = new Date(zonedDateTimeToIso(bookingDate, time, talentTimezone)).getTime();
-        } catch {
-          return false;
-        }
-
-        const meetsLeadTime = Number.isFinite(startTime) && startTime >= Date.now() + 2 * 60 * 60 * 1000;
-        return meetsLeadTime
-          && checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours, talent?.city).isAvailable;
-      }),
-    [availabilitySlots, bookingDate, durationHours, talent?.city, talentTimezone]
-  );
+    try {
+      const startTime = new Date(zonedDateTimeToIso(bookingDate, bookingTime, talentTimezone)).getTime();
+      return Number.isFinite(startTime)
+        && startTime >= Date.now() + 2 * 60 * 60 * 1000
+        && checkBookingAgainstAvailability(
+          availabilitySlots,
+          bookingDate,
+          bookingTime,
+          durationHours,
+          talent?.city
+        ).isAvailable;
+    } catch {
+      return false;
+    }
+  }, [availabilitySlots, bookingDate, bookingTime, durationHours, talent?.city, talentTimezone]);
 
   useEffect(() => {
     if (talentTimezone) {
       setBookingDate(getZonedDateString(new Date(), talentTimezone));
     }
   }, [talentTimezone]);
-
-  useEffect(() => {
-    if (availableBookingTimes.length > 0 && !availableBookingTimes.includes(bookingTime)) {
-      setBookingTime(availableBookingTimes[0]);
-    }
-  }, [availableBookingTimes, bookingTime]);
 
   // Submission & Result States
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
@@ -527,9 +517,9 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       return;
     }
 
-    // 5b. Ensure the selected time is one of the schedule-valid choices.
-    if (!availableBookingTimes.includes(bookingTime)) {
-      setBookingError('Tidak ada jam yang tersedia untuk pilihan tanggal dan durasi ini. Silakan pilih tanggal atau durasi lain.');
+    // 5b. Validate the exact minute selected by the Customer.
+    if (!isSelectedBookingTimeAvailable) {
+      setBookingError('Pilih jam mulai yang berada dalam jadwal ketersediaan Talent dan minimal 2 jam dari sekarang.');
       return;
     }
 
@@ -1693,18 +1683,17 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Jam Mulai Pertemuan *
                     </label>
-                    <select
-                      value={availableBookingTimes.includes(bookingTime) ? bookingTime : ''}
+                    <input
+                      type="time"
+                      required
+                      value={bookingTime}
                       onChange={(e) => setBookingTime(e.target.value)}
-                      disabled={availableBookingTimes.length === 0}
-                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs disabled:cursor-not-allowed disabled:bg-slate-100"
-                    >
-                      {availableBookingTimes.length === 0 ? (
-                        <option value="">Tidak ada jam tersedia</option>
-                      ) : (
-                        availableBookingTimes.map((time) => <option key={time} value={time}>{time} {talentTimeLabel}</option>)
-                      )}
-                    </select>
+                      aria-label="Jam mulai pertemuan"
+                      className="w-full min-h-12 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:min-h-11 sm:p-2.5 sm:text-xs"
+                    />
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      Pilih jam mulai sesuai jadwal Talent ({talentTimeLabel}).
+                    </p>
                   </div>
                 </div>
 

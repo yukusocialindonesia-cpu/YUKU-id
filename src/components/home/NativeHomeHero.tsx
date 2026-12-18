@@ -64,7 +64,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   >
     <div className="yuku-android-home-copy" style={{ width: 'min(100%, 420px)', marginBottom: 12, pointerEvents: 'none' }}>
       <h1 style={{ margin: 0, color: settings.home_text_color, fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 850, lineHeight: 1.08, letterSpacing: '-.04em', textShadow: '0 2px 12px rgba(20,5,45,.28)' }}>
-        {settings.home_title?.trim() || 'Cari teman untuk setiap momen'}
+        {(settings.home_title?.trim() || 'Cari teman untuk setiap momen').replace(/[.!?]+$/, '')}
       </h1>
     </div>
     <form

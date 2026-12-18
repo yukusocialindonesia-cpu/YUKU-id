@@ -27,7 +27,34 @@ type NavEntry = {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
   const { user, role, adminAccess, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHomeDockHidden, setIsHomeDockHidden] = useState(false);
+  const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
+
+  // On Android Beranda, get the floating dock out of the way while users
+  // explore content; reveal it again as soon as they scroll back upward.
+  useEffect(() => {
+    if (!isNativeApp || currentPath !== '/') {
+      setIsHomeDockHidden(false);
+      return;
+    }
+
+    lastHomeScrollTop.current = 0;
+    const handleScroll = (event: Event) => {
+      if (isMenuOpen) return;
+      const target = event.target;
+      const scrollTop = target instanceof HTMLElement
+        ? target.scrollTop
+        : (document.scrollingElement?.scrollTop ?? window.scrollY ?? 0);
+      const delta = scrollTop - lastHomeScrollTop.current;
+      if (scrollTop <= 72 || delta < -4) setIsHomeDockHidden(false);
+      else if (delta > 4) setIsHomeDockHidden(true);
+      lastHomeScrollTop.current = scrollTop;
+    };
+
+    window.addEventListener('scroll', handleScroll, true);
+    return () => window.removeEventListener('scroll', handleScroll, true);
+  }, [isNativeApp, currentPath, isMenuOpen]);
 
   useEffect(() => {
     const openMobileMenu = () => setIsMenuOpen(true);
@@ -219,7 +246,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
         </section>
       </div>
     )}
-    <nav aria-label="Navigasi utama YUKU" className={navShell}>
+    <nav
+      aria-label="Navigasi utama YUKU"
+      className={`${navShell}${isNativeApp && currentPath === '/' && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
+      aria-hidden={isNativeApp && currentPath === '/' && isHomeDockHidden}
+    >
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {
           const active =

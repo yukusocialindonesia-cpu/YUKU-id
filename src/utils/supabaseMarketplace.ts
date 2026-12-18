@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
 import { TalentProfile, ActivityCategory, ActivityCategoryId, TalentGenderType } from '../types/talent';
+import { PromotionRow } from '../types/database';
 
 import { getTalentCityFilterPatterns } from './cities';
 

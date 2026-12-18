@@ -1806,32 +1806,32 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan keuangan</h3>
-                <span className="text-[10px] font-medium text-slate-400">Data ledger platform</span>
+                <span className="text-[11px] font-medium text-slate-500">Data ledger platform</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                 <article className="min-w-0 rounded-2xl border border-purple-100 bg-gradient-to-br from-white to-purple-50/80 p-3.5 shadow-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">GMV selesai</span>
+                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">GMV selesai</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
                 </article>
                 <article className="min-w-0 rounded-2xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-3.5 shadow-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Komisi terealisasi</span>
+                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Komisi terealisasi</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Komisi bersih ledger setelah escrow dilepas.</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih ledger setelah escrow dilepas.</p>
                 </article>
                 <article className="min-w-0 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/70 p-4 shadow-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Dana di escrow</span>
+                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana di escrow</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-violet-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Pembayaran diterima yang belum dilepas.</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Pembayaran diterima yang belum dilepas.</p>
                 </article>
               </div>
             </section>
@@ -1839,37 +1839,37 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
-                <span className="text-[10px] font-medium text-slate-400">Pilih untuk membuka antrean</span>
+                <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                 <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Review QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Building className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Review transfer</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review transfer</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><ArrowUp className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Pencairan</span><span className="mt-1 block text-sm font-black tabular-nums text-amber-800">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Pencairan</span><span className="mt-1 block text-sm font-black tabular-nums text-amber-800">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-700"><ArrowDown className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Refund</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Refund</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700"><AlertCircle className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Laporan</span><span className="mt-1 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Laporan</span><span className="mt-1 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('talents')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><Users className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Review Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
               </div>
@@ -1879,24 +1879,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <h3 className="text-sm font-extrabold text-slate-900">Operasional platform</h3>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Booking aktif</span>
+                  <span className="block text-[11px] font-semibold text-slate-600">Booking aktif</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
-                  <span className="mt-0.5 block text-[10px] text-slate-500">Menunggu pembayaran: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Menunggu pembayaran: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
                 </button>
                 <div className="rounded-xl border border-slate-200 bg-white p-3">
-                  <span className="block text-[10px] font-semibold text-slate-500">Total member</span>
+                  <span className="block text-[11px] font-semibold text-slate-600">Total member</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics ? dashboardMetrics.total_customers + dashboardMetrics.total_talents : undefined)}</span>
-                  <span className="mt-0.5 block text-[10px] text-slate-500">Customer {dashboardNumber(dashboardMetrics?.total_customers)} · Talent {dashboardNumber(dashboardMetrics?.total_talents)}</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Customer {dashboardNumber(dashboardMetrics?.total_customers)} · Talent {dashboardNumber(dashboardMetrics?.total_talents)}</span>
                 </div>
                 <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Reward referral tertunda</span>
+                  <span className="block text-[11px] font-semibold text-slate-600">Reward referral tertunda</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
-                  <span className="mt-0.5 block text-[10px] text-slate-500">Program referral</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Program referral</span>
                 </button>
                 <div className={`rounded-xl border p-3 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
-                  <span className="block text-[10px] font-semibold text-slate-500">Pembayaran tanpa ledger komisi</span>
+                  <span className="block text-[11px] font-semibold text-slate-600">Pembayaran tanpa ledger komisi</span>
                   <span className={`mt-1 block text-lg font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
-                  <span className="mt-0.5 block text-[10px] text-slate-500">Perlu pemeriksaan jika lebih dari 0</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Perlu pemeriksaan jika lebih dari 0</span>
                 </div>
               </div>
             </section>

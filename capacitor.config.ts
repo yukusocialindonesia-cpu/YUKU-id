@@ -7,7 +7,7 @@ const isPreviewBuild = process.env.YUKU_PREVIEW_BUILD === 'true';
 const config: CapacitorConfig = {
   // Keep the production application ID; the PR workflow gives preview APKs
   // their own Android applicationId after Capacitor sync.
-  appId: 'yuku.app',
+  appId: isPreviewBuild ? 'yuku.app.preview' : 'yuku.app',
   appName: isPreviewBuild ? 'YUKU Preview' : 'YUKU',
   webDir: 'dist',
   backgroundColor: '#FFFFFF',
@@ -40,7 +40,10 @@ const config: CapacitorConfig = {
     CapacitorUpdater: isPreviewBuild
       ? {
           // Prevent the preview APK from fetching or applying Production OTA bundles.
-          autoUpdate: 'off',
+          autoUpdate: 'atBackground',
+          updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
+          autoDeletePrevious: true,
+          periodCheckDelay: 600,
         }
       : {
           autoUpdate: 'atBackground',

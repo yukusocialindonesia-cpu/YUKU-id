@@ -74,9 +74,12 @@ interface BookingItem {
   customerAvatar?: string;
   activityTitle?: string;
   refund?: {
+    id: string;
     amount: number;
     status: 'requested' | 'approved' | 'processed' | 'rejected';
     provider_refund_id: string | null;
+    refund_method: 'bank_transfer' | 'payment_provider' | null;
+    destination?: { destination_type: 'bank_transfer' | 'original_payment_method'; bank_name: string | null; account_holder_name: string | null; account_number: string | null; provider_name: string | null } | null;
   } | null;
   review?: {
     id: string;
@@ -100,6 +103,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   const hasLoadedOnceRef = useRef(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [refundDestinationEditId, setRefundDestinationEditId] = useState<string | null>(null);
+  const [refundDestinationType, setRefundDestinationType] = useState<'bank_transfer' | 'original_payment_method'>('bank_transfer');
+  const [refundBankName, setRefundBankName] = useState('');
+  const [refundAccountHolder, setRefundAccountHolder] = useState('');
+  const [refundAccountNumber, setRefundAccountNumber] = useState('');
+  const [refundProviderName, setRefundProviderName] = useState('');
+  const [savingRefundDestinationId, setSavingRefundDestinationId] = useState<string | null>(null);
   const [availablePaymentMethods, setAvailablePaymentMethods] = useState({ qris: false, bankTransfer: false, loading: true });
 
   useEffect(() => {
@@ -218,7 +228,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         bookingIds.length > 0
           ? supabase
               .from('refunds')
-              .select('booking_id, refund_amount, status, provider_refund_id, created_at')
+              .select('id, booking_id, refund_amount, status, provider_refund_id, refund_method, created_at')
               .in('booking_id', bookingIds)
               .order('created_at', { ascending: false })
           : { data: [] },
@@ -259,6 +269,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       (refundsRes.data ?? []).forEach((refund) => {
         if (!refundMap.has(refund.booking_id)) refundMap.set(refund.booking_id, refund);
       });
+      const refundIds = Array.from(new Set((refundsRes.data ?? []).map((refund: any) => refund.id).filter(Boolean)));
+      const { data: refundDestinationRows, error: refundDestinationError } = refundIds.length
+        ? await (supabase as any).from('refund_destination_details').select('refund_id,destination_type,bank_name,account_holder_name,account_number,provider_name').in('refund_id', refundIds)
+        : { data: [], error: null };
+      if (refundDestinationError) console.warn('YUKU: data tujuan refund belum dapat dimuat.', refundDestinationError.message);
+      const refundDestinationMap = new Map<string, any>();
+      (refundDestinationRows ?? []).forEach((destination: any) => refundDestinationMap.set(destination.refund_id, destination));
 
       const reportMap = new Map<string, any>();
       (reportsRes.data ?? []).forEach((rep) => {
@@ -282,9 +299,12 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Aktivitas YUKU',
           refund: refundMap.has(b.id)
             ? {
+                id: refundMap.get(b.id).id,
                 amount: Number(refundMap.get(b.id).refund_amount),
                 status: refundMap.get(b.id).status,
                 provider_refund_id: refundMap.get(b.id).provider_refund_id ?? null,
+                refund_method: refundMap.get(b.id).refund_method ?? null,
+                destination: refundDestinationMap.get(refundMap.get(b.id).id) ?? null,
               }
             : null,
           review: existingReview
@@ -369,6 +389,33 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     } finally {
       setActionInProgressId(null);
     }
+  };
+
+  const handleSaveRefundDestination = async (refundId: string) => {
+    if (!currentUser) return;
+    const accountNumber = refundAccountNumber.replace(/\s/g, '');
+    if (refundDestinationType === 'bank_transfer' && (!refundBankName.trim() || !refundAccountHolder.trim() || !/^\d{6,30}$/.test(accountNumber))) {
+      setErrorMsg('Lengkapi nama bank, nama pemilik rekening, dan nomor rekening yang valid (6–30 digit).');
+      return;
+    }
+    if (refundDestinationType === 'original_payment_method' && !refundProviderName.trim()) {
+      setErrorMsg('Masukkan nama provider atau kanal pembayaran asal.');
+      return;
+    }
+    setSavingRefundDestinationId(refundId); setErrorMsg(null); setSuccessMsg(null);
+    try {
+      const { error } = await (supabase as any).from('refund_destination_details').upsert({
+        refund_id: refundId, customer_id: currentUser.id, destination_type: refundDestinationType,
+        bank_name: refundDestinationType === 'bank_transfer' ? refundBankName.trim() : null,
+        account_holder_name: refundDestinationType === 'bank_transfer' ? refundAccountHolder.trim() : null,
+        account_number: refundDestinationType === 'bank_transfer' ? accountNumber : null,
+        provider_name: refundDestinationType === 'original_payment_method' ? refundProviderName.trim() : null,
+      }, { onConflict: 'refund_id' });
+      if (error) throw error;
+      setRefundDestinationEditId(null); setSuccessMsg('Data tujuan pengembalian dana berhasil disimpan.');
+      await loadBookings();
+    } catch (error: any) { setErrorMsg(error?.message || 'Gagal menyimpan data tujuan refund.'); }
+    finally { setSavingRefundDestinationId(null); }
   };
 
   const handleConfirmCompletion = async (booking: BookingItem) => {
@@ -1061,9 +1108,49 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         processed: 'Finance mencatat refund telah dikirim; periksa kanal pembayaran asal',
                         rejected: 'Permintaan refund ditolak oleh Finance',
                       }[item.refund.status]}</div>
+                      {item.refund.refund_method && <div>Metode pengembalian: {item.refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran'}</div>}
                       {item.refund.provider_refund_id && <div>Referensi refund: <span className="font-mono">{item.refund.provider_refund_id}</span></div>}
                       {item.refund.status === 'processed' && <div>Catatan: status diproses bukan konfirmasi bahwa dana sudah masuk ke rekening atau saldo Anda. Periksa kanal pembayaran asal dan hubungi Bantuan YUKU jika dana belum diterima.</div>}
                       {item.refund.status === 'requested' && <div>Dana belum dikembalikan. Finance perlu menyelesaikan pengembalian terlebih dahulu.</div>}
+                      {item.refund.status !== 'processed' && item.refund.status !== 'rejected' && (
+                        <div className="mt-3 pt-3 border-t border-amber-200 space-y-2">
+                          <div className="font-bold">Data tujuan pengembalian dana</div>
+                          {item.refund.destination && refundDestinationEditId !== item.id && (
+                            <div className="rounded-lg bg-white/80 border border-amber-200 p-2 space-y-1">
+                              <div>Tujuan: {item.refund.destination.destination_type === 'bank_transfer' ? 'Transfer bank' : 'Metode pembayaran asal'}</div>
+                              {item.refund.destination.destination_type === 'bank_transfer' ? <>
+                                <div>Bank: {item.refund.destination.bank_name}</div>
+                                <div>Nama pemilik: {item.refund.destination.account_holder_name}</div>
+                                <div>Nomor rekening: ••••••{(item.refund.destination.account_number || '').slice(-4)}</div>
+                              </> : <div>Provider: {item.refund.destination.provider_name}</div>}
+                              <button type="button" onClick={() => {
+                                setRefundDestinationType(item.refund!.destination!.destination_type);
+                                setRefundBankName(item.refund!.destination!.bank_name || '');
+                                setRefundAccountHolder(item.refund!.destination!.account_holder_name || '');
+                                setRefundAccountNumber(item.refund!.destination!.account_number || '');
+                                setRefundProviderName(item.refund!.destination!.provider_name || '');
+                                setRefundDestinationEditId(item.id);
+                              }} className="text-purple-700 font-bold underline">Ubah data tujuan</button>
+                            </div>
+                          )}
+                          {(!item.refund.destination || refundDestinationEditId === item.id) && (
+                            <div className="rounded-lg bg-white border border-amber-200 p-3 space-y-2">
+                              <label className="block font-semibold">Dana dikembalikan ke</label>
+                              <select value={refundDestinationType} onChange={(e) => setRefundDestinationType(e.target.value as any)} className="min-h-11 w-full rounded-lg border border-amber-300 bg-white px-3">
+                                <option value="bank_transfer">Rekening bank saya</option>
+                                <option value="original_payment_method">Metode pembayaran asal</option>
+                              </select>
+                              {refundDestinationType === 'bank_transfer' ? <>
+                                <input value={refundBankName} onChange={(e) => setRefundBankName(e.target.value)} placeholder="Nama bank (contoh: BCA)" maxLength={80} className="min-h-11 w-full rounded-lg border border-amber-300 px-3" />
+                                <input value={refundAccountHolder} onChange={(e) => setRefundAccountHolder(e.target.value)} placeholder="Nama pemilik rekening" maxLength={120} className="min-h-11 w-full rounded-lg border border-amber-300 px-3" />
+                                <input value={refundAccountNumber} onChange={(e) => setRefundAccountNumber(e.target.value)} placeholder="Nomor rekening tujuan" inputMode="numeric" maxLength={30} className="min-h-11 w-full rounded-lg border border-amber-300 px-3" />
+                              </> : <input value={refundProviderName} onChange={(e) => setRefundProviderName(e.target.value)} placeholder="Nama provider/kanal pembayaran" maxLength={80} className="min-h-11 w-full rounded-lg border border-amber-300 px-3" />}
+                              <p className="text-[10px] text-amber-900">Data rekening hanya dapat dilihat oleh Anda dan Admin Finance. Nomor rekening disamarkan di riwayat Anda.</p>
+                              <button type="button" onClick={() => handleSaveRefundDestination(item.refund!.id)} disabled={savingRefundDestinationId === item.refund.id} className="min-h-11 w-full rounded-lg bg-purple-700 text-white font-bold disabled:opacity-50">{savingRefundDestinationId === item.refund.id ? 'Menyimpan...' : 'Simpan tujuan refund'}</button>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}

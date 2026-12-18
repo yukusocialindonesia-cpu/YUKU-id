@@ -350,13 +350,14 @@ DECLARE
   v_refund_guard TEXT;
   v_refund_processor TEXT;
   v_case_resolver TEXT;
+  v_case_resolver_legacy TEXT;
   v_payout_allocator TEXT;
   v_payout_guard TEXT;
   v_payout_status TEXT;
 BEGIN
   IF to_regprocedure('public.handle_booking_refund_financials()') IS NULL
      OR to_regprocedure('public.admin_process_refund(uuid, public.refund_status_type, text, text)') IS NULL
-     OR to_regprocedure('public.admin_resolve_customer_cancellation_case(uuid, text, text, text, timestamp with time zone)') IS NULL
+     OR to_regprocedure('public.admin_resolve_customer_cancellation_case(uuid, text, text, text, timestamp with time zone, text)') IS NULL
      OR to_regprocedure('public.allocate_payout_earnings_after_insert()') IS NULL
      OR to_regprocedure('public.guard_payout_completion_during_dispute()') IS NULL
      OR to_regprocedure('public.handle_payout_status_update()') IS NULL THEN
@@ -378,13 +379,16 @@ BEGIN
     RAISE EXCEPTION 'Refund processor must lock payment/refund, reconcile cumulative refunds and record provider reference';
   END IF;
 
-  v_case_resolver := pg_get_functiondef('public.admin_resolve_customer_cancellation_case(uuid, text, text, text, timestamp with time zone)'::regprocedure);
-  IF position('allocated_payout_amount' IN v_case_resolver) = 0
-     OR position('paid_out_amount' IN v_case_resolver) = 0
-     OR position('refund_customer' IN v_case_resolver) = 0
-     OR position('compensate_talent' IN v_case_resolver) = 0
-     OR position('extend_hold' IN v_case_resolver) = 0 THEN
-    RAISE EXCEPTION 'Cancellation case resolver must protect existing payout allocations and retain explicit decision paths';
+  v_case_resolver := pg_get_functiondef('public.admin_resolve_customer_cancellation_case(uuid, text, text, text, timestamp with time zone, text)'::regprocedure);
+  v_case_resolver_legacy := pg_get_functiondef('public.admin_resolve_customer_cancellation_case_legacy(uuid, text, text, text, timestamp with time zone)'::regprocedure);
+  IF position('refund_method' IN v_case_resolver) = 0
+     OR position('admin_resolve_customer_cancellation_case_legacy' IN v_case_resolver) = 0
+     OR position('allocated_payout_amount' IN v_case_resolver_legacy) = 0
+     OR position('paid_out_amount' IN v_case_resolver_legacy) = 0
+     OR position('refund_customer' IN v_case_resolver_legacy) = 0
+     OR position('compensate_talent' IN v_case_resolver_legacy) = 0
+     OR position('extend_hold' IN v_case_resolver_legacy) = 0 THEN
+    RAISE EXCEPTION 'Cancellation case resolver must require refund method and preserve legacy Finance/payout guardrails';
   END IF;
 
   v_payout_allocator := pg_get_functiondef('public.allocate_payout_earnings_after_insert()'::regprocedure);

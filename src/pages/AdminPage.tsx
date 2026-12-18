@@ -1808,7 +1808,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan keuangan</h3>
                 <span className="text-[10px] font-medium text-slate-400">Data ledger platform</span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                 <article className="min-w-0 rounded-2xl border border-purple-100 bg-gradient-to-br from-white to-purple-50/80 p-3.5 shadow-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">GMV selesai</span>
@@ -1825,7 +1825,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
                   <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Komisi bersih ledger setelah escrow dilepas.</p>
                 </article>
-                <article className="col-span-2 min-w-0 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/70 p-3.5 shadow-sm sm:col-span-1 sm:p-4">
+                <article className="min-w-0 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/70 p-4 shadow-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[10px] font-black uppercase tracking-wide text-slate-500">Dana di escrow</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
@@ -1841,7 +1841,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
                 <span className="text-[10px] font-medium text-slate-400">Pilih untuk membuka antrean</span>
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                 <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Review QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>

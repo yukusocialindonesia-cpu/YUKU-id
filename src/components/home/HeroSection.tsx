@@ -1,14 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
-import { SearchActivityWidget } from './SearchActivityWidget';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { HeroSlideRow } from '../../types/database';
 import type { NativeHomeHeroSettings } from './NativeHomeHero';
 
 interface HeroSectionProps {
-  onExploreClick: () => void;
   onSearch: (activity: string, city: string) => void;
-  onRegisterCustomerClick: () => void;
   /** Dipanggil saat slide dengan tautan internal (diawali "/") diklik. */
   onSlideLinkClick?: (path: string) => void;
   slides: HeroSlideRow[];
@@ -46,9 +43,7 @@ function isTransparentPopoutUrl(value: string | null | undefined): boolean {
  * Jika belum ada slide aktif, memakai /hero-home.jpg atau gradasi bermerek.
  */
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  onExploreClick,
   onSearch,
-  onRegisterCustomerClick,
   onSlideLinkClick,
   slides,
   slidesLoaded,
@@ -62,6 +57,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [searchValue, setSearchValue] = useState('');
   // Hanya satu gambar (HP atau desktop) yang dimuat, supaya HP tidak mengunduh gambar desktop.
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -119,14 +115,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const searchControls = (
     <>
 
-          <SearchActivityWidget onSearch={onSearch} />
-          <button
-            type="button"
-            onClick={onExploreClick}
-            className="mt-2 w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          <form
+            role="search"
+            onSubmit={(event) => { event.preventDefault(); onSearch(searchValue.trim(), ''); }}
+            className="mx-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2 shadow-sm"
           >
-            {appearance.home_cta_text || 'Mulai jelajah'}
-          </button>
+            <Search className="h-5 w-5 shrink-0 text-[#6819C8]" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              placeholder={appearance.home_search_placeholder || 'Cari aktivitas atau kota'}
+              aria-label="Cari aktivitas atau kota"
+              className="min-h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
+            />
+            <button type="submit" className="rounded-full bg-[#6819C8] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]">
+              {appearance.home_cta_text || 'Mulai jelajah'}
+            </button>
+          </form>
     </>
   );
 

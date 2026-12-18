@@ -46,16 +46,22 @@ CREATE TABLE IF NOT EXISTS public.refund_destination_details (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT refund_destination_details_valid_destination CHECK (
-    (destination_type = 'bank_transfer'
+    (
+      destination_type = 'bank_transfer'
       AND nullif(trim(bank_name), '') IS NOT NULL
       AND nullif(trim(account_holder_name), '') IS NOT NULL
       AND account_number IS NOT NULL
-      AND account_number ~ '^[0-9]{6,30}
-      AND provider_name IS NULL)
+      AND account_number ~ '^[0-9]{6,30}$'
+      AND provider_name IS NULL
+    )
     OR
-    (destination_type = 'original_payment_method'
+    (
+      destination_type = 'original_payment_method'
       AND nullif(trim(provider_name), '') IS NOT NULL
-      AND bank_name IS NULL AND account_holder_name IS NULL AND account_number IS NULL)
+      AND bank_name IS NULL
+      AND account_holder_name IS NULL
+      AND account_number IS NULL
+    )
   )
 );
 
@@ -67,16 +73,22 @@ GRANT SELECT, INSERT, UPDATE ON public.refund_destination_details TO authenticat
 DROP POLICY IF EXISTS refund_destination_customer_select ON public.refund_destination_details;
 CREATE POLICY refund_destination_customer_select ON public.refund_destination_details
   FOR SELECT TO authenticated
-  USING (customer_id = (SELECT auth.uid()) OR public.has_admin_permission('finance'));
+  USING (
+    customer_id = (SELECT auth.uid())
+    OR public.has_admin_permission('finance')
+  );
 
 DROP POLICY IF EXISTS refund_destination_customer_insert ON public.refund_destination_details;
 CREATE POLICY refund_destination_customer_insert ON public.refund_destination_details
   FOR INSERT TO authenticated
   WITH CHECK (
     customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
+    AND EXISTS (
+      SELECT 1 FROM public.refunds r
+      WHERE r.id = refund_id
+        AND r.customer_id = (SELECT auth.uid())
+        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type)
+    )
   );
 
 DROP POLICY IF EXISTS refund_destination_customer_update ON public.refund_destination_details;
@@ -84,57 +96,19 @@ CREATE POLICY refund_destination_customer_update ON public.refund_destination_de
   FOR UPDATE TO authenticated
   USING (
     customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
+    AND EXISTS (
+      SELECT 1 FROM public.refunds r
+      WHERE r.id = refund_id
+        AND r.customer_id = (SELECT auth.uid())
+        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type)
+    )
   )
   WITH CHECK (
     customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
-  );
-
-      AND provider_name IS NULL)
-    OR
-    (destination_type = 'original_payment_method'
-      AND nullif(trim(provider_name), '') IS NOT NULL
-      AND bank_name IS NULL AND account_holder_name IS NULL AND account_number IS NULL)
-  )
-);
-
-ALTER TABLE public.refund_destination_details ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.refund_destination_details FORCE ROW LEVEL SECURITY;
-REVOKE ALL ON public.refund_destination_details FROM PUBLIC, anon;
-GRANT SELECT, INSERT, UPDATE ON public.refund_destination_details TO authenticated;
-
-DROP POLICY IF EXISTS refund_destination_customer_select ON public.refund_destination_details;
-CREATE POLICY refund_destination_customer_select ON public.refund_destination_details
-  FOR SELECT TO authenticated
-  USING (customer_id = (SELECT auth.uid()) OR public.has_admin_permission('finance'));
-
-DROP POLICY IF EXISTS refund_destination_customer_insert ON public.refund_destination_details;
-CREATE POLICY refund_destination_customer_insert ON public.refund_destination_details
-  FOR INSERT TO authenticated
-  WITH CHECK (
-    customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
-  );
-
-DROP POLICY IF EXISTS refund_destination_customer_update ON public.refund_destination_details;
-CREATE POLICY refund_destination_customer_update ON public.refund_destination_details
-  FOR UPDATE TO authenticated
-  USING (
-    customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
-  )
-  WITH CHECK (
-    customer_id = (SELECT auth.uid())
-    AND EXISTS (SELECT 1 FROM public.refunds r
-      WHERE r.id = refund_id AND r.customer_id = (SELECT auth.uid())
-        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type))
+    AND EXISTS (
+      SELECT 1 FROM public.refunds r
+      WHERE r.id = refund_id
+        AND r.customer_id = (SELECT auth.uid())
+        AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type)
+    )
   );

@@ -25,6 +25,7 @@ import { formatRupiah } from '../utils/formatters';
 import { getIndonesiaTimezone, getIndonesiaTimeLabel, formatZonedDateTime } from '../utils/indonesiaTimezones';
 import { Modal } from '../components/common/Modal';
 import { BookingChatModal } from '../components/chat/BookingChatModal';
+import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import { QrisCustomerPaymentPanel } from '../components/booking/QrisCustomerPaymentPanel';
 import { BankTransferCustomerPaymentPanel } from '../components/booking/BankTransferCustomerPaymentPanel';
 import { ReportCategory } from '../types/database';
@@ -883,6 +884,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
                   <div>{renderStatusBadge(item.status)}</div>
                 </div>
+
+                {item.status === 'paid_held_in_escrow' && (
+                  <BookingConfirmationCountdown bookingId={item.id} />
+                )}
 
                 {/* Main Booking Details */}
                 <div className="grid min-w-0 grid-cols-1 items-start gap-3.5 sm:gap-5 md:grid-cols-12">

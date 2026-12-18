@@ -582,7 +582,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     max-height: 68px !important;
     gap: 2px !important;
     padding: 3px 4px !important;
-    border-radius: 13px !important;
   }
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button .yuku-activity-icon {
@@ -612,7 +611,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     height: 96px !important;
     min-height: 96px !important;
     max-height: 96px !important;
-    border-radius: 14px !important;
   }
 }
 

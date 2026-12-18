@@ -264,7 +264,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Active Dashboard Tab
   const [activeTab, setActiveTab] = useState<TalentDashboardTab>(initialTab);
+  const [mobileDashboardView, setMobileDashboardView] = useState<'overview' | 'content'>(() => initialTab === 'bookings' ? 'overview' : 'content');
   const [bookingFilter, setBookingFilter] = useState<BookingStatusFilter>('all');
+  const openDashboardTab = useCallback((tab: TalentDashboardTab, filter?: BookingStatusFilter) => {
+    setActiveTab(tab);
+    setMobileDashboardView('content');
+    if (filter) setBookingFilter(filter);
+  }, []);
 
   // Media Gallery & Voice Intro State
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
@@ -2126,7 +2132,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
-        <section className="yuku-talent-android-overview space-y-2.5" aria-label="Ringkasan Dashboard Talent">
+        <section className={`yuku-talent-android-overview space-y-2.5 ${mobileDashboardView === 'content' ? 'hidden' : ''}`} aria-label="Ringkasan Dashboard Talent">
           <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm">
             <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
               {profile?.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" /> : <User className="m-auto mt-5 h-8 w-8 text-[#6819C8]" />}
@@ -2456,7 +2462,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* TAB 1: BOOKING MANAGEMENT */}
         {activeTab === 'bookings' && (
-          <div className="space-y-4">
+          <div className={`space-y-4 ${mobileDashboardView === 'overview' ? 'max-[767px]:hidden' : ''}`}>
+            <button type="button" onClick={() => setMobileDashboardView('overview')} className="mb-1 inline-flex min-h-9 items-center gap-2 rounded-lg border border-purple-100 bg-white px-3 text-xs font-bold text-[#6819C8] shadow-sm sm:hidden">
+              <ArrowRight className="h-3.5 w-3.5 rotate-180" /> Kembali ke Ringkasan
+            </button>
             {/* Filter Sub-nav */}
             <div className="yuku-talent-booking-filters flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-400 font-semibold mr-1">Filter:</span>

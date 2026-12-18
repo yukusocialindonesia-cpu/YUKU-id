@@ -136,6 +136,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [selectedBookingMode, setSelectedBookingMode] = useState<'offline' | 'online'>('online');
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
+  const [activityNote, setActivityNote] = useState('');
   const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
   const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
   const canBookOnline = Boolean(
@@ -549,6 +550,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         p_duration_hours: durationHours,
         p_meeting_location_name: meetingLocation.trim(),
         p_meeting_location_address: meetingAddress.trim() || null,
+        p_activity_note: activityNote.trim() || null,
       });
 
       if (rpcError) {
@@ -615,6 +617,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setIsBookingModalOpen(false);
     setCreatedBooking(null);
     setBookingError(null);
+    setActivityNote('');
   };
 
   const selectedHourlyRate = talent?.hourlyRate;
@@ -1790,6 +1793,23 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     />
                   </div>
                 )}
+
+                <div>
+                  <label htmlFor="customer-activity-note" className="mb-1 flex items-center justify-between gap-2 font-bold text-slate-700">
+                    <span>Catatan Aktivitas untuk Talent (Opsional)</span>
+                    <span className="text-[11px] font-normal text-slate-400">{activityNote.length}/1000</span>
+                  </label>
+                  <textarea
+                    id="customer-activity-note"
+                    rows={3}
+                    maxLength={1000}
+                    value={activityNote}
+                    onChange={(e) => setActivityNote(e.target.value)}
+                    placeholder="Ceritakan aktivitas yang ingin dilakukan, kebutuhan khusus, atau hal yang perlu Talent ketahui."
+                    className="w-full min-h-24 resize-y rounded-xl border border-[#E5D9F5] bg-white p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/15"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">Catatan ini akan terlihat oleh Talent pada detail booking.</p>
+                </div>
 
                 <div className="sticky bottom-0 -mx-0.5 flex flex-col-reverse gap-2 border-t border-[#E7E7EB] bg-white/95 px-0.5 pt-3 pb-1 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-end sm:border-0 sm:bg-transparent sm:pt-3 sm:pb-0">
                   <button

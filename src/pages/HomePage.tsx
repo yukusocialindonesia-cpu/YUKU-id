@@ -368,11 +368,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           <HeroSection
             onSearch={handleSearch}
             onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
-            // A selected Beranda background is the single source of truth on desktop,
-            // Android, and mobile web. Legacy Hero Slides remain available only
-            // when Admin has chosen the branded color background.
-            slides={homeAppearance.home_bg_mode === 'image' ? [] : heroSlides}
-            slidesLoaded={homeAppearance.home_bg_mode === 'image' || heroSlidesLoaded}
+            // The selected Beranda appearance is the single banner source
+            // across desktop, mobile web, Android, and the Admin preview.
+            // Legacy Hero Slides remain stored in Admin but do not override this banner.
+            slides={[]}
+            slidesLoaded={true}
             fallbackBackground={homeBackground}
             fallbackBackgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
             appearance={homeAppearance}

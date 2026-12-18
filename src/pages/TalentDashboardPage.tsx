@@ -3165,7 +3165,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               {talentServices.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><Settings className="h-5 w-5" /></div>
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><Settings className="h-6 w-6" /></div>
                   <p className="mt-3 text-sm font-semibold text-slate-800">Belum ada layanan</p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">Pilih kategori di atas untuk mulai mengajukan layanan pertamamu.</p>
                 </div>

@@ -377,7 +377,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1E0938]/65 backdrop-blur-md sm:items-center sm:p-4"
+      className="fixed inset-0 z-[1000] flex items-end justify-center bg-[#1E0938]/65 backdrop-blur-md sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div

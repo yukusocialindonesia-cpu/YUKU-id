@@ -66,7 +66,7 @@ import {
   formatTimeShort,
 } from '../utils/availabilityHelpers';
 
-type TalentDashboardTab = 'bookings' | 'availability' | 'services' | 'media' | 'referral' | 'payouts' | 'profile' | 'safety' | 'location';
+type TalentDashboardTab = 'overview' | 'bookings' | 'availability' | 'services' | 'media' | 'referral' | 'payouts' | 'profile' | 'safety' | 'location';
 
 interface TalentDashboardPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
@@ -213,7 +213,7 @@ type BookingStatusFilter =
   | 'refunded'
   | 'expired';
 
-export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavigate, initialTab = 'bookings' }) => {
+export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavigate, initialTab = 'overview' }) => {
   const { user: currentUser, role, accessSnapshot, isAuthLoading: isCheckingAuth } = useAuth();
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
@@ -2125,6 +2125,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
+        {activeTab === 'overview' && (
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
         <section className="yuku-talent-android-overview space-y-2.5" aria-label="Ringkasan Dashboard Talent">
           <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm">
@@ -2240,6 +2241,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           {/* Safety commitments remain in the dedicated Keamanan tab; avoid a duplicate overview card. */}
 
         </section>
+
+        )}
 
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
@@ -2371,6 +2374,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         <nav aria-label="Menu Dashboard Talent" className="yuku-talent-legacy-tabs sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-lg shadow-purple-900/5 backdrop-blur-xl">
           <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
+              { id: 'overview', label: 'Ringkasan', icon: <LayoutDashboard className="h-4 w-4" /> },
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
               { id: 'availability', label: 'Jadwal', icon: <Clock className="h-4 w-4" /> },
               { id: 'services', label: 'Layanan', icon: <Settings className="h-4 w-4" /> },

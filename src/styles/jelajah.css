@@ -125,8 +125,6 @@
 }
 
 
-
-
 /* YUKU Jelajah — compact mobile controls and content rhythm.
    Android only: preserve every filter/action, card imagery, branding and bottom navigation. */
 @media (max-width: 767px) {
@@ -210,7 +208,6 @@
   }
 
 
-
   .native-app .yuku-app-explore section[aria-label="Daftar Talent"] > div:first-child {
     gap: 8px !important;
   }
@@ -218,17 +215,6 @@
   .native-app .yuku-app-explore .yuku-talent-card-compact {
     border-radius: 15px !important;
   }
-}
-
-
-/* Jelajah Android — only compact the promotion banner and service-mode selector. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    height: 112px !important;
-    min-height: 112px !important;
-    border-radius: 16px !important;
-  }
-
 }
 
 
@@ -240,7 +226,6 @@
       inset 0 1px 2px rgba(41, 35, 51, .04) !important;
   }
 }
-
 
 
 /* YUKU Jelajah — mobile web visual parity with Android. */
@@ -318,22 +303,9 @@
   }
 
 
-
-
   html:not(.native-app) .yuku-app-explore .yuku-talent-card-compact {
     border-radius: 15px !important;
   }
-}
-
-
-/* Mobile web: same compact promotion banner and service-mode selector. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    height: 112px !important;
-    min-height: 112px !important;
-    border-radius: 16px !important;
-  }
-
 }
 
 
@@ -347,9 +319,6 @@
 }
 
 
-
-
-
   /* Jelajah sticky filter stays opaque on the neutral canvas.
    Background-image is disabled, so no image-positioning rules are needed. */
 .yuku-explore-filter-sticky,
@@ -359,7 +328,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   border-bottom: 0;
   box-shadow: none;
 }
-
 
 
 /* Jelajah native compact pass: keep the sticky search surface, but make the
@@ -414,7 +382,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     max-height: 124px !important;
   }
 }
-
 
 
 /* Mobile-web sticky layer: no synthetic blur or decorative overlay. */

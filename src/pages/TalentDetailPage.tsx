@@ -171,7 +171,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         // The Talent profile loads asynchronously. On the first render after
         // its city becomes available, bookingDate may still be empty until the
         // timezone effect runs; never convert an empty date into an ISO value.
-        if (!talentTimezone || !/^\\d{4}-\\d{2}-\\d{2}$/.test(bookingDate)) return false;
+        if (!talentTimezone || !/^\d{4}-\d{2}-\d{2}$/.test(bookingDate)) return false;
 
         let startTime: number;
         try {

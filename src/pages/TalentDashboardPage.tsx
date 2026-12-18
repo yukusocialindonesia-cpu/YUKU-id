@@ -271,11 +271,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setMobileDashboardView('content');
     if (filter) setBookingFilter(filter);
   }, []);
-  const openDashboardTab = useCallback((tab: TalentDashboardTab, filter?: BookingStatusFilter) => {
-    setActiveTab(tab);
-    setMobileDashboardView('content');
-    if (filter) setBookingFilter(filter);
-  }, []);
 
   // Media Gallery & Voice Intro State
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
@@ -2390,7 +2385,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { id: 'safety', label: 'Keamanan', icon: <ShieldCheck className="h-4 w-4" /> },
               { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
             ].map((item) => (
-              <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
+              <button key={item.id} type="button" onClick={() => openDashboardTab(item.id as typeof activeTab)}
                 aria-current={activeTab === item.id ? 'page' : undefined}
                 className={`flex min-h-11 min-w-[70px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
                 {item.icon}<span className="whitespace-nowrap">{item.label}</span>

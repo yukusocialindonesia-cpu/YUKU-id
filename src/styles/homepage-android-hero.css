@@ -70,105 +70,25 @@
     ) !important;
   }
 
-  .native-android .yuku-app-home .yuku-android-home-hero {
-    position: relative !important;
-    z-index: 5 !important;
-    /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
-    min-height: clamp(232px, 62vw, 270px) !important;
-    box-sizing: border-box !important;
-    padding: 8px 14px 22px !important;
-    padding-top: calc(var(--yuku-native-safe-top) + 58px) !important;
-    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    text-align: var(--yuku-home-text-align, left) !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-eyebrow {
-    display: none !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-copy {
-    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
-    margin: 0 !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-hero h1 {
-    white-space: pre-line !important;
-    margin: 0 0 6px !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: min(var(--yuku-home-title-size, 32px), 25px) !important;
-    font-weight: 850 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -.045em !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-description {
-    margin: 0 0 8px !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    opacity: .9 !important;
-    font-size: min(var(--yuku-home-description-size, 12px), 10.5px) !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-search {
-    display: flex !important;
-    min-height: 38px !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 0 11px !important;
-    border: 1px solid rgba(255,255,255,.62) !important;
-    border-radius: 12px !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-search input {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    outline: 0 !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    font-size: 11px !important;
-    box-shadow: none !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: rgba(255,255,255,.86) !important;
-    opacity: 1 !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-cta {
-    display: inline-flex !important;
-    position: relative !important;
-    z-index: 6 !important;
-    min-height: 26px !important;
-    align-items: center !important;
-    gap: 7px !important;
-    margin-top: 4px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    font-size: 10.5px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
-  }
+   
 
-  .native-android .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 3 !important;
-    margin-top: -20px !important;
-    padding-top: 0 !important;
-    background: #FFFFFF !important;
-  }
+   
 
   .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
     background: rgba(255, 255, 255, .78) !important;
@@ -207,9 +127,7 @@
     height: 86px !important;
   }
 
-  .native-android.yuku-home-appearance-preview .yuku-android-home-hero {
-    padding-bottom: 86px !important;
-  }
+   
 }
 
 
@@ -274,154 +192,39 @@
     ) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-hero {
-    position: relative !important;
-    z-index: 5 !important;
-    /* Give the Admin artwork a real banner canvas instead of sizing it to text. */
-    min-height: clamp(232px, 62vw, 270px) !important;
-    box-sizing: border-box !important;
-    padding: calc(var(--yuku-web-home-safe-top) + 58px) 14px 18px !important;
-    transform: translateY(var(--yuku-home-content-offset-y, 0px)) !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    text-align: var(--yuku-home-text-align, left) !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-eyebrow {
-    display: none !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-copy {
-    width: min(100%, var(--yuku-home-text-width, 420px)) !important;
-    margin: 0 !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-hero h1 {
-    white-space: pre-line !important;
-    margin: 0 0 8px !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    font-size: min(var(--yuku-home-title-size, 32px), 25px) !important;
-    font-weight: 850 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -.045em !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-description {
-    margin: 0 0 8px !important;
-    color: var(--yuku-home-text-color, #FFFFFF) !important;
-    opacity: .9 !important;
-    font-size: min(var(--yuku-home-description-size, 12px), 11px) !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-search {
-    display: flex !important;
-    min-height: 38px !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 0 13px !important;
-    border: 1px solid rgba(255,255,255,.62) !important;
-    border-radius: 14px !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-search input {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    outline: 0 !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    font-size: 12px !important;
-    box-shadow: none !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: rgba(255,255,255,.86) !important;
-    opacity: 1 !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home .yuku-android-home-cta {
-    display: inline-flex !important;
-    position: relative !important;
-    z-index: 6 !important;
-    min-height: 26px !important;
-    align-items: center !important;
-    gap: 7px !important;
-    margin-top: 6px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #FFFFFF !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    text-shadow: 0 1px 5px rgba(54, 15, 91, .28) !important;
-  }
+   
 
-  /* Match Android's floating search placement across the hero/feed boundary. */
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-hero {
-    padding-bottom: 48px !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search {
-    position: absolute !important;
-    left: 14px !important;
-    right: 14px !important;
-    bottom: -34px !important;
-    z-index: 8 !important;
-    box-sizing: border-box !important;
-    min-height: 44px !important;
-    padding: 0 14px !important;
-    border: 1px solid rgba(255, 255, 255, .62) !important;
-    border-radius: 16px !important;
-    background: rgba(255, 255, 255, .28) !important;
-    color: #292431 !important;
-    box-shadow: 0 5px 16px rgba(39, 20, 58, .09), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
-    backdrop-filter: blur(14px) saturate(145%) !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search > svg {
-    color: #51465F !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input {
-    min-height: 42px !important;
-    color: #292431 !important;
-    font-size: 13px !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: #625B69 !important;
-    opacity: 1 !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {
-    position: absolute !important;
-    left: 14px !important;
-    bottom: 28px !important;
-    z-index: 6 !important;
-    margin: 0 !important;
-  }
+   
 
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home > .yuku-home-mode {
-    padding-top: 52px !important;
-  }
+   
 
-  html:not(.native-app) .yuku-app-home > .yuku-home-mode {
-    position: relative !important;
-    z-index: 5 !important;
-    margin-top: -20px !important;
-    padding-top: 0 !important;
-    background: #FFFFFF !important;
-  }
+   
 }
 
 
@@ -454,54 +257,19 @@
 
 /* Android Home search floats across the hero/feed boundary with a light glass finish. */
 @media (max-width: 767px) {
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-hero {
-    padding-bottom: 48px !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search {
-    position: absolute !important;
-    left: 14px !important;
-    right: 14px !important;
-    bottom: -34px !important;
-    z-index: 8 !important;
-    box-sizing: border-box !important;
-    min-height: 44px !important;
-    padding: 0 14px !important;
-    border: 1px solid rgba(255, 255, 255, .62) !important;
-    border-radius: 16px !important;
-    background: rgba(255, 255, 255, .28) !important;
-    color: #292431 !important;
-    box-shadow: 0 5px 16px rgba(39, 20, 58, .09), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
-    backdrop-filter: blur(14px) saturate(145%) !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search > svg {
-    color: #51465F !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input {
-    min-height: 42px !important;
-    color: #292431 !important;
-    font-size: 13px !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-search input::placeholder {
-    color: #625B69 !important;
-    opacity: 1 !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {
-    position: absolute !important;
-    left: 14px !important;
-    bottom: 28px !important;
-    z-index: 6 !important;
-    margin: 0 !important;
-  }
+   
 
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home > .yuku-home-mode {
-    padding-top: 52px !important;
-  }
+   
 }
 
 /* Production publish trigger: mobile-web hero search stacking fix is included above. */
@@ -509,44 +277,15 @@
 
 /* Final mobile Hero CTA: a clear, compact action button beneath the artwork. */
 @media (max-width: 767px) {
-  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta,
-  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {
-    display: inline-flex !important;
-    min-height: 36px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    padding: 0 16px !important;
-    border: 0 !important;
-    border-radius: 999px !important;
-    background: #6819C8 !important;
-    color: #FFFFFF !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
-    text-shadow: none !important;
-    box-shadow: 0 6px 16px rgba(30, 10, 50, .18) !important;
-  }
+   
 }
 
 
 /* Unified Home Hero: CTA is a separate action below the search/banner on every mobile surface. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-android-home-cta-wrap,
-  html:not(.native-app) .yuku-app-home .yuku-android-home-cta-wrap {
-    position: relative !important;
-    z-index: 8 !important;
-    margin-top: 34px !important;
-  }
+   
 
-  .native-android .yuku-app-home .yuku-android-home-cta,
-  html:not(.native-app) .yuku-app-home .yuku-android-home-cta {
-    position: relative !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    margin: 0 !important;
-  }
+   
 }
 
 

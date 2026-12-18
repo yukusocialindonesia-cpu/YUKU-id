@@ -8,6 +8,7 @@ interface HomeHeaderProps {
   userRole?: string | null;
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
   scrolled?: boolean;
+  showNotifications?: boolean;
 }
 
 /**
@@ -19,6 +20,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   userRole,
   onNavigate,
   scrolled = false,
+  showNotifications = true,
 }) => {
   return (
   <header
@@ -34,7 +36,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
       />
     </div>
     <div className="yuku-home-header-actions" aria-label="Aksi header">
-      {userId ? (
+      {userId && showNotifications ? (
         <NotificationBell userId={userId} userRole={userRole} onNavigate={onNavigate} />
       ) : (
         <span className="yuku-home-header-action-placeholder" aria-hidden="true" />

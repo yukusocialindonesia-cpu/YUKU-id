@@ -14,6 +14,8 @@ export interface NativeHomeHeroSettings {
   home_description_size: number;
   home_content_offset_y: number;
   home_bg_overlay?: number;
+  home_bg_color?: string;
+  home_bg_zoom?: number;
 }
 
 interface NativeHomeHeroProps {
@@ -26,9 +28,8 @@ interface NativeHomeHeroProps {
 }
 
 /**
- * Shared native Android homepage hero.
- * The live homepage and Admin appearance preview intentionally render this
- * exact component so typography, search, CTA and layout cannot drift apart.
+ * Canonical YUKU homepage hero. The same markup is used on Android,
+ * mobile web, desktop web and the Admin appearance preview.
  */
 export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   settings,
@@ -38,55 +39,54 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   backgroundImageUrl,
   backgroundPosition = '50% 50%',
 }) => (
-  <section
-    className="yuku-android-home-hero"
-    aria-label="Cari teman aktivitas"
-    style={{
-      color: settings.home_text_color,
-      textAlign: settings.home_text_align,
-      position: 'relative',
-      zIndex: 1,
-      padding: '14px 18px 62px',
-      transform: 'translateY(' + settings.home_content_offset_y + 'px)',
-      width: '100%',
-      margin: 0,
-      borderRadius: 0,
-      backgroundColor: '#6819C8',
-      backgroundImage: backgroundImageUrl
-        ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
-        : 'none',
-      backgroundSize: 'cover',
-      backgroundPosition,
-      backgroundRepeat: 'no-repeat',
-      boxSizing: 'border-box',
-    }}
-  >
-    <form
-      className="yuku-android-home-search"
-      role="search"
-      style={{ display: 'flex', minHeight: 46, alignItems: 'center', gap: 10, padding: '0 13px', border: '1px solid rgba(255,255,255,.48)', borderRadius: 14, background: 'rgba(255,255,255,.20)', color: '#FFFFFF', boxShadow: '0 8px 22px rgba(20,5,45,.14)' }}
-      onSubmit={(event) => {
-        event.preventDefault();
-        onSearch();
-      }}
+  <section className="yuku-unified-home-hero" aria-label="Cari teman aktivitas">
+    <div
+      className="yuku-unified-home-banner"
+      style={{
+        color: settings.home_text_color,
+        textAlign: settings.home_text_align,
+        backgroundColor: settings.home_bg_color || '#6819C8',
+        backgroundImage: backgroundImageUrl
+          ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
+          : undefined,
+        backgroundSize: (settings.home_bg_zoom ?? 100) > 100
+          ? `${settings.home_bg_zoom}% auto`
+          : 'cover',
+        backgroundPosition,
+        backgroundRepeat: 'no-repeat',
+        '--yuku-home-content-offset-y': `${settings.home_content_offset_y || 0}px`,
+        '--yuku-home-text-width': `${settings.home_text_width || 420}px`,
+        '--yuku-home-title-size': `${settings.home_title_size || 32}px`,
+      } as React.CSSProperties}
     >
-      <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
-      <input
-        type="search"
-        value={searchValue}
-        onChange={(event) => onSearchValueChange(event.target.value)}
-        placeholder={settings.home_search_placeholder}
-        aria-label="Cari aktivitas atau kota"
-        style={{ width: '100%', minWidth: 0, minHeight: 44, padding: 0, border: 0, outline: 0, background: 'transparent', color: '#FFFFFF', fontSize: 13, boxShadow: 'none' }}
-      />
-    </form>
-    <button
-      type="button"
-      className="yuku-android-home-cta"
-      onClick={onSearch}
-      style={{ display: 'inline-flex', minHeight: 36, alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, padding: '0 16px', border: 0, borderRadius: 999, background: '#6819C8', color: '#FFFFFF', fontSize: 12, fontWeight: 700, lineHeight: 1.25, boxShadow: '0 6px 16px rgba(30,10,50,.18)' }}
-    >
-      {settings.home_cta_text} <span aria-hidden="true">→</span>
-    </button>
+      <h1 className="yuku-unified-home-title">
+        Cari teman untuk setiap momen
+      </h1>
+    </div>
+
+    <div className="yuku-unified-home-actions">
+      <form
+        className="yuku-unified-home-search"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSearch();
+        }}
+      >
+        <Search aria-hidden="true" />
+        <input
+          type="search"
+          value={searchValue}
+          onChange={(event) => onSearchValueChange(event.target.value)}
+          placeholder={settings.home_search_placeholder || 'Cari aktivitas atau kota'}
+          aria-label="Cari aktivitas atau kota"
+        />
+      </form>
+      <div className="yuku-unified-home-cta-row" style={{ justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start' }}>
+        <button type="button" className="yuku-unified-home-cta" onClick={onSearch}>
+          {settings.home_cta_text || 'Mulai jelajah Teman Aktivitas'} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
   </section>
 );

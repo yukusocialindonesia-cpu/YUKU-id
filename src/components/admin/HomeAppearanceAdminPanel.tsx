@@ -4,11 +4,14 @@ import { supabase } from '../../lib/supabase';
 import { NativeHomeHero } from '../home/NativeHomeHero';
 
 const MAX_BYTES = 5 * 1024 * 1024;
+const TARGET_BYTES = 1 * 1024 * 1024;
 const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+const MAX_IMAGE_EDGE = 1920;
 
 async function prepareHomeBackgroundImage(source: File): Promise<File> {
-  if (!source.type.startsWith('image/')) {
-    throw new Error('File yang dipilih bukan gambar. Pilih foto JPG, PNG, atau WebP.');
+  const supportedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  if (!supportedTypes.includes(source.type)) {
+    throw new Error('Format foto belum didukung. Pilih JPG, PNG, atau WebP.');
   }
   if (source.size > MAX_SOURCE_BYTES) {
     throw new Error('Ukuran foto asli terlalu besar (maksimal 20 MB). Pilih foto lain atau kecilkan ukurannya.');
@@ -22,7 +25,7 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
   }
 
   try {
-    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -34,19 +37,32 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
       canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Foto gagal dikompres. Coba pilih foto lain.')), type, quality);
     });
 
-    let blob = await toBlob('image/webp', 0.86);
+    let blob: Blob | null = null;
     let type = 'image/webp';
     let extension = 'webp';
-    if (blob.size > MAX_BYTES) {
-      blob = await toBlob('image/jpeg', 0.78);
-      type = 'image/jpeg';
-      extension = 'jpg';
-    }
-    if (blob.size > MAX_BYTES) {
-      throw new Error('Foto masih lebih dari 5 MB setelah dikompres. Pilih foto lain.');
+    for (const quality of [0.86, 0.78, 0.70, 0.62, 0.55]) {
+      blob = await toBlob('image/webp', quality);
+      if (blob.size <= TARGET_BYTES) break;
     }
 
-    const baseName = source.name.replace(/\\.[^.]+$/, '') || 'yuku-home-banner';
+    if (!blob || blob.type !== 'image/webp' || blob.size > TARGET_BYTES) {
+      type = 'image/jpeg';
+      extension = 'jpg';
+      for (const quality of [0.82, 0.74, 0.66, 0.58]) {
+        blob = await toBlob('image/jpeg', quality);
+        if (blob.size <= TARGET_BYTES) break;
+      }
+    }
+
+    if (!blob || blob.size > MAX_BYTES) {
+      throw new Error('Foto masih lebih dari 5 MB setelah dikompres. Pilih foto lain dengan resolusi atau ukuran file lebih kecil.');
+    }
+
+    // Use the browser's actual output MIME type in case WebP encoding is unavailable.
+    if (blob.type === 'image/jpeg') { type = 'image/jpeg'; extension = 'jpg'; }
+    else { type = 'image/webp'; extension = 'webp'; }
+
+    const baseName = source.name.replace(/\.[^.]+$/, '') || 'yuku-home-banner';
     return new File([blob], baseName + '.' + extension, { type, lastModified: Date.now() });
   } finally {
     bitmap.close();
@@ -61,9 +77,9 @@ const DEFAULTS = {
   home_bg_y: 50,
   home_bg_zoom: 100,
   home_bg_overlay: 48,
-  home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
-  home_title: 'Cari teman untuk setiap momen.',
-  home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
+  home_eyebrow: '',
+  home_title: 'Cari teman untuk setiap momen',
+  home_description: '',
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
   home_search_placeholder: 'Cari aktivitas atau kota',
   home_text_color: '#FFFFFF',
@@ -179,7 +195,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setMessage('');
     let uploadedPath: string | null = null;
     try {
-      let next = { ...settings };
+      let next = { ...settings, home_title: 'Cari teman untuk setiap momen', home_eyebrow: '', home_description: '' };
       if (settings.home_bg_mode === 'image' && imageFile) {
         const preparedImage = await prepareHomeBackgroundImage(imageFile);
         const ext = preparedImage.name.split('.').pop() || 'webp';
@@ -259,14 +275,8 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     '--yuku-home-background': previewBackground,
     '--yuku-home-background-position': settings.home_bg_x + '% ' + settings.home_bg_y + '%',
     '--yuku-home-background-zoom': String(settings.home_bg_zoom / 100),
-    '--yuku-home-text-color': settings.home_text_color,
-    '--yuku-home-text-align': settings.home_text_align,
-    '--yuku-home-text-width': settings.home_text_width + 'px',
-    '--yuku-home-title-size': settings.home_title_size + 'px',
-    '--yuku-home-description-size': settings.home_description_size + 'px',
-    '--yuku-home-content-offset-y': settings.home_content_offset_y + 'px',
     margin: 0,
-    padding: '44px 0 0',
+    padding: '12px 0 0',
     display: 'block',
     position: 'relative',
     isolation: 'isolate',
@@ -275,53 +285,25 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     backgroundColor: settings.home_bg_color,
   } as React.CSSProperties;
 
+  const previewSettings = {
+    ...settings,
+    home_title: 'Cari teman untuk setiap momen',
+    home_eyebrow: '',
+    home_description: '',
+  };
+
   const livePreview = (
-    <section className="sticky top-2 z-30 rounded-2xl border border-purple-200 bg-white p-3 shadow-lg">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div>
-          <p className="text-xs font-extrabold text-slate-900">Preview Pengaturan Background</p>
-          <p className="text-[10px] text-slate-500">Preview HP ditampilkan di bawah; desktop memakai satu foto penuh di belakang konten.</p>
-        </div>
-        <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
+    <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="mb-3">
+        <p className="text-sm font-extrabold text-slate-900">Preview Beranda</p>
+        <p className="text-xs text-slate-500">Geser foto untuk mengatur posisi. Gunakan dua jari untuk zoom.</p>
       </div>
-      <div className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-inner">
-        <div className="relative flex h-[260px] items-center overflow-hidden sm:h-[300px]" style={{ backgroundColor: settings.home_bg_color }}>
-          {settings.home_bg_mode === 'image' && imageUrl && (
-            <div aria-hidden="true" className="absolute inset-0" style={{
-              background: previewBackground,
-              backgroundSize: 'cover',
-              backgroundPosition: settings.home_bg_x + '% ' + settings.home_bg_y + '%',
-              backgroundRepeat: 'no-repeat',
-              transform: 'scale(' + settings.home_bg_zoom / 100 + ')',
-            }} />
-          )}
-          <div className="relative z-10 w-full px-6 pb-8 pt-14 sm:px-10" style={{
-            color: settings.home_text_color,
-            textAlign: settings.home_text_align,
-            transform: 'translateY(' + settings.home_content_offset_y + 'px)',
-          }}>
-            <div style={{ maxWidth: settings.home_text_width + 'px', marginInline: settings.home_text_align === 'center' ? 'auto' : undefined }}>
-              <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">{settings.home_eyebrow}</p>
-              <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title}</h3>
-              <p className="mt-3 leading-relaxed opacity-90" style={{ fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[760px] px-6 py-4 sm:px-10">
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 text-left text-slate-700 shadow-sm">
-            <div className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs">{settings.home_search_placeholder}</div>
-            <span className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">Cari</span>
-          </div>
-          <span className="mt-3 inline-flex rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">{settings.home_cta_text}</span>
-        </div>
-        <p className="border-t border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-600">Preview desktop · foto dan teks di area hero; pencarian berada tepat di bawah foto.</p>
-      </div>
-      <div ref={editorRef} role="application" aria-label="Preview Beranda dan editor posisi foto" onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mx-auto w-full max-w-[390px] select-none overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-inner" style={{ touchAction: 'none' }}>
+      <div ref={editorRef} role="application" aria-label="Preview Beranda dan pengatur posisi foto" onPointerDown={startPointer} onPointerMove={updatePointer} onPointerUp={endPointer} onPointerCancel={endPointer} className="mx-auto w-full max-w-[390px] select-none overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-inner" style={{ touchAction: 'none' }}>
         <div className="native-android yuku-home-appearance-preview" style={{ '--yuku-native-safe-top': '0px' } as React.CSSProperties}>
           <div className="yuku-app-home">
             <div className="yuku-home-purple-stage" style={previewStageStyle}>
               <NativeHomeHero
-                settings={settings}
+                settings={previewSettings}
                 searchValue=""
                 onSearchValueChange={() => undefined}
                 onSearch={() => undefined}
@@ -332,97 +314,53 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500">
-        <span>Geser untuk atur posisi foto · Zoom {settings.home_bg_zoom}%</span>
-        <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-purple-200 px-2 py-1 font-bold text-purple-800">Reset posisi</button>
+      <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+        <span>Zoom foto: {settings.home_bg_zoom}%</span>
+        <button type="button" onClick={() => { update('home_bg_x', 50); update('home_bg_y', 50); update('home_bg_zoom', 100); }} className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700">Reset posisi</button>
       </div>
     </section>
   );
-
   return (
     <div className="space-y-3">
       {livePreview}
-      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Foto dan Warna Background <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
         <div>
-          <h3 className="font-extrabold text-slate-900">Foto dan Warna Background</h3>
-          <p className="mt-1 text-xs text-slate-500">Mengatur background utama Beranda. Pada desktop, foto menjadi satu lapisan di belakang judul, pencarian, dan tombol. Posisi X/Y serta zoom mengikuti pengaturan ini. Komposisi HP/Android tetap terpisah.</p>
+          <h3 className="text-sm font-extrabold text-slate-900">1. Foto banner</h3>
+          <p className="mt-1 text-xs text-slate-500">Upload satu foto. Foto yang sama digunakan oleh Beranda web dan aplikasi Android.</p>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" onClick={() => update('home_bg_mode', 'color')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'color' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Warna / gradasi bawaan</button>
-          <button type="button" onClick={() => update('home_bg_mode', 'image')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'image' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Foto dari galeri</button>
+        <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+          Disarankan 1920 × 1080 px (16:9), JPG, PNG, atau WebP. Maksimal foto asli 20 MB. Foto otomatis diperkecil dan dikompres saat disimpan.
         </div>
-        {settings.home_bg_mode === 'color' ? (
-          <label className={labelClass}>Pilih warna background
-            <div className="mt-2 flex items-center gap-3">
-              <input type="color" value={settings.home_bg_color} onChange={(e) => update('home_bg_color', e.target.value)} className="h-11 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" />
-              <span className="text-xs font-mono text-slate-500">{settings.home_bg_color}</span>
-            </div>
-          </label>
-        ) : (
+        <label className={labelClass}>Pilih foto dari galeri
+          <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { setError(''); setMessage(''); setImageFile(e.target.files?.[0] || null); if (e.target.files?.[0]) update('home_bg_mode', 'image'); }} className="mt-2 block w-full text-xs font-normal" />
+        </label>
+        {imageFile && <p className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">Foto dipilih: <strong>{imageFile.name}</strong> · {(imageFile.size / 1024 / 1024).toFixed(2)} MB.</p>}
+        {settings.home_bg_mode === 'image' && imageUrl && (
           <div className="space-y-3">
-            <label className={labelClass}>Pilih foto background dari galeri (JPG, PNG, WebP)
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { setError(''); setMessage(''); setImageFile(e.target.files?.[0] || null); }} className="mt-2 block w-full text-xs font-normal" />
+            <label className={labelClass}>Kegelapan foto: {settings.home_bg_overlay}%
+              <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-blue-700" />
             </label>
-            {imageFile && (
-              <p className="rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800">
-                Foto dipilih: <strong>{imageFile.name}</strong> · {(imageFile.size / 1024 / 1024).toFixed(2)} MB.
-                Foto akan otomatis diperkecil maksimal 1920 px dan dikompres saat disimpan (maksimal 5 MB).
-              </p>
-            )}
-            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-3 space-y-2">
-              <p className="text-xs text-slate-600">Preview selalu tampil di atas. Geser area preview untuk mengatur posisi foto; gunakan dua jari untuk zoom.</p>
-              <label className={labelClass}>Kegelapan lapisan foto: {settings.home_bg_overlay}%
-                <input type="range" min="0" max="85" value={settings.home_bg_overlay} onChange={(e) => update('home_bg_overlay', Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-              </label>
-            </div>
+            <p className="text-xs text-slate-500">Atur posisi dan zoom langsung pada preview di atas.</p>
           </div>
         )}
-        <label className={labelClass}>Warna tulisan
-          <div className="mt-2 flex items-center gap-3">
-            <input type="color" value={settings.home_text_color} onChange={(e) => update('home_text_color', e.target.value)} className="h-11 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" />
-            <span className="text-xs font-mono text-slate-500">{settings.home_text_color}</span>
-          </div>
-        </label>
-      </div></details>
+      </section>
 
-      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Atur Posisi dan Ukuran Tulisan <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
-        <h3 className="font-extrabold text-slate-900">Atur Posisi dan Ukuran Tulisan</h3>
-        <label className={labelClass}>Perataan tulisan
-          <select className={fieldClass} value={settings.home_text_align} onChange={(e) => update("home_text_align", e.target.value as Settings["home_text_align"])}>
-            <option value="left">Rata kiri</option><option value="center">Tengah</option>
-          </select>
-        </label>
-        <label className={labelClass}>Lebar area tulisan: {settings.home_text_width}px
-          <input type="range" min="240" max="520" step="10" value={settings.home_text_width} onChange={(e) => update("home_text_width", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-        </label>
-        <label className={labelClass}>Ukuran judul: {settings.home_title_size}px
-          <input type="range" min="24" max="44" value={settings.home_title_size} onChange={(e) => update("home_title_size", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-        </label>
-        <label className={labelClass}>Ukuran deskripsi: {settings.home_description_size}px
-          <input type="range" min="10" max="18" value={settings.home_description_size} onChange={(e) => update("home_description_size", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-        </label>
-        <label className={labelClass}>Posisi vertikal tulisan: {settings.home_content_offset_y}px
-          <input type="range" min="-24" max="48" step="2" value={settings.home_content_offset_y} onChange={(e) => update("home_content_offset_y", Number(e.target.value))} className="mt-2 w-full accent-purple-700" />
-        </label>
-      </div></details>
-      <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Edit Tulisan Beranda <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
-        <h3 className="font-extrabold text-slate-900">Edit Tulisan Beranda</h3>
-        <label className={labelClass}>Tulisan kecil di atas judul
-          <input className={fieldClass} maxLength={70} value={settings.home_eyebrow} onChange={(e) => update('home_eyebrow', e.target.value)} />
-        </label>
-        <label className={labelClass}>Judul utama
-          <textarea className={fieldClass} rows={2} maxLength={100} value={settings.home_title} onChange={(e) => update('home_title', e.target.value)} />
-        </label>
-        <label className={labelClass}>Deskripsi
-          <textarea className={fieldClass} rows={2} maxLength={180} value={settings.home_description} onChange={(e) => update('home_description', e.target.value)} />
-        </label>
-        <label className={labelClass}>Tulisan tombol
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <div>
+          <h3 className="text-sm font-extrabold text-slate-900">2. Teks dan pencarian</h3>
+          <p className="mt-1 text-xs text-slate-500">Slogan banner dikunci agar tampil sama di Admin, web, dan Android.</p>
+        </div>
+        <div className="rounded-xl bg-slate-50 p-3">
+          <p className="text-xs font-semibold text-slate-500">Slogan tetap</p>
+          <p className="mt-1 text-base font-extrabold text-slate-900">Cari teman untuk setiap momen</p>
+        </div>
+        <label className={labelClass}>Teks tombol
           <input className={fieldClass} maxLength={60} value={settings.home_cta_text} onChange={(e) => update('home_cta_text', e.target.value)} />
         </label>
-        <label className={labelClass}>Placeholder kolom pencarian
+        <label className={labelClass}>Placeholder pencarian
           <input className={fieldClass} maxLength={60} value={settings.home_search_placeholder} onChange={(e) => update('home_search_placeholder', e.target.value)} />
         </label>
-      </div></details>
+      </section>
 
       {loading && <p className="text-xs text-slate-500">Memuat pengaturan…</p>}
       {message && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{message}</p>}

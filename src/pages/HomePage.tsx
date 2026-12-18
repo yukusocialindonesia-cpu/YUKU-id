@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { LazyMotion, m, useReducedMotion } from 'motion/react';
-import { Search, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { NativeHomeHero } from '../components/home/NativeHomeHero';
-import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
@@ -11,10 +10,10 @@ import { ProfessionalServicesSection } from '../components/home/ProfessionalServ
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
+import { PromotionRow } from '../types/database';
+import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { useAuth } from '../contexts/AuthContext';
-import { HeroSlideRow, PromotionRow } from '../types/database';
-import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
 
 interface HomePageProps {
@@ -22,7 +21,6 @@ interface HomePageProps {
   isActive?: boolean;
 }
 
-const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v2';
 const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
 
 const DEFAULT_HOME_APPEARANCE = {
@@ -80,26 +78,6 @@ function getHomeScrollTop(): number {
   return document.scrollingElement?.scrollTop ?? window.scrollY;
 }
 
-function readMobileHeroSlidesCache(): HeroSlideRow[] {
-  try {
-    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
-  try {
-    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
-    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-  } catch {
-    // Cache is optional; banner rendering must continue if storage is unavailable.
-  }
-}
-
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
@@ -154,8 +132,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     viewport: { once: true, amount: 0.12 },
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
-  const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
-  const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
@@ -202,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     const nextKey = refreshKey + 1;
     refreshPendingRef.current = {
       key: nextKey,
-      pending: new Set(['appearance', 'heroSlides', 'categories', 'talents']),
+      pending: new Set(['appearance', 'categories', 'talents']),
     };
     setRefreshing(true);
     setRefreshKey(nextKey);
@@ -229,49 +205,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     void loadHomeAppearance();
     return () => { isMounted = false; };
   }, [completeRefreshTask, isActive, refreshKey]);
-
-  useEffect(() => {
-    if (!isActive) return;
-    // Legacy slide data is only consumed by the desktop HeroSection.
-    // Android and mobile web use NativeHomeHero and must not fetch old slides.
-    if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
-      setHeroSlidesLoaded(true);
-      if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
-      return;
-    }
-
-    let isMounted = true;
-    let requestInFlight = false;
-    let hasLoaded = false;
-
-    const loadHeroSlides = async () => {
-      if (requestInFlight || hasLoaded) return;
-      requestInFlight = true;
-      try {
-        const rows = await fetchHeroSlidesFromSupabase();
-        if (!isMounted) return;
-        setHeroSlides(rows);
-        writeMobileHeroSlidesCache(rows);
-        hasLoaded = true;
-      } catch (error) {
-        // Keep the last known-good cache if Supabase is temporarily unavailable.
-        console.warn('YUKU: gagal memuat banner Beranda; memakai cache.', error);
-      } finally {
-        requestInFlight = false;
-        if (isMounted) {
-          setHeroSlidesLoaded(true);
-          if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
-        }
-      }
-    };
-
-    void loadHeroSlides();
-    window.addEventListener('online', loadHeroSlides);
-    return () => {
-      isMounted = false;
-      window.removeEventListener('online', loadHeroSlides);
-    };
-  }, [completeRefreshTask, isActive, refreshKey, isMobileViewport]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -317,10 +250,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     };
   }, [isActive, refreshKey]);
 
-  const handleSearch = (activity: string, city: string) => {
-    onNavigate('/talent', { activity, city });
-  };
-
   const handleSelectCategory = (categoryId: ActivityCategoryId) => {
     onNavigate('/talent', { activity: categoryId });
   };
@@ -347,40 +276,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
-      {(Capacitor.getPlatform() === 'android' || isMobileViewport) && (
-        <NativeHomeHero
-          settings={homeAppearance}
-          backgroundImageUrl={homeBackgroundImageUrl}
-          backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
-          searchValue={androidSearchQuery}
-          onSearchValueChange={setAndroidSearchQuery}
-          onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
-        />
-      )}
+      <NativeHomeHero
+        settings={homeAppearance}
+        backgroundImageUrl={homeBackgroundImageUrl}
+        backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
+        searchValue={androidSearchQuery}
+        onSearchValueChange={setAndroidSearchQuery}
+        onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
+      />
       {(pullOffset > 0 || refreshing) && (
         <div className={`pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100 ${Capacitor.getPlatform() === 'android' ? 'absolute left-1/2 top-1/2 z-30 w-max max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/70 bg-white/90 px-4 shadow-lg backdrop-blur-sm' : ''}`} style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />
           {!refreshing && (pullOffset >= 85 ? 'Lepaskan untuk refresh' : 'Tarik untuk refresh')}
         </div>
       )}
-      {Capacitor.getPlatform() !== 'android' && !isMobileViewport && (
-        <m.div {...reveal(0.04)} className="yuku-home-hero block">
-          <HeroSection
-            onExploreClick={() => onNavigate('/talent')}
-            onSearch={handleSearch}
-            onRegisterCustomerClick={() => onNavigate('/register')}
-            onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
-            // A selected Beranda background is the single source of truth on desktop,
-            // Android, and mobile web. Legacy Hero Slides remain available only
-            // when Admin has chosen the branded color background.
-            slides={homeAppearance.home_bg_mode === 'image' ? [] : heroSlides}
-            slidesLoaded={homeAppearance.home_bg_mode === 'image' || heroSlidesLoaded}
-            fallbackBackground={homeBackground}
-            fallbackBackgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
-            appearance={homeAppearance}
-          />
-        </m.div>
-      )}
+
 
       </div>
 

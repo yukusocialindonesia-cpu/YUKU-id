@@ -44,7 +44,6 @@ import { getReportCategoryLabel, getReportStatusMeta } from '../utils/reportHelp
 import { QrisAdminPanel } from '../components/booking/QrisAdminPanel';
 import { BankTransferAdminPanel } from '../components/booking/BankTransferAdminPanel';
 import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
-import { HeroSlidesAdminPanel } from '../components/admin/HeroSlidesAdminPanel';
 import { HomeAppearanceAdminPanel } from '../components/admin/HomeAppearanceAdminPanel';
 import { AffiliateAdminPanel } from '../components/admin/AffiliateAdminPanel';
 import { AdminManagementPanel } from '../components/admin/AdminManagementPanel';
@@ -172,7 +171,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'hero' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
 
 interface SuperAdminDashboardMetrics {
   total_customers: number;
@@ -341,7 +340,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'hero', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
+    if (isSuperAdmin) tabs.push('overview', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
     return tabs;
   }, [adminAccess]);
 
@@ -1631,17 +1630,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>
           {isSuperAdmin && (
           <button
-            onClick={() => setActiveTab('hero')}
-            className={`min-h-[66px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'hero' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <ImageIcon className={`w-3.5 h-3.5 ${activeTab === 'hero' ? 'text-white' : 'text-fuchsia-600'}`} />
-            <span>Banner Beranda</span>
-          </button>
-          )}
-          {isSuperAdmin && (
-          <button
             onClick={() => setActiveTab('home_appearance')}
             className={`min-h-[66px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:[&>span]:text-[11px] ${
               activeTab === 'home_appearance' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
@@ -1747,7 +1735,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     qris: 'QRIS & Verifikasi',
                     bank_transfer: 'Transfer Bank',
                     branding: 'Logo & Branding',
-                    hero: 'Banner Beranda',
                     affiliate: 'Affiliate',
                     admin_management: 'Manajemen Admin',
                     account_management: 'Manajemen Akun',
@@ -1793,7 +1780,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'qris' && <QrisAdminPanel />}
         {activeTab === 'bank_transfer' && <BankTransferAdminPanel />}
         {activeTab === 'branding' && <BrandingAdminPanel />}
-        {activeTab === 'hero' && <HeroSlidesAdminPanel />}
         {activeTab === 'home_appearance' && isSuperAdmin && <HomeAppearanceAdminPanel />}
         {activeTab === 'affiliate' && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}

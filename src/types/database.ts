@@ -449,22 +449,6 @@ export interface PromotionRow {
   updated_at: string;
 }
 
-/** public.hero_slides (Slide gambar bagian atas Beranda, dikelola Admin) */
-export interface HeroSlideRow {
-  id: string; // UUID
-  title: string;
-  image_url: string;
-  mobile_image_url: string | null;
-  link_url: string | null;
-  storage_path: string | null;
-  mobile_storage_path: string | null;
-  sort_order: number;
-  is_active: boolean;
-  created_by: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
 /** 24. public.talent_media (Galeri Foto, Video & Voice Intro Talent) */
 export type TalentMediaType = 'photo' | 'video' | 'voice';
 

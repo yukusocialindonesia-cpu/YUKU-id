@@ -1,6 +1,7 @@
 import { supabase } from '../lib/supabase';
 import { TalentProfile, ActivityCategory, ActivityCategoryId, TalentGenderType } from '../types/talent';
-import { PromotionRow, HeroSlideRow } from '../types/database';
+import { PromotionRow } from '../types/database';
+
 import { getTalentCityFilterPatterns } from './cities';
 
 /**
@@ -734,21 +735,4 @@ export async function fetchPromotionsFromSupabase(): Promise<PromotionRow[]> {
   }
 
   return (data as PromotionRow[]) || [];
-}
-
-/**
- * Ambil slide hero Beranda yang aktif (diurutkan sort_order).
- * Jika tabel belum dimigrasi atau kosong, mengembalikan array kosong
- * sehingga Beranda memakai hero bawaan.
- */
-export async function fetchHeroSlidesFromSupabase(): Promise<HeroSlideRow[]> {
-  const { data, error } = await supabase
-    .from('hero_slides')
-    .select('id, title, image_url, mobile_image_url, link_url, storage_path, mobile_storage_path, sort_order, is_active, created_by, created_at, updated_at')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: false });
-
-  if (error) throw error;
-  return (data as HeroSlideRow[]) || [];
 }

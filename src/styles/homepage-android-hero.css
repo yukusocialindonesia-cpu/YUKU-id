@@ -518,3 +518,44 @@
     padding-top: 8px !important;
   }
 }
+
+
+/* Native discovery v1 selector alignment: target the actual category panel
+   and category rail classes rendered by ActivityCategories.tsx. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-panel {
+    padding: 12px 10px 10px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-grid {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(104px, 112px) !important;
+    grid-template-columns: none !important;
+    gap: 10px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+    padding: 2px 2px 12px !important;
+    margin: 0 !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories .yuku-home-activity-card {
+    min-height: 108px !important;
+    padding: 10px 7px !important;
+    border: 1px solid #F0EAF7 !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(47, 24, 70, .045) !important;
+    scroll-snap-align: start !important;
+  }
+}

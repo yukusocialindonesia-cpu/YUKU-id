@@ -124,11 +124,15 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   const resolveMessageImage = useCallback(async (message: UiChatMessage) => {
     const path = getChatImagePath(message.message);
     if (!path || message.pending) return;
-    const { data, error } = await supabase.storage
-      .from('booking-chat-attachments')
-      .createSignedUrl(path, 60 * 60);
-    if (!error && data?.signedUrl) {
-      setImageUrls((prev) => ({ ...prev, [message.id]: data.signedUrl }));
+    try {
+      const { data, error } = await supabase.storage
+        .from('booking-chat-attachments')
+        .createSignedUrl(path, 60 * 60);
+      if (!error && data?.signedUrl) {
+        setImageUrls((prev) => ({ ...prev, [message.id]: data.signedUrl }));
+      }
+    } catch {
+      // A failed photo preview must not block the text conversation from loading.
     }
   }, []);
 
@@ -404,6 +408,9 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         if (uploadError) throw uploadError;
         uploadedImagePath = filePath;
         messageContent = `${CHAT_IMAGE_PREFIX}${filePath}${cleanText ? `\n${cleanText}` : ''}`;
+        if (messageContent.length > 1000) {
+          throw new Error('Keterangan foto terlalu panjang. Ringkas pesan agar foto dapat dikirim.');
+        }
       }
 
       const { data: insertedRow, error } = await supabase

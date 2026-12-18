@@ -823,13 +823,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     let adminNotes = '';
     let providerRefundId: string | null = null;
     let holdUntil: string | null = null;
+    let refundMethod: 'bank_transfer' | 'payment_provider' | null = null;
 
     if (decision === 'refund_customer') {
       adminNotes = window.prompt(`Catatan keputusan refund ${amountLabel}. Pastikan dana sudah benar-benar dikembalikan melalui provider/bank. Masukkan alasan:`, '') || '';
       if (!adminNotes.trim()) return;
+      const methodChoice = window.prompt('Pilih metode pengembalian dana:\\n1 = Transfer bank\\n2 = Provider pembayaran', '1');
+      if (methodChoice !== '1' && methodChoice !== '2') return;
+      refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
       providerRefundId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';
       if (!providerRefundId.trim()) return;
-      if (!window.confirm(`Konfirmasi: ${amountLabel} sudah benar-benar dikembalikan kepada Member. Catat keputusan ini?`)) return;
+      if (!window.confirm(`Konfirmasi: ${amountLabel} sudah benar-benar dikembalikan kepada Member melalui ${refundMethod === 'bank_transfer' ? 'transfer bank' : 'provider pembayaran'}. Catat keputusan ini?`)) return;
     } else if (decision === 'compensate_talent') {
       adminNotes = window.prompt(`Catatan kompensasi Talent sebesar ${amountLabel}. Seluruh nominal kotor dialokasikan kepada Talent tanpa komisi YUKU. Catatan wajib:`, '') || '';
       if (!adminNotes.trim() || !window.confirm(`Setujui kompensasi Talent sebesar ${amountLabel}? Dana akan menjadi saldo tersedia untuk payout, bukan transfer bank otomatis.`)) return;
@@ -855,6 +859,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         p_admin_notes: adminNotes.trim(),
         p_provider_refund_id: providerRefundId,
         p_hold_until: holdUntil,
+        p_refund_method: refundMethod,
       });
       if (error) throw new Error(error.message);
       const labels = {

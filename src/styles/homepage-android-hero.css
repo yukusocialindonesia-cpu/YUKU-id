@@ -292,6 +292,13 @@
   box-shadow: none;
 }
 .yuku-unified-home-search input::placeholder { color: #77717E; opacity: 1; }
+/* Keep the focus indicator on the complete search control, not on the input
+   alone; this prevents the doubled purple frame seen on Android touch. */
+.yuku-unified-home-search:focus-within {
+  border-color: #6819C8;
+  box-shadow: 0 0 0 2px rgba(104, 25, 200, .14), 0 4px 14px rgba(39, 20, 58, .07);
+}
+.yuku-unified-home-search input:focus-visible { outline: none; }
 .yuku-unified-home-cta-row {
   display: flex;
   width: min(100%, 760px);
@@ -314,8 +321,7 @@
   box-shadow: 0 5px 14px rgba(30, 10, 50, .14);
   cursor: pointer;
 }
-.yuku-unified-home-cta:focus-visible,
-.yuku-unified-home-search input:focus-visible {
+.yuku-unified-home-cta:focus-visible {
   outline: 2px solid #6819C8;
   outline-offset: 3px;
 }

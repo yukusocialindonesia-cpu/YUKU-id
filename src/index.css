@@ -323,6 +323,11 @@
   .yuku-talent-dashboard .yuku-talent-android-overview { display: block; }
   /* The app shell already reserves space for the fixed bottom navigation. */
   .yuku-talent-dashboard .yuku-talent-android-overview { padding-bottom: 1rem; }
+  /* The native app shell does not inset route content below the Android status bar.
+     Keep the safe-area inset on this page so the profile card starts below system icons. */
+  .native-app .yuku-talent-dashboard {
+    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
+  }
 }
 
 @media (max-width: 767px) {

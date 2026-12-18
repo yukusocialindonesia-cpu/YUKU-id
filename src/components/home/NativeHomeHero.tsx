@@ -60,7 +60,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       } as React.CSSProperties}
     >
       <h1 className="yuku-unified-home-title">
-        {(settings.home_title?.trim() || 'Cari teman untuk setiap momen').replace(/[.!?]+$/, '')}
+        Cari teman untuk setiap momen
       </h1>
     </div>
 

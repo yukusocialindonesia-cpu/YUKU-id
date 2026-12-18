@@ -3,7 +3,6 @@ import { Capacitor } from '@capacitor/core';
 import { LazyMotion, m, useReducedMotion } from 'motion/react';
 import { Search, RefreshCw } from 'lucide-react';
 import { NativeHomeHero } from '../components/home/NativeHomeHero';
-import { HeroSection } from '../components/home/HeroSection';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
 import { ActivityCategories } from '../components/home/ActivityCategories';
@@ -347,16 +346,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
-      {(Capacitor.getPlatform() === 'android' || isMobileViewport) && (
-        <NativeHomeHero
-          settings={homeAppearance}
-          backgroundImageUrl={homeBackgroundImageUrl}
-          backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
-          searchValue={androidSearchQuery}
-          onSearchValueChange={setAndroidSearchQuery}
-          onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
-        />
-      )}
+      <NativeHomeHero
+        settings={homeAppearance}
+        backgroundImageUrl={homeBackgroundImageUrl}
+        backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}
+        searchValue={androidSearchQuery}
+        onSearchValueChange={setAndroidSearchQuery}
+        onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
+      />
       {(pullOffset > 0 || refreshing) && (
         <div className={`pointer-events-none flex items-center justify-center gap-2 overflow-hidden text-[11px] font-semibold text-[#6819C8] transition-[height] duration-100 ${Capacitor.getPlatform() === 'android' ? 'absolute left-1/2 top-1/2 z-30 w-max max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/70 bg-white/90 px-4 shadow-lg backdrop-blur-sm' : ''}`} style={{ height: `${refreshing ? 42 : Math.min(pullOffset * 0.65, 42)}px` }} role="status" aria-live="polite">
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} style={{ transform: refreshing ? undefined : `rotate(${Math.min(pullOffset * 2, 180)}deg)` }} />

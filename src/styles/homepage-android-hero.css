@@ -716,3 +716,25 @@
   min-height: 38px !important;
   font-size: 12px !important;
 }
+
+
+/* Tablet widths use the same compact hero as mobile web (HomePage switches at 1023px). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .yuku-unified-home-hero { gap: 0; }
+  .yuku-unified-home-banner {
+    min-height: clamp(220px, 62vw, 270px);
+    align-items: center;
+    padding: 30px 18px;
+    border-radius: 0;
+  }
+  .yuku-unified-home-title {
+    max-width: min(100%, 420px);
+    font-size: min(var(--yuku-home-title-size, 32px), 26px);
+    line-height: 1.08;
+  }
+  .yuku-unified-home-actions { padding: 14px 14px 16px; }
+  .yuku-unified-home-search { min-height: 46px; border-radius: 13px; }
+  .yuku-unified-home-search input { min-height: 44px; font-size: 13px; }
+  .yuku-unified-home-cta-row { margin-top: 10px; }
+  .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
+}

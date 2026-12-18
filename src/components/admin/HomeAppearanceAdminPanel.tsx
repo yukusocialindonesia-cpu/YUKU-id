@@ -280,7 +280,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       <div className="mb-2 flex items-center justify-between gap-2">
         <div>
           <p className="text-xs font-extrabold text-slate-900">Preview Pengaturan Background</p>
-          <p className="text-[10px] text-slate-500">Preview HP ditampilkan di bawah; desktop memakai satu foto penuh di belakang konten.</p>
+          <p className="text-[10px] text-slate-500">Preview desktop dan HP mengikuti komposisi hero yang sama.</p>
         </div>
         <span className="rounded-full bg-purple-50 px-2 py-1 text-[10px] font-bold text-purple-700">Live</span>
       </div>
@@ -301,9 +301,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             transform: 'translateY(' + settings.home_content_offset_y + 'px)',
           }}>
             <div style={{ maxWidth: settings.home_text_width + 'px', marginInline: settings.home_text_align === 'center' ? 'auto' : undefined }}>
-              <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] opacity-85">{settings.home_eyebrow}</p>
               <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title}</h3>
-              <p className="mt-3 leading-relaxed opacity-90" style={{ fontSize: settings.home_description_size + 'px' }}>{settings.home_description}</p>
             </div>
           </div>
         </div>
@@ -345,7 +343,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       <details className="rounded-2xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer list-none font-extrabold text-sm text-slate-900">Foto dan Warna Background <span className="float-right text-purple-700">＋</span></summary><div className="mt-4 space-y-4">
         <div>
           <h3 className="font-extrabold text-slate-900">Foto dan Warna Background</h3>
-          <p className="mt-1 text-xs text-slate-500">Mengatur background utama Beranda. Pada desktop, foto menjadi satu lapisan di belakang judul, pencarian, dan tombol. Posisi X/Y serta zoom mengikuti pengaturan ini. Komposisi HP/Android tetap terpisah.</p>
+          <p className="mt-1 text-xs text-slate-500">Mengatur background utama Beranda. Foto banner dan slogan tampil di area hero; pencarian dan CTA berada setelah banner. Posisi X/Y serta zoom mengikuti pengaturan ini.</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={() => update('home_bg_mode', 'color')} className={`rounded-xl border p-3 text-left text-sm font-bold ${settings.home_bg_mode === 'color' ? 'border-purple-600 bg-purple-50 text-purple-800 ring-2 ring-purple-100' : 'border-slate-200'}`}>Warna / gradasi bawaan</button>

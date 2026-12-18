@@ -2212,18 +2212,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
           <div className="grid grid-cols-4 gap-x-1.5 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
             {[
-              { label: 'Ubah Tarif & Bio', icon: <Settings className="h-6 w-6" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
-              { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-6 w-6" />, action: handleToggleBookingAvailability, tone: 'green' },
-              { label: 'Galeri', icon: <ImageIcon className="h-6 w-6" />, action: () => setActiveTab('media'), tone: 'pink' },
-              { label: 'Pesanan', icon: <Calendar className="h-6 w-6" />, action: () => setActiveTab('bookings'), tone: 'blue' },
-              { label: 'Jadwal Hari Ini', icon: <Clock className="h-6 w-6" />, action: () => setActiveTab('availability'), tone: 'orange' },
-              { label: 'Pendapatan', icon: <TrendingUp className="h-6 w-6" />, action: () => setActiveTab('payouts'), tone: 'teal' },
-              { label: 'Pengaturan', icon: <Settings className="h-6 w-6" />, action: () => setActiveTab('profile'), tone: 'slate' },
-              { label: 'Layanan', icon: <Sparkles className="h-6 w-6" />, action: () => setActiveTab('services'), tone: 'violet' },
+              { label: 'Ubah Tarif & Bio', icon: <Settings className="h-5 w-5" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
+              { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-5 w-5" />, action: handleToggleBookingAvailability, tone: 'green' },
+              { label: 'Galeri', icon: <ImageIcon className="h-5 w-5" />, action: () => setActiveTab('media'), tone: 'pink' },
+              { label: 'Pesanan', icon: <Calendar className="h-5 w-5" />, action: () => setActiveTab('bookings'), tone: 'blue' },
+              { label: 'Jadwal Hari Ini', icon: <Clock className="h-5 w-5" />, action: () => setActiveTab('availability'), tone: 'orange' },
+              { label: 'Pendapatan', icon: <TrendingUp className="h-5 w-5" />, action: () => setActiveTab('payouts'), tone: 'teal' },
+              { label: 'Pengaturan', icon: <Settings className="h-5 w-5" />, action: () => setActiveTab('profile'), tone: 'slate' },
+              { label: 'Layanan', icon: <Sparkles className="h-5 w-5" />, action: () => setActiveTab('services'), tone: 'violet' },
             ].map((item) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-purple-100 bg-white px-1 py-1.5 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{React.cloneElement(item.icon, { className: "h-5 w-5" })}</span>
-                <span className="min-h-6 w-full whitespace-normal text-[9px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
+                <span className="min-h-6 w-full whitespace-normal text-[10px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
               </button>
             ))}
           </div>
@@ -3165,7 +3165,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               {talentServices.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><Settings className="h-6 w-6" /></div>
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><Settings className="h-5 w-5" /></div>
                   <p className="mt-3 text-sm font-semibold text-slate-800">Belum ada layanan</p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">Pilih kategori di atas untuk mulai mengajukan layanan pertamamu.</p>
                 </div>

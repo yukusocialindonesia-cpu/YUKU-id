@@ -150,31 +150,36 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       ? 'online'
       : 'offline';
 
-  // Tomorrow date string as minimum booking date
+  // Same-day booking is allowed when the Talent has an open slot and the
+  // selected start time is at least two hours ahead in the Talent's timezone.
   const talentTimezone = getIndonesiaTimezone(talent?.city);
   const talentTimeLabel = getIndonesiaTimeLabel(talent?.city) ?? 'Zona waktu belum terverifikasi';
-  const tomorrowStr = talentTimezone
-    ? getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone)
+  const todayStr = talentTimezone
+    ? getZonedDateString(new Date(), talentTimezone)
     : '';
 
-  const [bookingDate, setBookingDate] = useState(tomorrowStr);
+  const [bookingDate, setBookingDate] = useState(todayStr);
   const [bookingTime, setBookingTime] = useState('14:00');
 
-  // Only offer start times that fit the Talent's schedule for the selected date and duration.
+  // Only offer start times that fit the Talent's schedule and booking lead time.
   const availableBookingTimes = useMemo(
     () =>
       Array.from({ length: 96 }, (_, index) => {
         const minutes = index * 15;
         return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-      }).filter((time) =>
-        checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours, talent?.city).isAvailable
-      ),
-    [availabilitySlots, bookingDate, durationHours, talent?.city]
+      }).filter((time) => {
+        if (!talentTimezone) return false;
+        const startTime = new Date(zonedDateTimeToIso(bookingDate, time, talentTimezone)).getTime();
+        const meetsLeadTime = Number.isFinite(startTime) && startTime >= Date.now() + 2 * 60 * 60 * 1000;
+        return meetsLeadTime
+          && checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours, talent?.city).isAvailable;
+      }),
+    [availabilitySlots, bookingDate, durationHours, talent?.city, talentTimezone]
   );
 
   useEffect(() => {
     if (talentTimezone) {
-      setBookingDate(getZonedDateString(new Date(Date.now() + 24 * 60 * 60 * 1000), talentTimezone));
+      setBookingDate(getZonedDateString(new Date(), talentTimezone));
     }
   }, [talentTimezone]);
 
@@ -1666,7 +1671,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <input
                       type="date"
                       required
-                      min={tomorrowStr}
+                      min={todayStr}
                       value={bookingDate}
                       onChange={(e) => setBookingDate(e.target.value)}
                       style={{ colorScheme: 'light' }}

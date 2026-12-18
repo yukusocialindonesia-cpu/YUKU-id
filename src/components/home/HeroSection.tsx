@@ -116,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <form
             role="search"
             onSubmit={(event) => { event.preventDefault(); onSearch(searchValue.trim(), ''); }}
-            className="mx-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2 shadow-sm"
+            className="mx-auto flex w-full max-w-4xl flex-col items-stretch gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
           >
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]" aria-hidden="true" />
             <input
@@ -127,7 +127,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               aria-label="Cari aktivitas atau kota"
               className="min-h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-500"
             />
-            <button type="submit" className="rounded-full bg-[#6819C8] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]">
+            <button type="submit" className="self-start rounded-full bg-[#6819C8] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]">
               {appearance.home_cta_text || 'Mulai jelajah'}
             </button>
           </form>

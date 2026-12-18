@@ -653,3 +653,22 @@
     scroll-padding-bottom: calc(136px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
+
+
+/* Android Beranda: let discovery content use the viewport while scrolling down.
+   The dock returns on upward scroll; other routes and platforms are untouched. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-bottom-nav.yuku-home-dock-hidden {
+    transform: translateY(calc(100% + 24px)) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: transform 180ms ease, opacity 160ms ease !important;
+  }
+
+  .native-android .yuku-app-bottom-nav:not(.yuku-home-dock-hidden) {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    transition: transform 180ms ease, opacity 160ms ease !important;
+  }
+}
+

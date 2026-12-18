@@ -2126,8 +2126,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         )}
 
-        {activeTab === 'overview' && (
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
+        {activeTab === 'overview' && (
         <section className="yuku-talent-android-overview space-y-2.5" aria-label="Ringkasan Dashboard Talent">
           <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm">
             <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">

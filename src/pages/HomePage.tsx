@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { LazyMotion, m, useReducedMotion } from 'motion/react';
-import { Search, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { NativeHomeHero } from '../components/home/NativeHomeHero';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -153,7 +153,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     viewport: { once: true, amount: 0.12 },
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
-  const [heroSlides, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
+  const [, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
   const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
@@ -231,7 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
   useEffect(() => {
     if (!isActive) return;
-    // Legacy slide data is only consumed by the desktop HeroSection.
+    // Legacy slide data remains cached for Admin compatibility; the selected Beranda appearance drives the shared hero.
     // Android and mobile web use NativeHomeHero and must not fetch old slides.
     if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
       setHeroSlidesLoaded(true);
@@ -315,10 +315,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       observer?.disconnect();
     };
   }, [isActive, refreshKey]);
-
-  const handleSearch = (query: string, _city: string) => {
-    onNavigate('/talent', query.trim() ? { search: query.trim() } : {});
-  };
 
   const handleSelectCategory = (categoryId: ActivityCategoryId) => {
     onNavigate('/talent', { activity: categoryId });

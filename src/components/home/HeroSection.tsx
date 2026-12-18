@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { HeroSlideRow } from '../../types/database';
 import type { NativeHomeHeroSettings } from './NativeHomeHero';
@@ -51,7 +50,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   fallbackBackgroundPosition = 'center',
   appearance,
 }) => {
-  const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);

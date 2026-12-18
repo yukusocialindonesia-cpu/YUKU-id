@@ -38,6 +38,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   backgroundImageUrl,
   backgroundPosition = '50% 50%',
 }) => (
+  <>
   <section
     className="yuku-android-home-hero"
     aria-label="Cari teman aktivitas"
@@ -96,4 +97,5 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       {settings.home_cta_text} <span aria-hidden="true">→</span>
     </button>
   </div>
+  </>
 );

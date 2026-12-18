@@ -310,8 +310,8 @@
      remains reachable above the fixed bottom navigation. */
   .yuku-talent-dashboard {
     padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 1.25rem) !important;
-    scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 1.25rem);
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px) + 1rem) !important;
+    scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px) + 1rem);
   }
   .yuku-talent-dashboard .yuku-talent-dashboard-heading,
   .yuku-talent-dashboard .yuku-talent-legacy-profile,

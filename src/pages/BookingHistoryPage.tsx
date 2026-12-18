@@ -271,7 +271,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       });
       const refundIds = Array.from(new Set((refundsRes.data ?? []).map((refund: any) => refund.id).filter(Boolean)));
       const { data: refundDestinationRows, error: refundDestinationError } = refundIds.length
-        ? await supabase.from('refund_destination_details').select('refund_id,destination_type,bank_name,account_holder_name,account_number,provider_name').in('refund_id', refundIds)
+        ? await (supabase as any).from('refund_destination_details').select('refund_id,destination_type,bank_name,account_holder_name,account_number,provider_name').in('refund_id', refundIds)
         : { data: [], error: null };
       if (refundDestinationError) console.warn('YUKU: data tujuan refund belum dapat dimuat.', refundDestinationError.message);
       const refundDestinationMap = new Map<string, any>();

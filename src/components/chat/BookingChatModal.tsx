@@ -391,9 +391,9 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         className="flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-[1.6rem] border border-white/80 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCFAFF_100%)] shadow-[0_28px_90px_rgba(30,9,56,0.28)] sm:h-[680px] sm:max-h-[90dvh] sm:max-w-xl sm:rounded-[1.8rem] sm:ring-1 sm:ring-white/50"
       >
         {/* Top Chat Header */}
-        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-4 pb-4 pt-[max(1rem,var(--yuku-native-safe-top,env(safe-area-inset-top,0px)))] text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:py-4">
+        <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-3 pt-3 text-white shadow-[0_10px_28px_rgba(30,9,56,0.22)] sm:px-4 sm:py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/15 shadow-[0_0_0_4px_rgba(255,255,255,0.08)]">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/15 shadow-[0_0_0_3px_rgba(255,255,255,0.08)]">
               {partnerAvatar ? (
                 <img
                   src={partnerAvatar}
@@ -443,7 +443,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Booking Context Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6819C8]/15 bg-white/90 px-4 py-2.5 text-[11px] text-slate-700 backdrop-blur-xl sm:py-3">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#6819C8]/15 bg-white/90 px-3 py-2 text-[11px] text-slate-700 backdrop-blur-xl sm:px-4 sm:py-3">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="font-mono font-extrabold text-[#3D1174] bg-white border border-purple-200 px-2 py-0.5 rounded">
               {booking.booking_code}
@@ -460,7 +460,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         </div>
 
         {/* Safety Strip */}
-        <div className="flex shrink-0 items-start gap-1.5 border-b border-amber-100/80 bg-amber-50/90 px-4 py-2 text-[10px] leading-relaxed text-amber-900 sm:py-2.5 sm:text-[11px]">
+        <div className="flex shrink-0 items-start gap-1.5 border-b border-amber-100/80 bg-amber-50/90 px-3 py-1.5 text-[10px] leading-relaxed text-amber-900 sm:px-4 sm:py-2.5 sm:text-[11px]">
           <YukuIcon name="shield" className="w-3.5 h-3.5 text-amber-700 shrink-0" variant="plain" />
           <span className="truncate">
             Bahas detail sesi &amp; titik temu di ruang publik. Hindari transaksi di luar platform YUKU.
@@ -580,7 +580,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         {/* Message Input Bar */}
         <form
           onSubmit={handleSendMessage}
-          className="flex shrink-0 items-end gap-2 border-t border-[#6819C8]/15 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl"
+          className="flex shrink-0 items-end gap-2 border-t border-[#6819C8]/15 bg-white/95 px-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_30px_rgba(76,29,149,0.06)] backdrop-blur-xl sm:px-3 sm:pb-3 sm:pt-3"
         >
           <textarea
             rows={1}
@@ -598,13 +598,13 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
               }
             }}
             placeholder={`Tulis pesan ke ${partnerName}...`}
-            className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] px-3.5 py-3 text-sm shadow-inner shadow-slate-900/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30 disabled:opacity-50"
+            className="max-h-24 min-h-10 flex-1 resize-none rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] px-3 py-2.5 text-sm shadow-inner shadow-slate-900/[0.025] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30 disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={isSending || !draft.trim() || migrationMissing || isReadOnlyChat}
             aria-label="Kirim pesan"
-            className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#53169D] to-[#6819C8] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(76,29,149,0.22)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#53169D] to-[#6819C8] px-3 text-xs font-bold text-white shadow-[0_6px_16px_rgba(76,29,149,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isSending ? (
               <Loader2 className="w-4 h-4 animate-spin" />

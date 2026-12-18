@@ -85,13 +85,15 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         style={{ width: '100%', minWidth: 0, minHeight: 44, padding: 0, border: 0, outline: 0, background: 'transparent', color: '#FFFFFF', fontSize: 13, boxShadow: 'none' }}
       />
     </form>
+  </section>
+  <div className="yuku-android-home-cta-wrap" style={{ display: 'flex', justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start', padding: '0 18px 12px', marginTop: 34, position: 'relative', zIndex: 7 }}>
     <button
       type="button"
       className="yuku-android-home-cta"
       onClick={onSearch}
-      style={{ display: 'inline-flex', minHeight: 36, alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, padding: '0 16px', border: 0, borderRadius: 999, background: '#6819C8', color: '#FFFFFF', fontSize: 12, fontWeight: 700, lineHeight: 1.25, boxShadow: '0 6px 16px rgba(30,10,50,.18)' }}
+      style={{ display: 'inline-flex', position: 'relative', minHeight: 36, alignItems: 'center', justifyContent: 'center', gap: 8, margin: 0, padding: '0 16px', border: 0, borderRadius: 999, background: '#6819C8', color: '#FFFFFF', fontSize: 12, fontWeight: 700, lineHeight: 1.25, boxShadow: '0 6px 16px rgba(30,10,50,.18)' }}
     >
       {settings.home_cta_text} <span aria-hidden="true">→</span>
     </button>
-  </section>
+  </div>
 );

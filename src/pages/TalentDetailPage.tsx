@@ -136,7 +136,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [selectedBookingMode, setSelectedBookingMode] = useState<'offline' | 'online'>('online');
   const [meetingLocation, setMeetingLocation] = useState('');
   const [meetingAddress, setMeetingAddress] = useState('');
-  const [activityNote, setActivityNote] = useState('');
   const selectedServiceOffer = talent?.serviceOffers?.find((offer) => offer.id === selectedServiceId);
   const selectedServiceCategory = categories.find((category) => category.id === selectedServiceOffer?.categoryId);
   const canBookOnline = Boolean(
@@ -550,7 +549,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         p_duration_hours: durationHours,
         p_meeting_location_name: meetingLocation.trim(),
         p_meeting_location_address: meetingAddress.trim() || null,
-        p_activity_note: activityNote.trim() || null,
       });
 
       if (rpcError) {
@@ -617,7 +615,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setIsBookingModalOpen(false);
     setCreatedBooking(null);
     setBookingError(null);
-    setActivityNote('');
   };
 
   const selectedHourlyRate = talent?.hourlyRate;
@@ -1756,23 +1753,6 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       {formatRupiah((selectedHourlyRate || 0) * durationHours)}
                     </div>
                   </div>
-                </div>
-
-                {/* Customer activity brief for the assigned Talent */}
-                <div>
-                  <label htmlFor="booking-activity-note" className="block font-bold text-slate-700 mb-1">
-                    Catatan Kegiatan untuk Talent <span className="font-normal text-slate-400">(Opsional)</span>
-                  </label>
-                  <textarea
-                    id="booking-activity-note"
-                    rows={3}
-                    maxLength={1000}
-                    value={activityNote}
-                    onChange={(event) => setActivityNote(event.target.value)}
-                    placeholder="Ceritakan kegiatan yang ingin dilakukan bersama. Contoh: jalan santai di Kebun Raya, ngobrol, lalu makan siang."
-                    className="w-full min-h-24 p-3 bg-white border border-[#E5D9F5] rounded-xl focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/15 text-base sm:text-xs resize-y"
-                  />
-                  <p className="mt-1 text-[11px] text-slate-500">Maksimal 1.000 karakter. Catatan ini akan terlihat oleh Talent yang menerima booking.</p>
                 </div>
 
                 {/* Meeting location or online platform */}

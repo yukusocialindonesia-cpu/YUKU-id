@@ -332,7 +332,7 @@
 @media (max-width: 767px) {
   .yuku-unified-home-hero { gap: 0; }
   .yuku-unified-home-banner {
-    min-height: clamp(216px, 58vw, 250px);
+    min-height: clamp(220px, 62vw, 270px);
     align-items: center;
     padding: 30px 18px;
     border-radius: 0;
@@ -360,7 +360,7 @@
   content: none !important;
 }
 .yuku-home-appearance-preview .yuku-unified-home-banner {
-  min-height: clamp(216px, 58cqw, 250px) !important;
+  min-height: clamp(220px, 62cqw, 270px) !important;
   align-items: center !important;
   padding: 30px 18px !important;
   border-radius: 0 !important;
@@ -394,7 +394,7 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .yuku-unified-home-hero { gap: 0; }
   .yuku-unified-home-banner {
-    min-height: clamp(216px, 58vw, 250px);
+    min-height: clamp(220px, 62vw, 270px);
     align-items: center;
     padding: 30px 18px;
     border-radius: 0;

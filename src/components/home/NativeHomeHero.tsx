@@ -87,7 +87,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       />
     </form>
   </section>
-  <div className="yuku-android-home-cta-wrap" style={{ display: 'flex', justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start', padding: '0 18px 12px', marginTop: 34, position: 'relative', zIndex: 7 }}>
+  <div className="yuku-android-home-cta-wrap" style={{ display: 'flex', justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start', padding: '0 18px 12px', marginTop: 12, position: 'relative', zIndex: 7 }}>
     <button
       type="button"
       className="yuku-android-home-cta"

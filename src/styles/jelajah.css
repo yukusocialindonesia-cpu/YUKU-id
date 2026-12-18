@@ -1,13 +1,7 @@
-/* YUKU JELAJAH — single visual owner for Android and mobile web.
-   Sticky/scroll geometry, safe-area behavior, page order, and shared navigation
-   remain owned by native-layout.css and the React page structure. */
-
-/* Jelajah visual source of truth: keep page canvas, sticky filter, and controls here.
-   native-layout.css owns native scrolling/positioning; app-navigation.css owns shared navigation.
-   Mobile-only treatment; preserve web and desktop behavior. */
-/* YUKU premium Jelajah refresh — mobile only.
-   Match Beranda's warm ivory canvas and keep the sticky controls fully opaque.
-   Preserve search, GPS, city, category, sorting, cards, and desktop behavior. */
+/* YUKU JELAJAH — final visual layer after shared styles.
+   Keep Android and mobile-web rules explicitly scoped. This file owns Jelajah
+   visual treatment; shared scrolling, safe-area geometry, navigation and page
+   structure remain owned by native-layout.css, app-navigation.css and React. */
 @media (max-width: 767px) {
   .native-app body:has(.yuku-app-explore),
   .native-app body:has(.yuku-app-explore) #root,
@@ -176,8 +170,8 @@
     padding-bottom: 4px !important;
   }
 
-  /* Category tile sizing is owned by the shared React component and its Tailwind classes.
-     Do not override the tile or its pictogram here; keep Jelajah's horizontal carousel intact. */
+  /* Keep this base block from adding tile geometry; the platform-specific compact
+     tile dimensions are defined in the later Android and mobile-web sections. */
 
   .native-app .yuku-app-explore [aria-label="Filter mode layanan"] {
     margin-top: 4px !important;

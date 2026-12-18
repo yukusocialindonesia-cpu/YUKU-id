@@ -112,3 +112,6 @@ CREATE POLICY refund_destination_customer_update ON public.refund_destination_de
         AND r.status IN ('requested'::public.refund_status_type, 'approved'::public.refund_status_type)
     )
   );
+
+COMMENT ON TABLE public.refund_destination_details IS 'Customer-provided refund destination; raw bank details are visible only to the owning customer and Finance administrators through RLS.';
+COMMENT ON COLUMN public.refund_destination_details.account_number IS 'Sensitive destination account number; do not expose in Customer UI. Mask to last four digits.';

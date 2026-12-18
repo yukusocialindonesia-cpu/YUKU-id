@@ -299,6 +299,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Aktivitas YUKU',
           refund: refundMap.has(b.id)
             ? {
+                id: refundMap.get(b.id).id,
                 amount: Number(refundMap.get(b.id).refund_amount),
                 status: refundMap.get(b.id).status,
                 provider_refund_id: refundMap.get(b.id).provider_refund_id ?? null,

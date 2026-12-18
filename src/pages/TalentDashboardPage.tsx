@@ -445,7 +445,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         duration_hours,
         meeting_location_name,
         meeting_location_address,
-        activity_note,
         gross_amount,
         platform_fee_amount,
         talent_gross_share,
@@ -462,6 +461,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .from('bookings')
         .select(`
           ${legacyBookingSelect},
+          activity_note,
           service_id,
           service_title_snapshot,
           service_description_snapshot

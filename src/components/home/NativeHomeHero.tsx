@@ -61,31 +61,6 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       boxSizing: 'border-box',
     }}
   >
-    <div
-      className="yuku-android-home-copy"
-      style={{
-        maxWidth: settings.home_text_width + 'px',
-        margin: settings.home_text_align === 'center' ? '0 auto' : '0',
-      }}
-    >
-      <p
-        className="yuku-android-home-eyebrow"
-        style={{ margin: '0 0 7px', color: settings.home_text_color, opacity: 0.82, fontSize: 10, fontWeight: 850, lineHeight: 1.25, letterSpacing: '0.15em' }}
-      >
-        {settings.home_eyebrow}
-      </p>
-      <h1
-        style={{ whiteSpace: 'pre-line', margin: '0 0 8px', color: settings.home_text_color, fontSize: settings.home_title_size, fontWeight: 850, lineHeight: 1.08, letterSpacing: '-0.045em' }}
-      >
-        {settings.home_title.trim()}
-      </h1>
-      <p
-        className="yuku-android-home-description"
-        style={{ margin: '0 0 12px', color: settings.home_text_color, opacity: 0.9, fontSize: settings.home_description_size, fontWeight: 500, lineHeight: 1.4 }}
-      >
-        {settings.home_description}
-      </p>
-    </div>
     <form
       className="yuku-android-home-search"
       role="search"

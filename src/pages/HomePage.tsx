@@ -343,6 +343,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         userRole={role}
         onNavigate={onNavigate}
         scrolled={isHomeHeaderScrolled}
+        showNotifications={isActive && isMobileViewport}
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>

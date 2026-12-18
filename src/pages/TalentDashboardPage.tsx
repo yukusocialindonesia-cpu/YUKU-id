@@ -134,6 +134,7 @@ interface TalentBookingItem {
   duration_hours: number;
   meeting_location_name: string;
   meeting_location_address: string | null;
+  activity_note?: string | null;
   gross_amount: number;
   platform_fee_amount: number;
   talent_gross_share: number;
@@ -444,6 +445,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         duration_hours,
         meeting_location_name,
         meeting_location_address,
+        activity_note,
         gross_amount,
         platform_fee_amount,
         talent_gross_share,
@@ -2623,6 +2625,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                           </div>
                         </div>
                       </div>
+
+                      {b.activity_note?.trim() && (
+                        <div className="rounded-xl border border-purple-200 bg-purple-50/70 p-3 text-xs text-slate-700">
+                          <p className="mb-1 font-bold text-purple-900">Catatan Kegiatan dari Customer</p>
+                          <p className="whitespace-pre-wrap break-words">{b.activity_note}</p>
+                        </div>
+                      )}
 
                       {b.cancellation_reason && (
                         <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900">

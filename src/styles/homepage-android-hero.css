@@ -70,26 +70,6 @@
     ) !important;
   }
 
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
   .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
     background: rgba(255, 255, 255, .78) !important;
     border-color: rgba(255, 255, 255, .82) !important;
@@ -126,8 +106,6 @@
     content: "" !important;
     height: 86px !important;
   }
-
-   
 }
 
 
@@ -191,40 +169,6 @@
       #FFFFFF 100%
     ) !important;
   }
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
 }
 
 
@@ -257,19 +201,6 @@
 
 /* Android Home search floats across the hero/feed boundary with a light glass finish. */
 @media (max-width: 767px) {
-   
-
-   
-
-   
-
-   
-
-   
-
-   
-
-   
 }
 
 /* Production publish trigger: mobile-web hero search stacking fix is included above. */
@@ -277,15 +208,11 @@
 
 /* Final mobile Hero CTA: a clear, compact action button beneath the artwork. */
 @media (max-width: 767px) {
-   
 }
 
 
 /* Unified Home Hero: CTA is a separate action below the search/banner on every mobile surface. */
 @media (max-width: 767px) {
-   
-
-   
 }
 
 

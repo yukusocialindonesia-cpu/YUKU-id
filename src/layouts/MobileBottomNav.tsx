@@ -224,6 +224,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
         {items.map((item) => {
           const active =
             item.route !== null &&
+            item.route !== '/admin' &&
             (currentPath === item.route ||
               (item.route !== '/' && currentPath.startsWith(item.route)));
           const selected = active || (item.label === 'Menu' && isMenuOpen);

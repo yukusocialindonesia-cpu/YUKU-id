@@ -12,8 +12,6 @@ import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { useAuth } from '../contexts/AuthContext';
-import { HeroSlideRow, PromotionRow } from '../types/database';
-import { fetchHeroSlidesFromSupabase, fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
 
 interface HomePageProps {
@@ -21,7 +19,6 @@ interface HomePageProps {
   isActive?: boolean;
 }
 
-const MOBILE_HERO_SLIDES_CACHE_KEY = 'yuku_hero_slides_cache_v2';
 const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
 
 const DEFAULT_HOME_APPEARANCE = {
@@ -79,26 +76,6 @@ function getHomeScrollTop(): number {
   return document.scrollingElement?.scrollTop ?? window.scrollY;
 }
 
-function readMobileHeroSlidesCache(): HeroSlideRow[] {
-  try {
-    const raw = window.localStorage.getItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as HeroSlideRow[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeMobileHeroSlidesCache(rows: HeroSlideRow[]) {
-  try {
-    if (rows.length > 0) window.localStorage.setItem(MOBILE_HERO_SLIDES_CACHE_KEY, JSON.stringify(rows));
-    else window.localStorage.removeItem(MOBILE_HERO_SLIDES_CACHE_KEY);
-  } catch {
-    // Cache is optional; banner rendering must continue if storage is unavailable.
-  }
-}
-
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true }) => {
   const reduceMotion = useReducedMotion();
   const { user, role } = useAuth();
@@ -153,8 +130,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     viewport: { once: true, amount: 0.12 },
     transition: { duration: 0.48, delay, ease: 'easeOut' as const },
   };
-  const [, setHeroSlides] = useState<HeroSlideRow[]>(() => readMobileHeroSlidesCache());
-  const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   // A genuine transparent PNG uploaded from Admin is automatically rendered as a foreground cut-out.
   const [promotions, setPromotions] = useState<PromotionRow[]>([]);
   const [isLoadingPromotions, setIsLoadingPromotions] = useState(true);
@@ -201,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     const nextKey = refreshKey + 1;
     refreshPendingRef.current = {
       key: nextKey,
-      pending: new Set(['appearance', 'heroSlides', 'categories', 'talents']),
+
     };
     setRefreshing(true);
     setRefreshKey(nextKey);
@@ -228,49 +203,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     void loadHomeAppearance();
     return () => { isMounted = false; };
   }, [completeRefreshTask, isActive, refreshKey]);
-
-  useEffect(() => {
-    if (!isActive) return;
-    // Legacy slide data remains cached for Admin compatibility; the selected Beranda appearance drives the shared hero.
-    // Android and mobile web use NativeHomeHero and must not fetch old slides.
-    if (Capacitor.getPlatform() === 'android' || isMobileViewport) {
-      setHeroSlidesLoaded(true);
-      if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
-      return;
-    }
-
-    let isMounted = true;
-    let requestInFlight = false;
-    let hasLoaded = false;
-
-    const loadHeroSlides = async () => {
-      if (requestInFlight || hasLoaded) return;
-      requestInFlight = true;
-      try {
-        const rows = await fetchHeroSlidesFromSupabase();
-        if (!isMounted) return;
-        setHeroSlides(rows);
-        writeMobileHeroSlidesCache(rows);
-        hasLoaded = true;
-      } catch (error) {
-        // Keep the last known-good cache if Supabase is temporarily unavailable.
-        console.warn('YUKU: gagal memuat banner Beranda; memakai cache.', error);
-      } finally {
-        requestInFlight = false;
-        if (isMounted) {
-          setHeroSlidesLoaded(true);
-          if (refreshKey > 0) completeRefreshTask('heroSlides', refreshKey);
-        }
-      }
-    };
-
-    void loadHeroSlides();
-    window.addEventListener('online', loadHeroSlides);
-    return () => {
-      isMounted = false;
-      window.removeEventListener('online', loadHeroSlides);
-    };
-  }, [completeRefreshTask, isActive, refreshKey, isMobileViewport]);
 
   useEffect(() => {
     if (!isActive) return;

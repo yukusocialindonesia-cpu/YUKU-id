@@ -62,7 +62,7 @@ const DEFAULTS = {
   home_bg_zoom: 100,
   home_bg_overlay: 48,
   home_eyebrow: 'REAL FRIENDS. REAL MOMENTS.',
-  home_title: 'Cari teman untuk setiap momen.',
+  home_title: 'Cari teman untuk setiap momen',
   home_description: 'Aktivitas offline dan online, dengan teman pilihan.',
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
   home_search_placeholder: 'Cari aktivitas atau kota',
@@ -301,7 +301,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
             transform: 'translateY(' + settings.home_content_offset_y + 'px)',
           }}>
             <div style={{ maxWidth: settings.home_text_width + 'px', marginInline: settings.home_text_align === 'center' ? 'auto' : undefined }}>
-              <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title}</h3>
+              <h3 className="font-black leading-[1.04]" style={{ fontSize: 'clamp(24px, 3vw, ' + settings.home_title_size + 'px)' }}>{settings.home_title.trim().replace(/[.!?]+$/, '')}</h3>
             </div>
           </div>
         </div>

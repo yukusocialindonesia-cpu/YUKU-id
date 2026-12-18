@@ -168,8 +168,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         const minutes = index * 15;
         return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
       }).filter((time) => {
-        if (!talentTimezone) return false;
-        const startTime = new Date(zonedDateTimeToIso(bookingDate, time, talentTimezone)).getTime();
+        // The Talent profile loads asynchronously. On the first render after
+        // its city becomes available, bookingDate may still be empty until the
+        // timezone effect runs; never convert an empty date into an ISO value.
+        if (!talentTimezone || !/^\\d{4}-\\d{2}-\\d{2}$/.test(bookingDate)) return false;
+
+        let startTime: number;
+        try {
+          startTime = new Date(zonedDateTimeToIso(bookingDate, time, talentTimezone)).getTime();
+        } catch {
+          return false;
+        }
+
         const meetsLeadTime = Number.isFinite(startTime) && startTime >= Date.now() + 2 * 60 * 60 * 1000;
         return meetsLeadTime
           && checkBookingAgainstAvailability(availabilitySlots, bookingDate, time, durationHours, talent?.city).isAvailable;

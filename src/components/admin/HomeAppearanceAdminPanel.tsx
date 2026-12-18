@@ -306,11 +306,11 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           </div>
         </div>
         <div className="max-w-[760px] px-6 py-4 sm:px-10">
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 text-left text-slate-700 shadow-sm">
-            <div className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-xs">{settings.home_search_placeholder}</div>
-            <span className="rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">Cari</span>
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-left text-slate-700 shadow-sm">
+            <span className="text-purple-700" aria-hidden="true">⌕</span>
+            <div className="min-h-10 min-w-0 flex-1 py-2 text-xs">{settings.home_search_placeholder}</div>
           </div>
-          <span className="mt-3 inline-flex rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white">{settings.home_cta_text}</span>
+          <span className="mt-3 inline-flex min-h-9 items-center rounded-full bg-purple-700 px-5 py-2 text-xs font-bold text-white">{settings.home_cta_text}</span>
         </div>
         <p className="border-t border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-semibold text-slate-600">Preview desktop · foto dan teks di area hero; pencarian berada tepat di bawah foto.</p>
       </div>

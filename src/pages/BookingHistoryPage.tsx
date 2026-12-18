@@ -218,8 +218,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         bookingIds.length > 0
           ? supabase
               .from('refunds')
-              .select('booking_id, refund_amount, status, provider_refund_id')
+              .select('booking_id, refund_amount, status, provider_refund_id, created_at')
               .in('booking_id', bookingIds)
+              .order('created_at', { ascending: false })
           : { data: [] },
       ]);
 
@@ -255,7 +256,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       (reviewsRes.data ?? []).forEach((r) => reviewMap.set(r.booking_id, r));
 
       const refundMap = new Map<string, any>();
-      (refundsRes.data ?? []).forEach((refund) => refundMap.set(refund.booking_id, refund));
+      (refundsRes.data ?? []).forEach((refund) => {
+        if (!refundMap.has(refund.booking_id)) refundMap.set(refund.booking_id, refund);
+      });
 
       const reportMap = new Map<string, any>();
       (reportsRes.data ?? []).forEach((rep) => {

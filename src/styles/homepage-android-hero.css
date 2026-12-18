@@ -552,6 +552,8 @@
 
 /* Canonical responsive hero shared by Android, mobile web, desktop and Admin. */
 .yuku-unified-home-hero {
+  position: relative;
+  z-index: 5;
   display: flex;
   width: 100%;
   min-width: 0;

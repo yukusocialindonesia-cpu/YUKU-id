@@ -317,8 +317,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     };
   }, [isActive, refreshKey]);
 
-  const handleSearch = (activity: string, city: string) => {
-    onNavigate('/talent', { activity, city });
+  const handleSearch = (query: string, _city: string) => {
+    onNavigate('/talent', query.trim() ? { search: query.trim() } : {});
   };
 
   const handleSelectCategory = (categoryId: ActivityCategoryId) => {
@@ -366,9 +366,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       {Capacitor.getPlatform() !== 'android' && !isMobileViewport && (
         <m.div {...reveal(0.04)} className="yuku-home-hero block">
           <HeroSection
-            onExploreClick={() => onNavigate('/talent')}
             onSearch={handleSearch}
-            onRegisterCustomerClick={() => onNavigate('/register')}
             onSlideLinkClick={(path) => onNavigate(path as AppRoute)}
             // A selected Beranda background is the single source of truth on desktop,
             // Android, and mobile web. Legacy Hero Slides remain available only

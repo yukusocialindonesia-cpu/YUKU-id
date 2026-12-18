@@ -43,43 +43,46 @@ import { AppRoute } from './types/navigation';
 import { supabase } from './lib/supabase';
 import { useAuth } from './contexts/AuthContext';
 
+const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute => {
+  if (pathname === '/aktivasi-admin' || inviteType === 'invite') return '/aktivasi-admin';
+  if (pathname === '/talent') return '/talent';
+  if (pathname === '/jasa-profesional') return '/jasa-profesional';
+  if (pathname === '/daftar-jasa-profesional') return '/daftar-jasa-profesional';
+  if (pathname.startsWith('/jasa-profesional/')) return '/jasa-profesional/:id';
+  if (pathname === '/komunitas') return '/komunitas';
+  if (pathname.startsWith('/talent/')) return '/talent/:id';
+  if (pathname === '/cara-kerja') return '/cara-kerja';
+  if (pathname === '/daftar-talent') return '/daftar-talent';
+  if (pathname === '/merchant-center') return '/merchant-center';
+  if (pathname === '/merchant-partner') return '/merchant-partner';
+  if (pathname === '/admin/merchant-partners') return '/admin/merchant-partners';
+  if (pathname === '/dashboard-talent') return '/dashboard-talent';
+  if (pathname === '/profil-talent') return '/profil-talent';
+  if (pathname === '/status-pendaftaran-talent') return '/status-pendaftaran-talent';
+  if (pathname === '/riwayat-booking') return '/riwayat-booking';
+  if (pathname === '/profil-saya') return '/profil-saya';
+  if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
+  if (pathname === '/admin') return '/admin';
+  if (pathname === '/download') return '/download';
+  if (pathname === '/tentang') return '/tentang';
+  if (pathname === '/faq') return '/faq';
+  if (pathname === '/bantuan') return '/bantuan';
+  if (pathname === '/login') return '/login';
+  if (pathname === '/register') return '/register';
+  if (pathname === '/ganti-sandi') return '/ganti-sandi';
+  if (pathname === '/lupa-sandi') return '/lupa-sandi';
+  if (pathname === '/reset-sandi') return '/reset-sandi';
+  if (pathname === '/verifikasi-ktp') return '/verifikasi-ktp';
+  if (pathname === '/syarat-ketentuan') return '/syarat-ketentuan';
+  if (pathname === '/kebijakan-privasi') return '/kebijakan-privasi';
+  return '/';
+};
+
 export default function App() {
   const { user, role, isAuthLoading } = useAuth();
   const [currentPath, setCurrentPath] = useState<AppRoute>(() => {
-    const pathname = window.location.pathname;
     const inviteParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    if (pathname === '/aktivasi-admin' || inviteParams.get('type') === 'invite') return '/aktivasi-admin';
-    if (pathname === '/talent') return '/talent';
-    if (pathname === '/jasa-profesional') return '/jasa-profesional';
-    if (pathname === '/daftar-jasa-profesional') return '/daftar-jasa-profesional';
-    if (pathname.startsWith('/jasa-profesional/')) return '/jasa-profesional/:id';
-    if (pathname === '/komunitas') return '/komunitas';
-    if (pathname.startsWith('/talent/')) return '/talent/:id';
-    if (pathname === '/cara-kerja') return '/cara-kerja';
-    if (pathname === '/daftar-talent') return '/daftar-talent';
-    if (pathname === '/merchant-center') return '/merchant-center';
-    if (pathname === '/merchant-partner') return '/merchant-partner';
-    if (pathname === '/admin/merchant-partners') return '/admin/merchant-partners';
-    if (pathname === '/dashboard-talent') return '/dashboard-talent';
-    if (pathname === '/profil-talent') return '/profil-talent';
-    if (pathname === '/status-pendaftaran-talent') return '/status-pendaftaran-talent';
-    if (pathname === '/riwayat-booking') return '/riwayat-booking';
-    if (pathname === '/profil-saya') return '/profil-saya';
-    if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
-    if (pathname === '/admin') return '/admin';
-    if (pathname === '/download') return '/download';
-    if (pathname === '/tentang') return '/tentang';
-    if (pathname === '/faq') return '/faq';
-    if (pathname === '/bantuan') return '/bantuan';
-    if (pathname === '/login') return '/login';
-    if (pathname === '/register') return '/register';
-    if (pathname === '/ganti-sandi') return '/ganti-sandi';
-    if (pathname === '/lupa-sandi') return '/lupa-sandi';
-    if (pathname === '/reset-sandi') return '/reset-sandi';
-    if (pathname === '/verifikasi-ktp') return '/verifikasi-ktp';
-    if (pathname === '/syarat-ketentuan') return '/syarat-ketentuan';
-    if (pathname === '/kebijakan-privasi') return '/kebijakan-privasi';
-    return '/';
+    return resolveAppRoute(window.location.pathname, inviteParams.get('type'));
   });
   const [activeTalentId, setActiveTalentId] = useState<string>('');
   const [keepBrowseMounted, setKeepBrowseMounted] = useState<boolean>(() => currentPath === '/talent');
@@ -106,77 +109,13 @@ export default function App() {
     setInitialCityFilter(city);
     setInitialModeFilter(mode === 'online' || mode === 'offline' ? mode : 'all');
 
-    if (pathname === '/aktivasi-admin' || hashParams.get('type') === 'invite') {
-      setCurrentPath('/aktivasi-admin');
-    } else if (pathname === '/' || pathname === '') {
-      setCurrentPath('/');
-    } else if (pathname === '/komunitas') {
-      setCurrentPath('/komunitas');
-    } else if (pathname === '/talent') {
-      setCurrentPath('/talent');
-    } else if (pathname === '/jasa-profesional') {
-      setCurrentPath('/jasa-profesional');
-    } else if (pathname === '/daftar-jasa-profesional') {
-      setCurrentPath('/daftar-jasa-profesional');
+    const resolvedPath = resolveAppRoute(pathname, hashParams.get('type'));
+    if (pathname.startsWith('/talent/')) {
+      setActiveTalentId(pathname.replace('/talent/', '') || '');
     } else if (pathname.startsWith('/jasa-profesional/')) {
-      const id = pathname.replace('/jasa-profesional/', '');
-      setActiveProfessionalProviderId(id || '');
-      setCurrentPath('/jasa-profesional/:id');
-    } else if (pathname.startsWith('/talent/')) {
-      const id = pathname.replace('/talent/', '');
-      setActiveTalentId(id || '');
-      setCurrentPath('/talent/:id');
-    } else if (pathname === '/cara-kerja') {
-      setCurrentPath('/cara-kerja');
-    } else if (pathname === '/daftar-talent') {
-      setCurrentPath('/daftar-talent');
-    } else if (pathname === '/merchant-center') {
-      setCurrentPath('/merchant-center');
-    } else if (pathname === '/merchant-partner') {
-      setCurrentPath('/merchant-partner');
-    } else if (pathname === '/admin/merchant-partners') {
-      setCurrentPath('/admin/merchant-partners');
-    } else if (pathname === '/dashboard-talent') {
-      setCurrentPath('/dashboard-talent');
-    } else if (pathname === '/profil-talent') {
-      setCurrentPath('/profil-talent');
-    } else if (pathname === '/status-pendaftaran-talent') {
-      setCurrentPath('/status-pendaftaran-talent');
-    } else if (pathname === '/riwayat-booking') {
-      setCurrentPath('/riwayat-booking');
-    } else if (pathname === '/profil-saya') {
-      setCurrentPath('/profil-saya');
-    } else if (pathname === '/admin/jasa-profesional') {
-      setCurrentPath('/admin/jasa-profesional');
-    } else if (pathname === '/admin') {
-      setCurrentPath('/admin');
-    } else if (pathname === '/download') {
-      setCurrentPath('/download');
-    } else if (pathname === '/tentang') {
-      setCurrentPath('/tentang');
-    } else if (pathname === '/faq') {
-      setCurrentPath('/faq');
-    } else if (pathname === '/bantuan') {
-      setCurrentPath('/bantuan');
-    } else if (pathname === '/login') {
-      setCurrentPath('/login');
-    } else if (pathname === '/register') {
-      setCurrentPath('/register');
-    } else if (pathname === '/ganti-sandi') {
-      setCurrentPath('/ganti-sandi');
-    } else if (pathname === '/lupa-sandi') {
-      setCurrentPath('/lupa-sandi');
-    } else if (pathname === '/reset-sandi') {
-      setCurrentPath('/reset-sandi');
-    } else if (pathname === '/verifikasi-ktp') {
-      setCurrentPath('/verifikasi-ktp');
-    } else if (pathname === '/syarat-ketentuan') {
-      setCurrentPath('/syarat-ketentuan');
-    } else if (pathname === '/kebijakan-privasi') {
-      setCurrentPath('/kebijakan-privasi');
-    } else {
-      setCurrentPath('/');
+      setActiveProfessionalProviderId(pathname.replace('/jasa-profesional/', '') || '');
     }
+    setCurrentPath(resolvedPath);
   }, []);
 
   useEffect(() => {

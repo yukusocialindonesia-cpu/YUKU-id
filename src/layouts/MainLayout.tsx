@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 
 import { Navbar } from './Navbar';
@@ -41,6 +41,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     || Capacitor.getPlatform() === 'android'
     || Capacitor.getPlatform() === 'ios'
     || (typeof document !== 'undefined' && document.documentElement.classList.contains('native-app'));
+  const [viewportWidth, setViewportWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 0);
+
+  useEffect(() => {
+    const updateViewportWidth = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', updateViewportWidth, { passive: true });
+    return () => window.removeEventListener('resize', updateViewportWidth);
+  }, []);
+
+  const showDesktopNavbar = !isNativeApp && viewportWidth >= 1024;
+  const showTabletNavbar = !isNativeApp && viewportWidth >= 768 && viewportWidth < 1024
+    && (currentPath === '/' || currentPath === '/talent');
   const showBottomNav = !HIDE_BOTTOM_NAV.some((route) => {
     if (route.endsWith('/:id')) {
       const detailBasePath = route.slice(0, -4);
@@ -71,18 +82,19 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >
-      {/* Header desktop */}
-      <div className={`${currentPath === '/' ? 'yuku-home-desktop-header' : ''} hidden lg:block`}>
-        <Navbar currentPath={currentPath} onNavigate={onNavigate} />
-      </div>
+      {/* Render only the header that is visible. A CSS-hidden Navbar still mounts
+          its notification Realtime subscription, so native/phone layouts must not mount it. */}
+      {showDesktopNavbar && (
+        <div className={currentPath === '/' ? 'yuku-home-desktop-header' : undefined}>
+          <Navbar currentPath={currentPath} onNavigate={onNavigate} />
+        </div>
+      )}
 
       {/* Beranda dan Jelajah memakai header khusus di HP. Pada tablet web (768–1023px),
           header khusus tersebut berhenti tampil sebelum Navbar desktop aktif. Tampilkan
           Navbar versi ringkas di rentang tablet agar identitas dan akses menu tidak hilang. */}
-      {!isNativeApp && (currentPath === '/' || currentPath === '/talent') && (
-        <div className="hidden md:block lg:hidden">
-          <Navbar currentPath={currentPath} onNavigate={onNavigate} />
-        </div>
+      {showTabletNavbar && (
+        <Navbar currentPath={currentPath} onNavigate={onNavigate} />
       )}
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}

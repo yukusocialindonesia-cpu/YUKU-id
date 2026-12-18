@@ -505,3 +505,26 @@
 }
 
 /* Production publish trigger: mobile-web hero search stacking fix is included above. */
+
+
+/* Final mobile Hero CTA: a clear, compact action button beneath the artwork. */
+@media (max-width: 767px) {
+  .native-android:not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta,
+  html:not(.native-app):not(.yuku-home-appearance-preview) .yuku-app-home .yuku-android-home-cta {
+    display: inline-flex !important;
+    min-height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #6819C8 !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-shadow: none !important;
+    box-shadow: 0 6px 16px rgba(30, 10, 50, .18) !important;
+  }
+}

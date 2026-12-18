@@ -148,6 +148,7 @@ interface AdminRefundItem {
   refund_amount: number;
   reason: string;
   provider_refund_id: string | null;
+  refund_method: 'bank_transfer' | 'payment_provider' | null;
   status: 'requested' | 'approved' | 'processed' | 'rejected';
   created_at: string;
   booking_code?: string;
@@ -863,7 +864,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   };
 
   const handleProcessRefund = async (refundId: string) => {
-    const reference = window.prompt('Masukkan referensi refund dari provider/bank setelah dana benar-benar dikembalikan:', '');
+    const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
+    if (methodChoice !== '1' && methodChoice !== '2') return;
+    const refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
+    const reference = window.prompt('Masukkan nomor referensi refund dari bank/provider setelah dana benar-benar dikembalikan:', '');
     if (!reference || !reference.trim()) return;
     const providerRefundId = reference.trim();
 
@@ -874,11 +878,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     setErrorMessage(null);
     setSuccessMessage(null);
     try {
-      const { error } = await supabase.rpc('admin_process_refund', {
+      const { error } = await supabase.rpc('admin_process_refund_with_method', {
         p_refund_id: refundId,
         p_new_status: 'processed',
         p_provider_refund_id: providerRefundId,
         p_admin_notes: null,
+        p_refund_method: refundMethod,
       });
       if (error) throw new Error(error.message);
       setSuccessMessage('Refund dicatat selesai dengan referensi provider/bank.');
@@ -2326,6 +2331,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="text-base font-black text-slate-900">{formatRupiah(Number(refund.refund_amount))}</div>
                     <p className="text-xs text-slate-600 break-words">{refund.reason}</p>
+                    {refund.refund_method && <p className="text-[10px] text-slate-600">Metode: {refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran'}</p>}
                     {refund.provider_refund_id && <p className="text-[10px] text-slate-500 break-all">Referensi: {refund.provider_refund_id}</p>}
                     {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
                   </article>
@@ -2354,6 +2360,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           <span className={`px-2 py-1 rounded-full text-[10px] font-bold ${refund.status === 'processed' ? 'bg-emerald-100 text-emerald-800' : refund.status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}`}>
                             {refund.status === 'processed' ? 'Selesai' : refund.status === 'rejected' ? 'Ditolak' : 'Menunggu Proses'}
                           </span>
+                          {refund.refund_method && <div className="mt-1 text-[10px] text-slate-600">Metode: {refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran'}</div>}
                           {refund.provider_refund_id && <div className="mt-1 text-[10px] text-slate-500">Ref: {refund.provider_refund_id}</div>}
                         </td>
                         <td className="p-3 text-right">

@@ -10,6 +10,8 @@ import { ProfessionalServicesSection } from '../components/home/ProfessionalServ
 import { FeaturedTalentSection } from '../components/home/FeaturedTalentSection';
 import { AppRoute } from '../types/navigation';
 import { ActivityCategoryId } from '../types/talent';
+import { PromotionRow } from '../types/database';
+import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import { HomeHeader } from '../components/home/HomeHeader';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -176,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     const nextKey = refreshKey + 1;
     refreshPendingRef.current = {
       key: nextKey,
-
+      pending: new Set(['appearance', 'categories', 'talents']),
     };
     setRefreshing(true);
     setRefreshKey(nextKey);

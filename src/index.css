@@ -309,7 +309,7 @@
   /* Reserve additional scroll clearance so the final dashboard content
      remains reachable above the fixed bottom navigation. */
   .yuku-talent-dashboard {
-    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
+    padding-top: 1rem !important;
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 1.25rem) !important;
     scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 1.25rem);
   }

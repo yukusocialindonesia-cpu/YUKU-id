@@ -78,7 +78,7 @@ const DEFAULTS = {
   home_bg_zoom: 100,
   home_bg_overlay: 48,
   home_eyebrow: '',
-  home_title: 'Cari teman untuk setiap momen',
+  home_title: '',
   home_description: '',
   home_cta_text: 'Mulai jelajah Teman Aktivitas',
   home_search_placeholder: 'Cari aktivitas atau kota',
@@ -195,7 +195,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
     setMessage('');
     let uploadedPath: string | null = null;
     try {
-      let next = { ...settings, home_title: 'Cari teman untuk setiap momen', home_eyebrow: '', home_description: '' };
+      let next = { ...settings, home_title: '', home_eyebrow: '', home_description: '' };
       if (settings.home_bg_mode === 'image' && imageFile) {
         const preparedImage = await prepareHomeBackgroundImage(imageFile);
         const ext = preparedImage.name.split('.').pop() || 'webp';
@@ -287,7 +287,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
 
   const previewSettings = {
     ...settings,
-    home_title: 'Cari teman untuk setiap momen',
+    home_title: '',
     home_eyebrow: '',
     home_description: '',
   };
@@ -348,11 +348,9 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
       <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <div>
           <h3 className="text-sm font-extrabold text-slate-900">2. Teks dan pencarian</h3>
-          <p className="mt-1 text-xs text-slate-500">Slogan banner dikunci agar tampil sama di Admin, web, dan Android.</p>
+          <p className="mt-1 text-xs text-slate-500">Banner hanya menampilkan foto. Kolom pencarian dan tombol tetap berada di bawahnya.</p>
         </div>
         <div className="rounded-xl bg-slate-50 p-3">
-          <p className="text-xs font-semibold text-slate-500">Slogan tetap</p>
-          <p className="mt-1 text-base font-extrabold text-slate-900">Cari teman untuk setiap momen</p>
         </div>
         <label className={labelClass}>Teks tombol
           <input className={fieldClass} maxLength={60} value={settings.home_cta_text} onChange={(e) => update('home_cta_text', e.target.value)} />

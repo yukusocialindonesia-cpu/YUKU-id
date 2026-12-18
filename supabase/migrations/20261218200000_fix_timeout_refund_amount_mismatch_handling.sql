@@ -1,0 +1,2 @@
+-- Handle amount mismatches safely when Talent confirmation times out.
+-- Refund the actual settled amount and make the discrepancy visible to Finance.

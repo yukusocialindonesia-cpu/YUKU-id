@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Loader2 } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
@@ -375,7 +376,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
     ? `${formatZonedDateTime(booking.start_time, scheduleTimezone)} ${getIndonesiaTimeLabel(booking.talent_city)}`
     : `${new Date(booking.start_time).toLocaleString('id-ID')} (zona waktu layanan belum terverifikasi)`;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[1000] flex items-end justify-center bg-[#1E0938]/65 backdrop-blur-md sm:items-center sm:p-4"
       onClick={onClose}
@@ -616,6 +617,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
           </button>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

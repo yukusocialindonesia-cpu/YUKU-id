@@ -120,29 +120,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <>
 
           <SearchActivityWidget onSearch={onSearch} />
-          {/* HP: tiga poin keamanan dalam satu baris (huruf kecil), tombol daftar satu baris penuh di bawahnya.
-              Layar sangat sempit: poin boleh turun baris. Layar lebar: satu baris seperti semula. */}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] leading-snug text-slate-700 lg:justify-start lg:gap-x-5 lg:gap-y-1.5 lg:text-xs">
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Ruang publik & aman</span>
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Bukan aplikasi kencan</span>
-            <span className="flex items-center gap-1 lg:gap-1.5"><span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#6819C8]/70" />Verifikasi 18+</span>
-            <div className="basis-full flex flex-wrap items-center gap-2 lg:basis-auto">
-              <button
-                type="button"
-                onClick={onExploreClick}
-                className="w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {appearance.home_cta_text || 'Mulai jelajah'}
-              </button>
-              <button
-                type="button"
-                onClick={onRegisterCustomerClick}
-                className="w-full lg:w-auto rounded-full border border-[#6819C8]/25 bg-white/90 px-4 py-2 text-xs font-bold text-[#3D1174] shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
-              >
-                Daftar gratis
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={onExploreClick}
+            className="mt-2 w-full lg:w-auto rounded-full bg-[#6819C8] px-5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {appearance.home_cta_text || 'Mulai jelajah'}
+          </button>
     </>
   );
 
@@ -328,23 +312,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transform: `translateY(${appearance.home_content_offset_y}px)`,
           }}
         >
-          {appearance.home_eyebrow.trim() && (
-            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.16em]" style={{ color: appearance.home_text_color, opacity: 0.82 }}>
-              {appearance.home_eyebrow}
-            </p>
-          )}
           <h1
             className="mb-2 whitespace-pre-line font-black tracking-tight lg:mb-4"
             style={{ color: appearance.home_text_color, fontSize: appearance.home_title_size, lineHeight: 1.06 }}
           >
             {appearance.home_title.trim()}
           </h1>
-          <p
-            className="max-w-2xl leading-relaxed"
-            style={{ color: appearance.home_text_color, opacity: 0.9, fontSize: appearance.home_description_size }}
-          >
-            {appearance.home_description}
-          </p>
         </div>
 
 

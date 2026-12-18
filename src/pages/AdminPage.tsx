@@ -541,7 +541,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         const refundCustomerMap = new Map((refundCustomers || []).map((c: any) => [c.id, c.display_name]));
         const refundIds = Array.from(new Set((refundRows || []).map((r) => r.id)));
         const { data: refundDestinationRows, error: refundDestinationError } = refundIds.length
-          ? await supabase.from('refund_destination_details').select('refund_id,destination_type,bank_name,account_holder_name,account_number,provider_name').in('refund_id', refundIds)
+          ? await (supabase as any).from('refund_destination_details').select('refund_id,destination_type,bank_name,account_holder_name,account_number,provider_name').in('refund_id', refundIds)
           : { data: [], error: null };
         if (refundDestinationError) throw refundDestinationError;
         const refundDestinationMap = new Map((refundDestinationRows || []).map((d: any) => [d.refund_id, d]));

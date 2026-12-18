@@ -74,6 +74,7 @@ interface BookingItem {
   customerAvatar?: string;
   activityTitle?: string;
   refund?: {
+    id: string;
     amount: number;
     status: 'requested' | 'approved' | 'processed' | 'rejected';
     provider_refund_id: string | null;
@@ -227,7 +228,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         bookingIds.length > 0
           ? supabase
               .from('refunds')
-              .select('booking_id, refund_amount, status, provider_refund_id, refund_method, created_at')
+              .select('id, booking_id, refund_amount, status, provider_refund_id, refund_method, created_at')
               .in('booking_id', bookingIds)
               .order('created_at', { ascending: false })
           : { data: [] },

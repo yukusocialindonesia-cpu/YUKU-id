@@ -53,6 +53,7 @@ interface BookingItem {
   duration_hours: number;
   meeting_location_name: string;
   meeting_location_address: string | null;
+  activity_note?: string | null;
   gross_amount: number;
   platform_fee_amount?: number;
   talent_gross_share?: number;
@@ -170,7 +171,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         .from('bookings')
         // Request only fields used by the customer/talent history UI and actions.
         // Avoid transferring unrelated internal booking columns to the browser.
-        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, created_at')
+        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, activity_note, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, created_at')
         .order('created_at', { ascending: false });
 
       if (bookingsError) {
@@ -935,6 +936,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       </div>
                     </div>
                   </div>
+
+                  {item.activity_note?.trim() && (
+                    <div className="rounded-xl border border-[#E5D9F5] bg-[#FAF7FF] p-3 text-xs text-slate-700 md:col-span-9">
+                      <p className="mb-1 font-bold text-[#53169D]">Catatan Kegiatan Customer</p>
+                      <p className="whitespace-pre-wrap break-words">{item.activity_note}</p>
+                    </div>
+                  )}
 
                   {/* Pricing & Escrow */}
                   <div className="space-y-1 rounded-xl border border-[#E5D9F5] bg-[#F7F7F8] p-3 text-left md:col-span-3 md:border-0 md:bg-transparent md:p-0 md:text-right">

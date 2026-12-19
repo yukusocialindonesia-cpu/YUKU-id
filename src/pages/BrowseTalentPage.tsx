@@ -767,8 +767,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
-          <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "yuku-explore-category-grid grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)", gridTemplateRows: "repeat(2, minmax(54px, max-content))", gridAutoRows: "minmax(54px, max-content)", alignContent: "start" } : undefined}>
+          <div className={useAndroidMobileLayout ? "flex w-full min-w-0 items-center gap-2" : "w-full"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "yuku-explore-category-grid min-w-0 flex-1 grid grid-flow-col grid-rows-2 gap-x-1.5 gap-y-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)", gridTemplateRows: "repeat(2, 54px)", gridAutoRows: "54px", alignContent: "start" } : undefined}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
@@ -812,7 +812,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 aria-label="Lihat kategori aktivitas berikutnya"
                 onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
               </button>

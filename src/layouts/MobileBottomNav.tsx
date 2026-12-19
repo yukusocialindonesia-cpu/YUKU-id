@@ -45,6 +45,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
     const documentScroller = document.scrollingElement as HTMLElement | null;
     const scrollElement = isNativeApp ? homeMain : documentScroller;
+    const scrollEventTarget: HTMLElement | Document = isNativeApp ? homeMain! : document;
     if (!scrollElement) {
       setIsHomeDockHidden(false);
       return;
@@ -97,13 +98,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       if (delta !== 0) lastScrollTop = scrollTop;
     };
 
-    scrollElement.addEventListener('scroll', handleScroll, { passive: true });
+    scrollEventTarget.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
     document.addEventListener('touchmove', handleTouchMove, { passive: true, capture: true });
     window.addEventListener('wheel', handleWheel, { passive: true, capture: true });
 
     return () => {
-      scrollElement.removeEventListener('scroll', handleScroll);
+      scrollEventTarget.removeEventListener('scroll', handleScroll);
       document.removeEventListener('touchstart', handleTouchStart, true);
       document.removeEventListener('touchmove', handleTouchMove, true);
       window.removeEventListener('wheel', handleWheel, true);

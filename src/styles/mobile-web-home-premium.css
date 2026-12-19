@@ -1,0 +1,240 @@
+/* YUKU mobile-web homepage visual refresh.
+   Strictly limited to the public website at <=767px; native apps and desktop are excluded.
+   Visual-only: no routes, data, interactions, or Admin appearance settings are changed. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home {
+    background: #FBFAFD !important;
+    color: #292333;
+  }
+
+  /* A restrained purple atmosphere behind the hero, with a clean white feed below. */
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    padding: 0 0 16px !important;
+    background:
+      radial-gradient(ellipse at 8% 8%, rgba(185, 135, 255, .30), transparent 42%),
+      radial-gradient(ellipse at 92% 34%, rgba(118, 52, 190, .34), transparent 44%),
+      linear-gradient(145deg, #291044 0%, #43136F 52%, #5B1A91 100%) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    opacity: .34 !important;
+    background-image: radial-gradient(rgba(255,255,255,.48) .7px, transparent .7px) !important;
+    background-size: 19px 19px !important;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.52), transparent 76%) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    inset: auto 0 0 !important;
+    height: 34px !important;
+    background: linear-gradient(to bottom, transparent, #FBFAFD) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    background: transparent !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
+    padding: 5px 16px 12px !important;
+    background: transparent !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-search {
+    min-height: 46px !important;
+    height: 46px !important;
+    border: 1px solid rgba(255,255,255,.62) !important;
+    border-radius: 16px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 8px 24px rgba(17, 5, 31, .20) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    width: calc(100% - 28px) !important;
+    min-height: 218px !important;
+    height: clamp(218px, 61vw, 252px) !important;
+    max-height: 252px !important;
+    margin: 0 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,.36) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 16px 34px rgba(15, 4, 29, .28), 0 2px 8px rgba(255,255,255,.10) inset !important;
+    background-color: #4B187B !important;
+    background-position: var(--yuku-home-background-position, center) !important;
+    background-size: cover !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode {
+    padding: 10px 0 8px !important;
+    background: #FBFAFD !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode {
+    padding: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode h2 {
+    margin: 0 0 8px !important;
+    color: #2D1742 !important;
+    font-size: 16px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-joined {
+    gap: 9px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 70px !important;
+    height: auto !important;
+    padding: 10px 9px !important;
+    gap: 9px !important;
+    border: 1px solid #E8DDF2 !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 5px 16px rgba(54, 25, 79, .075) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+    border-radius: 12px !important;
+    background: #6418B8 !important;
+    box-shadow: 0 4px 10px rgba(100, 24, 184, .22) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:first-child {
+    color: #2D1742 !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:last-child {
+    color: #766B80 !important;
+    font-size: 9px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-categories {
+    padding: 8px 0 10px !important;
+    background: #FBFAFD !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel {
+    padding: 12px 10px 11px !important;
+    border: 1px solid #EAE3F0 !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 8px 24px rgba(48, 24, 68, .065) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel > div:first-child {
+    margin: 0 0 10px !important;
+    padding: 0 2px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel h2 {
+    color: #4F159B !important;
+    font-size: 16px !important;
+    font-weight: 850 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel > div:first-child button {
+    min-height: 32px !important;
+    padding-inline: 9px !important;
+    border-radius: 999px !important;
+    background: #F5EFFB !important;
+    font-size: 10px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-grid {
+    gap: 7px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+    min-height: 82px !important;
+    padding: 8px 5px !important;
+    gap: 6px !important;
+    border: 1px solid #EEE8F3 !important;
+    border-radius: 15px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(46, 25, 64, .045) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card:active {
+    transform: scale(.98);
+    border-color: #D9C6EA !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card > span:last-child {
+    color: #382B43 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured {
+    padding: 12px 0 10px !important;
+    background: #FBFAFD !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured > div > div:first-child {
+    margin-bottom: 10px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured h2,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services h2 {
+    color: #2D1742 !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.04em !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x {
+    gap: 10px !important;
+    padding: 0 14px 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
+    overflow: hidden !important;
+    border-radius: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div > article,
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-talent-card-compact {
+    overflow: hidden !important;
+    border: 1px solid #E9E1F0 !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(47, 23, 69, .075) !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-promo {
+    padding: 10px 0 14px !important;
+    background: #FBFAFD !important;
+  }
+
+  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi lainnya"] {
+    border-color: #EAE3F0 !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(47, 23, 69, .045) !important;
+  }
+}
+

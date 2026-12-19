@@ -1178,3 +1178,19 @@
     order: 5 !important;
   }
 }
+
+
+/* Final Android feed fix: source markup is now the single ordering authority.
+   Remove legacy flex-order overrides that previously moved sections around. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home > .yuku-home-purple-stage,
+  .native-android .yuku-app-home > .yuku-home-categories,
+  .native-android .yuku-app-home > .yuku-home-featured,
+  .native-android .yuku-app-home > .yuku-home-professional-section,
+  .native-android .yuku-app-home > .yuku-home-promo-section,
+  .native-android .yuku-app-home .yuku-home-mode,
+  .native-android .yuku-app-home .yuku-unified-home-hero > .yuku-unified-home-actions,
+  .native-android .yuku-app-home .yuku-unified-home-hero > .yuku-unified-home-banner {
+    order: 0 !important;
+  }
+}

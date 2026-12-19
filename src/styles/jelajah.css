@@ -589,7 +589,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   }
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
-    border-radius: 16px !important;
     transition: border-color 160ms ease, box-shadow 160ms ease !important;
   }
 

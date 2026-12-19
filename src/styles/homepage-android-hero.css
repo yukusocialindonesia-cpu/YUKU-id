@@ -516,7 +516,7 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {
-        padding: 3px 14px 7px !important;
+    display: none !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-search {
@@ -744,7 +744,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
-    padding: 3px 14px 7px !important;
+    display: none !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-unified-home-search {

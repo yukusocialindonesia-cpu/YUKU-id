@@ -25,7 +25,7 @@ const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
 
 const DEFAULT_HOME_APPEARANCE = {
   home_bg_mode: 'color',
-  home_bg_color: '#6819C8',
+  home_bg_color: '#1769D2',
   home_bg_image_path: null as string | null,
   home_bg_overlay: 48,
   home_bg_position: 'center',

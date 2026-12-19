@@ -980,8 +980,6 @@
   }
 }
 
-/* Explicit Android feed order: keep all major homepage sections in DOM order.
-   Previously the promo wrapper had order:0, so it jumped above Jelajah/Talent. */
 @media (max-width: 767px) {
   .native-android .yuku-app-home > .yuku-home-purple-stage {  }
   .native-android .yuku-app-home > .yuku-home-categories {  }
@@ -1158,7 +1156,4 @@
     line-height: 1.15 !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-professional-services {
-    
   }
-}

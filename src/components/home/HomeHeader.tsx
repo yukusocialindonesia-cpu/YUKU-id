@@ -1,4 +1,5 @@
 import React from 'react';
+import { Search } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { NotificationBell } from '../common/NotificationBell';
 import { AppRoute } from '../../types/navigation';
@@ -9,6 +10,10 @@ interface HomeHeaderProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
   scrolled?: boolean;
   showNotifications?: boolean;
+  searchValue: string;
+  onSearchValueChange: (value: string) => void;
+  onSearch: () => void;
+  searchPlaceholder: string;
 }
 
 /**
@@ -21,6 +26,10 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   onNavigate,
   scrolled = false,
   showNotifications = true,
+  searchValue,
+  onSearchValueChange,
+  onSearch,
+  searchPlaceholder,
 }) => {
   return (
   <header
@@ -35,6 +44,20 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
         onClick={() => onNavigate('/')}
       />
     </div>
+    <form
+      className="yuku-home-header-search"
+      role="search"
+      onSubmit={(event) => { event.preventDefault(); onSearch(); }}
+    >
+      <Search aria-hidden="true" />
+      <input
+        type="search"
+        value={searchValue}
+        onChange={(event) => onSearchValueChange(event.target.value)}
+        placeholder={searchPlaceholder || 'Cari aktivitas atau kota'}
+        aria-label="Cari aktivitas atau kota"
+      />
+    </form>
     <div className="yuku-home-header-actions" aria-label="Aksi header">
       {userId && showNotifications ? (
         <NotificationBell userId={userId} userRole={userRole} onNavigate={onNavigate} />

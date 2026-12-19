@@ -76,6 +76,23 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const activityCategoryRailRef = useRef<HTMLDivElement | null>(null);
   const [showActivityScrollHint, setShowActivityScrollHint] = useState(true);
+
+  // Recalculate after category data/layout settles so the next-page arrow is
+  // visible on first render, not only after the user manually scrolls.
+  useEffect(() => {
+    if (!useAndroidMobileLayout) return;
+    const rail = activityCategoryRailRef.current;
+    if (!rail) return;
+    const updateScrollHint = () => {
+      setShowActivityScrollHint(rail.scrollWidth > rail.clientWidth + 8);
+    };
+    const frame = window.requestAnimationFrame(updateScrollHint);
+    window.addEventListener('resize', updateScrollHint);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', updateScrollHint);
+    };
+  }, [useAndroidMobileLayout, categories.length]);
   const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
@@ -808,14 +825,17 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               })}
             </div>
             {useAndroidMobileLayout && showActivityScrollHint && (
-              <button
-                type="button"
-                aria-label="Lihat kategori aktivitas berikutnya"
-                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
-              >
-                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
-              </button>
+              <>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-[5] w-14 bg-gradient-to-l from-[#F7F7F9] via-[#F7F7F9]/95 to-transparent" />
+                <button
+                  type="button"
+                  aria-label="Lihat kategori aktivitas berikutnya"
+                  onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                  className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5D8F2] bg-white text-[#6819C8] shadow-[0_3px_12px_rgba(40,12,80,0.20)] transition-transform active:scale-90"
+                >
+                  <ChevronRight className="h-5 w-5" strokeWidth={2.8} />
+                </button>
+              </>
             )}
           </div>
         </section>

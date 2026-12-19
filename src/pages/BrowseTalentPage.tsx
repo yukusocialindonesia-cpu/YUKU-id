@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
-import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, Sparkles, Star } from 'lucide-react';
+import { Search, Users, RotateCcw, AlertCircle, RefreshCw, SlidersHorizontal, MapPin, ChevronDown, ChevronRight, Sparkles, Star } from 'lucide-react';
 import { TalentProfile, ActivityCategory, GenderType } from '../types/talent';
 import { TalentCard } from '../components/talent/TalentCard';
 import { TalentQuickFilter, useAvailableTodayIds } from '../components/talent/TalentQuickFilter';
@@ -74,6 +74,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
+  const activityCategoryRailRef = useRef<HTMLDivElement | null>(null);
+  const [showActivityScrollHint, setShowActivityScrollHint] = useState(true);
   const [allTalentCities, setAllTalentCities] = useState<string[]>([]);
   const [hasMoreTalents, setHasMoreTalents] = useState(false);
   const [loadingMoreTalents, setLoadingMoreTalents] = useState(false);
@@ -765,8 +767,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
-          <div className={useAndroidMobileLayout ? "relative w-full after:pointer-events-none after:absolute after:bottom-2 after:right-0 after:top-0 after:w-5 after:bg-gradient-to-l after:from-white after:via-white/70 after:to-transparent after:content-['']" : "w-full"}>
-            <div className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:thin] [scrollbar-color:#8B5CF6_#EEE7F5] [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#EEE7F5] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#8B5CF6]" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+          <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
@@ -805,6 +807,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 );
               })}
             </div>
+            {useAndroidMobileLayout && showActivityScrollHint && (
+              <button
+                type="button"
+                aria-label="Lihat kategori aktivitas berikutnya"
+                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
+              </button>
+            )}
           </div>
         </section>
         <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">

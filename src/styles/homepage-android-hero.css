@@ -117,7 +117,7 @@
   }
 
   html:not(.native-app) .yuku-app-home {
-    --yuku-web-home-safe-top: max(env(safe-area-inset-top, 0px), 24px);
+    --yuku-web-home-safe-top: env(safe-area-inset-top, 0px);
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
@@ -709,11 +709,11 @@
     z-index: 5 !important;
     display: flex !important;
     width: 100% !important;
-    height: calc(var(--yuku-web-home-safe-top, max(env(safe-area-inset-top, 0px), 24px)) + 48px) !important;
-    min-height: calc(var(--yuku-web-home-safe-top, max(env(safe-area-inset-top, 0px), 24px)) + 48px) !important;
+    height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
+    min-height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
     max-height: none !important;
     box-sizing: border-box !important;
-    padding: var(--yuku-web-home-safe-top, max(env(safe-area-inset-top, 0px), 24px)) 18px 0 !important;
+    padding: var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) 18px 0 !important;
     margin: 0 !important;
     background: #FFFFFF !important;
     border: 0 !important;

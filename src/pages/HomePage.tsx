@@ -311,9 +311,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         />
       </m.div>
 
-      <m.div {...reveal(0.1)} className="yuku-home-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></m.div>
+      <m.div {...reveal(0.1)} className="yuku-home-section yuku-home-professional-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></m.div>
 
-      <m.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section">
+      <m.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section yuku-home-promo-section">
         <PromoCarousel
           promotions={promotions}
           isLoading={isLoadingPromotions}

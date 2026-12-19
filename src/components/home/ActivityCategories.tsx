@@ -12,9 +12,10 @@ interface ActivityCategoriesProps {
   onRefreshComplete?: (task: string, key: number) => void;
   onViewAll?: () => void;
   isActive?: boolean;
+  isMobileViewport?: boolean;
 }
 
-export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete, onViewAll, isActive = true }) => {
+export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelectCategory, refreshKey = 0, onRefreshComplete, onViewAll, isActive = true, isMobileViewport = false }) => {
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());
   const [loading, setLoading] = useState(() => getCachedActivityCategories().length === 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -22,6 +23,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const reduceMotion = useReducedMotion();
   // Mascots are Android-native only; mobile web and iOS retain the existing SVG icons.
   const isAndroidNative = Capacitor.getPlatform() === 'android';
+  const isCompactHomepage = isAndroidNative || isMobileViewport;
 
   const loadCategories = async () => {
     // Keep cached categories visible while Supabase refreshes in the background.
@@ -82,13 +84,13 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Beranda selalu menampilkan tepat sembilan kategori resmi dalam urutan tetap.
   // Kategori tambahan dari konfigurasi Admin tetap tersedia di halaman Jelajahi.
   // Keep the Android homepage compact: show six primary categories; the full list remains on Jelajahi.
-  const visibleHomepageCategories = isAndroidNative ? homepageCategories.slice(0, 6) : homepageCategories;
+  const visibleHomepageCategories = isCompactHomepage ? homepageCategories.slice(0, 6) : homepageCategories;
 
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-3 sm:py-5">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className={`yuku-home-activity-panel ${isAndroidNative ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-2.5 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
-          <div className={`${isAndroidNative ? "mb-2.5" : "mb-3"} flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2`}>
+        <div className={`yuku-home-activity-panel ${isCompactHomepage ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-2.5 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
+          <div className={`${isCompactHomepage ? "mb-2.5" : "mb-3"} flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2`}>
             <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#4F159B]" : "text-[#4F159B]"}`}>
               {!isAndroidNative && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
               Pilih Aktivitas
@@ -104,12 +106,12 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
 
           {loading && categories.length === 0 ? (
             <div
-              className={`yuku-home-activity-skeleton grid grid-cols-3 ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
+              className={`yuku-home-activity-skeleton grid grid-cols-3 ${isCompactHomepage ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
               aria-label="Memuat kategori teman"
             >
-              {Array.from({ length: isAndroidNative ? 6 : 9 }, (_, index) => index + 1).map((i) => (
-                <div key={i} className={`yuku-home-activity-skeleton-card flex ${isAndroidNative ? "min-h-[92px] gap-2 px-1 py-2" : "min-h-[112px] gap-3 px-2 py-3"} animate-pulse flex-col items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
-                  <span className={`${isAndroidNative ? "h-10 w-10" : "h-12 w-12"} rounded-2xl bg-[#F1E8FF]`} />
+              {Array.from({ length: isCompactHomepage ? 6 : 9 }, (_, index) => index + 1).map((i) => (
+                <div key={i} className={`yuku-home-activity-skeleton-card flex ${isCompactHomepage ? "min-h-[53px] gap-1.5 px-1.5 py-1" : "min-h-[112px] gap-3 px-2 py-3"} animate-pulse flex-col items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
+                  <span className={`${isCompactHomepage ? "h-9 w-9" : "h-12 w-12"} rounded-2xl bg-[#F1E8FF]`} />
                   <span className="h-2 w-3/4 rounded-full bg-[#EAE3F2]" />
                   <span className="h-2 w-1/2 rounded-full bg-[#EAE3F2]" />
                 </div>
@@ -133,23 +135,23 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                   </button>
                 </div>
               )}
-              <div className={`yuku-home-activity-grid grid grid-cols-3 ${isAndroidNative ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas">
+              <div className={`yuku-home-activity-grid grid grid-cols-3 ${isCompactHomepage ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas">
                 {visibleHomepageCategories.map((cat) => (
                   <m.button
                     type="button"
                     key={cat.id}
                     onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                    className={`yuku-home-activity-card group flex ${isAndroidNative ? "min-h-[92px] gap-1.5 px-1 py-2 yuku-android-activity-card" : "min-h-[112px] gap-2 px-1.5 py-3"} w-full flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                    className={`yuku-home-activity-card group flex ${isCompactHomepage ? "min-h-[53px] h-[53px] flex-row justify-start gap-1.5 px-1.5 py-1 yuku-android-activity-card" : "min-h-[112px] gap-2 px-1.5 py-3"} w-full flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={cat.iconCategoryId}
                       iconName={cat.iconName}
                       title={getHomepageCategoryTitle(cat)}
                       isAndroidNative={isAndroidNative}
-                      variant="home"
+                      variant={isCompactHomepage ? 'compact' : 'home'}
                     />
-                    <span className={`line-clamp-2 flex ${isAndroidNative ? "min-h-7" : "min-h-8"} w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs`}>
+                    <span className={`line-clamp-2 flex ${isCompactHomepage ? "min-h-7 text-left" : "min-h-8"} w-full items-center justify-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs`}>
                       {getHomepageCategoryTitle(cat)}
                     </span>
                   </m.button>

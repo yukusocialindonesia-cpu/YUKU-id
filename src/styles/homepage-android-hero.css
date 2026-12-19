@@ -516,7 +516,7 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {
-    display: none !important;
+    display: block !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-search {
@@ -744,7 +744,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
-    display: none !important;
+    display: block !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-unified-home-search {
@@ -963,6 +963,6 @@
 
   .native-android .yuku-app-home .yuku-unified-home-actions,
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
-    display: none !important;
+    display: block !important;
   }
 }

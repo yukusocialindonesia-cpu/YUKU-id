@@ -174,7 +174,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   const handleUseMyLocation = () => {
     // GPS discovery is a Customer feature; public keyword/city discovery remains available to guests.
     if (!user || accessSnapshot?.capabilities.customer.available !== true || accessSnapshot.accountStatus !== 'active') {
-      setGpsMessage('Masuk sebagai Customer untuk menggunakan pencarian berdasarkan GPS. Pencarian kota dan aktivitas tetap tersedia tanpa login.');
+      setGpsMessage('Masuk sebagai Customer untuk menggunakan pencarian berdasarkan lokasi. Pencarian kota dan aktivitas tetap tersedia tanpa login.');
       return;
     }
     // A failed or denied new GPS attempt must not leave an older location active.
@@ -183,7 +183,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 
     if (!window.isSecureContext || !navigator.geolocation) {
       setGpsLoading(false);
-      setGpsMessage('GPS memerlukan browser yang mendukung lokasi dan koneksi aman (HTTPS).');
+      setGpsMessage('Fitur lokasi memerlukan browser yang mendukung lokasi dan koneksi aman (HTTPS).');
       return;
     }
 
@@ -213,7 +213,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             // The marketplace loader reacts to this distance map and fetches
             // matching profiles by ID together with the current search query.
             const accuracyLabel = Number.isFinite(position.coords.accuracy)
-              ? ' Akurasi GPS perangkat sekitar ±' + Math.round(position.coords.accuracy) + ' m.'
+              ? ' Akurasi lokasi perangkat sekitar ±' + Math.round(position.coords.accuracy) + ' m.'
               : '';
             setGpsMessage(Object.keys(distances).length
               ? 'Talent yang cocok di sekitar Anda diurutkan berdasarkan jarak perkiraan.' + accuracyLabel
@@ -597,11 +597,11 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               type="button"
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
-              aria-label="Gunakan lokasi GPS saya"
+              aria-label="Cari Talent terdekat"
               className={`inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${useAndroidMobileLayout ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (useAndroidMobileLayout ? 'GPS aktif' : 'Lokasi Aktif') : (useAndroidMobileLayout ? 'Pakai GPS' : 'Gunakan Lokasi Saya')}</span>
+              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (useAndroidMobileLayout ? 'Terdekat aktif' : 'Terdekat aktif') : 'Terdekat'}</span>
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter
@@ -634,9 +634,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         {/* Desktop keeps the original standalone location panel; mobile uses the compact inline control above. */}
         <div className="hidden lg:block relative mt-2 rounded-2xl border border-[#E7E7EB] bg-white p-2 shadow-[0_3px_12px_rgba(79,22,157,0.07)] sm:rounded-[22px] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E7EB] bg-white px-2 py-1.5 sm:px-3">
-            <button type="button" onClick={handleUseMyLocation} disabled={gpsLoading} aria-label="Gunakan lokasi GPS saya" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60">
+            <button type="button" onClick={handleUseMyLocation} disabled={gpsLoading} aria-label="Cari Talent terdekat" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 disabled:cursor-wait disabled:opacity-60">
               <MapPin className="h-4 w-4 shrink-0" />
-              {gpsLoading ? 'Mencari lokasi...' : customerLocation ? 'Lokasi Saya Aktif' : 'Gunakan Lokasi Saya'}
+              {gpsLoading ? 'Mencari...' : 'Terdekat'}
             </button>
             {gpsMessage && <p role="status" aria-live="polite" className="w-full px-2 text-[10px] leading-snug text-slate-600 sm:w-auto sm:flex-1">{gpsMessage}</p>}
           </div>

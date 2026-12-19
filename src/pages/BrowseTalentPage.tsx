@@ -782,7 +782,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   isAndroidNative={useAndroidMobileLayout}
                   variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
-                <span className={`flex min-h-6 w-full items-center ${useAndroidMobileLayout ? "justify-start text-left" : "justify-center text-center"} text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
+                <span className={`flex ${useAndroidMobileLayout ? "min-w-0 flex-1 justify-start text-left" : "min-h-6 w-full justify-center text-center"} items-center text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);

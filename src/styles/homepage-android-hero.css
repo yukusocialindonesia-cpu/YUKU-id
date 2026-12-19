@@ -71,10 +71,10 @@
   }
 
   .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
-    background: rgba(255, 255, 255, .78) !important;
-    border-color: rgba(255, 255, 255, .82) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
-    backdrop-filter: blur(18px) saturate(155%) !important;
+    background: #FFFFFF !important;
+    border-color: #E7E7EB !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, .82),
       0 8px 26px rgba(47, 24, 70, .10) !important;
@@ -576,9 +576,9 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-banner {
-        min-height: 112px !important;
-    height: clamp(112px, 30vw, 128px) !important;
-    max-height: 128px !important;
+        min-height: 188px !important;
+    height: clamp(188px, 50vw, 210px) !important;
+    max-height: 210px !important;
     margin: 0 14px !important;
     width: calc(100% - 28px) !important;
     border-radius: 17px !important;
@@ -648,11 +648,21 @@
     font-size: 16px !important;
   }
 
+  .native-android .yuku-app-home .yuku-home-featured .snap-x {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    padding: 0 14px 12px !important;
+    margin: 0 !important;
+    scroll-snap-type: none !important;
+  }
+
   .native-android .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: 34vw !important;
-    min-width: 112px !important;
-    max-width: 132px !important;
-    flex: 0 0 34vw !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
   }
 
   .native-android .yuku-app-home .yuku-home-mode {

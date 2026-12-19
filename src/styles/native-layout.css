@@ -17,7 +17,9 @@
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Home scroll clearance is centralized in homepage-android-hero.css. */
+  /* Reserve scroll space so the last Talent cards can move fully above the fixed dock. */
+  padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
+  scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
 }
 
 .native-app .yuku-app-home > section:first-of-type > div {

@@ -576,17 +576,22 @@
   }
 
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] > button > span:last-child {
-    display: block !important;
+    display: -webkit-box !important;
     min-width: 0 !important;
-    max-height: none !important;
+    max-height: 2.3em !important;
+    flex: 1 1 auto !important;
     overflow: hidden !important;
     color: #35204F !important;
     font-size: 9px !important;
     font-weight: 750 !important;
     line-height: 1.15 !important;
     text-align: left !important;
-    white-space: nowrap !important;
-    text-overflow: ellipsis !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
   }
 
   /* Android-only density tuning for the Talent discovery rail. */

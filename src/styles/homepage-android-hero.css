@@ -996,6 +996,16 @@
 
 
 
+/* Explicit Android feed order: keep all major homepage sections in DOM order.
+   Previously the promo wrapper had order:0, so it jumped above Jelajah/Talent. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home > .yuku-home-purple-stage { order: 1 !important; }
+  .native-android .yuku-app-home > .yuku-home-categories { order: 2 !important; }
+  .native-android .yuku-app-home > .yuku-home-featured { order: 3 !important; }
+  .native-android .yuku-app-home > .yuku-home-professional-section { order: 4 !important; }
+  .native-android .yuku-app-home > .yuku-home-promo-section { order: 5 !important; }
+}
+
 /* First-screen Android Beranda composition:
    search -> main photo banner -> Online/Offline -> compact Jelajah -> Talent Pilihan. */
 @media (max-width: 767px) {

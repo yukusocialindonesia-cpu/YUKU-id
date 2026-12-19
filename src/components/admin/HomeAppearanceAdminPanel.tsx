@@ -70,7 +70,7 @@ async function prepareHomeBackgroundImage(source: File): Promise<File> {
 }
 const DEFAULTS = {
   home_bg_mode: 'color',
-  home_bg_color: '#6819C8',
+  home_bg_color: '#1769D2',
   home_bg_image_path: null as string | null,
   home_bg_position: 'center',
   home_bg_x: 50,

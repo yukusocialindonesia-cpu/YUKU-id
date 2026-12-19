@@ -39,21 +39,39 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       return;
     }
 
-    lastHomeScrollTop.current = 0;
+    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
+    const documentScroller = document.scrollingElement as HTMLElement | null;
+    const getScrollTop = (event?: Event) => {
+      const target = event?.target;
+      // Prefer the element that actually owns the scroll event. A scroll event
+      // from a nested horizontal rail must not drive the bottom dock.
+      if (target instanceof HTMLElement && target !== document.body && target !== document.documentElement) {
+        const isVerticallyScrollable = target.scrollHeight > target.clientHeight + 1;
+        if (isVerticallyScrollable) return target.scrollTop;
+      }
+      return homeMain?.scrollTop ?? documentScroller?.scrollTop ?? window.scrollY ?? 0;
+    };
+
+    lastHomeScrollTop.current = getScrollTop();
     const handleScroll = (event: Event) => {
       if (isMenuOpen) return;
-      const target = event.target;
-      const scrollTop = target instanceof HTMLElement
-        ? target.scrollTop
-        : (document.scrollingElement?.scrollTop ?? window.scrollY ?? 0);
+      const scrollTop = getScrollTop(event);
       const delta = scrollTop - lastHomeScrollTop.current;
       if (scrollTop <= 72 || delta < -4) setIsHomeDockHidden(false);
       else if (delta > 4) setIsHomeDockHidden(true);
       lastHomeScrollTop.current = scrollTop;
     };
 
-    window.addEventListener('scroll', handleScroll, true);
-    return () => window.removeEventListener('scroll', handleScroll, true);
+    // Listen on the page scrollport itself (Android WebView) and keep a
+    // document/window fallback for webview versions that dispatch differently.
+    homeMain?.addEventListener('scroll', handleScroll, { passive: true });
+    documentScroller?.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    return () => {
+      homeMain?.removeEventListener('scroll', handleScroll);
+      documentScroller?.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleScroll, true);
+    };
   }, [isNativeApp, currentPath, isMenuOpen]);
 
   useEffect(() => {

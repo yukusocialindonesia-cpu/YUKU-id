@@ -966,3 +966,83 @@
     display: block !important;
   }
 }
+
+
+/* FINAL FIX — approved mobile Beranda header:
+   logo on the left, notification at the far right, search directly below.
+   The header is in normal flow, so the hero stage must not add safe-area
+   padding a second time. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-native-home-brand,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+    grid-template-rows: 44px !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    height: calc(var(--yuku-home-header-safe-top, var(--yuku-native-safe-top, env(safe-area-inset-top, 0px))) + 48px) !important;
+    min-height: calc(var(--yuku-home-header-safe-top, var(--yuku-native-safe-top, env(safe-area-inset-top, 0px))) + 48px) !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    padding: var(--yuku-home-header-safe-top, var(--yuku-native-safe-top, env(safe-area-inset-top, 0px))) 18px 0 !important;
+    margin: 0 !important;
+    column-gap: 8px !important;
+    row-gap: 0 !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 104px !important;
+    max-width: 104px !important;
+    min-width: 104px !important;
+    flex: 0 0 104px !important;
+    justify-content: flex-start !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-actions,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-actions {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-purple-stage,
+  html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
+    margin: 0 !important;
+    padding: 0 0 3px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-actions,
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
+    display: block !important;
+    padding: 8px 16px 12px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-search,
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-search {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+  }
+}

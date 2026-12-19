@@ -601,7 +601,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               className={`inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${useAndroidMobileLayout ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>{gpsLoading ? 'Mencari...' : customerLocation ? (useAndroidMobileLayout ? 'Terdekat aktif' : 'Terdekat aktif') : 'Terdekat'}</span>
+              <span>{gpsLoading ? 'Mencari...' : 'Terdekat'}</span>
             </button>
             <div className="min-w-0 flex-1">
               <LocationFilter

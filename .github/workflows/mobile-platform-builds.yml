@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 35
     env:
       # PR APKs use an isolated app identity and never accept Production OTA updates.
-      YUKU_PREVIEW_BUILD: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
+      YUKU_PREVIEW_BUILD: ${{ (github.event_name == 'pull_request' || github.ref == 'refs/heads/feat/android-native-discovery-home' || startsWith(github.ref, 'refs/heads/preview/')) && 'true' || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -125,7 +125,7 @@ jobs:
         run: npx cap sync android
 
       - name: Isolate Android PR preview from Production app
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feat/android-native-discovery-home' || startsWith(github.ref, 'refs/heads/preview/')
         working-directory: android
         run: |
           set -euo pipefail

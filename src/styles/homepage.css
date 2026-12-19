@@ -665,3 +665,45 @@
 }
 
 
+
+
+/* Match the Android Jelajah category rail to Beranda's measured 54px cards. */
+@media (max-width: 767px) {
+  .native-android .yuku-explore-category-grid {
+    grid-template-rows: repeat(2, 54px) !important;
+    grid-auto-rows: 54px !important;
+    align-content: start !important;
+    align-items: stretch !important;
+  }
+
+  .native-android .yuku-explore-category-grid > button {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: 54px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 5px 6px !important;
+    overflow: hidden !important;
+    border-radius: 11px !important;
+  }
+
+  .native-android .yuku-explore-category-grid > button .yuku-activity-icon {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+    border-radius: 9px !important;
+  }
+
+  .native-android .yuku-explore-category-grid > button > span:last-child {
+    min-width: 0 !important;
+    max-height: 2.3em !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+  }
+}

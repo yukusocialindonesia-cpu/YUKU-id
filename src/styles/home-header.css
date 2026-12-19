@@ -23,7 +23,7 @@
     min-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
     max-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
     padding: var(--yuku-home-header-safe-top) 16px 0 !important;
-    gap: 12px !important;
+    gap: 8px !important;
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -72,6 +72,65 @@
     min-width: 0 !important;
     flex: 1 1 auto !important;
     align-items: center !important;
+  }
+
+  /* Single-row brand, search, and notification layout for phone headers. */
+  .native-android .yuku-app-home .yuku-home-header-logo,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
+    flex: 0 0 auto !important;
+    width: 104px !important;
+    max-width: 104px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-search,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-search {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border: 1px solid #E5D8F4 !important;
+    border-radius: 14px !important;
+    background: #F4ECFC !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-search > svg,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-search > svg {
+    width: 19px !important;
+    height: 19px !important;
+    flex: 0 0 19px !important;
+    color: #6819C8 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-search input,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-search input {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #292333 !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-search input::placeholder,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-search input::placeholder {
+    color: #756A80 !important;
+    opacity: 1 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-header-search:focus-within,
+  html:not(.native-app) .yuku-app-home .yuku-home-header-search:focus-within {
+    border-color: #6819C8 !important;
+    box-shadow: 0 0 0 2px rgba(104, 25, 200, .08) !important;
   }
 
   .native-android .yuku-app-home .yuku-home-header-actions {

@@ -84,17 +84,6 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         '--yuku-home-title-size': `${settings.home_title_size || 32}px`,
       } as React.CSSProperties}
     >
-      <div className="yuku-unified-home-copy">
-        <p className="yuku-unified-home-eyebrow">
-          {settings.home_eyebrow || 'YUKU · REAL FRIENDS, REAL MOMENTS'}
-        </p>
-        <h1 className="yuku-unified-home-title">
-          {settings.home_title || 'Temukan teman untuk setiap momen'}
-        </h1>
-        <p className="yuku-unified-home-description">
-          {settings.home_description || 'Pilih aktivitas, temukan Talent yang cocok, dan ciptakan momen seru bersama.'}
-        </p>
-      </div>
     </div>
   </section>
 );

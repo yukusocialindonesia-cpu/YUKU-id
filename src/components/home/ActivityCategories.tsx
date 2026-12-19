@@ -107,7 +107,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               className={`yuku-home-activity-skeleton grid grid-cols-3 ${isAndroidNative ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
               aria-label="Memuat kategori teman"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              {Array.from({ length: isAndroidNative ? 6 : 9 }, (_, index) => index + 1).map((i) => (
                 <div key={i} className={`yuku-home-activity-skeleton-card flex ${isAndroidNative ? "min-h-[92px] gap-2 px-1 py-2" : "min-h-[112px] gap-3 px-2 py-3"} animate-pulse flex-col items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
                   <span className={`${isAndroidNative ? "h-10 w-10" : "h-12 w-12"} rounded-2xl bg-[#F1E8FF]`} />
                   <span className="h-2 w-3/4 rounded-full bg-[#EAE3F2]" />

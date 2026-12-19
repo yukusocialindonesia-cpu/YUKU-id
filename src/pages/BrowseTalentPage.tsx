@@ -768,7 +768,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)" } : undefined}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
@@ -782,7 +782,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   isAndroidNative={useAndroidMobileLayout}
                   variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
-                <span className={`flex min-h-6 w-full items-center ${useAndroidMobileLayout ? "justify-start text-left" : "justify-center text-center"} text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
+                <span className={`flex ${useAndroidMobileLayout ? "min-h-7 min-w-0 flex-1 justify-start text-left" : "min-h-8 w-full justify-center text-center"} items-center break-words text-[11px] font-bold leading-[1.25] transition-colors duration-200 sm:text-xs`}>Semua</span>
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
@@ -802,7 +802,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6 justify-start text-left" : "min-h-8 justify-center text-center"} h-auto w-full items-center break-words text-[10px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-7 min-w-0 flex-1 justify-start text-left" : "min-h-8 w-full justify-center text-center"} items-center break-words text-[11px] font-bold leading-[1.25] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}

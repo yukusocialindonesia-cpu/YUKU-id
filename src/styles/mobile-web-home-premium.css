@@ -6,40 +6,24 @@
     color: #292333;
   }
 
-  /* One controlled canvas: localized light blooms, not a flat lavender wash. */
+  /* Restore the mobile-web homepage canvas to plain white. */
   html:not(.native-app) .yuku-app-home.yuku-home-feed {
-    background-color: #FAF8FD !important;
-    background-image:
-      radial-gradient(ellipse 58% 18% at 0% 18%, rgba(137, 53, 205, .17) 0%, transparent 100%),
-      radial-gradient(ellipse 54% 20% at 100% 42%, rgba(224, 112, 203, .15) 0%, transparent 100%),
-      radial-gradient(ellipse 62% 22% at 8% 82%, rgba(133, 73, 194, .13) 0%, transparent 100%),
-      radial-gradient(ellipse 50% 17% at 100% 96%, rgba(236, 157, 218, .12) 0%, transparent 100%),
-      linear-gradient(155deg, #FBF9FE 0%, #F7F3FB 48%, #FBF8FD 100%) !important;
-    background-repeat: no-repeat !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
   }
 
-  /* A restrained purple atmosphere behind the hero, with a clean white feed below. */
+  /* Keep the hero wrapper white; the Admin-managed banner remains untouched. */
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     position: relative !important;
     isolation: isolate !important;
     overflow: hidden !important;
     padding: 0 0 16px !important;
-    background:
-      radial-gradient(ellipse at 8% 8%, rgba(185, 135, 255, .30), transparent 42%),
-      radial-gradient(ellipse at 92% 34%, rgba(118, 52, 190, .34), transparent 44%),
-      linear-gradient(145deg, #291044 0%, #43136F 52%, #5B1A91 100%) !important;
+    background: #FFFFFF !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    opacity: .34 !important;
-    background-image: radial-gradient(rgba(255,255,255,.48) .7px, transparent .7px) !important;
-    background-size: 19px 19px !important;
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,.52), transparent 76%) !important;
+    content: none !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage::after {
@@ -49,7 +33,7 @@
     pointer-events: none !important;
     inset: auto 0 0 !important;
     height: 34px !important;
-    background: linear-gradient(to bottom, transparent, #FAF8FD) !important;
+    background: linear-gradient(to bottom, transparent, #FFFFFF) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage > * {

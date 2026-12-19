@@ -283,3 +283,53 @@
     background: linear-gradient(to bottom, transparent, #F4EAFB) !important;
   }
 }
+
+
+/* Ambient depth layer for the mobile-web homepage canvas.
+   This adds light bloom and a fine atmospheric texture without changing
+   component geometry, banner assets, or the native/desktop experience. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home.yuku-home-feed {
+    background-color: #F0E0FA !important;
+    background-image:
+      radial-gradient(ellipse 78% 34% at 4% 13%, rgba(177, 91, 236, .42) 0%, rgba(177, 91, 236, 0) 100%),
+      radial-gradient(ellipse 72% 30% at 100% 34%, rgba(238, 139, 222, .34) 0%, rgba(238, 139, 222, 0) 100%),
+      radial-gradient(ellipse 86% 38% at 48% 78%, rgba(139, 76, 207, .22) 0%, rgba(139, 76, 207, 0) 100%),
+      radial-gradient(ellipse 52% 22% at 18% 58%, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(148deg, #EAD4F8 0%, #F7EDFC 37%, #F2E3FA 68%, #E9D5F7 100%) !important;
+    background-repeat: no-repeat !important;
+  }
+
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-section,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-mode,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-categories,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-featured,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-professional-section,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-promo-section,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-mode,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-categories,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-professional-services,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-promo {
+    background-color: transparent !important;
+  }
+
+  /* Keep all content above the atmospheric layer while leaving card surfaces intact. */
+  html:not(.native-app) .yuku-app-home.yuku-home-feed > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-activity-panel,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-service-mode-card,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-activity-card,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .snap-x > div > article,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .yuku-talent-card-compact,
+  html:not(.native-app) .yuku-app-home.yuku-home-feed nav[aria-label="Informasi lainnya"] {
+    background-color: #FFFFFF !important;
+  }
+
+  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-purple-stage::after {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #F4EAFB) !important;
+  }
+}

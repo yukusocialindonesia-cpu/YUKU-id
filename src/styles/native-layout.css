@@ -594,13 +594,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 }
 
-/* Android Beranda: add a small, controlled gap after the banner only.
-   Leave the Offline/Online and Pilih Aktivitas spacing unchanged. */
-@media (max-width: 767px) {
-  .native-app .yuku-app-home .yuku-home-mobile-hero {
-    margin-bottom: 6px !important;
-  }
-}
+
 
 
 /* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
@@ -730,33 +724,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
    Keep the web-only menu control; mirror the native brand row, hero surface,
    purple service icons and selected dock treatment without changing behavior. */
 @media (max-width: 767px) {
-  /* Android's mobile hero is a single framed banner with a quiet shadow. */
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
-    position: relative !important;
-    isolation: isolate !important;
-    overflow: hidden !important;
-    border: 1px solid #E7E7EB !important;
-    border-radius: 22px !important;
-    background: #F7F7F8 !important;
-    box-shadow: 0 8px 20px rgba(41, 35, 51, .07) !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::before,
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div::after {
-    content: none !important;
-    display: none !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero img {
-    position: absolute !important;
-    z-index: 1 !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero button {
-    position: relative !important;
-    z-index: 3 !important;
-    box-shadow: 0 6px 16px rgba(24, 9, 42, .18) !important;
-  }
 
   /* Match Android's solid purple icon containers on the service-mode cards. */
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode-icon {
@@ -968,10 +935,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   html:not(.native-app) .yuku-app-home {
     background: #F7F7F8 !important;
   }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
-    border-radius: 24px !important;
-  }
 }
 
 
@@ -986,14 +949,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
-/* WEB MOBILE: the banner artwork is absolutely positioned, so give its
-   frame an intrinsic height instead of allowing the frame to collapse. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-mobile-hero > div {
-    aspect-ratio: 16 / 9 !important;
-    min-height: 180px !important;
-  }
-}
+
 
 /* Native notification component contract: compact panel and readable tap rows. */
 @media (max-width: 767px) {

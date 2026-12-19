@@ -756,8 +756,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
 
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
-  }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
     width: 34px !important;
@@ -810,8 +808,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     padding-bottom: 16px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
-  }
 
   /* The shell already reserves room for the floating five-tab dock.
      Match the native 84px + safe-area scroll clearance instead of stacking

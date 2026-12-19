@@ -569,7 +569,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 /* Jelajah Android: compact category tiles, banner and filter rhythm.
    Scope is native Jelajah only; Talent cards and other pages remain untouched. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button[aria-pressed] {
     box-sizing: border-box !important;
     height: 68px !important;
     min-height: 68px !important;
@@ -624,7 +624,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     letter-spacing: -0.01em !important;
   }
 
-  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
+  .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button[aria-pressed] {
     border-radius: 16px !important;
     transition: border-color 160ms ease, box-shadow 160ms ease !important;
   }
@@ -655,5 +655,24 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     border-radius: 999px !important;
     background-color: #FFFFFF !important;
     box-shadow: 0 2px 8px rgba(48, 28, 68, 0.06) !important;
+  }
+}
+
+/* The horizontal-scroll affordance is a separate control, never a category tile. */
+@media (max-width: 767px) {
+  .native-app .yuku-app-explore button[aria-label="Lihat kategori aktivitas berikutnya"] {
+    box-sizing: border-box !important;
+    display: flex !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    flex: 0 0 32px !important;
+    align-self: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
   }
 }

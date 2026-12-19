@@ -942,3 +942,27 @@
     scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
+
+
+/* Final one-row header geometry: logo | lavender search | notification bell. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
+    flex: 0 0 104px !important;
+    width: 104px !important;
+    max-width: 104px !important;
+    min-width: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-search,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-search {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-actions,
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
+    display: none !important;
+  }
+}

@@ -31,8 +31,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
 
-  // On phone-sized Beranda (native and mobile web), tuck the floating dock
-  // away while users scroll down through content; reveal it on upward scroll.
+  // Drive the home dock only from deliberate vertical user scrolling.
+  // Native Home scrolls its <main>; mobile web scrolls the document. Keyboard
+  // focus/viewport adjustments can move scrollTop without a user scroll gesture,
+  // so raw scroll events alone must never decide dock visibility.
   useEffect(() => {
     const isPhoneWeb = !isNativeApp && window.matchMedia('(max-width: 767px)').matches;
     if ((!isNativeApp && !isPhoneWeb) || currentPath !== '/') {
@@ -42,33 +44,70 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
     const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
     const documentScroller = document.scrollingElement as HTMLElement | null;
-    const getScrollTop = (event?: Event) => {
-      const target = event?.target;
-      // Ignore nested horizontal rails; only the page's vertical scroll drives the dock.
-      if (target instanceof HTMLElement && target !== document.body && target !== document.documentElement) {
-        const isVerticallyScrollable = target.scrollHeight > target.clientHeight + 1;
-        if (isVerticallyScrollable) return target.scrollTop;
+    const scrollElement = isNativeApp ? homeMain : documentScroller;
+    const scrollEventTarget: HTMLElement | Document = isNativeApp ? homeMain! : document;
+    if (!scrollElement) {
+      setIsHomeDockHidden(false);
+      return;
+    }
+
+    let lastScrollTop = scrollElement.scrollTop;
+    let userScrollDirection: 'up' | 'down' | null = null;
+    let lastTouchY: number | null = null;
+
+    const handleTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) {
+        lastTouchY = null;
+        userScrollDirection = null;
+        return;
       }
-      return homeMain?.scrollTop ?? documentScroller?.scrollTop ?? window.scrollY ?? 0;
+      lastTouchY = event.touches[0].clientY;
+      // A tap (including focusing search and opening the keyboard) is not scroll intent.
+      userScrollDirection = null;
     };
 
-    lastHomeScrollTop.current = getScrollTop();
-    const handleScroll = (event: Event) => {
+    const handleTouchMove = (event: TouchEvent) => {
+      if (lastTouchY === null || event.touches.length !== 1) return;
+      const nextY = event.touches[0].clientY;
+      const fingerDelta = lastTouchY - nextY;
+      if (Math.abs(fingerDelta) > 4) {
+        userScrollDirection = fingerDelta > 0 ? 'down' : 'up';
+      }
+      lastTouchY = nextY;
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || Math.abs(event.deltaY) < 1) return;
+      userScrollDirection = event.deltaY > 0 ? 'down' : 'up';
+    };
+
+    const handleScroll = () => {
       if (isMenuOpen) return;
-      const scrollTop = getScrollTop(event);
-      const delta = scrollTop - lastHomeScrollTop.current;
-      if (scrollTop <= 72 || delta < -4) setIsHomeDockHidden(false);
-      else if (delta > 4) setIsHomeDockHidden(true);
-      lastHomeScrollTop.current = scrollTop;
+      const scrollTop = scrollElement.scrollTop;
+      const delta = scrollTop - lastScrollTop;
+
+      // Only apply direction changes when an actual vertical scroll follows
+      // a vertical touch/trackpad gesture. Programmatic focus and keyboard
+      // viewport adjustments have no matching gesture and are ignored.
+      if (userScrollDirection === 'up' && delta < -1) {
+        setIsHomeDockHidden(false);
+      } else if (userScrollDirection === 'down' && delta > 1 && scrollTop > 72) {
+        setIsHomeDockHidden(true);
+      }
+
+      if (delta !== 0) lastScrollTop = scrollTop;
     };
 
-    homeMain?.addEventListener('scroll', handleScroll, { passive: true });
-    documentScroller?.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    scrollEventTarget.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
+    document.addEventListener('touchmove', handleTouchMove, { passive: true, capture: true });
+    window.addEventListener('wheel', handleWheel, { passive: true, capture: true });
+
     return () => {
-      homeMain?.removeEventListener('scroll', handleScroll);
-      documentScroller?.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('scroll', handleScroll, true);
+      scrollEventTarget.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('touchstart', handleTouchStart, true);
+      document.removeEventListener('touchmove', handleTouchMove, true);
+      window.removeEventListener('wheel', handleWheel, true);
     };
   }, [isNativeApp, currentPath, isMenuOpen]);
 

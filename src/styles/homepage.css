@@ -652,18 +652,21 @@
 
 /* Match the Android Jelajah category rail to Beranda's measured 54px cards. */
 @media (max-width: 767px) {
+  /* Mirror Beranda's measured Android category-card geometry: two fixed 54px rows. */
   .native-android .yuku-explore-category-grid {
-    grid-template-rows: repeat(2, minmax(54px, max-content)) !important;
-    grid-auto-rows: minmax(54px, max-content) !important;
+    grid-template-rows: repeat(2, 54px) !important;
+    grid-auto-rows: 54px !important;
     align-content: start !important;
     align-items: stretch !important;
   }
 
   .native-android .yuku-explore-category-grid > button {
     box-sizing: border-box !important;
+    display: flex !important;
     width: 100% !important;
+    min-width: 0 !important;
     min-height: 54px !important;
-    height: auto !important;
+    height: 54px !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-start !important;
@@ -674,19 +677,41 @@
   }
 
   .native-android .yuku-explore-category-grid > button .yuku-activity-icon {
+    box-sizing: border-box !important;
+    display: flex !important;
     width: 30px !important;
     height: 30px !important;
     min-width: 30px !important;
     min-height: 30px !important;
     flex: 0 0 30px !important;
+    align-items: center !important;
+    justify-content: center !important;
     border-radius: 9px !important;
   }
 
+  .native-android .yuku-explore-category-grid > button .yuku-activity-icon svg,
+  .native-android .yuku-explore-category-grid > button .yuku-activity-icon img {
+    width: 19px !important;
+    height: 19px !important;
+    max-width: 19px !important;
+    max-height: 19px !important;
+    object-fit: contain !important;
+  }
+
   .native-android .yuku-explore-category-grid > button > span:last-child {
+    display: -webkit-box !important;
     min-width: 0 !important;
     max-height: 2.3em !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
     font-size: 9px !important;
     line-height: 1.15 !important;
     text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
   }
 }

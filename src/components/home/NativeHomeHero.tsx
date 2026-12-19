@@ -40,27 +40,6 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   backgroundPosition = '50% 50%',
 }) => (
   <section className="yuku-unified-home-hero" aria-label="Cari teman aktivitas">
-    <div
-      className="yuku-unified-home-banner"
-      style={{
-        color: settings.home_text_color,
-        textAlign: settings.home_text_align,
-        backgroundColor: settings.home_bg_color || '#6819C8',
-        backgroundImage: backgroundImageUrl
-          ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
-          : undefined,
-        backgroundSize: (settings.home_bg_zoom ?? 100) > 100
-          ? `${settings.home_bg_zoom}% auto`
-          : 'cover',
-        backgroundPosition,
-        backgroundRepeat: 'no-repeat',
-        '--yuku-home-content-offset-y': `${settings.home_content_offset_y || 0}px`,
-        '--yuku-home-text-width': `${settings.home_text_width || 420}px`,
-        '--yuku-home-title-size': `${settings.home_title_size || 32}px`,
-      } as React.CSSProperties}
-    >
-    </div>
-
     <div className="yuku-unified-home-actions">
       <form
         className="yuku-unified-home-search"
@@ -84,6 +63,27 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
           {settings.home_cta_text || 'Mulai jelajah Teman Aktivitas'} <span aria-hidden="true">→</span>
         </button>
       </div>
+    </div>
+
+    <div
+      className="yuku-unified-home-banner"
+      style={{
+        color: settings.home_text_color,
+        textAlign: settings.home_text_align,
+        backgroundColor: settings.home_bg_color || '#6819C8',
+        backgroundImage: backgroundImageUrl
+          ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
+          : undefined,
+        backgroundSize: (settings.home_bg_zoom ?? 100) > 100
+          ? `${settings.home_bg_zoom}% auto`
+          : 'cover',
+        backgroundPosition,
+        backgroundRepeat: 'no-repeat',
+        '--yuku-home-content-offset-y': `${settings.home_content_offset_y || 0}px`,
+        '--yuku-home-text-width': `${settings.home_text_width || 420}px`,
+        '--yuku-home-title-size': `${settings.home_title_size || 32}px`,
+      } as React.CSSProperties}
+    >
     </div>
   </section>
 );

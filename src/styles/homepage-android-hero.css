@@ -24,8 +24,8 @@
   .native-android .yuku-app-home .yuku-home-purple-stage {
     /* Pull the stage behind the fixed transparent header; the padding keeps
        the hero's own top edge flush with the top of the viewport. */
-    margin: calc(-1 * (var(--yuku-native-safe-top) + 44px)) 0 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 44px) 0 8px !important;
+    margin: calc(-1 * (var(--yuku-native-safe-top) + 100px)) 0 0 !important;
+    padding: calc(var(--yuku-native-safe-top) + 100px) 0 8px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -122,8 +122,8 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     /* Same full-bleed header overlap as Android, without a white strip above. */
-    margin: calc(-1 * (var(--yuku-web-home-safe-top) + 44px)) 0 0 !important;
-    padding: calc(var(--yuku-web-home-safe-top) + 44px) 0 8px !important;
+    margin: calc(-1 * (var(--yuku-web-home-safe-top) + 100px)) 0 0 !important;
+    padding: calc(var(--yuku-web-home-safe-top) + 100px) 0 8px !important;
     display: block !important;
     position: relative !important;
     isolation: isolate !important;
@@ -407,13 +407,17 @@
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
-    flex: 1 1 auto !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    flex: 0 0 104px !important;
+    width: 104px !important;
+    max-width: 104px !important;
     justify-content: flex-start !important;
   }
 
   .native-android .yuku-app-home .yuku-native-home-brand img {
-    height: 34px !important;
-    max-height: 34px !important;
+    height: 36px !important;
+    max-height: 36px !important;
   }
 
   /* The header now occupies normal document flow; do not pull the hero
@@ -709,11 +713,16 @@
     z-index: 5 !important;
     display: flex !important;
     width: 100% !important;
-    height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
-    min-height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
+    height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 100px) !important;
+    min-height: calc(var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) + 100px) !important;
     max-height: none !important;
     box-sizing: border-box !important;
-    padding: var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) 18px 0 !important;
+    padding: var(--yuku-web-home-safe-top, env(safe-area-inset-top, 0px)) 16px 8px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+    grid-template-rows: 44px 40px !important;
+    column-gap: 8px !important;
+    row-gap: 8px !important;
     margin: 0 !important;
     background: #FFFFFF !important;
     border: 0 !important;
@@ -944,10 +953,12 @@
 }
 
 
-/* Final one-row header geometry: logo | lavender search | notification bell. */
+/* Final two-row phone header: full-size logo + bell above a full-width search. */
 @media (max-width: 767px) {
   .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
     flex: 0 0 104px !important;
     width: 104px !important;
     max-width: 104px !important;
@@ -956,9 +967,18 @@
 
   .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-search,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-search {
-    flex: 1 1 0 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    flex: none !important;
     min-width: 0 !important;
-    display: flex !important;
+    height: 40px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-actions,
+  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-actions {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions,

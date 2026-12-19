@@ -416,11 +416,11 @@
     max-height: 34px !important;
   }
 
-  /* The header now occupies normal document flow; do not pull the hero
-     behind it or repeat the status-bar inset. */
+  /* Fixed brand header: reserve its safe-area + logo-row height,
+     then place the restored hero search directly underneath it. */
   .native-android .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: 0 0 8px !important;
+    padding: calc(var(--yuku-native-safe-top) + 48px) 0 8px !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {
@@ -732,7 +732,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: 0 0 3px !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 48px) 0 3px !important;
     display: flex !important;
     flex-direction: column !important;
   }

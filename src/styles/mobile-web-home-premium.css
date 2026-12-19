@@ -248,12 +248,12 @@
   html:not(.native-app) .yuku-app-home.yuku-home-feed {
     position: relative !important;
     isolation: isolate !important;
-    background-color: #F4EAFB !important;
+    background-color: #F2E4FB !important;
     background-image:
-      radial-gradient(ellipse at 8% 28%, rgba(177, 111, 235, .30) 0%, transparent 43%),
-      radial-gradient(ellipse at 92% 56%, rgba(211, 157, 245, .26) 0%, transparent 40%),
-      radial-gradient(ellipse at 45% 92%, rgba(151, 91, 207, .16) 0%, transparent 46%),
-      linear-gradient(160deg, #F1E5FA 0%, #FAF5FE 48%, #F0E4F9 100%) !important;
+      radial-gradient(ellipse at 0% 26%, rgba(178, 91, 232, .34) 0%, transparent 39%),
+      radial-gradient(ellipse at 100% 48%, rgba(235, 126, 221, .30) 0%, transparent 38%),
+      radial-gradient(ellipse at 52% 100%, rgba(145, 73, 207, .23) 0%, transparent 43%),
+      linear-gradient(155deg, #EEDBFA 0%, #F8EFFD 46%, #EBD8F8 100%) !important;
   }
 
   html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-section,

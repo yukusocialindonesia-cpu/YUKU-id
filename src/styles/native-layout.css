@@ -594,10 +594,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 }
 
-/* Android Beranda: add a small, controlled gap after the banner only.
-   Leave the Offline/Online and Pilih Aktivitas spacing unchanged. */
-@media (max-width: 767px) {
-}
+
 
 
 /* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
@@ -952,10 +949,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
-/* WEB MOBILE: the banner artwork is absolutely positioned, so give its
-   frame an intrinsic height instead of allowing the frame to collapse. */
-@media (max-width: 767px) {
-}
+
 
 /* Native notification component contract: compact panel and readable tap rows. */
 @media (max-width: 767px) {

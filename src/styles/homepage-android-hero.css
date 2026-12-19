@@ -672,3 +672,92 @@
   }
 }
 
+/* Final Android Beranda polish (excluding bottom navigation):
+   tighten the brand-to-search rhythm and make discovery cards feel consistent. */
+@media (max-width: 767px) {
+  .native-android .yuku-app-home .yuku-unified-home-actions {
+    padding: 8px 16px 12px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-unified-home-cta-row {
+    margin-top: 10px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode {
+    padding-top: 16px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode .yuku-home-mode-kicker {
+    margin-bottom: 4px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    letter-spacing: .16em !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode h2 {
+    font-size: 21px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.04em !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 76px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 10px 11px !important;
+    border-color: #EAE6EF !important;
+    border-radius: 18px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) {
+    min-width: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:first-child {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:last-child {
+    margin-top: 3px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > svg {
+    color: #6819C8 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-categories {
+    padding-top: 10px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-panel {
+    padding: 8px 0 4px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-panel > div:first-child {
+    margin-bottom: 10px !important;
+    padding-inline: 2px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-card {
+    min-height: 116px !important;
+    gap: 7px !important;
+    padding: 10px 8px !important;
+    border-color: #ECE7F1 !important;
+    border-radius: 19px !important;
+    box-shadow: 0 3px 12px rgba(47, 24, 70, .045) !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-featured {
+    padding-top: 12px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-featured h2 {
+    line-height: 1.15 !important;
+  }
+}
+

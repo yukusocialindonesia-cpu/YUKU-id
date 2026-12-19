@@ -715,31 +715,3 @@
     line-clamp: 2 !important;
   }
 }
-
-
-/* Keep Android Jelajah category rows separated and constrain the scroll affordance. */
-@media (max-width: 767px) {
-  .native-android .yuku-explore-category-rail .yuku-explore-category-grid {
-    row-gap: 8px !important;
-    column-gap: 8px !important;
-    grid-template-rows: repeat(2, 54px) !important;
-    grid-auto-rows: 54px !important;
-    align-content: start !important;
-  }
-
-  .native-android .yuku-explore-category-rail > div > button[aria-label="Lihat kategori aktivitas berikutnya"] {
-    box-sizing: border-box !important;
-    display: flex !important;
-    width: 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    max-height: 36px !important;
-    padding: 0 !important;
-    border-radius: 9999px !important;
-    top: 50% !important;
-    right: 8px !important;
-    transform: translateY(-50%) !important;
-  }
-}

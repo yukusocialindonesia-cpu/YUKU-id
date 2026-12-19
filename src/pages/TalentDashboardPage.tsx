@@ -271,7 +271,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [bookingFilter, setBookingFilter] = useState<BookingStatusFilter>('all');
   const openDashboardTab = useCallback((tab: TalentDashboardTab, filter?: BookingStatusFilter) => {
     setActiveTab(tab);
-    setMobileDashboardView('content');
+    setMobileDashboardView(tab === 'overview' ? 'overview' : 'content');
     if (filter) setBookingFilter(filter);
   }, []);
 
@@ -2468,7 +2468,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 1: BOOKING MANAGEMENT */}
         {activeTab === 'bookings' && (
           <div className={`space-y-4 ${mobileDashboardView === 'overview' ? 'max-[767px]:hidden' : ''}`}>
-            <button type="button" onClick={() => setMobileDashboardView('overview')} className="mb-1 inline-flex min-h-9 items-center gap-2 rounded-lg border border-purple-100 bg-white px-3 text-xs font-bold text-[#6819C8] shadow-sm sm:hidden">
+            <button type="button" onClick={() => { setActiveTab('overview'); setMobileDashboardView('overview'); }} className="mb-1 inline-flex min-h-9 items-center gap-2 rounded-lg border border-purple-100 bg-white px-3 text-xs font-bold text-[#6819C8] shadow-sm sm:hidden">
               <ArrowRight className="h-3.5 w-3.5 rotate-180" /> Kembali ke Ringkasan
             </button>
             {/* Filter Sub-nav */}

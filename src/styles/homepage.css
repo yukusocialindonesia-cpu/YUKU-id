@@ -481,7 +481,7 @@
   .native-android .yuku-app-home .yuku-home-activity-categories [aria-label="Pilihan aktivitas"] {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 54px !important;
+    grid-auto-rows: minmax(54px, max-content) !important;
     gap: 6px !important;
     padding: 0 !important;
     align-items: stretch !important;
@@ -670,7 +670,7 @@
 /* Match the Android Jelajah category rail to Beranda's measured 54px cards. */
 @media (max-width: 767px) {
   .native-android .yuku-explore-category-grid {
-    grid-template-rows: repeat(2, 54px) !important;
+    grid-template-rows: repeat(2, minmax(54px, max-content)) !important;
     grid-auto-rows: 54px !important;
     align-content: start !important;
     align-items: stretch !important;

@@ -767,8 +767,8 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
-          <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pr-9 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+          <div className={useAndroidMobileLayout ? "flex w-full items-center gap-1" : "w-full"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid min-w-0 flex-1 grid-flow-col grid-rows-2 auto-cols-[132px] gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
@@ -802,7 +802,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-0 min-w-0 flex-1 justify-start text-left" : "min-h-8 justify-center text-center"} h-auto w-full items-center break-words text-[10px] font-semibold leading-[1.15] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-0 min-w-0 flex-1 justify-start text-left" : "min-h-8 justify-center text-center"} h-auto items-center break-words text-[10px] font-semibold leading-[1.15] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}
@@ -812,7 +812,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 type="button"
                 aria-label="Lihat kategori aktivitas berikutnya"
                 onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
+                className="mr-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
               </button>
@@ -965,7 +965,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className={`${useAndroidMobileLayout ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
-            <div className={`grid grid-cols-2 ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
+            <div className={`grid ${useAndroidMobileLayout && displayTalents.slice(0, visibleTalentCount).length === 1 ? "grid-cols-1" : "grid-cols-2"} ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

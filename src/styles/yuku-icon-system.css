@@ -31,11 +31,6 @@
   transform: scale(.96);
 }
 
-/* No glow or bounce on hover/focus. */
-.native-app :where(button, a, [role="button"]):where(:hover, :focus-visible) :where(svg.yuku-icon, svg.lucide) {
-  filter: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .native-app :where(svg.yuku-icon, svg.lucide) {
     transition: none !important;

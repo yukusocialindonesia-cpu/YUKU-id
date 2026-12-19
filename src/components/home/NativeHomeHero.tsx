@@ -70,7 +70,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
       style={{
         color: settings.home_text_color,
         textAlign: settings.home_text_align,
-        backgroundColor: settings.home_bg_color || '#6819C8',
+        backgroundColor: settings.home_bg_color?.toUpperCase() === '#6819C8' ? '#1769D2' : (settings.home_bg_color || '#1769D2'),
         backgroundImage: backgroundImageUrl
           ? `linear-gradient(rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100}), rgba(20, 5, 40, ${(settings.home_bg_overlay ?? 28) / 100})), url("${backgroundImageUrl}")`
           : undefined,

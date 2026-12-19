@@ -948,9 +948,9 @@
 @media (max-width: 767px) {
   .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
-    flex: 0 0 96px !important;
-    width: 96px !important;
-    max-width: 96px !important;
+    flex: 0 0 104px !important;
+    width: 104px !important;
+    max-width: 104px !important;
     min-width: 0 !important;
   }
 

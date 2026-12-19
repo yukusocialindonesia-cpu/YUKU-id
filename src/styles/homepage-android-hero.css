@@ -621,29 +621,43 @@
     min-height: 62px !important;
     height: auto !important;
     flex: initial !important;
-    flex-direction: row !important;
-    justify-content: flex-start !important;
+    flex-direction: column !important;
+    justify-content: center !important;
     align-items: center !important;
-    gap: 7px !important;
-    padding: 6px 7px !important;
+    gap: 5px !important;
+    min-height: 78px !important;
+    padding: 7px 5px !important;
     border-radius: 12px !important;
     box-shadow: none !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-card > .yuku-activity-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex: 0 0 32px !important;
+    border-radius: 10px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-card > .yuku-activity-icon svg {
+    width: 19px !important;
+    height: 19px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-activity-card > span:last-child {
     display: -webkit-box !important;
     min-width: 0 !important;
     min-height: 0 !important;
-    width: auto !important;
-    flex: 1 1 0% !important;
+    width: 100% !important;
+    flex: 0 1 auto !important;
     overflow: hidden !important;
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
     white-space: normal !important;
-    overflow-wrap: anywhere !important;
+    overflow-wrap: break-word !important;
     font-size: 10px !important;
-    line-height: 1.18 !important;
-    text-align: left !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
   }
 
   .native-android .yuku-app-home .yuku-home-featured {

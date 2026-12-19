@@ -5,7 +5,7 @@ interface VerifiedBadgeProps {
   className?: string;
 }
 
-/** Lencana centang "Terverifikasi" berbentuk rosette khas YUKU. */
+/** Lencana centang "Terverifikasi" berbentuk rosette simetris khas YUKU. */
 export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', className = '' }) => (
   <span
     role="img"
@@ -18,21 +18,20 @@ export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', class
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="h-full w-full drop-shadow-[0_1px_1px_rgba(54,29,112,0.22)]"
+      className="h-full w-full drop-shadow-[0_1px_1px_rgba(54,29,112,0.18)]"
     >
       <path
-        d="M12 1.1c1.15 0 1.72 1.95 2.82 2.28 1.1.33 2.85-.76 3.78-.1.94.67.3 2.64 1.1 3.44.8.8 2.77.16 3.44 1.1.66.93-.43 2.68-.1 3.78.33 1.1 2.28 1.67 2.28 2.82s-1.95 1.72-2.28 2.82c-.33 1.1.76 2.85.1 3.78-.67.94-2.64.3-3.44 1.1-.8.8-.16 2.77-1.1 3.44-.93.66-2.68-.43-3.78-.1C13.72 23.8 13.15 25.75 12 25.75s-1.72-1.95-2.82-2.28c-1.1-.33-2.85.76-3.78.1-.94-.67-.3-2.64-1.1-3.44-.8-.8-2.77-.16-3.44-1.1-.66-.93.43-2.68.1-3.78C.63 14.15-1.32 13.58-1.32 12.43s1.95-1.72 2.28-2.82c.33-1.1-.76-2.85-.1-3.78.67-.94 2.64-.3 3.44-1.1.8-.8.16-2.77 1.1-3.44.93-.66 2.68.43 3.78.1C10.28 1.95 10.85 1.1 12 1.1Z"
-        transform="translate(1.32 0) scale(.89)"
+        d="M12 1.5c1.2 0 1.7 1.7 2.8 2.2 1.1.5 2.7-.3 3.6.6.9.9.1 2.5.6 3.6.5 1.1 2.2 1.6 2.2 2.8s-1.7 1.7-2.2 2.8c-.5 1.1.3 2.7-.6 3.6-.9.9-2.5.1-3.6.6-1.1.5-1.6 2.2-2.8 2.2s-1.7-1.7-2.8-2.2c-1.1-.5-2.7.3-3.6-.6-.9-.9-.1-2.5-.6-3.6C4.5 12.4 2.8 11.9 2.8 10.7s1.7-1.7 2.2-2.8c.5-1.1-.3-2.7.6-3.6.9-.9 2.5-.1 3.6-.6 1.1-.5 1.6-2.2 2.8-2.2Z"
         fill="#7046D8"
         stroke="#C9B8FF"
-        strokeWidth="1.1"
+        strokeWidth="1.15"
         strokeLinejoin="round"
       />
       <path
-        d="m7.4 12.2 3 3 6.3-6.5"
+        d="m7.6 11.9 2.8 2.8 6-6"
         fill="none"
         stroke="#FFFFFF"
-        strokeWidth="2.25"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

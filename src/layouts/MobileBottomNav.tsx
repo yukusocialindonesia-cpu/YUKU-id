@@ -53,9 +53,42 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     };
 
     lastHomeScrollTop.current = getScrollTop();
+    const visualViewport = window.visualViewport;
+    let isKeyboardVisible = Boolean(
+      visualViewport && visualViewport.height < window.innerHeight - 120,
+    );
+
+    // Focusing the homepage search can make Android scroll the page to keep
+    // the input visible. That is viewport/keyboard adjustment, not user intent
+    // to reveal the dock, so keep the current dock state during that change.
+    const isSearchFocused = () => {
+      const activeElement = document.activeElement;
+      return activeElement instanceof HTMLElement
+        && Boolean(activeElement.closest('.yuku-unified-home-search'));
+    };
+    const syncScrollBaseline = () => {
+      lastHomeScrollTop.current = getScrollTop();
+    };
+    const handleFocusChange = (event: FocusEvent) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('.yuku-unified-home-search')) {
+        syncScrollBaseline();
+      }
+    };
+    const handleViewportResize = () => {
+      isKeyboardVisible = Boolean(
+        visualViewport && visualViewport.height < window.innerHeight - 120,
+      );
+      // Ignore the scroll offset adjustment caused by the keyboard opening or closing.
+      syncScrollBaseline();
+    };
     const handleScroll = (event: Event) => {
       if (isMenuOpen) return;
       const scrollTop = getScrollTop(event);
+      if (isSearchFocused() || isKeyboardVisible) {
+        lastHomeScrollTop.current = scrollTop;
+        return;
+      }
       const delta = scrollTop - lastHomeScrollTop.current;
       if (scrollTop <= 72 || delta < -4) setIsHomeDockHidden(false);
       else if (delta > 4) setIsHomeDockHidden(true);
@@ -65,10 +98,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     homeMain?.addEventListener('scroll', handleScroll, { passive: true });
     documentScroller?.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    document.addEventListener('focusin', handleFocusChange, true);
+    visualViewport?.addEventListener('resize', handleViewportResize);
     return () => {
       homeMain?.removeEventListener('scroll', handleScroll);
       documentScroller?.removeEventListener('scroll', handleScroll);
       window.removeEventListener('scroll', handleScroll, true);
+      document.removeEventListener('focusin', handleFocusChange, true);
+      visualViewport?.removeEventListener('resize', handleViewportResize);
     };
   }, [isNativeApp, currentPath, isMenuOpen]);
 

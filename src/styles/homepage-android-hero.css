@@ -932,4 +932,26 @@
     padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 20px)) !important;
     scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 20px)) !important;
   }
+
+  /* Make the Android activity categories a real horizontal discovery rail.
+     The component ships grid-cols-3 by default, so grid-auto-columns alone
+     cannot create the intended swipe layout. */
+  .native-android .yuku-app-home .yuku-home-activity-grid {
+    display: flex !important;
+    grid-template-columns: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .native-android .yuku-app-home .yuku-home-activity-card {
+    flex: 0 0 96px !important;
+    width: 96px !important;
+  }
 }

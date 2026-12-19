@@ -77,9 +77,9 @@
   /* Single-row brand, search, and notification layout for phone headers. */
   .native-android .yuku-app-home .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
-    flex: 0 0 96px !important;
-    width: 96px !important;
-    max-width: 96px !important;
+    flex: 0 0 104px !important;
+    width: 104px !important;
+    max-width: 104px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-header-search,
@@ -87,7 +87,7 @@
     display: flex !important;
     flex: 1 1 0 !important;
     min-width: 0 !important;
-    height: 40px !important;
+    height: 44px !important;
     align-items: center !important;
     gap: 8px !important;
     margin: 0 !important;
@@ -100,9 +100,9 @@
 
   .native-android .yuku-app-home .yuku-home-header-search > svg,
   html:not(.native-app) .yuku-app-home .yuku-home-header-search > svg {
-    width: 19px !important;
-    height: 19px !important;
-    flex: 0 0 19px !important;
+    width: 20px !important;
+    height: 20px !important;
+    flex: 0 0 20px !important;
     color: #6819C8 !important;
   }
 
@@ -110,14 +110,14 @@
   html:not(.native-app) .yuku-app-home .yuku-home-header-search input {
     width: 100% !important;
     min-width: 0 !important;
-    height: 38px !important;
-    min-height: 38px !important;
+    height: 42px !important;
+    min-height: 42px !important;
     padding: 0 !important;
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     color: #292333 !important;
-    font-size: 12px !important;
+    font-size: 13px !important;
     box-shadow: none !important;
   }
 

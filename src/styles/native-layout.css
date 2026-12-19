@@ -4,8 +4,8 @@
    container. The fixed bottom tabs stay outside it, so content can move
    completely above the navigation instead of scrolling behind it. */
 .native-app .yuku-app-shell:has(.yuku-app-home) {
-  height: var(--yuku-native-stable-height, 100vh) !important;
-  min-height: var(--yuku-native-stable-height, 100vh) !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
 }

@@ -152,8 +152,6 @@ html, body, #root {
    All legacy native dock overrides above have been removed or web-scoped. */
 .native-app .yuku-app-bottom-nav {
   position: fixed !important;
-  transition: transform 220ms ease !important;
-  will-change: transform;
   /* Anchor both edges to the real viewport. Avoid translateX centering:
      Android WebView can report a visual viewport narrower than its layout
      viewport while fixed elements are promoted/composited. */

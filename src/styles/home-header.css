@@ -16,15 +16,15 @@
     z-index: 40 !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 44px !important;
-    grid-template-rows: 44px 40px !important;
+    grid-template-rows: 44px !important;
     align-items: center !important;
     justify-content: stretch !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
-    min-height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
-    max-height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
-    padding: var(--yuku-home-header-safe-top) 16px 8px !important;
+    height: calc(var(--yuku-home-header-safe-top) + 48px) !important;
+    min-height: calc(var(--yuku-home-header-safe-top) + 48px) !important;
+    max-height: calc(var(--yuku-home-header-safe-top) + 48px) !important;
+    padding: var(--yuku-home-header-safe-top) 16px 0 !important;
     column-gap: 8px !important;
     row-gap: 8px !important;
     background: transparent !important;
@@ -89,7 +89,7 @@
 
   .native-android .yuku-app-home .yuku-home-header-search,
   html:not(.native-app) .yuku-app-home .yuku-home-header-search {
-    display: flex !important;
+    display: none !important;
     grid-column: 1 / -1 !important;
     grid-row: 2 !important;
     width: 100% !important;

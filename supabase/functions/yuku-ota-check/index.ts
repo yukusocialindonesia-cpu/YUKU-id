@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const APP_ID = "yuku.app";
+const SUPPORTED_APP_IDS = new Set(["yuku.app", "yuku.app.preview"]);
 const BUCKET = "yuku-ota";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -40,7 +40,8 @@ Deno.serve(async (request) => {
     return new Response(JSON.stringify({ message: "Invalid JSON" }), { status: 400, headers: corsHeaders });
   }
 
-  if (appInfo.app_id !== APP_ID || !["android", "ios"].includes(String(appInfo.platform))) {
+  const appId = String(appInfo.app_id ?? "");
+  if (!SUPPORTED_APP_IDS.has(appId) || !["android", "ios"].includes(String(appInfo.platform))) {
     return new Response(JSON.stringify({ message: "Unsupported app or platform" }), { status: 200, headers: corsHeaders });
   }
 
@@ -66,7 +67,7 @@ Deno.serve(async (request) => {
   const { data: release, error } = await admin
     .from("yuku_ota_releases")
     .select("version,bundle_path,checksum")
-    .eq("app_id", APP_ID)
+    .eq("app_id", appId)
     .eq("platform", "shared")
     .eq("active", true)
     .order("created_at", { ascending: false })

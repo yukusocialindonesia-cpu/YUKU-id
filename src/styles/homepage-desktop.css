@@ -384,25 +384,6 @@
     background-position: var(--yuku-home-background-position, 50% 50%) !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-unified-home-copy {
-    width: min(100%, var(--yuku-home-text-width, 560px)) !important;
-    max-width: 620px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-unified-home-title {
-    max-width: 620px !important;
-    font-size: clamp(36px, 4vw, var(--yuku-home-title-size, 48px)) !important;
-    line-height: 1.04 !important;
-    text-wrap: balance;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-unified-home-description {
-    max-width: 560px !important;
-    font-size: 15px !important;
-    line-height: 1.55 !important;
-    text-wrap: pretty;
-  }
-
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
     order: 2 !important;
     width: 100% !important;

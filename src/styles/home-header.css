@@ -14,16 +14,19 @@
     left: 0 !important;
     right: 0 !important;
     z-index: 40 !important;
-    display: flex !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+    grid-template-rows: 44px 40px !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: stretch !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
-    min-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
-    max-height: calc(var(--yuku-home-header-safe-top) + 44px) !important;
-    padding: var(--yuku-home-header-safe-top) 16px 0 !important;
-    gap: 8px !important;
+    height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
+    min-height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
+    max-height: calc(var(--yuku-home-header-safe-top) + 100px) !important;
+    padding: var(--yuku-home-header-safe-top) 16px 8px !important;
+    column-gap: 8px !important;
+    row-gap: 8px !important;
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -77,6 +80,8 @@
   /* Single-row brand, search, and notification layout for phone headers. */
   .native-android .yuku-app-home .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
     flex: 0 0 104px !important;
     width: 104px !important;
     max-width: 104px !important;
@@ -85,9 +90,12 @@
   .native-android .yuku-app-home .yuku-home-header-search,
   html:not(.native-app) .yuku-app-home .yuku-home-header-search {
     display: flex !important;
-    flex: 1 1 0 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    flex: none !important;
     min-width: 0 !important;
-    height: 44px !important;
+    height: 40px !important;
     align-items: center !important;
     gap: 8px !important;
     margin: 0 !important;
@@ -110,8 +118,8 @@
   html:not(.native-app) .yuku-app-home .yuku-home-header-search input {
     width: 100% !important;
     min-width: 0 !important;
-    height: 42px !important;
-    min-height: 42px !important;
+    height: 38px !important;
+    min-height: 38px !important;
     padding: 0 !important;
     border: 0 !important;
     outline: 0 !important;
@@ -135,6 +143,8 @@
 
   .native-android .yuku-app-home .yuku-home-header-actions {
     display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;

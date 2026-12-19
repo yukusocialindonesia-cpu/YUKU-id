@@ -767,13 +767,13 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
-          <div className={useAndroidMobileLayout ? "flex w-full min-w-0 items-center gap-2" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "yuku-explore-category-grid min-w-0 flex-1 grid grid-flow-col grid-rows-2 gap-x-1.5 gap-y-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)", gridTemplateRows: "repeat(2, 68px)", gridAutoRows: "68px", alignContent: "start" } : undefined}>
+          <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "yuku-explore-category-grid grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)", gridTemplateRows: "repeat(2, 54px)", gridAutoRows: "54px", alignContent: "start" } : undefined}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${useAndroidMobileLayout ? "h-auto min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"
@@ -793,7 +793,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${useAndroidMobileLayout ? "h-auto min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}
@@ -807,7 +807,16 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 );
               })}
             </div>
-            {/* Android category rail uses native horizontal swipe; omit the overlay arrow control. */}
+            {useAndroidMobileLayout && showActivityScrollHint && (
+              <button
+                type="button"
+                aria-label="Lihat kategori aktivitas berikutnya"
+                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
+              </button>
+            )}
           </div>
         </section>
         <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">

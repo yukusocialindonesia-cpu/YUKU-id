@@ -25,7 +25,7 @@ const HOME_APPEARANCE_CACHE_KEY = 'yuku_home_appearance_cache_v1';
 
 const DEFAULT_HOME_APPEARANCE = {
   home_bg_mode: 'color',
-  home_bg_color: '#1769D2',
+  home_bg_color: '#6819C8',
   home_bg_image_path: null as string | null,
   home_bg_overlay: 48,
   home_bg_position: 'center',
@@ -52,8 +52,8 @@ function readHomeAppearanceCache() {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return DEFAULT_HOME_APPEARANCE;
     const cached = { ...DEFAULT_HOME_APPEARANCE, ...parsed };
-    if (typeof cached.home_bg_color === 'string' && cached.home_bg_color.toUpperCase() === '#6819C8') {
-      cached.home_bg_color = '#1769D2';
+    if (typeof cached.home_bg_color === 'string' && cached.home_bg_color.toUpperCase() === '#1769D2') {
+      cached.home_bg_color = '#6819C8';
     }
     return cached;
   } catch {
@@ -198,8 +198,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           .eq('id', true).maybeSingle();
         if (!isMounted || error || !data) return;
         const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
-        if (typeof nextAppearance.home_bg_color === 'string' && nextAppearance.home_bg_color.toUpperCase() === '#6819C8') {
-          nextAppearance.home_bg_color = '#1769D2';
+        if (typeof nextAppearance.home_bg_color === 'string' && nextAppearance.home_bg_color.toUpperCase() === '#1769D2') {
+          nextAppearance.home_bg_color = '#6819C8';
         }
         setHomeAppearance(nextAppearance);
         writeHomeAppearanceCache(nextAppearance);
@@ -301,12 +301,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
       {/* Mode pilihan ditempatkan tepat setelah banner utama agar menjadi langkah
           pertama pengguna sebelum menjelajahi kategori dan Talent. */}
       <m.div {...reveal(0.03)} className="yuku-home-section yuku-home-mode pt-0">
-        <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
+        <ServiceModeSection isCompact={isMobileViewport} onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </m.div>
       </div>
 
       <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
-        <ActivityCategories onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} isActive={isActive} />
+        <ActivityCategories isMobileViewport={isMobileViewport} onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} isActive={isActive} />
       </m.div>
 
       <m.div {...reveal(0.08)} className="yuku-home-section yuku-home-featured">

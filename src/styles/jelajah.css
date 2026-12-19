@@ -520,25 +520,8 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     line-height: 1.2 !important;
   }
 
-  /* Web-only compact category tiles: preserve readable labels and tap targets. */
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
-    min-height: 70px !important;
-    gap: 3px !important;
-    padding: 5px 4px !important;
-    border-radius: 13px !important;
-  }
-
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button .yuku-activity-icon {
-    width: 32px !important;
-    height: 32px !important;
-    border-radius: 10px !important;
-  }
-
-  html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button > span:last-child {
-    min-height: 20px !important;
-    font-size: 9px !important;
-    line-height: 1.15 !important;
-  }
+  /* Category card geometry is shared with Android through BrowseTalentPage JSX.
+     Keep web-only styling out of this rail to prevent mismatched card sizes. */
 
   html:not(.native-app) .yuku-app-explore section[aria-label="Promosi YUKU"] {
     margin-top: 8px !important;

@@ -768,12 +768,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "yuku-explore-category-grid grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"} style={useAndroidMobileLayout ? { gridAutoColumns: "calc((100vw - 56px) / 3)", gridTemplateRows: "repeat(2, 54px)", gridAutoRows: "54px", alignContent: "start" } : undefined}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"
@@ -782,7 +782,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   isAndroidNative={useAndroidMobileLayout}
                   variant={useAndroidMobileLayout ? "compact" : "default"}
                 />
-                <span className={`flex ${useAndroidMobileLayout ? "min-h-7 min-w-0 flex-1 justify-start text-left" : "min-h-8 w-full justify-center text-center"} items-center break-words text-[11px] font-bold leading-[1.25] transition-colors duration-200 sm:text-xs`}>Semua</span>
+                <span className={`flex min-h-6 w-full items-center ${useAndroidMobileLayout ? "justify-start text-left" : "justify-center text-center"} text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
@@ -793,7 +793,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "h-[112px] min-h-[112px] w-[116px] flex-col items-center justify-center gap-2 px-1.5 py-3 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}
@@ -802,7 +802,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-7 min-w-0 flex-1 justify-start text-left" : "min-h-8 w-full justify-center text-center"} items-center break-words text-[11px] font-bold leading-[1.25] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6 justify-start text-left" : "min-h-8 justify-center text-center"} h-auto w-full items-center break-words text-[10px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}

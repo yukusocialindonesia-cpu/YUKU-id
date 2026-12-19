@@ -768,12 +768,12 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-2 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${useAndroidMobileLayout ? "min-h-[66px] w-full flex-row items-center justify-start gap-2 px-2 py-2 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"
@@ -793,7 +793,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
                     title={cat.title}
-                    className={`box-border flex ${useAndroidMobileLayout ? "min-h-[66px] w-full flex-row items-center justify-start gap-2 px-2 py-2 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                    className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={categoryKey ?? cat.id}

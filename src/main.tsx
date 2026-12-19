@@ -23,15 +23,6 @@ if (Capacitor.isNativePlatform()) {
   document.body.classList.add('native-app');
 }
 if (Capacitor.getPlatform() === 'android') {
-  // Keep the app's layout viewport stable while Android resizes the WebView
-  // for the soft keyboard. Update only on orientation changes, never on the
-  // keyboard's resize events.
-  const setStableAppHeight = () => {
-    document.documentElement.style.setProperty('--yuku-native-stable-height', `${window.innerHeight}px`);
-  };
-  setStableAppHeight();
-  window.addEventListener('orientationchange', setStableAppHeight);
-
   document.documentElement.classList.add('native-android');
   document.body.classList.add('native-android');
 

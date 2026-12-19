@@ -12,7 +12,7 @@ export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', class
     aria-label="Terverifikasi"
     title="Identitas terverifikasi"
     className={`inline-flex shrink-0 items-center justify-center align-middle ${
-      size === 'md' ? 'w-5 h-5' : 'w-[18px] h-[18px]'
+      size === 'md' ? 'w-6 h-6' : 'w-[22px] h-[22px]'
     } ${className}`}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true" className="h-full w-full">

@@ -997,8 +997,7 @@
 
 
 /* First-screen Android Beranda composition:
-   search -> main photo banner -> compact Jelajah -> Talent Pilihan.
-   Keep Online/Offline and other secondary sections below the primary discovery content. */
+   search -> main photo banner -> Online/Offline -> compact Jelajah -> Talent Pilihan. */
 @media (max-width: 767px) {
   .native-android .yuku-app-home .yuku-home-purple-stage {
     display: flex !important;
@@ -1114,8 +1113,55 @@
   }
 
   .native-android .yuku-app-home .yuku-home-mode {
-    order: 4 !important;
-    padding-top: 8px !important;
+    order: 3 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode .yuku-home-mode-kicker {
+    margin-bottom: 2px !important;
+    font-size: 8px !important;
+    line-height: 1.1 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode h2 {
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-mode-joined {
+    gap: 6px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card {
+    min-height: 52px !important;
+    height: 52px !important;
+    gap: 6px !important;
+    padding: 5px 7px !important;
+    border-radius: 12px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-icon {
+    width: 27px !important;
+    height: 27px !important;
+    border-radius: 9px !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:first-child {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+
+  .native-android .yuku-app-home .yuku-home-service-mode-card > span:nth-of-type(2) > span:last-child {
+    margin-top: 2px !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
   }
 
   .native-android .yuku-app-home .yuku-home-professional-services {

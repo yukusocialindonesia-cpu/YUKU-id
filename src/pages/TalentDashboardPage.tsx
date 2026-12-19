@@ -265,7 +265,15 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Active Dashboard Tab
   const [activeTab, setActiveTab] = useState<TalentDashboardTab>(initialTab);
+  // Keep the overview as the mobile landing view only for the overview route.
+  // Deep links to a specific tab must render that tab immediately.
+  const [mobileDashboardView, setMobileDashboardView] = useState<'overview' | 'content'>(() => initialTab === 'overview' ? 'overview' : 'content');
   const [bookingFilter, setBookingFilter] = useState<BookingStatusFilter>('all');
+  const openDashboardTab = useCallback((tab: TalentDashboardTab, filter?: BookingStatusFilter) => {
+    setActiveTab(tab);
+    setMobileDashboardView('content');
+    if (filter) setBookingFilter(filter);
+  }, []);
 
   // Media Gallery & Voice Intro State
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
@@ -2128,7 +2136,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* Shared mobile Talent dashboard overview for Android and mobile web. */}
         {activeTab === 'overview' && (
-        <section className="yuku-talent-android-overview space-y-2" aria-label="Ringkasan Dashboard Talent">
+        <section className={`yuku-talent-android-overview space-y-2 ${mobileDashboardView === 'content' ? 'hidden' : ''}`} aria-label="Ringkasan Dashboard Talent">
           <div className="flex items-center gap-2.5 rounded-2xl border border-purple-100 bg-white p-2.5 shadow-sm">
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-purple-50">
               {profile?.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-full w-full object-cover" /> : <User className="m-auto mt-5 h-8 w-8 text-[#6819C8]" />}
@@ -2148,7 +2156,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <p className="mt-1 line-clamp-2 text-xs text-slate-500">{profile?.headline || 'Teman pendamping ramah & menyenangkan'}</p>
               <p className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700"><MapPin className="h-3.5 w-3.5 shrink-0 text-[#6819C8]" />{profile?.city || 'Lokasi belum diatur'}</p>
             </div>
-            <button type="button" onClick={() => setActiveTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
+            <button type="button" onClick={() => openDashboardTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
 
           <div className="grid min-h-[68px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
@@ -2200,7 +2208,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </section>
 
-          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex w-full items-center gap-2 rounded-2xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
+          <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex w-full items-center gap-2 rounded-2xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
             <span className="min-w-0 flex-1">
               <strong className="block text-sm font-extrabold text-slate-900">Perlu Tanggapan</strong>
@@ -2214,12 +2222,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             {[
               { label: 'Ubah Tarif & Bio', icon: <Settings className="h-5 w-5" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
               { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-5 w-5" />, action: handleToggleBookingAvailability, tone: 'green' },
-              { label: 'Galeri', icon: <ImageIcon className="h-5 w-5" />, action: () => setActiveTab('media'), tone: 'pink' },
-              { label: 'Pesanan', icon: <Calendar className="h-5 w-5" />, action: () => setActiveTab('bookings'), tone: 'blue' },
-              { label: 'Jadwal Hari Ini', icon: <Clock className="h-5 w-5" />, action: () => setActiveTab('availability'), tone: 'orange' },
-              { label: 'Pendapatan', icon: <TrendingUp className="h-5 w-5" />, action: () => setActiveTab('payouts'), tone: 'teal' },
-              { label: 'Pengaturan', icon: <Settings className="h-5 w-5" />, action: () => setActiveTab('profile'), tone: 'slate' },
-              { label: 'Layanan', icon: <Sparkles className="h-5 w-5" />, action: () => setActiveTab('services'), tone: 'violet' },
+              { label: 'Galeri', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media'), tone: 'pink' },
+              { label: 'Pesanan', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings'), tone: 'blue' },
+              { label: 'Jadwal Hari Ini', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability'), tone: 'orange' },
+              { label: 'Pendapatan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts'), tone: 'teal' },
+              { label: 'Pengaturan', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile'), tone: 'slate' },
+              { label: 'Layanan', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services'), tone: 'violet' },
             ].map((item) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-purple-100 bg-white px-1 py-1.5 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
@@ -2228,7 +2236,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             ))}
           </div>
 
-          <button type="button" onClick={() => { setActiveTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl border border-purple-100 bg-[#F8F4FC] px-3 py-2 text-left text-xs shadow-sm">
+          <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl border border-purple-100 bg-[#F8F4FC] px-3 py-2 text-left text-xs shadow-sm">
             <span className="font-semibold text-slate-700">Jadwal terkonfirmasi</span>
             <span className="font-extrabold text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length} <ChevronRight className="inline h-3.5 w-3.5" /></span>
           </button>
@@ -2283,8 +2291,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </p>
             <button
               onClick={() => {
-                setActiveTab('bookings');
-                setBookingFilter('paid_held_in_escrow');
+                openDashboardTab('bookings', 'paid_held_in_escrow');
               }}
               className="mt-2 text-[11px] text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
@@ -2307,8 +2314,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </p>
             <button
               onClick={() => {
-                setActiveTab('bookings');
-                setBookingFilter('confirmed_by_talent');
+                openDashboardTab('bookings', 'confirmed_by_talent');
               }}
               className="mt-3 text-xs text-[#6819C8] font-bold hover:underline inline-flex items-center gap-1"
             >
@@ -2334,7 +2340,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" onClick={() => setActiveTab('services')} className="flex min-h-[64px] items-center gap-2.5 rounded-xl border border-white bg-white/90 p-2.5 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+            <button type="button" onClick={() => openDashboardTab('services')} className="flex min-h-[64px] items-center gap-2.5 rounded-xl border border-white bg-white/90 p-2.5 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
@@ -2344,7 +2350,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </span>
               <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
             </button>
-            <button type="button" onClick={() => setActiveTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
+            <button type="button" onClick={() => openDashboardTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white/90 p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
                 {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
               </span>
@@ -2386,7 +2392,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { id: 'safety', label: 'Keamanan', icon: <ShieldCheck className="h-4 w-4" /> },
               { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
             ].map((item) => (
-              <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
+              <button key={item.id} type="button" onClick={() => openDashboardTab(item.id as typeof activeTab)}
                 aria-current={activeTab === item.id ? 'page' : undefined}
                 className={`flex min-h-11 min-w-[70px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
                 {item.icon}<span className="whitespace-nowrap">{item.label}</span>
@@ -2407,7 +2413,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 { id: 'referral', label: 'Referral', detail: 'Undang teman' },
                 { id: 'safety', label: 'Keamanan', detail: 'Perlindungan akun' },
               ].map((item) => (
-                <button key={item.id} type="button" onClick={() => setActiveTab(item.id as typeof activeTab)}
+                <button key={item.id} type="button" onClick={() => openDashboardTab(item.id as typeof activeTab)}
                   className="min-h-[68px] rounded-xl border border-slate-100 bg-slate-50 p-3 text-left transition hover:border-purple-200 hover:bg-purple-50">
                   <span className="block text-xs font-bold text-slate-800">{item.label}</span>
                   <span className="mt-1 block text-[10px] text-slate-500">{item.detail}</span>
@@ -2461,7 +2467,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* TAB 1: BOOKING MANAGEMENT */}
         {activeTab === 'bookings' && (
-          <div className="space-y-4">
+          <div className={`space-y-4 ${mobileDashboardView === 'overview' ? 'max-[767px]:hidden' : ''}`}>
+            <button type="button" onClick={() => setMobileDashboardView('overview')} className="mb-1 inline-flex min-h-9 items-center gap-2 rounded-lg border border-purple-100 bg-white px-3 text-xs font-bold text-[#6819C8] shadow-sm sm:hidden">
+              <ArrowRight className="h-3.5 w-3.5 rotate-180" /> Kembali ke Ringkasan
+            </button>
             {/* Filter Sub-nav */}
             <div className="yuku-talent-booking-filters flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-400 font-semibold mr-1">Filter:</span>

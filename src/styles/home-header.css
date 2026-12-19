@@ -77,9 +77,9 @@
   /* Single-row brand, search, and notification layout for phone headers. */
   .native-android .yuku-app-home .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
-    flex: 0 0 auto !important;
-    width: 104px !important;
-    max-width: 104px !important;
+    flex: 0 0 96px !important;
+    width: 96px !important;
+    max-width: 96px !important;
   }
 
   .native-android .yuku-app-home .yuku-home-header-search,

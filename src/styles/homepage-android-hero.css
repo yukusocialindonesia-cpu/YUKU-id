@@ -265,7 +265,8 @@
    alone; this prevents the doubled purple frame seen on Android touch. */
 .yuku-unified-home-search:focus-within {
   border-color: #6819C8;
-  box-shadow: 0 0 0 2px rgba(104, 25, 200, .14), 0 4px 14px rgba(39, 20, 58, .07);
+  /* Keep a clear focus state without the lavender glow around the search field. */
+  box-shadow: 0 4px 14px rgba(39, 20, 58, .07);
 }
 .yuku-unified-home-search input:focus-visible { outline: none; }
 .yuku-unified-home-cta-row {

@@ -298,12 +298,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       )}
 
-      {/* Mode pilihan ditempatkan tepat setelah banner utama agar menjadi langkah
-          pertama pengguna sebelum menjelajahi kategori dan Talent. */}
+      </div>
+
+      {/* Mode pilihan berdiri di feed putih setelah hero. Jangan letakkan di
+          dalam stage karena layer fade dekoratif hero dapat menutup kartu mode. */}
       <m.div {...reveal(0.03)} className="yuku-home-section yuku-home-mode pt-0">
         <ServiceModeSection isCompact={isMobileViewport} onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </m.div>
-      </div>
 
       <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories isMobileViewport={isMobileViewport} onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} isActive={isActive} />

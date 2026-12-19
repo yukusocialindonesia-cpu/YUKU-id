@@ -998,3 +998,24 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     height: 14px;
   }
 }
+
+
+/* Web mobile Beranda: temporarily clear the floating dock while scrolling down.
+   Keep it accessible and visible again as soon as the user scrolls upward. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-bottom-nav {
+    transition: transform 220ms ease !important;
+    will-change: transform;
+  }
+
+  html:not(.native-app) .yuku-app-bottom-nav.yuku-home-dock-hidden {
+    transform: translateY(calc(100% + 24px)) !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.native-app) .yuku-app-bottom-nav {
+    transition: none !important;
+  }
+}

@@ -152,6 +152,8 @@ html, body, #root {
    All legacy native dock overrides above have been removed or web-scoped. */
 .native-app .yuku-app-bottom-nav {
   position: fixed !important;
+  transition: transform 220ms ease !important;
+  will-change: transform;
   /* Anchor both edges to the real viewport. Avoid translateX centering:
      Android WebView can report a visual viewport narrower than its layout
      viewport while fixed elements are promoted/composited. */
@@ -172,6 +174,14 @@ html, body, #root {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   z-index: 50 !important;
+}
+
+/* Android Home dock: honor the deliberate-scroll visibility state.
+   The base native dock uses transform:none, so this more-specific state
+   must override it when the Home scroll handler marks the dock hidden. */
+.native-app .yuku-app-bottom-nav.yuku-home-dock-hidden {
+  transform: translateY(calc(100% + 24px)) !important;
+  pointer-events: none !important;
 }
 .native-app .yuku-app-bottom-nav > ul {
   display: grid !important;

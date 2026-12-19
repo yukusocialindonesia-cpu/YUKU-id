@@ -132,7 +132,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                 </div>
               )}
               <div className={`yuku-home-activity-grid grid grid-cols-3 ${isAndroidNative ? "gap-1.5 yuku-android-activity-grid" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`} aria-label="Pilihan aktivitas">
-                {homepageCategories.map((cat) => (
+                {homepageCategories.slice(0, 6).map((cat) => (
                   <m.button
                     type="button"
                     key={cat.id}

@@ -5,7 +5,7 @@ interface VerifiedBadgeProps {
   className?: string;
 }
 
-/** Lencana centang "Terverifikasi" berbentuk rosette simetris khas YUKU. */
+/** Lencana centang terverifikasi berbentuk rosette simetris khas YUKU. */
 export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', className = '' }) => (
   <span
     role="img"
@@ -15,23 +15,19 @@ export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', class
       size === 'md' ? 'w-5 h-5' : 'w-[18px] h-[18px]'
     } ${className}`}
   >
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-full w-full drop-shadow-[0_1px_1px_rgba(54,29,112,0.18)]"
-    >
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-full w-full">
       <path
-        d="M12 1.5c1.2 0 1.7 1.7 2.8 2.2 1.1.5 2.7-.3 3.6.6.9.9.1 2.5.6 3.6.5 1.1 2.2 1.6 2.2 2.8s-1.7 1.7-2.2 2.8c-.5 1.1.3 2.7-.6 3.6-.9.9-2.5.1-3.6.6-1.1.5-1.6 2.2-2.8 2.2s-1.7-1.7-2.8-2.2c-1.1-.5-2.7.3-3.6-.6-.9-.9-.1-2.5-.6-3.6C4.5 12.4 2.8 11.9 2.8 10.7s1.7-1.7 2.2-2.8c.5-1.1-.3-2.7.6-3.6.9-.9 2.5-.1 3.6-.6 1.1-.5 1.6-2.2 2.8-2.2Z"
+        d="M 10.12 1.97 Q 12 1 13.88 1.97 Q 15.75 2.95 17.76 3.58 Q 19.78 4.22 20.42 6.24 Q 21.05 8.25 22.03 10.12 Q 23 12 22.03 13.88 Q 21.05 15.75 20.42 17.76 Q 19.78 19.78 17.76 20.42 Q 15.75 21.05 13.88 22.03 Q 12 23 10.12 22.03 Q 8.25 21.05 6.24 20.42 Q 4.22 19.78 3.58 17.76 Q 2.95 15.75 1.97 13.88 Q 1 12 1.97 10.12 Q 2.95 8.25 3.58 6.24 Q 4.22 4.22 6.24 3.58 Q 8.25 2.95 10.12 1.97 Z"
         fill="#7046D8"
         stroke="#C9B8FF"
-        strokeWidth="1.15"
+        strokeWidth="1"
         strokeLinejoin="round"
       />
       <path
-        d="m7.6 11.9 2.8 2.8 6-6"
+        d="m7.3 12.1 3.1 3.1 6.4-6.6"
         fill="none"
         stroke="#FFFFFF"
-        strokeWidth="2.2"
+        strokeWidth="2.25"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

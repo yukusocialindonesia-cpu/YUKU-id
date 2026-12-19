@@ -280,6 +280,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         onNavigate={onNavigate}
         scrolled={isHomeHeaderScrolled}
         showNotifications={isActive && isMobileViewport}
+        searchValue={androidSearchQuery}
+        onSearchValueChange={setAndroidSearchQuery}
+        onSearch={() => onNavigate('/talent', androidSearchQuery.trim() ? { search: androidSearchQuery.trim() } : {})}
+        searchPlaceholder={homeAppearance.home_search_placeholder}
       />
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>

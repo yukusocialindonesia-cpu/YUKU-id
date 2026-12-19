@@ -31,10 +31,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
 
-  // On Android Beranda, get the floating dock out of the way while users
-  // explore content; reveal it again as soon as they scroll back upward.
+  // On phone-sized Beranda (native and mobile web), tuck the floating dock
+  // away while users scroll down through content; reveal it on upward scroll.
   useEffect(() => {
-    if (!isNativeApp || currentPath !== '/') {
+    const isPhoneWeb = !isNativeApp && window.matchMedia('(max-width: 767px)').matches;
+    if ((!isNativeApp && !isPhoneWeb) || currentPath !== '/') {
       setIsHomeDockHidden(false);
       return;
     }
@@ -43,8 +44,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     const documentScroller = document.scrollingElement as HTMLElement | null;
     const getScrollTop = (event?: Event) => {
       const target = event?.target;
-      // Prefer the element that actually owns the scroll event. A scroll event
-      // from a nested horizontal rail must not drive the bottom dock.
+      // Ignore nested horizontal rails; only the page's vertical scroll drives the dock.
       if (target instanceof HTMLElement && target !== document.body && target !== document.documentElement) {
         const isVerticallyScrollable = target.scrollHeight > target.clientHeight + 1;
         if (isVerticallyScrollable) return target.scrollTop;
@@ -62,8 +62,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       lastHomeScrollTop.current = scrollTop;
     };
 
-    // Listen on the page scrollport itself (Android WebView) and keep a
-    // document/window fallback for webview versions that dispatch differently.
     homeMain?.addEventListener('scroll', handleScroll, { passive: true });
     documentScroller?.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
@@ -266,8 +264,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     )}
     <nav
       aria-label="Navigasi utama YUKU"
-      className={`${navShell}${isNativeApp && currentPath === '/' && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
-      aria-hidden={isNativeApp && currentPath === '/' && isHomeDockHidden}
+      className={`${navShell}${currentPath === '/' && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
+      aria-hidden={currentPath === '/' && isHomeDockHidden}
+      inert={currentPath === '/' && isHomeDockHidden}
     >
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {

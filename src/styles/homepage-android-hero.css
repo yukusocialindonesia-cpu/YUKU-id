@@ -282,7 +282,7 @@
   width: 19px;
   height: 19px;
   flex: 0 0 auto;
-  color: #1769D2;
+  color: #6819C8;
 }
 .yuku-unified-home-search input {
   width: 100%;
@@ -300,7 +300,7 @@
 /* Keep the focus indicator on the complete search control, not on the input
    alone; this prevents the doubled purple frame seen on Android touch. */
 .yuku-unified-home-search:focus-within {
-  border-color: #1769D2;
+  border-color: #6819C8;
   box-shadow: 0 0 0 2px rgba(104, 25, 200, .14), 0 4px 14px rgba(39, 20, 58, .07);
 }
 .yuku-unified-home-search input:focus-visible { outline: none; }
@@ -318,7 +318,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: #1769D2;
+  background: #6819C8;
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 800;
@@ -327,7 +327,7 @@
   cursor: pointer;
 }
 .yuku-unified-home-cta:focus-visible {
-  outline: 2px solid #1769D2;
+  outline: 2px solid #6819C8;
   outline-offset: 3px;
 }
 @media (min-width: 768px) {
@@ -337,21 +337,35 @@
 @media (max-width: 767px) {
   .yuku-unified-home-hero { gap: 0; }
   .yuku-unified-home-banner {
-    min-height: clamp(220px, 62vw, 270px);
+    min-height: 112px;
+    height: clamp(112px, 30vw, 128px);
+    max-height: 128px;
+    width: calc(100% - 28px);
+    margin: 0 14px;
     align-items: center;
-    padding: 30px 18px;
-    border-radius: 0;
+    padding: 14px 16px;
+    border-radius: 17px;
   }
   .yuku-unified-home-title {
     max-width: min(100%, 420px);
     font-size: min(var(--yuku-home-title-size, 32px), 26px);
     line-height: 1.08;
   }
-  .yuku-unified-home-actions { padding: 14px 14px 16px; }
-  .yuku-unified-home-search { min-height: 52px; border-radius: 15px; }
-  .yuku-unified-home-search input { min-height: 50px; font-size: 14px; }
-  .yuku-unified-home-cta-row { margin-top: 10px; }
-  .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
+  .yuku-unified-home-actions { padding: 3px 14px 7px; }
+  .yuku-unified-home-search { min-height: 42px; height: 42px; border-radius: 15px; }
+  .yuku-unified-home-search input { min-height: 40px; font-size: 13px; }
+  .yuku-unified-home-cta-row { display: none; }
+  .yuku-home-activity-panel { padding: 4px 8px 5px; border-radius: 17px; box-shadow: none; }
+  .yuku-home-activity-panel > div:first-child { margin-bottom: 4px; }
+  .yuku-home-activity-panel h2 { font-size: 14px; }
+  .yuku-home-activity-panel > div:first-child button { min-height: 26px; font-size: 10px; }
+  .yuku-home-activity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .yuku-home-activity-card { min-height: 53px; height: 53px; flex-direction: row; justify-content: flex-start; gap: 5px; padding: 4px 5px; border-radius: 11px; }
+  .yuku-home-activity-card > span:last-child { min-height: 0; font-size: 9px; line-height: 1.12; text-align: left; }
+  .yuku-home-service-mode-card { min-height: 52px; height: 52px; gap: 6px; padding: 5px 7px; border-radius: 12px; }
+  .yuku-home-service-mode-icon { width: 27px; height: 27px; border-radius: 9px; }
+  .yuku-home-service-mode-card > span:nth-of-type(2) > span:first-child { font-size: 10px; line-height: 1.15; }
+  .yuku-home-service-mode-card > span:nth-of-type(2) > span:last-child { margin-top: 2px; font-size: 8px; line-height: 1.15; }
 }
 
 /* Admin preview is a fixed 390px phone canvas, even when Admin is opened on desktop.

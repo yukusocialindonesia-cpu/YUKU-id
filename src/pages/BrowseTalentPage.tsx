@@ -807,16 +807,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 );
               })}
             </div>
-            {useAndroidMobileLayout && showActivityScrollHint && (
-              <button
-                type="button"
-                aria-label="Lihat kategori aktivitas berikutnya"
-                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
-              >
-                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
-              </button>
-            )}
+            {/* Android category rail uses native horizontal swipe; omit the overlay arrow control. */}
           </div>
         </section>
         <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">

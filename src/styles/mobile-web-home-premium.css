@@ -3,8 +3,19 @@
    Visual-only: no routes, data, interactions, or Admin appearance settings are changed. */
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-home {
-    background: #FBFAFD !important;
     color: #292333;
+  }
+
+  /* One controlled canvas: localized light blooms, not a flat lavender wash. */
+  html:not(.native-app) .yuku-app-home.yuku-home-feed {
+    background-color: #FAF8FD !important;
+    background-image:
+      radial-gradient(ellipse 58% 18% at 0% 18%, rgba(137, 53, 205, .17) 0%, transparent 100%),
+      radial-gradient(ellipse 54% 20% at 100% 42%, rgba(224, 112, 203, .15) 0%, transparent 100%),
+      radial-gradient(ellipse 62% 22% at 8% 82%, rgba(133, 73, 194, .13) 0%, transparent 100%),
+      radial-gradient(ellipse 50% 17% at 100% 96%, rgba(236, 157, 218, .12) 0%, transparent 100%),
+      linear-gradient(155deg, #FBF9FE 0%, #F7F3FB 48%, #FBF8FD 100%) !important;
+    background-repeat: no-repeat !important;
   }
 
   /* A restrained purple atmosphere behind the hero, with a clean white feed below. */
@@ -38,7 +49,7 @@
     pointer-events: none !important;
     inset: auto 0 0 !important;
     height: 34px !important;
-    background: linear-gradient(to bottom, transparent, #FBFAFD) !important;
+    background: linear-gradient(to bottom, transparent, #FAF8FD) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage > * {
@@ -81,7 +92,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-mode {
     padding: 10px 0 8px !important;
-    background: #FBFAFD !important;
+    background: transparent !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode {
@@ -133,7 +144,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-categories {
     padding: 8px 0 10px !important;
-    background: #FBFAFD !important;
+    background: transparent !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-panel {
@@ -191,7 +202,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured {
     padding: 12px 0 10px !important;
-    background: #FBFAFD !important;
+    background: transparent !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured > div > div:first-child {
@@ -227,7 +238,7 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-promo {
     padding: 10px 0 14px !important;
-    background: #FBFAFD !important;
+    background: transparent !important;
   }
 
   html:not(.native-app) .yuku-app-home nav[aria-label="Informasi lainnya"] {
@@ -235,89 +246,5 @@
     border-radius: 16px !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 14px rgba(47, 23, 69, .045) !important;
-  }
-}
-
-
-
-/* Final mobile-web canvas correction.
-   The original refresh only colored the hero stage; the feed below it stayed
-   nearly white. Give the complete homepage one continuous premium backdrop.
-   Cards remain white for contrast. Native apps and desktop remain excluded. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home.yuku-home-feed {
-    position: relative !important;
-    isolation: isolate !important;
-    background-color: #F4EAFB !important;
-    background-image:
-      radial-gradient(ellipse at 8% 28%, rgba(177, 111, 235, .30) 0%, transparent 43%),
-      radial-gradient(ellipse at 92% 56%, rgba(211, 157, 245, .26) 0%, transparent 40%),
-      radial-gradient(ellipse at 45% 92%, rgba(151, 91, 207, .16) 0%, transparent 46%),
-      linear-gradient(160deg, #F1E5FA 0%, #FAF5FE 48%, #F0E4F9 100%) !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-section,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-mode,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-categories,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-featured,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-professional-section,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed > .yuku-home-promo-section,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-mode,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-categories,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-professional-services,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-promo {
-    background: transparent !important;
-    background-color: transparent !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-activity-panel,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-service-mode-card,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .snap-x > div > article,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .yuku-talent-card-compact,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed nav[aria-label="Informasi lainnya"] {
-    background-color: #FFFFFF !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-purple-stage::after {
-    background: linear-gradient(to bottom, transparent, #F4EAFB) !important;
-  }
-}
-
-
-/* Premium ambient background depth — mobile web homepage only.
-   Keeps existing content geometry, banner image, and white card surfaces intact. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-home.yuku-home-feed {
-    background-color: #F0E0FA !important;
-    background-image:
-      radial-gradient(ellipse 78% 34% at 4% 13%, rgba(177, 91, 236, .42) 0%, rgba(177, 91, 236, 0) 100%),
-      radial-gradient(ellipse 72% 30% at 100% 34%, rgba(238, 139, 222, .34) 0%, rgba(238, 139, 222, 0) 100%),
-      radial-gradient(ellipse 86% 38% at 48% 78%, rgba(139, 76, 207, .22) 0%, rgba(139, 76, 207, 0) 100%),
-      radial-gradient(ellipse 52% 22% at 18% 58%, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, 0) 100%),
-      repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 9px),
-      linear-gradient(148deg, #EAD4F8 0%, #F7EDFC 37%, #F2E3FA 68%, #E9D5F7 100%) !important;
-    background-repeat: no-repeat !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-mode,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-categories,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-professional-services,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-promo {
-    background-color: transparent !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-activity-panel,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-service-mode-card,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-activity-card,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .snap-x > div > article,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-featured .yuku-talent-card-compact,
-  html:not(.native-app) .yuku-app-home.yuku-home-feed nav[aria-label="Informasi lainnya"] {
-    background-color: #FFFFFF !important;
-  }
-
-  html:not(.native-app) .yuku-app-home.yuku-home-feed .yuku-home-purple-stage::after {
-    background: linear-gradient(to bottom, rgba(255,255,255,0), #F0E0FA) !important;
   }
 }

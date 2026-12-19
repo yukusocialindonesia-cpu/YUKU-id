@@ -291,12 +291,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         </div>
       )}
 
-
-      </div>
-
-      <m.div {...reveal(0.06)} className="yuku-home-section yuku-home-mode pt-0">
+      {/* Mode pilihan ditempatkan tepat setelah banner utama agar menjadi langkah
+          pertama pengguna sebelum menjelajahi kategori dan Talent. */}
+      <m.div {...reveal(0.03)} className="yuku-home-section yuku-home-mode pt-0">
         <ServiceModeSection onSelectMode={(mode) => onNavigate('/talent', { mode })} />
       </m.div>
+      </div>
 
       <m.div {...reveal(0.04)} className="yuku-home-section yuku-home-categories pb-2 sm:pb-4">
         <ActivityCategories onSelectCategory={handleSelectCategory} onViewAll={() => onNavigate('/talent')} refreshKey={refreshKey} onRefreshComplete={completeRefreshTask} isActive={isActive} />

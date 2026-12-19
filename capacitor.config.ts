@@ -1,13 +1,12 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// PR preview builds must be isolated from the installed production app and must
-// never download a production OTA bundle over the code being tested.
+// Preview builds use a separate native app identity and OTA release track.
+// They can update from Preview bundles only; Production remains on yuku.app.
 const isPreviewBuild = process.env.YUKU_PREVIEW_BUILD === 'true';
 
 const config: CapacitorConfig = {
-  // Keep the production application ID; the PR workflow gives preview APKs
-  // their own Android applicationId after Capacitor sync.
-  appId: 'yuku.app',
+  // Match the isolated package identity used by the PR preview APK workflow.
+  appId: isPreviewBuild ? 'yuku.app.preview' : 'yuku.app',
   appName: isPreviewBuild ? 'YUKU Preview' : 'YUKU',
   webDir: 'dist',
   backgroundColor: '#FFFFFF',
@@ -40,7 +39,10 @@ const config: CapacitorConfig = {
     CapacitorUpdater: isPreviewBuild
       ? {
           // Prevent the preview APK from fetching or applying Production OTA bundles.
-          autoUpdate: 'off',
+          autoUpdate: 'atBackground',
+          updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
+          autoDeletePrevious: true,
+          periodCheckDelay: 600,
         }
       : {
           autoUpdate: 'atBackground',

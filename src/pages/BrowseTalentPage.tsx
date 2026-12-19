@@ -767,52 +767,55 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
             <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
           </div>
-          <div className="w-full">
-            <div
-              ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined}
-              onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined}
-              className={useAndroidMobileLayout ? "flex w-full snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}
-            >
-              {Array.from({ length: Math.ceil((categories.length + 1) / 6) }, (_, pageIndex) => {
-                const pageItems = [
-                  { id: 'all', title: 'Semua', iconName: 'friends', categoryKey: 'semua' },
-                  ...categories.map((cat) => ({
-                    id: cat.id,
-                    title: cat.title,
-                    iconName: cat.iconName,
-                    categoryKey: resolveOfficialActivityCategoryKey(cat.id, cat.title) ?? cat.id,
-                  })),
-                ].slice(pageIndex * 6, pageIndex * 6 + 6);
+          <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+              <button
+                type="button"
+                onClick={() => setSelectedActivity('all')}
+                aria-pressed={selectedActivity === 'all'}
+                className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+              >
+                <ActivityCategoryIconTile
+                  categoryKey="semua"
+                  iconName="friends"
+                  title="Semua"
+                  isAndroidNative={useAndroidMobileLayout}
+                  variant={useAndroidMobileLayout ? "compact" : "default"}
+                />
+                <span className={`flex min-h-6 w-full items-center ${useAndroidMobileLayout ? "justify-start text-left" : "justify-center text-center"} text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
+              </button>
+              {categories.map((cat) => {
+                const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
                 return (
-                  <div key={pageIndex} className={useAndroidMobileLayout ? "box-border grid w-full min-w-0 flex-[0_0_100%] snap-start grid-cols-3 grid-rows-2 gap-2 overflow-hidden" : "flex shrink-0 snap-start gap-2"}>
-                    {pageItems.map((item) => {
-                      const active = item.id === 'all' ? selectedActivity === 'all' : selectedActivity === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setSelectedActivity(item.id)}
-                          aria-pressed={active}
-                          title={item.title}
-                          className={`box-border flex ${useAndroidMobileLayout ? "h-[68px] min-h-[68px] w-full min-w-0 flex-row items-center justify-start gap-2 overflow-hidden rounded-[14px] px-2 py-1.5 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} border transition-all duration-200 active:scale-[0.97] ${active ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
-                        >
-                          <ActivityCategoryIconTile
-                            categoryKey={item.categoryKey}
-                            iconName={item.iconName}
-                            title={item.title}
-                            isAndroidNative={useAndroidMobileLayout}
-                            variant={useAndroidMobileLayout ? "compact" : "default"}
-                          />
-                          <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-0 min-w-0 flex-1 justify-start text-left" : "min-h-8 justify-center text-center"} items-center break-words text-[10px] font-semibold leading-[1.15] sm:text-xs`}>{item.title}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedActivity(cat.id)}
+                    aria-pressed={selectedActivity === cat.id}
+                    title={cat.title}
+                    className={`box-border flex ${useAndroidMobileLayout ? "h-[54px] min-h-[54px] w-full flex-row items-center justify-start gap-1.5 rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-1 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} shrink-0 snap-start rounded-2xl border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                  >
+                    <ActivityCategoryIconTile
+                      categoryKey={categoryKey ?? cat.id}
+                      iconName={cat.iconName}
+                      title={cat.title}
+                      isAndroidNative={useAndroidMobileLayout}
+                      variant={useAndroidMobileLayout ? "compact" : "default"}
+                    />
+                    <span className={`relative line-clamp-2 flex ${useAndroidMobileLayout ? "min-h-6 justify-start text-left" : "min-h-8 justify-center text-center"} h-auto w-full items-center break-words text-[10px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                  </button>
                 );
               })}
             </div>
             {useAndroidMobileLayout && showActivityScrollHint && (
-              <p className="mt-0.5 pr-1 text-right text-[9px] font-medium text-slate-400">Geser untuk kategori lainnya →</p>
+              <button
+                type="button"
+                aria-label="Lihat kategori aktivitas berikutnya"
+                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
+              </button>
             )}
           </div>
         </section>

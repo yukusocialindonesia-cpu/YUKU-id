@@ -165,7 +165,10 @@ html, body, #root {
   max-width: 560px !important;
   margin: 0 auto !important;
   box-sizing: border-box !important;
-  transform: none !important;
+  /* Visible is the default dock state; Home scroll toggles the paired hidden state below. */
+  transform: translateY(0) !important;
+  transition: transform 220ms ease !important;
+  will-change: transform;
   padding: 3px 8px 3px !important;
   border: 1px solid rgba(36, 33, 42, .10) !important;
   border-radius: 22px !important;
@@ -176,13 +179,11 @@ html, body, #root {
   z-index: 50 !important;
 }
 
-/* Android Home dock: honor the deliberate-scroll visibility state.
-   The base native dock uses transform:none, so this more-specific state
-   must override it when the Home scroll handler marks the dock hidden. */
 .native-app .yuku-app-bottom-nav.yuku-home-dock-hidden {
   transform: translateY(calc(100% + 24px)) !important;
   pointer-events: none !important;
 }
+
 .native-app .yuku-app-bottom-nav > ul {
   display: grid !important;
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;

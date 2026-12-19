@@ -771,7 +771,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <div
               ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined}
               onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined}
-              className={useAndroidMobileLayout ? "flex w-full snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}
+              className={useAndroidMobileLayout ? "flex w-full snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}
             >
               {Array.from({ length: Math.ceil((categories.length + 1) / 6) }, (_, pageIndex) => {
                 const pageItems = [
@@ -784,7 +784,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   })),
                 ].slice(pageIndex * 6, pageIndex * 6 + 6);
                 return (
-                  <div key={pageIndex} className={useAndroidMobileLayout ? "grid min-w-full flex-[0_0_100%] snap-start grid-cols-3 grid-rows-2 gap-2" : "flex shrink-0 snap-start gap-2"}>
+                  <div key={pageIndex} className={useAndroidMobileLayout ? "box-border grid w-full min-w-0 flex-[0_0_100%] snap-start grid-cols-3 grid-rows-2 gap-2 overflow-hidden" : "flex shrink-0 snap-start gap-2"}>
                     {pageItems.map((item) => {
                       const active = item.id === 'all' ? selectedActivity === 'all' : selectedActivity === item.id;
                       return (
@@ -794,7 +794,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                           onClick={() => setSelectedActivity(item.id)}
                           aria-pressed={active}
                           title={item.title}
-                          className={`box-border flex ${useAndroidMobileLayout ? "h-[68px] min-h-[68px] min-w-0 flex-row items-center justify-start gap-2 rounded-[14px] px-2 py-1.5 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} border transition-all duration-200 active:scale-[0.97] ${active ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                          className={`box-border flex ${useAndroidMobileLayout ? "h-[68px] min-h-[68px] w-full min-w-0 flex-row items-center justify-start gap-2 overflow-hidden rounded-[14px] px-2 py-1.5 text-left" : "min-h-[88px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-2 text-center"} border transition-all duration-200 active:scale-[0.97] ${active ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                         >
                           <ActivityCategoryIconTile
                             categoryKey={item.categoryKey}
@@ -962,7 +962,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className={`${useAndroidMobileLayout ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
-            <div className={`grid ${useAndroidMobileLayout && displayTalents.slice(0, visibleTalentCount).length === 1 ? "grid-cols-1" : "grid-cols-2"} ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
+            <div className={`grid grid-cols-2 ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
                 <TalentCard
                   key={talent.id}

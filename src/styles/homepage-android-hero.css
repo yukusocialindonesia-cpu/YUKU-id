@@ -108,7 +108,6 @@
   }
 }
 
-
 /* Mobile web homepage: mirror Android hero geometry, including the same 24px minimum top safe area. */
 @media (max-width: 767px) {
   /* Match Android: the brand row overlays the hero artwork instead of taking
@@ -171,7 +170,6 @@
   }
 }
 
-
 /* Android Home dock clearance; canvas colors are defined in the canonical
    page-surface block above. Keep the existing safe-area spacing unchanged. */
 @media (max-width: 767px) {
@@ -198,23 +196,19 @@
   }
 }
 
-
 /* Android Home search floats across the hero/feed boundary with a light glass finish. */
 @media (max-width: 767px) {
 }
 
 /* Production publish trigger: mobile-web hero search stacking fix is included above. */
 
-
 /* Final mobile Hero CTA: a clear, compact action button beneath the artwork. */
 @media (max-width: 767px) {
 }
 
-
 /* Unified Home Hero: CTA is a separate action below the search/banner on every mobile surface. */
 @media (max-width: 767px) {
 }
-
 
 /* Canonical responsive hero shared by Android, mobile web, desktop and Admin. */
 .yuku-unified-home-hero {
@@ -349,7 +343,6 @@
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }
 
-
 /* Admin preview is a fixed 390px phone canvas, even when Admin is opened on desktop.
    Keep its hero dimensions tied to the preview width, not the outer browser viewport. */
 .yuku-home-appearance-preview .yuku-app-home {
@@ -389,7 +382,6 @@
   font-size: 12px !important;
 }
 
-
 /* Tablet widths use the same compact hero as mobile web (HomePage switches at 1023px). */
 @media (min-width: 768px) and (max-width: 1023px) {
   .yuku-unified-home-hero { gap: 0; }
@@ -411,7 +403,6 @@
   .yuku-unified-home-cta { min-height: 38px; font-size: 12px; }
 }
 
-
 /* Native discovery home v1: move search into the first interaction slot,
    keep the approved banner artwork/height, and make discovery sections feel
    like a mobile app rather than stacked website panels. */
@@ -424,13 +415,13 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {
-    order: 1 !important;
+    
     padding: 12px 16px 10px !important;
     background: #FFFFFF !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-banner {
-    order: 2 !important;
+    
     min-height: clamp(220px, 62vw, 270px) !important;
     height: clamp(220px, 62vw, 270px) !important;
     margin: 0 12px !important;
@@ -519,7 +510,6 @@
   }
 }
 
-
 /* Native discovery v1 selector alignment: target the actual category panel
    and category rail classes rendered by ActivityCategories.tsx. */
 @media (max-width: 767px) {
@@ -559,7 +549,6 @@
     scroll-snap-align: start !important;
   }
 }
-
 
 /* Native Android homepage correction from device screenshot:
    give the brand its own row so it never floats over the search control.
@@ -653,7 +642,6 @@
     scroll-padding-bottom: calc(136px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
-
 
 /* Android Beranda: let discovery content use the viewport while scrolling down.
    The dock returns on upward scroll; other routes and platforms are untouched. */
@@ -760,8 +748,6 @@
     line-height: 1.15 !important;
   }
 }
-
-
 
 /* Compact premium density: fit more discovery content on an Android screen
    without shrinking text below comfortable reading sizes or changing features. */
@@ -994,16 +980,14 @@
   }
 }
 
-
-
 /* Explicit Android feed order: keep all major homepage sections in DOM order.
    Previously the promo wrapper had order:0, so it jumped above Jelajah/Talent. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-home > .yuku-home-purple-stage { order: 1 !important; }
-  .native-android .yuku-app-home > .yuku-home-categories { order: 2 !important; }
-  .native-android .yuku-app-home > .yuku-home-featured { order: 3 !important; }
-  .native-android .yuku-app-home > .yuku-home-professional-section { order: 4 !important; }
-  .native-android .yuku-app-home > .yuku-home-promo-section { order: 5 !important; }
+  .native-android .yuku-app-home > .yuku-home-purple-stage {  }
+  .native-android .yuku-app-home > .yuku-home-categories {  }
+  .native-android .yuku-app-home > .yuku-home-featured {  }
+  .native-android .yuku-app-home > .yuku-home-professional-section {  }
+  .native-android .yuku-app-home > .yuku-home-promo-section {  }
 }
 
 /* First-screen Android Beranda composition:
@@ -1022,7 +1006,7 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {
-    order: 1 !important;
+    
     padding: 3px 14px 7px !important;
   }
 
@@ -1040,7 +1024,7 @@
   }
 
   .native-android .yuku-app-home .yuku-unified-home-banner {
-    order: 2 !important;
+    
     min-height: 112px !important;
     height: clamp(112px, 30vw, 128px) !important;
     max-height: 128px !important;
@@ -1050,7 +1034,7 @@
   }
 
   .native-android .yuku-app-home .yuku-home-categories {
-    order: 2 !important;
+    
     padding: 3px 0 2px !important;
   }
 
@@ -1103,7 +1087,7 @@
   }
 
   .native-android .yuku-app-home .yuku-home-featured {
-    order: 3 !important;
+    
     padding: 3px 0 8px !important;
   }
 
@@ -1123,7 +1107,7 @@
   }
 
   .native-android .yuku-app-home .yuku-home-mode {
-    order: 3 !important;
+    
     padding-top: 2px !important;
     padding-bottom: 2px !important;
   }
@@ -1175,6 +1159,6 @@
   }
 
   .native-android .yuku-app-home .yuku-home-professional-services {
-    order: 5 !important;
+    
   }
 }

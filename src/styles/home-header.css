@@ -133,12 +133,14 @@
 
   /* Mobile web Beranda header sits on a white surface; keep the signed-in
      notification control purple in both initial and scrolled states. */
+  .native-android .yuku-app-home .yuku-native-home-brand:not(.yuku-home-brand-scrolled) button[aria-label="Notifikasi"],
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand:not(.yuku-home-brand-scrolled) button[aria-label="Notifikasi"] {
     border-color: rgba(104, 25, 200, .14) !important;
     background: #F7F3FC !important;
     color: #6819C8 !important;
   }
 
+  .native-android .yuku-app-home .yuku-native-home-brand:not(.yuku-home-brand-scrolled) button[aria-label="Notifikasi"] > svg,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand:not(.yuku-home-brand-scrolled) button[aria-label="Notifikasi"] > svg {
     color: #6819C8 !important;
   }

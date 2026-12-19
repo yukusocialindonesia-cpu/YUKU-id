@@ -25,10 +25,6 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   onNavigate,
   scrolled = false,
   showNotifications = true,
-  searchValue,
-  onSearchValueChange,
-  onSearch,
-  searchPlaceholder,
 }) => {
   return (
   <header

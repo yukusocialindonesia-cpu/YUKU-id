@@ -51,7 +51,11 @@ function readHomeAppearanceCache() {
     if (!raw) return DEFAULT_HOME_APPEARANCE;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return DEFAULT_HOME_APPEARANCE;
-    return { ...DEFAULT_HOME_APPEARANCE, ...parsed };
+    const cached = { ...DEFAULT_HOME_APPEARANCE, ...parsed };
+    if (typeof cached.home_bg_color === 'string' && cached.home_bg_color.toUpperCase() === '#6819C8') {
+      cached.home_bg_color = '#1769D2';
+    }
+    return cached;
   } catch {
     return DEFAULT_HOME_APPEARANCE;
   }
@@ -194,6 +198,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
           .eq('id', true).maybeSingle();
         if (!isMounted || error || !data) return;
         const nextAppearance = { ...DEFAULT_HOME_APPEARANCE, ...data };
+        if (typeof nextAppearance.home_bg_color === 'string' && nextAppearance.home_bg_color.toUpperCase() === '#6819C8') {
+          nextAppearance.home_bg_color = '#1769D2';
+        }
         setHomeAppearance(nextAppearance);
         writeHomeAppearanceCache(nextAppearance);
       } catch (error) {

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
+import { Keyboard, KeyboardResize } from '@capacitor/keyboard';
 
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -60,6 +61,18 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     }
     return currentPath === route;
   });
+
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return;
+
+    // The Home search field should open the IME without resizing the Android
+    // WebView and shifting the entire Home layout. Other routes retain the
+    // normal native resize behavior so their forms remain keyboard-aware.
+    const mode = currentPath === '/' ? KeyboardResize.None : KeyboardResize.Native;
+    void Keyboard.setResizeMode({ mode }).catch((error) => {
+      console.warn('YUKU: mode resize keyboard gagal diperbarui.', error);
+    });
+  }, [currentPath]);
 
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;

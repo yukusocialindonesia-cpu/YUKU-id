@@ -765,7 +765,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         <section aria-label="Pilih jenis aktivitas" className={`${useAndroidMobileLayout ? "mt-1 pt-0.5" : "mt-2 pt-1"} sm:mt-4 sm:pt-3 ${useAndroidMobileLayout ? "yuku-explore-category-rail" : ""}`}>
           <div className={`${useAndroidMobileLayout ? "mb-1.5" : "mb-2"} flex items-center justify-between px-1`}>
             <p className="text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
-            <span className={`${useAndroidMobileLayout ? "hidden" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk melihat</span>
+            <span className={`${useAndroidMobileLayout ? "text-[9px] font-medium text-slate-400" : "text-[10px] font-medium text-slate-400"}`}>Geser untuk kategori lainnya →</span>
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
             <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[108px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
@@ -807,16 +807,6 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 );
               })}
             </div>
-            {useAndroidMobileLayout && showActivityScrollHint && (
-              <button
-                type="button"
-                aria-label="Lihat kategori aktivitas berikutnya"
-                onClick={() => activityCategoryRailRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#6819C8] text-white shadow-[0_2px_8px_rgba(40,12,80,0.24)] transition-transform active:scale-90"
-              >
-                <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
-              </button>
-            )}
           </div>
         </section>
         <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center px-1 sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">

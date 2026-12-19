@@ -185,10 +185,10 @@
     gap: 7px !important;
     padding: 6px !important;
     overflow: visible !important;
-    border: 1px solid #6418B8 !important;
+    border: 1px solid #E8E3ED !important;
     border-radius: 19px !important;
-    background: #6418B8 !important;
-    box-shadow: 0 4px 13px rgba(69, 20, 125, .16) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(42, 24, 61, .055) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option {

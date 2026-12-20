@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 
@@ -154,7 +154,7 @@ export default function App() {
   // Restore Jelajah's exact scroll position when returning from a Talent profile.
   // Enter Talent detail at the top immediately, regardless of whether it was opened
   // from Beranda or from a scrolled Jelajah list, so its header starts consistently.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousPath = previousPathRef.current;
     if (previousPath === '/talent/:id' && currentPath === '/talent') {
       window.requestAnimationFrame(() => {
@@ -162,20 +162,24 @@ export default function App() {
       });
     } else if (previousPath !== currentPath) {
       const enteringTalentDetail = currentPath === '/talent/:id';
-      window.scrollTo({ top: 0, behavior: enteringTalentDetail ? 'auto' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
 
-      // Native Android uses the app's <main> as a scroll container on some
-      // routes. Reset that container too; window.scrollTo alone leaves its
-      // previous scroll offset intact when returning to Community, placing
-      // the page content underneath the status bar.
+      // Apply the route reset before the browser paints the new page. Native
+      // Android scrolls inside the shared main element, not only window; doing
+      // this in a passive effect can briefly paint the old offset under the
+      // status bar after navigating back to another route.
       const mainScrollContainer = document.querySelector<HTMLElement>('.yuku-app-shell > main');
       if (mainScrollContainer) {
         mainScrollContainer.scrollTo({ top: 0, behavior: 'auto' });
       }
+
+      // Talent detail must always enter at the top, even if its previous
+      // route was Jelajah; Jelajah's return position is restored above.
+      if (enteringTalentDetail) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
     previousPathRef.current = currentPath;
-    // Keep Jelajah mounted after its first visit so returning from Beranda
-    // does not recreate the page or repeat its initial data-loading cycle.
     if (currentPath === '/talent') setKeepBrowseMounted(true);
   }, [currentPath]);
 

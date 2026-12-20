@@ -21,7 +21,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
-  // Mascots are Android-native only; mobile web and iOS retain the existing SVG icons.
+  // Use the compact category icon family on Android and mobile web for visual parity.
   const isAndroidNative = Capacitor.getPlatform() === 'android';
   const isCompactHomepage = isAndroidNative || isMobileViewport;
 
@@ -109,7 +109,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
               className={`yuku-home-activity-skeleton grid grid-cols-3 ${isCompactHomepage ? "gap-1.5" : "gap-2"} sm:grid-cols-4 sm:gap-3 lg:grid-cols-6`}
               aria-label="Memuat kategori teman"
             >
-              {Array.from({ length: isCompactHomepage ? 6 : 9 }, (_, index) => index + 1).map((i) => (
+              {Array.from({ length: 9 }, (_, index) => index + 1).map((i) => (
                 <div key={i} className={`yuku-home-activity-skeleton-card flex ${isCompactHomepage ? "min-h-[53px] flex-row gap-1.5 px-1.5 py-1" : "min-h-[112px] flex-col gap-3 px-2 py-3"} animate-pulse items-center justify-center rounded-2xl border border-[#F0EAF7] bg-white sm:min-h-[124px]`}>
                   <span className={`${isCompactHomepage ? "h-9 w-9" : "h-12 w-12"} rounded-2xl bg-[#F1E8FF]`} />
                   <span className="h-2 w-3/4 rounded-full bg-[#EAE3F2]" />

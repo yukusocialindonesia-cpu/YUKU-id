@@ -22,7 +22,7 @@
   .native-app .yuku-how-it-works [class*="bg-white/"],
   .native-app .yuku-booking-history [class*="bg-white/"],
   .native-app .yuku-app-profile [class*="bg-white/"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     opacity: 1 !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
@@ -34,7 +34,7 @@
   .native-app .yuku-app-profile input,
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -75,7 +75,7 @@
 
   .native-app .yuku-app-community [class*="bg-white/95"],
   .native-app .yuku-app-community [class*="bg-white/85"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
@@ -92,7 +92,7 @@
   }
 
   .native-app .yuku-app-community [class*="bg-gradient-to-br"][class*="from-amber-50"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
@@ -100,7 +100,7 @@
   .native-app .yuku-app-community textarea,
   .native-app .yuku-app-community input,
   .native-app .yuku-app-community select {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -122,8 +122,8 @@
     color: var(--yuku-text) !important;
   }
   .native-app .yuku-app-profile form {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;
@@ -143,7 +143,7 @@
   .native-app .yuku-app-profile input,
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
     box-shadow: none !important;
@@ -164,7 +164,7 @@
 /* Shared YUKU white + signature-purple language — Talent dashboard, mobile only. */
 @media (max-width: 767px) {
   .native-app .yuku-app-shell:has(.yuku-talent-dashboard) > main {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
   }
   .native-app .yuku-talent-dashboard {

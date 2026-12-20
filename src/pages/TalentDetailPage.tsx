@@ -624,7 +624,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (loading) {
     return (
-      <div className="py-8 bg-[#F4F4F6] sm:py-12">
+      <div className="py-8 bg-[var(--yuku-canvas)] sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="h-8 w-40 bg-slate-200 animate-pulse rounded-lg" />
           <div className="h-64 bg-slate-200 animate-pulse rounded-2xl" />
@@ -636,7 +636,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (errorMsg) {
     return (
-      <div className="py-16 bg-[#F4F4F6]">
+      <div className="py-16 bg-[var(--yuku-canvas)]">
         <div className="max-w-xl mx-auto px-4 text-center">
           <div className="p-5 rounded-2xl bg-white border border-rose-200 text-rose-900 text-xs space-y-3 shadow-sm">
             <AlertCircle className="w-8 h-8 text-rose-600 mx-auto" />
@@ -656,7 +656,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (!talent) {
     return (
-      <div className="py-16 bg-[#F4F4F6]">
+      <div className="py-16 bg-[var(--yuku-canvas)]">
         <div className="max-w-md mx-auto px-4 text-center bg-white p-7 rounded-2xl border border-[#E7E7EB] shadow-sm space-y-3">
           <Users className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="font-bold text-slate-800 text-base">Talent Tidak Ditemukan</h3>
@@ -675,7 +675,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   }
 
   return (
-    <div className="yuku-talent-detail w-full min-w-0 pt-[calc(max(var(--yuku-native-safe-top,env(safe-area-inset-top,0px)),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[#F4F4F6]">
+    <div className="yuku-talent-detail w-full min-w-0 pt-[calc(max(var(--yuku-native-safe-top,env(safe-area-inset-top,0px)),_24px)+0.5rem)] sm:pt-8 pb-[calc(max(env(safe-area-inset-bottom),_24px)+6rem)] lg:pb-12 bg-[var(--yuku-canvas)]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Back Link: visible on mobile because detail routes hide the bottom navigator. */}
         <button
@@ -872,7 +872,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       </div>
 
                       {talent.headline && (
-                        <p className="border-l-4 border-[#8B5CF6] bg-[#F4F4F6] rounded-r-xl px-3 py-2 text-sm text-[#3D1174]">
+                        <p className="border-l-4 border-[#8B5CF6] bg-[var(--yuku-canvas)] rounded-r-xl px-3 py-2 text-sm text-[#3D1174]">
                           {talent.headline}
                         </p>
                       )}
@@ -939,7 +939,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             <div className="hidden lg:block bg-white rounded-[26px] border border-[#E7E7EB] p-4 sm:p-6 md:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                 {/* Avatar */}
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[26px] overflow-hidden bg-[#F4F4F6] shrink-0 border-2 border-white shadow-[0_14px_32px_rgba(61,17,116,0.18)] ring-1 ring-[#E7E7EB] relative flex items-center justify-center">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[26px] overflow-hidden bg-[var(--yuku-canvas)] shrink-0 border-2 border-white shadow-[0_14px_32px_rgba(61,17,116,0.18)] ring-1 ring-[#E7E7EB] relative flex items-center justify-center">
                   {talent.avatarUrl && !avatarFailed && !talent.avatarUrl.includes('photo-1534528741775-53994a69daeb') ? (
                     <PhotoLightbox
                       src={talent.avatarUrl}
@@ -986,7 +986,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-3">
                     {!(reviews.length > 0 || (talent.reviewCount ?? 0) > 0) && (
-                      <span className="inline-flex items-center rounded-full bg-[#F4F4F6] border border-[#E7E7EB] px-2.5 py-0.5 text-[11px] font-bold text-[#6819C8]">Talent Baru</span>
+                      <span className="inline-flex items-center rounded-full bg-[var(--yuku-canvas)] border border-[#E7E7EB] px-2.5 py-0.5 text-[11px] font-bold text-[#6819C8]">Talent Baru</span>
                     )}
                   </div>
 
@@ -1101,7 +1101,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                         key={photo.id}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F4F4F6] border border-[#E7E7EB] text-left cursor-pointer shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2"
+                        className="group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[var(--yuku-canvas)] border border-[#E7E7EB] text-left cursor-pointer shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2"
                       >
                         <img
                           src={photo.media_url}
@@ -1160,7 +1160,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 )}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#E7E7EB] bg-[#F7F7F8] px-4 py-5 text-center sm:rounded-[24px]">
+              <div className="rounded-2xl border border-dashed border-[#E7E7EB] bg-[var(--yuku-canvas)] px-4 py-5 text-center sm:rounded-[24px]">
                 <ImageIcon className="mx-auto mb-2 h-6 w-6 text-purple-500" />
                 <p className="text-sm font-semibold text-slate-700">Galeri belum tersedia</p>
                 <p className="mt-1 text-xs text-slate-500">Talent ini belum mengunggah foto atau video tambahan.</p>
@@ -1214,7 +1214,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       return (
                         <div
                           key={actId}
-                          className="min-w-0 px-3 py-2.5 rounded-xl bg-[#F4F4F6] border border-[#E7E7EB] text-xs font-semibold text-purple-900"
+                          className="min-w-0 px-3 py-2.5 rounded-xl bg-[var(--yuku-canvas)] border border-[#E7E7EB] text-xs font-semibold text-purple-900"
                         >
                           {cat.title}
                         </div>
@@ -1278,7 +1278,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                               return (
                                 <div
                                   key={dayOpt.value}
-                                  className="px-3 py-2.5 rounded-xl bg-[#F7F7F8] border border-[#E7E7EB] flex items-center justify-between gap-2"
+                                  className="px-3 py-2.5 rounded-xl bg-[var(--yuku-canvas)] border border-[#E7E7EB] flex items-center justify-between gap-2"
                                 >
                                   <span className="font-bold text-slate-800">{dayOpt.label}</span>
                                   <span className="font-mono text-purple-900 font-semibold">
@@ -1529,7 +1529,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               </div>
             ) : !currentUser ? (
               <div className="py-6 text-center space-y-4 text-xs">
-                <div className="w-12 h-12 bg-[#F4F4F6] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 bg-[var(--yuku-canvas)] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
                   <Lock className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900">
@@ -1600,7 +1600,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 leading-relaxed text-[#53169D] shadow-sm">
+                <div className="rounded-2xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] p-4 leading-relaxed text-[#53169D] shadow-sm">
                   <strong>Ketentuan Layanan YUKU:</strong>{' '}
                   {bookingMode === 'offline'
                     ? 'Pertemuan tatap muka wajib dilakukan di area publik terbuka seperti kafe, mal, atau restoran.'
@@ -1752,7 +1752,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                     <label className="block font-bold text-slate-700 mb-1">
                       Perkiraan Total Biaya
                     </label>
-                    <div className="flex min-h-12 items-center rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-3 text-sm font-black text-[#53169D] shadow-inner sm:min-h-11 sm:p-2.5">
+                    <div className="flex min-h-12 items-center rounded-xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] p-3 text-sm font-black text-[#53169D] shadow-inner sm:min-h-11 sm:p-2.5">
                       {formatRupiah((selectedHourlyRate || 0) * durationHours)}
                     </div>
                   </div>
@@ -1847,10 +1847,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               Permintaan Booking Berhasil Dibuat
             </h4>
             
-            <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 text-left shadow-sm">
+            <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] p-4 text-left shadow-sm">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-500">Kode Booking Resmi:</span>
-                <span className="font-mono font-bold text-purple-900 bg-[#F4F4F6] px-2 py-0.5 rounded">
+                <span className="font-mono font-bold text-purple-900 bg-[var(--yuku-canvas)] px-2 py-0.5 rounded">
                   {createdBooking.booking_code}
                 </span>
               </div>

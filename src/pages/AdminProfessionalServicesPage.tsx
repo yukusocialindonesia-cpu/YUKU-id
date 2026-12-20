@@ -172,11 +172,11 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
 
   return (
     <main className="w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-12">
-      <header className="bg-gradient-to-br from-[#3D1174] to-[#5416B8] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
+      <header className="bg-gradient-to-br from-[#3D1174] to-[#5416B8] px-4 py-6 text-white"><div className="mx-auto w-full min-w-0 max-w-5xl">
         <button onClick={() => onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
         <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200">YUKU Admin · Talent</p><h1 className="mt-1 text-xl font-extrabold">Review Jasa Profesional</h1><p className="mt-2 text-xs text-violet-100">Periksa dokumen dan kelayakan layanan sebelum dipublikasikan.</p></div><button onClick={() => void load()} disabled={loading} className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div>
       </div></header>
-      <div className="mx-auto max-w-5xl px-4">
+      <div className="mx-auto w-full min-w-0 max-w-5xl px-4">
         <div className="-mt-4 flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
           {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-[10px] font-bold ${filter === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
         </div>

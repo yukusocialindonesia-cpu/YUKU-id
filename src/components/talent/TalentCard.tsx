@@ -97,7 +97,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         role="button"
         tabIndex={0}
         aria-label={`Lihat profil ${talent.name}`}
-        className={`yuku-talent-card-compact group relative min-w-0 overflow-hidden ${browseCompact ? "rounded-2xl" : "rounded-[20px]"} bg-white shadow-[0_5px_18px_rgba(104, 25, 200,0.12)] ring-1 ring-[#E7E7EB] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]`}
+        className={`yuku-talent-card-compact group relative min-w-0 overflow-hidden ${browseCompact ? "rounded-2xl" : "rounded-[20px]"} bg-[var(--yuku-surface)] shadow-[0_5px_18px_rgba(104, 25, 200,0.12)] ring-1 ring-[var(--yuku-border)] cursor-pointer transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]`}
       >
         <div className={`relative ${browseCompact ? "aspect-[5/6]" : "aspect-[4/5]"} w-full overflow-hidden bg-[#F4F4F6]`}>
           {hasRealPhoto ? (
@@ -117,7 +117,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           )}
           <div className={`absolute inset-x-0 bottom-0 ${browseCompact ? "h-[54%]" : "h-[58%]"} bg-gradient-to-t from-[#3D1174]/[0.88] via-[#5B2B86]/[0.48] via-55% to-transparent`} />
           {isNew && (
-            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-1 text-[8px] font-extrabold leading-none tracking-wide text-[#6819C8] shadow-sm">
+            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-[var(--yuku-surface)]/95 px-1.5 py-1 text-[8px] font-extrabold leading-none tracking-wide text-[#6819C8] shadow-sm">
               BARU
             </span>
           )}
@@ -130,7 +130,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
           <div className={`yuku-talent-card-compact-content absolute ${browseCompact ? "inset-x-2 bottom-2" : "inset-x-3 bottom-3"} text-white`}>
             {!servicesAfterName && activityLabels.length > 0 && (
               <div className="mb-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-[var(--yuku-surface)]/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
               </div>
@@ -142,13 +142,13 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </h3>
                 {talent.isVerified === true && <VerifiedBadge />}
               </div>
-              <span aria-hidden="true" title="Lihat profil" className={`inline-flex shrink-0 items-center justify-center rounded-full border border-white/95 bg-white font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "h-7 w-7" : "min-h-9 gap-1 px-3 text-[11px]"}`}>
+              <span aria-hidden="true" title="Lihat profil" className={`inline-flex shrink-0 items-center justify-center rounded-full border border-white/95 bg-[var(--yuku-surface)] font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "h-7 w-7" : "min-h-9 gap-1 px-3 text-[11px]"}`}>
                 {compactCta ? <ArrowUpRight className="h-4 w-4" /> : <>Lihat Profil <ArrowRight className="h-3 w-3" /></>}
               </span>
             </div>
             {servicesAfterName && activityLabels.length > 0 && (
               <div className="mt-1.5 flex max-w-full items-center gap-1 overflow-hidden">
-                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
+                <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-[var(--yuku-surface)]/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
               </div>
@@ -197,7 +197,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       role="button"
       tabIndex={0}
       aria-label={`Lihat profil ${talent.name}`}
-      className="group relative h-full min-w-0 bg-white rounded-xl sm:rounded-[26px] overflow-hidden border border-[#E7E7EB] shadow-[0_5px_18px_rgba(36,33,42,0.06)] hover:shadow-[0_14px_30px_rgba(36,33,42,0.10)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[#E7E7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
+      className="group relative h-full min-w-0 bg-[var(--yuku-surface)] rounded-xl sm:rounded-[26px] overflow-hidden border border-[var(--yuku-border)] shadow-[0_5px_18px_rgba(36,33,42,0.06)] hover:shadow-[0_14px_30px_rgba(36,33,42,0.10)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300 cursor-pointer flex flex-col ring-1 ring-[var(--yuku-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8]"
     >
       {/* Media */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F4F6]">
@@ -225,7 +225,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
 
         {/* Badge mode di kiri dan BARU di kanan, sejajar di bagian atas foto. */}
         {serviceModeLabel(talent.serviceMode, priceMode) && (
-          <span className={`absolute top-3 left-3 max-w-[68%] truncate rounded-full border border-white/55 bg-white/20 px-2 py-1 text-[9.5px] font-bold text-white backdrop-blur-sm ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/90' : 'bg-[#260D3D]/70'}`}>
+          <span className={`absolute top-3 left-3 max-w-[68%] truncate rounded-full border border-white/55 bg-[var(--yuku-surface)]/20 px-2 py-1 text-[9.5px] font-bold text-white backdrop-blur-sm ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/90' : 'bg-[#260D3D]/70'}`}>
             {serviceModeLabel(talent.serviceMode, priceMode)}
           </span>
         )}
@@ -251,7 +251,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
       {(availableToday || hasVoice || hasVideo || hasPhoto) && (
         <div className="px-2.5 pt-1 sm:px-5 sm:pt-3 flex flex-wrap gap-1.5">
           {availableToday && (
-            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[#4B286D] text-[10.5px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 h-6 pl-2 pr-2.5 rounded-full bg-[#F4F4F6] border border-[var(--yuku-border)] text-[#4B286D] text-[10.5px] font-semibold">
               <span className="relative flex shrink-0 w-1.5 h-1.5">
                 <span className="absolute inset-0 rounded-full bg-[#8B5CF6] opacity-40 animate-ping motion-reduce:animate-none" />
                 <span className="relative w-1.5 h-1.5 rounded-full bg-[#6819C8]" />
@@ -260,17 +260,17 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </span>
           )}
           {hasVoice && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[var(--yuku-border)] px-2 py-0.5 rounded-full">
               <Mic className="w-3 h-3" /> Voice
             </span>
           )}
           {hasVideo && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[var(--yuku-border)] px-2 py-0.5 rounded-full">
               <Video className="w-3 h-3" /> Video
             </span>
           )}
           {hasPhoto && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#53169D] bg-[#F4F4F6] border border-[var(--yuku-border)] px-2 py-0.5 rounded-full">
               <ImageIcon className="w-3 h-3" /> Foto
             </span>
           )}
@@ -307,7 +307,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             {talent.interests.slice(0, 3).map((item) => (
               <span
                 key={item}
-                className="text-[11px] max-sm:text-[10.5px] font-medium text-[#53169D] bg-[#F4F4F6] border border-[#E7E7EB] px-2 max-sm:px-1.5 py-0.5 rounded-full"
+                className="text-[11px] max-sm:text-[10.5px] font-medium text-[#53169D] bg-[#F4F4F6] border border-[var(--yuku-border)] px-2 max-sm:px-1.5 py-0.5 rounded-full"
               >
                 {item}
               </span>
@@ -316,7 +316,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
         )}
 
         <div className="mt-auto pt-3 max-sm:mt-auto max-sm:pt-1">
-          <div className="pt-3 max-sm:pt-1 border-t border-[#E7E7EB] flex items-center justify-between gap-3">
+          <div className="pt-3 max-sm:pt-1 border-t border-[var(--yuku-border)] flex items-center justify-between gap-3">
             {showPrice && <div>
               <span className="text-[11px] text-slate-400 block font-medium">Mulai dari</span>
               <div className="text-sm sm:text-base font-black text-[#3D1174] tabular-nums leading-tight">

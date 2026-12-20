@@ -799,9 +799,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-flow: row !important;
     grid-auto-columns: auto !important;
-    grid-auto-rows: 58px !important;
+    grid-auto-rows: 53px !important;
     align-content: start !important;
-    gap: 7px !important;
+    gap: 6px !important;
     overflow: visible !important;
     padding: 0 !important;
   }
@@ -811,9 +811,9 @@
     box-sizing: border-box !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 58px !important;
-    height: 58px !important;
-    max-height: 58px !important;
+    min-height: 53px !important;
+    height: 53px !important;
+    max-height: 53px !important;
     flex: none !important;
     flex-direction: row !important;
     justify-content: flex-start !important;
@@ -847,9 +847,9 @@
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
     white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    font-size: 10px !important;
-    line-height: 1.15 !important;
+    overflow-wrap: break-word !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
     text-align: left !important;
   }
 

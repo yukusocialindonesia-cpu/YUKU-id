@@ -413,13 +413,9 @@
     padding: 0 !important;
   }
 
-  .native-app .yuku-app-home .yuku-home-promo > div > div.relative,
-  .native-app .yuku-app-home .yuku-home-promo [class*="promotion-poster"] {
-    overflow: hidden !important;
-    border: 1px solid #E7E1ED !important;
-    border-radius: 17px !important;
-    box-shadow: 0 5px 14px rgba(42, 24, 61, .06) !important;
-  }
+  /* The shared PromotionPosterFrame owns the only poster border and radius.
+     Do not frame the carousel wrapper as well, or Android Beranda gets a
+     visibly oversized double frame compared with Jelajah. */
 
   .native-app .yuku-app-home nav[aria-label="Informasi lainnya"] {
     margin: 8px 12px 20px !important;

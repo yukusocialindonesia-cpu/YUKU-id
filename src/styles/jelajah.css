@@ -368,13 +368,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   .native-app .yuku-app-explore div[aria-label="Filter mode layanan"] button {
     min-height: 40px !important;
   }
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
-    max-height: 124px !important;
-    overflow: hidden !important;
-  }
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    max-height: 124px !important;
-  }
+
 }
 
 
@@ -540,19 +534,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     line-height: 1.15 !important;
   }
 
-  html:not(.native-app) .yuku-app-explore section[aria-label="Promosi YUKU"] {
-    margin-top: 8px !important;
-    margin-bottom: 6px !important;
-    max-height: 100px !important;
-    overflow: hidden !important;
-  }
 
-  html:not(.native-app) .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    height: 96px !important;
-    min-height: 96px !important;
-    max-height: 96px !important;
-    border-radius: 14px !important;
-  }
 
   html:not(.native-app) .yuku-app-explore section[aria-label="Daftar Talent"] > div:first-child {
     gap: 8px !important;
@@ -594,18 +576,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     row-gap: 4px !important;
   }
 
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] {
-    margin-top: 8px !important;
-    margin-bottom: 6px !important;
-    max-height: 100px !important;
-    overflow: hidden !important;
-  }
 
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    height: 96px !important;
-    min-height: 96px !important;
-    max-height: 96px !important;
-  }
 }
 
 
@@ -645,11 +616,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     box-shadow: 0 3px 9px rgba(104, 25, 200, 0.16) !important;
   }
 
-  .native-app .yuku-app-explore section[aria-label="Promosi YUKU"] > div {
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
-    border-radius: 18px !important;
-    box-shadow: 0 5px 15px rgba(48, 28, 68, 0.10) !important;
-  }
+
 
   .native-app .yuku-app-explore select[aria-label="Urutkan talent"] {
     border-radius: 999px !important;

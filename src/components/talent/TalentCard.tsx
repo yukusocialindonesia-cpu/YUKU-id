@@ -116,25 +116,16 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
             </div>
           )}
           <div className={`absolute inset-x-0 bottom-0 ${browseCompact ? "h-[54%]" : "h-[58%]"} bg-gradient-to-t from-[#3D1174]/[0.88] via-[#5B2B86]/[0.48] via-55% to-transparent`} />
-          {serviceModeLabel(talent.serviceMode, priceMode) && (
-            <span className={`absolute left-2 top-2 inline-flex max-w-[68%] items-center rounded-full border border-white/55 px-1 py-0 text-[8px] font-extrabold leading-tight text-white shadow-[0_0_12px_rgba(121,40,202,0.55)] backdrop-blur ${serviceModeLabel(talent.serviceMode, priceMode) === 'Offline (IRL)' ? 'bg-[#7928CA]/95' : 'bg-[#260D3D]/70'}`}>
-              <span className="truncate">{serviceModeLabel(talent.serviceMode, priceMode)}</span>
+          {isNew && (
+            <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-1.5 py-1 text-[8px] font-extrabold leading-none tracking-wide text-[#6819C8] shadow-sm">
+              BARU
             </span>
           )}
-          {((showAvailabilityBadge && availableToday) || isNew) && (
-            <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
-              {showAvailabilityBadge && availableToday && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-[#123C2C]/90 px-2 py-1 text-[8px] font-extrabold leading-none tracking-wide text-white shadow-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#8EF0B2]" />
-                  TERSEDIA
-                </span>
-              )}
-              {isNew && (
-                <span className="inline-flex items-center rounded-full bg-white/95 px-1.5 py-1 text-[8px] font-extrabold leading-none tracking-wide text-[#6819C8] shadow-sm">
-                  BARU
-                </span>
-              )}
-            </div>
+          {showAvailabilityBadge && availableToday && (
+            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/70 bg-[#123C2C]/90 px-2 py-1 text-[8px] font-extrabold leading-none tracking-wide text-white shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8EF0B2]" />
+              TERSEDIA
+            </span>
           )}
           <div className={`yuku-talent-card-compact-content absolute ${browseCompact ? "inset-x-2 bottom-2" : "inset-x-3 bottom-3"} text-white`}>
             {!servicesAfterName && activityLabels.length > 0 && (
@@ -142,9 +133,6 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
-                {activityLabels.length > 1 && (
-                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[8.5px] font-semibold text-white">+{activityLabels.length - 1}</span>
-                )}
               </div>
             )}
             <div className="flex min-w-0 items-center justify-between gap-2">
@@ -163,9 +151,6 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 <span title={activityLabels[0]} className="max-w-[calc(100%-2rem)] truncate rounded-full border border-white/25 bg-white/15 px-2 py-0.5 text-[8.5px] font-semibold text-white/95 backdrop-blur">
                   {activityLabels[0]}
                 </span>
-                {activityLabels.length > 1 && (
-                  <span title={activityLabels.slice(1).join(', ')} className="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 text-[8.5px] font-semibold text-white">+{activityLabels.length - 1}</span>
-                )}
               </div>
             )}
             {showHeadline && talent.headline && (

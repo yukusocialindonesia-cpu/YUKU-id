@@ -797,25 +797,31 @@
   html:not(.native-app) .yuku-app-home .yuku-home-activity-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
     grid-auto-columns: auto !important;
-    gap: 5px !important;
+    grid-auto-rows: 58px !important;
+    align-content: start !important;
+    gap: 7px !important;
     overflow: visible !important;
     padding: 0 !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+    display: flex !important;
+    box-sizing: border-box !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 53px !important;
-    height: 53px !important;
-    flex: initial !important;
+    min-height: 58px !important;
+    height: 58px !important;
+    max-height: 58px !important;
+    flex: none !important;
     flex-direction: row !important;
     justify-content: flex-start !important;
     align-items: center !important;
-    gap: 5px !important;
-    padding: 4px 5px !important;
+    gap: 6px !important;
+    padding: 5px 6px !important;
+    overflow: hidden !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 7px rgba(40, 20, 70, .045) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-card > .yuku-activity-icon {

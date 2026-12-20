@@ -1958,7 +1958,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] sm:py-7">
+    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-2 sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
       <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-10">

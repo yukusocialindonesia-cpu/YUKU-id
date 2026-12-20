@@ -324,7 +324,8 @@
   }
 
   .native-app .yuku-talent-dashboard {
-    padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + .5rem)) !important;
+    /* Android shell owns the status-bar inset; this is only page content spacing. */
+    padding-top: 8px !important;
     background: #fff !important;
   }
 

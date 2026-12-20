@@ -59,7 +59,7 @@
 }
 .native-app .yuku-app-profile {
   /* The shared app main owns the status-bar inset; this is content spacing only. */
-  padding-top: max(32px, calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + 12px)) !important;
+  padding-top: 8px !important;
   padding-right: 0 !important;
   padding-bottom: 0 !important;
   padding-left: 0 !important;

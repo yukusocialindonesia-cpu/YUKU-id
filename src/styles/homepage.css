@@ -22,7 +22,7 @@
   html:not(.native-app) .yuku-talent-detail [class*="bg-[#F6F1FF]"],
   html:not(.native-app) .yuku-talent-detail [class*="bg-purple-50"],
   html:not(.native-app) .yuku-talent-detail [class*="bg-purple-50/"] {
-    background: #F8F3FC !important;
+    background: var(--yuku-canvas) !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-white/85"],

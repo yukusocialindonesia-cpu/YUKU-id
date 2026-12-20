@@ -23,6 +23,7 @@ interface NativeHomeHeroProps {
   searchValue: string;
   onSearchValueChange: (value: string) => void;
   onSearch: () => void;
+  showCta?: boolean;
   backgroundImageUrl?: string | null;
   backgroundPosition?: string;
 }
@@ -36,6 +37,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
   searchValue,
   onSearchValueChange,
   onSearch,
+  showCta = true,
   backgroundImageUrl,
   backgroundPosition = '50% 50%',
 }) => (
@@ -58,11 +60,13 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
           aria-label="Cari aktivitas atau kota"
         />
       </form>
-      <div className="yuku-unified-home-cta-row" style={{ justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start' }}>
-        <button type="button" className="yuku-unified-home-cta" onClick={onSearch}>
-          {settings.home_cta_text || 'Mulai jelajah Teman Aktivitas'} <span aria-hidden="true">→</span>
-        </button>
-      </div>
+      {showCta && (
+        <div className="yuku-unified-home-cta-row" style={{ justifyContent: settings.home_text_align === 'center' ? 'center' : 'flex-start' }}>
+          <button type="button" className="yuku-unified-home-cta" onClick={onSearch}>
+            {settings.home_cta_text || 'Mulai jelajah Teman Aktivitas'} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )}
     </div>
 
     <div

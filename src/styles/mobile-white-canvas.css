@@ -23,8 +23,14 @@
   .yuku-app-community,
   .yuku-app-profile,
   .yuku-talent-dashboard,
-  .yuku-admin-workspace,
-  .yuku-professional-services-page {
+  .yuku-admin-workspace {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+
+  /* Professional Services has a deliberate purple gradient header.
+     Keep only its outer page canvas white; do not flatten the header. */
+  .min-h-screen:has(> .yuku-professional-services-page) {
     background-color: #FFFFFF !important;
     background-image: none !important;
   }

@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   if (isAuthLoading) {
     return (
       <header
-        className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}
+        className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-[var(--yuku-surface)] lg:bg-[var(--yuku-surface)] backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[var(--yuku-border)] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}
         aria-busy="true"
       >
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[#E7E7EB] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}>
+    <header className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[var(--yuku-border)] bg-[var(--yuku-surface)]/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[var(--yuku-border)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
         <div className="flex items-center justify-between gap-4 xl:gap-6 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
@@ -240,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/riwayat-booking'
                           ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                          : 'bg-[var(--yuku-surface)] text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Lihat riwayat booking dan status pesanan customer"
                     >
@@ -253,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/verifikasi-ktp'
                           ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                          : 'bg-[var(--yuku-surface)] text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Ajukan atau periksa status verifikasi e-KTP customer"
                     >
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => setIsAccountMenuOpen((prev) => !prev)}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-[#F4F4F6] hover:bg-[#F4F4F6] border border-[#E7E7EB] rounded-lg transition-colors cursor-pointer"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-[#F4F4F6] hover:bg-[#F4F4F6] border border-[var(--yuku-border)] rounded-lg transition-colors cursor-pointer"
                     aria-expanded={isAccountMenuOpen}
                     aria-haspopup="menu"
                   >
@@ -287,7 +287,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   {isAccountMenuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 mt-3 w-56 bg-white/90 backdrop-blur-2xl rounded-2xl border border-[#E7E7EB] shadow-[0_18px_44px_-24px_rgba(36,33,42,0.16)] ring-1 ring-[#E7E7EB] py-2 z-50"
+                      className="absolute right-0 mt-3 w-56 bg-[var(--yuku-surface)]/90 backdrop-blur-2xl rounded-2xl border border-[var(--yuku-border)] shadow-[0_18px_44px_-24px_rgba(36,33,42,0.16)] ring-1 ring-[var(--yuku-border)] py-2 z-50"
                     >
                       <div className="px-3.5 py-2 border-b border-slate-100">
                         <div className="text-xs font-bold text-slate-900 truncate">{displayName}</div>
@@ -466,10 +466,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {isMobileMenuOpen && (
         <div
           id="yuku-mobile-navigation"
-          className="lg:hidden border-t border-slate-100 bg-white px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(104, 25, 200,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
+          className="lg:hidden border-t border-slate-100 bg-[var(--yuku-surface)] px-3 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_24px_50px_-28px_rgba(104, 25, 200,0.18)] backdrop-blur-2xl max-h-[calc(100dvh-3.5rem-4rem-env(safe-area-inset-bottom))] min-[376px]:max-h-[calc(100dvh-3.75rem-4rem-env(safe-area-inset-bottom))] min-[431px]:max-h-[calc(100dvh-4rem-4rem-env(safe-area-inset-bottom))] md:max-h-[calc(100dvh-4rem)] lg:max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150"
         >
           {currentUser && (
-            <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-[0_10px_25px_-18px_rgba(104, 25, 200,0.14)]">
+            <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[var(--yuku-border)] bg-[var(--yuku-surface)] p-3 shadow-[0_10px_25px_-18px_rgba(104, 25, 200,0.14)]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#6819C8] text-white flex items-center justify-center text-xs font-bold">
                   {displayName.charAt(0).toUpperCase()}

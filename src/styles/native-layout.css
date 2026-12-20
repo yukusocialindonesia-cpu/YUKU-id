@@ -634,8 +634,8 @@ html:not(.native-app) .yuku-app-home {
   .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
-    background-color: #FFFFFF !important;
-    background: #FFFFFF !important;
+    background-color: var(--yuku-canvas) !important;
+    background: var(--yuku-canvas) !important;
   }
 
   .native-app .yuku-home-feed :where(.yuku-home-service-mode-card) {
@@ -662,14 +662,14 @@ html:not(.native-app) .yuku-app-home {
   html,
   body,
   #root {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
   body {
     background: var(--yuku-canvas) !important;
   }
   .yuku-app-shell {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
   .yuku-app-header {
     background: #FFFFFF !important;
@@ -682,7 +682,7 @@ html:not(.native-app) .yuku-app-home {
   .yuku-app-explore,
   .yuku-app-community,
   .yuku-app-profile {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
   .yuku-home-feed :where(.yuku-home-service-mode-card) {
@@ -947,7 +947,7 @@ html:not(.native-app) .yuku-app-home {
 
   /* Same neutral page canvas and the same framed banner as native Android. */
   html:not(.native-app) .yuku-app-home {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
 }
 
@@ -1048,8 +1048,8 @@ html:not(.native-app) .yuku-app-home {
   .native-app body:has(.yuku-login-page) .yuku-app-shell,
   .native-app body:has(.yuku-login-page) .yuku-app-shell > main,
   .native-app .yuku-login-page {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
 }

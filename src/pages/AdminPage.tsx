@@ -1188,7 +1188,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         });
         if (blob.size > 5 * 1024 * 1024) throw new Error('Hasil penyesuaian gambar melebihi 5 MB. Gunakan gambar dengan ukuran file lebih kecil.');
         const extension = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
-        const baseName = file.name.replace(/\\.[^.]+$/, '');
+        const baseName = file.name.replace(/\.[^.]+$/, '');
         uploadFile = new File([blob], `${baseName}-16x5.${extension}`, { type: blob.type, lastModified: Date.now() });
       }
 

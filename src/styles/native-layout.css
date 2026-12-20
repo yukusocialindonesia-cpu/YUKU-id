@@ -92,11 +92,15 @@
    The global text-size floor is intended for page content, not persistent tab labels. */
 /* Native dock typography is defined once in the canonical dock rule below. */
 
-/* Android 15+ / target SDK 35+ is edge-to-edge. The shared main boundary
-   reserves exactly one top inset for ordinary routes. Beranda owns its hero
-   inset; Jelajah owns it inside the sticky filter surface. */
-.native-android .yuku-app-shell > main:not(:has(.yuku-app-home)):not(:has(.yuku-app-explore)) {
+/* Android status-bar safe area has one owner: the outer app shell.
+   Keeping it outside the route scrollport prevents scroll restoration,
+   sticky headers and route-specific wrappers from moving content under the clock. */
+.native-android .yuku-app-shell {
   padding-top: var(--yuku-native-safe-top) !important;
+  background-color: #FFFFFF !important;
+}
+.native-android .yuku-app-shell > main {
+  padding-top: 0 !important;
   background-image: none !important;
 }
 

@@ -719,7 +719,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   };
 
   if (isAuthLoading) return (
-    <main className="flex min-h-[70vh] items-center justify-center bg-[#F7F7F8] px-4 py-12" aria-live="polite">
+    <main className="flex min-h-[70vh] items-center justify-center bg-[var(--yuku-canvas)] px-4 py-12" aria-live="polite">
       <section className="rounded-2xl border border-[#E7E7EB] bg-white p-6 text-center shadow-sm">
         <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#6819C8]" />
         <h1 className="mt-3 text-base font-extrabold text-slate-900">Memeriksa sesi akun...</h1>
@@ -731,7 +731,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className={`relative isolate w-full min-w-0 bg-[#F7F7F8] ${isAndroidApp ? "py-4 pt-[72px]" : "py-7 sm:py-12"}`}>
+    <div className={`relative isolate w-full min-w-0 bg-[var(--yuku-canvas)] ${isAndroidApp ? "py-4 pt-[72px]" : "py-7 sm:py-12"}`}>
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         <>
         {/* Header */}

@@ -291,6 +291,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       <div className="yuku-home-purple-stage" style={homeBackgroundStyle}>
       <NativeHomeHero
+        showCta={false}
         settings={homeAppearance}
         backgroundImageUrl={homeBackgroundImageUrl}
         backgroundPosition={`${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`}

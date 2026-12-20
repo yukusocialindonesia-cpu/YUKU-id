@@ -1,0 +1,42 @@
+/* YUKU unified page canvas — final page-level color authority.
+   Keep page backgrounds neutral and consistent without flattening cards,
+   headers, hero artwork, branded gradients, or semantic status surfaces. */
+:root {
+  --yuku-canvas: #F8F8FA;
+  --yuku-background: #F8F8FA;
+  --yuku-page-border: #E7E7EB;
+}
+
+html,
+body,
+#root {
+  background-color: #F8F8FA !important;
+}
+
+.yuku-app-shell,
+.yuku-app-shell > main,
+.yuku-page-canvas,
+.yuku-app-home,
+.yuku-home-feed,
+.yuku-app-explore,
+.yuku-app-community,
+.yuku-app-profile,
+.yuku-talent-dashboard,
+.yuku-admin-workspace {
+  background-color: #F8F8FA !important;
+}
+
+/* Normalize only full-page legacy gray wrappers. Small gray controls,
+   selected states, info blocks, and card surfaces remain component-owned. */
+.min-h-screen[class~="bg-[#F7F7F8]"],
+.min-h-screen[class~="bg-[#F4F4F6]"],
+.min-h-screen[class~="bg-[#F8F8FA]"],
+.relative.isolate.min-h-screen[class~="bg-[#F7F7F8]"],
+.relative.isolate.min-h-screen[class~="bg-[#F4F4F6]"] {
+  background-color: #F8F8FA !important;
+}
+
+/* The app header and cards are intentional white surfaces. */
+.yuku-app-header {
+  background-color: #FFFFFF !important;
+}

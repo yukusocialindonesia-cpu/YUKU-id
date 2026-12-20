@@ -110,7 +110,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </header>
       )}
 
-      <main className="min-w-0 w-full flex-1 overflow-x-clip">
+      <main className="min-w-0 w-full flex-1">
         {children}
         {!isAuthLoading && role !== 'customer' && currentPath !== '/' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
           <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>

@@ -100,23 +100,23 @@
 }
 
 @media (max-width: 767px) {
-  .native-app .yuku-app-shell:has(.yuku-app-home) {
+  .native-app .yuku-app-shell.yuku-route-home {
     position: relative;
     isolation: isolate;
     background: #FFFFFF !important;
   }
 
-  .native-app .yuku-app-shell:has(.yuku-app-home)::before {
+  .native-app .yuku-app-shell.yuku-route-home::before {
     content: none !important;
     display: none !important;
   }
 
-  .native-app .yuku-app-shell:has(.yuku-app-home) > header,
-  .native-app .yuku-app-shell:has(.yuku-app-home) > .yuku-app-header {
+  .native-app .yuku-app-shell.yuku-route-home > header,
+  .native-app .yuku-app-shell.yuku-route-home > .yuku-app-header {
     display: none !important;
   }
 
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home {
     position: relative;
     background: #FFFFFF !important;

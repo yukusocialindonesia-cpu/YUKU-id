@@ -38,10 +38,10 @@ html, body, #root {
    This rule follows the generic native canvas rules inside this file. The file is
    imported after homepage.css, but before the Android hero, parity, header and desktop styles. */
 @media (max-width: 767px) {
-  .native-app body:has(.yuku-app-home),
-  .native-app #root:has(.yuku-app-home),
-  .native-app .yuku-app-shell:has(.yuku-app-home),
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app body:has(.yuku-app-shell.yuku-route-home),
+  .native-app #root:has(.yuku-app-shell.yuku-route-home),
+  .native-app .yuku-app-shell.yuku-route-home,
+  .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home,
   .native-app .yuku-app-home.yuku-home-feed {
     background: #FFFFFF !important;
@@ -308,7 +308,7 @@ html, body, #root {
    The header owns its status-bar safe area; the main scrollport starts
    at the top so the hero artwork remains behind the brand row.
    ========================================================= */
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+.native-app .yuku-app-shell.yuku-route-home > main {
   padding-top: 0 !important;
 }
 /* Android Beranda header geometry is defined once in the native-android block below. */

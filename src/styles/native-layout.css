@@ -3,13 +3,13 @@
 /* Native app: make the shared main area the actual vertical scroll
    container. The fixed bottom tabs stay outside it, so content can move
    completely above the navigation instead of scrolling behind it. */
-.native-app .yuku-app-shell:has(.yuku-app-home) {
+.native-app .yuku-app-shell.yuku-route-home {
   height: 100dvh !important;
   min-height: 100dvh !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
 }
-.native-app .yuku-app-shell:has(.yuku-app-home) > main {
+.native-app .yuku-app-shell.yuku-route-home > main {
   flex: 1 1 0% !important;
   min-height: 0 !important;
   margin-bottom: 0 !important;
@@ -101,7 +101,7 @@
   padding-top: var(--yuku-native-safe-top) !important;
   background-color: #FFFFFF !important;
 }
-.native-android .yuku-app-shell:has(.yuku-app-home) {
+.native-android .yuku-app-shell.yuku-route-home {
   padding-top: 0 !important;
 }
 .native-android .yuku-app-shell > main {
@@ -327,13 +327,13 @@ html {
 
 /* Native Jelajah: make its own main element the scrollport so the two filter
    rows remain sticky while the title and talent catalogue scroll underneath. */
-.native-app .yuku-app-shell:has(.yuku-app-explore) {
+.native-app .yuku-app-shell.yuku-route-explore {
   height: 100dvh !important;
   min-height: 100dvh !important;
   padding-bottom: 0 !important;
   overflow: hidden !important;
 }
-.native-app .yuku-app-shell:has(.yuku-app-explore) > main {
+.native-app .yuku-app-shell.yuku-route-explore > main {
   flex: 1 1 0% !important;
   background-color: #F7F7F8 !important;
   min-height: 0 !important;
@@ -353,10 +353,10 @@ html {
   scroll-padding-top: 0;
   scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px));
 }
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-app-explore {
+.native-app .yuku-app-shell.yuku-route-explore .yuku-app-explore {
   padding-bottom: 0 !important;
 }
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+.native-app .yuku-app-shell.yuku-route-explore .yuku-explore-filter-sticky {
   position: sticky !important;
   display: flow-root !important;
   width: 100vw !important;
@@ -394,12 +394,12 @@ html {
 }
 
 /* Native Beranda uses the neutral canvas; content layers stay transparent. */
-.native-app body:has(.yuku-app-home) {
+.native-app body:has(.yuku-app-shell.yuku-route-home) {
   background-image: none !important;
 }
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
+.native-app body:has(.yuku-app-shell.yuku-route-home) #root,
+.native-app body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell,
+.native-app body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell > main,
 .native-app .yuku-app-home {
   background: transparent !important;
 }
@@ -415,7 +415,7 @@ html {
 /* WEB — shared YUKU lavender identity (native app is intentionally excluded).
    Beranda uses the existing lightweight SVG artwork; Jelajah keeps a calm
    lavender canvas and opaque filter controls. Cards remain white. */
-html:not(.native-app) body:has(.yuku-app-home) {
+html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
   background-color: #F7F7F8 !important;
   background-image: none !important;
   background-position: center -50px !important;
@@ -423,8 +423,8 @@ html:not(.native-app) body:has(.yuku-app-home) {
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
-html:not(.native-app) body:has(.yuku-app-home) #root,
-html:not(.native-app) body:has(.yuku-app-home) #root > div,
+html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) #root,
+html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) #root > div,
 html:not(.native-app) .yuku-app-home {
   background-color: transparent !important;
   background-image: none !important;
@@ -442,7 +442,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
    at the same top edge as native Android. The filter becomes the top sticky row.
    Desktop navigation and all native-app rules remain unchanged. */
 @media (max-width: 767px) {
-  html:not(.native-app) body:has(.yuku-app-explore) .yuku-app-header {
+  html:not(.native-app) body:has(.yuku-app-shell.yuku-route-explore) .yuku-app-header {
     display: none !important;
   }
   html:not(.native-app) .yuku-explore-filter-sticky {
@@ -472,7 +472,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     object-fit: contain !important;
   }
 
-  html:not(.native-app) body:has(.yuku-app-home) {
+  html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
     background-color: #F7F7F8 !important;
     background-image: none !important;
     background-position: center -50px !important;
@@ -481,14 +481,14 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     background-attachment: fixed !important;
   }
 
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) {
+  html:not(.native-app) .yuku-app-shell.yuku-route-home {
     height: 100dvh !important;
     min-height: 100dvh !important;
     padding-bottom: 0 !important;
     overflow: hidden !important;
   }
 
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
     flex: 1 1 0% !important;
     min-height: 0 !important;
     margin-bottom: 0 !important;
@@ -631,10 +631,10 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 /* Beranda native: remove the decorative glass/wave canvas entirely.
    Use one opaque lavender surface so sections feel like one page. */
 @media (max-width: 767px) {
-  .native-app body:has(.yuku-app-home),
-  .native-app body:has(.yuku-app-home) #root,
-  .native-app .yuku-app-shell:has(.yuku-app-home),
-  .native-app .yuku-app-shell:has(.yuku-app-home) > main,
+  .native-app body:has(.yuku-app-shell.yuku-route-home),
+  .native-app body:has(.yuku-app-shell.yuku-route-home) #root,
+  .native-app .yuku-app-shell.yuku-route-home,
+  .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home,
   .native-app .yuku-home-feed {
     background-color: #FFFFFF !important;
@@ -831,7 +831,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   /* The shell already reserves room for the floating five-tab dock.
      Match the native 84px + safe-area scroll clearance instead of stacking
      another oversized 232px blank area below the page. */
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
     padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
@@ -960,7 +960,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
    filter surface (homepage.css). Other native routes receive one inset
    at the shared main boundary so content never rises beneath the status bar. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell:has(.yuku-app-explore) > main {
+  .native-android .yuku-app-shell.yuku-route-explore > main {
     padding-top: 0 !important;
   }
 }

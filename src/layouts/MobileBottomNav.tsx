@@ -42,7 +42,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       return;
     }
 
-    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
+    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell.yuku-route-home > main');
     const documentScroller = document.scrollingElement as HTMLElement | null;
     const scrollElement = isNativeApp ? homeMain : documentScroller;
     const scrollEventTarget: HTMLElement | Document = isNativeApp ? homeMain! : document;

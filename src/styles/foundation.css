@@ -126,7 +126,9 @@ body {
   --yuku-font-label: 12px;
   --yuku-brand-secondary: #842FE0;
   --yuku-canvas: #F8F8FA;
-  --yuku-line: rgba(36, 33, 42, .10);
+  --yuku-surface: #FFFFFF;
+  --yuku-border: #E7E7EB;
+  --yuku-line: var(--yuku-border);
   --yuku-control-radius: 12px;
   --yuku-mobile-gutter: clamp(12px, 3.8vw, 18px);
   --yuku-mobile-control-height: 44px;

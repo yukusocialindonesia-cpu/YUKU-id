@@ -752,7 +752,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="yuku-booking-history w-full min-w-0 min-h-screen overflow-x-hidden bg-white py-2.5 sm:py-8">
+    <div className="yuku-booking-history w-full min-w-0 min-h-screen overflow-x-hidden bg-[var(--yuku-canvas)] py-2.5 sm:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col gap-2.5 rounded-[20px] border border-white bg-white/95 p-3 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-6">
@@ -771,7 +771,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           <button
             onClick={loadBookings}
             disabled={isLoading}
-            className="min-h-11 w-full sm:w-auto self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[var(--yuku-canvas)] border border-[#E5D9F5] rounded-xl text-xs font-bold text-[#53169D] hover:bg-white shadow-sm cursor-pointer disabled:opacity-50 transition-all"
+            className="min-h-11 w-full sm:w-auto self-start sm:self-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#F7F7F8] border border-[#E5D9F5] rounded-xl text-xs font-bold text-[#53169D] hover:bg-white shadow-sm cursor-pointer disabled:opacity-50 transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Muat Ulang Data</span>
@@ -806,7 +806,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               </button>
             </div>
           ) : (
-            <div className="text-xs font-bold text-purple-900 bg-[var(--yuku-canvas)] border border-[#6819C8]/15 px-3.5 py-2 rounded-xl">
+            <div className="text-xs font-bold text-purple-900 bg-[#F4F4F6] border border-[#6819C8]/15 px-3.5 py-2 rounded-xl">
               Pesanan Saya (Member)
             </div>
           )}
@@ -924,7 +924,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 {/* Top Row: Code, Date created, Status */}
                 <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 border-b border-slate-100 pb-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-[var(--yuku-canvas)] border border-[#6819C8]/15 px-2.5 py-1 rounded-md shrink-0">
+                    <span className="font-mono text-xs font-extrabold text-purple-900 bg-[#F4F4F6] border border-[#6819C8]/15 px-2.5 py-1 rounded-md shrink-0">
                       {item.booking_code}
                     </span>
                     <span className="min-w-0 break-words text-[11px] text-slate-400">
@@ -970,7 +970,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   </div>
 
                   {/* Schedule & Location */}
-                  <div className="min-w-0 space-y-2 rounded-xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] p-3 text-xs text-slate-600 md:col-span-5 md:border-0 md:bg-transparent md:p-0">
+                  <div className="min-w-0 space-y-2 rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-3 text-xs text-slate-600 md:col-span-5 md:border-0 md:bg-transparent md:p-0">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#6819C8] shrink-0" />
                       <span>
@@ -1000,7 +1000,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   )}
 
                   {/* Pricing & Escrow */}
-                  <div className="space-y-1 rounded-xl border border-[#E5D9F5] bg-[var(--yuku-canvas)] p-3 text-left md:col-span-3 md:border-0 md:bg-transparent md:p-0 md:text-right">
+                  <div className="space-y-1 rounded-xl border border-[#E5D9F5] bg-[#F7F7F8] p-3 text-left md:col-span-3 md:border-0 md:bg-transparent md:p-0 md:text-right">
                     <span className="text-[11px] text-slate-400 font-medium block">
                       Total Biaya Sesi
                     </span>
@@ -1021,8 +1021,8 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <div className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-3.5 shadow-sm ring-1 ring-[#8B5CF6]/10 sm:p-4">
                         <div><h3 className="text-sm font-extrabold text-[#3D1174]">Pilih Metode Pembayaran</h3><p className="mt-1 text-xs leading-relaxed text-slate-600">Pilih satu metode. Pilihan akan dikunci untuk booking ini agar instruksi pembayaran tetap konsisten.</p></div>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          {availablePaymentMethods.qris && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('claim_booking_payment_route', { p_booking_id: item.id, p_route: 'manual_qris' }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_qris' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] px-4 py-3 text-center text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-[#8B5CF6] hover:bg-[var(--yuku-canvas)] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Bayar dengan QRIS</button>}
-                          {availablePaymentMethods.bankTransfer && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('get_bank_transfer_instructions', { p_booking_id: item.id }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_bank_transfer' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white px-4 py-3 text-center text-xs font-extrabold text-slate-800 shadow-sm transition hover:border-[#8B5CF6] hover:bg-[var(--yuku-canvas)] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Transfer Bank</button>}
+                          {availablePaymentMethods.qris && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('claim_booking_payment_route', { p_booking_id: item.id, p_route: 'manual_qris' }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_qris' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E7E7EB] bg-[#F4F4F6] px-4 py-3 text-center text-xs font-extrabold text-[#53169D] shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#F4F4F6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Bayar dengan QRIS</button>}
+                          {availablePaymentMethods.bankTransfer && <button type="button" onClick={async () => { const { error } = await (supabase as any).rpc('get_bank_transfer_instructions', { p_booking_id: item.id }); if (error) setErrorMsg(error.message); else setBookings(prev => prev.map(b => b.id === item.id ? { ...b, payment_route: 'manual_bank_transfer' as const } : b)); }} className="flex min-h-14 items-center justify-center rounded-xl border border-[#E7E7EB] bg-white px-4 py-3 text-center text-xs font-extrabold text-slate-800 shadow-sm transition hover:border-[#8B5CF6] hover:bg-[#F7F7F8] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/30">Transfer Bank</button>}
                           {!availablePaymentMethods.qris && !availablePaymentMethods.bankTransfer && <p className="col-span-full rounded-xl bg-amber-50 p-3 text-xs text-amber-800">{availablePaymentMethods.loading ? 'Memuat metode pembayaran...' : 'Metode pembayaran sementara belum tersedia. Silakan hubungi Bantuan YUKU.'}</p>}
                         </div>
                       </div>
@@ -1226,7 +1226,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <button
                         type="button"
                         onClick={() => setChatTarget(item)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--yuku-canvas)] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                         <span>
@@ -1250,7 +1250,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     <button
                       type="button"
                       onClick={() => setChatTarget(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--yuku-canvas)] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                       <span>Chat {roleFilter === 'customer' ? 'Talent' : 'Member'}</span>
@@ -1334,7 +1334,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       >
         {reviewTarget && (
           <form onSubmit={handleSubmitReview} className="space-y-5 text-xs">
-            <div className="p-3.5 rounded-xl bg-[var(--yuku-canvas)]/70 border border-purple-100 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-[#F4F4F6]/70 border border-purple-100 flex items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] text-[#53169D] font-bold uppercase block">
                   {reviewTarget.booking_code}
@@ -1472,7 +1472,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 id="booking-report-category"
                 value={reportCategory}
                 onChange={(e) => setReportCategory(e.target.value as ReportCategory)}
-                className="w-full p-2.5 bg-[var(--yuku-canvas)] border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 font-semibold text-slate-800"
+                className="w-full p-2.5 bg-[#F7F7F8] border border-slate-200 rounded-xl focus:outline-none focus:border-purple-600 font-semibold text-slate-800"
               >
                 {REPORT_CATEGORY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>

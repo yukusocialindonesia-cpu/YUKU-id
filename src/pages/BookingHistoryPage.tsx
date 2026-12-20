@@ -710,7 +710,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (isCheckingAuth) {
     return (
-      <div className="yuku-booking-history-state py-24 bg-[#F7F7F8] min-h-[60vh] flex items-center justify-center">
+      <div className="yuku-booking-history-state py-24 bg-[#F8F8FA] min-h-[60vh] flex items-center justify-center">
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Loader2 className="w-5 h-5 animate-spin text-[#53169D]" />
           <span>Memeriksa sesi pengguna...</span>
@@ -721,7 +721,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   if (!currentUser) {
     return (
-      <div className="yuku-booking-history-state py-16 bg-[#F7F7F8] min-h-[60vh]">
+      <div className="yuku-booking-history-state py-16 bg-[#F8F8FA] min-h-[60vh]">
         <div className="max-w-md mx-auto px-4 text-center bg-white p-8 rounded-3xl border border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] space-y-4">
           <div className="w-14 h-14 bg-[#6819C8] text-white rounded-full flex items-center justify-center mx-auto">
             <ShoppingBag className="w-7 h-7" />
@@ -752,7 +752,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }
 
   return (
-    <div className="yuku-booking-history w-full min-w-0 min-h-screen overflow-x-hidden bg-white py-2.5 sm:py-8">
+    <div className="yuku-booking-history w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F8F8FA] py-2.5 sm:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col gap-2.5 rounded-[20px] border border-white bg-white/95 p-3 shadow-[0_12px_32px_-24px_rgba(76,29,149,0.3)] ring-1 ring-[#8B5CF6]/15 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:p-6">

@@ -87,6 +87,7 @@ export default function App() {
   const [activeTalentId, setActiveTalentId] = useState<string>('');
   const [keepBrowseMounted, setKeepBrowseMounted] = useState<boolean>(() => currentPath === '/talent');
   const talentScrollYRef = useRef(0);
+  const talentMainScrollTopRef = useRef(0);
   const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
   const [initialActivityFilter, setInitialActivityFilter] = useState<string>('all');
@@ -158,7 +159,13 @@ export default function App() {
     const previousPath = previousPathRef.current;
     if (previousPath === '/talent/:id' && currentPath === '/talent') {
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' }));
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' });
+          const mainScrollContainer = document.querySelector<HTMLElement>('.yuku-app-shell > main');
+          if (mainScrollContainer) {
+            mainScrollContainer.scrollTo({ top: talentMainScrollTopRef.current, behavior: 'auto' });
+          }
+        });
       });
     } else if (previousPath !== currentPath) {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -187,6 +194,8 @@ export default function App() {
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
     if (currentPath === '/talent' && path === '/talent/:id') {
       talentScrollYRef.current = window.scrollY;
+      const mainScrollContainer = document.querySelector<HTMLElement>('.yuku-app-shell > main');
+      talentMainScrollTopRef.current = mainScrollContainer?.scrollTop ?? 0;
     }
     let targetUrl = path as string;
 

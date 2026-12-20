@@ -99,7 +99,7 @@
    shell inset applies to the other Android routes only. */
 .native-android .yuku-app-shell {
   padding-top: var(--yuku-native-safe-top) !important;
-  background-color: #FFFFFF !important;
+  background-color: #F8F8FA !important;
 }
 .native-android .yuku-app-shell.yuku-route-home {
   padding-top: 0 !important;
@@ -335,7 +335,7 @@ html {
 }
 .native-app .yuku-app-shell.yuku-route-explore > main {
   flex: 1 1 0% !important;
-  background-color: #F7F7F8 !important;
+  background-color: #F8F8FA !important;
   min-height: 0 !important;
   padding-top: 0 !important;
   overflow-x: clip !important;

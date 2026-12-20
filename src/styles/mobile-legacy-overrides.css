@@ -200,27 +200,11 @@
     color: var(--yuku-text) !important;
   }
 
-  html:not(.native-app) .yuku-booking-history [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  html:not(.native-app) .yuku-booking-history [class*="bg-white/"] {
-    background: #FFFFFF !important;
-    opacity: 1 !important;
-    border-color: var(--yuku-border) !important;
-    box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
-  }
-
   html:not(.native-app) .yuku-booking-history [class*="bg-[#F6F1FF]"],
   html:not(.native-app) .yuku-booking-history [class*="bg-[#EEE5FF]"] {
     background: var(--yuku-canvas) !important;
   }
 
-  html:not(.native-app) .yuku-booking-history h1,
-  html:not(.native-app) .yuku-booking-history h2 {
-    color: var(--yuku-text) !important;
-  }
 }
 
 /* Production release marker: keep the committed web bundle deployable from main. */

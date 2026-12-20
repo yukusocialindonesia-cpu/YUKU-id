@@ -78,13 +78,13 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F8F8FA;
+    background-color: var(--yuku-canvas);
     color: #24133D;
   }
 }
 
 body {
-  background-color: #F8F8FA;
+  background-color: var(--yuku-canvas);
   background-image: none;
   background-attachment: scroll;
 }
@@ -237,7 +237,7 @@ body {
 /* Use the same neutral canvas on the homepage; keep content cards white. */
 body:has(.yuku-home-feed),
 body:has(.yuku-home-feed) #root {
-  background-color: #F8F8FA;
+  background-color: var(--yuku-canvas);
 }
 
 
@@ -403,7 +403,7 @@ html, body {
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
   min-height: calc(100dvh - 56px);
-  background: #F8F8FA !important;
+  background: var(--yuku-canvas) !important;
   background-image: none !important;
 }
 

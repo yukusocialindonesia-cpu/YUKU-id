@@ -1041,3 +1041,18 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     transition: none !important;
   }
 }
+
+
+/* Login route: make the status-bar safe-area canvas and the page canvas
+   the same solid white surface. Keep the shell-owned inset and geometry. */
+@media (max-width: 767px) {
+  .native-app body:has(.yuku-login-page),
+  .native-app body:has(.yuku-login-page) #root,
+  .native-app body:has(.yuku-login-page) .yuku-app-shell,
+  .native-app body:has(.yuku-login-page) .yuku-app-shell > main,
+  .native-app .yuku-login-page {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+}

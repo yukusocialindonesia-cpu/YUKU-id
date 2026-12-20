@@ -148,7 +148,7 @@
   }
 
   html:not(.native-app) .yuku-app-community {
-    background-color: var(--yuku-surface) !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
     color: var(--yuku-text) !important;
   }
@@ -553,8 +553,8 @@
 @media (max-width: 767px) {
   /* Become Talent: neutral mobile canvas with the existing white content cards. */
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"] {
-    background: var(--yuku-surface) !important;
-    background-color: var(--yuku-surface) !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -565,8 +565,8 @@
 
   /* Admin invitation setup: compact white form on a clean surface. */
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"] {
-    background: var(--yuku-surface) !important;
-    background-color: var(--yuku-surface) !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
   }
 
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form input,
@@ -578,8 +578,8 @@
 
   /* Admin professional service review: retain purple header, simplify workspace. */
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main.min-h-screen[class*="bg-[#F7F7F8]"] {
-    background: var(--yuku-surface) !important;
-    background-color: var(--yuku-surface) !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
   }
 
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main input,
@@ -591,8 +591,8 @@
 
   /* Professional service application: keep the branded header and status messaging. */
   html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main.min-h-screen {
-    background: var(--yuku-surface) !important;
-    background-color: var(--yuku-surface) !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
     color: var(--yuku-text) !important;
   }
 

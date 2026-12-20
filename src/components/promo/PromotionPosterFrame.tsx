@@ -5,9 +5,9 @@ interface PromotionPosterFrameProps {
   className?: string;
 }
 
-/** Stable responsive poster viewport shared by Beranda and Jelajah. */
+/** Exact 16:5 viewport shared by Admin preview, Beranda, and Jelajah. */
 export const PromotionPosterFrame: React.FC<PromotionPosterFrameProps> = ({ children, className = '' }) => (
-  <div className={`relative h-[96px] w-full overflow-hidden rounded-[18px] border border-[#E8E1EF] bg-[#3D1174] sm:h-[180px] lg:h-[220px] ${className}`}>
+  <div className={`relative aspect-[16/5] w-full overflow-hidden rounded-[18px] border border-[#E8E1EF] bg-[#3D1174] ${className}`}>
     {children}
   </div>
 );

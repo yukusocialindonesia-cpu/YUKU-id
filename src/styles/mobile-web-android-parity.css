@@ -25,7 +25,8 @@
 
 }
 
-html:not(.native-app) .yuku-app-home .yuku-home-featured {
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-featured {
     padding-top: 8px !important;
     padding-bottom: 8px !important;
   }

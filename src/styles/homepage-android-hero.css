@@ -374,11 +374,11 @@
     z-index: 5 !important;
     display: flex !important;
     width: 100% !important;
-    height: calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
-    min-height: calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + 48px) !important;
+    height: 48px !important;
+    min-height: 48px !important;
     max-height: none !important;
     box-sizing: border-box !important;
-    padding: var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) 18px 0 !important;
+    padding: 0 18px !important;
     margin: 0 !important;
     background: #FFFFFF !important;
     border: 0 !important;
@@ -399,7 +399,7 @@
      then place the restored hero search directly underneath it. */
   .native-android .yuku-app-home .yuku-home-purple-stage {
     margin: 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 48px) 0 8px !important;
+    padding: 0 0 8px !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-actions {

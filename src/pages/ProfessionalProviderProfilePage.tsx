@@ -111,7 +111,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   return (
     <div className="w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
       <div className="yuku-professional-provider-page bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-12 pt-4 text-white sm:px-4 sm:pb-16 sm:pt-5">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto w-full min-w-0 max-w-4xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke jasa profesional</button>
           <div className="flex items-center gap-3 sm:gap-4">
             <img src={profile.avatar_url} alt={profile.display_name} className="h-16 w-16 rounded-2xl sm:h-24 sm:w-24 border-2 border-white/40 bg-white/10 object-cover sm:h-24 sm:w-24"/>
@@ -131,7 +131,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         </div>
       </div>
 
-      <div className="mx-auto -mt-7 max-w-4xl space-y-3 px-3 sm:-mt-8 sm:space-y-4 sm:px-4">
+      <div className="mx-auto -mt-7 w-full min-w-0 max-w-4xl space-y-3 px-3 sm:-mt-8 sm:space-y-4 sm:px-4">
         <section className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-5">
           <h2 className="text-sm font-extrabold text-slate-900">Tentang penyedia</h2>
           <p className="mt-2 whitespace-pre-line text-xs leading-6 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi.'}</p>

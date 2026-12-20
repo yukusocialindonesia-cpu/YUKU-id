@@ -819,7 +819,7 @@
 
   /* Portal placement and sizing are owned by NotificationBell; keep only surface styling. */
   html:not(.native-app) .yuku-notification-dropdown {
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     background: #FFFFFF !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -838,7 +838,7 @@
   html:not(.native-app) .yuku-safety-pledge-card {
     gap: 10px !important;
     padding: 12px !important;
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     border-radius: 18px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
@@ -847,7 +847,7 @@
   html:not(.native-app) .yuku-push-notification-toggle {
     margin: 10px 12px !important;
     padding: 12px !important;
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     border-radius: 16px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
@@ -968,7 +968,7 @@
   html:not(.native-app) .yuku-booking-history-state > div.max-w-md {
     max-width: 28rem;
     margin-inline: auto;
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     border-radius: 20px !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
@@ -993,7 +993,7 @@
   html:not(.native-app) .yuku-admin-professional-services-state > div {
     max-width: 32rem;
     margin-inline: auto;
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     border-radius: 20px !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;

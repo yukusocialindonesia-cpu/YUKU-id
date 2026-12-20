@@ -118,7 +118,7 @@ body {
   --yuku-primary: #6819C8;
   --yuku-primary-royal: #842FE0;
   --yuku-primary-dark: #391071;
-  --yuku-background: #F8F8FA;
+  --yuku-background: var(--yuku-canvas);
   --yuku-text: #24212A;
   --yuku-primary-border: rgba(36, 33, 42, .10);
   --yuku-radius-control: 12px;

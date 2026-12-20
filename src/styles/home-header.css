@@ -124,7 +124,7 @@
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 13px !important;
     box-shadow: none !important;
   }

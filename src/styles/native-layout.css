@@ -844,7 +844,7 @@ html:not(.native-app) .yuku-app-home {
     font-size: 18px !important;
     line-height: 1.2 !important;
     letter-spacing: -.035em !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   /* Browser mobile service cards: one compact, consistent sizing rule. */
@@ -897,7 +897,7 @@ html:not(.native-app) .yuku-app-home {
     font-size: 12px !important;
     line-height: 1.15 !important;
     letter-spacing: 0 !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode-card > span:nth-child(2) span:last-child {

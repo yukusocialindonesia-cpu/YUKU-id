@@ -404,7 +404,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
-    border-color: #E7E7EB !important;
+    border-color: var(--yuku-border) !important;
     background: #FFFFFF !important;
   }
 
@@ -453,7 +453,7 @@
     box-sizing: border-box !important;
     margin: 0 !important;
     padding: 8px !important;
-    border: 1px solid #E7E7EB !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 11px rgba(41,35,51,.045) !important;

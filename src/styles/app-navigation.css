@@ -34,7 +34,7 @@ html, body, #root {
   background-color: var(--yuku-canvas) !important;
 }
 
-/* Beranda owns a pure-white canvas; keep the shared app shell from tinting it gray.
+/* Beranda uses the canonical neutral canvas; keep the shared app shell aligned.
    This rule follows the generic native canvas rules inside this file. The file is
    imported after homepage.css, but before the Android hero, parity, header and desktop styles. */
 @media (max-width: 767px) {

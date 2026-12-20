@@ -3,7 +3,7 @@
   html:not(.native-app) .yuku-app-home {
     min-height: 100vh;
     gap: 0 !important;
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
     color: #24212A;
   }
 

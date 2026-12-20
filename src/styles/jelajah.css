@@ -3,17 +3,17 @@
    visual treatment; shared scrolling, safe-area geometry, navigation and page
    structure remain owned by native-layout.css, app-navigation.css and React. */
 @media (max-width: 767px) {
-  .native-app body:has(.yuku-app-explore),
-  .native-app body:has(.yuku-app-explore) #root,
-  .native-app .yuku-app-shell:has(.yuku-app-explore),
-  .native-app .yuku-app-shell:has(.yuku-app-explore) > main,
+  .native-app body:has(.yuku-app-shell[data-active-route="explore"]),
+  .native-app body:has(.yuku-app-shell[data-active-route="explore"]) #root,
+  .native-app .yuku-app-shell[data-active-route="explore"],
+  .native-app .yuku-app-shell[data-active-route="explore"] > main,
   .native-app .yuku-app-explore {
     background: #F7F7F8 !important;
     color: #292333 !important;
   }
 
   /* The status-bar area and sticky search/filter block share one solid canvas. */
-  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-surface {
+  .native-app .yuku-app-shell[data-active-route="explore"] .yuku-explore-filter-surface {
     top: 0 !important;
     padding-top: var(--yuku-native-safe-top) !important;
     background: linear-gradient(
@@ -32,7 +32,7 @@
     backdrop-filter: none !important;
   }
 
-  .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-surface::before {
+  .native-app .yuku-app-shell[data-active-route="explore"] .yuku-explore-filter-surface::before {
     content: none !important;
     display: none !important;
   }
@@ -318,7 +318,7 @@
 .yuku-explore-filter-sticky,
 .native-app .yuku-explore-filter-sticky,
 html:not(.native-app) .yuku-explore-filter-sticky,
-.native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-sticky {
+.native-app .yuku-app-shell[data-active-route="explore"] .yuku-explore-filter-sticky {
   border-bottom: 0;
   box-shadow: none;
 }
@@ -392,10 +392,10 @@ html:not(.native-app) .yuku-explore-filter-sticky,
    React supplies the same compact dimensions; these rules unify the page surfaces
    and the remaining native-only CSS treatments without touching desktop. */
 @media (max-width: 767px) {
-  html:not(.native-app) body:has(.yuku-app-explore),
-  html:not(.native-app) body:has(.yuku-app-explore) #root,
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-explore),
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-explore) > main,
+  html:not(.native-app) body:has(.yuku-app-shell[data-active-route="explore"]),
+  html:not(.native-app) body:has(.yuku-app-shell[data-active-route="explore"]) #root,
+  html:not(.native-app) .yuku-app-shell[data-active-route="explore"],
+  html:not(.native-app) .yuku-app-shell[data-active-route="explore"] > main,
   html:not(.native-app) .yuku-app-explore {
     background: #F7F7F8 !important;
     background-color: #F7F7F8 !important;
@@ -403,7 +403,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     color: #292333 !important;
   }
 
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-surface {
+  html:not(.native-app) .yuku-app-shell[data-active-route="explore"] .yuku-explore-filter-surface {
     top: 0 !important;
     background: linear-gradient(to bottom, #FFFFFF 0, #FFFFFF env(safe-area-inset-top), #F7F7F8 env(safe-area-inset-top), #F7F7F8 100%) !important;
     border: 0 !important;

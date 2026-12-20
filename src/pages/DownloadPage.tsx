@@ -7,7 +7,7 @@ export const DownloadPage: React.FC = () => {
   const isAndroid = /Android/i.test(navigator.userAgent);
 
   return (
-    <section className="min-h-[70vh] bg-[#F7F7F8] px-4 py-10 sm:py-16">
+    <section className="min-h-[70vh] bg-[var(--yuku-canvas)] px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-3xl">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-3 py-1.5 text-xs font-bold text-[#53169D]"><Download className="h-4 w-4" /> APLIKASI RESMI YUKU</span>

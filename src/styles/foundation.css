@@ -78,13 +78,13 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F8F8FA;
+    background-color: var(--yuku-canvas);
     color: #24133D;
   }
 }
 
 body {
-  background-color: #F8F8FA;
+  background-color: var(--yuku-canvas);
   background-image: none;
   background-attachment: scroll;
 }
@@ -118,7 +118,7 @@ body {
   --yuku-primary: #6819C8;
   --yuku-primary-royal: #842FE0;
   --yuku-primary-dark: #391071;
-  --yuku-background: #F8F8FA;
+  --yuku-background: var(--yuku-canvas);
   --yuku-text: #24212A;
   --yuku-primary-border: rgba(36, 33, 42, .10);
   --yuku-radius-control: 12px;
@@ -237,7 +237,7 @@ body {
 /* Use the same neutral canvas on the homepage; keep content cards white. */
 body:has(.yuku-home-feed),
 body:has(.yuku-home-feed) #root {
-  background-color: #F8F8FA;
+  background-color: var(--yuku-canvas);
 }
 
 
@@ -389,13 +389,13 @@ html, body {
 }
  .native-app body {
   min-height: 100dvh;
-  background: #FFFFFF !important;
+  background: var(--yuku-canvas) !important;
   background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #FFFFFF !important;
+  background: var(--yuku-canvas) !important;
 }
 /* Native bottom-nav item sizing is defined in the canonical dock block below. */
 .native-app .yuku-app-home,
@@ -403,7 +403,7 @@ html, body {
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
   min-height: calc(100dvh - 56px);
-  background: #F8F8FA !important;
+  background: var(--yuku-canvas) !important;
   background-image: none !important;
 }
 

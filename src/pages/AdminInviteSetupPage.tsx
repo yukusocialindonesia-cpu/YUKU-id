@@ -124,7 +124,7 @@ export const AdminInviteSetupPage: React.FC<AdminInviteSetupPageProps> = ({ onNa
   };
 
   return (
-    <div className="relative isolate min-h-[65vh] overflow-hidden py-12 px-4 flex items-center justify-center bg-[#F7F7F8]">
+    <div className="relative isolate min-h-[65vh] overflow-hidden py-12 px-4 flex items-center justify-center bg-[var(--yuku-canvas)]">
       <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:p-8 space-y-6">
         <div className="text-center space-y-3">
           <BrandLogo size="md" showTagline={false} />

@@ -7,34 +7,34 @@
 
 
 html, body, #root {
-  background-color: #F7F7F8;
+  background-color: var(--yuku-canvas);
   color: #24212A;
 }
 .yuku-home-feed,
 .yuku-page-canvas {
   color: #24212A;
-  background-color: #F7F7F8;
+  background-color: var(--yuku-canvas);
 }
 /* Native app shell: neutral canvas and white navigation; retain the
    existing purple hero/banner and all semantic status colors. */
 .native-app body,
 .native-app #root,
 .native-app .yuku-app-shell {
-  background-color: #FFFFFF !important;
+  background-color: var(--yuku-canvas) !important;
 }
 .native-app .yuku-app-home,
 .native-app .yuku-app-explore,
 .native-app .yuku-app-community,
 .native-app .yuku-app-profile {
-  background-color: #F7F7F8 !important;
+  background-color: var(--yuku-canvas) !important;
   background-image: none !important;
 }
 .native-app .yuku-app-home.yuku-home-feed {
   background-image: none !important;
-  background-color: #F7F7F8 !important;
+  background-color: var(--yuku-canvas) !important;
 }
 
-/* Beranda owns a pure-white canvas; keep the shared app shell from tinting it gray.
+/* Beranda uses the canonical neutral canvas; keep the shared app shell aligned.
    This rule follows the generic native canvas rules inside this file. The file is
    imported after homepage.css, but before the Android hero, parity, header and desktop styles. */
 @media (max-width: 767px) {
@@ -44,8 +44,8 @@ html, body, #root {
   .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home,
   .native-app .yuku-app-home.yuku-home-feed {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
 }

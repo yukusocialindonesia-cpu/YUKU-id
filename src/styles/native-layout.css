@@ -99,7 +99,7 @@
    shell inset applies to the other Android routes only. */
 .native-android .yuku-app-shell {
   padding-top: var(--yuku-native-safe-top) !important;
-  background-color: #FFFFFF !important;
+  background-color: var(--yuku-canvas) !important;
 }
 .native-android .yuku-app-shell.yuku-route-home {
   padding-top: 0 !important;
@@ -335,7 +335,7 @@ html {
 }
 .native-app .yuku-app-shell.yuku-route-explore > main {
   flex: 1 1 0% !important;
-  background-color: #F7F7F8 !important;
+  background-color: var(--yuku-canvas) !important;
   min-height: 0 !important;
   padding-top: 0 !important;
   overflow-x: clip !important;
@@ -384,13 +384,8 @@ html {
    status-bar safe area. Keep this scoped to native app only. */
 .native-app body,
 .native-app .yuku-app-shell {
-  background-color: #F7F7F8 !important;
-  background-image: linear-gradient(
-    180deg,
-    #F7F7F8 0%,
-    #F7F7F8 58%,
-    #F7F7F8 100%
-  ) !important;
+  background-color: var(--yuku-canvas) !important;
+  background-image: none !important;
 }
 
 /* Native Beranda uses the neutral canvas; content layers stay transparent. */
@@ -416,7 +411,7 @@ html {
    Beranda uses the existing lightweight SVG artwork; Jelajah keeps a calm
    lavender canvas and opaque filter controls. Cards remain white. */
 html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
-  background-color: #F7F7F8 !important;
+  background-color: var(--yuku-canvas) !important;
   background-image: none !important;
   background-position: center -50px !important;
   background-size: 100vw 1600px !important;
@@ -475,7 +470,7 @@ html:not(.native-app) .yuku-app-home {
   }
 
   html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
     background-position: center -50px !important;
     background-size: 100vw 1600px !important;
@@ -623,7 +618,7 @@ html:not(.native-app) .yuku-app-home {
 /* Native Beranda: use one opaque canvas instead of letting layered app backgrounds show through. */
 @media (max-width: 767px) {
   .native-app .yuku-home-feed {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
 
   /* Native dock surface is defined once in the canonical dock rule below. */
@@ -667,14 +662,14 @@ html:not(.native-app) .yuku-app-home {
   html,
   body,
   #root {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
   body {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
   .yuku-app-shell {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
   .yuku-app-header {
     background: #FFFFFF !important;
@@ -687,7 +682,7 @@ html:not(.native-app) .yuku-app-home {
   .yuku-app-explore,
   .yuku-app-community,
   .yuku-app-profile {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
   .yuku-home-feed :where(.yuku-home-service-mode-card) {
@@ -952,7 +947,7 @@ html:not(.native-app) .yuku-app-home {
 
   /* Same neutral page canvas and the same framed banner as native Android. */
   html:not(.native-app) .yuku-app-home {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
 }
 

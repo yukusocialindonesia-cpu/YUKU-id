@@ -83,8 +83,8 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   });
   // Beranda selalu menampilkan tepat sembilan kategori resmi dalam urutan tetap.
   // Kategori tambahan dari konfigurasi Admin tetap tersedia di halaman Jelajahi.
-  // Keep the Android homepage compact: show six primary categories; the full list remains on Jelajahi.
-  const visibleHomepageCategories = isCompactHomepage ? homepageCategories.slice(0, 6) : homepageCategories;
+  // Android is the source of truth: show all nine official categories on every Beranda surface.
+  const visibleHomepageCategories = homepageCategories;
 
   return (
     <section className="yuku-home-activity-categories yuku-home-categories relative w-full bg-transparent pt-2 pb-3 sm:py-5">

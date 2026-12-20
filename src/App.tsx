@@ -151,18 +151,38 @@ export default function App() {
     setCurrentPath('/admin');
   }, [currentPath, isAuthLoading, user, role]);
 
+  // Native apps scroll inside MainLayout's main; mobile web scrolls the browser document.
+  // Keep this distinction here so returning from Talent detail restores the correct scrollport.
+  const getExploreScrollport = () => {
+    if (!document.querySelector('.native-app')) return null;
+    return document.querySelector<HTMLElement>('.yuku-app-shell[data-active-route="explore"] > main');
+  };
+
+  const readExploreScrollTop = () => {
+    const scrollport = getExploreScrollport();
+    return scrollport ? scrollport.scrollTop : (document.scrollingElement?.scrollTop ?? window.scrollY);
+  };
+
+  const setExploreScrollTop = (top: number, behavior: ScrollBehavior = 'auto') => {
+    const scrollport = getExploreScrollport();
+    if (scrollport) {
+      scrollport.scrollTo({ top, behavior });
+    } else {
+      window.scrollTo({ top, behavior });
+    }
+  };
+
   // Restore Jelajah's exact scroll position when returning from a Talent profile.
-  // Enter Talent detail at the top immediately, regardless of whether it was opened
-  // from Beranda or from a scrolled Jelajah list, so its header starts consistently.
+  // Enter Talent detail at the top immediately, regardless of the platform scrollport.
   useEffect(() => {
     const previousPath = previousPathRef.current;
     if (previousPath === '/talent/:id' && currentPath === '/talent') {
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' }));
+        window.requestAnimationFrame(() => setExploreScrollTop(talentScrollYRef.current));
       });
     } else if (previousPath !== currentPath) {
       const enteringTalentDetail = currentPath === '/talent/:id';
-      window.scrollTo({ top: 0, behavior: enteringTalentDetail ? 'auto' : 'smooth' });
+      setExploreScrollTop(0, enteringTalentDetail ? 'auto' : 'smooth');
     }
     previousPathRef.current = currentPath;
     // Keep Jelajah mounted after its first visit so returning from Beranda
@@ -179,7 +199,7 @@ export default function App() {
   // Navigate handler with browser history synchronization
   const handleNavigate = (path: AppRoute, params?: Record<string, string>) => {
     if (currentPath === '/talent' && path === '/talent/:id') {
-      talentScrollYRef.current = window.scrollY;
+      talentScrollYRef.current = readExploreScrollTop();
     }
     let targetUrl = path as string;
 

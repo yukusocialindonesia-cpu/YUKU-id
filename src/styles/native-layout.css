@@ -416,13 +416,9 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 }
 
 
-/* WEB Jelajah mobile: remove the extra web-only header so the page starts
-   at the same top edge as native Android. The filter becomes the top sticky row.
-   Desktop navigation and all native-app rules remain unchanged. */
+/* WEB Jelajah mobile: retain browser document scrolling. The filter may
+   remain sticky within the normal page flow without changing the browser viewport. */
 @media (max-width: 767px) {
-  html:not(.native-app) body:has(.yuku-app-shell[data-active-route="explore"]) .yuku-app-header {
-    display: none !important;
-  }
   html:not(.native-app) .yuku-explore-filter-sticky {
     top: 0 !important;
   }
@@ -459,22 +455,7 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
     background-attachment: fixed !important;
   }
 
-  html:not(.native-app) .yuku-app-shell[data-active-route="home"] {
-    height: 100dvh !important;
-    min-height: 100dvh !important;
-    padding-bottom: 0 !important;
-    overflow: hidden !important;
-  }
-
-  html:not(.native-app) .yuku-app-shell[data-active-route="home"] > main {
-    flex: 1 1 0% !important;
-    min-height: 0 !important;
-    margin-bottom: 0 !important;
-    overflow-x: clip !important;
-    overflow-y: auto !important;
-    padding-top: 0 !important;
-    -webkit-overflow-scrolling: touch;
-  }
+  /* Web mobile keeps native browser document scrolling; do not create an inner scrollport. */
 
   html:not(.native-app) .yuku-app-home {
     min-height: 0 !important;

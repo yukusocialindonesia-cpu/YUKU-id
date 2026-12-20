@@ -395,7 +395,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   );
 
   return (
-    <main className="yuku-professional-application-page w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-8 sm:pb-12">
+    <main className="yuku-professional-application-page w-full min-w-0 min-h-screen bg-[var(--yuku-canvas)] pb-8 sm:pb-12">
       <header className="bg-gradient-to-br from-[#24105F] to-[#5416B8] px-3 py-5 text-white sm:px-4 sm:py-7">
         <div className="mx-auto max-w-3xl">
           <button onClick={() => onNavigate('/jasa-profesional')} className="mb-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali</button>

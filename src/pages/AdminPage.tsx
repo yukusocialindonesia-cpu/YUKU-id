@@ -1150,28 +1150,38 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         return;
       }
 
-      // Normalize every uploaded poster to the exact 16:5 banner ratio.
-      // Center-crop instead of stretching so 16:9 photos can be uploaded safely.
+      // Normalize to a 16:5 canvas while preserving the complete source photo.
+      // A blurred, cover-scaled copy fills the background; the sharp photo is contained
+      // in the foreground so no part of the original image is cropped or stretched.
       const targetRatio = 16 / 5;
-      const sourceRatio = sourceWidth / sourceHeight;
-      let cropWidth = sourceWidth;
-      let cropHeight = sourceHeight;
-      if (sourceRatio > targetRatio) {
-        cropWidth = Math.round(sourceHeight * targetRatio);
-      } else if (sourceRatio < targetRatio) {
-        cropHeight = Math.round(sourceWidth / targetRatio);
-      }
-      const cropX = Math.round((sourceWidth - cropWidth) / 2);
-      const cropY = Math.round((sourceHeight - cropHeight) / 2);
+      const targetWidth = sourceWidth;
+      const targetHeight = Math.round(targetWidth / targetRatio);
+      const scale = Math.min(targetWidth / sourceWidth, targetHeight / sourceHeight);
+      const displayWidth = Math.round(sourceWidth * scale);
+      const displayHeight = Math.round(sourceHeight * scale);
+      const displayX = Math.round((targetWidth - displayWidth) / 2);
+      const displayY = Math.round((targetHeight - displayHeight) / 2);
 
       let uploadFile = file;
-      if (Math.abs(sourceRatio - targetRatio) > 0.01) {
+      if (Math.abs(sourceWidth / sourceHeight - targetRatio) > 0.01) {
         const canvas = document.createElement('canvas');
-        canvas.width = cropWidth;
-        canvas.height = cropHeight;
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
         const context = canvas.getContext('2d');
-        if (!context) throw new Error('Browser tidak dapat menyiapkan pemotongan gambar.');
-        context.drawImage(image, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+        if (!context) throw new Error('Browser tidak dapat menyiapkan ukuran gambar.');
+
+        const coverScale = Math.max(targetWidth / sourceWidth, targetHeight / sourceHeight);
+        const coverWidth = sourceWidth * coverScale;
+        const coverHeight = sourceHeight * coverScale;
+        context.save();
+        context.filter = 'blur(28px)';
+        context.globalAlpha = 0.72;
+        context.drawImage(image, (targetWidth - coverWidth) / 2, (targetHeight - coverHeight) / 2, coverWidth, coverHeight);
+        context.restore();
+        context.fillStyle = 'rgba(255,255,255,0.12)';
+        context.fillRect(0, 0, targetWidth, targetHeight);
+        context.drawImage(image, displayX, displayY, displayWidth, displayHeight);
+
         const outputType = file.type === 'image/png' ? 'image/png' : file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
         const blob = await new Promise<Blob>((resolve, reject) => {
           canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Gambar gagal diproses. Coba file lain.')), outputType, 0.92);
@@ -2788,7 +2798,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     Upload Banner Promosi
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Satu banner promosi dikelola di sini dan tampil otomatis di Beranda serta Jelajah. Minimal lebar gambar 1200 px. Foto akan otomatis dipotong dari bagian tengah ke rasio 16:5 tanpa diregangkan.
+                    Satu banner promosi dikelola di sini dan tampil otomatis di Beranda serta Jelajah. Minimal lebar gambar 1200 px. Foto otomatis disesuaikan ke rasio 16:5 tanpa memotong atau meregangkan isi foto; area kosong diisi latar blur dari foto yang sama.
                   </p>
                 </div>
 
@@ -2806,7 +2816,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       {promoFile ? promoFile.name : 'Klik untuk memilih gambar dari perangkat'}
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
-                      Minimal lebar 1200 px · foto otomatis disesuaikan ke rasio 16:5
+                      Minimal lebar 1200 px · seluruh foto tetap utuh dan kanvas disesuaikan ke rasio 16:5
                     </span>
                   </label>
                   <input
@@ -2821,7 +2831,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 {promoPreviewUrl && (
                   <div className="space-y-1.5">
                     <span className="text-[11px] font-semibold text-slate-500 block">
-                      Preview Banner Promosi (hasil crop otomatis 16:5)
+                      Preview Banner Promosi (foto utuh, rasio 16:5)
                     </span>
                     <div className="w-full aspect-[16/5] rounded-xl overflow-hidden border border-slate-200 bg-purple-950">
                       <img

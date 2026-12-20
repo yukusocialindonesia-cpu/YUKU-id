@@ -690,11 +690,8 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
-    /* Geometry only. The shared ActivityCategoryIconTile owns the visual
-       treatment (purple surface, white glyph, border and raised shadow). */
-    width: 36px !important;
-    height: 36px !important;
-    flex: 0 0 36px !important;
+    /* Keep positional alignment here; the final tile dimensions are defined
+       once in the consolidated mobile-web category block below. */
     top: 0 !important;
     transform: none !important;
   }
@@ -706,15 +703,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
     top: 0 !important;
-    min-height: 32px !important;
-    font-size: 12px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories h2::after {
-    width: 24px !important;
-    height: 4px !important;
-    margin-left: 10px !important;
-    background: linear-gradient(90deg, #6819C8, #C58AF4) !important;
   }
 }
 
@@ -753,18 +741,6 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 
 
 
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
-    width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    flex: 0 0 34px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
-    min-height: 30px !important;
-    font-size: 11px !important;
-  }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
     padding-top: 0 !important;

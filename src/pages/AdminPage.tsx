@@ -55,6 +55,9 @@ import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
 
 const ADMIN_DATA_PAGE_SIZE = 250;
 
+const isDeletedAccountEmail = (email: unknown): boolean =>
+  typeof email === 'string' && /^deleted\+[^@]+@accounts\.yuku\.invalid$/i.test(email.trim());
+
 /**
  * Reads large Admin datasets in deterministic 250-row requests so PostgREST's
  * response cap cannot silently truncate the operational queue. This bounds each
@@ -407,7 +410,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         const idMap = new Map((identityRows || []).map((id) => [id.id, id]));
         const userMap = new Map<string, any>((userRows || []).map((u: any) => [u.id, u] as [string, any]));
-        const combinedTalents: TalentCurationItem[] = (talentRows || []).map((t) => {
+        const combinedTalents: TalentCurationItem[] = (talentRows || [])
+          .filter((t) => !isDeletedAccountEmail(userMap.get(t.id)?.email))
+          .map((t) => {
           const idRecord = idMap.get(t.id);
           const uRecord = userMap.get(t.id);
           const ktpStatus = idRecord?.ktp_verification_status || 'unsubmitted';
@@ -637,7 +642,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         const { data: customerUsers } = customerIdentityIds.length
           ? await supabase.rpc('get_admin_user_summaries', { p_user_ids: customerIdentityIds })
           : { data: [] as any[] };
-        const customerUserRows = (customerUsers || []).filter((u: any) => u.role === 'customer');
+        const customerUserRows = (customerUsers || []).filter((u: any) =>
+          u.role === 'customer' && !isDeletedAccountEmail(u.email),
+        );
         const customerUserMap = new Map<string, any>(customerUserRows.map((u: any) => [u.id, u] as [string, any]));
         const customerUserIds = new Set(customerUserRows.map((u: any) => u.id));
         setCustomerKtps((allIdentityRows || []).filter((row) => customerUserIds.has(row.id)).map((row) => {

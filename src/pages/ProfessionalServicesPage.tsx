@@ -208,9 +208,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   });
 
   return (
-    <div className="w-full min-w-0 min-h-screen overflow-x-clip bg-[#F7F7F8] pb-12 sm:pb-24">
-      <div className="yuku-professional-services-page w-full min-w-0 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-6 pt-4 text-white sm:px-4 sm:pb-9 sm:pt-7 sm:pb-10 sm:pt-8">
-        <div className="mx-auto w-full min-w-0 max-w-6xl">
+    <div className="w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-12 sm:pb-24">
+      <div className="yuku-professional-services-page bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-6 pt-4 text-white sm:px-4 sm:pb-9 sm:pt-7 sm:pb-10 sm:pt-8">
+        <div className="mx-auto max-w-6xl">
           <button onClick={() => onNavigate('/talent')} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-violet-100 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Kembali ke Jelajah
           </button>
@@ -236,7 +236,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         </div>
       </div>
 
-      <div className="mx-auto w-full min-w-0 max-w-6xl px-3 sm:px-4">
+      <div className="mx-auto max-w-6xl px-3 sm:px-4">
         <div className="-mt-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-sm sm:p-4">
           <label className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3">
             <Search className="h-4 w-4 shrink-0 text-slate-400" />

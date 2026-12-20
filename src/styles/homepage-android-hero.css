@@ -4,11 +4,11 @@
   /* Beranda page canvas stays white from the document through the shell.
      Purple is owned only by the dedicated hero stage below, never by the
      full-height app shell behind the fixed bottom dock. */
-  html.native-android:has(.yuku-app-home),
-  .native-android body:has(.yuku-app-home),
-  .native-android #root:has(.yuku-app-home),
-  .native-android .yuku-app-shell:has(.yuku-app-home),
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main,
+  html.native-android:has(.yuku-app-shell[data-active-route="home"]),
+  .native-android body:has(.yuku-app-shell[data-active-route="home"]),
+  .native-android #root:has(.yuku-app-shell[data-active-route="home"]),
+  .native-android .yuku-app-shell[data-active-route="home"],
+  .native-android .yuku-app-shell[data-active-route="home"] > main,
   .native-android .yuku-home-feed {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
@@ -70,7 +70,7 @@
     ) !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav {
     background: #FFFFFF !important;
     border-color: #E7E7EB !important;
     -webkit-backdrop-filter: none !important;
@@ -112,7 +112,7 @@
 @media (max-width: 767px) {
   /* Match Android: the brand row overlays the hero artwork instead of taking
      a separate white header slot above it. Hide only the website header on Beranda. */
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > .yuku-app-header {
+  html:not(.native-app) .yuku-app-shell[data-active-route="home"] > .yuku-app-header {
     display: none !important;
   }
 
@@ -173,7 +173,7 @@
 /* Android Home dock clearance; canvas colors are defined in the canonical
    page-surface block above. Keep the existing safe-area spacing unchanged. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell:has(.yuku-app-home) > main {
+  .native-android .yuku-app-shell[data-active-route="home"] > main {
     padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
@@ -458,7 +458,7 @@
 /* Android Beranda — slimmer bottom dock.
    Keep the five destinations easy to tap while reducing the dock's visual weight. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav {
     left: max(18px, env(safe-area-inset-left, 0px)) !important;
     right: max(18px, env(safe-area-inset-right, 0px)) !important;
     inset-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)) !important;
@@ -466,28 +466,28 @@
     border-radius: 18px !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav > ul {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav > ul {
     gap: 2px !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav button {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav button {
     min-height: 44px !important;
     padding: 2px 1px !important;
     border-radius: 12px !important;
     gap: 1px !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav button > span:first-child {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav button > span:first-child {
     width: 22px !important;
     height: 22px !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav button > span:first-child svg {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav button > span:first-child svg {
     width: 18px !important;
     height: 18px !important;
   }
 
-  .native-android .yuku-app-shell:has(.yuku-app-home) .yuku-app-bottom-nav button > span:nth-child(2) {
+  .native-android .yuku-app-shell[data-active-route="home"] .yuku-app-bottom-nav button > span:nth-child(2) {
     font-size: 9.5px !important;
     line-height: 1.1 !important;
   }
@@ -792,17 +792,17 @@
   }
 
   /* Match Android's white page canvas without changing the website bottom nav. */
-  html:not(.native-app):has(.yuku-app-home),
-  html:not(.native-app) body:has(.yuku-app-home),
-  html:not(.native-app) #root:has(.yuku-app-home),
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home),
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app):has(.yuku-app-shell[data-active-route="home"]),
+  html:not(.native-app) body:has(.yuku-app-shell[data-active-route="home"]),
+  html:not(.native-app) #root:has(.yuku-app-shell[data-active-route="home"]),
+  html:not(.native-app) .yuku-app-shell[data-active-route="home"],
+  html:not(.native-app) .yuku-app-shell[data-active-route="home"] > main {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     background-image: none !important;
   }
 
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app) .yuku-app-shell[data-active-route="home"] > main {
     padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
     scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
@@ -918,7 +918,7 @@
    Keep the nine activity tiles in a stable 3x3 grid and prevent flex/grid
    children from expanding beyond their own cells. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app) .yuku-app-shell[data-active-route="home"] > main {
     min-width: 0 !important;
     overflow-x: hidden !important;
   }

@@ -75,9 +75,11 @@ function writeHomeAppearanceCache(value: typeof DEFAULT_HOME_APPEARANCE) {
  * starts when the actual content area is at its top.
  */
 function getHomeScrollTop(): number {
-  // Both native Android and mobile web Beranda scroll inside the shell's main.
-  const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
-  if (homeMain) return homeMain.scrollTop;
+  // Native apps use MainLayout's main as the scrollport; mobile web uses the browser document.
+  if (Capacitor.isNativePlatform()) {
+    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
+    if (homeMain) return homeMain.scrollTop;
+  }
 
   return document.scrollingElement?.scrollTop ?? window.scrollY;
 }
@@ -96,12 +98,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const homeBackgroundStyle = { '--yuku-home-background': homeBackground, '--yuku-home-stage-background': homeAppearance.home_bg_color, '--yuku-home-header-background': homeAppearance.home_bg_color, '--yuku-home-text-color': homeAppearance.home_text_color, '--yuku-home-background-position': `${homeAppearance.home_bg_x}% ${homeAppearance.home_bg_y}%`, '--yuku-home-background-zoom': String(homeAppearance.home_bg_zoom / 100), '--yuku-home-text-align': homeAppearance.home_text_align, '--yuku-home-text-width': homeAppearance.home_text_width + 'px', '--yuku-home-title-size': homeAppearance.home_title_size + 'px', '--yuku-home-description-size': homeAppearance.home_description_size + 'px', '--yuku-home-content-offset-y': homeAppearance.home_content_offset_y + 'px' } as React.CSSProperties;
   const [isHomeHeaderScrolled, setIsHomeHeaderScrolled] = useState(false);
   useEffect(() => {
-    // Android scrolls inside MainLayout's main; mobile web scrolls the document.
     // Keep native iOS on its existing header behavior.
     if (Capacitor.isNativePlatform() && Capacitor.getPlatform() !== 'android') return;
 
-    // Beranda uses the shell's <main> as its scrollport on Android and mobile web.
-    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main');
+    // Android scrolls inside MainLayout's main; mobile web scrolls the browser document.
+    const homeMain = Capacitor.isNativePlatform()
+      ? document.querySelector<HTMLElement>('.yuku-app-shell:has(.yuku-app-home) > main')
+      : null;
     const updateHeader = () => {
       const scrollTop = homeMain
         ? homeMain.scrollTop

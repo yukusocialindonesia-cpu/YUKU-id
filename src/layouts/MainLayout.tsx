@@ -81,6 +81,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       className={`yuku-app-shell min-h-screen flex w-full min-w-0 flex-col bg-transparent text-[#24212A] ${
         showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
+      data-active-route={currentPath === '/' ? 'home' : currentPath === '/talent' ? 'explore' : 'other'}
     >
       {/* Render only the header that is visible. A CSS-hidden Navbar still mounts
           its notification Realtime subscription, so native/phone layouts must not mount it. */}

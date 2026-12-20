@@ -78,8 +78,8 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-promo {
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
+    /* Match Jelajah: keep spacing on the section margin, not extra padding. */
+    padding-block: 0 !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-promo [class~="h-[140px]"] {

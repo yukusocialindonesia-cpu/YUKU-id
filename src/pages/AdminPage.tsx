@@ -2017,7 +2017,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       <div className="flex items-start gap-3 min-w-0">
                         <div className="w-14 h-14 rounded-xl overflow-hidden bg-purple-50 border border-purple-200 shrink-0 relative flex items-center justify-center">
                           {t.avatar_url ? (
-                            <img src={t.avatar_url} alt={t.display_name} className="w-full h-full object-cover" />
+                            <img src={t.avatar_url} alt={t.display_name} className="w-full h-full object-contain" />
                           ) : (
                             <User className="w-8 h-8 text-purple-400" />
                           )}

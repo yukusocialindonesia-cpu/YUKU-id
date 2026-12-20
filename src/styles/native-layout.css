@@ -100,6 +100,19 @@
   background-image: none !important;
 }
 
+/* Ordinary Android routes receive the status-bar inset exactly once from
+   the shared main above. Page wrappers may keep a small visual content gap,
+   but must not add another safe-area-sized top padding. */
+.native-android .yuku-app-shell > main .yuku-admin-workspace,
+.native-android .yuku-app-shell > main .yuku-app-community > div,
+.native-android .yuku-app-shell > main .yuku-professional-services-page {
+  padding-top: 0 !important;
+}
+.native-android .yuku-app-shell > main .yuku-talent-dashboard,
+.native-android .yuku-app-shell > main .yuku-app-profile {
+  padding-top: 8px !important;
+}
+
 /* Talent detail owns its small content gap; the shell already owns the
    Android status-bar inset, so do not repeat the inset in the page padding. */
 @media (max-width: 639px) {

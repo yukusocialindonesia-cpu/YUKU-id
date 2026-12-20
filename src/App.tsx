@@ -163,6 +163,15 @@ export default function App() {
     } else if (previousPath !== currentPath) {
       const enteringTalentDetail = currentPath === '/talent/:id';
       window.scrollTo({ top: 0, behavior: enteringTalentDetail ? 'auto' : 'smooth' });
+
+      // Native Android uses the app's <main> as a scroll container on some
+      // routes. Reset that container too; window.scrollTo alone leaves its
+      // previous scroll offset intact when returning to Community, placing
+      // the page content underneath the status bar.
+      const mainScrollContainer = document.querySelector<HTMLElement>('.yuku-app-shell > main');
+      if (mainScrollContainer) {
+        mainScrollContainer.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
     previousPathRef.current = currentPath;
     // Keep Jelajah mounted after its first visit so returning from Beranda

@@ -8,7 +8,7 @@
   .native-app .yuku-app-shell.yuku-route-explore,
   .native-app .yuku-app-shell.yuku-route-explore > main,
   .native-app .yuku-app-explore {
-    background: #F7F7F8 !important;
+    background: #F8F8FA !important;
     color: #292333 !important;
   }
 
@@ -17,7 +17,7 @@
   .native-app .yuku-app-shell.yuku-route-explore .yuku-explore-filter-surface {
     top: 0 !important;
     padding-top: 4px !important;
-    background: #F7F7F8 !important;
+    background: #F8F8FA !important;
     border: 0 !important;
     padding-bottom: 6px !important;
     box-shadow: none !important;
@@ -90,7 +90,7 @@
     min-height: 38px !important;
     padding: 0 !important;
     border: 0 !important;
-    background: #F7F7F8 !important;
+    background: #F8F8FA !important;
     align-items: stretch !important;
   }
 
@@ -386,15 +386,15 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-app-shell.yuku-route-explore,
   html:not(.native-app) .yuku-app-shell.yuku-route-explore > main,
   html:not(.native-app) .yuku-app-explore {
-    background: #F7F7F8 !important;
-    background-color: #F7F7F8 !important;
+    background: #F8F8FA !important;
+    background-color: #F8F8FA !important;
     background-image: none !important;
     color: #292333 !important;
   }
 
   html:not(.native-app) .yuku-app-shell.yuku-route-explore .yuku-explore-filter-surface {
     top: 0 !important;
-    background: linear-gradient(to bottom, #FFFFFF 0, #FFFFFF env(safe-area-inset-top), #F7F7F8 env(safe-area-inset-top), #F7F7F8 100%) !important;
+    background: linear-gradient(to bottom, #FFFFFF 0, #FFFFFF env(safe-area-inset-top), #F8F8FA env(safe-area-inset-top), #F8F8FA 100%) !important;
     border: 0 !important;
     padding-bottom: 6px !important;
     box-shadow: none !important;
@@ -454,7 +454,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     min-height: 38px !important;
     padding: 0 !important;
     border: 0 !important;
-    background: #F7F7F8 !important;
+    background: #F8F8FA !important;
     align-items: stretch !important;
   }
 

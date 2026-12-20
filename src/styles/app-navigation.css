@@ -6,13 +6,9 @@
    ========================================================= */
 
 
-html, body, #root {
-  background-color: var(--yuku-canvas);
-  color: #24212A;
-}
 .yuku-home-feed,
 .yuku-page-canvas {
-  color: #24212A;
+  color: var(--yuku-text);
   background-color: var(--yuku-canvas);
 }
 /* Native app shell: neutral canvas and white navigation; retain the

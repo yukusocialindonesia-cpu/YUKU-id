@@ -212,8 +212,8 @@
   /* One shared scrolled state: solid white header and purple notification action. */
   .native-android .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled,
   html:not(.native-app) .yuku-app-home .yuku-native-home-brand.yuku-home-brand-scrolled {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
     border-bottom: 1px solid rgba(36, 33, 42, .08) !important;
     box-shadow: 0 2px 10px rgba(27, 20, 37, .055) !important;

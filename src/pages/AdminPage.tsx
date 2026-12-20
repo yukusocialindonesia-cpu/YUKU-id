@@ -1161,7 +1161,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     e.preventDefault();
     if (!currentUser) return;
     if (!promoFile) {
-      setErrorMessage('Pilih file banner Jelajah terlebih dahulu.');
+      setErrorMessage('Pilih file banner promosi terlebih dahulu.');
       return;
     }
     const file = promoFile;
@@ -1177,7 +1177,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       const { error: uploadErr } = await supabase.storage
         .from('promotions')
         .upload(uploadedPromoPath, file, { upsert: false, contentType: file.type });
-      if (uploadErr) throw new Error(`Gagal mengunggah banner Jelajah: ${uploadErr.message}`);
+      if (uploadErr) throw new Error(`Gagal mengunggah banner promosi: ${uploadErr.message}`);
       const { data: publicUrlData } = await supabase.storage.from('promotions').getPublicUrl(uploadedPromoPath);
       const finalImageUrl = publicUrlData.publicUrl;
 
@@ -1200,14 +1200,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       setPromoTitle('');
       setPromoTargetLink('');
       setPromoSortOrder('0');
-      setSuccessMessage('Banner baru berhasil diterbitkan ke halaman Jelajah!');
+      setSuccessMessage('Banner promosi berhasil diterbitkan untuk Beranda dan Jelajah!');
       await loadAdminData();
     } catch (err: any) {
       if (uploadedPromoPath) {
         const { error: cleanupError } = await supabase.storage.from('promotions').remove([uploadedPromoPath]);
-        if (cleanupError) console.warn('YUKU: banner Jelajah gagal dibersihkan setelah penyimpanan gagal', cleanupError);
+        if (cleanupError) console.warn('YUKU: file banner promosi gagal dibersihkan setelah penyimpanan gagal', cleanupError);
       }
-      setErrorMessage(`Gagal menerbitkan banner Jelajah: ${err?.message}. Pastikan migrasi 15_promotions.sql sudah dijalankan di Supabase.`);
+      setErrorMessage(`Gagal menerbitkan banner promosi: ${err?.message}. Pastikan migrasi 15_promotions.sql sudah dijalankan di Supabase.`);
     } finally {
       setIsUploadingPromo(false);
     }
@@ -1226,8 +1226,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       if (error) throw error;
       setSuccessMessage(
         !poster.is_active
-          ? `Banner "${poster.title}" sekarang tayang di Jelajah.`
-          : `Banner "${poster.title}" disembunyikan dari Jelajah.`
+          ? `Banner "${poster.title}" sekarang tayang di Beranda dan Jelajah.`
+          : `Banner "${poster.title}" disembunyikan dari Beranda dan Jelajah.`
       );
       await loadAdminData();
     } catch (err: any) {
@@ -1491,7 +1491,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             }`}
           >
             <Megaphone className={`w-3.5 h-3.5 ${activeTab === 'promos' ? 'text-white' : 'text-amber-600'}`} />
-            <span>Banner Jelajah ({promoPosters.filter((p) => p.is_active).length})</span>
+            <span>Banner Promosi ({promoPosters.filter((p) => p.is_active).length})</span>
           </button>
           )}
           <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Ringkasan</div>
@@ -1731,7 +1731,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     refunds: 'Refund',
                     bookings: 'Audit Booking & Escrow',
                     reports: 'Laporan Insiden',
-                    promos: 'Banner Jelajah',
+                    promos: 'Banner Promosi',
                     qris: 'QRIS & Verifikasi',
                     bank_transfer: 'Transfer Bank',
                     branding: 'Logo & Branding',
@@ -2725,34 +2725,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         {activeTab === 'community_moderation' && <CommunityModerationPanel />}
 
-        {/* TAB 6: BANNER PROMOSI HALAMAN JELAJAH */}
+        {/* TAB 6: BANNER PROMOSI BERSAMA BERANDA DAN JELAJAH */}
         {activeTab === 'promos' && (
           <div className="space-y-6">
             {promoMigrationMissing && (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Pengelolaan Banner Jelajah belum aktif di Supabase:</strong> Jalankan file migrasi{' '}
+                  <strong>Pengelolaan Banner Promosi belum aktif di Supabase:</strong> Jalankan file migrasi{' '}
                   <code className="bg-amber-100 px-1.5 py-0.5 rounded font-mono">
                     supabase/migrations/15_promotions.sql
                   </code>{' '}
-                  di SQL Editor Supabase untuk mengaktifkan unggahan banner Jelajah.
+                  di SQL Editor Supabase untuk mengaktifkan unggahan banner Beranda dan Jelajah.
                 </div>
               </div>
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Upload khusus Banner Jelajah */}
+              {/* Satu formulir untuk banner promosi Beranda dan Jelajah */}
               <form
                 onSubmit={handleUploadPromoPoster}
                 className="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4 text-xs"
               >
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
-                    Upload Banner Jelajah
+                    Upload Banner Promosi
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Upload khusus banner halaman Jelajah. Gunakan rasio 16:5 (disarankan 1600 × 500 px, minimal lebar 1200 px). Sistem memeriksa ukuran gambar sebelum upload agar banner konsisten di HP dan desktop tanpa terpotong.
+                    Satu banner promosi dikelola di sini dan tampil otomatis di Beranda serta Jelajah. Gunakan rasio 16:5 (disarankan 1600 × 500 px, minimal lebar 1200 px). Sistem memeriksa ukuran gambar sebelum upload agar banner konsisten di HP dan desktop tanpa terpotong.
                   </p>
                 </div>
 
@@ -2785,7 +2785,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 {promoPreviewUrl && (
                   <div className="space-y-1.5">
                     <span className="text-[11px] font-semibold text-slate-500 block">
-                      Preview Banner Jelajah (rasio 16:5)
+                      Preview Banner Promosi (rasio 16:5)
                     </span>
                     <div className="w-full aspect-[16/5] rounded-xl overflow-hidden border border-slate-200 bg-purple-950">
                       <img
@@ -2856,7 +2856,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   ) : (
                     <>
                       <ImageIcon className="w-4 h-4" />
-                      <span>Terbitkan Banner ke Jelajah</span>
+                      <span>Terbitkan Banner ke Beranda dan Jelajah</span>
                     </>
                   )}
                 </button>
@@ -2867,10 +2867,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      Daftar Banner Jelajah ({promoPosters.length})
+                      Daftar Banner Promosi ({promoPosters.length})
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Atur urutan slide, sembunyikan sementara, atau hapus banner Jelajah.
+                      Atur urutan slide, tampilkan atau sembunyikan, dan hapus banner yang digunakan bersama di Beranda serta Jelajah.
                     </p>
                   </div>
                 </div>
@@ -2878,9 +2878,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 {promoPosters.length === 0 ? (
                   <div className="py-12 px-4 rounded-xl bg-slate-50 border border-slate-200/70 text-center space-y-1.5">
                     <Megaphone className="w-8 h-8 text-slate-300 mx-auto" />
-                    <p className="text-sm font-bold text-slate-700">Belum Ada Banner Jelajah</p>
+                    <p className="text-sm font-bold text-slate-700">Belum Ada Banner Promosi</p>
                     <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                      Upload banner pertama melalui formulir khusus di sebelah kiri untuk menampilkannya di halaman Jelajah.
+                      Upload banner melalui formulir ini agar dapat ditampilkan di Beranda dan Jelajah.
                     </p>
                   </div>
                 ) : (
@@ -2906,7 +2906,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                               <span className="font-mono tabular-nums">Urutan: {poster.sort_order}</span>
                               <span aria-hidden="true">·</span>
                               <span className={poster.is_active ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-semibold'}>
-                                {poster.is_active ? 'Tayang di Jelajah' : 'Disembunyikan'}
+                                {poster.is_active ? 'Tayang di Beranda & Jelajah' : 'Disembunyikan'}
                               </span>
                               {poster.link_url && (
                                 <>

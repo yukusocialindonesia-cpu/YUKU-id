@@ -12,17 +12,12 @@
     color: #292333 !important;
   }
 
-  /* The status-bar area and sticky search/filter block share one solid canvas. */
+  /* The shell reserves the status-bar inset before the Jelajah scrollport.
+     The sticky filter starts at that safe boundary and owns no second inset. */
   .native-app .yuku-app-shell:has(.yuku-app-explore) .yuku-explore-filter-surface {
     top: 0 !important;
-    padding-top: var(--yuku-native-safe-top) !important;
-    background: linear-gradient(
-      to bottom,
-      #FFFFFF 0,
-      #FFFFFF var(--yuku-native-safe-top),
-      #F7F7F8 var(--yuku-native-safe-top),
-      #F7F7F8 100%
-    ) !important;
+    padding-top: 4px !important;
+    background: #F7F7F8 !important;
     border: 0 !important;
     padding-bottom: 6px !important;
     box-shadow: none !important;

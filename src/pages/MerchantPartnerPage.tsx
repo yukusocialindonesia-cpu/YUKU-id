@@ -104,7 +104,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return <main className="w-full min-w-0 min-h-[70vh] bg-[#F4F4F6] px-4 py-7 sm:py-10">
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto w-full min-w-0 max-w-6xl">
       <button onClick={()=>onNavigate('/talent')} className="mb-3 inline-flex items-center gap-2 text-xs font-bold text-purple-800"><ArrowLeft className="h-4 w-4"/> Kembali ke Jelajah</button>
       <nav aria-label="Pilih katalog YUKU" className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-purple-100 bg-white p-1 shadow-sm">
         <button type="button" onClick={()=>onNavigate('/talent')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-slate-600 hover:bg-purple-50 sm:text-xs">Teman Aktivitas</button>

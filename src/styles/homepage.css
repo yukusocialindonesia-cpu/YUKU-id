@@ -409,7 +409,8 @@
   }
 
   .native-app .yuku-app-home .yuku-home-promo {
-    padding: 11px 0 14px !important;
+    /* The component owns the shared Beranda/Jelajah outer spacing. */
+    padding: 0 !important;
   }
 
   .native-app .yuku-app-home .yuku-home-promo > div > div.relative,

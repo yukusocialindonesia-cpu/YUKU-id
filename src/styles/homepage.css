@@ -4,7 +4,7 @@
   html:not(.native-app) .yuku-talent-detail {
     background-color: #FFFFFF !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-talent-detail [class*="border-[#E8DDF8]"],
@@ -13,7 +13,7 @@
   html:not(.native-app) .yuku-talent-detail [class*="border-[#E8DDF8]"],
   html:not(.native-app) .yuku-talent-detail [class*="border-purple-100"],
   html:not(.native-app) .yuku-talent-detail [class*="border-slate-100"] {
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
   }
 
   .native-app .yuku-talent-detail [class*="bg-[#F6F1FF]"],
@@ -51,7 +51,7 @@
 
   .native-app .yuku-talent-detail h1,
   html:not(.native-app) .yuku-talent-detail h1 {
-    color: #292333;
+    color: var(--yuku-text);
   }
 
   .native-app .yuku-talent-detail > .mx-auto,
@@ -62,7 +62,7 @@
   .native-app .yuku-talent-mobile-cta,
   html:not(.native-app) .yuku-talent-mobile-cta {
     background: #FFFFFF !important;
-    border-top: 1px solid #E9DDF3 !important;
+    border-top: 1px solid var(--yuku-border) !important;
     box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -120,7 +120,7 @@
   .native-app .yuku-app-home {
     position: relative;
     background: #FFFFFF !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-app-home {
@@ -130,7 +130,7 @@
   }
 
   .native-app .yuku-app-home h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 19px !important;
     font-weight: 900 !important;
     line-height: 1.18 !important;
@@ -185,7 +185,7 @@
     gap: 7px !important;
     padding: 6px !important;
     overflow: visible !important;
-    border: 1px solid #E8E3ED !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 19px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 12px rgba(42, 24, 61, .055) !important;
@@ -198,7 +198,7 @@
     gap: 7px !important;
     padding: 9px 8px !important;
     align-items: center !important;
-    border: 1px solid #F0EBF4 !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 14px !important;
     background: #FFFFFF !important;
     box-shadow: 0 1px 4px rgba(42, 24, 61, .055), 0 1px 2px rgba(42, 24, 61, .025) !important;
@@ -209,7 +209,7 @@
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--offline,
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
     background: #FFFFFF !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option:active {
@@ -242,7 +242,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option > span:nth-child(2) span:first-child {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 11px !important;
     font-weight: 900 !important;
     line-height: 1.2 !important;
@@ -292,7 +292,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-featured h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 20px !important;
     font-weight: 900 !important;
     letter-spacing: -.045em !important;
@@ -313,7 +313,7 @@
   .native-app .yuku-app-home .yuku-home-featured .yuku-talent-card-compact,
   .native-app .yuku-app-home .yuku-home-featured .snap-x > div > article {
     overflow: hidden !important;
-    border: 1px solid #E7E1ED !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 13px rgba(42, 24, 61, .075) !important;
@@ -330,7 +330,7 @@
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 18px !important;
     line-height: 1.18 !important;
     letter-spacing: -.04em !important;
@@ -340,7 +340,7 @@
     height: fit-content !important;
     min-width: 0 !important;
     overflow: hidden !important;
-    border: 1px solid #E7E1ED !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 15px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 11px rgba(42, 24, 61, .05) !important;
@@ -373,7 +373,7 @@
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:first-child {
     display: block !important;
     overflow-wrap: anywhere !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     line-height: 1.2 !important;
@@ -419,7 +419,7 @@
 
   .native-app .yuku-app-home nav[aria-label="Informasi lainnya"] {
     margin: 8px 12px 20px !important;
-    border-color: #E8E3ED !important;
+    border-color: var(--yuku-border) !important;
     border-radius: 14px !important;
     background: #FFFFFF !important;
     color: #6B6872 !important;
@@ -497,7 +497,7 @@
     gap: 6px !important;
     padding: 5px 6px !important;
     overflow: hidden !important;
-    border: 1px solid #E9E6ED !important;
+    border: 1px solid var(--yuku-border) !important;
     border-radius: 11px !important;
     background: #FFFFFF !important;
     color: #35204F !important;

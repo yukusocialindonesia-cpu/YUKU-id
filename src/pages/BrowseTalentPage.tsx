@@ -560,7 +560,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
   return (
     <div className="yuku-app-explore yuku-explore-brand-bg w-full min-w-0 min-h-screen pb-0 pt-0 sm:py-8 sm:pb-10">
       <div className={`mx-auto max-w-screen-2xl ${useAndroidMobileLayout ? "px-2.5" : "px-3"} sm:px-6 lg:px-8 2xl:px-10`}>
-        <div className={`yuku-explore-filter-surface yuku-explore-filter-sticky sticky top-0 z-40 w-full bg-[#F4F4F6] lg:static ${useAndroidMobileLayout ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
+        <div className={`yuku-explore-filter-surface yuku-explore-filter-sticky sticky top-0 z-40 w-full bg-[var(--yuku-canvas)] lg:static ${useAndroidMobileLayout ? "pb-1.5 pt-1" : "pb-2 pt-1"} sm:pb-0 sm:pt-0`}>
         {/* Filter Bar Controls */}
         <div className="relative mx-0 mb-1 w-full space-y-1.5 border-0 bg-transparent p-0 shadow-none sm:space-y-4 sm:p-0">
           {/* Row 1: Search and filter stay side by side on mobile */}
@@ -583,7 +583,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             aria-controls="jelajah-advanced-filters"
             aria-label={showMoreFilters ? "Tutup filter lainnya" : hasAdvancedFilters ? "Buka filter lainnya, ada filter aktif" : "Buka filter lainnya"}
             title={showMoreFilters ? "Tutup filter" : "Filter lainnya"}
-            className={`relative inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${useAndroidMobileLayout ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[#F4F4F6] lg:hidden`}
+            className={`relative inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#E4D8F2] bg-white ${useAndroidMobileLayout ? "px-2.5" : "px-3"} text-xs font-semibold text-purple-800 shadow-sm transition-colors active:bg-[var(--yuku-canvas)] lg:hidden`}
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filter</span>
@@ -598,7 +598,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               onClick={handleUseMyLocation}
               disabled={gpsLoading}
               aria-label="Cari Talent terdekat"
-              className={`inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${useAndroidMobileLayout ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[#F4F4F6] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
+              className={`inline-flex ${useAndroidMobileLayout ? "min-h-10" : "min-h-11"} shrink-0 items-center justify-center ${useAndroidMobileLayout ? "gap-1 px-2" : "gap-1.5 px-2.5"} rounded-xl border border-[#E7E7EB] bg-white text-[11px] font-semibold text-purple-800 shadow-sm transition-all hover:bg-[var(--yuku-canvas)] hover:shadow-md disabled:cursor-wait disabled:opacity-60 sm:hidden`}
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{gpsLoading ? 'Mencari...' : 'Terdekat'}</span>
@@ -811,7 +811,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         </section>
         <div className={`${useAndroidMobileLayout ? "mt-0.5 gap-2 pt-0.5" : "mt-1 gap-3 pt-1"} flex items-center sm:mt-2 sm:pt-2 sm:block`} aria-label="Filter mode layanan">
           <p className="shrink-0 text-[10px] font-bold text-slate-500 sm:mb-1.5">Mode</p>
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-1 sm:flex-none">
+          <div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 rounded-2xl border border-[#E7E7EB] bg-[var(--yuku-canvas)] p-1 sm:flex-none">
             {[
               { id: 'all', label: 'Semua' },
               { id: 'offline', label: 'Offline' },

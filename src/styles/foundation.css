@@ -239,7 +239,7 @@ main { min-width: 0; }
 :where(input, select, textarea) {
   border-color: var(--yuku-line);
   border-radius: var(--yuku-control-radius);
-  color: #24212A;
+  color: var(--yuku-text);
 }
 :where(input, select, textarea):focus {
   border-color: var(--yuku-brand-secondary);

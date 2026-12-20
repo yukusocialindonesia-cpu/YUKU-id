@@ -9,7 +9,7 @@ import {
   matchesQuickFilter,
   useAvailableTodayIds,
 } from '../talent/TalentQuickFilter';
-import { fetchTalentPageFromSupabase, fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
+import { fetchTalentsFromSupabase } from '../../utils/supabaseMarketplace';
 import { supabase } from '../../lib/supabase';
 import { YukuIcon } from '../common/YukuIcon';
 
@@ -58,29 +58,10 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
     if (showLoading) setLoading(true);
     setErrorMsg(null);
     try {
-      // Web HP memuat seluruh halaman kandidat agar filter tidak terbatas pada 10 profil awal.
-      // Android dan desktop tetap memakai pengambilan 10 profil seperti sebelumnya.
-      const isMobileWeb = typeof window !== 'undefined'
-        && window.matchMedia('(max-width: 767px)').matches
-        && !document.querySelector('.native-app');
-      let data: TalentProfile[];
-
-      if (isMobileWeb) {
-        const pageSize = 50;
-        let offset = 0;
-        const allTalents: TalentProfile[] = [];
-
-        while (true) {
-          const page = await fetchTalentPageFromSupabase(pageSize, offset);
-          allTalents.push(...page.talents);
-          if (!page.hasMore || page.nextOffset <= offset) break;
-          offset = page.nextOffset;
-        }
-
-        data = allTalents;
-      } else {
-        data = await fetchTalentsFromSupabase(10);
-      }
+      // Beranda hanya menampilkan maksimal empat kartu Talent.
+      // Batasi sumber data menjadi 10 profil di semua platform agar halaman awal
+      // tidak mengunduh seluruh katalog hanya untuk mengisi section pilihan.
+      const data = await fetchTalentsFromSupabase(10);
       setTalents(data);
 
       // Ambil indikator media dalam kelompok kecil agar query tetap aman untuk daftar panjang.

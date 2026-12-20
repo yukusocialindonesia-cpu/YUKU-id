@@ -161,7 +161,6 @@ export default function App() {
         window.requestAnimationFrame(() => window.scrollTo({ top: talentScrollYRef.current, behavior: 'auto' }));
       });
     } else if (previousPath !== currentPath) {
-      const enteringTalentDetail = currentPath === '/talent/:id';
       window.scrollTo({ top: 0, behavior: 'auto' });
 
       // Apply the route reset before the browser paints the new page. Native
@@ -173,11 +172,6 @@ export default function App() {
         mainScrollContainer.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      // Talent detail must always enter at the top, even if its previous
-      // route was Jelajah; Jelajah's return position is restored above.
-      if (enteringTalentDetail) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
     }
     previousPathRef.current = currentPath;
     if (currentPath === '/talent') setKeepBrowseMounted(true);

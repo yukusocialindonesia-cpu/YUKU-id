@@ -92,7 +92,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
         <div className={`yuku-home-activity-panel ${isCompactHomepage ? "yuku-android-activity-panel rounded-[26px] border border-[#EEE5FA] bg-white p-2.5 shadow-[0_6px_20px_rgba(77,35,130,0.07)]" : "rounded-[26px] border border-[#EEE5FA] bg-gradient-to-br from-white via-[#FCFAFF] to-[#F5EEFF] p-3 shadow-[0_8px_26px_rgba(77,35,130,0.09)]"} sm:rounded-[30px] sm:p-5`}>
           <div className={`${isCompactHomepage ? "mb-2.5" : "mb-3"} flex items-center justify-between gap-2 px-1 sm:mb-4 sm:px-2`}>
             <h2 className={`flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.035em] sm:text-2xl ${isAndroidNative ? "text-[#4F159B]" : "text-[#4F159B]"}`}>
-              {!isAndroidNative && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
+              {!isAndroidNative && !isMobileViewport && <Sparkles className="h-5 w-5 shrink-0 fill-[#F7C94B] text-[#F7C94B]" />}
               Pilih Aktivitas
             </h2>
             <button
@@ -142,7 +142,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                     key={cat.id}
                     onClick={() => { setSelectedCategoryId(cat.id); onSelectCategory(cat.id); }}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                    className={`yuku-home-activity-card group flex ${isCompactHomepage ? "min-h-[53px] h-[53px] flex-row justify-start gap-1.5 px-1.5 py-1 yuku-android-activity-card" : "min-h-[112px] flex-col gap-2 px-1.5 py-3"} w-full items-center justify-center rounded-2xl border text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative ? "" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
+                    className={`yuku-home-activity-card group flex ${isCompactHomepage ? "min-h-[53px] h-[53px] flex-row justify-start gap-1.5 px-1.5 py-1 yuku-android-activity-card" : "min-h-[112px] flex-col gap-2 px-1.5 py-3"} w-full items-center justify-center rounded-2xl border text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0] focus-visible:ring-offset-2 sm:min-h-[124px] sm:rounded-[22px] sm:px-2 ${isAndroidNative || isMobileViewport ? "" : selectedCategoryId === cat.id ? 'border-[#CDAEF2] bg-[#F8F2FF] shadow-[0_4px_14px_rgba(104,25,200,0.10)]' : 'border-[#F0EAF7] bg-white shadow-[0_3px_10px_rgba(40,20,70,0.045)] hover:-translate-y-0.5 hover:border-[#E0CCF7] hover:shadow-[0_7px_18px_rgba(104,25,200,0.09)]'}`}
                   >
                     <ActivityCategoryIconTile
                       categoryKey={cat.iconCategoryId}

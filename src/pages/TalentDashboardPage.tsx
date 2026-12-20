@@ -1858,9 +1858,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Not Logged In View
   if (!currentUser) {
     return (
-      <div className="py-20 bg-[#F7F7F8]">
+      <div className="py-20 bg-[var(--yuku-canvas)]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
-          <div className="w-14 h-14 bg-[#F7F7F8] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 bg-[var(--yuku-canvas)] text-[#6819C8] rounded-full flex items-center justify-center mx-auto">
             <User className="w-7 h-7" />
           </div>
           <div>
@@ -1891,7 +1891,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Capability Talent yang disetujui memberi akses meski legacy role utama adalah Customer.
   if (!talentWorkspaceAvailable) {
     return (
-      <div className="py-20 bg-[#F7F7F8]">
+      <div className="py-20 bg-[var(--yuku-canvas)]">
         <div className="max-w-md mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
             <ShieldCheck className="w-7 h-7" />
@@ -1919,7 +1919,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Logged in user without talent profile
   if (!isLoadingProfile && !profile) {
     return (
-      <div className="py-20 bg-[#F7F7F8]">
+      <div className="py-20 bg-[var(--yuku-canvas)]">
         <div className="max-w-lg mx-auto px-4 text-center space-y-6 bg-white p-8 rounded-2xl border border-purple-200 shadow-sm">
           <div className="w-16 h-16 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
             <Sparkles className="w-8 h-8" />
@@ -1958,7 +1958,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }
 
   return (
-    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[#F4F4F6] pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-2 sm:py-7">
+    <div className="yuku-talent-dashboard relative isolate w-full min-w-0 min-h-screen overflow-x-hidden bg-[var(--yuku-canvas)] pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-2 sm:py-7">
       {pendingProfileAvatarFile && <PhotoCropEditor file={pendingProfileAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingProfileAvatarFile(null)} onApply={(cropped) => { setProfileAvatarFile(cropped); setPendingProfileAvatarFile(null); }} />}
       {pendingGalleryPhotoFile && <PhotoCropEditor file={pendingGalleryPhotoFile} title="Atur Foto Galeri" aspectRatio={4 / 5} onCancel={() => setPendingGalleryPhotoFile(null)} onApply={(cropped) => { setMediaFile(cropped); setPendingGalleryPhotoFile(null); }} />}
       <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-3 px-3 sm:space-y-6 sm:px-6 lg:px-10">
@@ -2567,12 +2567,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                               <span>Dibayar (Menunggu Konfirmasi)</span>
                             </span>
                           ) : b.status === 'confirmed_by_talent' ? (
-                            <span className="px-2.5 py-1 bg-[#F7F7F8] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
+                            <span className="px-2.5 py-1 bg-[var(--yuku-canvas)] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Terkonfirmasi</span>
                             </span>
                           ) : b.status === 'in_progress' ? (
-                            <span className="px-2.5 py-1 bg-[#F7F7F8] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
+                            <span className="px-2.5 py-1 bg-[var(--yuku-canvas)] text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5" />
                               <span>Sedang Berlangsung</span>
                             </span>
@@ -2665,7 +2665,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             <button
                               type="button"
                               onClick={() => setChatTargetBooking(b)}
-                              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[#F7F7F8] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
+                              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-[var(--yuku-canvas)] text-purple-900 border border-purple-200 text-xs font-bold transition-colors cursor-pointer"
                             >
                               <MessageSquare className="w-3.5 h-3.5 text-[#6819C8]" />
                               <span>Chat Member</span>
@@ -3037,7 +3037,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 })
                               : `Setiap Hari ${getDayOfWeekLabel(slot.day_of_week)}`}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-[#F7F7F8] text-purple-900 font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--yuku-canvas)] text-purple-900 font-bold text-[10px]">
                             {slot.specific_date ? 'Tanggal Khusus' : 'Rutin Mingguan'}
                           </span>
                         </div>
@@ -3082,7 +3082,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <div className="space-y-3 sm:space-y-4">
             <div className="rounded-2xl border border-purple-100 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F8] text-[#6819C8]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--yuku-canvas)] text-[#6819C8]">
                   <Settings className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -3412,7 +3412,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                             handleClearRecordedVoice();
                           }
                         }}
-                        className="w-full min-w-0 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#F7F7F8] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
+                        className="w-full min-w-0 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[var(--yuku-canvas)] file:text-[#53169D] hover:file:bg-purple-200 cursor-pointer"
                       />
                     </div>
 
@@ -3973,7 +3973,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="bg-white/90 backdrop-blur-xl rounded-[28px] border border-white overflow-hidden shadow-[0_20px_48px_-24px_rgba(76,29,149,0.32)] ring-1 ring-violet-100/80">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F7F7F8] border-b border-[#E7E7EB] text-slate-600 font-bold">
+                    <thead className="bg-[var(--yuku-canvas)] border-b border-[#E7E7EB] text-slate-600 font-bold">
                       <tr>
                         <th className="p-3.5">Nomor Payout</th>
                         <th className="p-3.5">Tanggal Pengajuan</th>
@@ -4019,7 +4019,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                                 Berhasil Ditransfer
                               </span>
                             ) : p.payout_status === 'processing' ? (
-                              <span className="px-2 py-0.5 rounded-full bg-[#F7F7F8] text-purple-900 text-[11px] font-bold">
+                              <span className="px-2 py-0.5 rounded-full bg-[var(--yuku-canvas)] text-purple-900 text-[11px] font-bold">
                                 Sedang Diproses Bank
                               </span>
                             ) : p.payout_status === 'rejected' ? (

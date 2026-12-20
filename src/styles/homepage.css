@@ -2,7 +2,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-talent-detail,
   html:not(.native-app) .yuku-talent-detail {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
     color: var(--yuku-text) !important;
   }
@@ -29,7 +29,7 @@
   .native-app .yuku-talent-detail [class*="bg-white/95"],
   html:not(.native-app) .yuku-talent-detail [class*="bg-white/85"],
   html:not(.native-app) .yuku-talent-detail [class*="bg-white/95"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     opacity: 1 !important;
   }
 
@@ -46,7 +46,7 @@
 
   .native-app .yuku-talent-detail [class*="bg-gradient-to-br"][class*="border-[#E8DDF8]"],
   html:not(.native-app) .yuku-talent-detail [class*="bg-gradient-to-br"][class*="border-[#E8DDF8]"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-talent-detail h1,
@@ -61,7 +61,7 @@
 
   .native-app .yuku-talent-mobile-cta,
   html:not(.native-app) .yuku-talent-mobile-cta {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-top: 1px solid var(--yuku-border) !important;
     box-shadow: 0 -6px 20px rgba(75, 35, 110, .075) !important;
     -webkit-backdrop-filter: none !important;
@@ -103,7 +103,7 @@
   .native-app .yuku-app-shell.yuku-route-home {
     position: relative;
     isolation: isolate;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-app-shell.yuku-route-home::before {
@@ -119,7 +119,7 @@
   .native-app .yuku-app-shell.yuku-route-home > main,
   .native-app .yuku-app-home {
     position: relative;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -187,7 +187,7 @@
     overflow: visible !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 19px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 3px 12px rgba(42, 24, 61, .055) !important;
   }
 
@@ -200,7 +200,7 @@
     align-items: center !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 14px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 1px 4px rgba(42, 24, 61, .055), 0 1px 2px rgba(42, 24, 61, .025) !important;
     transform: none !important;
     transition: box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease !important;
@@ -208,7 +208,7 @@
 
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--offline,
   .native-app .yuku-app-home .yuku-home-mode-joined .yuku-home-mode-option--online {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -265,7 +265,7 @@
      Android panel and tile appearance is defined once in the Android-only section below. */
   .native-app .yuku-app-home .yuku-home-categories {
     padding: 8px 0 12px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-activity-categories {
@@ -276,7 +276,7 @@
   /* Featured talent is a horizontal discovery rail, not a squeezed grid. */
   .native-app .yuku-app-home .yuku-home-featured {
     padding: 15px 0 14px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-featured > div > div:first-child {
@@ -315,7 +315,7 @@
     overflow: hidden !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 17px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 4px 13px rgba(42, 24, 61, .075) !important;
   }
 
@@ -326,7 +326,7 @@
   /* Professional services: readable two-column cards with consistent spacing. */
   .native-app .yuku-app-home .yuku-home-professional-services {
     padding: 13px 0 14px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-professional-services h2 {
@@ -342,7 +342,7 @@
     overflow: hidden !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 15px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 3px 11px rgba(42, 24, 61, .05) !important;
   }
 
@@ -353,7 +353,7 @@
     gap: 10px !important;
     padding: 10px !important;
     align-items: center !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   /* Icon appearance is owned by ProfessionalServicesSection.tsx.
@@ -405,7 +405,7 @@
 
   .native-app .yuku-app-home .yuku-home-professional-services article > div {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   .native-app .yuku-app-home .yuku-home-promo {
@@ -421,7 +421,7 @@
     margin: 8px 12px 20px !important;
     border-color: var(--yuku-border) !important;
     border-radius: 14px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: #6B6872 !important;
   }
 
@@ -455,7 +455,7 @@
     padding: 8px !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 17px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 3px 11px rgba(41,35,51,.045) !important;
   }
 
@@ -499,7 +499,7 @@
     overflow: hidden !important;
     border: 1px solid var(--yuku-border) !important;
     border-radius: 11px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: #35204F !important;
     box-shadow: 0 2px 7px rgba(61,35,91,.045) !important;
   }

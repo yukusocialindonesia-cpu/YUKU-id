@@ -304,6 +304,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           <div className="yuku-app-home">
             <div className="yuku-home-purple-stage" style={previewStageStyle}>
               <NativeHomeHero
+                 showCta
                 settings={previewSettings}
                 searchValue=""
                 onSearchValueChange={() => undefined}

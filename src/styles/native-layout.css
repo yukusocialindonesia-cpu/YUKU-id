@@ -371,15 +371,19 @@ html {
   ) !important;
 }
 
-/* Native Beranda uses the neutral canvas; content layers stay transparent. */
+/* Android Beranda owns one opaque white canvas. Do not expose the
+   native shell's gray gradient through transparent page layers on return
+   navigation from Jelajah. Keep the separate iOS canvas behavior unchanged. */
 .native-app body:has(.yuku-app-home) {
   background-image: none !important;
 }
-.native-app body:has(.yuku-app-home) #root,
-.native-app body:has(.yuku-app-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-home) .yuku-app-shell > main,
-.native-app .yuku-app-home {
-  background: transparent !important;
+.native-android body:has(.yuku-app-home) #root,
+.native-android body:has(.yuku-app-home) .yuku-app-shell,
+.native-android body:has(.yuku-app-home) .yuku-app-shell > main,
+.native-android .yuku-app-home {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
 }
 /* Legacy homepage decoration stays disabled in the current solid-canvas design. */
 .native-app .yuku-app-home::before {

@@ -9,7 +9,7 @@
   .native-app .yuku-app-shell.yuku-route-explore > main,
   .native-app .yuku-app-explore {
     background: var(--yuku-canvas) !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   /* The shell reserves the status-bar inset before the Jelajah scrollport.
@@ -37,7 +37,7 @@
   .native-app .yuku-app-explore .yuku-explore-filter-surface button[aria-label="Gunakan lokasi GPS saya"] {
     background-color: #FFFFFF !important;
     border-color: #E7E7EB !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     box-shadow: none !important;
   }
 
@@ -67,7 +67,7 @@
 
   .native-app .yuku-app-explore h1,
   .native-app .yuku-app-explore h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
@@ -389,7 +389,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
     background: var(--yuku-canvas) !important;
     background-color: var(--yuku-canvas) !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-app-shell.yuku-route-explore .yuku-explore-filter-surface {
@@ -411,7 +411,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-app-explore .yuku-explore-filter-surface button[aria-label*="filter lainnya"] {
     background-color: #FFFFFF !important;
     border-color: #E7E7EB !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     box-shadow: none !important;
   }
 
@@ -431,7 +431,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 
   html:not(.native-app) .yuku-app-explore h1,
   html:not(.native-app) .yuku-app-explore h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] button[aria-pressed="false"] {
@@ -579,7 +579,7 @@ html:not(.native-app) .yuku-explore-filter-sticky,
    Preserve component dimensions, interactions, data, and all Talent card styles. */
 @media (max-width: 767px) {
   .native-app .yuku-app-explore h1 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
     letter-spacing: -0.035em !important;
     font-weight: 800 !important;
   }

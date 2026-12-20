@@ -1417,7 +1417,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   }
 
   return (
-    <div className="yuku-admin-workspace relative isolate w-full min-w-0 pt-[calc(env(safe-area-inset-top,0px)+16px)] pb-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
+    <div className="yuku-admin-workspace relative isolate w-full min-w-0 pt-[max(env(safe-area-inset-top,0px),32px)] pb-2 sm:py-8 bg-[#F4F4F6] min-h-screen overflow-x-hidden">
       <div className="max-w-screen-2xl mx-auto px-2.5 sm:px-6 lg:px-10 space-y-2 sm:space-y-6">
         {/* Top Notification Alerts */}
         {loadWarningMessage && (

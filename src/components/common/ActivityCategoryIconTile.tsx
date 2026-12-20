@@ -26,7 +26,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   variant = 'default',
 }) => {
   const isUnifiedHomeIcon = variant === 'home';
-  const useMascot = !isUnifiedHomeIcon && isAndroidNative && hasActivityCategoryMascot(categoryKey);
+  const useMascot = !isUnifiedHomeIcon && hasActivityCategoryMascot(categoryKey) && (isAndroidNative || variant === 'compact');
 
   const sizeClassName = variant === 'home'
     ? 'h-12 w-12 rounded-xl'
@@ -55,7 +55,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
       style={{ ...tileStyle, color: pictogramColor }}
     >
       {useMascot
-        ? renderActivityCategoryMascot(categoryKey, 'h-6 w-6 object-contain', isAndroidNative)
+        ? renderActivityCategoryMascot(categoryKey, 'h-6 w-6 object-contain', true)
         : renderActivityCategoryIcon(iconName, title, pictogramClassName, categoryKey, true)}
     </span>
   );

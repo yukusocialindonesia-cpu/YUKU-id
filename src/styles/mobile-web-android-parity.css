@@ -933,15 +933,34 @@
 }
 
 
-/* PHASE 9 — compact the actual Home activity category markup on mobile web. */
+/* PHASE 9 — mobile web Beranda layout and typography parity.
+   Browser-only rules: Android native rendering remains the visual source and is untouched. */
 @media (max-width: 767px) {
-  /* Match the Android Beranda activity picker: compact 3-column, 54px rows. */
+  html:not(.native-app) .yuku-app-home,
+  html:not(.native-app) .yuku-app-home :where(*) {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  /* Reserve space for the fixed five-item dock so the talent section and filters
+     can scroll fully above it instead of being hidden underneath. */
+  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+    padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
+    scroll-padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
+  }
+
+  html:not(.native-app) .yuku-home-activity-categories {
+    padding-bottom: 12px !important;
+    overflow: visible !important;
+  }
+
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-panel {
+    box-sizing: border-box !important;
     padding: 8px !important;
     border: 1px solid #E7E7EB !important;
     border-radius: 17px !important;
     background: #FFFFFF !important;
     box-shadow: 0 3px 11px rgba(41, 35, 51, .045) !important;
+    overflow: visible !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-panel > div:first-child {
@@ -952,21 +971,29 @@
     color: #4F159B !important;
     font-size: 16px !important;
     line-height: 1.2 !important;
+    font-weight: 800 !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-grid {
+    display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 54px !important;
+    grid-auto-rows: 60px !important;
+    align-items: stretch !important;
     gap: 6px !important;
+    overflow: visible !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card {
     box-sizing: border-box !important;
-    min-height: 54px !important;
-    height: 54px !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 60px !important;
+    height: 60px !important;
     flex-direction: row !important;
+    align-items: center !important;
     justify-content: flex-start !important;
-    gap: 6px !important;
+    gap: 7px !important;
     padding: 5px 6px !important;
     overflow: hidden !important;
     border: 1px solid #E9E6ED !important;
@@ -974,40 +1001,49 @@
     background: #FFFFFF !important;
     color: #35204F !important;
     box-shadow: 0 2px 7px rgba(61, 35, 91, .045) !important;
+    text-align: left !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:first-child {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-    min-height: 30px !important;
-    flex: 0 0 30px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex: 0 0 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
     border-radius: 9px !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:first-child svg,
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:first-child img {
-    width: 19px !important;
-    height: 19px !important;
-    max-width: 19px !important;
-    max-height: 19px !important;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
     object-fit: contain !important;
   }
 
   html:not(.native-app) .yuku-home-activity-categories .yuku-home-activity-card > span:last-child {
     display: -webkit-box !important;
+    box-sizing: border-box !important;
     min-width: 0 !important;
     min-height: 0 !important;
-    max-height: 2.3em !important;
+    max-height: 2.5em !important;
     flex: 1 1 auto !important;
     overflow: hidden !important;
     color: #35204F !important;
-    font-size: 9px !important;
-    font-weight: 750 !important;
-    line-height: 1.15 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
     text-align: left !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
     line-clamp: 2 !important;

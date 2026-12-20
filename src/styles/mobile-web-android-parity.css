@@ -10,16 +10,16 @@
   html:not(.native-app):has(.yuku-app-shell.yuku-route-explore) body,
   html:not(.native-app):has(.yuku-app-shell.yuku-route-home) #root,
   html:not(.native-app):has(.yuku-app-shell.yuku-route-explore) #root {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   /* BERANDA — mirror Android's compact white feed and purple hero transition. */
   html:not(.native-app) .yuku-app-home,
   html:not(.native-app) .yuku-home-feed {
     gap: 0 !important;
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
   }
 
@@ -103,7 +103,7 @@
   html:not(.native-app) .yuku-auth-page,
   html:not(.native-app) .yuku-how-it-works,
   html:not(.native-app) .yuku-booking-history {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
     color: var(--yuku-text) !important;
   }
@@ -118,7 +118,7 @@
   html:not(.native-app) .yuku-auth-page [class*="bg-white/"],
   html:not(.native-app) .yuku-how-it-works [class*="bg-white/"],
   html:not(.native-app) .yuku-booking-history [class*="bg-white/"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     opacity: 1 !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
@@ -127,7 +127,7 @@
   html:not(.native-app) .yuku-auth-page input,
   html:not(.native-app) .yuku-auth-page select,
   html:not(.native-app) .yuku-auth-page textarea {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -148,7 +148,7 @@
   }
 
   html:not(.native-app) .yuku-app-community {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
     color: var(--yuku-text) !important;
   }
@@ -160,7 +160,7 @@
 
   html:not(.native-app) .yuku-app-community [class*="bg-white/95"],
   html:not(.native-app) .yuku-app-community [class*="bg-white/85"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
@@ -177,7 +177,7 @@
   }
 
   html:not(.native-app) .yuku-app-community [class*="bg-gradient-to-br"][class*="from-amber-50"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
@@ -185,7 +185,7 @@
   html:not(.native-app) .yuku-app-community textarea,
   html:not(.native-app) .yuku-app-community input,
   html:not(.native-app) .yuku-app-community select {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -203,8 +203,8 @@
   }
 
   html:not(.native-app) .yuku-app-profile form {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;
@@ -227,7 +227,7 @@
   html:not(.native-app) .yuku-app-profile input,
   html:not(.native-app) .yuku-app-profile select,
   html:not(.native-app) .yuku-app-profile textarea {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
     box-shadow: none !important;
@@ -251,7 +251,7 @@
   }
 
   html:not(.native-app) .yuku-app-shell:has(.yuku-talent-dashboard) > main {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
   }
 
@@ -292,8 +292,8 @@
 @media (max-width: 767px) {
   /* About and FAQ share the dedicated page-canvas marker. */
   html:not(.native-app) .yuku-page-canvas {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     background-image: none !important;
     color: var(--yuku-text) !important;
   }
@@ -304,7 +304,7 @@
   }
 
   html:not(.native-app) .yuku-page-canvas [class*="bg-white/"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
@@ -312,7 +312,7 @@
   html:not(.native-app) .yuku-page-canvas input,
   html:not(.native-app) .yuku-page-canvas select,
   html:not(.native-app) .yuku-page-canvas textarea {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -336,7 +336,7 @@
 
   html:not(.native-app) body:has(.yuku-professional-services-page) main,
   html:not(.native-app) body:has(.yuku-professional-services-page) #root {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) .yuku-professional-services-page ~ * {
@@ -345,13 +345,13 @@
 
   /* Merchant workspace: white forms, consistent borders and legible fields. */
   html:not(.native-app) body:has([class*="from-[#261044]"]) {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has([class*="from-[#261044]"]) input,
   html:not(.native-app) body:has([class*="from-[#261044]"]) select,
   html:not(.native-app) body:has([class*="from-[#261044]"]) textarea {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -364,7 +364,7 @@
   /* Admin workspace remains information-dense, but uses the same neutral
      canvas and compact, high-contrast controls on small screens. */
   html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has([class*="bg-[#F4F4F6]"].min-h-screen) input,
@@ -380,15 +380,15 @@
 @media (max-width: 767px) {
   /* Professional services content is the sibling container of its purple header. */
   html:not(.native-app) .min-h-screen:has(> .yuku-professional-services-page) {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   /* Merchant Center root uses a semantic main with a 70vh minimum canvas. */
   html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main[class~="min-h-[70vh]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -396,26 +396,26 @@
   html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main select,
   html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main textarea {
     min-height: 40px;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
 
   /* Talent registration has a dedicated neutral root and keeps its purple actions. */
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) input,
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) select,
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) textarea {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -426,12 +426,12 @@
 @media (max-width: 767px) {
   /* Help Center, Terms, and Privacy share the same isolated page canvas. */
   html:not(.native-app) body:has(> #root div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"]) {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -441,14 +441,14 @@
   }
 
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] [class*="bg-white/"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
   }
 
   /* Merchant Partner catalog: neutral canvas, clear cards, compact mobile tabs. */
   html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) main[class*="min-h-[70vh]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -465,8 +465,8 @@
 
   /* Public professional provider profile. Keep its branded purple hero intact. */
   html:not(.native-app) body:has(.yuku-professional-provider-page) .min-h-screen.bg-\[\#F7F7F8\] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) .yuku-professional-provider-page [class*="backdrop-blur"] {
@@ -476,12 +476,12 @@
 
   /* KTP verification: retain private upload flow and status colors, simplify canvas. */
   html:not(.native-app) body:has(div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"]) {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -493,15 +493,15 @@
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] input,
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] select,
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] textarea {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
 
   /* Admin merchant review workspace. */
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main.min-h-screen[class*="bg-[#F8F7FC]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main input,
@@ -514,8 +514,8 @@
   /* Authentication pages use solid white cards and accessible form controls. */
   html:not(.native-app) .yuku-auth-page,
   html:not(.native-app) body:has(.yuku-auth-page) {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) .yuku-auth-page [class*="backdrop-blur"] {
@@ -538,7 +538,7 @@
 
   /* Application status is intentionally calm; preserve its state indicator. */
   html:not(.native-app) body:has(main.max-w-lg section.rounded-3xl) main.max-w-lg {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -553,8 +553,8 @@
 @media (max-width: 767px) {
   /* Become Talent: neutral mobile canvas with the existing white content cards. */
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -565,8 +565,8 @@
 
   /* Admin invitation setup: compact white form on a clean surface. */
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form input,
@@ -578,8 +578,8 @@
 
   /* Admin professional service review: retain purple header, simplify workspace. */
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main.min-h-screen[class*="bg-[#F7F7F8]"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main input,
@@ -591,8 +591,8 @@
 
   /* Professional service application: keep the branded header and status messaging. */
   html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main.min-h-screen {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -600,7 +600,7 @@
   html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main select,
   html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main textarea {
     min-height: 40px;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     color: var(--yuku-text) !important;
   }
@@ -626,8 +626,8 @@
   html:not(.native-app) .yuku-reset-password-page {
     min-height: 55vh;
     padding: 24px 12px !important;
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -635,7 +635,7 @@
   html:not(.native-app) .yuku-change-password-page > div,
   html:not(.native-app) .yuku-reset-password-page > div {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 8px 24px rgba(75, 35, 110, .07) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -646,15 +646,15 @@
   html:not(.native-app) .yuku-reset-password-page input {
     min-height: 44px;
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   /* KTP loading, prerequisite, and verified form states use one clean canvas. */
   html:not(.native-app) .yuku-verify-ktp-state,
   html:not(.native-app) .yuku-verify-ktp-page {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -666,7 +666,7 @@
 
   html:not(.native-app) .yuku-verify-ktp-page [class*="bg-white/"],
   html:not(.native-app) .yuku-verify-ktp-state [class*="bg-white/"] {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: var(--yuku-border) !important;
     box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
   }
@@ -676,20 +676,20 @@
   html:not(.native-app) .yuku-verify-ktp-page textarea {
     min-height: 44px;
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   /* Provider profile loading and unavailable states no longer flash gray. */
   html:not(.native-app) .yuku-professional-provider-state {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-professional-provider-state > div {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) .yuku-professional-provider-state .bg-slate-200 {
@@ -709,23 +709,23 @@
 
   html:not(.native-app) .yuku-customer-profile-state > div {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   /* Admin access/loading screens and workspace share a crisp neutral canvas. */
   html:not(.native-app) .yuku-admin-access-state {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-admin-access-state > div {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
   }
 
   html:not(.native-app) .yuku-admin-workspace {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -739,21 +739,21 @@
   html:not(.native-app) .yuku-admin-workspace textarea {
     min-height: 40px;
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   /* Professional service application: keep the purple identity header while
      matching Android's white page and form surfaces below it. */
   html:not(.native-app) .yuku-professional-application-page {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-professional-application-state {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -767,7 +767,7 @@
   html:not(.native-app) .yuku-professional-application-page textarea {
     min-height: 44px;
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 }
@@ -790,12 +790,12 @@
   }
 
   html:not(.native-app) .yuku-modal-panel > div:first-child {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: #EEEAF2 !important;
   }
 
   html:not(.native-app) .yuku-modal-panel .yuku-modal-footer {
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     border-color: #EEEAF2 !important;
     padding-bottom: max(0.9rem, env(safe-area-inset-bottom, 0px)) !important;
   }
@@ -820,7 +820,7 @@
   /* Portal placement and sizing are owned by NotificationBell; keep only surface styling. */
   html:not(.native-app) .yuku-notification-dropdown {
     border-color: var(--yuku-border) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
@@ -840,7 +840,7 @@
     padding: 12px !important;
     border-color: var(--yuku-border) !important;
     border-radius: 18px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
   }
 
@@ -849,7 +849,7 @@
     padding: 12px !important;
     border-color: var(--yuku-border) !important;
     border-radius: 16px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 3px 12px rgba(27, 20, 37, .045) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -866,15 +866,15 @@
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-talent-application-status {
     min-height: 60vh;
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
+    background-color: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-talent-application-status section {
     border-color: var(--yuku-border) !important;
     border-radius: 20px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 8px 24px rgba(75, 35, 110, .06) !important;
   }
 
@@ -926,7 +926,7 @@
     gap: 5px !important;
     padding: 5px 6px !important;
     border-radius: 12px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 2px 7px rgba(61, 35, 91, .045) !important;
   }
 
@@ -961,7 +961,7 @@
     min-height: 60vh;
     padding-top: 28px !important;
     padding-bottom: max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -970,7 +970,7 @@
     margin-inline: auto;
     border-color: var(--yuku-border) !important;
     border-radius: 20px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
   }
 
@@ -986,7 +986,7 @@
   html:not(.native-app) .yuku-admin-professional-services-state {
     min-height: 55vh;
     padding: 28px 16px max(88px, calc(5rem + env(safe-area-inset-bottom, 0px))) !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     color: var(--yuku-text) !important;
   }
 
@@ -995,7 +995,7 @@
     margin-inline: auto;
     border-color: var(--yuku-border) !important;
     border-radius: 20px !important;
-    background: #FFFFFF !important;
+    background: var(--yuku-surface) !important;
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;
   }
 

@@ -24,7 +24,7 @@
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--yuku-canvas);
-    color: #24133D;
+    color: var(--yuku-text);
   }
 }
 

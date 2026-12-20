@@ -1,7 +1,7 @@
 
 /* YUKU Premium Purple — shared brand system for every route */
 @theme {
-  /* One canonical palette. Legacy color utility names resolve to YUKU purple. */
+  /* YUKU purple identity scale; semantic utility palettes remain independent. */
   --color-purple-50: #F7F7F8;
   --color-purple-100: #EEEEF1;
   --color-purple-200: #DEDEE4;
@@ -29,7 +29,6 @@
 }
 
 body {
-  background-color: var(--yuku-canvas);
   background-image: none;
   background-attachment: scroll;
 }
@@ -231,12 +230,8 @@ body:has(.yuku-home-feed) #root {
    ========================================================= */
 
 
-/* One consistent app canvas across public, account, dashboard and admin routes. */
+/* Shared document sizing; canvas and text colors are owned by the base layer. */
 html, body, #root { min-height: 100%; }
-body {
-  background: var(--yuku-canvas);
-  color: #24212A;
-}
 #root { background: transparent; }
 main { min-width: 0; }
 
@@ -271,7 +266,7 @@ main { min-width: 0; }
 /* Shared page canvas class remains available to reusable pages. */
 .yuku-page-canvas {
   background: var(--yuku-canvas);
-  color: #24212A;
+  color: var(--yuku-text);
 }
 
 /* Avoid horizontal page drift on compact phones without changing intentional carousels. */
@@ -296,11 +291,6 @@ main { min-width: 0; }
    Logo artwork itself remains unchanged. Semantic status colors remain
    distinct for accessibility (success, warning, danger and payment).
    ========================================================= */
-
-html, body {
-  background-color: var(--yuku-canvas);
-  color: var(--yuku-text);
-}
 
 /* Keep route-specific utility colors and surfaces intact.
    Global class-substring overrides previously flattened legacy gradients,

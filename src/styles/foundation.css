@@ -389,13 +389,13 @@ html, body {
 }
  .native-app body {
   min-height: 100dvh;
-  background: #FFFFFF !important;
+  background: var(--yuku-canvas) !important;
   background-image: none !important;
 }
 .native-app #root,
 .native-app .yuku-app-shell {
   min-height: 100dvh;
-  background: #FFFFFF !important;
+  background: var(--yuku-canvas) !important;
 }
 /* Native bottom-nav item sizing is defined in the canonical dock block below. */
 .native-app .yuku-app-home,

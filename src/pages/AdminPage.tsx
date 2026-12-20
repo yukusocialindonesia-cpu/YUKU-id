@@ -1205,7 +1205,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     } catch (err: any) {
       if (uploadedPromoPath) {
         const { error: cleanupError } = await supabase.storage.from('promotions').remove([uploadedPromoPath]);
-        if (cleanupError) console.warn('YUKU: banner Beranda dan Jelajah gagal dibersihkan setelah penyimpanan gagal', cleanupError);
+        if (cleanupError) console.warn('YUKU: file banner promosi gagal dibersihkan setelah penyimpanan gagal', cleanupError);
       }
       setErrorMessage(`Gagal menerbitkan banner promosi: ${err?.message}. Pastikan migrasi 15_promotions.sql sudah dijalankan di Supabase.`);
     } finally {
@@ -2725,7 +2725,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
         {activeTab === 'community_moderation' && <CommunityModerationPanel />}
 
-        {/* TAB 6: BANNER PROMOSI HALAMAN JELAJAH */}
+        {/* TAB 6: BANNER PROMOSI BERSAMA BERANDA DAN JELAJAH */}
         {activeTab === 'promos' && (
           <div className="space-y-6">
             {promoMigrationMissing && (
@@ -2742,7 +2742,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Upload khusus Banner Promosi */}
+              {/* Satu formulir untuk banner promosi Beranda dan Jelajah */}
               <form
                 onSubmit={handleUploadPromoPoster}
                 className="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4 text-xs"
@@ -2906,7 +2906,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                               <span className="font-mono tabular-nums">Urutan: {poster.sort_order}</span>
                               <span aria-hidden="true">·</span>
                               <span className={poster.is_active ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-semibold'}>
-                                {poster.is_active ? 'Tayang di Jelajah' : 'Disembunyikan'}
+                                {poster.is_active ? 'Tayang di Beranda & Jelajah' : 'Disembunyikan'}
                               </span>
                               {poster.link_url && (
                                 <>

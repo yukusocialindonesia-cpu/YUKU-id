@@ -95,9 +95,14 @@
 /* Android status-bar safe area has one owner: the outer app shell.
    Keeping it outside the route scrollport prevents scroll restoration,
    sticky headers and route-specific wrappers from moving content under the clock. */
+/* Beranda keeps its own hero/header safe-area composition. The shared
+   shell inset applies to the other Android routes only. */
 .native-android .yuku-app-shell {
   padding-top: var(--yuku-native-safe-top) !important;
   background-color: #FFFFFF !important;
+}
+.native-android .yuku-app-shell:has(.yuku-app-home) {
+  padding-top: 0 !important;
 }
 .native-android .yuku-app-shell > main {
   padding-top: 0 !important;

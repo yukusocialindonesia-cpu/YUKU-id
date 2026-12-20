@@ -470,7 +470,7 @@ html:not(.native-app) .yuku-app-home {
   }
 
   html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
-    background-color: #F7F7F8 !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
     background-position: center -50px !important;
     background-size: 100vw 1600px !important;
@@ -666,7 +666,7 @@ html:not(.native-app) .yuku-app-home {
     background-image: none !important;
   }
   body {
-    background: #F7F7F8 !important;
+    background: var(--yuku-canvas) !important;
   }
   .yuku-app-shell {
     background: #F7F7F8 !important;

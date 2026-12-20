@@ -1137,23 +1137,59 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       return;
     }
 
-    const previewUrl = URL.createObjectURL(file);
+    const sourceUrl = URL.createObjectURL(file);
     const image = new Image();
-    image.src = previewUrl;
+    image.src = sourceUrl;
     try {
       await image.decode();
-      const ratio = image.naturalWidth / image.naturalHeight;
-      if (image.naturalWidth < 1200 || Math.abs(ratio - 3.2) > 0.04) {
-        URL.revokeObjectURL(previewUrl);
-        setErrorMessage(`Ukuran gambar belum sesuai. Gunakan rasio 16:5 (contoh 1600 × 500 px), minimal lebar 1200 px. File ini ${image.naturalWidth} × ${image.naturalHeight} px.`);
+      const sourceWidth = image.naturalWidth;
+      const sourceHeight = image.naturalHeight;
+      if (sourceWidth < 1200) {
+        URL.revokeObjectURL(sourceUrl);
+        setErrorMessage(`Lebar gambar minimal 1200 px. File ini ${sourceWidth} × ${sourceHeight} px.`);
         return;
       }
+
+      // Normalize every uploaded poster to the exact 16:5 banner ratio.
+      // Center-crop instead of stretching so 16:9 photos can be uploaded safely.
+      const targetRatio = 16 / 5;
+      const sourceRatio = sourceWidth / sourceHeight;
+      let cropWidth = sourceWidth;
+      let cropHeight = sourceHeight;
+      if (sourceRatio > targetRatio) {
+        cropWidth = Math.round(sourceHeight * targetRatio);
+      } else if (sourceRatio < targetRatio) {
+        cropHeight = Math.round(sourceWidth / targetRatio);
+      }
+      const cropX = Math.round((sourceWidth - cropWidth) / 2);
+      const cropY = Math.round((sourceHeight - cropHeight) / 2);
+
+      let uploadFile = file;
+      if (Math.abs(sourceRatio - targetRatio) > 0.01) {
+        const canvas = document.createElement('canvas');
+        canvas.width = cropWidth;
+        canvas.height = cropHeight;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Browser tidak dapat menyiapkan pemotongan gambar.');
+        context.drawImage(image, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
+        const outputType = file.type === 'image/png' ? 'image/png' : file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+        const blob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Gambar gagal diproses. Coba file lain.')), outputType, 0.92);
+        });
+        if (blob.size > 5 * 1024 * 1024) throw new Error('Hasil penyesuaian gambar melebihi 5 MB. Gunakan gambar dengan ukuran file lebih kecil.');
+        const extension = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
+        const baseName = file.name.replace(/\\.[^.]+$/, '');
+        uploadFile = new File([blob], `${baseName}-16x5.${extension}`, { type: blob.type, lastModified: Date.now() });
+      }
+
+      URL.revokeObjectURL(sourceUrl);
+      const previewUrl = URL.createObjectURL(uploadFile);
       setErrorMessage(null);
-      setPromoFile(file);
+      setPromoFile(uploadFile);
       setPromoPreviewUrl(previewUrl);
-    } catch {
-      URL.revokeObjectURL(previewUrl);
-      setErrorMessage('Gambar tidak dapat dibaca. Coba pilih file JPG, PNG, atau WebP lain.');
+    } catch (error: any) {
+      URL.revokeObjectURL(sourceUrl);
+      setErrorMessage(error?.message || 'Gambar tidak dapat dibaca atau diproses. Coba pilih file JPG, PNG, atau WebP lain.');
     }
   };
 
@@ -1971,7 +2007,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       <div className="flex items-start gap-3 min-w-0">
                         <div className="w-14 h-14 rounded-xl overflow-hidden bg-purple-50 border border-purple-200 shrink-0 relative flex items-center justify-center">
                           {t.avatar_url ? (
-                            <img src={t.avatar_url} alt={t.display_name} className="w-full h-full object-contain" />
+                            <img src={t.avatar_url} alt={t.display_name} className="w-full h-full object-cover" />
                           ) : (
                             <User className="w-8 h-8 text-purple-400" />
                           )}
@@ -2752,7 +2788,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     Upload Banner Promosi
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Satu banner promosi dikelola di sini dan tampil otomatis di Beranda serta Jelajah. Gunakan rasio 16:5 (disarankan 1600 × 500 px, minimal lebar 1200 px). Sistem memeriksa ukuran gambar sebelum upload agar banner konsisten di HP dan desktop tanpa terpotong.
+                    Satu banner promosi dikelola di sini dan tampil otomatis di Beranda serta Jelajah. Minimal lebar gambar 1200 px. Foto akan otomatis dipotong dari bagian tengah ke rasio 16:5 tanpa diregangkan.
                   </p>
                 </div>
 
@@ -2770,7 +2806,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       {promoFile ? promoFile.name : 'Klik untuk memilih gambar dari perangkat'}
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
-                      Rasio wajib 16:5 · contoh 1600 × 500 px · minimal lebar 1200 px
+                      Minimal lebar 1200 px · foto otomatis disesuaikan ke rasio 16:5
                     </span>
                   </label>
                   <input
@@ -2785,7 +2821,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 {promoPreviewUrl && (
                   <div className="space-y-1.5">
                     <span className="text-[11px] font-semibold text-slate-500 block">
-                      Preview Banner Promosi (rasio 16:5)
+                      Preview Banner Promosi (hasil crop otomatis 16:5)
                     </span>
                     <div className="w-full aspect-[16/5] rounded-xl overflow-hidden border border-slate-200 bg-purple-950">
                       <img

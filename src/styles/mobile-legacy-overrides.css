@@ -5,9 +5,9 @@
   .native-app .yuku-how-it-works,
   .native-app .yuku-booking-history,
   .native-app .yuku-app-profile {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-auth-page [class*="backdrop-blur"],
@@ -24,7 +24,7 @@
   .native-app .yuku-app-profile [class*="bg-white/"] {
     background: #FFFFFF !important;
     opacity: 1 !important;
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
     box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
   }
 
@@ -35,15 +35,15 @@
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
     background-color: #FFFFFF !important;
-    border-color: #E5D9EF !important;
-    color: #292333 !important;
+    border-color: var(--yuku-border) !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-how-it-works [class*="bg-[#F6F1FF]"],
   .native-app .yuku-how-it-works [class*="bg-[#EEE5FF]"],
   .native-app .yuku-booking-history [class*="bg-[#F6F1FF]"],
   .native-app .yuku-booking-history [class*="bg-[#EEE5FF]"] {
-    background: #F8F3FC !important;
+    background: var(--yuku-canvas) !important;
   }
 
   .native-app .yuku-auth-page h1,
@@ -54,7 +54,7 @@
   .native-app .yuku-how-it-works h2,
   .native-app .yuku-booking-history h2,
   .native-app .yuku-app-profile h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 }
 
@@ -63,9 +63,9 @@
 /* YUKU Community — shared white-purple premium identity, native mobile only. */
 @media (max-width: 767px) {
   .native-app .yuku-app-community {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-app-community [class*="backdrop-blur"] {
@@ -76,24 +76,24 @@
   .native-app .yuku-app-community [class*="bg-white/95"],
   .native-app .yuku-app-community [class*="bg-white/85"] {
     background: #FFFFFF !important;
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
 
   .native-app .yuku-app-community [class*="bg-[#F6F1FF]"],
   .native-app .yuku-app-community [class*="bg-[#F4F0F7]"] {
-    background: #F8F3FC !important;
+    background: var(--yuku-canvas) !important;
   }
 
   .native-app .yuku-app-community [class*="border-[#E5DCEB]"],
   .native-app .yuku-app-community [class*="border-[#E7E1EA]"],
   .native-app .yuku-app-community [class*="border-slate-100"] {
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
   }
 
   .native-app .yuku-app-community [class*="bg-gradient-to-br"][class*="from-amber-50"] {
     background: #FFFFFF !important;
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
 
@@ -101,14 +101,14 @@
   .native-app .yuku-app-community input,
   .native-app .yuku-app-community select {
     background-color: #FFFFFF !important;
-    border-color: #E5D9EF !important;
-    color: #292333 !important;
+    border-color: var(--yuku-border) !important;
+    color: var(--yuku-text) !important;
   }
 
   .native-app .yuku-app-community h1,
   .native-app .yuku-app-community h2,
   .native-app .yuku-app-community h3 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 }
 
@@ -117,46 +117,46 @@
 /* YUKU Member profile — premium warm ivory mobile treatment. */
 @media (max-width: 767px) {
   .native-app .yuku-app-profile {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
-    color: #292333 !important;
+    background: var(--yuku-canvas) !important;
+    background-color: var(--yuku-canvas) !important;
+    color: var(--yuku-text) !important;
   }
   .native-app .yuku-app-profile form {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    border-color: #EEEAE4 !important;
+    border-color: var(--yuku-border) !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   .native-app .yuku-app-profile form > div:first-child {
-    background: #F4F0E9 !important;
-    border-color: #EEEAE4 !important;
+    background: var(--yuku-canvas) !important;
+    border-color: var(--yuku-border) !important;
   }
   .native-app .yuku-app-profile [class*="bg-purple-50"],
   .native-app .yuku-app-profile [class*="bg-purple-100"],
   .native-app .yuku-app-profile [class*="bg-[#F6F1FF]"],
   .native-app .yuku-app-profile [class*="bg-[#EEE5FF]"] {
-    background: #F4F0E9 !important;
+    background: var(--yuku-canvas) !important;
   }
   .native-app .yuku-app-profile [class*="bg-white/"],
   .native-app .yuku-app-profile input,
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
     background: #FFFFFF !important;
-    border-color: #E8E4DC !important;
-    color: #292333 !important;
+    border-color: var(--yuku-border) !important;
+    color: var(--yuku-text) !important;
     box-shadow: none !important;
   }
   .native-app .yuku-app-profile [class*="border-purple-"],
   .native-app .yuku-app-profile [class*="border-violet-"],
   .native-app .yuku-app-profile [class*="border-[#E5D9F5]"] {
-    border-color: #EEEAE4 !important;
+    border-color: var(--yuku-border) !important;
   }
   .native-app .yuku-app-profile h1,
   .native-app .yuku-app-profile h2,
   .native-app .yuku-app-profile label {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 }
 
@@ -170,22 +170,22 @@
   .native-app .yuku-talent-dashboard {
     background-color: transparent !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
   .native-app .yuku-talent-dashboard [class*="bg-purple-50"],
   .native-app .yuku-talent-dashboard [class*="bg-purple-50/"],
   .native-app .yuku-talent-dashboard [class*="bg-[#F6F1FF]"],
   .native-app .yuku-talent-dashboard [class*="bg-[#EEE5FF]"] {
-    background: #F7F2FC !important;
+    background: var(--yuku-canvas) !important;
   }
   .native-app .yuku-talent-dashboard [class*="border-purple-100"],
   .native-app .yuku-talent-dashboard [class*="border-purple-200"],
   .native-app .yuku-talent-dashboard [class*="border-slate-200"] {
-    border-color: #E9E0F3 !important;
+    border-color: var(--yuku-border) !important;
   }
   .native-app .yuku-talent-dashboard h1,
   .native-app .yuku-talent-dashboard h2,
-  .native-app .yuku-talent-dashboard h3 { color: #292333 !important; }
+  .native-app .yuku-talent-dashboard h3 { color: var(--yuku-text) !important; }
   .native-app .yuku-talent-dashboard [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
@@ -195,9 +195,9 @@
 /* Match the Android booking-history surface on mobile web without affecting desktop. */
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-booking-history {
-    background-color: #FFFFFF !important;
+    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 
   html:not(.native-app) .yuku-booking-history [class*="backdrop-blur"] {
@@ -208,18 +208,18 @@
   html:not(.native-app) .yuku-booking-history [class*="bg-white/"] {
     background: #FFFFFF !important;
     opacity: 1 !important;
-    border-color: #E9DDF3 !important;
+    border-color: var(--yuku-border) !important;
     box-shadow: 0 7px 22px rgba(75, 35, 110, .06) !important;
   }
 
   html:not(.native-app) .yuku-booking-history [class*="bg-[#F6F1FF]"],
   html:not(.native-app) .yuku-booking-history [class*="bg-[#EEE5FF]"] {
-    background: #F8F3FC !important;
+    background: var(--yuku-canvas) !important;
   }
 
   html:not(.native-app) .yuku-booking-history h1,
   html:not(.native-app) .yuku-booking-history h2 {
-    color: #292333 !important;
+    color: var(--yuku-text) !important;
   }
 }
 

@@ -235,8 +235,8 @@ body {
 }
 
 /* Use the same neutral canvas on the homepage; keep content cards white. */
-body:has(.yuku-home-feed),
-body:has(.yuku-home-feed) #root {
+body:has(.yuku-app-shell[data-active-route="home"]),
+body:has(.yuku-app-shell[data-active-route="home"]) #root {
   background-color: #F7F7F8;
 }
 

@@ -920,7 +920,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               )}
 
               {currentSessionUser && (
-                <div className="mb-5 p-3 rounded-xl bg-[var(--yuku-canvas)] border border-[#E7E7EB] text-slate-800 text-xs flex items-center justify-between">
+                <div className="mb-5 p-3 rounded-xl bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <User className="w-4 h-4 text-[#6819C8]" />
                     <span>
@@ -1142,7 +1142,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             setKtpFile(e.target.files[0]);
                           }
                         }}
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[var(--yuku-canvas)] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
                       <span className="text-[10px] text-slate-500 mt-1 block">
                         Pastikan seluruh bagian KTP terlihat dan tulisan terbaca jelas, tidak silau atau tertutup. Dokumen disimpan secara privat dan hanya diperiksa Admin YUKU.
@@ -1156,7 +1156,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[var(--yuku-canvas)] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
                       <span className="text-[10px] text-slate-500 mt-1 block">
                         Ambil foto wajah dengan pencahayaan cukup dan wajah terlihat jelas. Tidak perlu memegang KTP. Foto bersifat privat dan hanya diperiksa Admin berwenang.
@@ -1249,7 +1249,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                                       key={act.id}
                                       className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
                                         isChecked
-                                          ? 'bg-[var(--yuku-canvas)] border-[#6819C8] text-[#53169D] font-semibold'
+                                          ? 'bg-[#F4F4F6] border-[#6819C8] text-[#53169D] font-semibold'
                                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                                       }`}
                                     >
@@ -1404,7 +1404,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>
                   ) : (
-                    <div className="p-4 bg-[var(--yuku-canvas)] border border-[#E7E7EB] text-slate-800 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
+                    <div className="p-4 bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
                       <div className="font-bold flex items-center gap-1.5">
                         <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
                         <span>Tahap Kurasi & Verifikasi Identitas</span>

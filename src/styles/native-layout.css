@@ -57,9 +57,10 @@
 .native-app .yuku-app-community {
   padding: 8px 0 0 !important;
 }
-.native-app .yuku-app-profile {
-  /* The shared app main owns the status-bar inset; this is content spacing only. */
-  padding-top: max(32px, calc(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)) + 12px)) !important;
+.native-android .yuku-app-profile {
+  /* Android's shared main already owns the status-bar inset.
+     The page's own py-3 supplies the small content gap; do not add a second inset. */
+  padding-top: 0 !important;
   padding-right: 0 !important;
   padding-bottom: 0 !important;
   padding-left: 0 !important;
@@ -921,6 +922,12 @@ html:not(.native-app) .yuku-explore-filter-sticky::before {
 @media (max-width: 767px) {
   .native-android .yuku-app-shell[data-active-route="explore"] > main {
     padding-top: 0 !important;
+  }
+
+  /* Talent Dashboard gets its status-bar inset from the shared main.
+     Keep only a modest content gap here, not a second env(safe-area-inset-top). */
+  .native-android .yuku-app-shell[data-active-route="other"] > main .yuku-talent-dashboard {
+    padding-top: 1rem !important;
   }
 }
 

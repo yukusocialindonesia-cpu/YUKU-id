@@ -624,7 +624,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (loading) {
     return (
-      <div className="py-8 bg-[#F4F4F6] sm:py-12">
+      <div className="py-8 bg-[#F8F8FA] sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="h-8 w-40 bg-slate-200 animate-pulse rounded-lg" />
           <div className="h-64 bg-slate-200 animate-pulse rounded-2xl" />
@@ -636,7 +636,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   if (errorMsg) {
     return (
-      <div className="py-16 bg-[#F4F4F6]">
+      <div className="py-16 bg-[#F8F8FA]">
         <div className="max-w-xl mx-auto px-4 text-center">
           <div className="p-5 rounded-2xl bg-white border border-rose-200 text-rose-900 text-xs space-y-3 shadow-sm">
             <AlertCircle className="w-8 h-8 text-rose-600 mx-auto" />

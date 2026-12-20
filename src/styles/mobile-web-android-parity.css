@@ -2,14 +2,14 @@
    Visual-only rules: preserve routes, data, interactions, and desktop styling. */
 @media (max-width: 767px) {
   /* Keep mobile web on the same clean white canvas used by Android Home/Jelajah. */
-  html:not(.native-app):has(.yuku-app-home),
-  html:not(.native-app):has(.yuku-app-explore),
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-home),
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-explore),
   html:not(.native-app):has(.yuku-app-community),
   html:not(.native-app):has(.yuku-app-profile),
-  html:not(.native-app):has(.yuku-app-home) body,
-  html:not(.native-app):has(.yuku-app-explore) body,
-  html:not(.native-app):has(.yuku-app-home) #root,
-  html:not(.native-app):has(.yuku-app-explore) #root {
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-home) body,
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-explore) body,
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-home) #root,
+  html:not(.native-app):has(.yuku-app-shell.yuku-route-explore) #root {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
   }
@@ -895,7 +895,7 @@
 
   /* Reserve space for the fixed five-item dock so the talent section and filters
      can scroll fully above it instead of being hidden underneath. */
-  html:not(.native-app) .yuku-app-shell:has(.yuku-app-home) > main {
+  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
     padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
     scroll-padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
   }

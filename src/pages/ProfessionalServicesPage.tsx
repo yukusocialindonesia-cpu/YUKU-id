@@ -244,7 +244,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </label>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600 hover:bg-[var(--yuku-canvas)]'}`}>
+              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600 hover:bg-[#F4F4F6]'}`}>
                 {value === 'all' ? 'Semua layanan' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
@@ -252,9 +252,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         </div>
 
         <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          <button onClick={() => setSelectedGroup('all')} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === 'all' ? 'border-violet-700 bg-[var(--yuku-canvas)] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>Semua kategori</button>
+          <button onClick={() => setSelectedGroup('all')} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === 'all' ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>Semua kategori</button>
           {groups.map((group) => (
-            <button key={group.id} onClick={() => setSelectedGroup(group.id)} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === group.id ? 'border-violet-700 bg-[var(--yuku-canvas)] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>{group.title}</button>
+            <button key={group.id} onClick={() => setSelectedGroup(group.id)} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === group.id ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>{group.title}</button>
           ))}
         </div>
 
@@ -293,7 +293,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                       </div>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--yuku-canvas)] px-2 py-1 text-[9px] font-semibold text-violet-700"><ShieldCheck className="h-3 w-3" />{verificationLabel[item.verification_level] || 'Verifikasi layanan'}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-2 py-1 text-[9px] font-semibold text-violet-700"><ShieldCheck className="h-3 w-3" />{verificationLabel[item.verification_level] || 'Verifikasi layanan'}</span>
                       </div>
                     </article>
                   ))}
@@ -391,7 +391,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           <div className="mt-3 text-center"><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="text-[11px] font-bold text-violet-700">Coba muat penyedia lainnya</button></div>
         )}
 
-        <div className="mt-7 rounded-2xl border border-violet-100 bg-[var(--yuku-canvas)] p-4 sm:p-5">
+        <div className="mt-7 rounded-2xl border border-violet-100 bg-[#F4F4F6] p-4 sm:p-5">
           <p className="text-xs font-extrabold text-violet-950">Layanan sedang dipersiapkan dengan standar keamanan YUKU.</p>
           <p className="mt-1 text-[11px] leading-relaxed text-violet-800">Kategori dan profil penyedia yang telah disetujui dapat dilihat. Fitur pemesanan, jadwal, transaksi, dan pembayaran jasa profesional belum dibuka sampai integrasi serta perlindungan pengguna selesai.</p>
         </div>

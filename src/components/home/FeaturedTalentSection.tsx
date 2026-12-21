@@ -173,11 +173,6 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           const next = { ...current };
           talentIds.forEach((id) => delete next[id]);
           Object.assign(next, grouped);
-          featuredTalentCache = {
-            talents,
-            mediaTypesByTalent: next,
-            updatedAt: Date.now(),
-          };
           return next;
         });
       } catch {

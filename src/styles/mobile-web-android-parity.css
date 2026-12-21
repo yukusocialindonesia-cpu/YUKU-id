@@ -11,7 +11,6 @@
   html:not(.native-app):has(.yuku-app-shell.yuku-route-home) #root,
   html:not(.native-app):has(.yuku-app-shell.yuku-route-explore) #root {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   /* BERANDA — mirror Android's compact white feed and purple hero transition. */
@@ -19,7 +18,6 @@
   html:not(.native-app) .yuku-home-feed {
     gap: 0 !important;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     background-image: none !important;
   }
 
@@ -177,13 +175,11 @@
 
   html:not(.native-app) .yuku-app-profile {
     background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
     color: #292333 !important;
   }
 
   html:not(.native-app) .yuku-app-profile form {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     border-color: #EEEAE4 !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;
@@ -272,7 +268,6 @@
   /* About and FAQ share the dedicated page-canvas marker. */
   html:not(.native-app) .yuku-page-canvas {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     background-image: none !important;
     color: #292333 !important;
   }
@@ -360,14 +355,12 @@
   /* Professional services content is the sibling container of its purple header. */
   html:not(.native-app) .min-h-screen:has(> .yuku-professional-services-page) {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
   /* Merchant Center root uses a semantic main with a 70vh minimum canvas. */
   html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main[class~="min-h-[70vh]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -387,7 +380,6 @@
 
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -410,7 +402,6 @@
 
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-12"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -427,7 +418,6 @@
   /* Merchant Partner catalog: neutral canvas, clear cards, compact mobile tabs. */
   html:not(.native-app) body:has(nav[aria-label="Pilih katalog YUKU"]) main[class*="min-h-[70vh]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -445,7 +435,6 @@
   /* Public professional provider profile. Keep its branded purple hero intact. */
   html:not(.native-app) body:has(.yuku-professional-provider-page) .min-h-screen.bg-\[\#F7F7F8\] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   html:not(.native-app) .yuku-professional-provider-page [class*="backdrop-blur"] {
@@ -460,7 +449,6 @@
 
   html:not(.native-app) div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -480,7 +468,6 @@
   /* Admin merchant review workspace. */
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main.min-h-screen[class*="bg-[#F8F7FC]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F8F7FC]"]) main input,
@@ -494,7 +481,6 @@
   html:not(.native-app) .yuku-auth-page,
   html:not(.native-app) body:has(.yuku-auth-page) {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   html:not(.native-app) .yuku-auth-page [class*="backdrop-blur"] {
@@ -533,7 +519,6 @@
   /* Become Talent: neutral mobile canvas with the existing white content cards. */
   html:not(.native-app) body:has(div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"]) div.relative.isolate.overflow-hidden[class*="bg-[#F7F7F8]"][class*="py-7"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -545,7 +530,6 @@
   /* Admin invitation setup: compact white form on a clean surface. */
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   html:not(.native-app) body:has(div.relative.isolate.min-h-\[65vh\][class*="bg-[#F7F7F8]"]) form input,
@@ -558,7 +542,6 @@
   /* Admin professional service review: retain purple header, simplify workspace. */
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main.min-h-screen[class*="bg-[#F7F7F8]"] {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   html:not(.native-app) body:has(main.min-h-screen[class*="bg-[#F7F7F8]"] header[class*="from-[#3D1174]"]) main input,
@@ -571,7 +554,6 @@
   /* Professional service application: keep the branded header and status messaging. */
   html:not(.native-app) body:has(main.min-h-screen header[class*="from-[#24105F]"]) main.min-h-screen {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -606,7 +588,6 @@
     min-height: 55vh;
     padding: 24px 12px !important;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -633,7 +614,6 @@
   html:not(.native-app) .yuku-verify-ktp-state,
   html:not(.native-app) .yuku-verify-ktp-page {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -662,7 +642,6 @@
   /* Provider profile loading and unavailable states no longer flash gray. */
   html:not(.native-app) .yuku-professional-provider-state {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -704,7 +683,6 @@
 
   html:not(.native-app) .yuku-admin-workspace {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -726,13 +704,11 @@
      matching Android's white page and form surfaces below it. */
   html:not(.native-app) .yuku-professional-application-page {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
   html:not(.native-app) .yuku-professional-application-state {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
@@ -846,7 +822,6 @@
   html:not(.native-app) .yuku-talent-application-status {
     min-height: 60vh;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 

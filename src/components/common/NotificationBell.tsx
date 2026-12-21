@@ -336,7 +336,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       const safeAreaTopInset = isNativeAndroid
         ? Number.parseFloat(
             window.getComputedStyle(document.documentElement)
-              .getPropertyValue('--yuku-safe-area-top'),
+              .getPropertyValue('--yuku-native-safe-top'),
           ) || 0
         : 0;
       const next = computeNotificationPanelPosition(

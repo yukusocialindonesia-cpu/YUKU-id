@@ -961,7 +961,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                   <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1">
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 inline-flex items-center gap-2">
                       <span>{talent.name}</span>
-                      {talent.isVerified === true && <VerifiedBadge size="md" />}
+                      {talent.isVerified === true && <VerifiedBadge />}
                       {talent.age && <span className="text-lg sm:text-xl font-semibold text-slate-500">, {talent.age} tahun</span>}
                     </h1>
                     {(() => {

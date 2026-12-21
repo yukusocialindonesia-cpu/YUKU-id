@@ -83,6 +83,7 @@ export const WelcomePopupAdminPanel: React.FC = () => {
           new Date(next.welcome_popup_ends_at) <= new Date(next.welcome_popup_starts_at)) {
         throw new Error('Tanggal berakhir harus setelah tanggal mulai.');
       }
+      next = { ...next, welcome_popup_updated_at: new Date().toISOString() } as PopupSettings & { welcome_popup_updated_at: string };
       const { data: auth } = await supabase.auth.getUser();
       const { data, error: saveError } = await (supabase as any).from('site_branding')
         .upsert({ id: true, ...next, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() }, { onConflict: 'id' })

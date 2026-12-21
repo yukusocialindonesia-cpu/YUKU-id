@@ -721,7 +721,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   if (isAuthLoading) return (
     <main className="flex min-h-[70vh] items-center justify-center bg-[var(--yuku-canvas)] px-4 py-12" aria-live="polite">
       <section className="rounded-2xl border border-[#E7E7EB] bg-white p-6 text-center shadow-sm">
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#6819C8]" />
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#2563EB]" />
         <h1 className="mt-3 text-base font-extrabold text-slate-900">Memeriksa sesi akun...</h1>
         <p className="mt-2 text-sm text-slate-500">Mohon tunggu sebelum melanjutkan pendaftaran Talent.</p>
       </section>
@@ -736,14 +736,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         <>
         {/* Header */}
         <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-5 px-4 py-4" : "mb-7 px-4 py-6 sm:px-9 sm:py-8"}`}>
-          <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
-            Peluang Karier Fleksibel
+          <span className="text-xs font-bold text-[#2563EB] tracking-wider uppercase mb-2 block">
+            PENDAFTARAN TEMAN AKTIVITAS
           </span>
-          <h1 className={`leading-tight font-black text-[#1E0938] tracking-tight ${isAndroidApp ? "mb-3 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
-            Daftar Jadi Talent YUKU
+          <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${isAndroidApp ? "mb-3 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
+            Daftar sebagai Teman Aktivitas
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
-            Dapatkan penghasilan dari aktivitas yang kamu sukai. Atur jadwal sendiri dan bergabung bersama komunitas Talent YUKU.
+            Daftar sebagai penyedia Teman Aktivitas YUKU. Lengkapi profil, pilih aktivitas yang ingin ditawarkan, lalu verifikasi identitas sebelum profil ditinjau Admin.
           </p>
         </div>
 
@@ -753,7 +753,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             <span className="block text-[10px] leading-snug font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
               Sistem Penghasilan
             </span>
-            <div className={`mt-2 leading-tight font-extrabold tracking-tight text-[#6819C8] ${isAndroidApp ? "text-[clamp(.9rem,3.5vw,1.05rem)]" : "text-[clamp(1rem,3.8vw,1.25rem)]"}`}>Adil & Transparan</div>
+            <div className={`mt-2 leading-tight font-extrabold tracking-tight text-[#2563EB] ${isAndroidApp ? "text-[clamp(.9rem,3.5vw,1.05rem)]" : "text-[clamp(1rem,3.8vw,1.25rem)]"}`}>Adil & Transparan</div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-600 sm:text-xs">
               Dapatkan penghasilan dari setiap sesi aktivitas.
             </p>
@@ -824,7 +824,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </ul>
             </div>
 
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-[#1E0938] via-[#321052] to-[#6421A0] p-6 text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-[#172554] via-[#321052] to-[#6421A0] p-6 text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-xs mb-2">
                 <ShieldCheck className="w-4 h-4" />
                 <span>KEAMANAN & PERLINDUNGAN TALENT</span>
@@ -832,10 +832,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               <h3 className="font-bold text-sm text-white mb-2">
                 Kamu Selalu Memegang Kendali
               </h3>
-              <p className="text-xs text-purple-200/80 leading-relaxed mb-3">
+              <p className="text-xs text-blue-200/80 leading-relaxed mb-3">
                 Kamu berhak menolak ajakan yang tidak nyaman atau membatalkan sesi jika aturan dilanggar.
               </p>
-              <div className="text-[11px] text-purple-300 border-t border-purple-900/60 pt-2">
+              <div className="text-[11px] text-blue-300 border-t border-blue-900/60 pt-2">
                 YUKU menyediakan tombol darurat dan dukungan selama sesi.
               </div>
             </div>
@@ -848,7 +848,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           <div className={isAndroidApp ? "w-full min-w-0" : "lg:col-span-7"}>
             <div className={`rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 ${isAndroidApp ? "p-4" : "p-6 backdrop-blur-2xl sm:p-8"}`}>
               <div className={isAndroidApp ? "mb-4" : "mb-6"}>
-                <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
+                <span className="text-xs font-semibold text-[#2563EB] block mb-0.5">
                   Formulir Pendaftaran Talent
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -864,8 +864,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               {currentSessionUser && (
                 <div className="mb-5 rounded-2xl border border-violet-100 bg-violet-50/60 p-3 sm:p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <span className="text-[11px] font-extrabold tracking-wide text-[#53169D]">PENDAFTARAN TALENT</span>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#6819C8]">
+                    <span className="text-[11px] font-extrabold tracking-wide text-[#1D4ED8]">PENDAFTARAN TALENT</span>
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#2563EB]">
                       {isAndroidApp
                         ? (talentStep === 2 ? 'Langkah 1 dari 3' : talentStep === 3 ? 'Langkah 2 dari 3' : 'Langkah 3 dari 3')
                         : (talentStep === 2 ? 'Langkah 1 dari 2' : 'Langkah 2 dari 2')}
@@ -878,8 +878,8 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         { step: 3, label: 'Layanan', Icon: Sparkles },
                         { step: 4, label: 'Verifikasi', Icon: ShieldCheck },
                       ].map(({ step, label, Icon }) => (
-                        <div key={step} className={`min-w-0 rounded-xl border p-2.5 ${talentStep === step ? 'border-[#6819C8] bg-white' : talentStep > step ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white/70'}`}>
-                          <div className={`mb-1 flex items-center gap-1 text-[10px] font-bold ${talentStep > step ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
+                        <div key={step} className={`min-w-0 rounded-xl border p-2.5 ${talentStep === step ? 'border-[#2563EB] bg-white' : talentStep > step ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white/70'}`}>
+                          <div className={`mb-1 flex items-center gap-1 text-[10px] font-bold ${talentStep > step ? 'text-emerald-700' : 'text-[#2563EB]'}`}>
                             {talentStep > step ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> : <Icon className="h-3.5 w-3.5 shrink-0" />}
                             <span>0{step - 1}</span>
                           </div>
@@ -889,14 +889,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2" aria-label="Progres pendaftaran">
-                      <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#6819C8] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
-                        <div className={`mb-1 flex items-center gap-1.5 text-[10px] font-bold ${talentStep === 3 ? 'text-emerald-700' : 'text-[#6819C8]'}`}>
+                      <div className={`rounded-xl border p-3 ${talentStep === 2 ? 'border-[#2563EB] bg-white' : 'border-emerald-200 bg-emerald-50'}`}>
+                        <div className={`mb-1 flex items-center gap-1.5 text-[10px] font-bold ${talentStep === 3 ? 'text-emerald-700' : 'text-[#2563EB]'}`}>
                           {talentStep === 3 ? <CheckCircle2 className="h-3.5 w-3.5" /> : <User className="h-3.5 w-3.5" />} LANGKAH 1
                         </div>
                         <p className="text-xs font-bold text-slate-800">Profil & layanan</p>
                       </div>
-                      <div className={`rounded-xl border p-3 ${talentStep === 3 ? 'border-[#6819C8] bg-white' : 'border-slate-200 bg-white/70'}`}>
-                        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-[#6819C8]">
+                      <div className={`rounded-xl border p-3 ${talentStep === 3 ? 'border-[#2563EB] bg-white' : 'border-slate-200 bg-white/70'}`}>
+                        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold text-[#2563EB]">
                           <ShieldCheck className="h-3.5 w-3.5" /> LANGKAH 2
                         </div>
                         <p className="text-xs font-bold text-slate-800">Verifikasi identitas</p>
@@ -908,7 +908,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       ? (talentStep === 2 ? 'Isi data dasar profil terlebih dahulu.' : talentStep === 3 ? 'Lengkapi layanan yang ingin Anda tawarkan.' : 'Unggah dokumen identitas untuk pemeriksaan Admin YUKU.')
                       : (talentStep === 2 ? 'Isi informasi profil dan layanan terlebih dahulu. Setelah itu, lanjutkan ke verifikasi identitas.' : 'Masukkan NIK dan unggah e-KTP serta selfie. Dokumen ini bersifat privat dan hanya digunakan untuk pemeriksaan Admin.')}
                   </p>
-                  {talentStep > 2 && <button type="button" onClick={() => { setTalentStep((current) => current === 4 ? 3 : 2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#6819C8] underline underline-offset-2">← Kembali ke langkah sebelumnya</button>}
+                  {talentStep > 2 && <button type="button" onClick={() => { setTalentStep((current) => current === 4 ? 3 : 2); setSubmitError(null); }} className="mt-2 text-[11px] font-bold text-[#2563EB] underline underline-offset-2">← Kembali ke langkah sebelumnya</button>}
                 </div>
               )}
 
@@ -922,12 +922,12 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               {currentSessionUser && (
                 <div className="mb-5 p-3 rounded-xl bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-[#6819C8]" />
+                    <User className="w-4 h-4 text-[#2563EB]" />
                     <span>
                       Terhubung dengan akun: <strong>{currentSessionUser.email}</strong>
                     </span>
                   </div>
-                  <span className="text-[10px] bg-[#E7E7EB] text-[#53169D] font-bold px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] bg-[#E7E7EB] text-[#1D4ED8] font-bold px-2 py-0.5 rounded-full">
                     Sesi Aktif
                   </span>
                 </div>
@@ -950,7 +950,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           value={formData.fullName}
                           disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -967,7 +967,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           placeholder="nama@email.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                     </div>
@@ -988,7 +988,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           value={formData.phone}
                           disabled={Boolean(currentSessionUser)}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs disabled:opacity-70 disabled:bg-slate-100"
                         />
                       </div>
                       <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
@@ -1010,7 +1010,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             placeholder="Minimal 8 karakter"
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                            className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                            className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                           />
                         </div>
                       </div>
@@ -1092,7 +1092,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             type="button"
                             aria-pressed={formData.gender === gender}
                             onClick={() => setFormData((current) => ({ ...current, gender }))}
-                            className={`min-h-11 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#7024C9]/30 ${formData.gender === gender ? 'border-[#7024C9] bg-violet-50 text-[#53169D]' : 'border-slate-200 bg-slate-50 text-slate-600'}`}
+                            className={`min-h-11 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#7024C9]/30 ${formData.gender === gender ? 'border-[#7024C9] bg-violet-50 text-[#1D4ED8]' : 'border-slate-200 bg-slate-50 text-slate-600'}`}
                           >
                             {gender}
                           </button>
@@ -1126,7 +1126,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         placeholder="16 digit NIK e-KTP"
                         value={formData.ktpNumber}
                         onChange={(e) => setFormData({ ...formData, ktpNumber: e.target.value.replace(/\D/g, '') })}
-                        className="w-full p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                        className="w-full p-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                       />
                       <p className="text-[10px] text-slate-500 mt-1">Masukkan 16 digit NIK sesuai e-KTP. Angka tidak ditampilkan saat diketik.</p>
                     </div>
@@ -1142,7 +1142,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                             setKtpFile(e.target.files[0]);
                           }
                         }}
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#1D4ED8] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
                       <span className="text-[10px] text-slate-500 mt-1 block">
                         Pastikan seluruh bagian KTP terlihat dan tulisan terbaca jelas, tidak silau atau tertutup. Dokumen disimpan secara privat dan hanya diperiksa Admin YUKU.
@@ -1156,7 +1156,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         onChange={(e) => setSelfieFile(e.target.files?.[0] || null)}
-                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#53169D] hover:file:bg-[#E7E7EB] cursor-pointer"
+                        className="w-full min-w-0 p-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#F4F4F6] file:text-[#1D4ED8] hover:file:bg-[#E7E7EB] cursor-pointer"
                       />
                       <span className="text-[10px] text-slate-500 mt-1 block">
                         Ambil foto wajah dengan pencahayaan cukup dan wajah terlihat jelas. Tidak perlu memegang KTP. Foto bersifat privat dan hanya diperiksa Admin berwenang.
@@ -1175,7 +1175,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       required
                       value={formData.hourlyRate}
                       onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                     />
                   </div>
                   {/* Headline & Foto Profil */}
@@ -1191,7 +1191,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         placeholder="Contoh: Teman ngobrol asik & kulineran seru"
                         value={formData.headline}
                         onChange={(e) => setFormData({ ...formData, headline: e.target.value })}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                       />
                     </div>
                     <div>
@@ -1204,7 +1204,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           type="file"
                           accept="image/jpeg,image/png,image/webp"
                           onChange={(e) => { const selected = e.target.files?.[0] || null; if (selected) setPendingAvatarFile(selected); e.target.value = ''; }}
-                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                          className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                         />
                       </div>
                       <p className="text-[10px] text-slate-500 mt-1">Gunakan foto yang jelas agar calon pengguna mudah mengenali profil Anda.</p>
@@ -1222,7 +1222,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     <p className="text-[10px] text-slate-500 mb-2">Pilih aktivitas yang sesuai dengan minat Anda. Contoh pada tiap kategori dapat membantu memberi gambaran layanan.</p>
                     {isLoadingCategories ? (
                       <div className="flex items-center gap-2 p-4 text-xs text-slate-500 bg-slate-50 rounded-lg">
-                        <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+                        <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
                         <span>Memuat pilihan aktivitas...</span>
                       </div>
                     ) : categoryError ? (
@@ -1238,7 +1238,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           group.items.length > 0 && (
                             <section key={group.title} className="space-y-2">
                               <div>
-                                <h4 className="text-[11px] font-extrabold tracking-wider text-[#53169D]">{group.title}</h4>
+                                <h4 className="text-[11px] font-extrabold tracking-wider text-[#1D4ED8]">{group.title}</h4>
                                 <p className="text-[11px] text-slate-500">{group.description}</p>
                               </div>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1249,7 +1249,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                                       key={act.id}
                                       className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-colors ${
                                         isChecked
-                                          ? 'bg-[#F4F4F6] border-[#6819C8] text-[#53169D] font-semibold'
+                                          ? 'bg-[#F4F4F6] border-[#2563EB] text-[#1D4ED8] font-semibold'
                                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                                       }`}
                                     >
@@ -1257,7 +1257,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                                         type="checkbox"
                                         checked={isChecked}
                                         onChange={() => handleActivityToggle(act.id)}
-                                        className="accent-purple-700 rounded"
+                                        className="accent-blue-700 rounded"
                                       />
                                       <span className="min-w-0 flex-1">
                                         <span className="block">{act.title}</span>
@@ -1286,7 +1286,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                       placeholder="Ceritakan hobi, minat, dan aktivitas yang kamu sukai."
                       value={formData.bio}
                       onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs"
                     />
                   </div>
 
@@ -1311,7 +1311,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                           referralCode: e.target.value.toUpperCase().replace(/\s+/g, ''),
                         })
                       }
-                      className="w-full p-2.5 bg-white border border-amber-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs font-mono uppercase"
+                      className="w-full p-2.5 bg-white border border-amber-200 rounded-lg focus:outline-none focus:border-blue-600 text-xs font-mono uppercase"
                     />
                     <p className="text-[10px] text-slate-500 mt-1">
                       Isi jika Anda diundang bergabung oleh sesama Talent YUKU (hanya berlaku 1 kali & permanen).
@@ -1326,7 +1326,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         required
                         checked={formData.agreeAge18}
                         onChange={(e) => setFormData({ ...formData, agreeAge18: e.target.checked })}
-                        className="accent-purple-700 rounded mt-0.5"
+                        className="accent-blue-700 rounded mt-0.5"
                       />
                       <span>
                         Saya menyatakan telah <strong>berusia minimal 18 tahun</strong> dan bersedia
@@ -1340,7 +1340,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         required
                         checked={formData.agreeTerms}
                         onChange={(e) => setFormData({ ...formData, agreeTerms: e.target.checked })}
-                        className="accent-purple-700 rounded mt-0.5"
+                        className="accent-blue-700 rounded mt-0.5"
                       />
                       <span>
                         Saya memahami bahwa YUKU <strong>bukan aplikasi kencan</strong> dan menyetujui
@@ -1355,7 +1355,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full min-h-12 px-4 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
+                    className="w-full min-h-12 px-4 py-3 bg-[#2563EB] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -1383,7 +1383,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                     {successInfo.emailNeedsConfirmation ? (
                       <>
-                        Akun Anda (<code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-purple-900">{successInfo.email}</code>) sudah dibuat. Tahap profil dan dokumen Talent <strong>belum dikirim</strong>; lanjutkan setelah email dikonfirmasi dan Anda masuk kembali.
+                        Akun Anda (<code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-blue-900">{successInfo.email}</code>) sudah dibuat. Tahap profil dan dokumen Talent <strong>belum dikirim</strong>; lanjutkan setelah email dikonfirmasi dan Anda masuk kembali.
                       </>
                     ) : (
                       <>
@@ -1406,10 +1406,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   ) : (
                     <div className="p-4 bg-[#F4F4F6] border border-[#E7E7EB] text-slate-800 rounded-xl text-xs text-left space-y-1.5 max-w-md mx-auto">
                       <div className="font-bold flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
+                        <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
                         <span>Tahap Kurasi & Verifikasi Identitas</span>
                       </div>
-                      <p className="text-[11px] text-[#53169D] leading-relaxed">
+                      <p className="text-[11px] text-[#1D4ED8] leading-relaxed">
                         Pendaftaran Anda sedang menunggu pemeriksaan. Tim YUKU akan meninjau kelengkapan identitas resmi sebelum profil ditampilkan di katalog publik.
                       </p>
                     </div>
@@ -1431,7 +1431,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
                       onClick={() => onNavigate('/talent')}
-                      className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"
+                      className="px-5 py-2.5 bg-[#2563EB] text-white text-xs font-bold rounded-lg hover:bg-[#1D4ED8] cursor-pointer"
                     >
                       Lihat Katalog Talent
                     </button>

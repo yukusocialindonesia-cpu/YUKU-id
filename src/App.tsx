@@ -152,10 +152,20 @@ export default function App() {
 
     let cancelled = false;
     const continueProfessionalOnboarding = async () => {
-      await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+      // Arahkan pengguna terlebih dahulu. Kegagalan jaringan saat membersihkan
+      // metadata tidak boleh membuat pengguna tertahan di Beranda/login.
       if (cancelled) return;
       window.history.replaceState(null, '', '/daftar-jasa-profesional');
       setCurrentPath('/daftar-jasa-profesional');
+
+      // Metadata hanya penanda sekali jalan; jika gagal dibersihkan, halaman
+      // pendaftaran tetap dapat dibuka dan penanda akan dicoba lagi saat sesi pulih.
+      try {
+        const { error } = await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+        if (error) console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', error);
+      } catch (error) {
+        console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', error);
+      }
     };
     void continueProfessionalOnboarding();
     return () => { cancelled = true; };

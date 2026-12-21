@@ -144,7 +144,6 @@
   .native-app .yuku-app-explore h1 {
     font-size: 14px !important;
     line-height: 1.2 !important;
-    letter-spacing: -.025em !important;
   }
 
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] {
@@ -323,9 +322,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
    expanded advanced-filter panel dense enough to avoid consuming the screen.
    Preserve comfortable touch targets and every existing filter action. */
 @media (max-width: 767px) {
-  .native-app .yuku-app-explore .yuku-explore-filter-sticky > div {
-    row-gap: 5px !important;
-  }
   .native-app .yuku-app-explore .yuku-explore-filter-sticky button[aria-controls="jelajah-advanced-filters"] {
     min-height: 38px !important;
   }
@@ -536,7 +532,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   }
 
   html:not(.native-app) .yuku-app-explore .yuku-talent-card-compact {
-    border-radius: 15px !important;
     border-color: rgba(36, 33, 42, .09) !important;
     background: #FFFFFF !important;
     box-shadow: 0 4px 14px rgba(27, 20, 37, .055) !important;

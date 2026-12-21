@@ -8,6 +8,7 @@ type PopupSettings = {
   welcome_popup_title: string;
   welcome_popup_description: string;
   welcome_popup_cta_text: string;
+  welcome_popup_frequency: 'once' | 'daily' | 'every_open';
   welcome_popup_audience: 'new_install' | 'everyone';
   welcome_popup_platform: 'both' | 'android' | 'web';
   welcome_popup_starts_at: string | null;
@@ -20,6 +21,7 @@ const DEFAULTS: PopupSettings = {
   welcome_popup_title: 'Selamat datang di YUKU!',
   welcome_popup_description: 'Temukan teman aktivitas, komunitas, dan jasa profesional dalam satu aplikasi.',
   welcome_popup_cta_text: 'Mulai Jelajahi YUKU',
+  welcome_popup_frequency: 'daily',
   welcome_popup_audience: 'new_install',
   welcome_popup_platform: 'both',
   welcome_popup_starts_at: null,
@@ -52,7 +54,7 @@ export const WelcomePopupAdminPanel: React.FC = () => {
     let active = true;
     (async () => {
       const { data, error: loadError } = await (supabase as any).from('site_branding')
-        .select('welcome_popup_enabled,welcome_popup_image_path,welcome_popup_title,welcome_popup_description,welcome_popup_cta_text,welcome_popup_audience,welcome_popup_platform,welcome_popup_starts_at,welcome_popup_ends_at')
+        .select('welcome_popup_enabled,welcome_popup_image_path,welcome_popup_title,welcome_popup_description,welcome_popup_cta_text,welcome_popup_frequency,welcome_popup_audience,welcome_popup_platform,welcome_popup_starts_at,welcome_popup_ends_at')
         .eq('id', true).maybeSingle();
       if (!active) return;
       if (loadError) setError('Pengaturan pop-up belum tersedia. Pastikan migrasi welcome popup sudah diterapkan.');
@@ -121,6 +123,11 @@ export const WelcomePopupAdminPanel: React.FC = () => {
       </section>
       <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
         <h3 className="text-sm font-extrabold text-slate-900">Penayangan</h3>
+        <label className={label}>Frekuensi tampil
+          <select className={field} value={settings.welcome_popup_frequency} onChange={e => update('welcome_popup_frequency', e.target.value as PopupSettings['welcome_popup_frequency'])}>
+            <option value="once">Sekali saja</option><option value="daily">Maksimal sekali sehari</option><option value="every_open">Setiap aplikasi dibuka</option>
+          </select>
+        </label>
         <label className={label}>Siapa yang melihat
           <select className={field} value={settings.welcome_popup_audience} onChange={e => update('welcome_popup_audience', e.target.value as PopupSettings['welcome_popup_audience'])}>
             <option value="new_install">Pengguna baru / instalasi baru</option><option value="everyone">Semua pengguna (saat periode aktif)</option>

@@ -168,7 +168,8 @@
    The value follows the actual fixed dock footprint, its bottom inset, and a
    small gap so the final card can clear the dock without a large blank tail. */
 @media (max-width: 767px) {
-  .yuku-app-shell.yuku-route-home > main {
+  .native-android .yuku-app-shell.yuku-route-home > main,
+  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
     padding-bottom: var(--yuku-home-dock-clearance) !important;
     scroll-padding-bottom: var(--yuku-home-dock-clearance) !important;
   }

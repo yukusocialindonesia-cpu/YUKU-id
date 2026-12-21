@@ -143,6 +143,24 @@ export default function App() {
     };
   }, [parseCurrentLocation]);
 
+  // Jika konfirmasi email membuat sesi aktif, lanjutkan niat pendaftaran profesional
+  // yang disimpan saat pendaftar memilih "Buat akun YUKU". Metadata ini hanya penanda
+  // navigasi; kelayakan pengajuan tetap diperiksa oleh halaman aplikasi dan database.
+  useEffect(() => {
+    if (isAuthLoading || !user || user.user_metadata?.onboarding_intent !== 'professional_provider') return;
+    if (role === 'admin' || currentPath === '/daftar-jasa-profesional') return;
+
+    let cancelled = false;
+    const continueProfessionalOnboarding = async () => {
+      await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+      if (cancelled) return;
+      window.history.replaceState(null, '', '/daftar-jasa-profesional');
+      setCurrentPath('/daftar-jasa-profesional');
+    };
+    void continueProfessionalOnboarding();
+    return () => { cancelled = true; };
+  }, [currentPath, isAuthLoading, role, user]);
+
   // Jika Admin yang masih memiliki sesi menekan Back ke /login, jangan tampilkan form login.
   // Ganti entri riwayat agar tombol Back tidak mengembalikan Admin ke halaman login.
   useEffect(() => {

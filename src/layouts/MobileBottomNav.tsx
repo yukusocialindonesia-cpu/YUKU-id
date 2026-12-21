@@ -290,10 +290,18 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               {loggedIn ? (
                 <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
               ) : (
-                <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => go('/login')} className="min-h-12 rounded-xl border border-[#E7E7EB] bg-white text-sm font-bold text-[#4F129B] transition-all duration-200 hover:bg-[#F7F7F8] active:scale-[0.98] motion-reduce:transition-none">Masuk</button>
-                  <button type="button" onClick={() => go('/register')} className="min-h-12 rounded-xl bg-[#6819C8] text-sm font-bold text-white transition-all duration-200 hover:bg-[#4F129B] hover:shadow-[0_4px_12px_rgba(95,23,183,0.2)] active:scale-[0.98] motion-reduce:transition-none">Daftar</button>
-                  <button type="button" onClick={() => go('/daftar-talent')} className="col-span-2 min-h-11 rounded-xl bg-[#F7F7F8] text-sm font-semibold text-[#4F129B] transition-all duration-200 hover:bg-[#EEEEF1] active:scale-[0.98] motion-reduce:transition-none">Gabung sebagai Talent</button>
+                <div className="space-y-2">
+                  <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Bergabung dengan YUKU</p>
+                  <button type="button" onClick={() => go('/register')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={() => go('/login')} className="min-h-11 w-full rounded-xl bg-[#1769D2] text-sm font-bold text-white transition-colors hover:bg-[#1459B4] active:scale-[0.99] motion-reduce:transition-none">Masuk ke Akun</button>
                 </div>
               )}
             </div>

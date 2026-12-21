@@ -254,6 +254,14 @@ html, body, #root {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     z-index: 60 !important;
+    transition: transform 180ms ease !important;
+  }
+
+  /* The Home scroll handler is shared with Android. Give phone web the same
+     actual hidden state; the base web dock intentionally resets transform. */
+  html:not(.native-app) .yuku-app-bottom-nav.yuku-home-dock-hidden {
+    transform: translateY(calc(100% + 24px)) !important;
+    pointer-events: none !important;
   }
 
   html:not(.native-app) .yuku-app-bottom-nav > ul {

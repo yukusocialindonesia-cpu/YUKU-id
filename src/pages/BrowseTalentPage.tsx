@@ -768,7 +768,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
             <span className="flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[11px] font-medium text-slate-400">Geser kategori <ChevronRight size={13} strokeWidth={2} /></span>
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[140px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "grid grid-flow-col grid-rows-2 auto-cols-[120px] gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}

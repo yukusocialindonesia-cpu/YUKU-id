@@ -148,7 +148,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         )}
 
         {!isRegistered ? (
-          {!isProfessionalOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Buat akun Member</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Member. Jika ingin menjadi Teman Aktivitas atau Penyedia Jasa Profesional, pilih kartu jalur tersebut di atas.</p></div>}\n          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          {!isProfessionalOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Buat akun Member</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Member. Jika ingin menjadi Teman Aktivitas atau Penyedia Jasa Profesional, pilih kartu jalur tersebut di atas.</p></div>}\n          <>
+          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
               <label className="block font-bold text-slate-700 mb-1">
                 Nama Lengkap (sesuai KTP) *
@@ -258,7 +259,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-        ) : (
+
+          </>        ) : (
           <div className="rounded-3xl border border-emerald-100 bg-emerald-50/50 px-4 py-6 text-center space-y-3 shadow-inner shadow-emerald-950/[0.025]">
             <div className="w-14 h-14 bg-white text-emerald-600 rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-900/10 ring-1 ring-emerald-100">
               <CheckCircle2 className="w-6 h-6" />

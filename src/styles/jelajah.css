@@ -383,7 +383,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
   html:not(.native-app) .yuku-app-shell.yuku-route-explore > main,
   html:not(.native-app) .yuku-app-explore {
     background: var(--yuku-canvas) !important;
-    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
     color: #292333 !important;
   }

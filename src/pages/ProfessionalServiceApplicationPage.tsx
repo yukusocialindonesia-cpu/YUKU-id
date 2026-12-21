@@ -390,8 +390,8 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Masuk untuk mendaftar</h1>
         <p className="mt-2 text-sm text-slate-500">Pengajuan jasa profesional hanya tersedia untuk pengguna yang sudah masuk ke YUKU.</p>
         <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <button onClick={() => onNavigate('/login')} className="rounded-xl bg-[#6819C8] px-5 py-3 text-xs font-bold text-white">Masuk ke akun</button>
-          <button onClick={() => onNavigate('/register')} className="rounded-xl border border-violet-200 bg-white px-5 py-3 text-xs font-bold text-violet-800">Buat akun YUKU</button>
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'professional_provider'); } catch {} onNavigate('/login'); }} className="rounded-xl bg-[#6819C8] px-5 py-3 text-xs font-bold text-white">Masuk ke akun</button>
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'professional_provider'); } catch {} onNavigate('/register'); }} className="rounded-xl border border-violet-200 bg-white px-5 py-3 text-xs font-bold text-violet-800">Buat akun YUKU</button>
         </div>
       </section>
     </main>

@@ -12,6 +12,10 @@ interface RegisterPageProps {
 }
 
 export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
+  const [isProfessionalOnboarding] = useState(() => {
+    try { return localStorage.getItem('yuku_onboarding_intent') === 'professional_provider'; }
+    catch { return false; }
+  });
   const [role, setRole] = useState<'customer' | 'talent'>('customer');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -81,7 +85,13 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        {/* Pilih jenis akun dengan penjelasan alur yang jelas */}
+        {/* Pendaftar profesional tidak perlu memilih jalur Member atau Talent. */}
+        {isProfessionalOnboarding ? (
+          <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4 text-xs leading-relaxed text-violet-900">
+            <p className="font-extrabold">Pendaftaran Jasa Profesional</p>
+            <p className="mt-1">Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda kembali ke formulir Jasa Profesional. Anda tidak perlu mendaftar sebagai Talent atau memilih jalur Member.</p>
+          </div>
+        ) : (
         <div className="space-y-2">
           <p className="text-xs font-bold text-slate-800">Pilih cara bergabung</p>
           <div className="grid grid-cols-1 gap-3">
@@ -118,6 +128,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             </button>
           </div>
         </div>
+        )}
 
         {errorMsg && (
           <div className="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200/80 text-rose-900 text-xs flex items-start gap-2.5 shadow-sm">

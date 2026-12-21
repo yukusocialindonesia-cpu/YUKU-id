@@ -135,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`whitespace-nowrap transition-colors relative py-1 cursor-pointer ${
                     isActive
-                      ? 'text-[#53169D] font-bold'
+                      ? 'text-blue-700 font-bold'
                       : 'hover:text-[#8B5CF6] text-slate-600'
                   }`}
                 >
@@ -193,8 +193,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/dashboard-talent')}
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/dashboard-talent'
-                        ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
-                        : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-[#F4F4F6] text-blue-700 border-[#DDCCFF] hover:bg-[#EEE5FF]'
                     }`}
                     title="Buka Dashboard Talent"
                   >
@@ -208,8 +208,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                     currentPath === '/merchant-center'
-                      ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
-                      : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                      : 'bg-[#F4F4F6] text-blue-700 border-[#DDCCFF] hover:bg-[#EEE5FF]'
                   }`}
                   title="Kelola atau daftarkan bisnis Merchant Partner"
                 >
@@ -223,12 +223,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/daftar-jasa-profesional'
-                        ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
-                        : 'bg-[#F4F4F6] text-[#53169D] border-[#DDCCFF] hover:bg-[#EEE5FF]'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                        : 'bg-[#F4F4F6] text-blue-700 border-[#DDCCFF] hover:bg-[#EEE5FF]'
                     }`}
                     title="Lihat status dan riwayat pengajuan jasa profesional"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5 text-[#6819C8]" />
+                    <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
                     <span>Pengajuan Profesional</span>
                   </button>
                 )}
@@ -239,7 +239,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       onClick={() => handleLinkClick('/riwayat-booking')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/riwayat-booking'
-                          ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Lihat riwayat booking dan status pesanan customer"
@@ -252,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       onClick={() => handleLinkClick('/verifikasi-ktp')}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         currentPath === '/verifikasi-ktp'
-                          ? 'bg-[#6819C8] text-white border-[#6819C8] shadow-xs'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                       title="Ajukan atau periksa status verifikasi e-KTP customer"
@@ -271,14 +271,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     aria-expanded={isAccountMenuOpen}
                     aria-haspopup="menu"
                   >
-                    <div className="w-6 h-6 rounded-full bg-[#6819C8] text-white flex items-center justify-center text-xs font-bold">
+                    <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
                       {displayName.charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-xs font-bold text-[#53169D] max-w-[120px] truncate">
+                    <span className="text-xs font-bold text-blue-700 max-w-[120px] truncate">
                       {displayName}
                     </span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#6819C8] transition-transform ${
+                      className={`w-3.5 h-3.5 text-blue-600 transition-transform ${
                         isAccountMenuOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -296,8 +296,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
                       <div className="py-1">
                         {talentWorkspaceAvailable && (
-                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                            <Sparkles className="w-3.5 h-3.5 text-[#6819C8]" />
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                             <span>Profil Talent</span>
                           </button>
                         )}
@@ -307,10 +307,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             role="menuitem"
                             onClick={() => handleLinkClick('/profil-saya')}
                             className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-                              currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-[#53169D] font-bold' : 'text-slate-700 hover:bg-slate-50'
+                              currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
-                            <User className="w-3.5 h-3.5 text-[#6819C8]" />
+                            <User className="w-3.5 h-3.5 text-blue-600" />
                             <span>{talentWorkspaceAvailable ? 'Ruang Customer' : 'Profil Saya'}</span>
                           </button>
                         )}
@@ -349,7 +349,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/riwayat-booking')}
                           className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5 text-[#6819C8]" />
+                          <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
                           <span>Pesanan Saya</span>
                         </button>
                         )}
@@ -371,7 +371,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/merchant-center')}
                           className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
                         >
-                          <Store className="w-3.5 h-3.5 text-[#6819C8]" />
+                          <Store className="w-3.5 h-3.5 text-blue-600" />
                           <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                         </button>
                 )}
@@ -382,7 +382,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                           className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5 text-[#6819C8]" />
+                          <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
                           <span>Pengajuan Profesional</span>
                         </button>
                         )}
@@ -403,11 +403,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           onClick={() => handleLinkClick('/ganti-sandi')}
                           className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                             currentPath === '/ganti-sandi'
-                              ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
+                              ? 'bg-[#F4F4F6] text-blue-700 font-bold'
                               : 'text-slate-700 hover:bg-slate-50'
                           }`}
                         >
-                          <KeyRound className="w-3.5 h-3.5 text-[#6819C8]" />
+                          <KeyRound className="w-3.5 h-3.5 text-blue-600" />
                           <span>Ganti Kata Sandi</span>
                         </button>
 
@@ -429,17 +429,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <>
                 <button
                   onClick={() => handleLinkClick('/login')}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-[#53169D] transition-colors cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors cursor-pointer"
                 >
                   Masuk
                 </button>
 
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-[#6819C8] hover:bg-[#5F17B7] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span>Daftar Sekarang</span>
+                  <span>Gabung YUKU</span>
                 </button>
               </>
             )}
@@ -450,12 +450,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-lg border-0 bg-transparent text-[#6819C8] shadow-none hover:bg-[#F4F4F6] hover:text-[#53169D] transition-all"
+              className="min-h-11 min-w-11 p-1.5 sm:p-2.5 inline-flex items-center justify-center rounded-lg border-0 bg-transparent text-blue-600 shadow-none hover:bg-[#F4F4F6] hover:text-blue-700 transition-all"
               aria-label={isMobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="yuku-mobile-navigation"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-[#6819C8]" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />}
             </button>
             </div>
           </div>
@@ -471,7 +471,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           {currentUser && (
             <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-[0_10px_25px_-18px_rgba(104, 25, 200,0.14)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#6819C8] text-white flex items-center justify-center text-xs font-bold">
+                <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
                   {displayName.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -518,8 +518,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     onClick={() => handleLinkClick('/dashboard-talent')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                       currentPath === '/dashboard-talent'
-                        ? 'bg-[#6819C8] text-white shadow-sm'
-                        : 'bg-[#F4F4F6] text-[#53169D] hover:bg-[#F4F4F6]'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-[#F4F4F6] text-blue-700 hover:bg-[#F4F4F6]'
                     }`}
                   >
                     <Sparkles className="w-4 h-4 text-amber-500" />
@@ -537,7 +537,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 {talentWorkspaceAvailable && (
                   <button
                     onClick={() => handleLinkClick('/profil-talent')}
-                    className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${currentPath === '/profil-talent' ? 'bg-[#6819C8] text-white' : 'bg-[#F4F4F6] text-[#53169D] hover:bg-[#EEE5FF]'}`}
+                    className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${currentPath === '/profil-talent' ? 'bg-blue-600 text-white' : 'bg-[#F4F4F6] text-blue-700 hover:bg-[#EEE5FF]'}`}
                   >
                     <Sparkles className="w-4 h-4 text-amber-500" />
                     <span>Profil Talent</span>
@@ -549,21 +549,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     <button
                       onClick={() => handleLinkClick('/profil-saya')}
                       className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
-                        currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
+                        currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-blue-700' : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
-                      <User className="w-4 h-4 text-[#6819C8]" />
+                      <User className="w-4 h-4 text-blue-600" />
                       <span>{talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya'}</span>
                     </button>
                     <button
                       onClick={() => handleLinkClick('/riwayat-booking')}
                       className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                         currentPath === '/riwayat-booking'
-                          ? 'bg-[#F4F4F6] text-[#53169D]'
+                          ? 'bg-[#F4F4F6] text-blue-700'
                           : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
-                      <ShoppingBag className="w-4 h-4 text-[#6819C8]" />
+                      <ShoppingBag className="w-4 h-4 text-blue-600" />
                       <span>Riwayat Booking (Customer)</span>
                     </button>
 
@@ -571,7 +571,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       onClick={() => handleLinkClick('/verifikasi-ktp')}
                       className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                         currentPath === '/verifikasi-ktp'
-                          ? 'bg-[#F4F4F6] text-[#53169D]'
+                          ? 'bg-[#F4F4F6] text-blue-700'
                           : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
@@ -585,10 +585,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
-                    currentPath === '/merchant-center' ? 'bg-[#F4F4F6] text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
+                    currentPath === '/merchant-center' ? 'bg-[#F4F4F6] text-blue-700' : 'hover:bg-slate-50 text-slate-700'
                   }`}
                 >
-                  <Store className="w-4 h-4 text-[#6819C8]" />
+                  <Store className="w-4 h-4 text-blue-600" />
                   <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                 </button>
                 )}
@@ -597,10 +597,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   <button
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
-                      currentPath === '/daftar-jasa-profesional' ? 'bg-[#F4F4F6] text-[#53169D]' : 'hover:bg-slate-50 text-slate-700'
+                      currentPath === '/daftar-jasa-profesional' ? 'bg-[#F4F4F6] text-blue-700' : 'hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <ShoppingBag className="w-4 h-4 text-[#6819C8]" />
+                    <ShoppingBag className="w-4 h-4 text-blue-600" />
                     <span>Pengajuan Profesional</span>
                   </button>
                 )}
@@ -609,11 +609,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   onClick={() => handleLinkClick('/ganti-sandi')}
                   className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${
                     currentPath === '/ganti-sandi'
-                      ? 'bg-[#F4F4F6] text-[#53169D]'
+                      ? 'bg-[#F4F4F6] text-blue-700'
                       : 'hover:bg-slate-50 text-slate-700'
                   }`}
                 >
-                  <KeyRound className="w-4 h-4 text-[#6819C8]" />
+                  <KeyRound className="w-4 h-4 text-blue-600" />
                   <span>Ganti Kata Sandi</span>
                 </button>
               </>
@@ -628,7 +628,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                       currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
-                        ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
+                        ? 'bg-[#F4F4F6] text-blue-700 font-bold'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -643,7 +643,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     aria-current={currentPath === link.href || currentPath.startsWith(link.href) ? 'page' : undefined}
                     className={`text-left min-h-10 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                       currentPath === link.href || currentPath.startsWith(link.href)
-                        ? 'bg-[#F4F4F6] text-[#53169D] font-bold'
+                        ? 'bg-[#F4F4F6] text-blue-700 font-bold'
                         : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
                     }`}
                   >
@@ -671,18 +671,33 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 >
                   Masuk ke Akun
                 </button>
-                <button
-                  onClick={() => handleLinkClick('/register')}
-                  className="w-full min-h-12 py-3 text-center text-sm font-bold text-white bg-[#6819C8] hover:bg-[#5F17B7] rounded-lg shadow-xs"
-                >
-                  Daftar Akun Customer
-                </button>
-                <button
-                  onClick={() => handleLinkClick('/daftar-talent')}
-                  className="w-full py-2 text-center text-xs font-semibold text-[#6819C8] hover:text-[#53169D] transition-colors"
-                >
-                  Ingin bergabung jadi Talent?
-                </button>
+                <div className="space-y-2">
+                  <div className="px-1 pb-1">
+                    <p className="text-sm font-extrabold text-slate-900">Bergabung dengan YUKU</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500">Pilih sesuai tujuanmu. Kamu tidak perlu menjadi Member atau Talent terlebih dahulu untuk mendaftar sebagai penyedia jasa.</p>
+                  </div>
+                  <button
+                    onClick={() => handleLinkClick('/register')}
+                    className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs flex items-center justify-between gap-3"
+                  >
+                    <span>Daftar sebagai Member</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button
+                    onClick={() => handleLinkClick('/daftar-talent')}
+                    className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3"
+                  >
+                    <span>Daftar sebagai Teman Aktivitas</span>
+                    <span aria-hidden="true" className="text-blue-600">›</span>
+                  </button>
+                  <button
+                    onClick={() => handleLinkClick('/daftar-jasa-profesional')}
+                    className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3"
+                  >
+                    <span>Daftar sebagai Penyedia Jasa Profesional</span>
+                    <span aria-hidden="true" className="text-blue-600">›</span>
+                  </button>
+                </div>
               </>
             )}
           </div>

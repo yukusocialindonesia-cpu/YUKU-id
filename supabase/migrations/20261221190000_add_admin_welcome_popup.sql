@@ -10,6 +10,7 @@ alter table public.site_branding
   add column if not exists welcome_popup_platform text not null default 'both'
     check (welcome_popup_platform in ('both', 'android', 'web')),
   add column if not exists welcome_popup_starts_at timestamptz,
-  add column if not exists welcome_popup_ends_at timestamptz;
+  add column if not exists welcome_popup_ends_at timestamptz,
+  add column if not exists welcome_popup_updated_at timestamptz not null default now();
 
 notify pgrst, 'reload schema';

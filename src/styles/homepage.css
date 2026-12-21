@@ -76,27 +76,14 @@
    iOS, tablet, desktop, data loading, or navigation behavior.
    ========================================================= */
 @media (max-width: 380px) {
-  .native-app .yuku-app-home .yuku-home-professional-services article > button {
-    min-height: 88px !important;
-    gap: 8px !important;
-    padding: 8px !important;
-  }
-
+  /* Keep only the genuinely narrow-screen adjustment.
+     Card height, spacing and typography are owned by the canonical phone rule below. */
   .native-app .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
     width: 32px !important;
     height: 32px !important;
     min-width: 32px !important;
     flex-basis: 32px !important;
   }
-
-  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:first-child {
-    font-size: 11px !important;
-  }
-
-  .native-app .yuku-app-home .yuku-home-professional-services article > button > span:nth-child(2) > span:nth-child(2) {
-    font-size: 9px !important;
-  }
-
 }
 
 @media (max-width: 767px) {

@@ -755,9 +755,8 @@ html:not(.native-app) .yuku-app-home {
 
 
 /* WEB BERANDA — match the supplied Android reference at phone widths.
-   The previous 112px activity tiles and 232px bottom clearance made the
-   web layout taller than the Android screen. Keep service cards roomy,
-   restore compact activity tiles, and use the same dock clearance as native. */
+   Keep service cards roomy and activity tiles compact. Shared dock clearance
+   is owned by homepage-android-hero.css for both Android and mobile web. */
 @media (max-width: 767px) {
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group {
     min-height: 92px !important;

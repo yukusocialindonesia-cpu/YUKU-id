@@ -3140,7 +3140,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-slate-500">Kamu boleh menyediakan layanan di beberapa kategori. Profilmu akan muncul pada kategori yang memiliki minimal satu layanan aktif dan disetujui Admin. Saat ini, satu kategori hanya dapat memiliki satu layanan.</p>
+                <p className="text-[11px] text-slate-500">Kamu boleh menyediakan layanan di beberapa kategori. Profilmu akan muncul pada kategori yang memiliki minimal satu layanan aktif dan disetujui Admin. Kamu juga boleh membuat beberapa layanan berbeda dalam kategori yang sama.</p>
               </div>
 
               <div className="space-y-1.5">

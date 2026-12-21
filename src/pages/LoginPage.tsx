@@ -84,14 +84,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         const requestedTalentOnboarding =
           data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer';
 
+        let requestedProfessionalOnboarding = data.user.user_metadata?.onboarding_intent === 'professional_provider';
+        try {
+          requestedProfessionalOnboarding =
+            requestedProfessionalOnboarding ||
+            localStorage.getItem('yuku_onboarding_intent') === 'professional_provider';
+        } catch {
+          // Penyimpanan lokal tidak tersedia; metadata akun tetap dapat membawa niat onboarding.
+        }
+
         const targetRoute: AppRoute =
           userRow.role === 'admin'
             ? '/admin'
+            : requestedProfessionalOnboarding && (userRow.role === 'customer' || userRow.role === 'talent')
+            ? '/daftar-jasa-profesional'
             : (hasTalentDraft || requestedTalentOnboarding) && (userRow.role === 'customer' || userRow.role === 'talent')
             ? '/daftar-talent'
             : userRow.role === 'talent'
             ? '/dashboard-talent'
             : '/talent';
+
+        if (requestedProfessionalOnboarding) {
+          try { localStorage.removeItem('yuku_onboarding_intent'); } catch {}
+          if (data.user.user_metadata?.onboarding_intent === 'professional_provider') {
+            await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+          }
+        }
 
         await refreshRole();
 

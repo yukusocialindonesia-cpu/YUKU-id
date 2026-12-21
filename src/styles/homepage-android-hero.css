@@ -11,14 +11,12 @@
   .native-android .yuku-app-shell.yuku-route-home > main,
   .native-android .yuku-home-feed {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     background-image: none !important;
   }
 
   .native-android .yuku-app-home {
     gap: 0 !important;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
@@ -89,7 +87,6 @@
     min-height: 0 !important;
     padding-bottom: 0 !important;
     background: transparent !important;
-    background-color: transparent !important;
   }
 
   .native-android.yuku-home-appearance-preview .yuku-home-purple-stage {
@@ -759,7 +756,6 @@
   html:not(.native-app) .yuku-app-shell.yuku-route-home,
   html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     background-image: none !important;
   }
 

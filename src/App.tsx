@@ -42,6 +42,7 @@ const AdminInviteSetupPage = lazy(() => import('./pages/AdminInviteSetupPage').t
 import { AppRoute } from './types/navigation';
 import { supabase } from './lib/supabase';
 import { useAuth } from './contexts/AuthContext';
+import { WelcomePopup } from './components/WelcomePopup';
 
 const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute => {
   if (pathname === '/aktivasi-admin' || inviteType === 'invite') return '/aktivasi-admin';
@@ -382,6 +383,7 @@ export default function App() {
         )}
         {renderCurrentPage()}
       </Suspense>
+      {currentPath === '/' && <WelcomePopup onClose={() => undefined} onContinue={() => undefined} />}
     </MainLayout>
   );
 }

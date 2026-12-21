@@ -292,13 +292,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               {loggedIn ? (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Lanjutkan dengan akun YUKU</p>
-                  <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Gunakan sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
                   <button type="button" onClick={handleLogout} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-colors hover:bg-[#FCE1E7] active:scale-[0.99] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
@@ -306,16 +306,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               ) : (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Bergabung dengan YUKU</p>
-                  <button type="button" onClick={() => { try { localStorage.removeItem('yuku_onboarding_intent'); sessionStorage.removeItem('yuku_onboarding_intent'); } catch {} go('/register'); }} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => { try { localStorage.removeItem('yuku_onboarding_intent'); sessionStorage.removeItem('yuku_onboarding_intent'); } catch {} go('/register'); }} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/login')} className="min-h-11 w-full rounded-xl bg-[#1769D2] text-sm font-bold text-white transition-colors hover:bg-[#1459B4] active:scale-[0.99] motion-reduce:transition-none">Masuk ke Akun</button>
+                  <button type="button" onClick={() => go('/login')} className="min-h-11 w-full rounded-xl bg-[#6819C8] text-sm font-bold text-white transition-colors hover:bg-[#5714A8] active:scale-[0.99] motion-reduce:transition-none">Masuk ke Akun</button>
                 </div>
               )}
             </div>
@@ -332,6 +332,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {
           const active =
+            !isMenuOpen &&
             item.route !== null &&
             item.route !== '/admin' &&
             (currentPath === item.route ||

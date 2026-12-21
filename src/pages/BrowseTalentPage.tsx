@@ -802,7 +802,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                       isAndroidNative={useAndroidMobileLayout}
                       variant={useAndroidMobileLayout ? "compact" : "default"}
                     />
-                    <span className={`relative flex ${useAndroidMobileLayout ? "h-4 min-h-0 min-w-0 flex-1 items-center justify-start text-left truncate whitespace-nowrap" : "min-h-8 justify-center text-center"} items-center text-[10px] font-semibold leading-[1.2] transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
+                    <span className={`relative flex ${useAndroidMobileLayout ? "min-h-0 min-w-0 flex-1 line-clamp-2 whitespace-normal break-words text-left leading-[1.05]" : "min-h-8 justify-center text-center"} items-center text-[10px] font-semibold transition-colors duration-200 sm:text-xs`}>{cat.title}</span>
                   </button>
                 );
               })}

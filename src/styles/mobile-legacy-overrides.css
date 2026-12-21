@@ -118,12 +118,10 @@
 @media (max-width: 767px) {
   .native-app .yuku-app-profile {
     background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
     color: #292333 !important;
   }
   .native-app .yuku-app-profile form {
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     border-color: #EEEAE4 !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;

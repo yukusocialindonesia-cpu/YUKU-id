@@ -69,22 +69,17 @@
     object-fit: contain !important;
   }
 
+  /* Logo occupies the first grid row and keeps a stable 104px slot. */
   .native-android .yuku-app-home .yuku-home-header-logo,
   html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
     display: flex !important;
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-    align-items: center !important;
-  }
-
-  /* Search occupies the second row; logo and notification stay on the first. */
-  .native-android .yuku-app-home .yuku-home-header-logo,
-  html:not(.native-app) .yuku-app-home .yuku-home-header-logo {
     grid-column: 1 !important;
     grid-row: 1 !important;
-    flex: 0 0 104px !important;
     width: 104px !important;
     max-width: 104px !important;
+    min-width: 0 !important;
+    flex: 0 0 104px !important;
+    align-items: center !important;
   }
 
   .native-android .yuku-app-home .yuku-home-header-search,

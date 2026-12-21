@@ -1,0 +1,66 @@
+import React, { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
+
+type PopupConfig = {
+  welcome_popup_enabled: boolean;
+  welcome_popup_image_path: string | null;
+  welcome_popup_title: string;
+  welcome_popup_description: string;
+  welcome_popup_cta_text: string;
+  welcome_popup_audience: 'new_install' | 'everyone';
+  welcome_popup_platform: 'both' | 'android' | 'web';
+  welcome_popup_starts_at: string | null;
+  welcome_popup_ends_at: string | null;
+  updated_at: string;
+};
+
+const SEEN_KEY = 'yuku_welcome_popup_seen_v1';
+const isAndroidApp = () => Boolean((window as any).Capacitor?.isNativePlatform?.());
+
+export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => void }> = ({ onClose, onContinue }) => {
+  const [config, setConfig] = useState<PopupConfig | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const { data, error } = await (supabase as any).from('site_branding')
+        .select('welcome_popup_enabled,welcome_popup_image_path,welcome_popup_title,welcome_popup_description,welcome_popup_cta_text,welcome_popup_audience,welcome_popup_platform,welcome_popup_starts_at,welcome_popup_ends_at,updated_at')
+        .eq('id', true).maybeSingle();
+      if (!active || error || !data?.welcome_popup_enabled || !data.welcome_popup_image_path) return;
+      const now = Date.now();
+      if (data.welcome_popup_starts_at && now < new Date(data.welcome_popup_starts_at).getTime()) return;
+      if (data.welcome_popup_ends_at && now > new Date(data.welcome_popup_ends_at).getTime()) return;
+      if (data.welcome_popup_platform === 'android' && !isAndroidApp()) return;
+      if (data.welcome_popup_platform === 'web' && isAndroidApp()) return;
+      try {
+        const seen = window.localStorage.getItem(SEEN_KEY);
+        if (data.welcome_popup_audience === 'new_install' && seen === data.updated_at) return;
+      } catch { /* If storage is unavailable, show once for this app session. */ }
+      setConfig(data as PopupConfig);
+      setVisible(true);
+    })();
+    return () => { active = false; };
+  }, []);
+
+  const dismiss = () => {
+    try { if (config) window.localStorage.setItem(SEEN_KEY, config.updated_at); } catch { /* Storage may be unavailable. */ }
+    setVisible(false);
+    onClose();
+  };
+
+  if (!visible || !config) return null;
+  const imageUrl = supabase.storage.from('branding').getPublicUrl(config.welcome_popup_image_path || '').data.publicUrl;
+  return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="yuku-welcome-title">
+    <div className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[28px] bg-white shadow-2xl">
+      <button type="button" onClick={dismiss} aria-label="Tutup pop-up" className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-xl font-bold text-slate-600 shadow">×</button>
+      <img src={imageUrl} alt="" className="max-h-[36dvh] w-full bg-blue-50 object-cover" />
+      <div className="space-y-3 p-5 text-center sm:p-6">
+        <h2 id="yuku-welcome-title" className="text-xl font-black tracking-tight text-slate-900">{config.welcome_popup_title}</h2>
+        <p className="text-sm leading-relaxed text-slate-600">{config.welcome_popup_description}</p>
+        <button type="button" onClick={() => { dismiss(); onContinue(); }} className="w-full rounded-full bg-gradient-to-r from-blue-700 to-sky-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200">{config.welcome_popup_cta_text}</button>
+        <button type="button" onClick={dismiss} className="px-4 py-2 text-sm font-semibold text-blue-700">Mungkin Nanti</button>
+      </div>
+    </div>
+  </div>;
+};

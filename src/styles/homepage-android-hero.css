@@ -22,11 +22,8 @@
   }
 
   .native-android .yuku-app-home .yuku-home-purple-stage {
-    /* Pull the stage behind the fixed transparent header; the padding keeps
-       the hero's own top edge flush with the top of the viewport. */
-    margin: calc(-1 * (var(--yuku-native-safe-top) + 44px)) 0 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 44px) 0 8px !important;
-    display: block !important;
+    /* Positioning and safe-area spacing are owned by the final shared mobile
+       stage rule below; keep only the stage's stacking and canvas properties. */
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
@@ -121,10 +118,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
-    /* Same full-bleed header overlap as Android, without a white strip above. */
-    margin: calc(-1 * (var(--yuku-web-home-safe-top) + 44px)) 0 0 !important;
-    padding: calc(var(--yuku-web-home-safe-top) + 44px) 0 8px !important;
-    display: block !important;
+    /* Stacking and canvas only; the final shared mobile rule owns geometry. */
     position: relative !important;
     isolation: isolate !important;
     overflow: visible !important;
@@ -395,13 +389,6 @@
     max-height: 34px !important;
   }
 
-  /* Fixed brand header: reserve its safe-area + logo-row height,
-     then place the restored hero search directly underneath it. */
-  .native-android .yuku-app-home .yuku-home-purple-stage {
-    margin: 0 !important;
-    padding: calc(var(--yuku-native-safe-top) + 48px) 0 8px !important;
-  }
-
   .native-android .yuku-app-home .yuku-unified-home-actions {
     padding: 8px 16px 12px !important;
   }
@@ -485,22 +472,12 @@
   .native-android .yuku-app-home .yuku-home-purple-stage {
     display: flex !important;
     flex-direction: column !important;
-    padding-bottom: 3px !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-hero {
     display: flex !important;
     flex-direction: column !important;
     gap: 0 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-unified-home-actions {
-    display: block !important;
-  }
-
-  .native-android .yuku-app-home .yuku-unified-home-search {
-    min-height: 42px !important;
-    height: 42px !important;
   }
 
   .native-android .yuku-app-home .yuku-unified-home-search input {
@@ -657,8 +634,6 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-purple-stage {
-    margin: 0 !important;
-    padding: calc(env(safe-area-inset-top, 0px) + 48px) 0 3px !important;
     display: flex !important;
     flex-direction: column !important;
   }

@@ -164,12 +164,13 @@
   }
 }
 
-/* Android Home dock clearance; canvas colors are defined in the canonical
-   page-surface block above. Keep the existing safe-area spacing unchanged. */
+/* One mobile Home scroll-clearance owner for Android and mobile web.
+   The value follows the actual fixed dock footprint, its bottom inset, and a
+   small gap so the final card can clear the dock without a large blank tail. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+  .yuku-app-shell.yuku-route-home > main {
+    padding-bottom: var(--yuku-home-dock-clearance) !important;
+    scroll-padding-bottom: var(--yuku-home-dock-clearance) !important;
   }
 }
 

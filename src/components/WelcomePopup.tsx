@@ -7,6 +7,7 @@ type PopupConfig = {
   welcome_popup_title: string;
   welcome_popup_description: string;
   welcome_popup_cta_text: string;
+  welcome_popup_frequency: 'once' | 'daily' | 'every_open';
   welcome_popup_audience: 'new_install' | 'everyone';
   welcome_popup_platform: 'both' | 'android' | 'web';
   welcome_popup_starts_at: string | null;
@@ -14,7 +15,7 @@ type PopupConfig = {
   welcome_popup_updated_at: string;
 };
 
-const SEEN_KEY = 'yuku_welcome_popup_seen_v1';
+const SEEN_KEY = 'yuku_welcome_popup_seen_v2';
 const isAndroidApp = () => Boolean((window as any).Capacitor?.isNativePlatform?.());
 
 export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => void }> = ({ onClose, onContinue }) => {
@@ -25,7 +26,7 @@ export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => voi
     let active = true;
     (async () => {
       const { data, error } = await (supabase as any).from('site_branding')
-        .select('welcome_popup_enabled,welcome_popup_image_path,welcome_popup_title,welcome_popup_description,welcome_popup_cta_text,welcome_popup_audience,welcome_popup_platform,welcome_popup_starts_at,welcome_popup_ends_at,welcome_popup_updated_at')
+        .select('welcome_popup_enabled,welcome_popup_image_path,welcome_popup_title,welcome_popup_description,welcome_popup_cta_text,welcome_popup_frequency,welcome_popup_audience,welcome_popup_platform,welcome_popup_starts_at,welcome_popup_ends_at,welcome_popup_updated_at')
         .eq('id', true).maybeSingle();
       if (!active || error || !data?.welcome_popup_enabled || !data.welcome_popup_image_path) return;
       const now = Date.now();
@@ -35,7 +36,11 @@ export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => voi
       if (data.welcome_popup_platform === 'web' && isAndroidApp()) return;
       try {
         const seen = window.localStorage.getItem(SEEN_KEY);
-        if (data.welcome_popup_audience === 'new_install' && seen === data.welcome_popup_updated_at) return;
+        const lastSeen = seen ? JSON.parse(seen) : null;
+        const sameCampaign = lastSeen?.campaign === data.welcome_popup_updated_at;
+        const today = new Date().toLocaleDateString('en-CA');
+        if (data.welcome_popup_frequency === 'once' && data.welcome_popup_audience === 'new_install' && sameCampaign) return;
+        if (data.welcome_popup_frequency === 'daily' && sameCampaign && lastSeen?.date === today) return;
       } catch { /* If storage is unavailable, show once for this app session. */ }
       setConfig(data as PopupConfig);
       setVisible(true);
@@ -44,7 +49,7 @@ export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => voi
   }, []);
 
   const dismiss = () => {
-    try { if (config) window.localStorage.setItem(SEEN_KEY, config.welcome_popup_updated_at); } catch { /* Storage may be unavailable. */ }
+    try { if (config && config.welcome_popup_frequency !== 'every_open') window.localStorage.setItem(SEEN_KEY, JSON.stringify({ campaign: config.welcome_popup_updated_at, date: new Date().toLocaleDateString('en-CA') })); } catch { /* Storage may be unavailable. */ }
     setVisible(false);
     onClose();
   };

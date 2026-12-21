@@ -1,19 +1,17 @@
 import React from 'react';
 
 interface VerifiedBadgeProps {
-  size?: 'sm' | 'md';
   className?: string;
 }
 
 /** Lencana verifikasi rosette simetris dengan tepi bergelombang halus. */
-export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ size = 'sm', className = '' }) => (
+export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({ className = '' }) => (
   <span
     role="img"
     aria-label="Terverifikasi"
     title="Identitas terverifikasi"
-    className={`inline-flex shrink-0 items-center justify-center align-middle ${
-      size === 'md' ? 'w-[26px] h-[26px]' : 'w-6 h-6'
-    } ${className}`}
+    className={`inline-flex shrink-0 items-center justify-center align-middle ${className}`}
+    style={{ width: '24px', height: '24px', minWidth: '24px', minHeight: '24px', flex: '0 0 24px' }}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true" className="h-full w-full">
       <path

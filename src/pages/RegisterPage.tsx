@@ -62,6 +62,14 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (error) {
         setErrorMsg(translateAuthError(error));
       } else {
+        // Penanda ini hanya diperlukan selama proses menuju formulir profesional.
+        // Hapus setelah akun berhasil dibuat agar kunjungan berikutnya ke /register
+        // tetap menampilkan pilihan Member, Teman Aktivitas, dan Jasa Profesional.
+        try {
+          if (isProfessionalOnboarding) localStorage.removeItem('yuku_onboarding_intent');
+        } catch {
+          // Penyimpanan lokal mungkin tidak tersedia; metadata akun tetap membawa niat onboarding.
+        }
         setIsRegistered(true);
       }
     } catch (err: any) {
@@ -115,8 +123,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/daftar-talent')}
               className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#6819C8] hover:bg-slate-50"
             >
-              <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Talent</span>
-              <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia teman aktivitas. Kamu perlu membuat akun, melengkapi profil, lalu verifikasi identitas.</span>
+              <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Teman Aktivitas (Talent)</span>
+              <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia Teman Aktivitas YUKU. Buat akun, lengkapi profil dan aktivitas, lalu verifikasi identitas.</span>
               <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6819C8]">Lanjut ke pendaftaran Talent <ArrowRight className="h-3.5 w-3.5" /></span>
             </button>
             <button

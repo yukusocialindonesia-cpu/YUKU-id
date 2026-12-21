@@ -45,6 +45,7 @@ import { QrisAdminPanel } from '../components/booking/QrisAdminPanel';
 import { BankTransferAdminPanel } from '../components/booking/BankTransferAdminPanel';
 import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
 import { HomeAppearanceAdminPanel } from '../components/admin/HomeAppearanceAdminPanel';
+import { WelcomePopupAdminPanel } from '../components/admin/WelcomePopupAdminPanel';
 import { AffiliateAdminPanel } from '../components/admin/AffiliateAdminPanel';
 import { AdminManagementPanel } from '../components/admin/AdminManagementPanel';
 import { AccountManagementPanel } from '../components/admin/AccountManagementPanel';
@@ -174,7 +175,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'home_appearance' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
+type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'home_appearance' | 'welcome_popup' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
 
 interface SuperAdminDashboardMetrics {
   total_customers: number;
@@ -343,7 +344,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
-    if (isSuperAdmin) tabs.push('overview', 'home_appearance', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
+    if (isSuperAdmin) tabs.push('overview', 'home_appearance', 'welcome_popup', 'promos', 'branding', 'admin_management', 'account_management', 'activity_categories', 'activity_logs');
     return tabs;
   }, [adminAccess]);
 
@@ -1692,6 +1693,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Tampilan Beranda</span>
           </button>
           )}
+          <button
+            onClick={() => setActiveTab('welcome_popup')}
+            className={`min-h-[66px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 flex flex-col items-center justify-center gap-1.5 text-center hover:bg-blue-50 ${activeTab === 'welcome_popup' ? 'border-blue-600 bg-blue-600 text-white shadow-md' : 'text-slate-700'}`}
+          >
+            <Sparkles className={`h-4 w-4 ${activeTab === 'welcome_popup' ? 'text-white' : 'text-blue-600'}`} />
+            <span className="text-[10px] font-semibold">Pop-up Sambutan</span>
+          </button>
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}
@@ -1788,6 +1796,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     qris: 'QRIS & Verifikasi',
                     bank_transfer: 'Transfer Bank',
                     branding: 'Logo & Branding',
+                    welcome_popup: 'Pop-up Sambutan',
                     affiliate: 'Affiliate',
                     admin_management: 'Manajemen Admin',
                     account_management: 'Manajemen Akun',
@@ -1834,6 +1843,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'bank_transfer' && <BankTransferAdminPanel />}
         {activeTab === 'branding' && <BrandingAdminPanel />}
         {activeTab === 'home_appearance' && isSuperAdmin && <HomeAppearanceAdminPanel />}
+        {activeTab === 'welcome_popup' && isSuperAdmin && <WelcomePopupAdminPanel />}
         {activeTab === 'affiliate' && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
         {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel />}

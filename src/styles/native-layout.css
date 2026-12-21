@@ -787,13 +787,7 @@ html:not(.native-app) .yuku-app-home {
   }
 
 
-  /* The shell already reserves room for the floating five-tab dock.
-     Match the native 84px + safe-area scroll clearance instead of stacking
-     another oversized 232px blank area below the page. */
-  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
+  /* Mobile web Home clearance is owned by homepage-android-hero.css. */
 }
 
 

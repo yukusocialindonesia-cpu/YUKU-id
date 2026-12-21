@@ -872,12 +872,7 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
-  /* Reserve space for the fixed five-item dock so the talent section and filters
-     can scroll fully above it instead of being hidden underneath. */
-  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
-    scroll-padding-bottom: max(124px, calc(7.75rem + env(safe-area-inset-bottom, 0px))) !important;
-  }
+  /* Home dock clearance is owned by homepage-android-hero.css. */
 
   html:not(.native-app) .yuku-app-home .yuku-home-service-mode {
     padding-top: 2px !important;

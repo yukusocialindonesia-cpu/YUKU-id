@@ -16,6 +16,13 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* Native iOS keeps its existing dock clearance; the shared compact token below
+   is scoped to Android and mobile web only. */
+.native-app:not(.native-android) .yuku-app-shell.yuku-route-home > main {
+  padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
+  scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
+}
+
 .native-app .yuku-app-home > section:first-of-type > div {
   border: 0 !important;
   border-radius: 20px !important;

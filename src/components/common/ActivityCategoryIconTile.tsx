@@ -31,7 +31,7 @@ export const ActivityCategoryIconTile: React.FC<ActivityCategoryIconTileProps> =
   const sizeClassName = variant === 'home'
     ? 'h-12 w-12 rounded-xl'
     : variant === 'compact'
-      ? 'h-9 w-9 rounded-xl'
+      ? 'h-8 w-8 rounded-xl'
       : 'h-10 w-10 rounded-xl';
   // One shared YUKU category identity across Beranda and Jelajah, web and native:
   // purple raised tile with a crisp white pictogram. Only size varies by surface.

@@ -57,13 +57,13 @@ export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => voi
   if (!visible || !config) return null;
   const imageUrl = supabase.storage.from('branding').getPublicUrl(config.welcome_popup_image_path || '').data.publicUrl;
   return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="yuku-welcome-title">
-    <div className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[28px] bg-white shadow-2xl">
-      <button type="button" onClick={dismiss} aria-label="Tutup pop-up" className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-xl font-bold text-slate-600 shadow">×</button>
-      <img src={imageUrl} alt="" className="max-h-[36dvh] w-full bg-blue-50 object-cover" />
-      <div className="space-y-3 p-5 text-center sm:p-6">
-        <h2 id="yuku-welcome-title" className="text-xl font-black tracking-tight text-slate-900">{config.welcome_popup_title}</h2>
+    <div className="relative max-h-[78dvh] w-full max-w-[340px] overflow-y-auto rounded-[28px] bg-white shadow-2xl">
+      <button type="button" onClick={dismiss} aria-label="Tutup pop-up" className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-xl font-bold text-slate-600 shadow">×</button>
+      <img src={imageUrl} alt="" className="max-h-[27dvh] w-full bg-blue-50 object-contain" />
+      <div className="space-y-2.5 p-4 text-center sm:p-5">
+        <h2 id="yuku-welcome-title" className="text-lg font-black tracking-tight text-slate-900">{config.welcome_popup_title}</h2>
         <p className="text-sm leading-relaxed text-slate-600">{config.welcome_popup_description}</p>
-        <button type="button" onClick={() => { dismiss(); onContinue(); }} className="w-full rounded-full bg-gradient-to-r from-blue-700 to-sky-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200">{config.welcome_popup_cta_text}</button>
+        <button type="button" onClick={() => { dismiss(); onContinue(); }} className="w-full rounded-full bg-gradient-to-r from-blue-700 to-sky-500 px-4 py-3 text-sm font-extrabold text-white shadow-lg shadow-blue-200">{config.welcome_popup_cta_text}</button>
         <button type="button" onClick={dismiss} className="px-4 py-2 text-sm font-semibold text-blue-700">Mungkin Nanti</button>
       </div>
     </div>

@@ -42,3 +42,8 @@
 /* Official YUKU icon palette: deep purple + near-white only. */
 .native-app .yuku-icon { color: #6819C8; }
 .native-app .yuku-icon [fill]:not([fill="none"]) { shape-rendering: geometricPrecision; }
+/* Bottom navigation colors must follow the selected item. The global native
+   icon palette must not force every dock icon purple at the same time. */
+.native-app .yuku-app-bottom-nav svg.yuku-icon {
+  color: inherit !important;
+}

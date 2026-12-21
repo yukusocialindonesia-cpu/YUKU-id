@@ -31,27 +31,6 @@
     padding-bottom: 8px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-featured > div > div:first-child {
-    margin-bottom: 6px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-featured h2,
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services h2 {
-    font-size: 17px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x {
-    gap: 8px !important;
-    padding-bottom: 8px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: clamp(156px, 48vw, 184px) !important;
-    min-width: 156px !important;
-    max-width: 184px !important;
-    flex: 0 0 clamp(156px, 48vw, 184px) !important;
-  }
-
   html:not(.native-app) .yuku-app-home .yuku-home-professional-services {
     padding-top: 4px !important;
     padding-bottom: 4px !important;

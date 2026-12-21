@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrandLogo } from '../components/common/BrandLogo';
-import { User, Mail, Lock, Phone, ArrowRight, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { User, Mail, Lock, Phone, ArrowRight, CheckCircle2, ShieldCheck, AlertCircle, BriefcaseBusiness } from 'lucide-react';
 import { AppRoute } from '../types/navigation';
 import { supabase } from '../lib/supabase';
 import { getEmailConfirmationRedirect } from '../lib/authRedirect';
@@ -97,6 +97,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               <span className="block text-sm font-extrabold text-[#35105F]">Saya ingin menjadi Talent</span>
               <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftar sebagai penyedia teman aktivitas. Kamu perlu membuat akun, melengkapi profil, lalu verifikasi identitas.</span>
               <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6819C8]">Lanjut ke pendaftaran Talent <ArrowRight className="h-3.5 w-3.5" /></span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/daftar-jasa-profesional')}
+              className="rounded-2xl border border-violet-200 bg-white p-4 text-left transition-all hover:border-[#6819C8] hover:bg-slate-50"
+            >
+              <span className="flex items-center gap-2 text-sm font-extrabold text-[#35105F]"><BriefcaseBusiness className="h-4 w-4 text-[#6819C8]" />Saya ingin menjadi Penyedia Jasa Profesional</span>
+              <span className="mt-1 block text-[11px] leading-relaxed text-slate-600">Daftarkan keahlian profesional seperti fotografi, desain, atau layanan lainnya. Profil dan jasa akan melalui proses verifikasi terpisah.</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#6819C8]">Lanjut ke pendaftaran Jasa Profesional <ArrowRight className="h-3.5 w-3.5" /></span>
             </button>
           </div>
         </div>

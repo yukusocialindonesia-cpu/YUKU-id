@@ -81,7 +81,9 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             Buat Akun YUKU
           </h1>
           <p className="text-xs text-slate-500">
-            Daftar untuk menikmati pengalaman sosial teman aktivitas berbayar yang aman dan terpercaya.
+            {isProfessionalOnboarding
+              ? 'Buat satu akun YUKU untuk melanjutkan pendaftaran sebagai Penyedia Jasa Profesional.'
+              : 'Daftar untuk menikmati pengalaman sosial teman aktivitas berbayar yang aman dan terpercaya.'}
           </p>
         </div>
 

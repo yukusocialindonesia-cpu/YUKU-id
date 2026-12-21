@@ -41,6 +41,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const [loading, setLoading] = useState(!cachedAtMount);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
+  const [mediaReloadKey, setMediaReloadKey] = useState(0);
   const reduceMotion = useReducedMotion();
   // Preserve the already-approved compact action treatment on mobile Beranda.
   // Platform-specific sizing is handled on Jelajah; do not change Beranda in this pass.
@@ -86,6 +87,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
       // Media hanya dibutuhkan oleh empat kartu yang benar-benar tampil di Beranda.
       // Query indikator media dilakukan terpisah setelah filter menghasilkan kartu terlihat.
       setMediaTypesByTalent({});
+      setMediaReloadKey((key) => key + 1);
       featuredTalentCache = { talents: data, mediaTypesByTalent: {}, updatedAt: Date.now() };
     } catch (err: any) {
       setErrorMsg('Daftar Talent belum dapat dimuat. Silakan coba lagi.');
@@ -182,7 +184,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
 
     void loadVisibleMedia();
     return () => { active = false; };
-  }, [visibleTalentIdsKey]);
+  }, [visibleTalentIdsKey, mediaReloadKey]);
 
   return (
     <section className="yuku-home-featured relative bg-transparent py-3 sm:py-8">

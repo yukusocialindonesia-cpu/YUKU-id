@@ -68,9 +68,23 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
 }) => {
   const { user, accessSnapshot } = useAuth();
   // Platform identity must come from Capacitor, never viewport width.
-  // Mobile web keeps its own responsive layout and must not inherit Android-only sizing.
+  // Mobile web mirrors Android's compact layout at phone widths and updates
+  // immediately when the browser crosses the phone/tablet breakpoint.
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
-  const useAndroidMobileLayout = isAndroidNative || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+  const [isMobileWebViewport, setIsMobileWebViewport] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+  const useAndroidMobileLayout = isAndroidNative || isMobileWebViewport;
+
+  useEffect(() => {
+    if (isAndroidNative) return;
+
+    const media = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobileWebViewport(media.matches);
+    updateViewport();
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, [isAndroidNative]);
   const [talents, setTalents] = useState<TalentProfile[]>([]);
   const { availableTodayIds } = useAvailableTodayIds(talents);
   const [categories, setCategories] = useState<ActivityCategory[]>(() => getCachedActivityCategories());

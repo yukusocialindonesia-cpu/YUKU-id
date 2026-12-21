@@ -107,7 +107,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         if (requestedProfessionalOnboarding) {
           try { localStorage.removeItem('yuku_onboarding_intent'); } catch {}
           if (data.user.user_metadata?.onboarding_intent === 'professional_provider') {
-            await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+            // Login sudah berhasil. Kegagalan membersihkan metadata tidak boleh
+            // membatalkan navigasi ke formulir Jasa Profesional.
+            try {
+              const { error: metadataError } = await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+              if (metadataError) console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', metadataError);
+            } catch (metadataError) {
+              console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', metadataError);
+            }
           }
         }
 

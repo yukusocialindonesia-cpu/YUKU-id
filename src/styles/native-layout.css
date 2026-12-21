@@ -564,39 +564,7 @@ html:not(.native-app) .yuku-app-home {
 }
 
 
-/* Compact only the two service-mode cards on mobile web.
-   Native Android and desktop retain their existing dimensions. */
-@media (max-width: 767px) {
-  html:not(.native-app) .yuku-home-service-mode-card {
-    min-height: 88px !important;
-    padding: 10px !important;
-    border-radius: 16px !important;
-  }
-
-  html:not(.native-app) .yuku-home-service-mode-icon {
-    width: 28px !important;
-    height: 28px !important;
-    flex: 0 0 28px !important;
-    margin-bottom: 0 !important;
-    border-radius: 9px !important;
-  }
-
-  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:first-child {
-    font-size: 11px !important;
-    line-height: 1.2 !important;
-  }
-
-  html:not(.native-app) .yuku-home-service-mode-card > span:nth-child(2) span:last-child {
-    padding-top: 3px !important;
-    font-size: 9px !important;
-    line-height: 1.2 !important;
-  }
-
-  html:not(.native-app) .yuku-home-service-mode-card > svg {
-    width: 13px !important;
-    height: 13px !important;
-  }
-}
+/* Service-mode card geometry is defined in the canonical mobile-web block below. */
 
 /* Android Beranda: lift the full homepage stack so the last category row
    clears the fixed bottom navigation. Preserve logo/banner/card dimensions

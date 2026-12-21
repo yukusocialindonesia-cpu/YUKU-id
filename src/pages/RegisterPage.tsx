@@ -41,6 +41,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             full_name: name,
             phone_number: phone,
             user_role: role,
+            ...( (() => {
+              try {
+                return localStorage.getItem('yuku_onboarding_intent') === 'professional_provider'
+                  ? { onboarding_intent: 'professional_provider' }
+                  : {};
+              } catch {
+                return {};
+              }
+            })() ),
           },
           emailRedirectTo: getEmailConfirmationRedirect('/'),
         },

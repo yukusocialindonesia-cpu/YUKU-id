@@ -45,7 +45,6 @@ html, body, #root {
   .native-app .yuku-app-home,
   .native-app .yuku-app-home.yuku-home-feed {
     background: var(--yuku-canvas) !important;
-    background-color: var(--yuku-canvas) !important;
     background-image: none !important;
   }
 }

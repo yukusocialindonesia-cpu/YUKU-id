@@ -764,10 +764,7 @@
     background-image: none !important;
   }
 
-  html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-  }
+  /* Shared Home dock clearance is defined once above. */
 }
 
 

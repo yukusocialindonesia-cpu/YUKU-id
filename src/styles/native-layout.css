@@ -1,8 +1,5 @@
-/* Native homepage uses the document/page scroll. Do not rely on main padding
-   for clearance because the fixed bottom navigation overlays the viewport. */
 /* Native app: make the shared main area the actual vertical scroll
-   container. The fixed bottom tabs stay outside it, so content can move
-   completely above the navigation instead of scrolling behind it. */
+   container. Home dock clearance is owned once by homepage-android-hero.css. */
 .native-app .yuku-app-shell.yuku-route-home {
   height: 100dvh !important;
   min-height: 100dvh !important;
@@ -17,9 +14,6 @@
   overflow-y: auto !important;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  /* Reserve scroll space so the last Talent cards can move fully above the fixed dock. */
-  padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
-  scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), 8px)) !important;
 }
 
 .native-app .yuku-app-home > section:first-of-type > div {

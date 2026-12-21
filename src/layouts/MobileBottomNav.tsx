@@ -31,10 +31,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
 
-  // Drive the home dock only from deliberate vertical user scrolling.
-  // Native Home scrolls its <main>; mobile web scrolls the document. Keyboard
-  // focus/viewport adjustments can move scrollTop without a user scroll gesture,
-  // so raw scroll events alone must never decide dock visibility.
+  // Drive the home dock from the same scrollport used by HomePage.
+  // Both native Android and mobile web Home use the shell's <main>; reading the
+  // document on web misses those scroll events. Keyboard focus/viewport
+  // adjustments still must not decide dock visibility without a user gesture.
   useEffect(() => {
     const isPhoneWeb = !isNativeApp && window.matchMedia('(max-width: 767px)').matches;
     if ((!isNativeApp && !isPhoneWeb) || currentPath !== '/') {
@@ -43,10 +43,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     }
 
     const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell.yuku-route-home > main');
-    const documentScroller = document.scrollingElement as HTMLElement | null;
-    const scrollElement = isNativeApp ? homeMain : documentScroller;
-    const scrollEventTarget: HTMLElement | Document = isNativeApp ? homeMain! : document;
-    if (!scrollElement) {
+    const scrollElement = homeMain;
+    const scrollEventTarget: HTMLElement | null = homeMain;
+    if (!scrollElement || !scrollEventTarget) {
       setIsHomeDockHidden(false);
       return;
     }

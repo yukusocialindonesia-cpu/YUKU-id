@@ -39,7 +39,7 @@ export const WelcomePopup: React.FC<{ onClose: () => void; onContinue: () => voi
         const lastSeen = seen ? JSON.parse(seen) : null;
         const sameCampaign = lastSeen?.campaign === data.welcome_popup_updated_at;
         const today = new Date().toLocaleDateString('en-CA');
-        if (data.welcome_popup_frequency === 'once' && data.welcome_popup_audience === 'new_install' && sameCampaign) return;
+        if (data.welcome_popup_frequency === 'once' && sameCampaign) return;
         if (data.welcome_popup_frequency === 'daily' && sameCampaign && lastSeen?.date === today) return;
       } catch { /* If storage is unavailable, show once for this app session. */ }
       setConfig(data as PopupConfig);

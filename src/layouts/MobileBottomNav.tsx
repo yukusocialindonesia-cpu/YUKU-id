@@ -304,7 +304,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               ) : (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Bergabung dengan YUKU</p>
-                  <button type="button" onClick={() => go('/register')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                  <button type="button" onClick={() => { try { localStorage.removeItem('yuku_onboarding_intent'); } catch {} go('/register'); }} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
                   <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">

@@ -288,7 +288,19 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             </div>
             <div className="mt-3 border-t border-[#E7E7EB] pt-3">
               {loggedIn ? (
-                <button type="button" onClick={handleLogout} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-all duration-200 hover:bg-[#FCE1E7] active:scale-[0.98] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
+                <div className="space-y-2">
+                  <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Lanjutkan dengan akun YUKU</p>
+                  <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Gunakan sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#DCE8F8] bg-white px-3 text-left text-sm font-semibold text-[#245A9B] transition-colors hover:bg-[#F3F8FF] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
+                  <button type="button" onClick={handleLogout} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-colors hover:bg-[#FCE1E7] active:scale-[0.99] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
+                </div>
               ) : (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Bergabung dengan YUKU</p>

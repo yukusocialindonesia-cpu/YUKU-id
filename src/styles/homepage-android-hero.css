@@ -795,30 +795,6 @@
 }
 
 
-/* Final one-row header geometry: logo | lavender search | notification bell. */
-@media (max-width: 767px) {
-  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo,
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-logo {
-    flex: 0 0 104px !important;
-    width: 104px !important;
-    max-width: 104px !important;
-    min-width: 0 !important;
-  }
-
-  .native-android .yuku-app-home .yuku-native-home-brand .yuku-home-header-search,
-  html:not(.native-app) .yuku-app-home .yuku-native-home-brand .yuku-home-header-search {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    display: flex !important;
-  }
-
-  .native-android .yuku-app-home .yuku-unified-home-actions,
-  html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
-    display: block !important;
-  }
-}
-
-
 /* FINAL FIX — approved mobile Beranda header:
    logo on the left, notification at the far right, search directly below.
    The header is in normal flow, so the hero stage must not add safe-area
@@ -969,14 +945,15 @@
     line-height: 1.2 !important;
   }
 
+  /* Match the approved compact Android category tiles on mobile web. */
   html:not(.native-app) .yuku-app-home .yuku-home-activity-grid {
     display: grid !important;
     width: 100% !important;
     min-width: 0 !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-auto-flow: row !important;
-    grid-auto-rows: 78px !important;
-    gap: 5px !important;
+    grid-auto-rows: 53px !important;
+    gap: 6px !important;
     align-items: stretch !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -988,16 +965,16 @@
     position: relative !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 78px !important;
-    height: 78px !important;
-    max-height: 78px !important;
+    min-height: 53px !important;
+    height: 53px !important;
+    max-height: 53px !important;
     box-sizing: border-box !important;
     flex: none !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    padding: 7px 5px !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 5px 6px !important;
     margin: 0 !important;
     overflow: hidden !important;
     border: 1px solid #E9E6ED !important;
@@ -1011,13 +988,13 @@
   html:not(.native-app) .yuku-app-home .yuku-home-activity-grid > button.yuku-home-activity-card > span:first-child {
     display: flex !important;
     position: relative !important;
-    width: 32px !important;
-    min-width: 32px !important;
-    max-width: 32px !important;
-    height: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    flex: 0 0 32px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    flex: 0 0 36px !important;
     align-items: center !important;
     justify-content: center !important;
     margin: 0 !important;
@@ -1029,10 +1006,10 @@
   html:not(.native-app) .yuku-app-home .yuku-home-activity-grid > button.yuku-home-activity-card > span:first-child svg,
   html:not(.native-app) .yuku-app-home .yuku-home-activity-grid > button.yuku-home-activity-card > span:first-child img {
     display: block !important;
-    width: 19px !important;
-    height: 19px !important;
-    max-width: 19px !important;
-    max-height: 19px !important;
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
     object-fit: contain !important;
   }
 
@@ -1040,9 +1017,9 @@
     display: -webkit-box !important;
     min-width: 0 !important;
     min-height: 0 !important;
-    width: 100% !important;
+    width: auto !important;
     max-height: 2.4em !important;
-    flex: 0 1 auto !important;
+    flex: 1 1 auto !important;
     align-items: center !important;
     justify-content: flex-start !important;
     margin: 0 !important;
@@ -1052,9 +1029,9 @@
     font-size: 10px !important;
     font-weight: 750 !important;
     line-height: 1.2 !important;
-    text-align: center !important;
+    text-align: left !important;
     white-space: normal !important;
-    overflow-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
     -webkit-box-orient: vertical !important;
     -webkit-line-clamp: 2 !important;
     line-clamp: 2 !important;

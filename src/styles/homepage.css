@@ -550,19 +550,7 @@
     line-clamp: 2 !important;
   }
 
-  /* Android-only density tuning for the Talent discovery rail. */
-  .native-app.native-android .yuku-app-home .yuku-home-featured {
-    padding: 12px 0 11px !important;
-  }
-
-  .native-app.native-android .yuku-app-home .yuku-home-featured > div > div:first-child {
-    margin-bottom: 8px !important;
-  }
-
-  .native-app.native-android .yuku-app-home .yuku-home-featured h2 {
-    font-size: 18px !important;
-  }
-
+  /* Android-only card elevation remains separate from the shared rail geometry. */
   .native-app.native-android .yuku-app-home .yuku-home-featured .yuku-talent-card-compact > div:first-child {
     aspect-ratio: 4 / 5 !important;
   }

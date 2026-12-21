@@ -1,3 +1,9 @@
+/* The shared dock clearance is derived from the fixed dock footprint plus its
+   viewport bottom offset and a small content gap. Home consumes this token once. */
+:root {
+  --yuku-home-dock-clearance: calc(76px + max(env(safe-area-inset-bottom, 0px), 8px));
+}
+
 /* =========================================================
    YUKU PREMIUM PURPLE + NEUTRAL SURFACES
    Brand color sampled from the supplied YUKU logo. Keep the

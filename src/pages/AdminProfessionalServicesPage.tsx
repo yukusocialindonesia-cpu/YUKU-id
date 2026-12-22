@@ -143,7 +143,14 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       setError('Antrean aplikasi dimuat, tetapi antrean pemeriksaan ulang profil gagal dimuat.');
       setProfileRows([]);
     } else {
-      setProfileRows((pendingProfiles || []) as unknown as ProfileReviewRow[]);
+      const uniqueProfiles = new Map<string, ProfileReviewRow>();
+      (pendingProfiles || []).forEach((profile: any) => uniqueProfiles.set(profile.user_id, {
+        ...profile,
+        professional_talent_services: Array.isArray(profile.professional_talent_services)
+          ? profile.professional_talent_services
+          : profile.professional_talent_services ? [profile.professional_talent_services] : [],
+      }));
+      setProfileRows([...uniqueProfiles.values()]);
     }
     setLoading(false);
   }, [filter, page]);
@@ -233,6 +240,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
           <button onClick={() => setActiveQueue('applications')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pengajuan Jasa</button>
           <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Ulang Profil ({profileRows.length})</button>
         </div>
+        {error && <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
         {activeQueue === 'profiles' ? (
           loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
           profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini hanya menampilkan profil yang sebelumnya memiliki layanan disetujui dan aktif.</p></div> :
@@ -266,7 +274,6 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
         <div className="-mt-4 flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
           {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-[10px] font-bold ${filter === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
         </div>
-        {error && <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
         {loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat pengajuan...</div> : rows.length === 0 ? <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-10 text-center"><FileText className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada pengajuan</p></div> : (
           <div className="mt-5 space-y-4">{rows.map((row) => (
             <article key={row.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">

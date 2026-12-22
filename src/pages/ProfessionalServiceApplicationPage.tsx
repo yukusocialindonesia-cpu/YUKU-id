@@ -64,6 +64,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [profileCity, setProfileCity] = useState('');
   const [profileHeadline, setProfileHeadline] = useState('');
   const [profileBio, setProfileBio] = useState('');
+  const [profileApproved, setProfileApproved] = useState(false);
   const [applications, setApplications] = useState<Application[]>([]);
   const [statusHistory, setStatusHistory] = useState<Record<string, StatusHistoryEntry[]>>({});
   const [editingApplicationId, setEditingApplicationId] = useState<string | null>(null);
@@ -114,6 +115,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setProfileCity('');
       setProfileHeadline('');
       setProfileBio('');
+      setProfileApproved(false);
       setEditingApplicationId(null);
       setExistingCredentialPath(null);
       setExistingSupportingPath(null);
@@ -132,6 +134,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     setProfileCity('');
     setProfileHeadline('');
     setProfileBio('');
+    setProfileApproved(false);
     setError('');
     setSuccess('');
     const [{ data: categoryRows, error: categoryError }, { data: applicationRows, error: applicationError }, { data: professionalProfile, error: professionalProfileError }, { data: accountRow, error: accountError }, { data: identityRow, error: identityError }] = await Promise.all([
@@ -144,7 +147,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,credential_document_path,supporting_document_path')
         .eq('applicant_id', user.id)
         .order('created_at', { ascending: false }),
-      supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio').eq('user_id', user.id).maybeSingle(),
+      supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio,review_status').eq('user_id', user.id).maybeSingle(),
       supabase.from('users').select('account_status,is_verified_18').eq('id', user.id).maybeSingle(),
       supabase.from('user_identities').select('ktp_verification_status').eq('id', user.id).maybeSingle(),
     ]);
@@ -184,6 +187,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setProfileCity(professionalProfile.city || '');
       setProfileHeadline(professionalProfile.headline || '');
       setProfileBio(professionalProfile.bio || '');
+      setProfileApproved(professionalProfile.review_status === 'approved');
     } else {
       setProfileName((user.user_metadata?.full_name || user.user_metadata?.name || '').toString());
     }
@@ -242,10 +246,10 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       rejectSubmission('Selesaikan verifikasi akun, usia 18+, dan KTP terlebih dahulu sebelum mengirim atau memperbaiki pengajuan.');
       return;
     }
-    if (profileName.trim().length < 2) { rejectSubmission('Isi nama tampilan profesional minimal 2 karakter.'); return; }
-    if (profileCity.trim().length < 2) { rejectSubmission('Isi kota domisili profil profesional.'); return; }
-    if (profileHeadline.trim().length < 3) { rejectSubmission('Isi judul keahlian profesional minimal 3 karakter.'); return; }
-    if (profileBio.trim().length < 20) { rejectSubmission('Bio profesional minimal 20 karakter.'); return; }
+    if (!profileApproved && profileName.trim().length < 2) { rejectSubmission('Isi nama tampilan profesional minimal 2 karakter.'); return; }
+    if (!profileApproved && profileCity.trim().length < 2) { rejectSubmission('Isi kota domisili profil profesional.'); return; }
+    if (!profileApproved && profileHeadline.trim().length < 3) { rejectSubmission('Isi judul keahlian profesional minimal 3 karakter.'); return; }
+    if (!profileApproved && profileBio.trim().length < 20) { rejectSubmission('Bio profesional minimal 20 karakter.'); return; }
     if (!selectedSubcategory) { rejectSubmission('Pilih jenis jasa yang ingin ditawarkan.'); return; }
     if (description.trim().length < 30) { rejectSubmission('Deskripsi layanan minimal 30 karakter.'); return; }
     const experienceYears = Number(experience);
@@ -273,15 +277,19 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     const uploadedPaths: string[] = [];
     let applicationWriteAttempted = false;
     try {
-      const { error: profileSaveError } = await supabase.from('professional_provider_profiles').upsert({
-        user_id: user.id,
-        display_name: profileName.trim(),
-        city: profileCity.trim(),
-        headline: profileHeadline.trim(),
-        bio: profileBio.trim(),
-        is_profile_complete: true,
-      }, { onConflict: 'user_id' });
-      if (profileSaveError) throw new Error('Profil profesional belum berhasil disimpan: ' + profileSaveError.message);
+      // Approved profiles are edited through the dedicated pending-review flow in the provider dashboard.
+      // A new service application must never overwrite the live public profile.
+      if (!profileApproved) {
+        const { error: profileSaveError } = await supabase.from('professional_provider_profiles').upsert({
+          user_id: user.id,
+          display_name: profileName.trim(),
+          city: profileCity.trim(),
+          headline: profileHeadline.trim(),
+          bio: profileBio.trim(),
+          is_profile_complete: true,
+        }, { onConflict: 'user_id' });
+        if (profileSaveError) throw new Error('Profil profesional belum berhasil disimpan: ' + profileSaveError.message);
+      }
 
       const uploadPrivate = async (file: File | null, label: string) => {
         if (!file) return null;
@@ -470,7 +478,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         <div className="mx-auto max-w-3xl">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><button onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-blue-100"><ArrowLeft className="h-4 w-4"/> Kembali</button>{user && <button onClick={() => onNavigate('/dashboard-jasa-profesional')} className="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-[10px] font-bold text-white">Dashboard penyedia</button>}</div>
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15"><BriefcaseBusiness className="h-5 w-5"/></span><div><p className="text-[10px] font-bold uppercase tracking-widest text-blue-200">PENDAFTARAN PENYEDIA JASA</p><h1 className="text-lg font-extrabold tracking-tight sm:text-xl">Daftar sebagai Penyedia Jasa Profesional</h1></div></div>
-          <p className="mt-3 max-w-xl text-xs leading-relaxed text-blue-100">Isi profil dan detail jasa yang ingin ditawarkan. Setelah itu, kirim dokumen yang diminta dan ajukan pemeriksaan Admin. Satu akun YUKU dapat digunakan untuk Member maupun penyedia jasa.</p>
+          <p className="mt-3 max-w-xl text-xs leading-relaxed text-blue-100">Isi profil (jika belum disetujui) dan detail jasa yang ingin ditawarkan. Setelah itu, kirim dokumen yang diminta dan ajukan pemeriksaan Admin. Satu akun YUKU dapat digunakan untuk Member maupun penyedia jasa.</p>
         </div>
       </header>
 
@@ -487,7 +495,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
 
         <form onSubmit={submit} className="space-y-4 rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-6">
           <fieldset disabled={!canSubmitApplication || submitting || loading} className="min-w-0 space-y-4 disabled:cursor-not-allowed">
-          <section><h2 className="text-sm font-extrabold text-slate-900">Profil penyedia profesional</h2><p className="mt-1 text-[11px] text-slate-500">Profil ini berdiri sendiri dan tidak membuat profil Companion. Profil baru tampil publik setelah layanan disetujui Admin.</p></section>
+          {profileApproved ? <section className="rounded-xl border border-emerald-100 bg-emerald-50 p-3"><h2 className="text-sm font-extrabold text-emerald-900">Profil profesional sudah disetujui</h2><p className="mt-1 text-[11px] leading-relaxed text-emerald-800">Pengajuan layanan baru tidak mengubah profil publik yang sudah disetujui. Untuk mengedit nama, kota, judul keahlian, atau bio, gunakan menu edit profil di Dashboard Penyedia. Perubahan akan diperiksa Admin terlebih dahulu.</p></section> :           <section><h2 className="text-sm font-extrabold text-slate-900">Profil penyedia profesional</h2><p className="mt-1 text-[11px] text-slate-500">Profil ini berdiri sendiri dan tidak membuat profil Companion. Profil baru tampil publik setelah layanan disetujui Admin.</p></section>
           <label className="block text-xs font-bold text-slate-700">Nama tampilan profesional<input value={profileName} onChange={(e) => setProfileName(e.target.value)} maxLength={100} required placeholder="Nama yang ingin ditampilkan" className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" /></label>
           <label className="block text-xs font-bold text-slate-700">Kota domisili<input value={profileCity} onChange={(e) => setProfileCity(e.target.value)} maxLength={100} required placeholder="Contoh: Bogor" className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs outline-none focus:border-blue-500" /></label>
           <label className="block text-xs font-bold text-slate-700">Judul keahlian<input value={profileHeadline} onChange={(e) => setProfileHeadline(e.target.value)} maxLength={200} required placeholder="Contoh: Fotografer dan videografer profesional" className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs outline-none focus:border-blue-500" /></label>

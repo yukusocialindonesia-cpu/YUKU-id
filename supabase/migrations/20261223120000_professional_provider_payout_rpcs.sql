@@ -128,7 +128,7 @@ begin
   into v_remaining
   from public.professional_provider_earnings
   where provider_id = v_actor
-    and status in ('available', 'partially_allocated')
+    and status in ('available', 'partially_allocated', 'partially_paid')
     and available_amount > 0;
 
   if p_amount > v_remaining then
@@ -291,7 +291,7 @@ begin
     loop
       if v_allocation.provider_id <> v_payout.provider_id
          or v_allocation.earning_allocated < v_allocation.allocated_amount
-         or v_allocation.earning_status not in ('allocated', 'partially_paid') then
+         or v_allocation.earning_status not in ('allocated', 'partially_allocated', 'partially_paid') then
         raise exception 'Alokasi saldo tidak konsisten; pencairan dibatalkan.';
       end if;
 

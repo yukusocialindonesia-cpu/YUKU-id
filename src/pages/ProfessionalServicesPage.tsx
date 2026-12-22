@@ -72,10 +72,12 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
     const professionalProviders = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
+      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))', { count: 'exact' })
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
+      .eq('subcategory.is_active', true)
+      .eq('subcategory.category.is_active', true)
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
@@ -105,10 +107,12 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const start = providers.length;
     const result = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)')
+      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))')
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
+      .eq('subcategory.is_active', true)
+      .eq('subcategory.category.is_active', true)
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })

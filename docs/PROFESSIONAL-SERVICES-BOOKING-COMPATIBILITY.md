@@ -279,3 +279,25 @@ Added `supabase/migrations/20261223120000_professional_provider_payout_rpcs.sql`
 - Before staging validation: review SQL against the complete migration chain; add automated tests for idempotency races, concurrent payout requests, partial allocations, repeated Admin decisions, payout failure release, dispute-vs-completion locking, RLS owner isolation, and Finance Admin authorization.
 - Verify the actual application identity data flow, approved-profile state transitions, booking status transitions and dispute triggers in staging. No minimum withdrawal threshold was invented; product policy still needs explicit approval if one is desired.
 - Neither finance migration has been applied to Production or staging. Production remains read-only; Professional Services checkout and withdrawals remain disabled.
+
+
+## Final blocking integration evidence — payment settlement and reports
+
+A fresh read-only inspection of Production's active trigger/function definitions confirms why a Professional Services earning-release trigger cannot safely be added as a small patch:
+
+1. `payments.trg_auto_generate_booking_financial_ledgers` invokes `public.auto_generate_booking_financial_ledgers()` for every payment insert/update. The function, on `settled_held`, unconditionally writes a `commission_records` row using legacy booking fields and then inserts `talent_earnings` using `bookings.talent_id` and `bookings.talent_gross_share`. It has no booking-kind branch. A professional booking with no legacy Talent identity therefore cannot safely pass through this trigger; the current function is not compatible with the proposed professional booking contract.
+2. `reports_complaints.trg_validate_booking_report_and_hold` calls `validate_booking_report_and_hold()`, which only recognizes the two participants as `bookings.customer_id` and `bookings.talent_id`. It does not resolve a Professional Provider through `professional_talent_services.provider_id`.
+3. `reports_complaints.trg_hold_booking_when_reported` moves eligible bookings to `disputed_hold`. The Admin report resolver restores the booking and updates legacy `talent_earnings` and referral rewards; it has no Professional Provider earnings branch.
+4. The existing Talent payout dispute guard locks the booking and Talent earning rows. A new provider payout RPC therefore has to reproduce the booking-first lock order and independently verify that the source booking is professional, belongs to the same provider, is completed, and has no open/investigating report.
+
+The Professional Provider payout RPC now performs that source-booking ownership check, locks bookings before earnings, blocks `disputed_hold` and open/investigating `reports_complaints`, and requires completed bookings before Admin can mark the manual transfer complete. This protects the new payout path, but it does not repair the earlier payment-settlement/report lifecycle incompatibility.
+
+### Required next migration group before any booking/payment activation
+
+- Introduce a dedicated provider-aware participant resolver for reports, chat, notifications, status history, Admin review and dispute resolution.
+- Add a booking-kind branch to payment-ledger creation: activity bookings keep their exact Talent/affiliate behavior; professional bookings create commission and a held Professional Provider earning without writing to `talent_earnings`.
+- Add booking-kind-aware escrow release, completion-evidence and customer-acceptance handling. Move held Professional Provider earnings to available only after confirmed/eligible auto-completion and after checking all open/investigating reports.
+- Update cancellation/refund and dispute resolution so a Professional Provider earning can be held, restored, reversed or voided idempotently with the existing payment/refund aggregate.
+- Add end-to-end tests for customer/provider report permissions, active report holds, Admin dispute resolution, payment webhook replay, duplicate settlement, refund-before-release, report-vs-release concurrency, and existing Talent/affiliate regressions.
+
+Until these consumer and trigger migrations exist, Professional Services checkout, settlement and withdrawals must remain disabled. No Production objects were modified during this inspection.

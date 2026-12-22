@@ -152,7 +152,7 @@ begin
     select id, available_amount
     from public.professional_provider_earnings
     where provider_id = v_actor
-      and status in ('available', 'partially_paid')
+      and status in ('available', 'partially_allocated')
       and available_amount > 0
     order by created_at asc, id asc
     for update

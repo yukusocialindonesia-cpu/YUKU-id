@@ -323,3 +323,6 @@ The payout completion check now also requires the booking's immutable provider s
 
 
 The provider dispute hold stores the exact pre-dispute earnings status and the amount moved from available to held. On resolution of the last active report, it restores that exact prior status and only the amount moved by the dispute. Paid-only earnings are not falsely marked as held; any still-allocated payout remains blocked by the active-report check until Admin resolves the case.
+
+
+The same migration also installs a database guard that freezes a Professional Services booking's customer/provider identity, service listing, schedule, delivery mode, pricing, and scope/policy snapshots after creation. Any future reschedule or contract change must use a separately audited workflow; it cannot rewrite the original paid agreement.

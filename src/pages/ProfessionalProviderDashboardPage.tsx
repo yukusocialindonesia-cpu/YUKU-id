@@ -26,7 +26,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [labels, setLabels] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [refreshKey, setRefreshKey] = useState(0);\n  const [togglingId, setTogglingId] = useState<string | null>(null);\n  const [toggleError, setToggleError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [toggleError, setToggleError] = useState('');
 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }

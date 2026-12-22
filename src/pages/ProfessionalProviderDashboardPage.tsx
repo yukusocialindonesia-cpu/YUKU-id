@@ -57,7 +57,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       supabase.from('professional_provider_profile_pending_changes')
         .select('display_name,city,headline,bio,updated_at').eq('provider_id', user.id).maybeSingle(),
     ]);
-    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error].filter(Boolean);
+    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, pendingProfileResult.error].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setProfile(profileResult.data as ProviderProfile | null);
     const pendingData = pendingProfileResult.error ? null : pendingProfileResult.data;

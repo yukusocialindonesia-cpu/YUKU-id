@@ -21,7 +21,7 @@ $function$;
 
 revoke all on function public.prevent_unreleased_professional_booking() from public, anon, authenticated;
 
-drop trigger if exists trg_prevent_unreleased_professional_booking on public.bookings;
+drop trigger if exists a_prevent_unreleased_professional_booking on public.bookings;
 create trigger trg_prevent_unreleased_professional_booking
 before insert or update on public.bookings
 for each row

@@ -28,6 +28,18 @@ interface ApplicationRow {
   credential_url_error?: boolean;
   supporting_url_error?: boolean;
 }
+interface ProfileReviewRow {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  city: string | null;
+  headline: string | null;
+  bio: string | null;
+  is_profile_complete: boolean;
+  review_status: string;
+  updated_at: string;
+  professional_talent_services: { id: string; approval_status: string; is_active: boolean }[];
+}
 interface StatusHistoryEntry {
   id: string;
   application_id: string;
@@ -44,6 +56,10 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const { role, adminAccess, isAuthLoading } = useAuth();
   const [authorized, setAuthorized] = useState<boolean | null>(null);
   const [rows, setRows] = useState<ApplicationRow[]>([]);
+  const [profileRows, setProfileRows] = useState<ProfileReviewRow[]>([]);
+  const [profileReviewNotes, setProfileReviewNotes] = useState<Record<string, string>>({});
+  const [activeQueue, setActiveQueue] = useState<'applications' | 'profiles'>('applications');
+  const [actingProfileId, setActingProfileId] = useState<string | null>(null);
   const [statusHistory, setStatusHistory] = useState<Record<string, StatusHistoryEntry[]>>({});
   const [loading, setLoading] = useState(true);
   const [actingId, setActingId] = useState<string | null>(null);
@@ -115,6 +131,20 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       };
     }));
     setRows(hydrated as ApplicationRow[]);
+    const { data: pendingProfiles, error: pendingProfilesError } = await supabase
+      .from('professional_provider_profiles')
+      .select('user_id,display_name,avatar_url,city,headline,bio,is_profile_complete,review_status,updated_at,professional_talent_services!inner(id,approval_status,is_active)')
+      .eq('review_status', 'pending_review')
+      .eq('is_profile_complete', true)
+      .eq('professional_talent_services.approval_status', 'approved')
+      .eq('professional_talent_services.is_active', true)
+      .order('updated_at', { ascending: false });
+    if (pendingProfilesError) {
+      setError('Antrean aplikasi dimuat, tetapi antrean pemeriksaan ulang profil gagal dimuat.');
+      setProfileRows([]);
+    } else {
+      setProfileRows((pendingProfiles || []) as unknown as ProfileReviewRow[]);
+    }
     setLoading(false);
   }, [filter, page]);
 
@@ -165,6 +195,28 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     setActingId(null);
   };
 
+  const reviewProfile = async (providerId: string, decision: 'approved' | 'suspended') => {
+    const note = (profileReviewNotes[providerId] || '').trim();
+    if (note.length < 20) {
+      setError('Catatan pemeriksaan ulang profil wajib minimal 20 karakter.');
+      return;
+    }
+    setActingProfileId(providerId);
+    setError('');
+    const { error: actionError } = await supabase.rpc('admin_review_professional_provider_profile', {
+      p_provider_id: providerId,
+      p_decision: decision,
+      p_review_note: note,
+    });
+    if (actionError) {
+      setError(actionError.message);
+    } else {
+      setProfileReviewNotes((current) => ({ ...current, [providerId]: '' }));
+      await load();
+    }
+    setActingProfileId(null);
+  };
+
   if (isAuthLoading || authorized === null) return <div className="yuku-admin-professional-services-state min-h-[50vh] p-8 text-center text-sm text-slate-500"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">Memeriksa akses admin...</div></div>;
   if (!authorized) return <div className="yuku-admin-professional-services-state min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 min-h-[44px] rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div></div>;
 
@@ -177,6 +229,40 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
         <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200">YUKU Admin · Talent</p><h1 className="mt-1 text-xl font-extrabold">Review Jasa Profesional</h1><p className="mt-2 text-xs text-violet-100">Periksa dokumen dan kelayakan layanan sebelum dipublikasikan.</p></div><button onClick={() => void load()} disabled={loading} className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div>
       </div></header>
       <div className="mx-auto max-w-5xl px-4">
+        <div className="-mt-4 mb-4 flex gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+          <button onClick={() => setActiveQueue('applications')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pengajuan Jasa</button>
+          <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Ulang Profil ({profileRows.length})</button>
+        </div>
+        {activeQueue === 'profiles' ? (
+          loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
+          profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini hanya menampilkan profil yang sebelumnya memiliki layanan disetujui dan aktif.</p></div> :
+          <div className="space-y-4">{profileRows.map((profile) => (
+            <article key={profile.user_id} className="rounded-2xl border border-amber-200 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex items-start gap-3">
+                {profile.avatar_url ? <img src={profile.avatar_url} alt="" className="h-14 w-14 rounded-xl object-cover"/> : <div className="h-14 w-14 rounded-xl bg-violet-50"/>}
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-extrabold text-slate-900">{profile.display_name}</p>
+                  <p className="mt-1 text-xs text-slate-600">{profile.city || 'Kota belum diisi'} · {profile.headline || 'Headline belum diisi'}</p>
+                  <p className="mt-1 text-[10px] text-amber-700">Profil berubah pada {new Date(profile.updated_at).toLocaleString('id-ID')} · {profile.professional_talent_services.length} listing sebelumnya disetujui</p>
+                </div>
+                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">Perlu diperiksa</span>
+              </div>
+              <div className="mt-3 rounded-xl bg-slate-50 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Bio saat ini</p>
+                <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-700">{profile.bio || 'Belum ada bio.'}</p>
+              </div>
+              <label className="mt-4 block text-[10px] font-bold text-slate-700">Catatan pemeriksaan internal (wajib, minimal 20 karakter)
+                <textarea rows={3} value={profileReviewNotes[profile.user_id] || ''} onChange={(e) => setProfileReviewNotes((current) => ({ ...current, [profile.user_id]: e.target.value }))} maxLength={2000} placeholder="Catat hasil pemeriksaan nama tampilan, foto, kota, headline, dan bio..." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/>
+              </label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'approved')} className="rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40"><CheckCircle2 className="mr-1 inline h-3 w-3"/> Setujui profil</button>
+                <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'suspended')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[10px] font-bold text-rose-800 disabled:opacity-40"><XCircle className="mr-1 inline h-3 w-3"/> Tangguhkan profil</button>
+              </div>
+              {actingProfileId === profile.user_id && <p className="mt-2 flex items-center gap-2 text-[10px] text-slate-500"><Loader2 className="h-3 w-3 animate-spin"/> Menyimpan hasil pemeriksaan...</p>}
+            </article>
+          ))}</div>
+        ) : (
+        <>
         <div className="-mt-4 flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
           {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-[10px] font-bold ${filter === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
         </div>
@@ -211,7 +297,9 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
             <button type="button" disabled={page === 0 || loading} onClick={() => setPage((current) => Math.max(0, current - 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700 disabled:opacity-40">Sebelumnya</button>
             <span className="text-[10px] font-semibold text-slate-600">{page + 1}/{totalPages}</span>
             <button type="button" disabled={page + 1 >= totalPages || loading} onClick={() => setPage((current) => Math.min(totalPages - 1, current + 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700 disabled:opacity-40">Berikutnya</button>
-          </div>
+            </>
+        )}
+      </div>
         </div>}
       </div>
     </main>

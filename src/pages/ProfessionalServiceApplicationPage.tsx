@@ -256,10 +256,16 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     if (!modes.length) { rejectSubmission('Pilih minimal satu metode layanan.'); return; }
     if (requiresCredential && !credentialFile && !existingCredentialPath) { rejectSubmission('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }
     if (requiresSupportingEvidence && !supportingFile && !existingSupportingPath) { rejectSubmission('Jenis jasa ini wajib melampirkan bukti pengalaman atau referensi yang dapat diperiksa.'); return; }
-    const fileErrors = await Promise.all([
-      validateFile(credentialFile, 'Dokumen kompetensi/izin profesi'),
-      validateFile(supportingFile, 'Dokumen pendukung'),
-    ]);
+    let fileErrors: string[];
+    try {
+      fileErrors = await Promise.all([
+        validateFile(credentialFile, 'Dokumen kompetensi/izin profesi'),
+        validateFile(supportingFile, 'Dokumen pendukung'),
+      ]);
+    } catch {
+      rejectSubmission('Dokumen belum dapat diperiksa. Pilih ulang file dan coba lagi.');
+      return;
+    }
     const fileError = fileErrors.find(Boolean);
     if (fileError) { rejectSubmission(fileError); return; }
 

@@ -349,10 +349,33 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
           supportingFile && existingSupportingPath ? existingSupportingPath : null,
         ].filter(Boolean) as string[];
         if (replacedPaths.length) {
-          const { error: cleanupError } = await supabase.storage
-            .from('professional-service-documents')
-            .remove(replacedPaths);
-          documentCleanupWarning = Boolean(cleanupError);
+          const referenceChecks = await Promise.all(replacedPaths.map(async (path) => {
+            const [{ data: credentialReferences, error: credentialReferenceError }, { data: supportingReferences, error: supportingReferenceError }] = await Promise.all([
+              supabase.from('professional_service_applications')
+                .select('id')
+                .eq('credential_document_path', path)
+                .limit(1),
+              supabase.from('professional_service_applications')
+                .select('id')
+                .eq('supporting_document_path', path)
+                .limit(1),
+            ]);
+            return {
+              path,
+              referenced: Boolean(credentialReferences?.length || supportingReferences?.length),
+              failed: Boolean(credentialReferenceError || supportingReferenceError),
+            };
+          }));
+          const safeToRemove = referenceChecks
+            .filter((check) => !check.referenced && !check.failed)
+            .map((check) => check.path);
+          documentCleanupWarning = referenceChecks.some((check) => check.referenced || check.failed);
+          if (safeToRemove.length) {
+            const { error: cleanupError } = await supabase.storage
+              .from('professional-service-documents')
+              .remove(safeToRemove);
+            documentCleanupWarning = documentCleanupWarning || Boolean(cleanupError);
+          }
         }
       }
       const submissionSuccessMessage = editingApplicationId
@@ -375,10 +398,17 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setExistingSupportingPath(null);
       await load();
     } catch (err) {
+      let rollbackCleanupFailed = false;
       if (uploadedPaths.length) {
-        await supabase.storage.from('professional-service-documents').remove(uploadedPaths);
+        const { error: rollbackError } = await supabase.storage
+          .from('professional-service-documents')
+          .remove(uploadedPaths);
+        rollbackCleanupFailed = Boolean(rollbackError);
       }
-      setError(err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim pengajuan.');
+      setError(
+        (err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim pengajuan.')
+        + (rollbackCleanupFailed ? ' Sebagian dokumen sementara belum berhasil dibersihkan dan perlu ditinjau Admin.' : ''),
+      );
     } finally {
       submitLockRef.current = false;
       setSubmitting(false);

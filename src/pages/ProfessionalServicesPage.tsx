@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, Palette, Camera, Code2, GraduationCap, ArrowRight, Sparkles } from 'lucide-react';
+import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, MapPinned, HeartHandshake, UserRound, CarFront, House, Palette, CalendarDays, Sparkles, PawPrint, Wrench, GraduationCap, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';
@@ -144,7 +144,20 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     return matchesQuery && matchesCategory && matchesMode;
   });
 
-  const categoryIcons = [Palette, Camera, Code2, GraduationCap, BriefcaseBusiness];
+  const categoryIconMap: Record<string, React.ElementType> = {
+    mappinned: MapPinned,
+    hearthandshake: HeartHandshake,
+    userround: UserRound,
+    carfront: CarFront,
+    house: House,
+    briefcasebusiness: BriefcaseBusiness,
+    palette: Palette,
+    calendardays: CalendarDays,
+    sparkles: Sparkles,
+    pawprint: PawPrint,
+    wrench: Wrench,
+    graduationcap: GraduationCap,
+  };
   const formatRate = (amount: number, unit: string) => {
     const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
     const unitLabel: Record<string, string> = { hour: '/ jam', hourly: '/ jam', project: '/ proyek', session: '/ sesi', day: '/ hari' };
@@ -199,8 +212,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <button type="button" onClick={() => setSelectedGroup('all')} aria-pressed={selectedGroup === 'all'} className={`flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white"><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
-            {groups.map((group, index) => {
-              const Icon = categoryIcons[index % categoryIcons.length];
+            {groups.map((group) => {
+              const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
+              const Icon = categoryIconMap[normalizedIconName] || BriefcaseBusiness;
               const selected = selectedGroup === group.id;
               return <button key={group.id} type="button" onClick={() => setSelectedGroup(group.id)} aria-pressed={selected} className={`flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
                 <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>

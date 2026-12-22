@@ -47,12 +47,10 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   const [mode, setMode] = useState<'all' | 'online' | 'offline'>('all');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [providerError, setProviderError] = useState('');
 
   const load = async () => {
     setLoading(true);
-    setError('');
     const { data, error: fetchError } = await supabase
       .from('professional_service_categories')
       .select('id, title, description, icon_name, sort_order, professional_service_subcategories(id, title, description, verification_level, delivery_modes, sort_order)')
@@ -217,8 +215,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
           {loading ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-32 animate-pulse rounded-2xl bg-white"/> )}</div>
-          ) : error ? (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><div className="flex items-center gap-2 font-bold"><AlertCircle className="h-4 w-4"/> Kategori belum bisa dimuat</div><p className="mt-1 text-xs">{error}</p><button onClick={() => void load()} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-amber-900 px-3 py-2 text-xs font-bold text-white"><RefreshCw className="h-3 w-3"/> Coba lagi</button></div>
           ) : visibleGroups.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center"><Search className="mx-auto h-7 w-7 text-violet-300"/><p className="mt-2 text-sm font-bold text-slate-800">Layanan tidak ditemukan</p><p className="mt-1 text-xs text-slate-500">Coba kata kunci atau metode layanan lain.</p><button onClick={() => { setQuery(''); setSelectedGroup('all'); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Atur ulang pencarian</button></div>
           ) : (

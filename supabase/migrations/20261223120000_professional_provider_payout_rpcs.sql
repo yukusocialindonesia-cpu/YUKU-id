@@ -262,6 +262,7 @@ begin
     -- Lock source bookings first, matching dispute handlers' booking-first order.
     for v_booking in
       select b.id, b.status, b.booking_kind,
+             b.professional_provider_id_snapshot,
              e.provider_id as earning_provider_id,
              s.provider_id as service_provider_id
       from public.bookings b
@@ -277,6 +278,7 @@ begin
       for update of b
     loop
       if v_booking.booking_kind::text <> 'professional_service'
+         or v_booking.professional_provider_id_snapshot <> v_payout.provider_id
          or v_booking.earning_provider_id <> v_payout.provider_id
          or v_booking.service_provider_id <> v_payout.provider_id then
         raise exception 'Identitas booking dan penyedia pada alokasi pencairan tidak cocok.';

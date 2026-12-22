@@ -110,9 +110,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </header>
       )}
 
-      <main className="min-w-0 w-full flex-1">
+      <main className={`min-w-0 w-full flex-1 ${isNativeApp && currentPath === '/jasa-profesional' ? 'pb-[calc(104px+env(safe-area-inset-bottom))]' : ''}`}>
         {children}
-        {!isAuthLoading && role !== 'customer' && currentPath !== '/' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
+        {!isAuthLoading && role !== 'customer' && currentPath !== '/' && currentPath !== '/jasa-profesional' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
           <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>
             <SafetyPledgeBanner />
           </div>

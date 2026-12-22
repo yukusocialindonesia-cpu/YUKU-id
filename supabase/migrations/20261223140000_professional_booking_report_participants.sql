@@ -274,3 +274,94 @@ BEGIN
   RETURN TRUE;
 END;
 $function$;
+
+
+-- Contract and participant snapshots are immutable after a professional booking
+-- is created. Rescheduling must be represented by a separate audited event.
+CREATE OR REPLACE FUNCTION public.prevent_professional_booking_snapshot_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+BEGIN
+  IF NEW.booking_kind IS DISTINCT FROM OLD.booking_kind THEN
+    RAISE EXCEPTION 'Jenis booking tidak dapat diubah setelah booking dibuat.';
+  END IF;
+
+  IF OLD.booking_kind = 'professional_service' AND ROW(
+    NEW.customer_id,
+    NEW.professional_talent_service_id,
+    NEW.professional_provider_id_snapshot,
+    NEW.activity_category_id,
+    NEW.booking_mode,
+    NEW.start_time,
+    NEW.end_time,
+    NEW.duration_hours,
+    NEW.meeting_location_name,
+    NEW.meeting_location_address,
+    NEW.hourly_rate_snapshot,
+    NEW.gross_amount,
+    NEW.platform_fee_amount,
+    NEW.talent_gross_share,
+    NEW.professional_service_title_snapshot,
+    NEW.professional_category_id_snapshot,
+    NEW.professional_category_title_snapshot,
+    NEW.professional_subcategory_id_snapshot,
+    NEW.professional_subcategory_title_snapshot,
+    NEW.professional_pricing_unit_snapshot,
+    NEW.professional_quantity_snapshot,
+    NEW.professional_unit_rate_snapshot,
+    NEW.professional_currency_snapshot,
+    NEW.professional_service_mode_snapshot,
+    NEW.professional_timezone_snapshot,
+    NEW.professional_scope_snapshot,
+    NEW.professional_fee_policy_version_snapshot,
+    NEW.professional_cancellation_policy_version_snapshot,
+    NEW.professional_acceptance_policy_version_snapshot
+  ) IS DISTINCT FROM ROW(
+    OLD.customer_id,
+    OLD.professional_talent_service_id,
+    OLD.professional_provider_id_snapshot,
+    OLD.activity_category_id,
+    OLD.booking_mode,
+    OLD.start_time,
+    OLD.end_time,
+    OLD.duration_hours,
+    OLD.meeting_location_name,
+    OLD.meeting_location_address,
+    OLD.hourly_rate_snapshot,
+    OLD.gross_amount,
+    OLD.platform_fee_amount,
+    OLD.talent_gross_share,
+    OLD.professional_service_title_snapshot,
+    OLD.professional_category_id_snapshot,
+    OLD.professional_category_title_snapshot,
+    OLD.professional_subcategory_id_snapshot,
+    OLD.professional_subcategory_title_snapshot,
+    OLD.professional_pricing_unit_snapshot,
+    OLD.professional_quantity_snapshot,
+    OLD.professional_unit_rate_snapshot,
+    OLD.professional_currency_snapshot,
+    OLD.professional_service_mode_snapshot,
+    OLD.professional_timezone_snapshot,
+    OLD.professional_scope_snapshot,
+    OLD.professional_fee_policy_version_snapshot,
+    OLD.professional_cancellation_policy_version_snapshot,
+    OLD.professional_acceptance_policy_version_snapshot
+  ) THEN
+    RAISE EXCEPTION 'Snapshot peserta, jadwal, tarif, dan ruang lingkup Jasa Profesional tidak dapat diubah. Gunakan proses perubahan yang tercatat.';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.prevent_professional_booking_snapshot_mutation()
+  FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS a_prevent_professional_booking_snapshot_mutation
+  ON public.bookings;
+CREATE TRIGGER a_prevent_professional_booking_snapshot_mutation
+BEFORE UPDATE ON public.bookings
+FOR EACH ROW
+EXECUTE FUNCTION public.prevent_professional_booking_snapshot_mutation();

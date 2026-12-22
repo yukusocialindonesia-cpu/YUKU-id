@@ -136,21 +136,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     setLoadingMoreProviders(false);
   };
 
-  const hasProviderFilters = Boolean(
-    query.trim() ||
-    cityQuery.trim() ||
-    selectedGroup !== 'all' ||
-    selectedSubcategory ||
-    mode !== 'all'
-  );
-
-  // When a search/filter is active, inspect subsequent pages automatically so
-  // matching providers are not hidden merely because they are beyond page one.
-  useEffect(() => {
-    if (!hasProviderFilters || loading || loadingMoreProviders || providerError || providers.length >= providerCount) return;
-    void loadMoreProviders();
-  }, [hasProviderFilters, loading, loadingMoreProviders, providerError, providers.length, providerCount]);
-
   const visibleGroups = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('id');
     return groups
@@ -303,7 +288,21 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
                 </button>
               ))}
             </div>
-          ) : !loading && !providerError ? <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-6 text-center"><BriefcaseBusiness className="mx-auto h-7 w-7 text-violet-400"/><p className="mt-2 text-sm font-extrabold text-slate-800">{providerCount === 0 ? 'Penyedia jasa segera hadir' : providers.length < providerCount ? 'Belum ada hasil pada daftar yang dimuat' : 'Belum ada penyedia yang cocok'}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{providerCount === 0 ? 'Katalog layanan sudah dapat dijelajahi. Penyedia yang disetujui akan tampil di sini.' : providers.length < providerCount ? 'Masih ada penyedia lain yang belum dimuat. Muat daftar berikutnya untuk memeriksa hasil pencarian dan filter.' : 'Coba ubah kata kunci atau filter yang dipilih.'}</p>{providerCount > providers.length && <button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="mt-3 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{loadingMoreProviders ? 'Memuat...' : 'Muat penyedia berikutnya'}</button>}{providerCount > 0 && <button onClick={() => { setQuery(''); setCityQuery(''); setSelectedGroup('all'); setSelectedSubcategory(''); setMode('all'); setShowAllProviders(false); }} className="mt-3 ml-3 text-xs font-bold text-[#6819C8]">Reset filter</button>}</div> : null}
+          ) : loading ? (
+            <div className="yuku-professional-provider-skeleton-grid grid grid-cols-1 gap-3" aria-label="Memuat daftar profesional" aria-busy="true">
+              {[1, 2, 3].map((item) => (
+                <div key={item} className="yuku-professional-provider-skeleton flex items-center gap-3 rounded-2xl border border-[#E9E2F0] bg-white p-3">
+                  <span className="h-16 w-16 shrink-0 animate-pulse rounded-2xl bg-[#F0EAF6]" />
+                  <span className="min-w-0 flex-1 space-y-2">
+                    <span className="block h-3 w-2/3 animate-pulse rounded bg-[#F0EAF6]" />
+                    <span className="block h-2.5 w-1/2 animate-pulse rounded bg-[#F0EAF6]" />
+                    <span className="block h-2.5 w-3/4 animate-pulse rounded bg-[#F0EAF6]" />
+                    <span className="block h-6 w-24 animate-pulse rounded-lg bg-[#F0EAF6]" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-6 text-center"><BriefcaseBusiness className="mx-auto h-7 w-7 text-violet-400"/><p className="mt-2 text-sm font-extrabold text-slate-800">{providerCount === 0 ? 'Penyedia jasa segera hadir' : providers.length < providerCount ? 'Belum ada hasil pada daftar yang dimuat' : 'Belum ada penyedia yang cocok'}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{providerCount === 0 ? 'Katalog layanan sudah dapat dijelajahi. Penyedia yang disetujui akan tampil di sini.' : providers.length < providerCount ? 'Masih ada penyedia lain yang belum dimuat. Muat daftar berikutnya untuk memeriksa hasil pencarian dan filter.' : 'Coba ubah kata kunci atau filter yang dipilih.'}</p>{providerCount > providers.length && <button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="mt-3 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{loadingMoreProviders ? 'Memuat...' : 'Muat penyedia berikutnya'}</button>}{providerCount > 0 && <button onClick={() => { setQuery(''); setCityQuery(''); setSelectedGroup('all'); setSelectedSubcategory(''); setMode('all'); setShowAllProviders(false); }} className="mt-3 ml-3 text-xs font-bold text-[#6819C8]">Reset filter</button>}</div> : null}
           {isAndroidNative && visibleProviders.length > 4 && <button type="button" onClick={() => setShowAllProviders((value) => !value)} className="mt-3 w-full rounded-xl border border-[#E6DDF2] bg-white px-4 py-3 text-xs font-bold text-[#6819C8]">{showAllProviders ? 'Tampilkan lebih sedikit' : `Lihat semua ${visibleProviders.length} layanan`}</button>}
           {visibleProviders.length > 0 && providers.length < providerCount && !providerError && <div className="mt-4 flex flex-col items-center gap-2"><p className="text-[10px] text-slate-500">{query.trim() || cityQuery.trim() || selectedGroup !== 'all' || selectedSubcategory || mode !== 'all' ? 'Hasil pencarian masih berdasarkan daftar yang dimuat.' : 'Memuat daftar penyedia' } · {providers.length} dari {providerCount} layanan</p><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-[#E6DDF2] bg-white px-5 py-2.5 text-xs font-bold text-[#6819C8] disabled:opacity-50">{loadingMoreProviders ? 'Memuat...' : query.trim() || cityQuery.trim() || selectedGroup !== 'all' || selectedSubcategory || mode !== 'all' ? 'Cari di penyedia lainnya' : 'Muat penyedia lainnya'}</button></div>}
         </section>

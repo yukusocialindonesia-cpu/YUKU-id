@@ -1023,217 +1023,170 @@ html:not(.native-app) .yuku-app-home {
 }
 
 
-/* Native Android — responsive sizing system for the complete Professional Services screen.
-   Sizes scale with the available WebView width; no device-specific fixed canvas. */
-.native-app .yuku-professional-services-page {
-  width: 100%; min-width: 0; box-sizing: border-box;
-  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
-}
-.native-app .yuku-professional-services-page :where(button, input) { min-width: 0; font-family: inherit; }
-.native-app .yuku-professional-hero { padding: 12px clamp(14px, 4vw, 20px) 16px !important; }
-.native-app .yuku-professional-hero > div > div:first-child { min-height: 40px; gap: 8px; }
-.native-app .yuku-professional-hero > div > div:first-child > button { min-height: 36px; padding: 0 12px; font-size: 11px; white-space: nowrap; }
-.native-app .yuku-professional-hero > div > div:nth-child(2) { margin-top: 12px !important; }
-.native-app .yuku-professional-hero h1 { max-width: 20ch; font-size: clamp(23px, 6.1vw, 29px) !important; line-height: 1.08 !important; }
-.native-app .yuku-professional-hero p { max-width: 42ch; font-size: clamp(12px, 3.35vw, 14px) !important; line-height: 1.45 !important; }
-.native-app .yuku-professional-hero > div > div:nth-child(2) > span:first-child { max-width: 100%; font-size: 9px; letter-spacing: .1em; }
-.native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child { gap: 6px; }
-.native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child > span { min-height: 32px; padding: 6px 10px; font-size: 9px; }
-.native-app .yuku-professional-services-page > div { padding-left: clamp(12px, 3.5vw, 18px); padding-right: clamp(12px, 3.5vw, 18px); }
-.native-app .yuku-professional-search { padding: clamp(9px, 2.6vw, 12px) !important; border-radius: 20px !important; }
-.native-app .yuku-professional-search > div:first-child { min-height: 44px; height: 44px; padding: 0 10px; }
-.native-app .yuku-professional-search > div:nth-child(2) { min-height: 42px; height: 42px; padding: 0 10px; }
-.native-app .yuku-professional-search input { font-size: 13px !important; }
-.native-app .yuku-professional-search > div:last-child button { min-height: 32px; padding: 6px 11px; font-size: 10px; }
-.native-app .yuku-professional-categories { margin-top: 22px !important; }
-.native-app .yuku-professional-categories h2, .native-app .yuku-professional-providers h2 { font-size: clamp(16px, 4.5vw, 19px) !important; line-height: 1.2 !important; }
-.native-app .yuku-professional-categories .yuku-professional-category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(6px, 1.8vw, 9px) !important; }
-.native-app .yuku-professional-category-grid > button { min-height: clamp(70px, 20vw, 82px) !important; height: auto; gap: 5px !important; padding: 7px 4px !important; border-radius: 15px !important; }
-.native-app .yuku-professional-category-grid > button > span:first-child { width: clamp(28px, 8vw, 34px) !important; height: clamp(28px, 8vw, 34px) !important; border-radius: 11px !important; }
-.native-app .yuku-professional-category-grid > button > span:first-child svg { width: clamp(16px, 4.6vw, 19px) !important; height: clamp(16px, 4.6vw, 19px) !important; }
-.native-app .yuku-professional-category-grid > button > span:last-child { width: 100%; font-size: clamp(9px, 2.7vw, 11px) !important; line-height: 1.12 !important; overflow-wrap: anywhere; text-align: center; }
-.native-app .yuku-professional-providers { margin-top: 22px !important; scroll-margin-top: 12px; }
-.native-app .yuku-professional-providers > div:first-child { margin-bottom: 12px !important; }
-.native-app .yuku-professional-providers > div:first-child p { font-size: 11px; line-height: 1.4; }
-.native-app .yuku-professional-provider-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
-.native-app .yuku-professional-provider-card { align-items: center !important; gap: 10px !important; padding: 10px !important; border-radius: 18px !important; }
-.native-app .yuku-professional-provider-card > img, .native-app .yuku-professional-provider-card > span:first-child { width: clamp(64px, 18vw, 76px) !important; height: clamp(64px, 18vw, 76px) !important; flex: 0 0 clamp(64px, 18vw, 76px) !important; border-radius: 14px !important; }
-.native-app .yuku-professional-provider-card > span:last-child { min-width: 0; }
-.native-app .yuku-professional-provider-card > span:last-child > span:first-child > span:first-child { font-size: clamp(12px, 3.5vw, 14px) !important; }
-.native-app .yuku-professional-provider-card > span:last-child > span:nth-child(2) { font-size: 11px !important; }
-.native-app .yuku-professional-provider-card > span:last-child > span:nth-child(3), .native-app .yuku-professional-provider-card > span:last-child > span:nth-child(4) { font-size: 10px !important; line-height: 1.35 !important; }
-.native-app .yuku-professional-provider-card > span:last-child > span:last-child { margin-top: 8px !important; gap: 6px !important; }
-.native-app .yuku-professional-provider-card > span:last-child > span:last-child > span:first-child { max-width: 100%; padding: 5px 8px !important; font-size: clamp(11px, 3vw, 13px) !important; white-space: normal; }
-.native-app .yuku-professional-provider-card > span:last-child > span:last-child > span:last-child { padding: 6px 9px !important; font-size: 9px !important; white-space: nowrap; }
-.native-app .yuku-professional-trust { margin-top: 14px !important; padding: 10px !important; gap: 9px !important; }
-.native-app .yuku-professional-trust > span:first-child { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
-.native-app .yuku-professional-trust > span:last-child > span:first-child { font-size: 11px !important; }
-.native-app .yuku-professional-trust > span:last-child > span:last-child { font-size: 10px !important; line-height: 1.4 !important; }
-@media (max-width: 359px) {
- .native-app .yuku-professional-categories .yuku-professional-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
- .native-app .yuku-professional-category-grid > button { min-height: 76px !important; }
-}
-@media (min-width: 600px) {
- .native-app .yuku-professional-services-page > div { max-width: 720px; margin-left: auto; margin-right: auto; }
- .native-app .yuku-professional-provider-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-}
 
-
-/* PROFESSIONAL SERVICES — final Android density and legibility pass.
-   Keep the existing responsive layout, but reclaim vertical space and prevent
-   category labels from splitting words on narrow phone screens. */
+/* YUKU PROFESSIONAL SERVICES — premium Android layout.
+   Consolidated responsive rules; visual-only changes, no business/data logic. */
 .native-app .yuku-professional-services-page {
-  padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px)) !important;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  background: #fff;
+}
+.native-app .yuku-professional-services-page :where(button, input) {
+  min-width: 0;
+  font-family: inherit;
 }
 .native-app .yuku-professional-hero {
-  padding-top: 9px !important;
-  padding-bottom: 12px !important;
+  padding: 10px clamp(14px, 4vw, 20px) 13px !important;
+  background-image: linear-gradient(125deg, #351064 0%, #54149b 56%, #711bd0 100%);
 }
 .native-app .yuku-professional-hero > div > div:first-child {
-  min-height: 36px !important;
+  min-height: 38px;
+  gap: 8px;
+}
+.native-app .yuku-professional-hero > div > div:first-child > button {
+  min-height: 40px;
+  padding-inline: 13px;
+  font-size: 11px;
+  box-shadow: 0 3px 12px rgba(25, 5, 48, .14);
 }
 .native-app .yuku-professional-hero > div > div:nth-child(2) {
-  margin-top: 9px !important;
+  margin-top: 8px !important;
+}
+.native-app .yuku-professional-hero > div > div:nth-child(2) > span:first-child {
+  padding: 5px 10px;
+  font-size: 9px;
+  letter-spacing: .08em;
 }
 .native-app .yuku-professional-hero h1 {
+  max-width: 22ch;
+  margin-top: 8px !important;
   font-size: clamp(22px, 5.8vw, 27px) !important;
-  line-height: 1.06 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em;
 }
 .native-app .yuku-professional-hero p {
+  max-width: 42ch;
   margin-top: 7px !important;
-  font-size: clamp(12px, 3.2vw, 13px) !important;
-  line-height: 1.38 !important;
+  font-size: clamp(12px, 3.25vw, 13px) !important;
+  line-height: 1.42 !important;
 }
 .native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child {
   margin-top: 9px !important;
-}
-.native-app .yuku-professional-search {
-  padding: clamp(8px, 2.2vw, 10px) !important;
-}
-.native-app .yuku-professional-search > div:first-child {
-  min-height: 42px !important;
-  height: 42px !important;
-}
-.native-app .yuku-professional-search > div:nth-child(2) {
-  min-height: 40px !important;
-  height: 40px !important;
-}
-.native-app .yuku-professional-search > div:last-child {
-  margin-top: 7px !important;
   gap: 7px !important;
 }
+.native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child > span {
+  min-height: 31px;
+  padding: 5px 9px !important;
+  font-size: 9px !important;
+}
+.native-app .yuku-professional-services-page > div {
+  padding-left: clamp(12px, 3.5vw, 18px);
+  padding-right: clamp(12px, 3.5vw, 18px);
+}
+.native-app .yuku-professional-search {
+  padding: 10px !important;
+  border: 1px solid #ece5f3;
+  border-radius: 19px !important;
+  box-shadow: 0 5px 18px rgba(48, 16, 83, .055);
+}
+.native-app .yuku-professional-search > div:first-child,
+.native-app .yuku-professional-search > div:nth-child(2) {
+  height: 46px !important;
+  min-height: 46px !important;
+  border-radius: 13px;
+}
+.native-app .yuku-professional-search input {
+  font-size: 13px !important;
+}
+.native-app .yuku-professional-search > div:last-child {
+  gap: 7px !important;
+  margin-top: 8px !important;
+}
 .native-app .yuku-professional-search > div:last-child button {
-  min-height: 30px !important;
-  padding: 5px 10px !important;
+  min-height: 38px;
+  padding: 7px 13px !important;
+  font-size: 11px !important;
 }
 .native-app .yuku-professional-categories {
-  margin-top: 18px !important;
+  margin-top: 19px !important;
 }
 .native-app .yuku-professional-categories > div:first-child {
-  margin-bottom: 9px !important;
+  margin-bottom: 10px !important;
 }
-.native-app .yuku-professional-category-grid > button {
-  min-height: clamp(68px, 18vw, 76px) !important;
-  gap: 4px !important;
-  padding: 6px 3px !important;
-  border-radius: 14px !important;
-}
-.native-app .yuku-professional-category-grid > button > span:first-child {
-  width: clamp(27px, 7.4vw, 31px) !important;
-  height: clamp(27px, 7.4vw, 31px) !important;
-  border-radius: 10px !important;
-}
-.native-app .yuku-professional-category-grid > button > span:first-child svg {
-  width: 17px !important;
-  height: 17px !important;
-}
-.native-app .yuku-professional-category-grid > button > span:last-child {
-  font-size: clamp(8px, 2.45vw, 10px) !important;
-  line-height: 1.12 !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-  hyphens: none !important;
-  text-wrap: balance;
-  letter-spacing: -.015em;
-}
-@media (max-width: 359px) {
-  .native-app .yuku-professional-categories .yuku-professional-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-  .native-app .yuku-professional-category-grid > button {
-    min-height: 72px !important;
-  }
-  .native-app .yuku-professional-category-grid > button > span:last-child {
-    font-size: 9px !important;
-  }
-}
-
-
-/* JASA PROFESIONAL — readability refinement from the real Android screenshot */
-.native-app .yuku-professional-services-page {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
-}
-.native-app .yuku-professional-category-grid > button > span:last-child {
-  font-size: clamp(10px, 2.9vw, 12px) !important;
-  line-height: 1.18 !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-  hyphens: none !important;
-  text-wrap: balance;
-}
-.native-app .yuku-professional-category-grid > button {
-  min-height: 78px !important;
-  padding: 7px 5px !important;
+.native-app .yuku-professional-categories h2,
+.native-app .yuku-professional-providers h2 {
+  font-size: clamp(17px, 4.5vw, 19px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.025em;
 }
 .native-app .yuku-professional-categories .yuku-professional-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
+  padding-bottom: 2px;
 }
-.native-app .yuku-professional-providers > div:nth-child(2) button {
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
+.native-app .yuku-professional-category-grid > button {
+  display: flex;
+  min-height: clamp(82px, 21vw, 90px) !important;
+  height: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px !important;
+  padding: 8px 5px !important;
+  border: 1px solid #ece7f1;
+  border-radius: 16px !important;
+  background: linear-gradient(160deg, #fff 0%, #fdfbff 100%);
+  box-shadow: 0 2px 7px rgba(48, 16, 83, .025);
 }
-.native-app .yuku-professional-providers > div:nth-child(2) {
-  min-width: 0;
+.native-app .yuku-professional-category-grid > button[aria-pressed="true"] {
+  border-color: #8b4bd0;
+  background: linear-gradient(160deg, #f7f0ff 0%, #eee2fc 100%);
+  box-shadow: inset 0 0 0 1px rgba(104, 25, 200, .12), 0 4px 12px rgba(104, 25, 200, .08);
 }
-@media (max-width: 420px) {
-  .native-app .yuku-professional-categories .yuku-professional-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-  .native-app .yuku-professional-category-grid > button {
-    min-height: 82px !important;
-    padding: 8px 6px !important;
-  }
-  .native-app .yuku-professional-category-grid > button > span:last-child {
-    font-size: 11px !important;
-    line-height: 1.2 !important;
-  }
+.native-app .yuku-professional-category-grid > button > span:first-child {
+  display: flex;
+  width: 34px !important;
+  height: 34px !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px !important;
 }
-
-
-/* Screenshot-driven final polish: phone-first category grid and unbroken chips */
-@media (max-width: 480px) {
-  .native-app .yuku-professional-categories .yuku-professional-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  .native-app .yuku-professional-category-grid > button {
-    min-height: 82px !important;
-  }
+.native-app .yuku-professional-category-grid > button > span:first-child svg {
+  width: 18px !important;
+  height: 18px !important;
 }
 .native-app .yuku-professional-category-grid > button > span:last-child {
-  font-size: 11px !important;
-  line-height: 1.2 !important;
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(10px, 2.8vw, 12px) !important;
+  font-weight: 750;
+  line-height: 1.18 !important;
+  text-align: center;
   overflow-wrap: normal !important;
   word-break: normal !important;
   hyphens: none !important;
+  text-wrap: balance;
+  letter-spacing: -.01em;
+}
+.native-app .yuku-professional-subcategories {
+  margin-top: 19px !important;
+}
+.native-app .yuku-professional-subcategories > div:first-child {
+  margin-bottom: 9px !important;
 }
 .native-app .yuku-professional-subcategories > div:last-child {
   display: flex !important;
   flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  max-width: 100% !important;
   gap: 8px !important;
-  padding-bottom: 5px !important;
+  max-width: 100%;
+  overflow-x: auto !important;
+  padding: 1px 14px 8px 1px !important;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 .native-app .yuku-professional-subcategories > div:last-child::-webkit-scrollbar {
@@ -1243,169 +1196,126 @@ html:not(.native-app) .yuku-app-home {
   flex: 0 0 auto !important;
   width: max-content !important;
   min-width: max-content !important;
+  min-height: 42px;
+  padding: 9px 14px !important;
+  border-radius: 999px;
+  scroll-snap-align: start;
   white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(48, 16, 83, .035);
 }
 .native-app .yuku-professional-subcategories > div:last-child > button span {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
   white-space: nowrap !important;
 }
-
-
-/* JASA PROFESIONAL — Android comfort pass based on device screenshot.
-   Keep business logic untouched; normalize density, legibility and touch targets. */
-@media (max-width: 767px) {
-  .native-app .yuku-professional-hero {
-    padding-top: 8px !important;
-    padding-bottom: 10px !important;
-  }
-  .native-app .yuku-professional-hero > div > div:first-child {
-    min-height: 36px !important;
-  }
-  .native-app .yuku-professional-hero > div > div:first-child > button {
-    min-height: 40px !important;
-    padding-inline: 12px !important;
-    font-size: 11px !important;
-  }
-  .native-app .yuku-professional-hero > div > div:nth-child(2) {
-    margin-top: 7px !important;
-  }
-  .native-app .yuku-professional-hero > div > div:nth-child(2) > span:first-child {
-    padding: 5px 10px !important;
-    font-size: 9px !important;
-    letter-spacing: .07em !important;
-  }
-  .native-app .yuku-professional-hero h1 {
-    font-size: clamp(21px, 5.6vw, 25px) !important;
-    line-height: 1.08 !important;
-    margin-top: 7px !important;
-  }
-  .native-app .yuku-professional-hero p {
-    margin-top: 6px !important;
-    font-size: clamp(12px, 3.25vw, 13px) !important;
-    line-height: 1.35 !important;
-  }
-  .native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child {
-    margin-top: 8px !important;
-    gap: 6px !important;
-  }
-  .native-app .yuku-professional-hero > div > div:nth-child(2) > div:last-child > span {
-    min-height: 30px !important;
-    padding: 5px 9px !important;
-    font-size: 9px !important;
-  }
-
-  .native-app .yuku-professional-search {
-    padding: 9px !important;
-    border-radius: 18px !important;
-  }
-  .native-app .yuku-professional-search > div:first-child,
-  .native-app .yuku-professional-search > div:nth-child(2) {
-    min-height: 46px !important;
-    height: 46px !important;
-  }
-  .native-app .yuku-professional-search input {
-    font-size: 13px !important;
-  }
-  .native-app .yuku-professional-search > div:last-child {
-    gap: 7px !important;
-    margin-top: 8px !important;
-  }
-  .native-app .yuku-professional-search > div:last-child button {
-    min-height: 40px !important;
-    padding: 7px 13px !important;
-    font-size: 11px !important;
-  }
-
-  .native-app .yuku-professional-categories {
-    margin-top: 17px !important;
-  }
-  .native-app .yuku-professional-categories > div:first-child {
-    margin-bottom: 9px !important;
-  }
+.native-app .yuku-professional-providers {
+  margin-top: 20px !important;
+  scroll-margin-top: 14px !important;
+}
+.native-app .yuku-professional-providers > div:first-child {
+  margin-bottom: 11px !important;
+  gap: 8px !important;
+}
+.native-app .yuku-professional-providers > div:first-child p {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.native-app .yuku-professional-provider-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 11px !important;
+}
+.native-app .yuku-professional-provider-card {
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px !important;
+  border-radius: 19px !important;
+  border-color: #ebe4f2 !important;
+  box-shadow: 0 5px 17px rgba(48, 16, 83, .045) !important;
+}
+.native-app .yuku-professional-provider-card > img,
+.native-app .yuku-professional-provider-card > span:first-child {
+  width: clamp(68px, 18vw, 78px) !important;
+  height: clamp(68px, 18vw, 78px) !important;
+  flex: 0 0 clamp(68px, 18vw, 78px) !important;
+  border-radius: 15px !important;
+}
+.native-app .yuku-professional-provider-card > span:last-child {
+  min-width: 0;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:first-child > span:first-child {
+  font-size: clamp(13px, 3.6vw, 15px) !important;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:nth-child(2) {
+  font-size: 12px !important;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:nth-child(3),
+.native-app .yuku-professional-provider-card > span:last-child > span:nth-child(4) {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:last-child {
+  margin-top: 9px !important;
+  gap: 7px !important;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:last-child > span:first-child {
+  max-width: 100%;
+  padding: 6px 9px !important;
+  border-radius: 10px;
+  font-size: clamp(11px, 3vw, 13px) !important;
+  white-space: normal;
+}
+.native-app .yuku-professional-provider-card > span:last-child > span:last-child > span:last-child {
+  min-height: 38px;
+  padding: 8px 11px !important;
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+.native-app .yuku-professional-trust {
+  margin-top: 14px !important;
+  padding: 11px !important;
+  gap: 9px !important;
+  border-radius: 17px !important;
+  background: linear-gradient(110deg, #fcf9ff, #f7f1fd) !important;
+}
+.native-app .yuku-professional-trust > span:first-child {
+  width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+}
+.native-app .yuku-professional-trust > span:last-child > span:first-child {
+  font-size: 11px !important;
+}
+.native-app .yuku-professional-trust > span:last-child > span:last-child {
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 359px) {
   .native-app .yuku-professional-category-grid > button {
-    min-height: 80px !important;
-    padding: 7px 5px !important;
-    gap: 5px !important;
-    border-radius: 15px !important;
-  }
-  .native-app .yuku-professional-category-grid > button > span:first-child {
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .native-app .yuku-professional-category-grid > button > span:first-child svg {
-    width: 18px !important;
-    height: 18px !important;
+    min-height: 78px !important;
+    padding-inline: 3px !important;
   }
   .native-app .yuku-professional-category-grid > button > span:last-child {
-    font-size: clamp(10px, 2.9vw, 12px) !important;
-    line-height: 1.18 !important;
-    letter-spacing: 0 !important;
-    overflow-wrap: normal !important;
-    word-break: normal !important;
-    hyphens: none !important;
-  }
-
-  .native-app .yuku-professional-subcategories {
-    margin-top: 17px !important;
-  }
-  .native-app .yuku-professional-subcategories > div:last-child {
-    gap: 8px !important;
-    padding: 1px 14px 8px 1px !important;
-    scroll-padding-inline: 12px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  .native-app .yuku-professional-subcategories > div:last-child > button {
-    min-height: 42px !important;
-    padding: 9px 14px !important;
-    scroll-snap-align: start;
-  }
-  .native-app .yuku-professional-subcategories > div:last-child > button span {
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-  }
-
-  .native-app .yuku-professional-providers {
-    margin-top: 18px !important;
-    scroll-margin-top: 12px !important;
-  }
-  .native-app .yuku-professional-providers > div:first-child {
-    margin-bottom: 10px !important;
-    gap: 8px !important;
-  }
-  .native-app .yuku-professional-provider-card {
-    align-items: center !important;
-    gap: 11px !important;
-    padding: 11px !important;
-    border-radius: 18px !important;
+    font-size: 10px !important;
   }
   .native-app .yuku-professional-provider-card > img,
   .native-app .yuku-professional-provider-card > span:first-child {
-    width: 76px !important;
-    height: 76px !important;
-    flex: 0 0 76px !important;
-  }
-  .native-app .yuku-professional-provider-card > span:last-child > span:last-child {
-    align-items: center !important;
-    gap: 7px !important;
-  }
-  .native-app .yuku-professional-provider-card > span:last-child > span:last-child > span:last-child {
-    min-height: 38px !important;
-    padding: 8px 11px !important;
-    font-size: 10px !important;
-  }
-  .native-app .yuku-professional-trust {
-    margin-top: 13px !important;
+    width: 64px !important;
+    height: 64px !important;
+    flex-basis: 64px !important;
   }
 }
-
-@media (max-width: 359px) {
-  .native-app .yuku-professional-category-grid > button > span:last-child {
-    font-size: 10px !important;
+@media (min-width: 600px) {
+  .native-app .yuku-professional-services-page > div {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .native-app .yuku-professional-provider-card > img,
-  .native-app .yuku-professional-provider-card > span:first-child {
-    width: 68px !important;
-    height: 68px !important;
-    flex-basis: 68px !important;
+  .native-app .yuku-professional-categories .yuku-professional-category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .native-app .yuku-professional-provider-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }

@@ -221,7 +221,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
       )}
 
       <div className={`relative mx-auto max-w-6xl px-3 sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
-        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'sticky top-14 z-30 -mx-3 rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] p-3 shadow-[0_3px_12px_rgba(48,16,83,0.06)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
+        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? '-mx-3 rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] p-3 shadow-[0_2px_8px_rgba(48,16,83,0.045)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
             <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className={`min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 ${isAndroidNative ? 'h-10' : 'h-12'}`}/>

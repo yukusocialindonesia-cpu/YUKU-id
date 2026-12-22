@@ -270,7 +270,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
         <section ref={providerSectionRef} className={`scroll-mt-4 sm:mt-11 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
-          <div className="mb-3 flex items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} hasil · {providers.length}/{providerCount} dimuat</span></div>
+          <div className="mb-3 flex items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan · {providers.length}/{providerCount} dimuat</span></div>
           {visibleProviders.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (

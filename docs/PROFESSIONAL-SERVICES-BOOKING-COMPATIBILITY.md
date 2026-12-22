@@ -192,3 +192,42 @@ Instead, design a payee abstraction that preserves the existing Talent payout pa
 Whichever option is chosen must support ownership/RLS, admin finance permissions, idempotent allocation, partial payouts, refund/reversal, disputes, and audit history. Existing payout requests and Talent earnings must remain unchanged for activity bookings.
 
 This is a **blocking architecture gap** for Professional Services payments and provider withdrawals. No Production records or schema were modified by this inspection.
+
+
+## Shared payout implementation audit — Production read-only verification (2026-12-23)
+
+The payout model is more tightly Talent-specific than the first FK scan alone showed. The following live functions and policies are part of the payout contract and must be migrated together before a professional-provider withdrawal is offered.
+
+### Functions requiring a recipient-type branch
+
+| Function | Current Talent-specific behavior | Required professional-provider behavior |
+|---|---|---|
+| `request_talent_payout` | Requires `users.role = talent`, approved `talent_profiles`, verified KTP, and creates a request with `talent_id`. | Add a separately named, provider-authorized RPC. Verify active approved professional profile and required payout identity/bank checks; never weaken the Talent RPC. |
+| `validate_payout_request_before_insert` | Locks Talent profile and Talent/affiliate earnings, computes available balance from those sources. | Validate professional provider ownership and sum only professional earnings. Prevent mixing recipient balances. |
+| `allocate_payout_earnings_after_insert` | Allocates from Talent earnings and affiliate rewards. | Allocate only professional-provider earnings for a professional recipient; do not include affiliate rewards unless a separate explicit policy is approved. |
+| `handle_payout_status_update` | Updates Talent earning or affiliate ledger balances when a payout fails or completes. | Update the corresponding professional earning allocation idempotently; preserve reversal and partial-payout arithmetic. |
+| `guard_payout_completion_during_dispute` | Locks bookings represented by Talent and affiliate earning allocations, then blocks payout for disputed bookings/earnings. | Include professional earnings and professional booking disputes in the same lock/check discipline. |
+| `notify_on_payout_status_change`, `notify_talent_payout_processing`, `notify_admin_payout_requested` | Sends Talent-specific copy and routes to `/dashboard-talent`. | Notify the professional provider and route to the Professional Provider dashboard; label recipient correctly for Admin. |
+
+### RLS policies that currently exclude professional providers
+
+- `talent_earnings_select_talent_or_admin`: owner test is `auth.uid() = talent_id`.
+- `payout_requests_select_talent_or_admin`: owner test is `auth.uid() = talent_id`.
+- `payout_earnings_alloc_talent_or_admin`: follows `payout_requests.talent_id`.
+- `account_status_active_guard` also applies to these finance tables and must remain in force.
+
+Professional providers need owner-scoped SELECT access to their own earning and payout records and associated allocations. They must not gain write access to ledger rows, payout status, allocated/paid-out amounts, or Admin finance decisions. Admin finance access remains governed by `has_admin_permission('finance')`.
+
+### Recommended implementation boundary
+
+Keep the existing Talent RPCs, triggers, and owner policies intact for activity bookings. Add explicit recipient identity to the shared payout aggregate (recipient kind plus one typed owner reference), then add a professional-only payout request RPC and professional-aware allocation/status/notification branches. The earnings record must have exactly one owner identity. A payout request must never aggregate Talent and professional-provider balances together. The existing allocation table can remain the common audit bridge if every allocation references one earning row and the payout owner matches that earning owner.
+
+This must be implemented as one coordinated migration set with:
+1. additive recipient columns and validated exactly-one-owner constraints;
+2. backfill of all existing records as Talent without changing any amounts/statuses;
+3. professional earning creation from the authoritative professional booking payment event, with unique booking/earning idempotency;
+4. separate professional payout request authorization and balance locking;
+5. recipient-aware allocation, reversal, dispute guard, notification and RLS changes;
+6. tests for partial payout, repeated request key, concurrent withdrawals, payout failure/reversal, duplicate payment event, refund after earning creation, dispute racing payout completion, and unchanged Talent/affiliate payout regressions.
+
+No production migration was run. This is an implementation contract, not an executable migration. Until every item above is implemented and tested, neither professional-provider earnings nor withdrawals should be shown as withdrawable.

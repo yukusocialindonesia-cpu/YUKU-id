@@ -301,3 +301,10 @@ The Professional Provider payout RPC now performs that source-booking ownership 
 - Add end-to-end tests for customer/provider report permissions, active report holds, Admin dispute resolution, payment webhook replay, duplicate settlement, refund-before-release, report-vs-release concurrency, and existing Talent/affiliate regressions.
 
 Until these consumer and trigger migrations exist, Professional Services checkout, settlement and withdrawals must remain disabled. No Production objects were modified during this inspection.
+
+
+## Temporary checkout release gate
+
+Added `supabase/migrations/20261223130000_professional_booking_release_gate.sql`. Its first-order `BEFORE INSERT OR UPDATE` trigger rejects any row whose `booking_kind` is `professional_service` with a clear "not yet opened" error. The trigger function is not directly executable through the Data API.
+
+This is deliberate defense-in-depth: while the payment-ledger trigger and report/dispute participants still assume legacy Talent identity, a direct database insert must not create a Professional Services booking that cannot be paid, reported, refunded or settled safely. Remove this gate only in the same release as the fully integrated provider-aware booking and finance consumers. The gate is feature-branch-only and has not been applied to Production.

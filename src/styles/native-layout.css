@@ -1021,3 +1021,28 @@ html:not(.native-app) .yuku-app-home {
     background-image: none !important;
   }
 }
+
+
+/* Native Android — professional services listing.
+   Use device-width breakpoints, not a fixed mockup width. Three columns on
+   narrow phones keep Indonesian category names readable; wider phones get four.
+   The page itself remains scrollable and reserves room for the fixed native dock. */
+.native-app .yuku-professional-services-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+}
+.native-app .yuku-professional-services-page :where(button, input) {
+  min-width: 0;
+}
+@media (max-width: 399px) {
+  .native-app .yuku-professional-services-page .yuku-professional-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 400px) {
+  .native-app .yuku-professional-services-page .yuku-professional-category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -8,6 +8,7 @@ DECLARE
   v_release_gate_blocked boolean := false;
   v_report_validation text;
   v_admin_resolution text;
+  v_snapshot_guard text;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL
      OR to_regclass('public.professional_provider_payout_requests') IS NULL
@@ -146,6 +147,20 @@ BEGIN
   END IF;
 
   IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'bookings'
+      AND t.tgname = 'a_prevent_professional_booking_snapshot_mutation'
+      AND NOT t.tgisinternal
+      AND t.tgenabled = 'O'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking participant, schedule, pricing and scope snapshots must be immutable after creation.';
+  END IF;
+
+  IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.professional_provider_earnings'::regclass
       AND conname = 'professional_provider_earnings_platform_fee_check'
@@ -159,12 +174,16 @@ BEGIN
   INTO v_report_validation;
   SELECT pg_get_functiondef('public.admin_resolve_report(uuid,public.report_status_type,text,boolean)'::regprocedure)
   INTO v_admin_resolution;
+  SELECT pg_get_functiondef('public.prevent_professional_booking_snapshot_mutation()'::regprocedure)
+  INTO v_snapshot_guard;
 
   IF position('professional_provider_id_snapshot' IN v_report_validation) = 0
      OR position('professional_service' IN v_report_validation) = 0
      OR position('professional_provider_id_snapshot' IN v_admin_resolution) = 0
      OR position('professional_provider_earnings' IN v_admin_resolution) = 0
      OR position('disputed_available_amount' IN v_admin_resolution) = 0
+     OR position('professional_scope_snapshot' IN v_snapshot_guard) = 0
+     OR position('professional_provider_id_snapshot' IN v_snapshot_guard) = 0
      OR NOT EXISTS (
        SELECT 1
        FROM pg_trigger t

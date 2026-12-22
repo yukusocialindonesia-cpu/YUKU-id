@@ -96,6 +96,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const loadGenerationRef = useRef(0);
+  const submitLockRef = useRef(false);
 
   const selectedSubcategory = useMemo(
     () => categories.flatMap((category) => category.items).find((item) => item.id === subcategoryId),
@@ -228,36 +229,49 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submitLockRef.current) return;
+    submitLockRef.current = true;
+    const rejectSubmission = (message: string) => {
+      setError(message);
+      submitLockRef.current = false;
+    };
     setError('');
     setSuccess('');
-    if (!user) { setError('Silakan masuk ke akun YUKU terlebih dahulu.'); return; }
+    if (!user) { rejectSubmission('Silakan masuk ke akun YUKU terlebih dahulu.'); return; }
     if (!canSubmitApplication) {
-      setError('Selesaikan verifikasi akun, usia 18+, dan KTP terlebih dahulu sebelum mengirim atau memperbaiki pengajuan.');
+      rejectSubmission('Selesaikan verifikasi akun, usia 18+, dan KTP terlebih dahulu sebelum mengirim atau memperbaiki pengajuan.');
       return;
     }
-    if (profileName.trim().length < 2) { setError('Isi nama tampilan profesional minimal 2 karakter.'); return; }
-    if (profileCity.trim().length < 2) { setError('Isi kota domisili profil profesional.'); return; }
-    if (profileHeadline.trim().length < 3) { setError('Isi judul keahlian profesional minimal 3 karakter.'); return; }
-    if (profileBio.trim().length < 20) { setError('Bio profesional minimal 20 karakter.'); return; }
-    if (!selectedSubcategory) { setError('Pilih jenis jasa yang ingin ditawarkan.'); return; }
-    if (description.trim().length < 30) { setError('Deskripsi layanan minimal 30 karakter.'); return; }
+    if (profileName.trim().length < 2) { rejectSubmission('Isi nama tampilan profesional minimal 2 karakter.'); return; }
+    if (profileCity.trim().length < 2) { rejectSubmission('Isi kota domisili profil profesional.'); return; }
+    if (profileHeadline.trim().length < 3) { rejectSubmission('Isi judul keahlian profesional minimal 3 karakter.'); return; }
+    if (profileBio.trim().length < 20) { rejectSubmission('Bio profesional minimal 20 karakter.'); return; }
+    if (!selectedSubcategory) { rejectSubmission('Pilih jenis jasa yang ingin ditawarkan.'); return; }
+    if (description.trim().length < 30) { rejectSubmission('Deskripsi layanan minimal 30 karakter.'); return; }
     const experienceYears = Number(experience);
-    if (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 80) { setError('Pengalaman harus berupa angka bulat 0–80 tahun.'); return; }
+    if (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 80) { rejectSubmission('Pengalaman harus berupa angka bulat 0–80 tahun.'); return; }
     const rateAmount = Number(rate);
-    if (!/^\d+$/.test(rate) || !Number.isSafeInteger(rateAmount) || rateAmount < 10000) { setError('Tarif minimal Rp10.000 dan harus berupa angka yang valid.'); return; }
-    if (!city.trim()) { setError('Isi kota atau area layanan.'); return; }
-    if (!modes.length) { setError('Pilih minimal satu metode layanan.'); return; }
-    if (requiresCredential && !credentialFile && !existingCredentialPath) { setError('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }
-    if (requiresSupportingEvidence && !supportingFile && !existingSupportingPath) { setError('Jenis jasa ini wajib melampirkan bukti pengalaman atau referensi yang dapat diperiksa.'); return; }
-    const fileErrors = await Promise.all([
-      validateFile(credentialFile, 'Dokumen kompetensi/izin profesi'),
-      validateFile(supportingFile, 'Dokumen pendukung'),
-    ]);
+    if (!/^\d+$/.test(rate) || !Number.isSafeInteger(rateAmount) || rateAmount < 10000) { rejectSubmission('Tarif minimal Rp10.000 dan harus berupa angka yang valid.'); return; }
+    if (!city.trim()) { rejectSubmission('Isi kota atau area layanan.'); return; }
+    if (!modes.length) { rejectSubmission('Pilih minimal satu metode layanan.'); return; }
+    if (requiresCredential && !credentialFile && !existingCredentialPath) { rejectSubmission('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }
+    if (requiresSupportingEvidence && !supportingFile && !existingSupportingPath) { rejectSubmission('Jenis jasa ini wajib melampirkan bukti pengalaman atau referensi yang dapat diperiksa.'); return; }
+    let fileErrors: string[];
+    try {
+      fileErrors = await Promise.all([
+        validateFile(credentialFile, 'Dokumen kompetensi/izin profesi'),
+        validateFile(supportingFile, 'Dokumen pendukung'),
+      ]);
+    } catch {
+      rejectSubmission('Dokumen belum dapat diperiksa. Pilih ulang file dan coba lagi.');
+      return;
+    }
     const fileError = fileErrors.find(Boolean);
-    if (fileError) { setError(fileError); return; }
+    if (fileError) { rejectSubmission(fileError); return; }
 
     setSubmitting(true);
     const uploadedPaths: string[] = [];
+    let applicationWriteAttempted = false;
     try {
       const { error: profileSaveError } = await supabase.from('professional_provider_profiles').upsert({
         user_id: user.id,
@@ -311,6 +325,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         verification_checked_by: null,
         verification_checked_at: null,
       };
+      applicationWriteAttempted = true;
       if (editingApplicationId) {
         const { data: updatedApplication, error: updateError } = await supabase
           .from('professional_service_applications')
@@ -329,16 +344,48 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
           .insert(payload);
         if (insertError) throw new Error('Pengajuan belum tersimpan: ' + insertError.message);
       }
+      let documentCleanupWarning = false;
       if (editingApplicationId) {
         const replacedPaths = [
           credentialFile && existingCredentialPath ? existingCredentialPath : null,
           supportingFile && existingSupportingPath ? existingSupportingPath : null,
         ].filter(Boolean) as string[];
-        if (replacedPaths.length) await supabase.storage.from('professional-service-documents').remove(replacedPaths);
+        if (replacedPaths.length) {
+          const referenceChecks = await Promise.all(replacedPaths.map(async (path) => {
+            const [{ data: credentialReferences, error: credentialReferenceError }, { data: supportingReferences, error: supportingReferenceError }] = await Promise.all([
+              supabase.from('professional_service_applications')
+                .select('id')
+                .eq('credential_document_path', path)
+                .limit(1),
+              supabase.from('professional_service_applications')
+                .select('id')
+                .eq('supporting_document_path', path)
+                .limit(1),
+            ]);
+            return {
+              path,
+              referenced: Boolean(credentialReferences?.length || supportingReferences?.length),
+              failed: Boolean(credentialReferenceError || supportingReferenceError),
+            };
+          }));
+          const safeToRemove = referenceChecks
+            .filter((check) => !check.referenced && !check.failed)
+            .map((check) => check.path);
+          documentCleanupWarning = referenceChecks.some((check) => check.referenced || check.failed);
+          if (safeToRemove.length) {
+            const { error: cleanupError } = await supabase.storage
+              .from('professional-service-documents')
+              .remove(safeToRemove);
+            documentCleanupWarning = documentCleanupWarning || Boolean(cleanupError);
+          }
+        }
       }
-      setSuccess(editingApplicationId
+      const submissionSuccessMessage = editingApplicationId
         ? 'Perbaikan berhasil dikirim ulang. Pengajuan kembali masuk antrean pemeriksaan.'
-        : 'Pengajuan berhasil dikirim. Tim YUKU akan memeriksa data dan dokumen sebelum layanan dapat ditampilkan.');
+        : 'Pengajuan berhasil dikirim. Tim YUKU akan memeriksa data dan dokumen sebelum layanan dapat ditampilkan.';
+      setSuccess(documentCleanupWarning
+        ? submissionSuccessMessage + ' Dokumen lama belum berhasil dibersihkan dan perlu ditinjau Admin.'
+        : submissionSuccessMessage);
       setSubcategoryId('');
       setDescription('');
       setExperience('0');
@@ -353,11 +400,31 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setExistingSupportingPath(null);
       await load();
     } catch (err) {
-      if (uploadedPaths.length) {
-        await supabase.storage.from('professional-service-documents').remove(uploadedPaths);
+      let rollbackCleanupFailed = false;
+      // Once a database write has been attempted, its outcome may be ambiguous
+      // (for example, a network interruption after the server committed). Keep
+      // uploaded files rather than risk deleting documents now referenced by a
+      // successfully saved application. Admin reconciliation can clean orphans.
+      if (uploadedPaths.length && !applicationWriteAttempted) {
+        try {
+          const { error: rollbackError } = await supabase.storage
+            .from('professional-service-documents')
+            .remove(uploadedPaths);
+          rollbackCleanupFailed = Boolean(rollbackError);
+        } catch {
+          rollbackCleanupFailed = true;
+        }
       }
-      setError(err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim pengajuan.');
+      setError(
+        (err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim pengajuan.')
+        + (applicationWriteAttempted
+          ? ' Status penyimpanan belum dapat dipastikan. Dokumen baru dipertahankan agar tidak terhapus; periksa riwayat sebelum mencoba mengirim ulang.'
+          : rollbackCleanupFailed
+            ? ' Sebagian dokumen sementara belum berhasil dibersihkan dan perlu ditinjau Admin.'
+            : ''),
+      );
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };

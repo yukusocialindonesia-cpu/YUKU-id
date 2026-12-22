@@ -342,16 +342,25 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
           .insert(payload);
         if (insertError) throw new Error('Pengajuan belum tersimpan: ' + insertError.message);
       }
+      let documentCleanupWarning = false;
       if (editingApplicationId) {
         const replacedPaths = [
           credentialFile && existingCredentialPath ? existingCredentialPath : null,
           supportingFile && existingSupportingPath ? existingSupportingPath : null,
         ].filter(Boolean) as string[];
-        if (replacedPaths.length) await supabase.storage.from('professional-service-documents').remove(replacedPaths);
+        if (replacedPaths.length) {
+          const { error: cleanupError } = await supabase.storage
+            .from('professional-service-documents')
+            .remove(replacedPaths);
+          documentCleanupWarning = Boolean(cleanupError);
+        }
       }
-      setSuccess(editingApplicationId
+      const submissionSuccessMessage = editingApplicationId
         ? 'Perbaikan berhasil dikirim ulang. Pengajuan kembali masuk antrean pemeriksaan.'
-        : 'Pengajuan berhasil dikirim. Tim YUKU akan memeriksa data dan dokumen sebelum layanan dapat ditampilkan.');
+        : 'Pengajuan berhasil dikirim. Tim YUKU akan memeriksa data dan dokumen sebelum layanan dapat ditampilkan.';
+      setSuccess(documentCleanupWarning
+        ? submissionSuccessMessage + ' Dokumen lama belum berhasil dibersihkan dan perlu ditinjau Admin.'
+        : submissionSuccessMessage);
       setSubcategoryId('');
       setDescription('');
       setExperience('0');

@@ -144,3 +144,28 @@ Still not implemented and must not be represented as operational:
 The current Production schema does not yet contain the pending profile-change proposal table/function from this feature branch. The branch changes therefore require clean migration-chain validation and staging deployment before this UI can work end-to-end. No Production schema changes were made. Do not merge or enable Professional Services checkout based only on these dashboard profile-review improvements.
 
 The provider dashboard also reads the existing application status-history table under its owner-scoped RLS policy and displays the actual applicant/Admin/system timeline and Admin notes for each application. This is an application-review history only; it is not a booking or work-delivery history.
+
+
+## Production trigger inventory — read-only verification (2026-12-23)
+
+The Production database was inspected again after Phase A was committed. This confirms that adding snapshot columns alone is not enough. The existing `public.bookings` table still has a NOT NULL `activity_category_id`, NOT NULL `duration_hours`, NOT NULL `hourly_rate_snapshot`, and NOT NULL legacy gross/fee/provider-share columns. The current booking insert path is therefore still structurally activity-shaped.
+
+The following active Production triggers must be explicitly reviewed and either safely branched by `booking_kind` or proven not to affect professional rows before a professional booking RPC can be enabled:
+
+- **Before INSERT on bookings:** `assign_booking_service_snapshot`, `assign_booking_talent_snapshot`, `calculate_booking_financials`, `enforce_activity_category_booking_mode`, `enforce_approved_talent_service_for_booking`, `enforce_talent_booking_accepting_flag`, `enforce_talent_booking_availability`, `enforce_talent_minimum_booking_hours`, `guard_booking_insert_status`, and private booking-availability guard.
+- **Before UPDATE on bookings:** `guard_booking_status_actor`, `set_booking_completion_timestamps`, `validate_booking_update`, plus status-window and service-mode validators.
+- **After INSERT/UPDATE on bookings:** status history, refund financial reversal, QRIS-submission closure, admin/customer/Talent notifications.
+- **After INSERT/UPDATE on payments:** `auto_generate_booking_financial_ledgers` creates commission, Talent earnings, and referral records from the booking's legacy `talent_id`, `gross_amount`, `platform_fee_amount`, and `talent_gross_share` fields.
+- **Related finance/report triggers:** payout allocation, refund notifications, and complaint-triggered booking hold must continue to protect the shared finance aggregate.
+
+The Production `auto_generate_booking_financial_ledgers` trigger is especially important: it currently inserts `talent_earnings` and `commission_records` using the legacy Talent and financial columns and can reserve referral rewards. A professional booking must not accidentally create activity Talent earnings, referral rewards, or an incorrect payout recipient. The professional path must have an explicit, tested mapping into the existing finance aggregate and must retain the approved 20% YUKU / 80% provider split without duplicating ledger rows.
+
+### Required next engineering gate
+
+1. Add a trigger-by-trigger compatibility matrix with expected behavior for `activity` and `professional_service` rows.
+2. Design a dedicated server-only professional settlement/ledger path or a rigorously branched shared trigger; ensure the provider identity maps to the existing payout recipient correctly.
+3. Preserve the existing activity trigger behavior byte-for-byte in regression fixtures where practical.
+4. Add integration tests for payment settlement idempotency, ledger creation, no referral leakage, dispute hold, refund reversal, payout allocation, and activity regression.
+5. Only after all consumers and triggers are compatible may the legacy category NOT NULL requirement be relaxed in a later migration.
+
+This inventory is read-only evidence from Production. It did not change schema, triggers, rows, payment settings, or feature flags. The feature branch remains non-production and Professional Services checkout remains disabled.

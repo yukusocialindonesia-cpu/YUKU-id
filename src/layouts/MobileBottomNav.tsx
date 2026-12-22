@@ -247,7 +247,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       ? [{ label: 'Merchant Center', path: '/merchant-center' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> }]
       : []),
     ...(accessSnapshot?.capabilities.professionalProvider
-      ? [{ label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> }]
+      ? [
+          { label: 'Dashboard Jasa Profesional', path: '/dashboard-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <BriefcaseBusiness className="h-4 w-4" /> },
+          { label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
+        ]
       : []),
     ...(loggedIn
       ? [{ label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" /> }]

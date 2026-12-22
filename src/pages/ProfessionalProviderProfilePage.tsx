@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle, ChevronRight, Star, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { AppRoute } from '../types/navigation';
@@ -28,7 +28,8 @@ interface ProviderProfile {
   bio: string;
   is_profile_complete: boolean;
 }
-const verificationLabel: Record<string, string> = { identity: 'Standar pemeriksaan identitas', reference: 'Standar pemeriksaan referensi', credential: 'Standar pemeriksaan kompetensi', license: 'Wajib pemeriksaan izin profesi' };
+type ProfileTab = 'about' | 'services' | 'portfolio' | 'reviews';
+const verificationLabel: Record<string, string> = { identity: 'Pemeriksaan identitas', reference: 'Pemeriksaan identitas & referensi', credential: 'Pemeriksaan kompetensi', license: 'Pemeriksaan izin profesi' };
 
 export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, onNavigate }) => {
   const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
@@ -36,6 +37,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   const [services, setServices] = useState<ProviderService[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [tab, setTab] = useState<ProfileTab>('about');
 
   useEffect(() => {
     let mounted = true;
@@ -51,8 +53,8 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         .eq('subcategory.is_active', true)
         .eq('subcategory.category.is_active', true)
         .eq('approval_status', 'approved')
-        .eq('is_active', true);
-
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
       if (!mounted) return;
       if (queryError) {
         setError('Profil jasa belum dapat dimuat. Silakan coba lagi nanti.');
@@ -76,8 +78,8 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         } : null);
         setServices(data.map((row: any) => ({
           id: row.id,
-          service_description: row.service_description,
-          experience_years: row.experience_years,
+          service_description: row.service_description || '',
+          experience_years: Number(row.experience_years || 0),
           service_city: row.service_city,
           delivery_modes: row.delivery_modes || [],
           rate_amount: Number(row.rate_amount),
@@ -92,11 +94,19 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     return () => { mounted = false; };
   }, [providerId]);
 
-  if (loading) return <div className="yuku-professional-provider-state min-h-[60vh] bg-[var(--yuku-canvas)] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-8 w-32 rounded bg-slate-200"/><div className="h-52 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
+  const experienceYears = useMemo(() => Math.max(0, ...services.map((service) => service.experience_years || 0)), [services]);
+  const tabs: { id: ProfileTab; label: string }[] = [
+    { id: 'about', label: 'Tentang' },
+    { id: 'services', label: 'Layanan' },
+    { id: 'portfolio', label: 'Portofolio' },
+    { id: 'reviews', label: 'Ulasan' },
+  ];
+
+  if (loading) return <div className="min-h-[60vh] bg-[#FAF8FC] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-64 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
 
   if (error || !profile) return (
-    <div className="yuku-professional-provider-state min-h-[65vh] bg-[var(--yuku-canvas)] px-4 py-8">
-      <div className="mx-auto max-w-xl rounded-[26px] border border-[#E7E7EB] bg-white p-6 text-center shadow-[0_16px_40px_rgba(61,17,116,0.08)]">
+    <div className="min-h-[65vh] bg-[#FAF8FC] px-4 py-8">
+      <div className="mx-auto max-w-xl rounded-[26px] border border-[#E7E7EB] bg-white p-6 text-center shadow-sm">
         <AlertCircle className="mx-auto h-8 w-8 text-amber-500"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Profil belum tersedia</h1>
         <p className="mt-2 text-sm text-slate-500">{error}</p>
@@ -106,85 +116,97 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   );
 
   return (
-    <main className={`min-h-screen w-full min-w-0 pb-10 ${isAndroidNative ? "bg-white pb-28" : "bg-[#F8F6FB]"}`}>
-      <header className={`relative overflow-hidden ${isAndroidNative ? "border-b border-[#EEE7F5] bg-white text-slate-900" : "bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] text-white"}`}>
-        {!isAndroidNative && <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[34px] border-white/[0.08]" />}
-        {!isAndroidNative && <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-fuchsia-300/10 blur-3xl" />}
-        <div className={`relative mx-auto max-w-5xl px-4 sm:px-6 ${isAndroidNative ? "pb-4 pt-3" : "pb-9 pt-3 sm:pb-11 sm:pt-5"}`}>
-          <button onClick={() => onNavigate('/jasa-profesional')} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-xs font-semibold transition ${isAndroidNative ? "border border-[#E9E2F0] bg-white text-[#6819C8]" : "border border-white/20 bg-white/10 text-white hover:bg-white/15"}`}>
-            <ArrowLeft className="h-4 w-4"/> Kembali ke Jasa Profesional
-          </button>
-          <div className={`flex items-center gap-4 rounded-[24px] p-3.5 sm:gap-6 sm:p-5 ${isAndroidNative ? "mt-3 border border-[#E9E2F0] bg-[#FBF8FE]" : "mt-5 border border-white/15 bg-white/[0.08] backdrop-blur-sm sm:mt-6"}`}>
-            {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-20 w-20 shrink-0 rounded-[22px] border-2 border-white/50 bg-white/10 object-cover shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px]"/> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[22px] border-2 border-white/40 bg-white/15 text-2xl font-black text-white shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px] sm:text-3xl">{profile.display_name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "Y"}</span>}
-            <div className="min-w-0 flex-1">
+    <main className={`min-h-screen w-full min-w-0 pb-28 ${isAndroidNative ? 'bg-[#FAF8FC]' : 'bg-[#F8F6FB]'}`}>
+      <section className="relative mx-auto max-w-5xl overflow-hidden bg-[#421078] text-white sm:mt-5 sm:rounded-[30px]">
+        <div className="absolute inset-0">
+          {profile.avatar_url && <img src={profile.avatar_url} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-35"/>}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#281044]/95 via-[#481080]/80 to-[#6819C8]/55"/>
+        </div>
+        <div className="relative px-4 pb-7 pt-4 sm:px-7 sm:pb-9">
+          <button onClick={() => onNavigate('/jasa-profesional')} aria-label="Kembali" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#6819C8] shadow-sm"><ArrowLeft className="h-5 w-5"/></button>
+          <div className="mt-7 flex items-end gap-4 sm:mt-10">
+            {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover shadow-lg sm:h-32 sm:w-32"/> : <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-white bg-[#7C3AC2] text-2xl font-black sm:h-32 sm:w-32">{profile.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join('').toUpperCase() || 'Y'}</div>}
+            <div className="min-w-0 pb-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className={`text-xl font-black tracking-tight sm:text-3xl ${isAndroidNative ? "text-slate-900" : ""}`}>{profile.display_name}</h1>
-                {profile.is_profile_complete && <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white"><BadgeCheck className="h-3.5 w-3.5"/> Profil lengkap</span>}
+                <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{profile.display_name}</h1>
+                <BadgeCheck className="h-6 w-6 shrink-0 fill-violet-200 text-violet-200"/>
               </div>
-              <p className={`mt-1.5 max-w-xl text-sm leading-relaxed sm:text-base ${isAndroidNative ? "text-slate-600" : "text-violet-100"}`}>{profile.headline || 'Penyedia jasa profesional'}</p>
-              <p className={`mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium ${isAndroidNative ? "text-slate-500" : "text-violet-100"}`}><MapPin className="h-3.5 w-3.5"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
+              <p className="mt-1 text-sm font-bold text-violet-100">{profile.headline || services[0]?.subcategory?.title || 'Penyedia jasa profesional'}</p>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/90"><MapPin className="h-3.5 w-3.5"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
             </div>
-          </div>
-          <div className={`mt-3 flex flex-wrap gap-2 text-[11px] font-semibold ${isAndroidNative ? "text-[#6819C8]" : "text-white/90"}`}>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? "border border-[#E9E2F0] bg-white" : "border border-white/15 bg-white/10"}`}><BriefcaseBusiness className="h-3.5 w-3.5"/> Jasa Profesional</span>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? "border border-[#E9E2F0] bg-white" : "border border-white/15 bg-white/10"}`}><ShieldCheck className="h-3.5 w-3.5"/> Profil Disetujui YUKU</span>
           </div>
         </div>
-      </header>
+      </section>
 
-      <div className={`mx-auto grid max-w-5xl grid-cols-1 items-start gap-4 px-3 sm:gap-5 sm:px-6 ${isAndroidNative ? "mt-4" : "-mt-4 sm:-mt-5 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]"}`}>
-        <aside className="space-y-4">
-          <section className="rounded-[24px] border border-[#EAE4F0] bg-white p-5 shadow-[0_10px_28px_rgba(48,16,83,0.055)] sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-base font-extrabold tracking-tight text-slate-900">Tentang penyedia</h2>
-              <span className="h-1.5 w-8 rounded-full bg-[#6819C8]"/>
+      <div className="mx-auto max-w-5xl px-3 sm:px-6">
+        <section className="-mt-3 rounded-[26px] border border-[#EEE7F5] bg-white p-4 shadow-[0_10px_28px_rgba(48,16,83,0.07)] sm:p-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="rounded-2xl bg-[#F6F0FC] p-3 text-center">
+              <ShieldCheck className="mx-auto h-5 w-5 text-[#6819C8]"/>
+              <p className="mt-1 text-xs font-extrabold text-slate-900">Terverifikasi YUKU</p>
+              <p className="mt-0.5 text-[10px] text-slate-500">Profil disetujui</p>
             </div>
-            <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi.'}</p>
-          </section>
-        </aside>
-
-        <section className="min-w-0 space-y-3">
-          <div className="flex items-end justify-between gap-3 px-1">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Keahlian & tarif</p>
-              <h2 className="mt-1 text-lg font-black tracking-tight text-slate-900 sm:text-xl">Layanan yang ditawarkan</h2>
+            <div className="rounded-2xl bg-[#F6F0FC] p-3 text-center">
+              <BriefcaseBusiness className="mx-auto h-5 w-5 text-[#6819C8]"/>
+              <p className="mt-1 text-xs font-extrabold text-slate-900">{services.length} layanan aktif</p>
+              <p className="mt-0.5 text-[10px] text-slate-500">Tercatat di YUKU</p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#F0E7FA] px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{services.length} layanan</span>
+            <div className="col-span-2 rounded-2xl bg-[#F6F0FC] p-3 text-center sm:col-span-1">
+              <CalendarDays className="mx-auto h-5 w-5 text-[#6819C8]"/>
+              <p className="mt-1 text-xs font-extrabold text-slate-900">{experienceYears > 0 ? `${experienceYears}+ tahun pengalaman` : 'Pengalaman belum dicantumkan'}</p>
+              <p className="mt-0.5 text-[10px] text-slate-500">Berdasarkan data penyedia</p>
+            </div>
           </div>
-          {services.map((service) => (
-            <article key={service.id} className="group overflow-hidden rounded-[24px] border border-[#EAE4F0] bg-white shadow-[0_8px_24px_rgba(48,16,83,0.045)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D9C5EE] hover:shadow-[0_14px_32px_rgba(48,16,83,0.08)]">
-              <div className="p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#8B63B2]">{service.subcategory?.category?.title || 'Jasa profesional'}</p>
-                    <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-slate-900">{service.subcategory?.title}</h3>
-                  </div>
-                  <div className="rounded-2xl border border-[#EDE3F6] bg-[#F8F3FC] px-3.5 py-2.5 text-right">
-                    <p className="text-[9px] font-bold uppercase tracking-wide text-[#8B63B2]">Tarif layanan</p>
-                    <p className="mt-0.5 text-sm font-black text-[#58149E]">{formatProfessionalRate(service.rate_amount, service.pricing_unit)}</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{service.service_description || service.subcategory?.description || 'Deskripsi layanan belum ditambahkan.'}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {service.service_city && <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600"><MapPin className="h-3.5 w-3.5"/>{service.service_city}</span>}
-                  {service.delivery_modes.map((mode) => <span key={mode} className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600">{mode === 'online' ? <Monitor className="h-3.5 w-3.5"/> : <MapPin className="h-3.5 w-3.5"/>}{mode === 'online' ? 'Online' : 'Offline'}</span>)}
-                  {service.experience_years > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600"><CalendarDays className="h-3.5 w-3.5"/>{service.experience_years} tahun pengalaman</span>}
-                </div>
-                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#EEE7F5] bg-[#FBF9FE] p-3.5 text-[11px] leading-5 text-slate-600">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6819C8]"/>
-                  <span>{verificationLabel[service.subcategory?.verification_level] || 'Persyaratan verifikasi mengikuti jenis layanan.'}.</span>
+          <div className="mt-4 flex overflow-x-auto border-b border-[#EEE7F5] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {tabs.map((item) => <button key={item.id} onClick={() => setTab(item.id)} className={`min-w-0 flex-1 border-b-[3px] px-2 py-3 text-xs font-extrabold transition ${tab === item.id ? 'border-[#6819C8] text-[#6819C8]' : 'border-transparent text-slate-500'}`}>{item.label}</button>)}
+          </div>
+
+          {tab === 'about' && <section className="py-5">
+            <h2 className="text-lg font-black text-slate-900">Tentang {profile.display_name}</h2>
+            <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi profil.'}</p>
+            <div className="mt-5 rounded-2xl border border-[#EEE7F5] bg-[#FBF9FE] p-4">
+              <p className="text-sm font-extrabold text-slate-900">Ringkasan layanan</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500">{services.map(service => service.subcategory?.title).filter(Boolean).join(' • ')}</p>
+            </div>
+          </section>}
+
+          {tab === 'services' && <section className="space-y-3 py-5">
+            <div className="flex items-center justify-between"><h2 className="text-lg font-black text-slate-900">Layanan & Tarif</h2><span className="text-xs font-bold text-[#6819C8]">{services.length} layanan</span></div>
+            {services.map(service => <article key={service.id} className="flex gap-3 rounded-2xl border border-[#EEE7F5] p-3.5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F4ECFB] text-[#6819C8]"><BriefcaseBusiness className="h-7 w-7"/></div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-bold text-[#8B63B2]">{service.subcategory?.category?.title || 'Jasa profesional'}</p>
+                <h3 className="mt-0.5 text-sm font-extrabold text-slate-900">{service.subcategory?.title}</h3>
+                <p className="mt-1 text-xs leading-5 text-slate-500">{service.service_description || service.subcategory?.description || 'Deskripsi belum ditambahkan.'}</p>
+                <p className="mt-2 text-sm font-black text-[#6819C8]">{formatProfessionalRate(service.rate_amount, service.pricing_unit)}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-slate-500">
+                  {service.service_city && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3"/>{service.service_city}</span>}
+                  {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : 'Offline'}</span>)}
+                  {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
               </div>
-            </article>
-          ))}
-          <div className="flex items-start gap-3 rounded-[22px] border border-amber-200/80 bg-[#FFFBF2] p-4 text-amber-950">
-            <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"/>
-            <div><p className="text-sm font-extrabold">Pemesanan belum dibuka</p><p className="mt-1 text-xs leading-5 text-amber-900/80">YUKU sedang menyiapkan alur pemeriksaan dokumen, jadwal, transaksi, dan perlindungan pengguna untuk kategori jasa profesional.</p></div>
-          </div>
+              <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400"/>
+            </article>)}
+          </section>}
+
+          {tab === 'portfolio' && <section className="py-8 text-center">
+            <ImageIcon className="mx-auto h-9 w-9 text-[#A98AC8]"/>
+            <h2 className="mt-3 text-base font-extrabold text-slate-900">Portofolio belum tersedia</h2>
+            <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-slate-500">Data portofolio khusus penyedia jasa belum tersedia pada database saat ini. Kami tidak menampilkan foto contoh sebagai karya asli.</p>
+          </section>}
+
+          {tab === 'reviews' && <section className="py-8 text-center">
+            <Star className="mx-auto h-9 w-9 text-[#A98AC8]"/>
+            <h2 className="mt-3 text-base font-extrabold text-slate-900">Ulasan belum tersedia</h2>
+            <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-slate-500">Rating dan ulasan khusus jasa profesional belum tersedia. Nilai ulasan tidak akan dibuat atau diambil dari kategori lain.</p>
+          </section>}
         </section>
-      </div>
-      <div className="mx-auto mt-6 max-w-5xl px-3 sm:px-6">
-        <button onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-4 text-xs font-bold text-[#6819C8] transition hover:bg-[#F8F3FC]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
+
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-[#FFFBF2] p-4 text-amber-950">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"/>
+          <div><p className="text-sm font-extrabold">Pemesanan belum dibuka</p><p className="mt-1 text-xs leading-5 text-amber-900/80">Profil dan layanan ditampilkan berdasarkan data yang telah disetujui YUKU. Fitur chat pemesanan, jadwal, transaksi, dan pembayaran jasa profesional belum aktif.</p></div>
+        </div>
+        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
       </div>
     </main>
   );

@@ -12,12 +12,6 @@ alter table public.professional_provider_earnings
   add constraint professional_provider_earnings_status_check
   check (status in ('held','available','allocated','partially_paid','paid','voided'));
 
-grant select on public.professional_provider_earnings,
-  public.professional_provider_payout_requests,
-  public.professional_provider_payout_allocations,
-  public.professional_provider_payout_status_history
-to authenticated;
-
 create table if not exists public.professional_provider_payout_status_history (
   id uuid primary key default gen_random_uuid(),
   payout_request_id uuid not null references public.professional_provider_payout_requests(id) on delete restrict,
@@ -32,6 +26,13 @@ create table if not exists public.professional_provider_payout_status_history (
 
 create index if not exists professional_provider_payout_history_request_idx
   on public.professional_provider_payout_status_history(payout_request_id, created_at desc);
+
+grant select on public.professional_provider_earnings,
+  public.professional_provider_payout_requests,
+  public.professional_provider_payout_allocations,
+  public.professional_provider_payout_status_history
+to authenticated;
+
 
 alter table public.professional_provider_payout_status_history enable row level security;
 

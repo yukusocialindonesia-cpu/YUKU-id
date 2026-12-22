@@ -152,7 +152,7 @@ begin
     select id, available_amount
     from public.professional_provider_earnings
     where provider_id = v_actor
-      and status in ('available', 'partially_allocated')
+      and status in ('available', 'partially_allocated', 'partially_paid')
       and available_amount > 0
     order by created_at asc, id asc
     for update
@@ -171,6 +171,7 @@ begin
         allocated_amount = allocated_amount + v_take,
         status = case
           when available_amount - v_take > 0 then 'partially_allocated'
+          when paid_amount > 0 then 'partially_paid'
           else 'allocated'
         end,
         updated_at = now()
@@ -299,6 +300,8 @@ begin
       set allocated_amount = allocated_amount - v_allocation.allocated_amount,
           paid_amount = paid_amount + v_allocation.allocated_amount,
           status = case
+            when held_amount > 0 then 'held'
+            when available_amount > 0 or allocated_amount - v_allocation.allocated_amount > 0 then 'partially_allocated'
             when paid_amount + v_allocation.allocated_amount >= provider_share_amount then 'paid'
             else 'partially_paid'
           end,
@@ -330,9 +333,12 @@ begin
       set allocated_amount = allocated_amount - v_allocation.allocated_amount,
           available_amount = available_amount + v_allocation.allocated_amount,
           status = case
-            when available_amount + v_allocation.allocated_amount > 0
-             and allocated_amount - v_allocation.allocated_amount > 0 then 'partially_allocated'
-            else 'available'
+            when held_amount > 0 then 'held'
+            when allocated_amount - v_allocation.allocated_amount > 0 then 'partially_allocated'
+            when available_amount + v_allocation.allocated_amount > 0 and paid_amount > 0 then 'partially_paid'
+            when available_amount + v_allocation.allocated_amount > 0 then 'available'
+            when paid_amount > 0 then 'paid'
+            else 'held'
           end,
           updated_at = now()
       where id = v_allocation.earning_id;

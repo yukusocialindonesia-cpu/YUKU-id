@@ -104,3 +104,24 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 The owner-approved product rules are recorded in [PROFESSIONAL-SERVICES-BOOKING-PRODUCT-DECISIONS.md](./PROFESSIONAL-SERVICES-BOOKING-PRODUCT-DECISIONS.md). The first release is limited to per-hour, per-session, and per-day services; project services remain checkout-disabled. The approved fee is 20% YUKU / 80% provider. Provider completion requires evidence, customer confirmation is due within 24 hours, and any open dispute blocks escrow release. Automatic completion is permitted only after the 24-hour window, with required evidence and no open/investigating report.
 
 These approvals resolve the fee and completion-authority decisions, but do not resolve the unit-specific cancellation/no-show schedule or the exact daily working-hours contract. Those remain release blockers and must not be guessed. No checkout CTA, payment route, or production feature flag is enabled by this decision record.
+
+
+## Phase A implementation status — 2026-12-23
+
+A non-enabling additive migration has been committed on the feature branch:
+
+`supabase/migrations/20261223090000_professional_booking_phase_a_snapshot_columns.sql`
+
+It adds:
+- `booking_kind` defaulting to `activity`;
+- nullable FK `professional_talent_service_id`;
+- nullable service/category/pricing/mode/timezone/scope and policy-version snapshot columns;
+- guarded check constraints and lookup indexes.
+
+Safety boundaries:
+- `activity_category_id` remains NOT NULL;
+- no professional booking can yet be inserted through the supported flow;
+- no RPC, payment route, escrow release, refund, or payout behavior is enabled;
+- no Production migration has been applied.
+
+This migration is a schema foundation only. Before it can be applied anywhere, validate it against a clean database built from the full migration history, then test existing activity booking inserts and all relevant trigger/function dependencies. The next implementation phase must add the dedicated professional RPC and booking-kind-aware trigger/consumer logic as a coordinated change; this foundation must not be mistaken for a bookable feature.

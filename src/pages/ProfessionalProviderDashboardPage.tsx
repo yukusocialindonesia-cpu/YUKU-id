@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power } from 'lucide-react';
+import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power, Camera, Upload } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
+import { compressProfileImage } from '../utils/compressProfileImage';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
-interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; is_profile_complete: boolean; review_status: string; }
+interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; avatar_url: string | null; is_profile_complete: boolean; review_status: string; }
 interface Application { id: string; subcategory_id: string; status: string; admin_note: string | null; created_at: string; service_city: string; rate_amount: number; pricing_unit: string; }
 interface Listing { id: string; subcategory_id: string; approval_status: string; is_active: boolean; service_city: string; rate_amount: number; pricing_unit: string; service_description: string; delivery_modes: string[]; }
 interface ServiceLabel { id: string; title: string; }
@@ -29,13 +30,17 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [refreshKey, setRefreshKey] = useState(0);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [toggleError, setToggleError] = useState('');
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [avatarSaving, setAvatarSaving] = useState(false);
+  const [avatarMessage, setAvatarMessage] = useState('');
 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true); setError('');
     const [profileResult, applicationResult, listingResult, categoryResult] = await Promise.all([
       supabase.from('professional_provider_profiles')
-        .select('user_id,display_name,city,headline,bio,is_profile_complete,review_status')
+        .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
         .eq('user_id', user.id).maybeSingle(),
       supabase.from('professional_service_applications')
         .select('id,subcategory_id,status,admin_note,created_at,service_city,rate_amount,pricing_unit')
@@ -58,6 +63,35 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   }, [user?.id]);
 
   useEffect(() => { if (!isAuthLoading) void load(); }, [isAuthLoading, load, refreshKey]);
+
+  useEffect(() => {
+    if (!avatarFile) { setAvatarPreview(null); return; }
+    const url = URL.createObjectURL(avatarFile);
+    setAvatarPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [avatarFile]);
+
+  const saveAvatar = async () => {
+    if (!user || !profile || !avatarFile || avatarSaving) return;
+    setAvatarSaving(true);
+    setAvatarMessage('');
+    let uploadedPath: string | null = null;
+    try {
+      const compressed = await compressProfileImage(avatarFile);
+      uploadedPath = `${user.id}/professional-avatar-${Date.now()}.webp`;
+      const { error: uploadError } = await supabase.storage.from('avatars').upload(uploadedPath, compressed, { contentType: 'image/webp', cacheControl: '3600', upsert: false });
+      if (uploadError) throw uploadError;
+      const { data: publicData } = supabase.storage.from('avatars').getPublicUrl(uploadedPath);
+      const { error: updateError } = await supabase.from('professional_provider_profiles').update({ avatar_url: publicData.publicUrl }).eq('user_id', user.id);
+      if (updateError) throw updateError;
+      setProfile((current) => current ? { ...current, avatar_url: publicData.publicUrl } : current);
+      setAvatarFile(null);
+      setAvatarMessage('Foto profil berhasil diperbarui dan akan tampil di kartu Profesional Pilihan.');
+    } catch (err) {
+      if (uploadedPath) await supabase.storage.from('avatars').remove([uploadedPath]);
+      setAvatarMessage(err instanceof Error ? err.message : 'Foto belum berhasil disimpan. Coba lagi.');
+    } finally { setAvatarSaving(false); }
+  };
 
   const toggleListing = async (item: Listing) => {
     if (item.approval_status !== 'approved' || togglingId) return;
@@ -100,6 +134,26 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Perlu perhatian</p><p className="mt-1 text-2xl font-extrabold text-amber-600">{pending}</p></div>
         <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Layanan disetujui</p><p className="mt-1 text-2xl font-extrabold text-emerald-700">{approved.length}</p></div>
         <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Aktif di katalog</p><p className="mt-1 text-2xl font-extrabold text-violet-700">{active.length}</p></div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <h2 className="text-sm font-extrabold text-slate-900">Foto profil profesional</h2>
+        <p className="mt-1 text-[11px] leading-relaxed text-slate-500">Foto ini tampil di kartu penyedia pada halaman Profesional Pilihan. Gunakan foto diri yang jelas, bukan foto KTP.</p>
+        <div className="mt-3 flex items-center gap-3">
+          <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl bg-violet-50 ring-1 ring-violet-100">
+            {(avatarPreview || profile?.avatar_url) ? <img src={avatarPreview || profile?.avatar_url || ''} alt="Pratinjau foto profil profesional" className="h-full w-full object-cover" /> : <div className="flex h-full w-full flex-col items-center justify-center text-violet-500"><Camera className="h-6 w-6"/><span className="mt-1 text-[9px] font-semibold">Belum ada foto</span></div>}
+          </div>
+          <div className="min-w-0 flex-1">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">
+              <Upload className="h-4 w-4"/> {avatarFile ? 'Ganti pilihan foto' : profile?.avatar_url ? 'Ganti foto' : 'Pilih foto'}
+              <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => { const file = event.target.files?.[0] || null; setAvatarMessage(''); setAvatarFile(file); event.currentTarget.value = ''; }} />
+            </label>
+            <p className="mt-1.5 text-[10px] text-slate-500">JPG, PNG, WebP · maksimal 10 MB</p>
+          </div>
+        </div>
+        {avatarMessage && <p role="status" className="mt-3 rounded-lg bg-slate-50 p-2.5 text-[10px] text-slate-700">{avatarMessage}</p>}
+        {avatarFile && <button type="button" disabled={avatarSaving || !profile} onClick={() => void saveAvatar()} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{avatarSaving ? 'Menyimpan foto...' : 'Simpan foto profil'}</button>}
+        {!profile && <p className="mt-2 text-[10px] text-amber-700">Profil penyedia belum tersedia. Lengkapi pengajuan terlebih dahulu.</p>}
       </section>
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">

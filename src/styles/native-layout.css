@@ -1139,35 +1139,35 @@ html:not(.native-app) .yuku-app-home {
 }
 .native-app .yuku-professional-provider-card {
   box-sizing: border-box; align-items: stretch !important; gap: 0 !important;
-  padding: 11px !important; border-radius: 18px !important;
-  border-color: #E9E1F0 !important; background: #FFFFFF !important;
-  box-shadow: 0 3px 12px rgba(48, 16, 83, .055) !important;
+  padding: 10px !important; border-radius: 20px !important;
+  border: 1px solid #E9E1F0 !important; background: #FFFFFF !important;
+  box-shadow: 0 5px 18px rgba(48, 16, 83, .075), 0 1px 3px rgba(48, 16, 83, .035) !important;
 }
 .native-app .yuku-professional-provider-main {
-  display: flex; min-width: 0; align-items: flex-start; gap: 11px;
+  display: flex; min-width: 0; align-items: flex-start; gap: 12px;
 }
 .native-app .yuku-professional-provider-avatar {
-  display: block; width: 108px !important; height: 120px !important;
-  flex: 0 0 108px !important; border-radius: 14px !important;
-  object-fit: cover; background: #F1EBF7;
+  display: block; width: 112px !important; height: 128px !important;
+  flex: 0 0 112px !important; border-radius: 16px !important;
+  object-fit: cover; object-position: center; background: #F1EBF7;
 }
 .native-app .yuku-professional-provider-avatar--empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 4px; color: #6819C8; font-size: 8px; font-weight: 700;
+  gap: 5px; color: #6819C8; font-size: 9px; font-weight: 750;
 }
-.native-app .yuku-professional-provider-info { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 4px; }
+.native-app .yuku-professional-provider-info { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 6px; padding-top: 2px; }
 .native-app .yuku-professional-provider-name {
-  display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 4px 6px;
-  color: #292333; font-size: clamp(13px, 3.8vw, 15px); font-weight: 850; line-height: 1.2;
+  display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 5px 6px;
+  color: #292333; font-size: clamp(14px, 3.9vw, 16px); font-weight: 900; line-height: 1.2;
 }
 .native-app .yuku-professional-provider-name > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .native-app .yuku-professional-provider-verified {
   display: inline-flex; flex: 0 0 auto; align-items: center; gap: 3px;
-  border-radius: 999px; background: #F2EAFB; padding: 3px 6px;
-  color: #6819C8; font-size: 8px; font-weight: 750; line-height: 1;
+  border-radius: 999px; background: #F2EAFB; padding: 4px 7px;
+  color: #6819C8; font-size: 8px; font-weight: 800; line-height: 1;
 }
 .native-app .yuku-professional-provider-specialty {
-  color: #6819C8; font-size: 10px; font-weight: 750; line-height: 1.3;
+  color: #6819C8; font-size: 11px; font-weight: 800; line-height: 1.3;
   overflow-wrap: anywhere;
 }
 .native-app .yuku-professional-provider-headline {
@@ -1183,8 +1183,8 @@ html:not(.native-app) .yuku-app-home {
   display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;
 }
 .native-app .yuku-professional-provider-modes > span {
-  display: inline-flex; min-height: 22px; align-items: center; justify-content: center;
-  border-radius: 999px; padding: 4px 8px; font-size: 9px; font-weight: 750; line-height: 1;
+  display: inline-flex; min-height: 23px; align-items: center; justify-content: center;
+  border-radius: 999px; padding: 4px 9px; font-size: 9px; font-weight: 800; line-height: 1;
 }
 .native-app .yuku-professional-provider-modes > .is-online { background: #E8F7EF; color: #16834A; }
 .native-app .yuku-professional-provider-modes > .is-offline { background: #F0EFF4; color: #5D586B; }
@@ -1198,12 +1198,12 @@ html:not(.native-app) .yuku-app-home {
   font-weight: 900; line-height: 1.2; overflow-wrap: anywhere;
 }
 .native-app .yuku-professional-provider-cta {
-  display: inline-flex; min-height: 37px; flex: 0 0 auto; align-items: center;
-  justify-content: center; gap: 5px; border-radius: 11px;
-  background: #6819C8; padding: 0 12px; color: #FFFFFF;
+  display: inline-flex; min-height: 40px; flex: 0 0 auto; align-items: center;
+  justify-content: center; gap: 5px; border-radius: 12px;
+  background: linear-gradient(110deg, #6819C8, #5210A4); padding: 0 14px; color: #FFFFFF;
   font-size: 10px; font-weight: 850; white-space: nowrap;
 }
-.native-app .yuku-professional-provider-skeleton { min-height: 104px; }
+.native-app .yuku-professional-provider-skeleton { min-height: 112px; }
 .native-app .yuku-professional-trust {
   margin-top: 13px !important; padding: 10px !important; gap: 8px !important;
   border-radius: 14px !important; background: #FBF8FE !important;
@@ -1220,7 +1220,7 @@ html:not(.native-app) .yuku-app-home {
   .native-app .yuku-professional-category-grid > button { min-height: 72px !important; }
   .native-app .yuku-professional-provider-card { gap: 8px !important; padding: 9px !important; }
   .native-app .yuku-professional-provider-avatar {
-    width: 92px !important; height: 104px !important; flex-basis: 92px !important;
+    width: 96px !important; height: 112px !important; flex-basis: 96px !important;
   }
 }
 @media (min-width: 640px) {

@@ -21,6 +21,8 @@ create table if not exists public.professional_provider_earnings (
   updated_at timestamptz not null default now(),
   constraint professional_provider_earnings_split_check
     check (gross_amount = platform_fee_amount + provider_share_amount),
+  constraint professional_provider_earnings_platform_fee_check
+    check (platform_fee_amount = floor(gross_amount * 0.20)::bigint),
   constraint professional_provider_earnings_provider_share_check
     check (held_amount + available_amount + allocated_amount + paid_amount <= provider_share_amount)
 );
@@ -98,6 +100,9 @@ create policy professional_provider_payout_allocations_owner_or_finance_read
     exists (
       select 1
       from public.professional_provider_earnings e
+      join public.professional_provider_payout_requests p
+        on p.id = payout_request_id
+       and p.provider_id = e.provider_id
       where e.id = earning_id
         and e.provider_id = auth.uid()
     )

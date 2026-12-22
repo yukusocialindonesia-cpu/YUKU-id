@@ -293,6 +293,8 @@ export default function App() {
         return <ProfessionalServicesPage onNavigate={handleNavigate} />;
       case '/daftar-jasa-profesional':
         return <ProfessionalServiceApplicationPage onNavigate={handleNavigate} />;
+      case '/dashboard-jasa-profesional':
+        return <ProfessionalProviderDashboardPage onNavigate={handleNavigate} />;
       case '/jasa-profesional/:id':
         return <ProfessionalProviderProfilePage providerId={activeProfessionalProviderId} onNavigate={handleNavigate} />;
       case '/komunitas':

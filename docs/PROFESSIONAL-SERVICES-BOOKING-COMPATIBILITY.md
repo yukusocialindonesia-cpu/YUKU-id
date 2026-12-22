@@ -142,3 +142,5 @@ Still not implemented and must not be represented as operational:
 - Full service listing edit/re-review workflow.
 
 The current Production schema does not yet contain the pending profile-change proposal table/function from this feature branch. The branch changes therefore require clean migration-chain validation and staging deployment before this UI can work end-to-end. No Production schema changes were made. Do not merge or enable Professional Services checkout based only on these dashboard profile-review improvements.
+
+The provider dashboard also reads the existing application status-history table under its owner-scoped RLS policy and displays the actual applicant/Admin/system timeline and Admin notes for each application. This is an application-review history only; it is not a booking or work-delivery history.

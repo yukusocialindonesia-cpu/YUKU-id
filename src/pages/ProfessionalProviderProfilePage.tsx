@@ -139,15 +139,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             </div>
             <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi.'}</p>
           </section>
-          <section className="rounded-[24px] border border-[#EAE4F0] bg-white p-5 shadow-[0_10px_28px_rgba(48,16,83,0.045)] sm:p-6">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#6819C8]"><ShieldCheck className="h-5 w-5"/></span>
-              <div>
-                <h2 className="text-sm font-extrabold text-slate-900">Profil Disetujui YUKU</h2>
-                <p className="mt-1.5 text-xs leading-6 text-slate-500">Profil penyedia telah ditinjau dan disetujui untuk ditampilkan di YUKU.</p>
-              </div>
-            </div>
-          </section>
         </aside>
 
         <section className="min-w-0 space-y-3">

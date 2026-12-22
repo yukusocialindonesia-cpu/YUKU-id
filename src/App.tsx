@@ -50,6 +50,7 @@ const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute 
   if (pathname === '/talent') return '/talent';
   if (pathname === '/jasa-profesional') return '/jasa-profesional';
   if (pathname === '/daftar-jasa-profesional') return '/daftar-jasa-profesional';
+  if (pathname === '/dashboard-jasa-profesional') return '/dashboard-jasa-profesional';
   if (pathname.startsWith('/jasa-profesional/')) return '/jasa-profesional/:id';
   if (pathname === '/komunitas') return '/komunitas';
   if (pathname.startsWith('/talent/')) return '/talent/:id';

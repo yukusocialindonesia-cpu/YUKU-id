@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { Capacitor } from '@capacitor/core';
 import { AppRoute } from '../types/navigation';
 import { formatProfessionalRate } from '../lib/professionalServicePricing';
 
@@ -30,6 +31,7 @@ interface ProviderProfile {
 const verificationLabel: Record<string, string> = { identity: 'Standar pemeriksaan identitas', reference: 'Standar pemeriksaan referensi', credential: 'Standar pemeriksaan kompetensi', license: 'Wajib pemeriksaan izin profesi' };
 
 export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, onNavigate }) => {
+  const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [services, setServices] = useState<ProviderService[]>([]);
   const [loading, setLoading] = useState(true);
@@ -104,15 +106,15 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   );
 
   return (
-    <main className="min-h-screen w-full min-w-0 bg-[#F8F6FB] pb-10">
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[34px] border-white/[0.08]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-fuchsia-300/10 blur-3xl" />
-        <div className="relative mx-auto max-w-5xl px-4 pb-9 pt-3 sm:px-6 sm:pb-11 sm:pt-5">
-          <button onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white transition hover:bg-white/15">
+    <main className={`min-h-screen w-full min-w-0 pb-10 ${isAndroidNative ? "bg-white pb-28" : "bg-[#F8F6FB]"}`}>
+      <header className={`relative overflow-hidden ${isAndroidNative ? "border-b border-[#EEE7F5] bg-white text-slate-900" : "bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] text-white"}`}>
+        {!isAndroidNative && <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[34px] border-white/[0.08]" />}
+        {!isAndroidNative && <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-fuchsia-300/10 blur-3xl" />}
+        <div className={`relative mx-auto max-w-5xl px-4 sm:px-6 ${isAndroidNative ? "pb-4 pt-3" : "pb-9 pt-3 sm:pb-11 sm:pt-5"}`}>
+          <button onClick={() => onNavigate('/jasa-profesional')} className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-xs font-semibold transition ${isAndroidNative ? "border border-[#E9E2F0] bg-white text-[#6819C8]" : "border border-white/20 bg-white/10 text-white hover:bg-white/15"}`}>
             <ArrowLeft className="h-4 w-4"/> Kembali ke Jasa Profesional
           </button>
-          <div className="mt-5 flex items-center gap-4 rounded-[26px] border border-white/15 bg-white/[0.08] p-3.5 backdrop-blur-sm sm:mt-6 sm:gap-6 sm:p-5">
+          <div className={`flex items-center gap-4 rounded-[24px] p-3.5 sm:gap-6 sm:p-5 ${isAndroidNative ? "mt-3 border border-[#E9E2F0] bg-[#FBF8FE]" : "mt-5 border border-white/15 bg-white/[0.08] backdrop-blur-sm sm:mt-6"}`}>
             {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-20 w-20 shrink-0 rounded-[22px] border-2 border-white/50 bg-white/10 object-cover shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px]"/> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[22px] border-2 border-white/40 bg-white/15 text-2xl font-black text-white shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px] sm:text-3xl">{profile.display_name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "Y"}</span>}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +132,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         </div>
       </header>
 
-      <div className="mx-auto -mt-4 grid max-w-5xl grid-cols-1 items-start gap-4 px-3 sm:-mt-5 sm:gap-5 sm:px-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
+      <div className={`mx-auto grid max-w-5xl grid-cols-1 items-start gap-4 px-3 sm:gap-5 sm:px-6 ${isAndroidNative ? "mt-4" : "-mt-4 sm:-mt-5 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]"}`}>
         <aside className="space-y-4">
           <section className="rounded-[24px] border border-[#EAE4F0] bg-white p-5 shadow-[0_10px_28px_rgba(48,16,83,0.055)] sm:p-6">
             <div className="flex items-center justify-between gap-3">

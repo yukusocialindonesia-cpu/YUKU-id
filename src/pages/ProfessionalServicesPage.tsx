@@ -260,7 +260,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
               const selected = selectedGroup === group.id;
               return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isAndroidNative ? 'h-8 w-8' : ''} ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
-                <span className="line-clamp-2 text-xs font-extrabold text-slate-800">{group.title}</span>
+                <span className={`${isAndroidNative ? "w-full text-center text-[10px] leading-3 [overflow-wrap:anywhere]" : "text-xs"} line-clamp-2 font-extrabold text-slate-800`}>{group.title}</span>
               </button>;
             })}
           </div>

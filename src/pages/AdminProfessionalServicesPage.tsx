@@ -297,10 +297,10 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
             <button type="button" disabled={page === 0 || loading} onClick={() => setPage((current) => Math.max(0, current - 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700 disabled:opacity-40">Sebelumnya</button>
             <span className="text-[10px] font-semibold text-slate-600">{page + 1}/{totalPages}</span>
             <button type="button" disabled={page + 1 >= totalPages || loading} onClick={() => setPage((current) => Math.min(totalPages - 1, current + 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-700 disabled:opacity-40">Berikutnya</button>
-            </>
-        )}
-      </div>
+          </div>
         </div>}
+        </>
+        )}
       </div>
     </main>
   );

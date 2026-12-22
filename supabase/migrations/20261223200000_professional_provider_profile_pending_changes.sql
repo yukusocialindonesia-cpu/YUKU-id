@@ -75,8 +75,9 @@ begin
      ) then
     new.reviewed_by := auth.uid();
     new.reviewed_at := now();
-  elsif auth.uid() is not null then
-    raise exception 'Perubahan profil hanya dapat dilakukan pemilik atau melalui persetujuan Admin.' using errcode = '42501';
+  elsif auth.uid() is not null
+     and not (public.is_super_admin() or public.has_admin_permission('talent')) then
+    raise exception 'Perubahan profil hanya dapat dilakukan pemilik atau Admin berwenang.' using errcode = '42501';
   end if;
 
   new.updated_at := now();

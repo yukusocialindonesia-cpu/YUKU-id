@@ -42,10 +42,12 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
       setError('');
       const { data, error: queryError } = await supabase
         .from('professional_talent_services')
-        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, category:professional_service_categories!inner(title)), provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, bio, is_profile_complete, review_status)')
+        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, is_active, category:professional_service_categories!inner(title, is_active)), provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, bio, is_profile_complete, review_status)')
         .eq('provider_id', providerId)
         .eq('provider.is_profile_complete', true)
         .eq('provider.review_status', 'approved')
+        .eq('subcategory.is_active', true)
+        .eq('subcategory.category.is_active', true)
         .eq('approval_status', 'approved')
         .eq('is_active', true);
 

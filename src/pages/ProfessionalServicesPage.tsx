@@ -130,6 +130,21 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     setLoadingMoreProviders(false);
   };
 
+  const hasProviderFilters = Boolean(
+    query.trim() ||
+    cityQuery.trim() ||
+    selectedGroup !== 'all' ||
+    selectedSubcategory ||
+    mode !== 'all'
+  );
+
+  // When a search/filter is active, inspect subsequent pages automatically so
+  // matching providers are not hidden merely because they are beyond page one.
+  useEffect(() => {
+    if (!hasProviderFilters || loading || loadingMoreProviders || providerError || providers.length >= providerCount) return;
+    void loadMoreProviders();
+  }, [hasProviderFilters, loading, loadingMoreProviders, providerError, providers.length, providerCount]);
+
   const visibleGroups = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('id');
     return groups

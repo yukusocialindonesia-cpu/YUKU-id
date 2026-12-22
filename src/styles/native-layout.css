@@ -1173,11 +1173,6 @@ html:not(.native-app) .yuku-app-home {
   font-size: 10px !important; line-height: 1.4 !important;
 }
 @media (max-width: 359px) {
-  .native-app .yuku-professional-categories .yuku-professional-category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-  .native-app .yuku-professional-category-grid > button { min-height: 74px !important; padding-inline: 3px !important; }
-  .native-app .yuku-professional-category-grid > button > span:last-child { font-size: 10px !important; }
   .native-app .yuku-professional-provider-card { gap: 8px !important; padding: 9px !important; }
   .native-app .yuku-professional-provider-card > img,
   .native-app .yuku-professional-provider-card > span:first-child {

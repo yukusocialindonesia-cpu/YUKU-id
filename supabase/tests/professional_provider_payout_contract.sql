@@ -6,6 +6,8 @@ DECLARE
   v_admin text;
   v_policy_count integer;
   v_release_gate_blocked boolean := false;
+  v_report_validation text;
+  v_admin_resolution text;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL
      OR to_regclass('public.professional_provider_payout_requests') IS NULL
@@ -150,6 +152,30 @@ BEGIN
       AND position('floor(' IN lower(pg_get_constraintdef(oid))) = 0
   ) THEN
     RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint must use the same integer rounding as the legacy booking ledger.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.validate_booking_report_and_hold()'::regprocedure)
+  INTO v_report_validation;
+  SELECT pg_get_functiondef('public.admin_resolve_report(uuid,public.report_status_type,text,boolean)'::regprocedure)
+  INTO v_admin_resolution;
+
+  IF position('professional_provider_id_snapshot' IN v_report_validation) = 0
+     OR position('professional_service' IN v_report_validation) = 0
+     OR position('professional_provider_id_snapshot' IN v_admin_resolution) = 0
+     OR position('professional_provider_earnings' IN v_admin_resolution) = 0
+     OR position('disputed_available_amount' IN v_admin_resolution) = 0
+     OR NOT EXISTS (
+       SELECT 1
+       FROM pg_trigger t
+       JOIN pg_class c ON c.oid = t.tgrelid
+       JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = 'reports_complaints'
+         AND t.tgname = 'trg_hold_professional_provider_earnings_when_reported'
+         AND NOT t.tgisinternal
+         AND t.tgenabled = 'O'
+     ) THEN
+    RAISE EXCEPTION 'Professional booking reports must validate the snapshotted provider and hold/restore provider earnings through Admin resolution.';
   END IF;
 END;
 $test$;

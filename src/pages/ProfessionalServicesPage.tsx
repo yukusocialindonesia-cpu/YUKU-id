@@ -216,10 +216,10 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <input aria-label="Cari kota layanan" value={cityQuery} onChange={(event) => { setCityQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari kota layanan..." className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
             {cityQuery && <button type="button" aria-label="Hapus pencarian kota" onClick={() => setCityQuery('')} className="text-xs font-bold text-[#6819C8]">Hapus</button>}
           </div>
-          <div className={`flex flex-nowrap items-center gap-2 overflow-x-auto ${isAndroidNative ? 'mt-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'mt-3 flex-wrap'}`}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`min-h-10 shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${selectedGroup === 'all' && !selectedSubcategory ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-sm' : 'border-[#ECE7F1] bg-white text-slate-600'}`}>Semua kategori</button>
+          <div className="mt-2 flex w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`min-h-9 shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold transition ${selectedGroup === 'all' && !selectedSubcategory ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-sm' : 'border-[#ECE7F1] bg-white text-slate-600'}`}>Semua kategori</button>
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`min-h-10 shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`min-h-9 shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua metode' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}

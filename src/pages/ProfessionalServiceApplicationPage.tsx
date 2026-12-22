@@ -271,6 +271,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
 
     setSubmitting(true);
     const uploadedPaths: string[] = [];
+    let applicationWriteAttempted = false;
     try {
       const { error: profileSaveError } = await supabase.from('professional_provider_profiles').upsert({
         user_id: user.id,
@@ -324,6 +325,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         verification_checked_by: null,
         verification_checked_at: null,
       };
+      applicationWriteAttempted = true;
       if (editingApplicationId) {
         const { data: updatedApplication, error: updateError } = await supabase
           .from('professional_service_applications')
@@ -399,15 +401,27 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       await load();
     } catch (err) {
       let rollbackCleanupFailed = false;
-      if (uploadedPaths.length) {
-        const { error: rollbackError } = await supabase.storage
-          .from('professional-service-documents')
-          .remove(uploadedPaths);
-        rollbackCleanupFailed = Boolean(rollbackError);
+      // Once a database write has been attempted, its outcome may be ambiguous
+      // (for example, a network interruption after the server committed). Keep
+      // uploaded files rather than risk deleting documents now referenced by a
+      // successfully saved application. Admin reconciliation can clean orphans.
+      if (uploadedPaths.length && !applicationWriteAttempted) {
+        try {
+          const { error: rollbackError } = await supabase.storage
+            .from('professional-service-documents')
+            .remove(uploadedPaths);
+          rollbackCleanupFailed = Boolean(rollbackError);
+        } catch {
+          rollbackCleanupFailed = true;
+        }
       }
       setError(
         (err instanceof Error ? err.message : 'Terjadi kesalahan saat mengirim pengajuan.')
-        + (rollbackCleanupFailed ? ' Sebagian dokumen sementara belum berhasil dibersihkan dan perlu ditinjau Admin.' : ''),
+        + (applicationWriteAttempted
+          ? ' Status penyimpanan belum dapat dipastikan. Dokumen baru dipertahankan agar tidak terhapus; periksa riwayat sebelum mencoba mengirim ulang.'
+          : rollbackCleanupFailed
+            ? ' Sebagian dokumen sementara belum berhasil dibersihkan dan perlu ditinjau Admin.'
+            : ''),
       );
     } finally {
       submitLockRef.current = false;

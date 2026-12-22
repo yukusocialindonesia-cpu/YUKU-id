@@ -266,7 +266,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {(!isAndroidNative || selectedGroup !== 'all') && <section className={`sm:mt-10 ${isAndroidNative ? 'mt-3' : 'mt-8'}`}>
+        {(!isAndroidNative || selectedGroup !== 'all') && <section className={`yuku-professional-subcategories sm:mt-10 ${isAndroidNative ? 'mt-3' : 'mt-8'}`}>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>

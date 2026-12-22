@@ -261,19 +261,32 @@ begin
 
     -- Lock source bookings first, matching dispute handlers' booking-first order.
     for v_booking in
-      select b.id, b.status
+      select b.id, b.status, b.booking_kind,
+             e.provider_id as earning_provider_id,
+             s.provider_id as service_provider_id
       from public.bookings b
+      join public.professional_provider_earnings e
+        on e.booking_id = b.id
       join public.professional_provider_payout_allocations a
-        on a.earning_id in (
-          select e.id from public.professional_provider_earnings e
-          where e.booking_id = b.id
-        )
+        on a.earning_id = e.id
+      join public.professional_talent_services s
+        on s.id = b.professional_talent_service_id
       where a.payout_request_id = v_payout.id
         and a.status = 'reserved'
       order by b.id
       for update of b
     loop
-      if v_booking.status::text = 'disputed_hold' then
+      if v_booking.booking_kind::text <> 'professional_service'
+         or v_booking.earning_provider_id <> v_payout.provider_id
+         or v_booking.service_provider_id <> v_payout.provider_id then
+        raise exception 'Identitas booking dan penyedia pada alokasi pencairan tidak cocok.';
+      elsif v_booking.status::text = 'disputed_hold'
+         or exists (
+           select 1
+           from public.reports_complaints rc
+           where rc.booking_id = v_booking.id
+             and rc.status::text in ('open', 'investigating')
+         ) then
         raise exception 'Pencairan ditahan karena booking terkait sedang disengketakan.';
       elsif v_booking.status::text <> 'completed' then
         raise exception 'Pencairan ditahan karena pekerjaan belum berstatus selesai.';

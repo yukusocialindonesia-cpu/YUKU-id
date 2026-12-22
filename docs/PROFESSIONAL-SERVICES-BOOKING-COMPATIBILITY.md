@@ -308,3 +308,15 @@ Until these consumer and trigger migrations exist, Professional Services checkou
 Added `supabase/migrations/20261223130000_professional_booking_release_gate.sql`. Its first-order `BEFORE INSERT OR UPDATE` trigger rejects any row whose `booking_kind` is `professional_service` with a clear "not yet opened" error. The trigger function is not directly executable through the Data API.
 
 This is deliberate defense-in-depth: while the payment-ledger trigger and report/dispute participants still assume legacy Talent identity, a direct database insert must not create a Professional Services booking that cannot be paid, reported, refunded or settled safely. Remove this gate only in the same release as the fully integrated provider-aware booking and finance consumers. The gate is feature-branch-only and has not been applied to Production.
+
+
+## Provider-aware report participant and earnings hold foundation
+
+Added a follow-on migration that:
+- Snapshots `professional_provider_id_snapshot` on each future professional booking (the trusted booking RPC must populate it); the provider snapshot is required by a NOT VALID check for all future professional rows.
+- Keeps activity-booking report participant validation unchanged, while Professional Services report validation uses the immutable customer/provider participant snapshot.
+- Moves any Professional Provider earnings already marked available into a tracked disputed hold when a report is opened or moved to investigating. Allocated payout funds remain allocated but the Admin payout completion RPC blocks transfer while an active report exists.
+- Restores only the amount moved from available to held when Admin resolves the last active report without retaining a hold; it does not create, release, or pay any new earnings.
+- Preserves the existing Talent earnings/referral restoration branch for activity bookings.
+
+The payout completion check now also requires the booking's immutable provider snapshot to match both the payout provider and the provider recorded on the earnings/service listing. This migration remains branch-only, and the global Professional Services booking release gate remains active.

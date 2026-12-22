@@ -24,6 +24,14 @@ create policy professional_provider_profile_pending_changes_admin_read
   for select to authenticated
   using (public.is_super_admin() or public.has_admin_permission('talent'));
 
+
+drop policy if exists professional_provider_profile_pending_changes_owner_read
+  on public.professional_provider_profile_pending_changes;
+create policy professional_provider_profile_pending_changes_owner_read
+  on public.professional_provider_profile_pending_changes
+  for select to authenticated
+  using (provider_id = auth.uid());
+
 create table if not exists public.professional_provider_profile_pending_change_history (
   id uuid primary key default gen_random_uuid(),
   provider_id uuid not null references public.professional_provider_profiles(user_id) on delete cascade,

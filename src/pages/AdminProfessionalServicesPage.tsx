@@ -40,6 +40,15 @@ interface ProfileReviewRow {
   updated_at: string;
   professional_talent_services: { id: string; approval_status: string; is_active: boolean }[];
 }
+interface ProfileChangeAuditEntry {
+  id: string;
+  provider_id: string;
+  actor_id: string | null;
+  changed_fields: string[];
+  before_values: Record<string, unknown>;
+  after_values: Record<string, unknown>;
+  changed_at: string;
+}
 interface StatusHistoryEntry {
   id: string;
   application_id: string;
@@ -57,6 +66,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const [authorized, setAuthorized] = useState<boolean | null>(null);
   const [rows, setRows] = useState<ApplicationRow[]>([]);
   const [profileRows, setProfileRows] = useState<ProfileReviewRow[]>([]);
+  const [profileChangeHistory, setProfileChangeHistory] = useState<Record<string, ProfileChangeAuditEntry[]>>({});
   const [profileReviewNotes, setProfileReviewNotes] = useState<Record<string, string>>({});
   const [activeQueue, setActiveQueue] = useState<'applications' | 'profiles'>('applications');
   const [actingProfileId, setActingProfileId] = useState<string | null>(null);
@@ -149,7 +159,24 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
           ? profile.professional_talent_services
           : profile.professional_talent_services ? [profile.professional_talent_services] : [],
       }));
-      setProfileRows([...uniqueProfiles.values()]);
+      const nextProfiles = [...uniqueProfiles.values()];
+      setProfileRows(nextProfiles);
+      const providerIds = nextProfiles.map((profile) => profile.user_id);
+      const { data: changeRows, error: changeHistoryError } = providerIds.length
+        ? await supabase.from('professional_provider_profile_change_audit')
+            .select('id,provider_id,actor_id,changed_fields,before_values,after_values,changed_at')
+            .in('provider_id', providerIds)
+            .order('changed_at', { ascending: false })
+        : { data: [] as any[], error: null };
+      if (changeHistoryError) {
+        setError('Antrean profil dimuat, tetapi riwayat perubahan sebelum/sesudah gagal dimuat.');
+        setProfileChangeHistory({});
+      } else {
+        setProfileChangeHistory((changeRows || []).reduce((acc: Record<string, ProfileChangeAuditEntry[]>, entry: ProfileChangeAuditEntry) => {
+          (acc[entry.provider_id] ||= []).push(entry);
+          return acc;
+        }, {}));
+      }
     }
     setLoading(false);
   }, [filter, page]);
@@ -258,6 +285,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
                 <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Bio saat ini</p>
                 <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-700">{profile.bio || 'Belum ada bio.'}</p>
               </div>
+              {profileChangeHistory[profile.user_id]?.length ? <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/60 p-3"><p className="mb-2 text-[10px] font-extrabold uppercase tracking-wide text-violet-900">Riwayat perubahan profil · sebelum / sesudah</p><ol className="space-y-3">{profileChangeHistory[profile.user_id].map((entry) => <li key={entry.id} className="border-b border-violet-100 pb-3 last:border-0 last:pb-0"><p className="text-[10px] font-semibold text-slate-600">{new Date(entry.changed_at).toLocaleString('id-ID')} · {entry.actor_id ? 'Akun pengguna' : 'Sistem / proses internal'}</p><div className="mt-2 space-y-2">{entry.changed_fields.map((field) => { const labels: Record<string,string> = { display_name: 'Nama tampilan', avatar_url: 'Foto profil', city: 'Kota', headline: 'Headline', bio: 'Bio' }; const formatValue = (value: unknown) => value === null || value === undefined || value === '' ? 'Kosong' : field === 'avatar_url' ? String(value) : String(value); return <div key={field} className="rounded-lg bg-white p-2"><p className="text-[10px] font-bold text-slate-700">{labels[field] || field}</p><p className="mt-1 break-words text-[10px] text-rose-700">Sebelum: {formatValue(entry.before_values[field])}</p><p className="mt-0.5 break-words text-[10px] text-emerald-700">Sesudah: {formatValue(entry.after_values[field])}</p></div>; })}</div></li>)}</ol></div> : <p className="mt-3 rounded-xl bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada snapshot perubahan yang tercatat sejak fitur audit diaktifkan.</p>}
               <label className="mt-4 block text-[10px] font-bold text-slate-700">Catatan pemeriksaan internal (wajib, minimal 20 karakter)
                 <textarea rows={3} value={profileReviewNotes[profile.user_id] || ''} onChange={(e) => setProfileReviewNotes((current) => ({ ...current, [profile.user_id]: e.target.value }))} maxLength={2000} placeholder="Catat hasil pemeriksaan nama tampilan, foto, kota, headline, dan bio..." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/>
               </label>

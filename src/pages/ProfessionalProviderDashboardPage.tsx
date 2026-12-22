@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
@@ -26,7 +26,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [labels, setLabels] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);\n  const [togglingId, setTogglingId] = useState<string | null>(null);\n  const [toggleError, setToggleError] = useState('');
 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }
@@ -56,6 +56,24 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   }, [user?.id]);
 
   useEffect(() => { if (!isAuthLoading) void load(); }, [isAuthLoading, load, refreshKey]);
+
+  const toggleListing = async (item: Listing) => {
+    if (item.approval_status !== 'approved' || togglingId) return;
+    setTogglingId(item.id);
+    setToggleError('');
+    const { data, error: rpcError } = await supabase.rpc('set_my_professional_service_active', {
+      p_service_id: item.id,
+      p_is_active: !item.is_active,
+    });
+    if (rpcError || !data?.success) {
+      setToggleError(rpcError?.message || 'Status layanan belum berhasil diubah. Muat ulang dan coba lagi.');
+    } else {
+      setListings((current) => current.map((listing) => listing.id === item.id
+        ? { ...listing, is_active: Boolean(data.is_active) }
+        : listing));
+    }
+    setTogglingId(null);
+  };
 
   const approved = listings.filter((item) => item.approval_status === 'approved');
   const active = approved.filter((item) => item.is_active);
@@ -91,8 +109,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-center justify-between"><h2 className="text-sm font-extrabold text-slate-900">Layanan saya</h2><span className="text-[10px] text-slate-500">{listings.length} layanan</span></div>
         {listings.length === 0 ? <div className="mt-3 rounded-xl bg-slate-50 p-4 text-center"><BriefcaseBusiness className="mx-auto h-6 w-6 text-slate-400"/><p className="mt-2 text-xs text-slate-600">Belum ada layanan yang diterbitkan.</p><button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4"/> Ajukan layanan</button></div>
-          : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit)?.label || 'tarif'}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><p className="mt-2 text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif' : 'Tidak aktif di katalog'}</p></article>)}</div>}
-        <p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Pengaturan aktif/nonaktif dan perubahan detail layanan belum tersedia lewat akses mandiri yang aman. Status di atas hanya menampilkan data yang tercatat; hubungi Admin jika perlu perubahan.</p>
+          : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit)?.label || 'tarif'}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif di katalog' : 'Tidak aktif di katalog'}</p>{item.approval_status === 'approved' && <button type="button" disabled={togglingId !== null} onClick={() => void toggleListing(item)} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold disabled:opacity-50 ${item.is_active ? 'border border-rose-200 text-rose-700' : 'bg-violet-700 text-white'}`}><Power className="h-3.5 w-3.5"/>{togglingId === item.id ? 'Menyimpan...' : item.is_active ? 'Nonaktifkan' : 'Aktifkan layanan'}</button>}</div></article>)}</div>}
+        {toggleError && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-[10px] text-rose-800">{toggleError}</p>}<p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Hanya layanan yang sudah disetujui Admin yang dapat diaktifkan atau dinonaktifkan. Mengubah status tidak mengubah persetujuan, harga, atau detail layanan.</p>
       </section>
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">

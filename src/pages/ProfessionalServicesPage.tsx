@@ -138,7 +138,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const matchesQuery = !query.trim() || `${item.provider.display_name} ${item.provider.headline || ''} ${item.subcategory.title} ${item.provider.city || ''}`.toLocaleLowerCase('id').includes(query.trim().toLocaleLowerCase('id'));
     const selectedCategory = groups.find((group) => group.id === selectedGroup);
     const matchesCategory = selectedGroup === 'all' || Boolean(selectedCategory?.professional_service_subcategories.some((sub) =>
-      sub.id === item.subcategory.id || (sub.category_id === item.subcategory.category_id && sub.title.trim().toLocaleLowerCase('id') === item.subcategory.title.trim().toLocaleLowerCase('id'))
+      sub.id === item.subcategory.id || (selectedCategory?.id === item.subcategory.category_id && sub.title.trim().toLocaleLowerCase('id') === item.subcategory.title.trim().toLocaleLowerCase('id'))
     ));
     const matchesMode = mode === 'all' || (item.delivery_modes || []).includes(mode);
     return matchesQuery && matchesCategory && matchesMode;

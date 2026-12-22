@@ -31,21 +31,21 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
 
-  // Drive the home dock only from deliberate vertical user scrolling.
-  // Native Home scrolls its <main>; mobile web scrolls the document. Keyboard
-  // focus/viewport adjustments can move scrollTop without a user scroll gesture,
-  // so raw scroll events alone must never decide dock visibility.
+  // Hide the floating dock while deliberately scrolling down on long
+  // discovery pages, then reveal it when the visitor scrolls up. Ignore
+  // keyboard/focus viewport adjustments without a matching user gesture.
   useEffect(() => {
     const isPhoneWeb = !isNativeApp && window.matchMedia('(max-width: 767px)').matches;
-    if ((!isNativeApp && !isPhoneWeb) || currentPath !== '/') {
+    const autoHideRoute = currentPath === '/' || currentPath === '/jasa-profesional';
+    if ((!isNativeApp && !isPhoneWeb) || !autoHideRoute) {
       setIsHomeDockHidden(false);
       return;
     }
 
-    const homeMain = document.querySelector<HTMLElement>('.yuku-app-shell.yuku-route-home > main');
+    const nativeMain = document.querySelector<HTMLElement>('.yuku-app-shell > main');
     const documentScroller = document.scrollingElement as HTMLElement | null;
-    const scrollElement = isNativeApp ? homeMain : documentScroller;
-    const scrollEventTarget: HTMLElement | Document = isNativeApp ? homeMain! : document;
+    const scrollElement = isNativeApp ? nativeMain : documentScroller;
+    const scrollEventTarget: HTMLElement | Document = isNativeApp ? nativeMain! : document;
     if (!scrollElement) {
       setIsHomeDockHidden(false);
       return;
@@ -341,9 +341,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     )}
     <nav
       aria-label="Navigasi utama YUKU"
-      className={`${navShell}${currentPath === '/' && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
-      aria-hidden={currentPath === '/' && isHomeDockHidden}
-      inert={currentPath === '/' && isHomeDockHidden}
+      className={`${navShell}${(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
+      aria-hidden={(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden}
+      inert={(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden}
     >
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {

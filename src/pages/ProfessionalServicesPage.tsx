@@ -72,10 +72,12 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
     const professionalProviders = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
+      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))', { count: 'exact' })
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
+      .eq('subcategory.is_active', true)
+      .eq('subcategory.category.is_active', true)
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
@@ -105,10 +107,12 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const start = providers.length;
     const result = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)')
+      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))')
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
+      .eq('subcategory.is_active', true)
+      .eq('subcategory.category.is_active', true)
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
@@ -201,7 +205,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-32" : "bg-[#F7F5FA]"}`}>
-      <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-9 pt-5 text-white sm:pb-14 sm:pt-8'}`} >
+      <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
         <div className="relative mx-auto max-w-6xl">
@@ -211,11 +215,11 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
               Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
             </button>
           </div>
-          <div className={`max-w-2xl ${isAndroidNative ? 'hidden' : 'mt-6 sm:mt-10'}`}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-100"><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
-            <h1 className="mt-3 font-black text-[1.7rem] leading-[1.08] tracking-tight sm:text-5xl">Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
-            <p className="mt-2 max-w-xl text-[13px] leading-5 text-violet-100 sm:text-base sm:leading-6">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:mt-5 sm:text-xs"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
+          <div className={`max-w-3xl ${isAndroidNative ? 'mt-2' : 'mt-5 sm:mt-7'}`}>
+            <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${isAndroidNative ? "border border-[#E8DDF3] bg-[#F7F1FC] text-[#6819C8]" : "border border-white/20 bg-white/10 text-violet-100"}`}><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
+            <h1 className={`mt-2 font-black leading-[1.08] tracking-tight ${isAndroidNative ? 'text-[1.55rem] text-slate-900' : 'text-[1.8rem] sm:text-4xl'}`}>Jasa Profesional <span className={isAndroidNative ? 'text-[#6819C8]' : 'text-violet-200'}>untuk kebutuhanmu.</span></h1>
+            <p className={`mt-2 max-w-2xl text-[13px] leading-5 ${isAndroidNative ? 'text-slate-500' : 'text-violet-100 sm:text-sm'}`}>Temukan penyedia jasa sesuai keahlian, lokasi, dan cara layanan yang kamu butuhkan.</p>
+            <div className={`mt-3 flex flex-wrap gap-2 text-[10px] font-semibold ${isAndroidNative ? 'text-slate-600' : 'text-white/90'}`}><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-[#F5EFFB] text-[#6819C8]' : 'bg-white/10'}`}><ShieldCheck className="h-3.5 w-3.5"/> Listing disetujui YUKU</span><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-slate-100' : 'bg-white/10'}`}><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
           </div>
           
         </div>
@@ -291,10 +295,15 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           {visibleProviders.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (
-                <button key={item.id} type="button" onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })} aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`} className={`group flex w-full min-w-0 items-center gap-3 border text-left transition hover:border-violet-300 hover:shadow-[0_10px_26px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${isAndroidNative ? 'rounded-3xl border-[#E9E2F0] bg-gradient-to-br from-white to-[#FCFAFF] p-3.5 shadow-[0_5px_18px_rgba(48,16,83,0.045)]' : 'rounded-2xl border-[#ECE7F1] bg-white p-3 sm:gap-4 sm:p-4'}`} >
-                  {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className={`shrink-0 rounded-xl bg-slate-100 object-cover ${isAndroidNative ? 'h-[4.5rem] w-[4.5rem] rounded-2xl' : 'h-20 w-20 sm:h-24 sm:w-24'}`}/> : <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#421078] to-[#8128D2] font-black text-white ${isAndroidNative ? 'h-[4.5rem] w-[4.5rem] rounded-2xl text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}`}>{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
-                  <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5"><span className="truncate text-sm font-extrabold text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#F2EAFB] px-1.5 py-0.5 text-[9px] font-bold text-[#6819C8]"><BadgeCheck aria-hidden="true" className="h-3 w-3"/> Profil lengkap</span>}</span><span className="mt-1 block truncate text-xs font-semibold text-[#6819C8]">{item.subcategory.title}</span><span className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.service_city || item.provider.city || 'Lokasi belum dicantumkan'}</span><span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span><span className={`mt-2.5 inline-flex w-fit items-center rounded-lg px-2.5 py-1.5 text-xs font-extrabold ${isAndroidNative ? 'bg-[#F2EAFB] text-[#58149E]' : 'text-slate-900'}`}>{formatRate(Number(item.rate_amount), item.pricing_unit)}</span></span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1"/>
+                <button key={item.id} type="button" onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })} aria-label={`Lihat profil ${item.provider.display_name}, layanan ${item.subcategory.title}`} className={`group flex w-full min-w-0 items-center gap-3.5 border text-left transition duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-[0_14px_32px_rgba(48,16,83,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${isAndroidNative ? 'rounded-[22px] border-[#E9E2F0] bg-white p-3.5 shadow-[0_5px_18px_rgba(48,16,83,0.045)]' : 'rounded-[22px] border-[#ECE7F1] bg-white p-4 sm:gap-4 sm:p-5'}`} >
+                  {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt={item.provider.display_name} loading="lazy" decoding="async" className={`shrink-0 rounded-2xl bg-slate-100 object-cover ring-1 ring-black/5 ${isAndroidNative ? 'h-[5.25rem] w-[5.25rem]' : 'h-24 w-24 sm:h-28 sm:w-28'}`}/> : <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#421078] to-[#8128D2] font-black text-white shadow-inner ${isAndroidNative ? 'h-[5.25rem] w-[5.25rem] text-xl' : 'h-24 w-24 text-2xl sm:h-28 sm:w-28'}`}>{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-1.5"><span className="truncate text-[15px] font-extrabold tracking-tight text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#F2EAFB] px-1.5 py-0.5 text-[9px] font-bold text-[#6819C8]"><BadgeCheck aria-hidden="true" className="h-3 w-3"/> Profil lengkap</span>}</span>
+                    <span className="mt-1 block truncate text-xs font-bold text-[#6819C8]">{item.subcategory.title}</span>
+                    <span className="mt-1.5 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.service_city || item.provider.city || 'Lokasi belum dicantumkan'}</span>
+                    <span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span>
+                    <span className="mt-2.5 flex flex-wrap items-center justify-between gap-2"><span className="text-sm font-black text-slate-900">{formatRate(Number(item.rate_amount), item.pricing_unit)}</span><span className="inline-flex items-center gap-1 rounded-full bg-[#6819C8] px-3 py-1.5 text-[10px] font-extrabold text-white">Lihat profil <ArrowRight className="h-3 w-3"/></span></span>
+                  </span>
                 </button>
               ))}
             </div>

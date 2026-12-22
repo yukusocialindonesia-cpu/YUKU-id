@@ -77,6 +77,7 @@ BEGIN
      OR position('disputed_hold' IN v_admin) = 0
      OR position('reports_complaints' IN v_admin) = 0
      OR position('professional_service' IN v_admin) = 0
+     OR position('professional_provider_id_snapshot' IN v_admin) = 0
      OR position('service_provider_id' IN v_admin) = 0
      OR position('completed' IN v_admin) = 0
      OR position('transfer_reference' IN v_admin) = 0

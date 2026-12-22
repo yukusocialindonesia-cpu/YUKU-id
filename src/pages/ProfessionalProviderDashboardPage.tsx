@@ -11,6 +11,7 @@ interface ProviderProfile { user_id: string; display_name: string; city: string;
 interface Application { id: string; subcategory_id: string; status: string; admin_note: string | null; created_at: string; service_city: string; rate_amount: number; pricing_unit: string; }
 interface Listing { id: string; subcategory_id: string; approval_status: string; is_active: boolean; service_city: string; rate_amount: number; pricing_unit: string; service_description: string; delivery_modes: string[]; }
 interface ServiceLabel { id: string; title: string; }
+interface ApplicationHistory { id: string; application_id: string; from_status: string | null; to_status: string; admin_note: string | null; actor_role: 'applicant' | 'admin' | 'system'; created_at: string; }
 
 const statusLabel: Record<string,string> = {
   pending: 'Menunggu pemeriksaan', under_review: 'Sedang diperiksa',
@@ -23,6 +24,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const { user, isAuthLoading } = useAuth();
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
+  const [applicationHistory, setApplicationHistory] = useState<Record<string, ApplicationHistory[]>>({});
   const [listings, setListings] = useState<Listing[]>([]);
   const [labels, setLabels] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
@@ -57,8 +59,20 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       supabase.from('professional_provider_profile_pending_changes')
         .select('display_name,city,headline,bio,updated_at').eq('provider_id', user.id).maybeSingle(),
     ]);
-    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, pendingProfileResult.error].filter(Boolean);
+    const applicationIds = (applicationResult.data || []).map((item: any) => item.id);
+    const { data: historyData, error: historyError } = applicationIds.length
+      ? await supabase.from('professional_service_application_status_history')
+          .select('id,application_id,from_status,to_status,admin_note,actor_role,created_at')
+          .in('application_id', applicationIds)
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true })
+      : { data: [] as any[], error: null };
+    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, pendingProfileResult.error, historyError].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
+    setApplicationHistory((historyData || []).reduce((acc: Record<string, ApplicationHistory[]>, entry: ApplicationHistory) => {
+      (acc[entry.application_id] ||= []).push(entry);
+      return acc;
+    }, {}));
     setProfile(profileResult.data as ProviderProfile | null);
     const pendingData = pendingProfileResult.error ? null : pendingProfileResult.data;
     setPendingProfile(pendingData as typeof pendingProfile);
@@ -219,7 +233,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
-        {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
+        {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}
+              {applicationHistory[item.id]?.length ? <div className="mt-3 rounded-lg bg-slate-50 p-3"><p className="mb-2 text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Riwayat pemeriksaan</p><ol className="space-y-2">{applicationHistory[item.id].map((entry) => <li key={entry.id} className="border-l-2 border-violet-200 pl-3"><p className="text-[10px] font-bold text-slate-800">{entry.from_status ? (statusLabel[entry.from_status] || entry.from_status) + ' → ' : 'Pengajuan dibuat · '}{statusLabel[entry.to_status] || entry.to_status}</p><p className="mt-0.5 text-[9px] text-slate-500">{new Date(entry.created_at).toLocaleString('id-ID')} · {entry.actor_role === 'admin' ? 'Admin YUKU' : entry.actor_role === 'applicant' ? 'Penyedia' : 'Sistem'}</p>{entry.admin_note && <p className="mt-1 text-[10px] text-slate-600">Catatan: {entry.admin_note}</p>}</li>)}</ol></div> : null}
+              {item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
 
       <section className="rounded-2xl border border-blue-100 bg-blue-50 p-4"><div className="flex items-center gap-2 text-xs font-extrabold text-blue-900"><Clock3 className="h-4 w-4"/> Pemesanan & pendapatan</div><p className="mt-2 text-[11px] leading-relaxed text-blue-900">Belum ditampilkan sebagai fitur aktif. Sistem booking dan pembayaran Jasa Profesional belum terintegrasi dengan aman ke alur transaksi YUKU, jadi dashboard tidak menampilkan angka pesanan atau pendapatan palsu.</p></section>

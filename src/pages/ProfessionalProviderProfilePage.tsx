@@ -165,7 +165,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                     <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-slate-900">{service.subcategory?.title}</h3>
                   </div>
                   <div className="rounded-2xl bg-[#F5EFFB] px-3.5 py-2.5 text-right">
-                    <p className="text-[9px] font-bold uppercase tracking-wide text-[#8B63B2]">Mulai dari</p>
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-[#8B63B2]">Tarif layanan</p>
                     <p className="mt-0.5 text-sm font-black text-[#58149E]">{formatProfessionalRate(service.rate_amount, service.pricing_unit)}</p>
                   </div>
                 </div>

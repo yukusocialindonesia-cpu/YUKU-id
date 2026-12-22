@@ -1147,8 +1147,8 @@ html:not(.native-app) .yuku-app-home {
   display: flex; min-width: 0; align-items: flex-start; gap: 11px;
 }
 .native-app .yuku-professional-provider-avatar {
-  display: block; width: 76px !important; height: 82px !important;
-  flex: 0 0 76px !important; border-radius: 14px !important;
+  display: block; width: 84px !important; height: 90px !important;
+  flex: 0 0 84px !important; border-radius: 14px !important;
   object-fit: cover; background: #F1EBF7;
 }
 .native-app .yuku-professional-provider-avatar--empty {
@@ -1219,9 +1219,8 @@ html:not(.native-app) .yuku-app-home {
   .native-app .yuku-professional-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .native-app .yuku-professional-category-grid > button { min-height: 72px !important; }
   .native-app .yuku-professional-provider-card { gap: 8px !important; padding: 9px !important; }
-  .native-app .yuku-professional-provider-card > img,
-  .native-app .yuku-professional-provider-card > span:first-child {
-    width: 58px !important; height: 58px !important; flex-basis: 58px !important;
+  .native-app .yuku-professional-provider-avatar {
+    width: 68px !important; height: 74px !important; flex-basis: 68px !important;
   }
 }
 @media (min-width: 640px) {

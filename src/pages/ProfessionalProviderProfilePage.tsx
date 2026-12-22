@@ -194,4 +194,3 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     </main>
   );
 };
-};

@@ -40,7 +40,7 @@ const config: CapacitorConfig = {
       ? {
           // Preview APKs must never poll or apply Production OTA bundles.
           // Keep automatic updates disabled until a dedicated Preview OTA track exists.
-          autoUpdate: 'none',
+          autoUpdate: 'off',
         }
       : {
           autoUpdate: 'atBackground',

@@ -106,6 +106,25 @@ BEGIN
     RAISE EXCEPTION 'Provider-scoped payout idempotency constraint is missing.';
   END IF;
 
+  IF to_regprocedure('public.prevent_unreleased_professional_booking()') IS NULL
+     OR has_function_privilege('authenticated', 'public.prevent_unreleased_professional_booking()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.prevent_unreleased_professional_booking()', 'EXECUTE')
+     OR NOT EXISTS (
+       SELECT 1
+       FROM pg_trigger t
+       JOIN pg_class c ON c.oid = t.tgrelid
+       JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = 'bookings'
+         AND t.tgname = 'a_prevent_unreleased_professional_booking'
+         AND NOT t.tgisinternal
+         AND t.tgenabled = 'O'
+     )
+     OR position('Booking Jasa Profesional belum dibuka' IN
+          pg_get_functiondef('public.prevent_unreleased_professional_booking()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional booking release gate must block premature checkout and remain non-callable through the Data API.';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.professional_provider_earnings'::regclass

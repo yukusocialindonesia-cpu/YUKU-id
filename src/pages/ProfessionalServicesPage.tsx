@@ -208,7 +208,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
       <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-5 pt-3 text-white' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
-        <div className="relative mx-auto max-w-6xl">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-14 top-20 h-48 w-48 rounded-full border-[22px] border-white/10 sm:hidden" /><div aria-hidden="true" className="pointer-events-none absolute -right-4 top-28 text-white/10 sm:hidden"><BriefcaseBusiness className="h-40 w-40" /></div><div className="relative mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-3">
             <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-white' : 'text-sm tracking-[0.16em] text-white'}`}>{!isAndroidNative && <BriefcaseBusiness className="h-5 w-5 text-white" />}{isAndroidNative ? <span>Jasa Profesional</span> : 'YUKU'}</div>
             <button onClick={() => onNavigate('/daftar-jasa-profesional')} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${isAndroidNative ? 'bg-white text-[#6819C8]' : 'border border-white/30 bg-white/10 text-white hover:bg-white/20'}`}>
@@ -250,9 +250,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
-          <div className={isAndroidNative ? 'grid grid-cols-5 gap-2 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-8 w-8' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
+          <div className={isAndroidNative ? 'grid grid-cols-4 gap-2.5 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[92px] w-full flex-col items-center justify-center gap-2 px-2 py-2.5' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-9 w-9' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -260,7 +260,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
               const selected = selectedGroup === group.id;
               return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isAndroidNative ? 'h-8 w-8' : ''} ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
-                <span className={`${isAndroidNative ? "w-full text-center text-[10px] leading-3 [overflow-wrap:anywhere]" : "text-xs"} line-clamp-2 font-extrabold text-slate-800`}>{group.title}</span>
+                <span className={`${isAndroidNative ? "w-full text-center text-[11px] leading-[1.15rem] break-words" : "text-xs"} line-clamp-2 font-extrabold text-slate-800`}>{group.title}</span>
               </button>;
             })}
           </div>

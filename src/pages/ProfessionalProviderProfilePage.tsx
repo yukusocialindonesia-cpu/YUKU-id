@@ -143,8 +143,8 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#6819C8]"><ShieldCheck className="h-5 w-5"/></span>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900">Informasi kepercayaan</h2>
-                <p className="mt-1.5 text-xs leading-6 text-slate-500">Profil dan listing ini telah melalui proses pemeriksaan serta persetujuan YUKU. Persetujuan listing tidak otomatis berarti sertifikat atau izin profesi telah diverifikasi oleh instansi penerbit.</p>
+                <h2 className="text-sm font-extrabold text-slate-900">Profil Disetujui YUKU</h2>
+                <p className="mt-1.5 text-xs leading-6 text-slate-500">Profil penyedia telah ditinjau dan disetujui untuk ditampilkan di YUKU.</p>
               </div>
             </div>
           </section>

@@ -179,37 +179,35 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <div className="min-h-full w-full min-w-0 bg-[#F7F5FA]">
-      <section className={`relative isolate overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] px-4 text-white sm:px-6 sm:pb-14 sm:pt-8 ${isAndroidNative ? 'pb-6 pt-3' : 'pb-9 pt-5'}`} >
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl" />
+      <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-9 pt-5 text-white sm:pb-14 sm:pt-8'}`} >
+        <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
+        <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-black tracking-[0.16em]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15"><BriefcaseBusiness className="h-5 w-5"/></span> YUKU</div>
-            <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/20">
+            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-slate-900' : 'text-sm tracking-[0.16em] text-white'}`}><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${isAndroidNative ? 'bg-[#F2EAFB] text-[#6819C8]' : 'bg-white/15 text-white'}`}><BriefcaseBusiness className="h-5 w-5"/></span>{isAndroidNative ? 'Jasa Profesional' : 'YUKU'}</div>
+            <button onClick={() => onNavigate('/daftar-jasa-profesional')} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${isAndroidNative ? 'bg-[#6819C8] text-white' : 'border border-white/30 bg-white/10 text-white hover:bg-white/20'}`}>
               Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
             </button>
           </div>
-          <div className={`max-w-2xl sm:mt-10 ${isAndroidNative ? 'mt-3' : 'mt-6'}`}>
+          <div className={`max-w-2xl ${isAndroidNative ? 'hidden' : 'mt-6 sm:mt-10'}`}>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-100"><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
-            <h1 className={`font-black leading-[1.08] tracking-tight sm:text-5xl ${isAndroidNative ? 'mt-2 text-2xl' : 'mt-3 text-[1.7rem]' }`}>Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
+            <h1 className="mt-3 font-black text-[1.7rem] leading-[1.08] tracking-tight sm:text-5xl">Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
             <p className="mt-2 max-w-xl text-[13px] leading-5 text-violet-100 sm:text-base sm:leading-6">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
-            <div className={`flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:mt-5 sm:text-xs ${isAndroidNative ? 'mt-2' : 'mt-3'}`}>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span>
-            </div>
+            <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:mt-5 sm:text-xs"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
           </div>
+          {isAndroidNative && <p className="mt-2 text-xs font-medium text-slate-500">Temukan layanan tepercaya untuk kebutuhanmu.</p>}
         </div>
       </section>
 
-      <div className={`relative mx-auto max-w-6xl px-3 sm:-mt-8 sm:px-6 ${isAndroidNative ? '-mt-5' : '-mt-6'}`}>
-        <section className="rounded-2xl border border-violet-100 bg-white p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)] sm:p-4">
+      <div className={`relative mx-auto max-w-6xl px-3 sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
+        <section className={`rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'border border-[#ECE7F1] p-2.5 shadow-sm' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
-            <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className="h-12 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
+            <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className={`min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 ${isAndroidNative ? 'h-10' : 'h-12'}`}/>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className={`flex flex-wrap items-center gap-2 ${isAndroidNative ? 'mt-2' : 'mt-3'}`}>
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`rounded-full px-4 py-2 text-xs font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua metode' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
@@ -222,8 +220,8 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
           <div className={isAndroidNative ? 'flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'h-[4.5rem] w-36 flex-row items-center justify-start gap-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-8 w-8' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'h-14 w-32 flex-row items-center justify-start gap-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-7 w-7' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -267,7 +265,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (
                 <button key={item.id} type="button" onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })} aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`} className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-[#ECE7F1] bg-white p-3 text-left transition hover:border-violet-300 hover:shadow-[0_10px_26px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 sm:gap-4 sm:p-4">
-                  {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover sm:h-24 sm:w-24"/> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#421078] to-[#8128D2] text-xl font-black text-white sm:h-24 sm:w-24">{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
+                  {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className={`shrink-0 rounded-xl bg-slate-100 object-cover ${isAndroidNative ? 'h-16 w-16' : 'h-20 w-20 sm:h-24 sm:w-24'}`}/> : <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#421078] to-[#8128D2] font-black text-white ${isAndroidNative ? 'h-16 w-16 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}`}>{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
                   <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5"><span className="truncate text-sm font-extrabold text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <BadgeCheck aria-label="Profil penyedia lengkap" className="h-4 w-4 shrink-0 text-[#6819C8]"/>}</span><span className="mt-1 block truncate text-xs font-semibold text-[#6819C8]">{item.subcategory.title}</span><span className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.provider.city || 'Lokasi belum dicantumkan'}</span><span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span><span className="mt-2 block text-xs font-extrabold text-slate-900">{formatRate(Number(item.rate_amount), item.pricing_unit)}</span></span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1"/>
                 </button>

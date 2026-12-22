@@ -10,6 +10,7 @@ export type AppRoute =
   | '/jasa-profesional'
   | '/jasa-profesional/:id'
   | '/daftar-jasa-profesional'
+  | '/dashboard-jasa-profesional'
   | '/cara-kerja'
   | '/daftar-talent'
   | '/merchant-center'

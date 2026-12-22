@@ -169,3 +169,26 @@ The Production `auto_generate_booking_financial_ledgers` trigger is especially i
 5. Only after all consumers and triggers are compatible may the legacy category NOT NULL requirement be relaxed in a later migration.
 
 This inventory is read-only evidence from Production. It did not change schema, triggers, rows, payment settings, or feature flags. The feature branch remains non-production and Professional Services checkout remains disabled.
+
+
+## Critical payee identity incompatibility — Production read-only verification (2026-12-23)
+
+A further foreign-key inspection found that the current financial recipient model is Talent-specific:
+
+- `professional_talent_services.provider_id` references `professional_provider_profiles.user_id`, which references `users.id`.
+- `bookings.talent_id`, `talent_earnings.talent_id`, and `payout_requests.talent_id` reference `talent_profiles.id`.
+- `talent_profiles.id` itself references `users.id`, but a Professional Services provider is not required to have a `talent_profiles` row. The current Production provider record confirms this is not merely theoretical: the professional provider exists without a matching Talent profile.
+
+Therefore, directly writing a Professional Services provider's user ID into the legacy `bookings.talent_id`, `talent_earnings.talent_id`, or `payout_requests.talent_id` is not a valid general solution. It would either fail the foreign key or incorrectly require every professional provider to become a Social Experience Talent.
+
+### Required architecture decision before any paid booking
+
+Do not solve this by silently creating a Talent profile or granting Professional Services users the Talent role. That would conflate two distinct provider products and could expose unrelated Talent-only features.
+
+Instead, design a payee abstraction that preserves the existing Talent payout path while supporting professional providers explicitly. Options to evaluate in a separate design review:
+- A typed payee/recipient identity (`talent` vs `professional_provider`) referenced by earning and payout allocations; or
+- A dedicated professional-provider earnings/payout sub-ledger with a shared finance reconciliation boundary and explicit payout authorization.
+
+Whichever option is chosen must support ownership/RLS, admin finance permissions, idempotent allocation, partial payouts, refund/reversal, disputes, and audit history. Existing payout requests and Talent earnings must remain unchanged for activity bookings.
+
+This is a **blocking architecture gap** for Professional Services payments and provider withdrawals. No Production records or schema were modified by this inspection.

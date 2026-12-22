@@ -216,9 +216,10 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <input aria-label="Cari kota layanan" value={cityQuery} onChange={(event) => { setCityQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari kota layanan..." className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
             {cityQuery && <button type="button" aria-label="Hapus pencarian kota" onClick={() => setCityQuery('')} className="text-xs font-bold text-[#6819C8]">Hapus</button>}
           </div>
-          <div className={`flex flex-wrap items-center gap-2 ${isAndroidNative ? 'mt-2' : 'mt-3'}`}>
+          <div className={`flex flex-nowrap items-center gap-2 overflow-x-auto ${isAndroidNative ? 'mt-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'mt-3 flex-wrap'}`}>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`min-h-10 shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${selectedGroup === 'all' && !selectedSubcategory ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-sm' : 'border-[#ECE7F1] bg-white text-slate-600'}`}>Semua kategori</button>
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`min-h-10 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`min-h-10 shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua metode' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
@@ -231,9 +232,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
           <div className={`yuku-professional-category-grid ${isAndroidNative ? 'grid grid-cols-4 max-[359px]:grid-cols-3 gap-1.5 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}`}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[76px] w-full min-w-0 flex-col items-center justify-center gap-1 px-1.5 py-1.5' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-9 w-9' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
-            </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
               const Icon = categoryIconMap[normalizedIconName] || BriefcaseBusiness;

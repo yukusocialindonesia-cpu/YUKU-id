@@ -1,6 +1,6 @@
--- Allow providers to toggle publication of their own already-approved professional listings.
--- Deliberately does not grant direct UPDATE access to professional_talent_services.
-create or replace function public.set_my_professional_service_active(
+-- Private SECURITY DEFINER implementation with a public SECURITY INVOKER RPC wrapper.
+-- No direct UPDATE privileges are granted on professional_talent_services.
+create or replace function private.set_my_professional_service_active(
   p_service_id uuid,
   p_is_active boolean
 )
@@ -21,12 +21,8 @@ begin
     raise exception 'Layanan dan status aktif wajib diisi.' using errcode = '22023';
   end if;
 
-  if not exists (
-    select 1 from public.users u
-    where u.id = v_provider_id
-      and u.account_status = 'active'::public.account_status_type
-  ) then
-    raise exception 'Akun tidak aktif.' using errcode = '42501';
+  if not private.is_professional_talent_publicly_visible(v_provider_id) then
+    raise exception 'Profil profesional belum memenuhi syarat tampil publik.' using errcode = '42501';
   end if;
 
   select * into v_service
@@ -43,10 +39,16 @@ begin
     raise exception 'Hanya layanan yang sudah disetujui Admin yang dapat diaktifkan atau dinonaktifkan.' using errcode = '42501';
   end if;
 
-  if p_is_active then
-    if not private.is_professional_talent_publicly_visible(v_provider_id) then
-      raise exception 'Profil profesional belum memenuhi syarat tampil publik atau sedang menunggu pemeriksaan ulang.' using errcode = '42501';
-    end if;
+  if p_is_active and not exists (
+    select 1
+    from public.professional_service_subcategories sc
+    join public.professional_service_categories c on c.id = sc.category_id
+    where sc.id = v_service.subcategory_id
+      and sc.is_active is true
+      and c.is_active is true
+      and v_service.delivery_modes <@ sc.delivery_modes
+  ) then
+    raise exception 'Kategori atau metode layanan sudah tidak memenuhi syarat aktif.' using errcode = '42501';
   end if;
 
   update public.professional_talent_services
@@ -63,6 +65,22 @@ begin
     'approval_status', v_service.approval_status
   );
 end;
+$function$;
+
+revoke all on function private.set_my_professional_service_active(uuid, boolean) from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.set_my_professional_service_active(uuid, boolean) to authenticated;
+
+create or replace function public.set_my_professional_service_active(
+  p_service_id uuid,
+  p_is_active boolean
+)
+returns jsonb
+language sql
+security invoker
+set search_path = ''
+as $function$
+  select private.set_my_professional_service_active(p_service_id, p_is_active);
 $function$;
 
 revoke all on function public.set_my_professional_service_active(uuid, boolean) from public, anon;

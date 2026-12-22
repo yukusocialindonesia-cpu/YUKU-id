@@ -72,6 +72,9 @@ BEGIN
 
   IF position('public.has_admin_permission(''finance'')' IN v_admin) = 0
      OR position('disputed_hold' IN v_admin) = 0
+     OR position('reports_complaints' IN v_admin) = 0
+     OR position('professional_service' IN v_admin) = 0
+     OR position('service_provider_id' IN v_admin) = 0
      OR position('completed' IN v_admin) = 0
      OR position('transfer_reference' IN v_admin) = 0
      OR position('FOR UPDATE' IN upper(v_admin)) = 0

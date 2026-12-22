@@ -135,7 +135,8 @@ BEGIN
         status = 'disputed_hold',
         updated_at = NOW()
     WHERE booking_id = NEW.booking_id
-      AND status <> 'voided';
+      AND status <> 'voided'
+      AND (held_amount > 0 OR available_amount > 0 OR allocated_amount > 0);
   END IF;
 
   RETURN NEW;
@@ -214,7 +215,8 @@ BEGIN
             status = 'disputed_hold',
             updated_at = NOW()
         WHERE booking_id = v_report.booking_id
-          AND status <> 'voided';
+          AND status <> 'voided'
+          AND (held_amount > 0 OR available_amount > 0 OR allocated_amount > 0);
       END IF;
     ELSIF NOT EXISTS (
       SELECT 1 FROM public.reports_complaints rc
@@ -249,17 +251,7 @@ BEGIN
         SET available_amount = available_amount + disputed_available_amount,
             held_amount = held_amount - disputed_available_amount,
             disputed_available_amount = 0,
-            status = CASE
-              WHEN held_amount - disputed_available_amount > 0 THEN 'held'
-              WHEN available_amount + disputed_available_amount > 0
-                   AND allocated_amount > 0 THEN 'partially_allocated'
-              WHEN available_amount + disputed_available_amount > 0
-                   AND paid_amount > 0 THEN 'partially_paid'
-              WHEN available_amount + disputed_available_amount > 0 THEN 'available'
-              WHEN allocated_amount > 0 THEN 'allocated'
-              WHEN paid_amount > 0 THEN 'paid'
-              ELSE 'held'
-            END,
+            status = COALESCE(status_before_dispute, 'held'),
             status_before_dispute = NULL,
             updated_at = NOW()
         WHERE booking_id = v_report.booking_id

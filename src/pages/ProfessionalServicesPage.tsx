@@ -205,21 +205,21 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-32" : "bg-[#F7F5FA]"}`}>
-      <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
+      <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-5 pt-3 text-white' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-3">
-            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-slate-900' : 'text-sm tracking-[0.16em] text-white'}`}>{!isAndroidNative && <BriefcaseBusiness className="h-5 w-5 text-white" />}{isAndroidNative ? <span>Jasa Profesional</span> : 'YUKU'}</div>
+            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-white' : 'text-sm tracking-[0.16em] text-white'}`}>{!isAndroidNative && <BriefcaseBusiness className="h-5 w-5 text-white" />}{isAndroidNative ? <span>Jasa Profesional</span> : 'YUKU'}</div>
             <button onClick={() => onNavigate('/daftar-jasa-profesional')} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${isAndroidNative ? 'bg-[#6819C8] text-white' : 'border border-white/30 bg-white/10 text-white hover:bg-white/20'}`}>
               Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
             </button>
           </div>
-          <div className={`max-w-3xl ${isAndroidNative ? 'mt-2' : 'mt-5 sm:mt-7'}`}>
+          <div className={`max-w-3xl ${isAndroidNative ? 'mt-4' : 'mt-5 sm:mt-7'}`}>
             <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${isAndroidNative ? "border border-[#E8DDF3] bg-[#F7F1FC] text-[#6819C8]" : "border border-white/20 bg-white/10 text-violet-100"}`}><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
-            <h1 className={`mt-2 font-black leading-[1.08] tracking-tight ${isAndroidNative ? 'text-[1.55rem] text-slate-900' : 'text-[1.8rem] sm:text-4xl'}`}>Jasa Profesional <span className={isAndroidNative ? 'text-[#6819C8]' : 'text-violet-200'}>untuk kebutuhanmu.</span></h1>
-            <p className={`mt-2 max-w-2xl text-[13px] leading-5 ${isAndroidNative ? 'text-slate-500' : 'text-violet-100 sm:text-sm'}`}>Temukan penyedia jasa sesuai keahlian, lokasi, dan cara layanan yang kamu butuhkan.</p>
-            <div className={`mt-3 flex flex-wrap gap-2 text-[10px] font-semibold ${isAndroidNative ? 'text-slate-600' : 'text-white/90'}`}><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-[#F5EFFB] text-[#6819C8]' : 'bg-white/10'}`}><ShieldCheck className="h-3.5 w-3.5"/> Listing disetujui YUKU</span><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-slate-100' : 'bg-white/10'}`}><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
+            <h1 className={`mt-2 font-black leading-[1.08] tracking-tight ${isAndroidNative ? 'text-[1.65rem] text-white' : 'text-[1.8rem] sm:text-4xl'}`}>Jasa Profesional <span className={isAndroidNative ? 'text-violet-200' : 'text-violet-200'}>untuk kebutuhanmu.</span></h1>
+            <p className={`mt-2 max-w-2xl text-[13px] leading-5 ${isAndroidNative ? 'text-violet-100' : 'text-violet-100 sm:text-sm'}`}>Temukan penyedia jasa sesuai keahlian, lokasi, dan cara layanan yang kamu butuhkan.</p>
+            <div className={`mt-3 flex flex-wrap gap-2 text-[10px] font-semibold ${isAndroidNative ? 'text-white/90' : 'text-white/90'}`}><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-white/15 text-white' : 'bg-white/10'}`}><ShieldCheck className="h-3.5 w-3.5"/> Listing disetujui YUKU</span><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-white/15 text-white' : 'bg-white/10'}`}><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
           </div>
           
         </div>
@@ -250,15 +250,15 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
-          <div className={isAndroidNative ? 'flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-[104px] flex-col items-center justify-center gap-1.5 px-2 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+          <div className={isAndroidNative ? 'grid grid-cols-5 gap-2 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-8 w-8' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
               const Icon = categoryIconMap[normalizedIconName] || BriefcaseBusiness;
               const selected = selectedGroup === group.id;
-              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-[104px] flex-col items-center justify-center gap-1.5 px-2 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isAndroidNative ? 'h-8 w-8' : ''} ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
                 <span className="line-clamp-2 text-xs font-extrabold text-slate-800">{group.title}</span>
               </button>;
@@ -291,7 +291,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
         <section ref={providerSectionRef} className={`scroll-mt-4 sm:mt-11 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan tenaga ahli</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2><p className="mt-1 text-xs leading-5 text-slate-500">Lihat spesialisasi, area layanan, dan tarif setiap penyedia.</p></div><span className="rounded-full border border-[#E9E0F2] bg-white px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{visibleProviders.length} layanan tersedia</span></div>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan tenaga ahli</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Profesional Pilihan</h2><p className="mt-1 text-xs leading-5 text-slate-500">Lihat spesialisasi, area layanan, dan tarif setiap penyedia.</p></div><span className="rounded-full border border-[#E9E0F2] bg-white px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{visibleProviders.length} layanan tersedia</span></div>
           {visibleProviders.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (

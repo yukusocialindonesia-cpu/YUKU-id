@@ -244,3 +244,38 @@ Added `supabase/migrations/20261223110000_professional_provider_finance_phase_a.
 - No client INSERT/UPDATE/DELETE policy is created. The existing Talent payout tables, RPCs and policies are not modified.
 
 This is schema Phase A only. It does not create earnings from payment events, expose withdrawable balance, accept payout requests, allocate funds, or process bank transfers. Those actions require trusted server-side RPCs and concurrency-safe tests. The migration has not been applied to Production or staging; full migration-chain validation is still required.
+
+
+## Professional Provider payout RPCs — Phase B (feature branch only)
+
+Added `supabase/migrations/20261223120000_professional_provider_payout_rpcs.sql` after the Phase A finance tables.
+
+### Provider request RPC
+
+`request_professional_provider_payout`:
+- Requires a signed-in provider, approved and complete Professional Provider profile, active account and 18+ verification.
+- Requires bank account holder name to match the verified legal name on the user's identity record.
+- Requires a positive integer-rupiah amount and bounded bank field lengths.
+- Locks the provider profile to serialize payout requests for that provider.
+- Checks only that provider's available Professional Provider earnings; it never reads Talent or affiliate balances.
+- Uses provider-scoped idempotency and allocates earning rows oldest-first under row locks.
+- Moves amounts from available to allocated and records a status-history entry in the same transaction.
+
+### Finance Admin processing RPC
+
+`admin_process_professional_provider_payout`:
+- Requires `has_admin_permission('finance')`.
+- Enforces requested → processing → completed, or requested/processing → rejected/failed transitions.
+- Requires an external transfer reference before marking completed and a meaningful Admin note for rejection/failure.
+- Before completion, locks source bookings first, blocks disputed bookings, requires every source booking to be completed, verifies the payout allocation total, then moves allocated earnings to paid.
+- On rejection/failure, releases reserved allocations back to provider-available earnings.
+- Records Admin status history and transfer reference. It does not initiate a bank transfer or payment-provider call.
+
+### Security and remaining release gates
+
+- Functions are `SECURITY DEFINER` with an empty search path; execute is revoked from PUBLIC/anon and granted to authenticated. The Admin RPC performs a Finance permission check internally.
+- Finance tables have authenticated SELECT grants plus owner/Finance-Admin RLS; there are no client write policies.
+- These RPCs are not connected to any Professional Services booking settlement trigger yet. No earning row is created automatically from a payment, and no frontend payout action is enabled.
+- Before staging validation: review SQL against the complete migration chain; add automated tests for idempotency races, concurrent payout requests, partial allocations, repeated Admin decisions, payout failure release, dispute-vs-completion locking, RLS owner isolation, and Finance Admin authorization.
+- Verify the actual application identity data flow, approved-profile state transitions, booking status transitions and dispute triggers in staging. No minimum withdrawal threshold was invented; product policy still needs explicit approval if one is desired.
+- Neither finance migration has been applied to Production or staging. Production remains read-only; Professional Services checkout and withdrawals remain disabled.

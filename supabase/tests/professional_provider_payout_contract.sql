@@ -1,0 +1,114 @@
+-- Contract checks for the Professional Provider payout migrations.
+-- Run only after the full migration chain is applied to a disposable/staging DB.
+DO $test$
+DECLARE
+  v_request text;
+  v_admin text;
+  v_policy_count integer;
+BEGIN
+  IF to_regclass('public.professional_provider_earnings') IS NULL
+     OR to_regclass('public.professional_provider_payout_requests') IS NULL
+     OR to_regclass('public.professional_provider_payout_allocations') IS NULL
+     OR to_regclass('public.professional_provider_payout_status_history') IS NULL THEN
+    RAISE EXCEPTION 'Professional Provider payout tables are missing.';
+  END IF;
+
+  IF NOT (
+    SELECT relrowsecurity FROM pg_class
+    WHERE oid = 'public.professional_provider_earnings'::regclass
+  ) OR NOT (
+    SELECT relrowsecurity FROM pg_class
+    WHERE oid = 'public.professional_provider_payout_requests'::regclass
+  ) OR NOT (
+    SELECT relrowsecurity FROM pg_class
+    WHERE oid = 'public.professional_provider_payout_allocations'::regclass
+  ) OR NOT (
+    SELECT relrowsecurity FROM pg_class
+    WHERE oid = 'public.professional_provider_payout_status_history'::regclass
+  ) THEN
+    RAISE EXCEPTION 'Every Professional Provider finance table must enforce RLS.';
+  END IF;
+
+  IF has_table_privilege('authenticated', 'public.professional_provider_earnings', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_earnings', 'UPDATE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_earnings', 'DELETE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_requests', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_requests', 'UPDATE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_requests', 'DELETE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_allocations', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_allocations', 'UPDATE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_allocations', 'DELETE') THEN
+    RAISE EXCEPTION 'Authenticated clients must not write directly to Professional Provider finance tables.';
+  END IF;
+
+  IF NOT has_table_privilege('authenticated', 'public.professional_provider_earnings', 'SELECT')
+     OR NOT has_table_privilege('authenticated', 'public.professional_provider_payout_requests', 'SELECT')
+     OR NOT has_table_privilege('authenticated', 'public.professional_provider_payout_allocations', 'SELECT')
+     OR NOT has_table_privilege('authenticated', 'public.professional_provider_payout_status_history', 'SELECT') THEN
+    RAISE EXCEPTION 'Authenticated read grants required for owner/Finance RLS policies are missing.';
+  END IF;
+
+  IF has_function_privilege('anon', 'public.request_professional_provider_payout(bigint,text,text,text,uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.request_professional_provider_payout(bigint,text,text,text,uuid)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.admin_process_professional_provider_payout(uuid,text,text,text)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.admin_process_professional_provider_payout(uuid,text,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Payout RPC execution grants are too broad or missing.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)
+  INTO v_request;
+  SELECT pg_get_functiondef('public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)
+  INTO v_admin;
+
+  IF position('SECURITY DEFINER' IN upper(v_request)) = 0
+     OR position('SET search_path TO ''''' IN v_request) = 0
+     OR position('FOR UPDATE' IN upper(v_request)) = 0
+     OR position('idempotency_key' IN v_request) = 0
+     OR position('partially_paid' IN v_request) = 0
+     OR position('user_identities' IN v_request) = 0
+     OR position('full_legal_name' IN v_request) = 0 THEN
+    RAISE EXCEPTION 'Provider payout RPC must keep hardened execution, locking, retry safety, partial balance handling and verified bank-holder matching.';
+  END IF;
+
+  IF position('public.has_admin_permission(''finance'')' IN v_admin) = 0
+     OR position('disputed_hold' IN v_admin) = 0
+     OR position('completed' IN v_admin) = 0
+     OR position('transfer_reference' IN v_admin) = 0
+     OR position('FOR UPDATE' IN upper(v_admin)) = 0
+     OR position('status = ''released''' IN v_admin) = 0 THEN
+    RAISE EXCEPTION 'Finance Admin payout RPC must enforce role, booking/dispute checks, transfer reference, row locks and failure release.';
+  END IF;
+
+  SELECT count(*) INTO v_policy_count
+  FROM pg_policies
+  WHERE schemaname = 'public'
+    AND tablename IN (
+      'professional_provider_earnings',
+      'professional_provider_payout_requests',
+      'professional_provider_payout_allocations',
+      'professional_provider_payout_status_history'
+    )
+    AND cmd <> 'SELECT';
+
+  IF v_policy_count <> 0 THEN
+    RAISE EXCEPTION 'Professional Provider finance tables must not expose direct client write policies.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_provider_payout_requests'::regclass
+      AND contype = 'u'
+      AND pg_get_constraintdef(oid) ILIKE '%provider_id, idempotency_key%'
+  ) THEN
+    RAISE EXCEPTION 'Provider-scoped payout idempotency constraint is missing.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_provider_earnings'::regclass
+      AND conname = 'professional_provider_earnings_platform_fee_check'
+  ) THEN
+    RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint is missing.';
+  END IF;
+END;
+$test$;

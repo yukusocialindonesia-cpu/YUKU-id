@@ -204,7 +204,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-[calc(9rem+env(safe-area-inset-bottom))]" : "bg-[#F7F5FA]"}`}>
+    <div className={`yuku-professional-services-page min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-[calc(9rem+env(safe-area-inset-bottom))]" : "bg-[#F7F5FA]"}`}>
       <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-4 pt-2.5 text-white' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
@@ -250,17 +250,17 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
-          <div className={isAndroidNative ? 'grid grid-cols-4 gap-1.5 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[88px] w-full flex-col items-center justify-center gap-1.5 px-1.5 py-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+          <div className={isAndroidNative ? 'grid grid-cols-3 min-[400px]:grid-cols-4 gap-2 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[92px] w-full min-w-0 flex-col items-center justify-center gap-2 px-2 py-2.5' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-9 w-9' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
               const Icon = categoryIconMap[normalizedIconName] || BriefcaseBusiness;
               const selected = selectedGroup === group.id;
-              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[100px] w-full flex-col items-center justify-center gap-2 px-2 py-2.5' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'min-h-[92px] w-full min-w-0 flex-col items-center justify-center gap-2 px-2 py-2.5' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isAndroidNative ? 'h-8 w-8' : ''} ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
-                <span className={`${isAndroidNative ? "w-full text-center text-[9px] leading-[0.95rem] break-words line-clamp-3" : "text-xs"} line-clamp-2 font-extrabold text-slate-800`}>{group.title}</span>
+                <span className={`${isAndroidNative ? "w-full min-w-0 text-center text-[10px] leading-[1.05rem] break-normal line-clamp-3" : "text-xs"} font-extrabold text-slate-800`}>{group.title}</span>
               </button>;
             })}
           </div>

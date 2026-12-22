@@ -290,6 +290,11 @@ BEGIN
 
   IF OLD.booking_kind = 'professional_service' AND ROW(
     NEW.customer_id,
+    NEW.talent_id,
+    NEW.service_id,
+    NEW.talent_name_snapshot,
+    NEW.service_title_snapshot,
+    NEW.service_description_snapshot,
     NEW.professional_talent_service_id,
     NEW.professional_provider_id_snapshot,
     NEW.activity_category_id,
@@ -320,6 +325,11 @@ BEGIN
     NEW.professional_acceptance_policy_version_snapshot
   ) IS DISTINCT FROM ROW(
     OLD.customer_id,
+    OLD.talent_id,
+    OLD.service_id,
+    OLD.talent_name_snapshot,
+    OLD.service_title_snapshot,
+    OLD.service_description_snapshot,
     OLD.professional_talent_service_id,
     OLD.professional_provider_id_snapshot,
     OLD.activity_category_id,

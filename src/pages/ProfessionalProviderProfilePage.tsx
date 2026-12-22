@@ -118,16 +118,16 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.display_name} className="h-20 w-20 shrink-0 rounded-[22px] border-2 border-white/50 bg-white/10 object-cover shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px]"/> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[22px] border-2 border-white/40 bg-white/15 text-2xl font-black text-white shadow-xl sm:h-28 sm:w-28 sm:rounded-[28px] sm:text-3xl">{profile.display_name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "Y"}</span>}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-black tracking-tight sm:text-3xl">{profile.display_name}</h1>
+                <h1 className={`text-xl font-black tracking-tight sm:text-3xl ${isAndroidNative ? "text-slate-900" : ""}`}>{profile.display_name}</h1>
                 {profile.is_profile_complete && <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white"><BadgeCheck className="h-3.5 w-3.5"/> Profil lengkap</span>}
               </div>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-violet-100 sm:text-base">{profile.headline || 'Penyedia jasa profesional'}</p>
-              <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-violet-100"><MapPin className="h-3.5 w-3.5"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
+              <p className={`mt-1.5 max-w-xl text-sm leading-relaxed sm:text-base ${isAndroidNative ? "text-slate-600" : "text-violet-100"}`}>{profile.headline || 'Penyedia jasa profesional'}</p>
+              <p className={`mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium ${isAndroidNative ? "text-slate-500" : "text-violet-100"}`}><MapPin className="h-3.5 w-3.5"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-white/90">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-2"><BriefcaseBusiness className="h-3.5 w-3.5"/> Jasa Profesional</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil Disetujui YUKU</span>
+          <div className={`mt-3 flex flex-wrap gap-2 text-[11px] font-semibold ${isAndroidNative ? "text-[#6819C8]" : "text-white/90"}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? "border border-[#E9E2F0] bg-white" : "border border-white/15 bg-white/10"}`}><BriefcaseBusiness className="h-3.5 w-3.5"/> Jasa Profesional</span>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? "border border-[#E9E2F0] bg-white" : "border border-white/15 bg-white/10"}`}><ShieldCheck className="h-3.5 w-3.5"/> Profil Disetujui YUKU</span>
           </div>
         </div>
       </header>

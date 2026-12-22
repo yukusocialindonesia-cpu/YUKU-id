@@ -215,7 +215,7 @@ begin
     raise exception 'Akses ditolak: hak Finance Admin diperlukan.';
   end if;
 
-  if p_decision not in ('processing', 'completed', 'rejected', 'failed') then
+  if p_decision is null or p_decision not in ('processing', 'completed', 'rejected', 'failed') then
     raise exception 'Keputusan pencairan tidak valid.';
   end if;
   if p_decision in ('rejected', 'failed')
@@ -249,6 +249,15 @@ begin
   end if;
 
   if p_decision = 'completed' then
+    if (
+      select coalesce(sum(a.allocated_amount), 0)
+      from public.professional_provider_payout_allocations a
+      where a.payout_request_id = v_payout.id
+        and a.status = 'reserved'
+    ) <> v_payout.amount then
+      raise exception 'Total alokasi saldo tidak sama dengan nominal pencairan.';
+    end if;
+
     -- Lock source bookings first, matching dispute handlers' booking-first order.
     for v_booking in
       select b.id, b.status
@@ -265,12 +274,14 @@ begin
     loop
       if v_booking.status::text = 'disputed_hold' then
         raise exception 'Pencairan ditahan karena booking terkait sedang disengketakan.';
+      elsif v_booking.status::text <> 'completed' then
+        raise exception 'Pencairan ditahan karena pekerjaan belum berstatus selesai.';
       end if;
     end loop;
 
     for v_allocation in
       select a.id, a.earning_id, a.allocated_amount, e.provider_id,
-             e.allocated_amount as earning_allocated, e.provider_share_amount
+             e.allocated_amount as earning_allocated, e.provider_share_amount, e.status as earning_status
       from public.professional_provider_payout_allocations a
       join public.professional_provider_earnings e on e.id = a.earning_id
       where a.payout_request_id = v_payout.id
@@ -279,7 +290,8 @@ begin
       for update of e, a
     loop
       if v_allocation.provider_id <> v_payout.provider_id
-         or v_allocation.earning_allocated < v_allocation.allocated_amount then
+         or v_allocation.earning_allocated < v_allocation.allocated_amount
+         or v_allocation.earning_status not in ('allocated', 'partially_paid') then
         raise exception 'Alokasi saldo tidak konsisten; pencairan dibatalkan.';
       end if;
 

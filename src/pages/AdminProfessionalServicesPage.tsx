@@ -148,7 +148,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       .select('user_id,display_name,avatar_url,city,headline,bio,is_profile_complete,review_status,updated_at,professional_talent_services!inner(id,approval_status,is_active)')
       .eq('review_status', 'pending_review')
       .eq('is_profile_complete', true)
-      .eq('professional_talent_services.approval_status', 'approved')
+      .in('professional_talent_services.approval_status', ['approved', 'suspended'])
       .order('updated_at', { ascending: false });
     if (pendingProfilesError) {
       setError('Antrean aplikasi dimuat, tetapi antrean pemeriksaan ulang profil gagal dimuat.');

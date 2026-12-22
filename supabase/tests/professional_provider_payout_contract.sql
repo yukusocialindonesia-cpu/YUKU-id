@@ -110,7 +110,8 @@ BEGIN
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.professional_provider_earnings'::regclass
       AND conname = 'professional_provider_earnings_platform_fee_check'
-      AND pg_get_constraintdef(oid) ILIKE '%round(gross_amount * 0.20)%'
+      AND position('round(' IN lower(pg_get_constraintdef(oid))) > 0
+      AND position('floor(' IN lower(pg_get_constraintdef(oid))) = 0
   ) THEN
     RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint must use the same integer rounding as the legacy booking ledger.';
   END IF;

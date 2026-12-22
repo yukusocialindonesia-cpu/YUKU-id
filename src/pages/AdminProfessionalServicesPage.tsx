@@ -39,6 +39,7 @@ interface ProfileReviewRow {
   review_status: string;
   updated_at: string;
   professional_talent_services: { id: string; approval_status: string; is_active: boolean }[];
+  pending_change?: { display_name: string; city: string; headline: string; bio: string; updated_at: string };
 }
 interface ProfileChangeAuditEntry {
   id: string;
@@ -161,7 +162,41 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
           ? profile.professional_talent_services
           : profile.professional_talent_services ? [profile.professional_talent_services] : [],
       }));
-      const nextProfiles = [...uniqueProfiles.values()];
+      let nextProfiles = [...uniqueProfiles.values()];
+      const { data: pendingChanges, error: pendingChangesError } = await supabase
+        .from('professional_provider_profile_pending_changes')
+        .select('provider_id,display_name,city,headline,bio,updated_at')
+        .order('updated_at', { ascending: false });
+      if (pendingChangesError) {
+        setError('Antrean perubahan profil belum dapat dimuat. Pastikan migrasi usulan perubahan profil sudah diterapkan.');
+      } else if (pendingChanges?.length) {
+        const pendingIds = pendingChanges.map((item: any) => item.provider_id);
+        const { data: pendingProviderProfiles, error: pendingProviderError } = await supabase
+          .from('professional_provider_profiles')
+          .select('user_id,display_name,avatar_url,city,headline,bio,is_profile_complete,review_status,updated_at')
+          .in('user_id', pendingIds);
+        if (pendingProviderError) {
+          setError('Usulan perubahan ditemukan, tetapi data profil pemiliknya gagal dimuat.');
+        } else {
+          const merged = new Map(nextProfiles.map((item) => [item.user_id, item]));
+          (pendingProviderProfiles || []).forEach((profile: any) => {
+            const current = merged.get(profile.user_id) || {
+              ...profile,
+              professional_talent_services: [],
+            };
+            const proposal = pendingChanges.find((item: any) => item.provider_id === profile.user_id);
+            if (proposal) current.pending_change = {
+              display_name: proposal.display_name,
+              city: proposal.city,
+              headline: proposal.headline,
+              bio: proposal.bio,
+              updated_at: proposal.updated_at,
+            };
+            merged.set(profile.user_id, current);
+          });
+          nextProfiles = [...merged.values()];
+        }
+      }
       setProfileRows(nextProfiles);
       const providerIds = nextProfiles.map((profile) => profile.user_id);
       const { data: changeRows, error: changeHistoryError } = providerIds.length
@@ -242,6 +277,33 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     }
   };
 
+  const reviewPendingProfileChange = async (providerId: string, decision: 'approved' | 'rejected') => {
+    const note = (profileReviewNotes[providerId] || '').trim();
+    if (note.length < 20) {
+      setError('Catatan pemeriksaan perubahan profil wajib minimal 20 karakter.');
+      return;
+    }
+    setActingProfileId(providerId);
+    setError('');
+    try {
+      const { error: actionError } = await supabase.rpc('admin_review_professional_provider_profile_change', {
+        p_provider_id: providerId,
+        p_decision: decision,
+        p_review_note: note,
+      });
+      if (actionError) setError(actionError.message);
+      else {
+        setProfileReviewNotes((current) => ({ ...current, [providerId]: '' }));
+        await load();
+      }
+    } catch (actionError) {
+      console.error('Professional provider pending profile change review failed:', actionError);
+      setError('Keputusan perubahan profil gagal disimpan. Coba muat ulang dan periksa kembali.');
+    } finally {
+      setActingProfileId(null);
+    }
+  };
+
   const reviewProfile = async (providerId: string, decision: 'approved' | 'suspended') => {
     const note = (profileReviewNotes[providerId] || '').trim();
     if (note.length < 20) {
@@ -301,6 +363,16 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
                 </div>
                 <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">Perlu diperiksa</span>
               </div>
+              {profile.pending_change && <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+                <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-900">Usulan perubahan menunggu persetujuan</p>
+                <p className="mt-1 text-[10px] text-amber-800">Dikirim {new Date(profile.pending_change.updated_at).toLocaleString('id-ID')}</p>
+                <dl className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-lg bg-white p-2"><dt className="text-[10px] font-bold text-slate-500">Nama</dt><dd className="mt-1 break-words text-slate-900">{profile.pending_change.display_name}</dd></div>
+                  <div className="rounded-lg bg-white p-2"><dt className="text-[10px] font-bold text-slate-500">Kota</dt><dd className="mt-1 break-words text-slate-900">{profile.pending_change.city}</dd></div>
+                  <div className="rounded-lg bg-white p-2 sm:col-span-2"><dt className="text-[10px] font-bold text-slate-500">Headline</dt><dd className="mt-1 break-words text-slate-900">{profile.pending_change.headline}</dd></div>
+                  <div className="rounded-lg bg-white p-2 sm:col-span-2"><dt className="text-[10px] font-bold text-slate-500">Bio usulan</dt><dd className="mt-1 whitespace-pre-line break-words text-slate-900">{profile.pending_change.bio}</dd></div>
+                </dl>
+              </div>}
               <div className="mt-3 rounded-xl bg-slate-50 p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Bio saat ini</p>
                 <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-700">{profile.bio || 'Belum ada bio.'}</p>
@@ -310,8 +382,13 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
                 <textarea rows={3} value={profileReviewNotes[profile.user_id] || ''} onChange={(e) => setProfileReviewNotes((current) => ({ ...current, [profile.user_id]: e.target.value }))} maxLength={2000} placeholder="Catat hasil pemeriksaan nama tampilan, foto, kota, headline, dan bio..." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/>
               </label>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'approved')} className="rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40"><CheckCircle2 className="mr-1 inline h-3 w-3"/> Setujui profil</button>
-                <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'suspended')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[10px] font-bold text-rose-800 disabled:opacity-40"><XCircle className="mr-1 inline h-3 w-3"/> Tangguhkan profil</button>
+                {profile.pending_change ? <>
+                  <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewPendingProfileChange(profile.user_id,'approved')} className="rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40"><CheckCircle2 className="mr-1 inline h-3 w-3"/> Setujui perubahan</button>
+                  <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewPendingProfileChange(profile.user_id,'rejected')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[10px] font-bold text-rose-800 disabled:opacity-40"><XCircle className="mr-1 inline h-3 w-3"/> Tolak usulan</button>
+                </> : <>
+                  <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'approved')} className="rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40"><CheckCircle2 className="mr-1 inline h-3 w-3"/> Setujui profil</button>
+                  <button disabled={!!actingProfileId || (profileReviewNotes[profile.user_id] || '').trim().length < 20} onClick={() => void reviewProfile(profile.user_id,'suspended')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[10px] font-bold text-rose-800 disabled:opacity-40"><XCircle className="mr-1 inline h-3 w-3"/> Tangguhkan profil</button>
+                </>}
               </div>
               {actingProfileId === profile.user_id && <p className="mt-2 flex items-center gap-2 text-[10px] text-slate-500"><Loader2 className="h-3 w-3 animate-spin"/> Menyimpan hasil pemeriksaan...</p>}
             </article>

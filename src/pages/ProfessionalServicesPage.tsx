@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, MapPinned, HeartHandshake, UserRound, CarFront, House, Palette, CalendarDays, Sparkles, PawPrint, Wrench, GraduationCap, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
@@ -49,6 +49,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [providerError, setProviderError] = useState('');
+  const providerSectionRef = useRef<HTMLElement>(null);
 
   const load = async () => {
     setLoading(true);
@@ -87,6 +88,11 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   useEffect(() => { void load(); }, []);
+
+  useEffect(() => {
+    if (!selectedSubcategory) return;
+    providerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [selectedSubcategory]);
 
   const loadMoreProviders = async () => {
     if (loadingMoreProviders || providers.length >= providerCount) return;
@@ -167,8 +173,8 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <main className="min-h-screen w-full min-w-0 bg-[#F7F5FA] pb-24 sm:pb-12">
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] px-4 pb-12 pt-7 text-white sm:px-6 sm:pb-16 sm:pt-10">
+    <div className="min-h-full w-full min-w-0 bg-[#F7F5FA]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] px-4 pb-9 pt-5 text-white sm:px-6 sm:pb-14 sm:pt-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl" />
         <div className="relative mx-auto max-w-6xl">
@@ -178,11 +184,11 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
               Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
             </button>
           </div>
-          <div className="mt-9 max-w-2xl sm:mt-12">
+          <div className="mt-6 max-w-2xl sm:mt-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-100"><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
-            <h1 className="mt-4 text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-violet-100 sm:text-base">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
-            <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:text-xs">
+            <h1 className="mt-3 text-[1.7rem] font-black leading-[1.08] tracking-tight sm:text-5xl">Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
+            <p className="mt-2 max-w-xl text-[13px] leading-5 text-violet-100 sm:text-base sm:leading-6">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
+            <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:mt-5 sm:text-xs">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span>
             </div>
@@ -238,10 +244,10 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {visibleGroups.flatMap((group) => group.professional_service_subcategories.map((item) => ({ group, item }))).map(({ group, item }) => (
-                <button key={item.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(item.id); }} aria-pressed={selectedSubcategory === item.id} className={`group w-full rounded-2xl border bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${selectedSubcategory === item.id ? 'border-[#6819C8] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1]'}`}>
+                <button key={item.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(item.id); }} aria-pressed={selectedSubcategory === item.id} className={`group w-full rounded-2xl border bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${selectedSubcategory === item.id ? 'border-[#6819C8] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1]'}`}>
                   <div className="flex items-start justify-between gap-3"><div className="min-w-0"><span className="text-[10px] font-bold uppercase tracking-wide text-[#8B63B2]">{group.title}</span><h3 className="mt-1 text-sm font-extrabold text-slate-900">{item.title}</h3></div><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#6819C8]"><ChevronRight className="h-4 w-4"/></span></div>
-                  <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{item.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3"/> : <MapPin className="h-3 w-3"/>}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}<span className="inline-flex items-center gap-1 rounded-full bg-[#F2EAFB] px-2.5 py-1 text-[10px] font-semibold text-[#6819C8]"><ShieldCheck className="h-3 w-3"/>{verificationLabel[item.verification_level] || 'Standar pemeriksaan'}</span></div>
+                  <p className="mt-1.5 line-clamp-2 text-[11px] leading-[1.4rem] text-slate-500 sm:text-xs">{item.description}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3"/> : <MapPin className="h-3 w-3"/>}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}<span className="inline-flex items-center gap-1 rounded-full bg-[#F2EAFB] px-2.5 py-1 text-[10px] font-semibold text-[#6819C8]"><ShieldCheck className="h-3 w-3"/>{verificationLabel[item.verification_level] || 'Standar pemeriksaan'}</span></div>
                 </button>
               ))}
             </div>
@@ -250,7 +256,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
-        <section className="mt-9 sm:mt-11">
+        <section ref={providerSectionRef} className="mt-8 scroll-mt-4 sm:mt-11">
           <div className="mb-3 flex items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan</span></div>
           {visibleProviders.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -272,6 +278,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         </section>
         <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Pemesanan, jadwal, transaksi, dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan alur serta perlindungan pengguna.</p>
       </div>
-    </main>
+    </div>
   );
 };

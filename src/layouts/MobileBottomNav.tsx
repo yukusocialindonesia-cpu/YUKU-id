@@ -164,6 +164,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : role === 'talent';
   const talentApplicationPending = accessSnapshot?.capabilities.talent?.status === 'pending_review';
+  const professionalProviderStatus = accessSnapshot?.capabilities.professionalProvider?.status ?? null;
+  const professionalProviderApproved = professionalProviderStatus === 'approved';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
   const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => (membership.status === 'active' || membership.status === 'invited')) ?? false;
   const profileRoute: AppRoute | null = !loggedIn
@@ -172,13 +174,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       ? '/admin'
       : talentWorkspaceAvailable
         ? '/dashboard-talent'
-        : customerAvailable
-          ? '/profil-saya'
-          : accessSnapshot?.capabilities.professionalProvider
-            ? '/daftar-jasa-profesional'
-            : merchantWorkspaceAvailable
-              ? '/merchant-center'
-              : null;
+        : professionalProviderApproved
+          ? '/dashboard-jasa-profesional'
+          : customerAvailable
+            ? '/profil-saya'
+            : professionalProviderStatus
+              ? '/daftar-jasa-profesional'
+              : merchantWorkspaceAvailable
+                ? '/merchant-center'
+                : null;
 
   const openProfile = () => {
     if (profileRoute) {
@@ -246,12 +250,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ...(merchantWorkspaceAvailable
       ? [{ label: 'Merchant Center', path: '/merchant-center' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> }]
       : []),
-    ...(accessSnapshot?.capabilities.professionalProvider
+    ...(professionalProviderApproved
       ? [
           { label: 'Dashboard Jasa Profesional', path: '/dashboard-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <BriefcaseBusiness className="h-4 w-4" /> },
-          { label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
         ]
-      : []),
+      : professionalProviderStatus
+        ? [
+            { label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
+          ]
+        : []),
     ...(loggedIn
       ? [{ label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" /> }]
       : []),
@@ -301,9 +308,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                   <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
-                  <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                    <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
-                  </button>
+                  {professionalProviderApproved ? (
+                    <button type="button" onClick={() => go('/dashboard-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
+                      <span>Dashboard Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
+                      <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
+                    </button>
+                  )}
                   <button type="button" onClick={handleLogout} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-colors hover:bg-[#FCE1E7] active:scale-[0.99] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
                 </div>
               ) : (

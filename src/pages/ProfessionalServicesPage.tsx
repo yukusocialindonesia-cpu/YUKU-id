@@ -189,7 +189,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className={`yuku-professional-services-page min-h-full w-full min-w-0 ${isAndroidNative ? "bg-[#F8F5FC] pb-[calc(6rem+env(safe-area-inset-bottom))]" : "bg-[#F7F5FA]"}`}>
+    <div className={`yuku-professional-services-page min-h-full w-full min-w-0 ${isAndroidNative ? "bg-[#F8F5FC]" : "bg-[#F7F5FA]"}`}>
       {isAndroidNative ? (
         <section className="yuku-professional-hero sticky top-0 z-40 flex min-h-14 items-center justify-between gap-3 bg-[#4D128D] px-4 text-white shadow-[0_2px_10px_rgba(35,10,60,0.16)]">
           <div className="flex min-w-0 items-center gap-2.5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15"><BriefcaseBusiness className="h-[18px] w-[18px]"/></span><span className="truncate text-[15px] font-extrabold tracking-tight">Jasa Profesional</span></div>
@@ -205,8 +205,8 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         </section>
       )}
 
-      <div className={`relative mx-auto max-w-6xl px-0 sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
-        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] p-3 shadow-[0_2px_8px_rgba(48,16,83,0.045)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
+      <div className={`relative ${isAndroidNative ? '' : 'mx-auto max-w-6xl'} sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
+        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] shadow-[0_2px_8px_rgba(48,16,83,0.045)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
             <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className={`min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 ${isAndroidNative ? 'h-10' : 'h-12'}`}/>
@@ -225,7 +225,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </section>
 
-        <section className={`yuku-professional-categories sm:mt-9 ${isAndroidNative ? 'mt-3' : 'mt-7'}`}>
+        <section className={`yuku-professional-categories sm:mt-9 ${isAndroidNative ? '' : 'mt-7'}`}>
           <div className="mb-3 flex items-end justify-between gap-3">
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
@@ -246,7 +246,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {(!isAndroidNative || selectedGroup !== 'all') && <section className={`yuku-professional-subcategories sm:mt-10 ${isAndroidNative ? 'mt-3' : 'mt-8'}`}>
+        {(!isAndroidNative || selectedGroup !== 'all') && <section className={`yuku-professional-subcategories sm:mt-10 ${isAndroidNative ? '' : 'mt-8'}`}>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
@@ -270,7 +270,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
-        <section ref={providerSectionRef} className={`yuku-professional-providers scroll-mt-4 sm:mt-11 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
+        <section ref={providerSectionRef} className={`yuku-professional-providers scroll-mt-4 sm:mt-11 ${isAndroidNative ? '' : 'mt-8'}`}>
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan tenaga ahli</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Profesional Pilihan</h2><p className="mt-1 text-xs leading-5 text-slate-500">Lihat spesialisasi, area layanan, dan tarif setiap penyedia.</p></div><span className="rounded-full border border-[#E9E0F2] bg-white px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{visibleProviders.length} dimuat{providerCount > 0 ? ` dari ${providerCount}` : ""}</span></div>
           {visibleProviders.length > 0 ? (
             <div className="yuku-professional-provider-grid grid grid-cols-1 gap-3 lg:grid-cols-2">

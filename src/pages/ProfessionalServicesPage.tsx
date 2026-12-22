@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, Palette, Camera, Code2, GraduationCap, SlidersHorizontal, ArrowRight, Sparkles } from 'lucide-react';
+import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, Palette, Camera, Code2, GraduationCap, ArrowRight, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';
@@ -177,7 +177,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
             <input aria-label="Cari jasa profesional" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari keahlian atau nama penyedia..." className="h-12 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
-            <button type="button" aria-label="Filter metode layanan" onClick={() => setMode(mode === 'all' ? 'online' : mode === 'online' ? 'offline' : 'all')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white"><SlidersHorizontal className="h-4 w-4"/></button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {(['all', 'online', 'offline'] as const).map((value) => (

@@ -5,6 +5,7 @@ DECLARE
   v_request text;
   v_admin text;
   v_policy_count integer;
+  v_release_gate_blocked boolean := false;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL
      OR to_regclass('public.professional_provider_payout_requests') IS NULL
@@ -123,6 +124,22 @@ BEGIN
      OR position('Booking Jasa Profesional belum dibuka' IN
           pg_get_functiondef('public.prevent_unreleased_professional_booking()'::regprocedure)) = 0 THEN
     RAISE EXCEPTION 'Professional booking release gate must block premature checkout and remain non-callable through the Data API.';
+  END IF;
+
+  BEGIN
+    INSERT INTO public.bookings (booking_kind) VALUES ('professional_service');
+  EXCEPTION
+    WHEN SQLSTATE '55000' THEN
+      IF position('Booking Jasa Profesional belum dibuka' IN SQLERRM) = 0 THEN
+        RAISE EXCEPTION 'Professional booking gate returned an unexpected rejection: %', SQLERRM;
+      END IF;
+      v_release_gate_blocked := true;
+    WHEN OTHERS THEN
+      RAISE EXCEPTION 'Professional booking was not rejected by the release gate: %', SQLERRM;
+  END;
+
+  IF NOT v_release_gate_blocked THEN
+    RAISE EXCEPTION 'Professional booking release gate did not reject a professional booking insert.';
   END IF;
 
   IF NOT EXISTS (

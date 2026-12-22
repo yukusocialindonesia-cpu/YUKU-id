@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, AlertCircle, RefreshCw, BadgeCheck, Palette, Camera, Code2, GraduationCap, SlidersHorizontal, ArrowRight, Sparkles } from 'lucide-react';
+import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, Palette, Camera, Code2, GraduationCap, SlidersHorizontal, ArrowRight, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';

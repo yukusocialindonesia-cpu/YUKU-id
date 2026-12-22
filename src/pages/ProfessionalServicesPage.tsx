@@ -25,7 +25,7 @@ interface ProviderItem {
   pricing_unit: string;
   delivery_modes: string[];
   provider: { user_id: string; display_name: string; avatar_url: string | null; city: string | null; headline: string | null; is_profile_complete: boolean };
-  subcategory: { id: string; title: string; category_id: string };
+  subcategory: { id: string; title: string; category_id: string; category: { id: string; title: string } };
 }
 interface Props {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
@@ -65,7 +65,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
     const professionalProviders = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
+      .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, category:professional_service_categories!inner(id, title))', { count: 'exact' })
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
@@ -138,7 +138,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const matchesQuery = !query.trim() || `${item.provider.display_name} ${item.provider.headline || ''} ${item.subcategory.title} ${item.provider.city || ''}`.toLocaleLowerCase('id').includes(query.trim().toLocaleLowerCase('id'));
     const selectedCategory = groups.find((group) => group.id === selectedGroup);
     const matchesCategory = selectedGroup === 'all' || Boolean(selectedCategory?.professional_service_subcategories.some((sub) =>
-      sub.id === item.subcategory.id || (selectedCategory?.id === item.subcategory.category_id && sub.title.trim().toLocaleLowerCase('id') === item.subcategory.title.trim().toLocaleLowerCase('id'))
+      sub.id === item.subcategory.id || (selectedCategory?.id === item.subcategory.category_id && sub.title.trim().toLocaleLowerCase('id') === item.subcategory.title.trim().toLocaleLowerCase('id')) || selectedCategory?.title.trim().toLocaleLowerCase('id') === item.subcategory.category.title.trim().toLocaleLowerCase('id')
     ));
     const matchesMode = mode === 'all' || (item.delivery_modes || []).includes(mode);
     return matchesQuery && matchesCategory && matchesMode;

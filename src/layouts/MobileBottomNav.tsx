@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info, User, Download } from 'lucide-react';
+import { X, LogOut, ShieldCheck, ShoppingBag, Store, KeyRound, Sparkles, CircleHelp, FileText, Info, User, Download, BriefcaseBusiness } from 'lucide-react';
 import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';

@@ -205,11 +205,11 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         <section className="rounded-2xl border border-violet-100 bg-white p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)] sm:p-4">
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
-            <input aria-label="Cari jasa profesional" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari keahlian atau nama penyedia..." className="h-12 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
+            <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className="h-12 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} type="button" onClick={() => setMode(value)} aria-pressed={mode === value} className={`rounded-full px-4 py-2 text-xs font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+              <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`rounded-full px-4 py-2 text-xs font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
                 {value === 'all' ? 'Semua metode' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
@@ -222,22 +222,22 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
           <div className={isAndroidNative ? 'flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
-            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex min-h-24 shrink-0 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${isAndroidNative ? 'w-32' : ''} ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white"><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
+            <button type="button" onClick={() => { setSelectedGroup('all'); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selectedGroup === 'all' && !selectedSubcategory} className={`flex ${isAndroidNative ? 'h-[4.5rem] w-36 flex-row items-center justify-start gap-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white ${isAndroidNative ? 'h-8 w-8' : ''}`}><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
             </button>
             {groups.map((group) => {
               const normalizedIconName = (group.icon_name || '').toLowerCase().replace(/[^a-z]/g, '');
               const Icon = categoryIconMap[normalizedIconName] || BriefcaseBusiness;
               const selected = selectedGroup === group.id;
-              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); }} aria-pressed={selected && !selectedSubcategory} className={`flex min-h-24 shrink-0 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${isAndroidNative ? 'w-32' : ''} ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
+              return <button key={group.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(''); setShowAllProviders(false); }} aria-pressed={selected && !selectedSubcategory} className={`flex ${isAndroidNative ? 'h-[4.5rem] w-36 flex-row items-center justify-start gap-2' : 'min-h-24 flex-col items-start justify-between'} shrink-0 rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isAndroidNative ? 'h-8 w-8' : ''} ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
                 <span className="line-clamp-2 text-xs font-extrabold text-slate-800">{group.title}</span>
               </button>;
             })}
           </div>
         </section>
 
-        {(!isAndroidNative || selectedGroup !== 'all' || Boolean(query.trim())) && <section className={`sm:mt-10 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
+        {(!isAndroidNative || selectedGroup !== 'all') && <section className={`sm:mt-10 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
@@ -249,7 +249,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {visibleGroups.flatMap((group) => group.professional_service_subcategories.map((item) => ({ group, item }))).map(({ group, item }) => (
-                <button key={item.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(item.id); }} aria-pressed={selectedSubcategory === item.id} className={`group w-full rounded-2xl border bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${selectedSubcategory === item.id ? 'border-[#6819C8] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1]'}`}>
+                <button key={item.id} type="button" onClick={() => { setSelectedGroup(group.id); setSelectedSubcategory(item.id); setShowAllProviders(false); }} aria-pressed={selectedSubcategory === item.id} className={`group w-full rounded-2xl border bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 ${selectedSubcategory === item.id ? 'border-[#6819C8] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1]'}`}>
                   <div className="flex items-start justify-between gap-3"><div className="min-w-0"><span className="text-[10px] font-bold uppercase tracking-wide text-[#8B63B2]">{group.title}</span><h3 className="mt-1 text-sm font-extrabold text-slate-900">{item.title}</h3></div><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#6819C8]"><ChevronRight className="h-4 w-4"/></span></div>
                   <p className="mt-1.5 line-clamp-2 text-[11px] leading-[1.4rem] text-slate-500 sm:text-xs">{item.description}</p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3"/> : <MapPin className="h-3 w-3"/>}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}<span className="inline-flex items-center gap-1 rounded-full bg-[#F2EAFB] px-2.5 py-1 text-[10px] font-semibold text-[#6819C8]"><ShieldCheck className="h-3 w-3"/>{verificationLabel[item.verification_level] || 'Standar pemeriksaan'}</span></div>

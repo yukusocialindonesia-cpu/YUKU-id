@@ -10,6 +10,8 @@ ALTER TABLE public.bookings
   ADD COLUMN IF NOT EXISTS booking_kind text NOT NULL DEFAULT 'activity',
   ADD COLUMN IF NOT EXISTS professional_talent_service_id uuid
     REFERENCES public.professional_talent_services(id) ON DELETE RESTRICT,
+  ADD COLUMN IF NOT EXISTS professional_provider_id_snapshot uuid
+    REFERENCES public.professional_provider_profiles(user_id) ON DELETE RESTRICT,
   ADD COLUMN IF NOT EXISTS professional_service_title_snapshot text,
   ADD COLUMN IF NOT EXISTS professional_category_id_snapshot text,
   ADD COLUMN IF NOT EXISTS professional_category_title_snapshot text,
@@ -77,6 +79,8 @@ COMMENT ON COLUMN public.bookings.booking_kind IS
   'Discriminator for activity vs professional_service. Defaults to activity; professional booking remains disabled until all consumers are migrated.';
 COMMENT ON COLUMN public.bookings.professional_talent_service_id IS
   'Reference to the booked professional listing. Null for legacy activity bookings.';
+COMMENT ON COLUMN public.bookings.professional_provider_id_snapshot IS
+  'Immutable provider participant for a Professional Services booking; populated by the future trusted booking RPC.';
 COMMENT ON COLUMN public.bookings.professional_scope_snapshot IS
   'Immutable agreed scope/deliverable details for a professional booking; client writes are not authorized by this foundation migration.';
 COMMENT ON COLUMN public.bookings.professional_cancellation_policy_version_snapshot IS

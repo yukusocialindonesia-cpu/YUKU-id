@@ -17,6 +17,19 @@ Date: 2026-12-23
 - Reuse the existing booking/payment/commission/earning/refund/dispute/payout aggregate. Do not create a second wallet or ledger.
 - Existing activity booking behavior must remain unchanged.
 
+## Approved cancellation and no-show policy
+
+This policy applies to the first-release professional services units (`per_hour`, `per_session`, and `per_day`). It does not authorize project bookings.
+
+- Customer cancellation more than 24 hours before the scheduled start: 100% refund.
+- Customer cancellation from 6 hours through 24 hours before the scheduled start: 50% refund.
+- Customer cancellation less than 6 hours before the scheduled start: no automatic refund.
+- If the provider cancels, or the provider is verified as a no-show, the customer receives a 100% refund.
+- A no-show or provider-fault claim must be recorded with evidence and reviewed through the existing authorized Admin/dispute process; do not let either participant self-award a refund.
+- Any disputed, ambiguous, or late-arrival case is held for Admin review. Do not automatically release escrow while a related report is open or investigating.
+- Refund amounts must be calculated server-side from the immutable paid booking amount, with integer-rupiah arithmetic and idempotent ledger/payment reversal.
+- Cancellation timing is measured against the snapshotted scheduled start in the booking's stored timezone. Rescheduling must be an auditable amendment and must not rewrite the original paid snapshot.
+
 ## Explicit first-release boundaries
 
 - No Xendit/payment-route bypass. Existing payment route locks and feature flags remain authoritative.
@@ -33,11 +46,10 @@ Date: 2026-12-23
 
 ## Still unresolved — must block checkout until approved
 
-1. Cancellation, customer/provider no-show, lateness, and refund schedule for each supported pricing unit. Do not silently inherit the legacy activity policy.
-2. Per-day daily working-hours expectation and local timezone boundary; calendar-day quantity alone does not define service hours.
-3. Exact evidence requirements for provider completion by service category.
-4. Whether a customer may create a second pending professional booking while another booking is awaiting payment; preserve the existing global pending-payment guard until a separate decision and regression test.
-5. Payment rail availability and production route authorization; never infer that a global checkout flag enables professional services.
+1. Per-day daily working-hours expectation and local timezone boundary; calendar-day quantity alone does not define service hours.
+2. Exact evidence requirements for provider completion by service category.
+3. Whether a customer may create a second pending professional booking while another booking is awaiting payment; preserve the existing global pending-payment guard until a separate decision and regression test.
+4. Payment rail availability and production route authorization; never infer that a global checkout flag enables professional services.
 
 ## Release gates
 

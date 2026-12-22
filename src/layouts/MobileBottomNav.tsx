@@ -27,15 +27,7 @@ type NavEntry = {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
   const { user, role, adminAccess, accessSnapshot, isAuthLoading, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHomeDockHidden, setIsHomeDockHidden] = useState(false);
-  const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
-
-  // Keep the bottom navigation visible on every route. Content pages
-  // reserve their own safe space so the floating dock never covers controls.
-  useEffect(() => {
-    setIsHomeDockHidden(false);
-  }, [currentPath]);
 
   useEffect(() => {
     const openMobileMenu = () => setIsMenuOpen(true);

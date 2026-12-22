@@ -24,6 +24,7 @@ interface ProviderItem {
   service_description: string;
   rate_amount: number;
   pricing_unit: string;
+  service_city: string | null;
   delivery_modes: string[];
   provider: { user_id: string; display_name: string; avatar_url: string | null; city: string | null; headline: string | null; is_profile_complete: boolean };
   subcategory: { id: string; title: string; category_id: string };
@@ -50,6 +51,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   const [selectedSubcategory, setSelectedSubcategory] = useState('');
   const [mode, setMode] = useState<'all' | 'online' | 'offline'>('all');
   const [query, setQuery] = useState('');
+  const [cityQuery, setCityQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [providerError, setProviderError] = useState('');
   const providerSectionRef = useRef<HTMLElement>(null);
@@ -70,7 +72,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
     const professionalProviders = await supabase
       .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
+      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id)', { count: 'exact' })
       .eq('approval_status', 'approved')
       .eq('provider.is_profile_complete', true)
       .eq('provider.review_status', 'approved')
@@ -149,10 +151,13 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     const normalizedQuery = query.trim().toLocaleLowerCase('id');
     const searchableText = `${item.provider.display_name} ${item.provider.headline || ''} ${providerCategory?.title || ''} ${item.subcategory.title} ${item.provider.city || ''}`.toLocaleLowerCase('id');
     const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
+    const normalizedCity = cityQuery.trim().toLocaleLowerCase('id');
+    const serviceLocation = `${item.service_city || ''} ${item.provider.city || ''}`.toLocaleLowerCase('id');
+    const matchesCity = !normalizedCity || serviceLocation.includes(normalizedCity);
     const matchesCategory = selectedGroup === 'all' || item.subcategory.category_id === selectedGroup;
     const matchesSubcategory = !selectedSubcategory || item.subcategory.id === selectedSubcategory;
     const matchesMode = mode === 'all' || (item.delivery_modes || []).includes(mode);
-    return matchesQuery && matchesCategory && matchesSubcategory && matchesMode;
+    return matchesQuery && matchesCity && matchesCategory && matchesSubcategory && matchesMode;
   });
 
   const displayedProviders = isAndroidNative && !showAllProviders ? visibleProviders.slice(0, 4) : visibleProviders;
@@ -205,6 +210,11 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
             <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className={`min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 ${isAndroidNative ? 'h-10' : 'h-12'}`}/>
           </div>
+          <div className={`mt-2 flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-3 ${isAndroidNative ? 'h-10' : 'h-11'}`}>
+            <MapPin className="h-4 w-4 shrink-0 text-[#6819C8]"/>
+            <input aria-label="Cari kota layanan" value={cityQuery} onChange={(event) => { setCityQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari kota layanan..." className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
+            {cityQuery && <button type="button" aria-label="Hapus pencarian kota" onClick={() => setCityQuery('')} className="text-xs font-bold text-[#6819C8]">Hapus</button>}
+          </div>
           <div className={`flex flex-wrap items-center gap-2 ${isAndroidNative ? 'mt-2' : 'mt-3'}`}>
             {(['all', 'online', 'offline'] as const).map((value) => (
               <button key={value} type="button" onClick={() => { setMode(value); setShowAllProviders(false); }} aria-pressed={mode === value} className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
@@ -243,7 +253,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           {loading ? (
             <div className={isAndroidNative ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"}>{[1,2,3,4,5,6].map((item) => <div key={item} className={isAndroidNative ? "h-10 w-28 shrink-0 animate-pulse rounded-full bg-white" : "h-32 animate-pulse rounded-2xl bg-white"}/> )}</div>
           ) : visibleGroups.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center"><Search className="mx-auto h-7 w-7 text-violet-300"/><p className="mt-2 text-sm font-bold text-slate-800">Layanan tidak ditemukan</p><p className="mt-1 text-xs text-slate-500">Coba kata kunci atau metode layanan lain.</p><button onClick={() => { setQuery(''); setSelectedGroup('all'); setSelectedSubcategory(''); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Atur ulang pencarian</button></div>
+            <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center"><Search className="mx-auto h-7 w-7 text-violet-300"/><p className="mt-2 text-sm font-bold text-slate-800">Layanan tidak ditemukan</p><p className="mt-1 text-xs text-slate-500">Coba kata kunci atau metode layanan lain.</p><button onClick={() => { setQuery(''); setCityQuery(''); setSelectedGroup('all'); setSelectedSubcategory(''); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Atur ulang pencarian</button></div>
           ) : (
             <div className={isAndroidNative ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"}>
               {visibleGroups.flatMap((group) => group.professional_service_subcategories.map((item) => ({ group, item }))).map(({ group, item }) => (
@@ -266,7 +276,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
               {displayedProviders.map((item) => (
                 <button key={item.id} type="button" onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })} aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`} className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-[#ECE7F1] bg-white p-3 text-left transition hover:border-violet-300 hover:shadow-[0_10px_26px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 sm:gap-4 sm:p-4">
                   {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className={`shrink-0 rounded-xl bg-slate-100 object-cover ${isAndroidNative ? 'h-16 w-16' : 'h-20 w-20 sm:h-24 sm:w-24'}`}/> : <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#421078] to-[#8128D2] font-black text-white ${isAndroidNative ? 'h-16 w-16 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}`}>{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
-                  <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5"><span className="truncate text-sm font-extrabold text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <BadgeCheck aria-label="Profil penyedia lengkap" className="h-4 w-4 shrink-0 text-[#6819C8]"/>}</span><span className="mt-1 block truncate text-xs font-semibold text-[#6819C8]">{item.subcategory.title}</span><span className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.provider.city || 'Lokasi belum dicantumkan'}</span><span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span><span className="mt-2 block text-xs font-extrabold text-slate-900">{formatRate(Number(item.rate_amount), item.pricing_unit)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5"><span className="truncate text-sm font-extrabold text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <BadgeCheck aria-label="Profil penyedia lengkap" className="h-4 w-4 shrink-0 text-[#6819C8]"/>}</span><span className="mt-1 block truncate text-xs font-semibold text-[#6819C8]">{item.subcategory.title}</span><span className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.service_city || item.provider.city || 'Lokasi belum dicantumkan'}</span><span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span><span className="mt-2 block text-xs font-extrabold text-slate-900">{formatRate(Number(item.rate_amount), item.pricing_unit)}</span></span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1"/>
                 </button>
               ))}

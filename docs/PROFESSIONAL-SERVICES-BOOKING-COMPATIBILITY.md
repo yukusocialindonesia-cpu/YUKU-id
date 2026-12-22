@@ -97,3 +97,10 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 - This is an architecture plan only. No booking schema migration, RPC, trigger, frontend booking action, payment route, or escrow behavior has been changed for professional services.
 - The existing legacy `create_booking` RPC still gates on `system_feature_flags.payment_checkout`; professional listings remain discovery-only.
 - Existing immediate escrow release policy is a specific blocker for project services until acceptance semantics are implemented.
+
+
+## Approved product decisions (2026-12-23)
+
+The owner-approved product rules are recorded in [PROFESSIONAL-SERVICES-BOOKING-PRODUCT-DECISIONS.md](./PROFESSIONAL-SERVICES-BOOKING-PRODUCT-DECISIONS.md). The first release is limited to per-hour, per-session, and per-day services; project services remain checkout-disabled. The approved fee is 20% YUKU / 80% provider. Provider completion requires evidence, customer confirmation is due within 24 hours, and any open dispute blocks escrow release. Automatic completion is permitted only after the 24-hour window, with required evidence and no open/investigating report.
+
+These approvals resolve the fee and completion-authority decisions, but do not resolve the unit-specific cancellation/no-show schedule or the exact daily working-hours contract. Those remain release blockers and must not be guessed. No checkout CTA, payment route, or production feature flag is enabled by this decision record.

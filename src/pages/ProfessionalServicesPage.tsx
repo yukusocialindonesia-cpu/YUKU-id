@@ -178,7 +178,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-32" : "bg-[#F7F5FA]"}`}>
+    <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white" : "bg-[#F7F5FA]"}`}>
       <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-9 pt-5 text-white sm:pb-14 sm:pt-8'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, Star, AlertCircle } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { formatProfessionalRate } from '../lib/professionalServicePricing';
@@ -25,10 +25,6 @@ interface ProviderProfile {
   city: string;
   headline: string;
   bio: string;
-  rating_average: number;
-  review_count: number;
-  completed_hours: number;
-  languages: string[];
   is_profile_complete: boolean;
 }
 const verificationLabel: Record<string, string> = { identity: 'Standar pemeriksaan identitas', reference: 'Standar pemeriksaan referensi', credential: 'Standar pemeriksaan kompetensi', license: 'Wajib pemeriksaan izin profesi' };
@@ -72,10 +68,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
           city: provider.city || '',
           headline: provider.headline || '',
           bio: provider.bio || '',
-          rating_average: 0,
-          review_count: 0,
-          completed_hours: 0,
-          languages: [],
           is_profile_complete: provider.is_profile_complete === true,
         } : null);
         setServices(data.map((row: any) => ({
@@ -126,7 +118,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             </div>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[10px]"><Star className="h-3 w-3"/> {profile.review_count > 0 ? `${Number(profile.rating_average || 0).toFixed(1)} (${profile.review_count} ulasan)` : 'Belum ada ulasan'}</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-[10px]"><BriefcaseBusiness className="h-3 w-3"/> Profil jasa profesional</span>
           </div>
         </div>
@@ -136,7 +127,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         <section className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-5">
           <h2 className="text-sm font-extrabold text-slate-900">Tentang penyedia</h2>
           <p className="mt-2 whitespace-pre-line text-xs leading-6 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi.'}</p>
-          {!!profile.languages?.length && <p className="mt-3 text-[11px] text-slate-500">Bahasa: <span className="font-semibold text-slate-700">{profile.languages.join(', ')}</span></p>}
         </section>
 
         <section className="space-y-3">

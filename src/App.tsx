@@ -12,6 +12,7 @@ import { HomePage } from './pages/HomePage';
 const ProfessionalServicesPage = lazy(() => import('./pages/ProfessionalServicesPage').then((module) => ({ default: module.ProfessionalServicesPage })));
 const ProfessionalProviderProfilePage = lazy(() => import('./pages/ProfessionalProviderProfilePage').then((module) => ({ default: module.ProfessionalProviderProfilePage })));
 const ProfessionalServiceApplicationPage = lazy(() => import('./pages/ProfessionalServiceApplicationPage').then((module) => ({ default: module.ProfessionalServiceApplicationPage })));
+const ProfessionalProviderDashboardPage = lazy(() => import('./pages/ProfessionalProviderDashboardPage').then((module) => ({ default: module.ProfessionalProviderDashboardPage })));
 const MerchantPartnerPage = lazy(() => import('./pages/MerchantPartnerPage').then((module) => ({ default: module.MerchantPartnerPage })));
 const AdminMerchantReviewPage = lazy(() => import('./pages/AdminMerchantReviewPage').then((module) => ({ default: module.AdminMerchantReviewPage })));
 const MerchantCenterPage = lazy(() => import('./pages/MerchantCenterPage').then((module) => ({ default: module.MerchantCenterPage })));

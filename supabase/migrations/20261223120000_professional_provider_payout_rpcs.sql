@@ -10,7 +10,7 @@ alter table public.professional_provider_earnings
   drop constraint if exists professional_provider_earnings_status_check;
 alter table public.professional_provider_earnings
   add constraint professional_provider_earnings_status_check
-  check (status in ('held','available','allocated','partially_paid','paid','voided'));
+  check (status in ('held','available','allocated','partially_allocated','partially_paid','paid','voided'));
 
 create table if not exists public.professional_provider_payout_status_history (
   id uuid primary key default gen_random_uuid(),
@@ -128,7 +128,7 @@ begin
   into v_remaining
   from public.professional_provider_earnings
   where provider_id = v_actor
-    and status in ('available', 'partially_paid')
+    and status in ('available', 'partially_allocated')
     and available_amount > 0;
 
   if p_amount > v_remaining then
@@ -170,7 +170,7 @@ begin
     set available_amount = available_amount - v_take,
         allocated_amount = allocated_amount + v_take,
         status = case
-          when available_amount - v_take > 0 then 'partially_paid'
+          when available_amount - v_take > 0 then 'partially_allocated'
           else 'allocated'
         end,
         updated_at = now()
@@ -331,7 +331,7 @@ begin
           available_amount = available_amount + v_allocation.allocated_amount,
           status = case
             when available_amount + v_allocation.allocated_amount > 0
-             and allocated_amount - v_allocation.allocated_amount > 0 then 'partially_paid'
+             and allocated_amount - v_allocation.allocated_amount > 0 then 'partially_allocated'
             else 'available'
           end,
           updated_at = now()

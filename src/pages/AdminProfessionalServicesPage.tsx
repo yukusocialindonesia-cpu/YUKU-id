@@ -137,7 +137,6 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       .eq('review_status', 'pending_review')
       .eq('is_profile_complete', true)
       .eq('professional_talent_services.approval_status', 'approved')
-      .eq('professional_talent_services.is_active', true)
       .order('updated_at', { ascending: false });
     if (pendingProfilesError) {
       setError('Antrean aplikasi dimuat, tetapi antrean pemeriksaan ulang profil gagal dimuat.');
@@ -243,7 +242,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
         {error && <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
         {activeQueue === 'profiles' ? (
           loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
-          profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini hanya menampilkan profil yang sebelumnya memiliki layanan disetujui dan aktif.</p></div> :
+          profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini menampilkan profil yang memiliki minimal satu layanan yang pernah disetujui, termasuk layanan yang sedang dinonaktifkan.</p></div> :
           <div className="space-y-4">{profileRows.map((profile) => (
             <article key={profile.user_id} className="rounded-2xl border border-amber-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-start gap-3">

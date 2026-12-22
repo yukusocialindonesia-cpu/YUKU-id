@@ -6,6 +6,18 @@ alter table public.professional_provider_payout_requests
   add column if not exists payout_reference text,
   add column if not exists admin_note text;
 
+alter table public.professional_provider_earnings
+  drop constraint if exists professional_provider_earnings_status_check;
+alter table public.professional_provider_earnings
+  add constraint professional_provider_earnings_status_check
+  check (status in ('held','available','allocated','partially_paid','paid','voided'));
+
+grant select on public.professional_provider_earnings,
+  public.professional_provider_payout_requests,
+  public.professional_provider_payout_allocations,
+  public.professional_provider_payout_status_history
+to authenticated;
+
 create table if not exists public.professional_provider_payout_status_history (
   id uuid primary key default gen_random_uuid(),
   payout_request_id uuid not null references public.professional_provider_payout_requests(id) on delete restrict,
@@ -84,10 +96,13 @@ begin
      or v_profile.review_status <> 'approved'
      or v_profile.is_profile_complete is not true
      or not exists (
-       select 1 from public.users u
+       select 1
+       from public.users u
+       join public.user_identities ui on ui.id = u.id
        where u.id = v_actor
          and u.account_status::text = 'active'
          and u.is_verified_18 is true
+         and lower(trim(ui.full_legal_name)) = lower(trim(p_bank_account_holder_name))
      ) then
     raise exception 'Hanya penyedia Jasa Profesional aktif dan disetujui yang dapat meminta pencairan.';
   end if;
@@ -155,7 +170,7 @@ begin
         allocated_amount = allocated_amount + v_take,
         status = case
           when available_amount - v_take > 0 then 'partially_paid'
-          else 'held'
+          else 'allocated'
         end,
         updated_at = now()
     where id = v_earning.id;
@@ -301,7 +316,11 @@ begin
       update public.professional_provider_earnings
       set allocated_amount = allocated_amount - v_allocation.allocated_amount,
           available_amount = available_amount + v_allocation.allocated_amount,
-          status = 'available',
+          status = case
+            when available_amount + v_allocation.allocated_amount > 0
+             and allocated_amount - v_allocation.allocated_amount > 0 then 'partially_paid'
+            else 'available'
+          end,
           updated_at = now()
       where id = v_allocation.earning_id;
 

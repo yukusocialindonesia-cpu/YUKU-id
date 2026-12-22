@@ -1,0 +1,107 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useAuth } from '../contexts/AuthContext';
+import { AppRoute } from '../types/navigation';
+import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
+
+interface Props { onNavigate: (path: AppRoute) => void; }
+interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; is_profile_complete: boolean; review_status: string; }
+interface Application { id: string; subcategory_id: string; status: string; admin_note: string | null; created_at: string; service_city: string; rate_amount: number; pricing_unit: string; }
+interface Listing { id: string; subcategory_id: string; approval_status: string; is_active: boolean; service_city: string; rate_amount: number; pricing_unit: string; service_description: string; delivery_modes: string[]; }
+interface ServiceLabel { id: string; title: string; }
+
+const statusLabel: Record<string,string> = {
+  pending: 'Menunggu pemeriksaan', under_review: 'Sedang diperiksa',
+  approved: 'Disetujui', rejected: 'Ditolak', needs_revision: 'Perlu perbaikan',
+  pending_review: 'Menunggu review ulang', suspended: 'Ditangguhkan',
+};
+const statusTone = (status: string) => status === 'approved' ? 'bg-emerald-50 text-emerald-700' : status === 'rejected' || status === 'suspended' ? 'bg-rose-50 text-rose-700' : status === 'needs_revision' ? 'bg-amber-50 text-amber-800' : 'bg-blue-50 text-blue-700';
+
+export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate }) => {
+  const { user, isAuthLoading } = useAuth();
+  const [profile, setProfile] = useState<ProviderProfile | null>(null);
+  const [applications, setApplications] = useState<Application[]>([]);
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [labels, setLabels] = useState<Record<string,string>>({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const load = useCallback(async () => {
+    if (!user) { setLoading(false); return; }
+    setLoading(true); setError('');
+    const [profileResult, applicationResult, listingResult, categoryResult] = await Promise.all([
+      supabase.from('professional_provider_profiles')
+        .select('user_id,display_name,city,headline,bio,is_profile_complete,review_status')
+        .eq('user_id', user.id).maybeSingle(),
+      supabase.from('professional_service_applications')
+        .select('id,subcategory_id,status,admin_note,created_at,service_city,rate_amount,pricing_unit')
+        .eq('applicant_id', user.id).order('created_at', { ascending: false }),
+      supabase.from('professional_talent_services')
+        .select('id,subcategory_id,approval_status,is_active,service_city,rate_amount,pricing_unit,service_description,delivery_modes')
+        .eq('provider_id', user.id).order('created_at', { ascending: false }),
+      supabase.from('professional_service_categories')
+        .select('professional_service_subcategories(id,title)'),
+    ]);
+    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error].filter(Boolean);
+    if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
+    setProfile(profileResult.data as ProviderProfile | null);
+    setApplications((applicationResult.data || []) as Application[]);
+    setListings((listingResult.data || []) as Listing[]);
+    const nextLabels: Record<string,string> = {};
+    (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
+    setLabels(nextLabels);
+    setLoading(false);
+  }, [user?.id]);
+
+  useEffect(() => { if (!isAuthLoading) void load(); }, [isAuthLoading, load, refreshKey]);
+
+  const approved = listings.filter((item) => item.approval_status === 'approved');
+  const active = approved.filter((item) => item.is_active);
+  const pending = applications.filter((item) => ['pending','under_review','needs_revision'].includes(item.status)).length;
+
+  if (isAuthLoading || loading) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><p className="mx-auto max-w-xl text-sm text-slate-500">Memuat dashboard jasa profesional...</p></main>;
+  if (!user) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional</h1><p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk melihat pengajuan dan layanan profesional.</p><button onClick={() => onNavigate('/login')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Masuk</button></section></main>;
+
+  return <main className="min-h-[70vh] bg-[#F7F7F8] px-3 py-5 sm:px-5 sm:py-8">
+    <div className="mx-auto max-w-3xl space-y-4">
+      <button onClick={() => onNavigate('/jasa-profesional')} className="flex items-center gap-2 text-xs font-bold text-violet-800"><ArrowLeft className="h-4 w-4"/> Jelajah Jasa Profesional</button>
+      <header className="rounded-2xl bg-gradient-to-br from-[#200650] via-[#4B1687] to-[#7928CA] p-5 text-white shadow-sm">
+        <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-violet-200">Ruang penyedia</p><h1 className="mt-1 text-xl font-extrabold">Dashboard Jasa Profesional</h1><p className="mt-1 text-xs text-violet-100">Kelola informasi dan pantau proses layananmu.</p></div><BriefcaseBusiness className="h-8 w-8 shrink-0 text-violet-200"/></div>
+        <p className="mt-4 text-base font-bold">{profile?.display_name || user.user_metadata?.full_name || 'Penyedia Jasa Profesional'}</p>
+        <p className="mt-1 text-xs text-violet-100">{profile?.headline || 'Lengkapi profil profesionalmu'}{profile?.city ? ' · '+profile.city : ''}</p>
+      </header>
+
+      {error && <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><AlertCircle className="h-4 w-4 shrink-0"/><span>{error}</span><button onClick={() => setRefreshKey((n) => n+1)} className="ml-auto shrink-0 font-bold underline">Muat ulang</button></div>}
+
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Total pengajuan</p><p className="mt-1 text-2xl font-extrabold text-slate-900">{applications.length}</p></div>
+        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Perlu perhatian</p><p className="mt-1 text-2xl font-extrabold text-amber-600">{pending}</p></div>
+        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Layanan disetujui</p><p className="mt-1 text-2xl font-extrabold text-emerald-700">{approved.length}</p></div>
+        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Aktif di katalog</p><p className="mt-1 text-2xl font-extrabold text-violet-700">{active.length}</p></div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Status profil profesional</h2><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${statusTone(profile?.review_status || 'pending')}`}>{statusLabel[profile?.review_status || ''] || (profile ? profile.review_status : 'Belum dibuat')}</span></div>
+        <div className="mt-3 flex items-start gap-2 text-xs text-slate-600"><ShieldCheck className="h-4 w-4 shrink-0 text-violet-700"/><span>{profile?.is_profile_complete ? 'Data profil utama sudah lengkap.' : 'Profil belum lengkap. Lengkapi data melalui halaman pengajuan.'} Perubahan nama, foto, kota, headline, atau bio dapat memicu pemeriksaan ulang oleh Admin.</span></div>
+        <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center justify-between"><h2 className="text-sm font-extrabold text-slate-900">Layanan saya</h2><span className="text-[10px] text-slate-500">{listings.length} layanan</span></div>
+        {listings.length === 0 ? <div className="mt-3 rounded-xl bg-slate-50 p-4 text-center"><BriefcaseBusiness className="mx-auto h-6 w-6 text-slate-400"/><p className="mt-2 text-xs text-slate-600">Belum ada layanan yang diterbitkan.</p><button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4"/> Ajukan layanan</button></div>
+          : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit).label}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><p className="mt-2 text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif' : 'Tidak aktif di katalog'}</p></article>)}</div>}
+        <p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Pengaturan aktif/nonaktif dan perubahan detail layanan belum tersedia lewat akses mandiri yang aman. Status di atas hanya menampilkan data yang tercatat; hubungi Admin jika perlu perubahan.</p>
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
+        {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
+      </section>
+
+      <section className="rounded-2xl border border-blue-100 bg-blue-50 p-4"><div className="flex items-center gap-2 text-xs font-extrabold text-blue-900"><Clock3 className="h-4 w-4"/> Pemesanan & pendapatan</div><p className="mt-2 text-[11px] leading-relaxed text-blue-900">Belum ditampilkan sebagai fitur aktif. Sistem booking dan pembayaran Jasa Profesional belum terintegrasi dengan aman ke alur transaksi YUKU, jadi dashboard tidak menampilkan angka pesanan atau pendapatan palsu.</p></section>
+      <div className="flex flex-wrap gap-2"><button onClick={() => setRefreshKey((n) => n+1)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/> Perbarui data</button><button onClick={() => onNavigate('/jasa-profesional')} className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Lihat katalog jasa</button></div>
+    </div>
+  </main>;
+};

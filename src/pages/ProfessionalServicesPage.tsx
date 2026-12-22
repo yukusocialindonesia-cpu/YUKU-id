@@ -184,7 +184,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-3">
-            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-slate-900' : 'text-sm tracking-[0.16em] text-white'}`}><span className={`flex h-9 w-9 items-center justify-center rounded-xl ${isAndroidNative ? 'bg-[#F2EAFB] text-[#6819C8]' : 'bg-white/15 text-white'}`}><BriefcaseBusiness className="h-5 w-5"/></span>{isAndroidNative ? 'Jasa Profesional' : 'YUKU'}</div>
+            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-slate-900' : 'text-sm tracking-[0.16em] text-white'}`}>{!isAndroidNative && <BriefcaseBusiness className="h-5 w-5 text-white" />}{isAndroidNative ? 'Jasa Profesional' : 'YUKU'}</div>
             <button onClick={() => onNavigate('/daftar-jasa-profesional')} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${isAndroidNative ? 'bg-[#6819C8] text-white' : 'border border-white/30 bg-white/10 text-white hover:bg-white/20'}`}>
               Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
             </button>
@@ -195,7 +195,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <p className="mt-2 max-w-xl text-[13px] leading-5 text-violet-100 sm:text-base sm:leading-6">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
             <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:mt-5 sm:text-xs"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
           </div>
-          {isAndroidNative && <p className="mt-2 text-xs font-medium text-slate-500">Temukan layanan tepercaya untuk kebutuhanmu.</p>}
+          
         </div>
       </section>
 

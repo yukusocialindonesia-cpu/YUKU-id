@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, AlertCircle, RefreshCw, BadgeCheck } from 'lucide-react';
+import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, AlertCircle, RefreshCw, BadgeCheck, Palette, Camera, Code2, GraduationCap, SlidersHorizontal, ArrowRight, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';
@@ -143,195 +143,121 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     return matchesQuery && matchesCategory && matchesMode;
   });
 
+  const categoryIcons = [Palette, Camera, Code2, GraduationCap, BriefcaseBusiness];
+  const formatRate = (amount: number, unit: string) => {
+    const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+    const unitLabel: Record<string, string> = { hour: '/ jam', hourly: '/ jam', project: '/ proyek', session: '/ sesi', day: '/ hari' };
+    return `${formatted} ${unitLabel[unit] || (unit ? `/ ${unit}` : '')}`.trim();
+  };
+
   return (
-    <div className="w-full min-w-0 min-h-screen bg-[var(--yuku-canvas)] pb-12 sm:pb-24">
-      <div className="yuku-professional-services-page bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] px-3 pb-6 pt-4 text-white sm:px-4 sm:pb-9 sm:pt-7 sm:pb-10 sm:pt-8">
-        <div className="mx-auto max-w-6xl">
-          <button onClick={() => onNavigate('/talent')} className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-violet-100 hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> Kembali ke Jelajah
-          </button>
-          <nav aria-label="Pilih katalog YUKU" className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-black/10 p-1">
-            <button type="button" onClick={() => onNavigate('/talent')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-white/90 hover:bg-white/15 sm:text-xs">Teman Aktivitas</button>
-            <button type="button" aria-current="page" className="min-h-10 rounded-lg bg-white px-2 text-[10px] font-extrabold text-[#3D1174] shadow-sm sm:text-xs">Jasa Profesional</button>
-            <button type="button" onClick={() => onNavigate('/merchant-partner')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-white/90 hover:bg-white/15 sm:text-xs">Merchant</button>
-          </nav>
-          <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15"><BriefcaseBusiness className="h-5 w-5" /></span>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-200">LAYANAN TAMBAHAN YUKU</p>
-              <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Jasa Profesional</h1>
-              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-violet-100 sm:text-sm">Temukan penyedia jasa berdasarkan keahlian. Katalog ini terpisah dari layanan Cari Teman (Paid Companion).</p>
-              <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-4 rounded-xl bg-white px-4 py-2.5 text-[11px] font-extrabold text-[#24105F] shadow-sm">Daftarkan jasa Anda</button>
+    <main className="min-h-screen w-full min-w-0 bg-[#F7F5FA] pb-24 sm:pb-12">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] px-4 pb-12 pt-7 text-white sm:px-6 sm:pb-16 sm:pt-10">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-sm font-black tracking-[0.16em]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15"><BriefcaseBusiness className="h-5 w-5"/></span> YUKU</div>
+            <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/20">
+              Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
+            </button>
+          </div>
+          <div className="mt-9 max-w-2xl sm:mt-12">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-100"><Sparkles className="h-3.5 w-3.5"/> Temukan keahlian terbaik</span>
+            <h1 className="mt-4 text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">Jasa Profesional<br/><span className="text-violet-200">untuk kebutuhanmu.</span></h1>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-violet-100 sm:text-base">Temukan orang dengan keahlian yang kamu butuhkan, dari layanan kreatif hingga bantuan profesional.</p>
+            <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90 sm:text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/> Profil melalui pemeriksaan YUKU</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/> Online & offline</span>
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold text-violet-50">
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">{groups.length} kategori layanan</span>
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5">{totalServices} jenis jasa</span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5"><ShieldCheck className="h-3 w-3" /> Standar verifikasi</span>
-          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="mx-auto max-w-6xl px-3 sm:px-4">
-        <div className="-mt-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 shadow-sm sm:p-4">
-          <label className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3">
-            <Search className="h-4 w-4 shrink-0 text-slate-400" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari jasa, contoh: tour guide, perawat, driver..." className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 sm:text-sm" />
-          </label>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+      <div className="relative mx-auto -mt-6 max-w-6xl px-3 sm:-mt-8 sm:px-6">
+        <section className="rounded-2xl border border-violet-100 bg-white p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)] sm:p-4">
+          <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
+            <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
+            <input aria-label="Cari jasa profesional" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari keahlian atau nama penyedia..." className="h-12 min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/>
+            <button type="button" aria-label="Filter metode layanan" onClick={() => setMode(mode === 'all' ? 'online' : mode === 'online' ? 'offline' : 'all')} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white"><SlidersHorizontal className="h-4 w-4"/></button>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {(['all', 'online', 'offline'] as const).map((value) => (
-              <button key={value} onClick={() => setMode(value)} className={`shrink-0 rounded-full px-3 py-2 text-[11px] font-bold transition-colors ${mode === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600 hover:bg-[#F4F4F6]'}`}>
-                {value === 'all' ? 'Semua layanan' : value === 'online' ? 'Online' : 'Offline'}
+              <button key={value} type="button" onClick={() => setMode(value)} aria-pressed={mode === value} className={`rounded-full px-4 py-2 text-xs font-bold transition ${mode === value ? 'bg-[#6819C8] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-violet-50'}`}>
+                {value === 'all' ? 'Semua metode' : value === 'online' ? 'Online' : 'Offline'}
               </button>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          <button onClick={() => setSelectedGroup('all')} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === 'all' ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>Semua kategori</button>
-          {groups.map((group) => (
-            <button key={group.id} onClick={() => setSelectedGroup(group.id)} className={`shrink-0 rounded-xl border px-3 py-2 text-[11px] font-bold ${selectedGroup === group.id ? 'border-violet-700 bg-[#F4F4F6] text-violet-800' : 'border-slate-200 bg-white text-slate-600'}`}>{group.title}</button>
-          ))}
-        </div>
+        <section className="mt-7 sm:mt-9">
+          <div className="mb-3 flex items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
+            <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            <button type="button" onClick={() => setSelectedGroup('all')} aria-pressed={selectedGroup === 'all'} className={`flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selectedGroup === 'all' ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white"><BriefcaseBusiness className="h-5 w-5"/></span><span className="text-xs font-extrabold text-slate-800">Semua kategori</span>
+            </button>
+            {groups.map((group, index) => {
+              const Icon = categoryIcons[index % categoryIcons.length];
+              const selected = selectedGroup === group.id;
+              return <button key={group.id} type="button" onClick={() => setSelectedGroup(group.id)} aria-pressed={selected} className={`flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left transition sm:min-h-28 sm:p-4 ${selected ? 'border-[#6819C8] bg-[#F1E8FC] ring-1 ring-[#6819C8]/20' : 'border-[#ECE7F1] bg-white hover:border-violet-200'}`}>
+                <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${selected ? 'bg-[#6819C8] text-white' : 'bg-[#F2EAFB] text-[#6819C8]'}`}><Icon className="h-5 w-5"/></span>
+                <span className="line-clamp-2 text-xs font-extrabold text-slate-800">{group.title}</span>
+              </button>;
+            })}
+          </div>
+        </section>
 
-        {loading ? (
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white" />)}</div>
-        ) : error ? (
-          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-            <div className="flex items-center gap-2 font-bold"><AlertCircle className="h-4 w-4" /> Data kategori belum bisa dimuat</div>
-            <p className="mt-1 text-xs">{error}</p>
-            <button onClick={() => void load()} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-amber-900 px-3 py-2 text-xs font-bold text-white"><RefreshCw className="h-3 w-3" /> Coba lagi</button>
+        <section className="mt-8 sm:mt-10">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
+            <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
           </div>
-         ) : visibleGroups.length === 0 ? (
-          <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-8 text-center">
-            <Search className="mx-auto h-7 w-7 text-slate-300" />
-            <p className="mt-2 text-sm font-bold text-slate-800">Jasa tidak ditemukan</p>
-            <p className="mt-1 text-xs text-slate-500">Coba kata kunci atau filter lainnya.</p>
-            <button onClick={() => { setQuery(''); setSelectedGroup('all'); setMode('all'); }} className="mt-3 text-xs font-bold text-violet-700">Reset pencarian</button>
-          </div>
-        ) : (
-          <div className="mt-5 space-y-5">
-            {visibleGroups.map((group) => (
-              <section key={group.id}>
-                <div className="mb-2">
-                  <h2 className="text-sm font-extrabold text-slate-900">{group.title}</h2>
-                  <p className="mt-0.5 text-[11px] text-slate-500">{group.description}</p>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.professional_service_subcategories.map((item) => (
-                    <article key={item.id} className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="text-xs font-bold text-slate-900">{item.title}</h3>
-                          <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{item.description}</p>
-                        </div>
-                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F6] px-2 py-1 text-[9px] font-semibold text-violet-700"><ShieldCheck className="h-3 w-3" />{verificationLabel[item.verification_level] || 'Verifikasi layanan'}</span>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        )}
-
-        {providerError && (
-          <div role="alert" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-            <span>{providerError}</span>
-            <button onClick={() => void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button>
-          </div>
-        )}
-
-        {visibleProviders.length === 0 && !loading && !providerError && (
-          <div className="mt-6 rounded-2xl border border-dashed border-[#E7E7EB] bg-white p-5 text-center">
-            <BriefcaseBusiness className="mx-auto h-7 w-7 text-violet-400" />
-            <p className="mt-2 text-sm font-extrabold text-slate-800">
-              {providers.length < providerCount
-                ? 'Belum ada hasil pada daftar yang dimuat'
-                : providerCount === 0
-                  ? 'Penyedia jasa segera hadir'
-                  : 'Tidak ada penyedia yang cocok'}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              {providers.length < providerCount
-                ? 'Masih ada penyedia lain yang belum dimuat. Lanjutkan memuat daftar untuk melihat hasil berikutnya.'
-                : providerCount === 0
-                  ? 'Kategori dan jenis layanan sudah bisa dijelajahi. Penyedia jasa aktif yang disetujui belum tersedia saat ini.'
-                  : 'Coba ubah kata kunci atau filter kategori dan metode layanan.'}
-            </p>
-            {providers.length >= providerCount && (
-              <button onClick={() => providers.length === 0 ? onNavigate('/daftar-jasa-profesional') : (setQuery(''), setSelectedGroup('all'), setMode('all'))} className="mt-3 rounded-xl bg-violet-700 px-4 py-2.5 text-[11px] font-bold text-white">
-                {providerCount === 0 ? 'Daftarkan jasa Anda' : 'Reset pencarian'}
-              </button>
-            )}
-          </div>
-        )}
-
-        {visibleProviders.length > 0 && (
-          <section className="mt-8">
-            <div className="mb-3 flex items-end justify-between gap-3">
-              <div><h2 className="text-sm font-extrabold text-slate-900">Penyedia jasa tersedia</h2><p className="mt-1 text-[11px] text-slate-500">Profil yang sudah disetujui dan aktif di YUKU.</p></div>
-              <span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan</span>
-            </div>
+          {loading ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-32 animate-pulse rounded-2xl bg-white"/> )}</div>
+          ) : error ? (
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><div className="flex items-center gap-2 font-bold"><AlertCircle className="h-4 w-4"/> Kategori belum bisa dimuat</div><p className="mt-1 text-xs">{error}</p><button onClick={() => void load()} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-amber-900 px-3 py-2 text-xs font-bold text-white"><RefreshCw className="h-3 w-3"/> Coba lagi</button></div>
+          ) : visibleGroups.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center"><Search className="mx-auto h-7 w-7 text-violet-300"/><p className="mt-2 text-sm font-bold text-slate-800">Layanan tidak ditemukan</p><p className="mt-1 text-xs text-slate-500">Coba kata kunci atau metode layanan lain.</p><button onClick={() => { setQuery(''); setSelectedGroup('all'); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Atur ulang pencarian</button></div>
+          ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleGroups.flatMap((group) => group.professional_service_subcategories.map((item) => ({ group, item }))).map(({ group, item }) => (
+                <article key={item.id} className="group rounded-2xl border border-[#ECE7F1] bg-white p-4 transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_12px_28px_rgba(48,16,83,0.08)]">
+                  <div className="flex items-start justify-between gap-3"><div className="min-w-0"><span className="text-[10px] font-bold uppercase tracking-wide text-[#8B63B2]">{group.title}</span><h3 className="mt-1 text-sm font-extrabold text-slate-900">{item.title}</h3></div><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F2EAFB] text-[#6819C8]"><ChevronRight className="h-4 w-4"/></span></div>
+                  <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{item.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">{delivery === 'online' ? <Monitor className="h-3 w-3"/> : <MapPin className="h-3 w-3"/>}{delivery === 'online' ? 'Online' : 'Offline'}</span>)}<span className="inline-flex items-center gap-1 rounded-full bg-[#F2EAFB] px-2.5 py-1 text-[10px] font-semibold text-[#6819C8]"><ShieldCheck className="h-3 w-3"/>{verificationLabel[item.verification_level] || 'Standar pemeriksaan'}</span></div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
+
+        <section className="mt-9 sm:mt-11">
+          <div className="mb-3 flex items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan</span></div>
+          {visibleProviders.length > 0 ? (
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {visibleProviders.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })}
-                  aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`}
-                  className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-3 text-left shadow-sm transition hover:border-violet-300 hover:shadow-[0_8px_22px_rgba(36,16,95,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
-                >
-                  {item.provider.avatar_url ? (
-                    <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-cover" />
-                  ) : (
-                    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3D1174] to-[#7c3aed] text-lg font-black text-white">
-                      {item.provider.display_name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'Y'}
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="flex min-w-0 items-center gap-1 text-xs font-extrabold text-slate-900">
-                      <span className="truncate">{item.provider.display_name}</span>
-                      {item.provider.is_profile_complete && <BadgeCheck aria-label="Profil profesional lengkap" className="h-3 w-3 shrink-0 text-violet-600"/>}
-                    </span>
-                    <span className="mt-1 block truncate text-[10px] font-semibold text-violet-800">{item.subcategory.title}</span>
-                    <span className="mt-1 block truncate text-[10px] text-slate-500">{item.provider.city || 'Lokasi belum dicantumkan'}</span>
-                    <span className="mt-2 flex flex-wrap gap-1">
-                      {(item.delivery_modes || []).map((delivery) => (
-                        <span key={delivery} className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-semibold text-slate-600">
-                          {delivery === 'online' ? 'Online' : 'Offline'}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-violet-500 transition-transform group-hover:translate-x-0.5"/>
+                <button key={item.id} type="button" onClick={() => onNavigate('/jasa-profesional/:id', { id: item.provider.user_id })} aria-label={`Lihat layanan ${item.subcategory.title} dari ${item.provider.display_name}`} className="group flex w-full min-w-0 items-center gap-3 rounded-2xl border border-[#ECE7F1] bg-white p-3 text-left transition hover:border-violet-300 hover:shadow-[0_10px_26px_rgba(48,16,83,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 sm:gap-4 sm:p-4">
+                  {item.provider.avatar_url ? <img src={item.provider.avatar_url} alt="" loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover sm:h-24 sm:w-24"/> : <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#421078] to-[#8128D2] text-xl font-black text-white sm:h-24 sm:w-24">{item.provider.display_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join('').toUpperCase() || 'Y'}</span>}
+                  <span className="min-w-0 flex-1"><span className="flex items-center gap-1.5"><span className="truncate text-sm font-extrabold text-slate-900">{item.provider.display_name}</span>{item.provider.is_profile_complete && <BadgeCheck aria-label="Profil penyedia lengkap" className="h-4 w-4 shrink-0 text-[#6819C8]"/>}</span><span className="mt-1 block truncate text-xs font-semibold text-[#6819C8]">{item.subcategory.title}</span><span className="mt-1 flex items-center gap-1 text-[11px] text-slate-500"><MapPin className="h-3 w-3"/>{item.provider.city || 'Lokasi belum dicantumkan'}</span><span className="mt-2 flex flex-wrap gap-1">{(item.delivery_modes || []).map((delivery) => <span key={delivery} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-600">{delivery === 'online' ? 'Online' : 'Offline'}</span>)}</span><span className="mt-2 block text-xs font-extrabold text-slate-900">{formatRate(Number(item.rate_amount), item.pricing_unit)}</span></span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#6819C8] transition-transform group-hover:translate-x-1"/>
                 </button>
               ))}
             </div>
-          </section>
-        )}
+          ) : !loading && !providerError ? <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-6 text-center"><BriefcaseBusiness className="mx-auto h-7 w-7 text-violet-400"/><p className="mt-2 text-sm font-extrabold text-slate-800">{providerCount === 0 ? 'Penyedia jasa segera hadir' : 'Belum ada penyedia yang cocok'}</p><p className="mt-1 text-xs leading-relaxed text-slate-500">{providerCount === 0 ? 'Katalog layanan sudah dapat dijelajahi. Penyedia yang disetujui akan tampil di sini.' : 'Coba ubah kata kunci atau filter yang dipilih.'}</p>{providerCount > 0 && <button onClick={() => { setQuery(''); setSelectedGroup('all'); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Reset filter</button>}</div> : null}
+          {providers.length < providerCount && !providerError && <div className="mt-4 flex flex-col items-center gap-2"><p className="text-[10px] text-slate-500">Memuat {providers.length} dari {providerCount} layanan penyedia</p><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-[#E6DDF2] bg-white px-5 py-2.5 text-xs font-bold text-[#6819C8] disabled:opacity-50">{loadingMoreProviders ? 'Memuat...' : 'Muat penyedia lainnya'}</button></div>}
+        </section>
 
-        {providers.length < providerCount && !providerError && (
-          <div className="mt-4 flex flex-col items-center gap-2">
-            <p className="text-[10px] text-slate-500">Memuat {providers.length} dari {providerCount} layanan penyedia</p>
-            <button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-[#E7E7EB] bg-white px-5 py-2.5 text-[11px] font-bold text-violet-800 disabled:opacity-50">
-              {loadingMoreProviders ? 'Memuat...' : 'Muat penyedia lainnya'}
-            </button>
-          </div>
-        )}
-        {providerError && providers.length > 0 && providers.length < providerCount && (
-          <div className="mt-3 text-center"><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="text-[11px] font-bold text-violet-700">Coba muat penyedia lainnya</button></div>
-        )}
-
-        <div className="mt-7 rounded-2xl border border-violet-100 bg-[#F4F4F6] p-4 sm:p-5">
-          <p className="text-xs font-extrabold text-violet-950">Layanan sedang dipersiapkan dengan standar keamanan YUKU.</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-violet-800">Kategori dan profil penyedia yang telah disetujui dapat dilihat. Fitur pemesanan, jadwal, transaksi, dan pembayaran jasa profesional belum dibuka sampai integrasi serta perlindungan pengguna selesai.</p>
-        </div>
+        <section className="mt-9 flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#3D1174] to-[#6819C8] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div><p className="text-sm font-extrabold">Punya keahlian yang ingin ditawarkan?</p><p className="mt-1 text-xs leading-5 text-violet-100">Daftarkan layanan profesionalmu dan ikuti proses pemeriksaan YUKU.</p></div>
+          <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-extrabold text-[#4B148B]">Daftarkan jasa <ArrowRight className="h-4 w-4"/></button>
+        </section>
+        <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Pemesanan, jadwal, transaksi, dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan alur serta perlindungan pengguna.</p>
       </div>
-    </div>
+    </main>
   );
 };

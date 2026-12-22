@@ -125,3 +125,20 @@ Safety boundaries:
 - no Production migration has been applied.
 
 This migration is a schema foundation only. Before it can be applied anywhere, validate it against a clean database built from the full migration history, then test existing activity booking inserts and all relevant trigger/function dependencies. The next implementation phase must add the dedicated professional RPC and booking-kind-aware trigger/consumer logic as a coordinated change; this foundation must not be mistaken for a bookable feature.
+
+
+## Provider and Admin dashboard implementation status — 2026-12-23
+
+The provider dashboard now includes a profile edit proposal form for approved providers. It submits through `submit_professional_provider_profile_change`; it does not directly overwrite the approved public profile. A pending proposal is loaded from `professional_provider_profile_pending_changes` and surfaced as a dashboard load error if the supporting migration is not present.
+
+The Admin Professional Services page now includes the matching pending-proposal queue, displays the submitted name/city/headline/bio and submission time, and calls `admin_review_professional_provider_profile_change` for approve/reject decisions with a required review note. The existing separate re-review/suspension workflow for profile integrity remains distinct.
+
+Still not implemented and must not be represented as operational:
+- Provider booking inbox, booking detail/status timeline, calendar/availability and overlap protection.
+- Completion evidence and customer acceptance/dispute workflow.
+- Provider escrow/earnings/payout dashboard.
+- Provider portfolio management and verified Professional Services reviews.
+- Admin operational booking, dispute, refund, escrow, commission and payout console.
+- Full service listing edit/re-review workflow.
+
+The current Production schema does not yet contain the pending profile-change proposal table/function from this feature branch. The branch changes therefore require clean migration-chain validation and staging deployment before this UI can work end-to-end. No Production schema changes were made. Do not merge or enable Professional Services checkout based only on these dashboard profile-review improvements.

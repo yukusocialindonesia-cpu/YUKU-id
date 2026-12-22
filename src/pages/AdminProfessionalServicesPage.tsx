@@ -84,6 +84,8 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
+    try {
+    setError('');
     let query = supabase
       .from('professional_service_applications')
       .select('id, applicant_id, subcategory_id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, credential_document_path, supporting_document_path, status, admin_note, created_at, subcategory:professional_service_subcategories!inner(title, verification_level, category:professional_service_categories!inner(title))', { count: 'exact' })
@@ -178,7 +180,12 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
         }, {}));
       }
     }
-    setLoading(false);
+    } catch (loadError) {
+      console.error('Failed to load professional services admin queues:', loadError);
+      setError('Antrean Jasa Profesional gagal dimuat karena gangguan tak terduga. Coba muat ulang.');
+    } finally {
+      setLoading(false);
+    }
   }, [filter, page]);
 
   useEffect(() => {
@@ -213,19 +220,26 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     }
     setActingId(id);
     setError('');
-    const { error: actionError } = await supabase.rpc('admin_review_professional_service_application', {
-      p_application_id: id,
-      p_decision: decision,
-      p_admin_note: notes[id] || null,
-      p_verification_note: verificationNotes[id] || null,
-    });
-    if (actionError) setError(actionError.message);
-    else {
-      setNotes((current) => ({ ...current, [id]: '' }));
-      setVerificationNotes((current) => ({ ...current, [id]: '' }));
-      await load();
+    try {
+      const { error: actionError } = await supabase.rpc('admin_review_professional_service_application', {
+        p_application_id: id,
+        p_decision: decision,
+        p_admin_note: notes[id] || null,
+        p_verification_note: verificationNotes[id] || null,
+      });
+      if (actionError) {
+        setError(actionError.message);
+      } else {
+        setNotes((current) => ({ ...current, [id]: '' }));
+        setVerificationNotes((current) => ({ ...current, [id]: '' }));
+        await load();
+      }
+    } catch (actionError) {
+      console.error('Professional service application review failed:', actionError);
+      setError('Keputusan gagal disimpan karena gangguan jaringan atau server. Silakan coba lagi.');
+    } finally {
+      setActingId(null);
     }
-    setActingId(null);
   };
 
   const reviewProfile = async (providerId: string, decision: 'approved' | 'suspended') => {
@@ -236,18 +250,24 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     }
     setActingProfileId(providerId);
     setError('');
-    const { error: actionError } = await supabase.rpc('admin_review_professional_provider_profile', {
-      p_provider_id: providerId,
-      p_decision: decision,
-      p_review_note: note,
-    });
-    if (actionError) {
-      setError(actionError.message);
-    } else {
-      setProfileReviewNotes((current) => ({ ...current, [providerId]: '' }));
-      await load();
+    try {
+      const { error: actionError } = await supabase.rpc('admin_review_professional_provider_profile', {
+        p_provider_id: providerId,
+        p_decision: decision,
+        p_review_note: note,
+      });
+      if (actionError) {
+        setError(actionError.message);
+      } else {
+        setProfileReviewNotes((current) => ({ ...current, [providerId]: '' }));
+        await load();
+      }
+    } catch (actionError) {
+      console.error('Professional provider profile review failed:', actionError);
+      setError('Pemeriksaan ulang profil gagal disimpan karena gangguan jaringan atau server. Silakan coba lagi.');
+    } finally {
+      setActingProfileId(null);
     }
-    setActingProfileId(null);
   };
 
   if (isAuthLoading || authorized === null) return <div className="yuku-admin-professional-services-state min-h-[50vh] p-8 text-center text-sm text-slate-500"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">Memeriksa akses admin...</div></div>;

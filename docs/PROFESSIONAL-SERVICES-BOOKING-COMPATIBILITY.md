@@ -320,3 +320,6 @@ Added a follow-on migration that:
 - Preserves the existing Talent earnings/referral restoration branch for activity bookings.
 
 The payout completion check now also requires the booking's immutable provider snapshot to match both the payout provider and the provider recorded on the earnings/service listing. This migration remains branch-only, and the global Professional Services booking release gate remains active.
+
+
+The provider dispute hold stores the exact pre-dispute earnings status and the amount moved from available to held. On resolution of the last active report, it restores that exact prior status and only the amount moved by the dispute. Paid-only earnings are not falsely marked as held; any still-allocated payout remains blocked by the active-report check until Admin resolves the case.

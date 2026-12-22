@@ -125,6 +125,8 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         const existing = new Set(current.map((item) => item.id));
         return [...current, ...normalized.filter((item) => !existing.has(item.id))];
       });
+      // Stop paging if the result set changed while the customer was browsing.
+      if (normalized.length < PROVIDER_PAGE_SIZE) setProviderCount(start + normalized.length);
       setProviderError('');
     }
     setLoadingMoreProviders(false);

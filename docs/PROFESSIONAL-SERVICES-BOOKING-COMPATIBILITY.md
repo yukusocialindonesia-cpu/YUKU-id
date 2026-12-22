@@ -231,3 +231,16 @@ This must be implemented as one coordinated migration set with:
 6. tests for partial payout, repeated request key, concurrent withdrawals, payout failure/reversal, duplicate payment event, refund after earning creation, dispute racing payout completion, and unchanged Talent/affiliate payout regressions.
 
 No production migration was run. This is an implementation contract, not an executable migration. Until every item above is implemented and tested, neither professional-provider earnings nor withdrawals should be shown as withdrawable.
+
+
+## Professional provider finance schema — Phase A (feature branch only)
+
+Added `supabase/migrations/20261223110000_professional_provider_finance_phase_a.sql` as an isolated additive foundation:
+
+- `professional_provider_earnings`: provider-owned earning rows linked to the source booking, immutable event-key uniqueness, IDR integer amounts, 20% platform fee check, provider share and held/available/allocated/paid buckets.
+- `professional_provider_payout_requests`: separate provider payout request with bank-account snapshot, idempotency key and Admin processing status.
+- `professional_provider_payout_allocations`: auditable links from one payout request to one or more earning rows, with reserved/paid/released/reversed states.
+- RLS SELECT is owner-scoped and Finance-Admin scoped. Allocation reads require the payout request and earning to belong to the same provider.
+- No client INSERT/UPDATE/DELETE policy is created. The existing Talent payout tables, RPCs and policies are not modified.
+
+This is schema Phase A only. It does not create earnings from payment events, expose withdrawable balance, accept payout requests, allocate funds, or process bank transfers. Those actions require trusted server-side RPCs and concurrency-safe tests. The migration has not been applied to Production or staging; full migration-chain validation is still required.

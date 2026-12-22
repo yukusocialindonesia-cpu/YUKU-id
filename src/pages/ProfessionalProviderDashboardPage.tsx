@@ -34,11 +34,15 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [avatarSaving, setAvatarSaving] = useState(false);
   const [avatarMessage, setAvatarMessage] = useState('');
+  const [pendingProfile, setPendingProfile] = useState<{display_name:string;city:string;headline:string;bio:string;updated_at:string} | null>(null);
+  const [profileDraft, setProfileDraft] = useState({display_name:'',city:'',headline:'',bio:''});
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [profileMessage, setProfileMessage] = useState('');
 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true); setError('');
-    const [profileResult, applicationResult, listingResult, categoryResult] = await Promise.all([
+    const [profileResult, applicationResult, listingResult, categoryResult, pendingProfileResult] = await Promise.all([
       supabase.from('professional_provider_profiles')
         .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
         .eq('user_id', user.id).maybeSingle(),
@@ -50,10 +54,18 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         .eq('provider_id', user.id).order('created_at', { ascending: false }),
       supabase.from('professional_service_categories')
         .select('professional_service_subcategories(id,title)'),
+      supabase.from('professional_provider_profile_pending_changes')
+        .select('display_name,city,headline,bio,updated_at').eq('provider_id', user.id).maybeSingle(),
     ]);
     const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setProfile(profileResult.data as ProviderProfile | null);
+    const pendingData = pendingProfileResult.error ? null : pendingProfileResult.data;
+    setPendingProfile(pendingData as typeof pendingProfile);
+    const currentProfile = profileResult.data as ProviderProfile | null;
+    setProfileDraft(pendingData
+      ? { display_name: pendingData.display_name, city: pendingData.city, headline: pendingData.headline, bio: pendingData.bio }
+      : { display_name: currentProfile?.display_name || '', city: currentProfile?.city || '', headline: currentProfile?.headline || '', bio: currentProfile?.bio || '' });
     setApplications((applicationResult.data || []) as Application[]);
     setListings((listingResult.data || []) as Listing[]);
     const nextLabels: Record<string,string> = {};
@@ -91,6 +103,25 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       if (uploadedPath) await supabase.storage.from('avatars').remove([uploadedPath]);
       setAvatarMessage(err instanceof Error ? err.message : 'Foto belum berhasil disimpan. Coba lagi.');
     } finally { setAvatarSaving(false); }
+  };
+
+  const saveProfileChanges = async () => {
+    if (!profile || profileSaving) return;
+    setProfileSaving(true);
+    setProfileMessage('');
+    const { data, error: rpcError } = await supabase.rpc('submit_professional_provider_profile_change', {
+      p_display_name: profileDraft.display_name.trim(),
+      p_city: profileDraft.city.trim(),
+      p_headline: profileDraft.headline.trim(),
+      p_bio: profileDraft.bio.trim(),
+    });
+    if (rpcError || !data?.success) {
+      setProfileMessage(rpcError?.message || 'Usulan perubahan belum berhasil dikirim.');
+    } else {
+      setProfileMessage('Usulan perubahan profil terkirim dan menunggu pemeriksaan Admin. Profil publik tetap menggunakan data yang sudah disetujui.');
+      setRefreshKey((n) => n + 1);
+    }
+    setProfileSaving(false);
   };
 
   const toggleListing = async (item: Listing) => {
@@ -154,6 +185,23 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {avatarMessage && <p role="status" className="mt-3 rounded-lg bg-slate-50 p-2.5 text-[10px] text-slate-700">{avatarMessage}</p>}
         {avatarFile && <button type="button" disabled={avatarSaving || !profile} onClick={() => void saveAvatar()} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{avatarSaving ? 'Menyimpan foto...' : 'Simpan foto profil'}</button>}
         {!profile && <p className="mt-2 text-[10px] text-amber-700">Profil penyedia belum tersedia. Lengkapi pengajuan terlebih dahulu.</p>}
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div><h2 className="text-sm font-extrabold text-slate-900">Informasi profil</h2><p className="mt-1 text-[10px] text-slate-500">Perubahan profil diajukan untuk ditinjau Admin.</p></div>
+          {pendingProfile && <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800">Menunggu review</span>}
+        </div>
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label className="text-[11px] font-semibold text-slate-600">Nama profesional<input value={profileDraft.display_name} onChange={e => setProfileDraft(v => ({...v,display_name:e.target.value}))} maxLength={100} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500"/></label>
+          <label className="text-[11px] font-semibold text-slate-600">Kota layanan<input value={profileDraft.city} onChange={e => setProfileDraft(v => ({...v,city:e.target.value}))} maxLength={100} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500"/></label>
+          <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Judul keahlian<input value={profileDraft.headline} onChange={e => setProfileDraft(v => ({...v,headline:e.target.value}))} maxLength={200} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500"/></label>
+          <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Tentang / bio<textarea value={profileDraft.bio} onChange={e => setProfileDraft(v => ({...v,bio:e.target.value}))} rows={4} maxLength={2000} className="mt-1 w-full resize-y rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500"/></label>
+        </div>
+        {pendingProfile && <p className="mt-2 text-[10px] text-slate-500">Usulan terakhir dikirim {new Date(pendingProfile.updated_at).toLocaleString('id-ID')}.</p>}
+        {profileMessage && <p role="status" className="mt-3 rounded-xl bg-slate-50 p-3 text-[11px] text-slate-700">{profileMessage}</p>}
+        <button type="button" disabled={!profile || profileSaving} onClick={() => void saveProfileChanges()} className="mt-3 w-full rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{profileSaving ? 'Mengirim usulan...' : 'Kirim perubahan untuk ditinjau'}</button>
+        {!profile && <p className="mt-2 text-[10px] text-amber-700">Profil utama belum dibuat. Selesaikan pendaftaran terlebih dahulu.</p>}
       </section>
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">

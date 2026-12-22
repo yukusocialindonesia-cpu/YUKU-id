@@ -62,3 +62,38 @@ This policy applies to the first-release professional services units (`per_hour`
 - Mobile UI and Admin operational review complete.
 
 **This decision record does not itself enable booking, payment, checkout, or modify Production.**
+
+
+## Dashboard completion is a launch requirement
+
+The Professional Services provider dashboard and Admin dashboard must be completed before Professional Services booking is opened. A catalog/profile page alone is not a complete service.
+
+### Provider dashboard — required sections
+
+- **Overview:** profile/review status, active service count, booking summary, action items and alerts. Counts must come from real records.
+- **Professional profile:** edit display name, headline, bio, city and profile photo; show completeness and Admin review state.
+- **Service management:** create/submit eligible services, view approval/revision notes, edit permitted fields, manage price/unit/delivery modes, and activate/deactivate approved listings. Any material change that requires re-review must be versioned/reviewed and must not silently alter existing paid booking snapshots.
+- **Bookings:** upcoming, in-progress, awaiting customer confirmation, completed, cancelled and disputed bookings, with detail and status history.
+- **Schedule & availability:** manage available days/time windows and exceptions; prevent conflicting confirmed bookings.
+- **Completion evidence:** submit deliverables/evidence, see customer confirmation deadline and any reported issue.
+- **Income & payout:** gross booking amount, YUKU fee, provider share, held escrow, withdrawable balance, payout requests/history and reconciliation status. These must read the existing finance ledger; never calculate a spendable balance only in the client.
+- **Portfolio & reviews:** upload/manage approved portfolio items and show only verified reviews from completed professional bookings.
+- **Support & safety:** booking-specific report/help, dispute status and clear guidance; do not expose private customer/provider contact details.
+
+### Admin dashboard — required operations
+
+- Review provider identity/profile and service submissions, including supporting documents and revision history.
+- Approve, request revision, reject, suspend/reactivate with actor, timestamp and reason audit trail.
+- Inspect all professional bookings and immutable price/scope snapshots.
+- Review completion evidence, customer reports, no-show claims, cancellation/refund decisions and escrow holds.
+- Inspect payment proof/status, commission, provider earnings and payout reconciliation through existing finance records.
+- Search/filter by provider, customer, service, booking code, status and date; paginate large queues.
+- Enforce role-based access and preserve an auditable history for every privileged action.
+
+### Dashboard acceptance criteria
+
+- No placeholder earnings, fake booking counts, fabricated reviews or sample portfolio presented as real.
+- Empty, loading, error, retry and permission-denied states are designed and usable on Android.
+- All money/status changes are server-authorized and idempotent; dashboard controls cannot write financial state directly.
+- Provider and Admin views are tested against real RLS policies and role permissions.
+- Dashboard operational review is a mandatory release gate alongside booking, payment, escrow, refund and payout tests.

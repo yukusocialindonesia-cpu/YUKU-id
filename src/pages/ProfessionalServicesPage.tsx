@@ -204,29 +204,24 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className={`yuku-professional-services-page min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-[calc(9rem+env(safe-area-inset-bottom))]" : "bg-[#F7F5FA]"}`}>
-      <section className={`yuku-professional-hero relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-4 pt-2.5 text-white' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-7 pt-5 text-white sm:pb-10 sm:pt-7'}`} >
-        <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
-        <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-14 top-20 h-48 w-48 rounded-full border-[22px] border-white/10 sm:hidden" /><div aria-hidden="true" className="pointer-events-none absolute -right-4 top-28 text-white/10 sm:hidden"><BriefcaseBusiness className="h-40 w-40" /></div><div className="relative mx-auto max-w-6xl">
-          <div className="flex items-center justify-between gap-3">
-            <div className={`flex items-center gap-2 font-extrabold ${isAndroidNative ? 'text-base tracking-tight text-white' : 'text-sm tracking-[0.16em] text-white'}`}>{!isAndroidNative && <BriefcaseBusiness className="h-5 w-5 text-white" />}{isAndroidNative ? <span>Jasa Profesional</span> : 'YUKU'}</div>
-            <button onClick={() => onNavigate('/daftar-jasa-profesional')} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${isAndroidNative ? 'bg-white text-[#6819C8]' : 'border border-white/30 bg-white/10 text-white hover:bg-white/20'}`}>
-              Jadi penyedia jasa <ArrowRight className="h-4 w-4"/>
-            </button>
+    <div className={`yuku-professional-services-page min-h-full w-full min-w-0 ${isAndroidNative ? "bg-[#F8F5FC] pb-[calc(6rem+env(safe-area-inset-bottom))]" : "bg-[#F7F5FA]"}`}>
+      {isAndroidNative ? (
+        <section className="yuku-professional-hero sticky top-0 z-40 flex min-h-14 items-center justify-between gap-3 bg-[#4D128D] px-4 text-white shadow-[0_2px_10px_rgba(35,10,60,0.16)]">
+          <div className="flex min-w-0 items-center gap-2.5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15"><BriefcaseBusiness className="h-[18px] w-[18px]"/></span><span className="truncate text-[15px] font-extrabold tracking-tight">Jasa Profesional</span></div>
+          <button onClick={() => onNavigate("/daftar-jasa-profesional")} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-[11px] font-extrabold text-[#58149E] active:scale-[0.98]">Daftar jasa <ArrowRight className="h-3.5 w-3.5"/></button>
+        </section>
+      ) : (
+        <section className="yuku-professional-hero relative isolate overflow-hidden bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] px-4 pb-7 pt-5 text-white sm:px-6 sm:pb-10 sm:pt-7">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96"/>
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl"/>
+          <div className="relative mx-auto max-w-6xl"><div className="flex items-center justify-between gap-3"><div className="flex items-center gap-2 text-sm font-extrabold tracking-[0.16em]"><BriefcaseBusiness className="h-5 w-5"/>YUKU</div><button onClick={() => onNavigate("/daftar-jasa-profesional")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 text-xs font-bold text-white transition hover:bg-white/20">Jadi penyedia jasa <ArrowRight className="h-4 w-4"/></button></div>
+            <div className="mt-5 max-w-3xl sm:mt-7"><span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-100"><Sparkles className="h-3.5 w-3.5"/>Temukan Profesional Terpercaya</span><h1 className="mt-2 text-[1.8rem] font-black leading-[1.08] tracking-tight sm:text-4xl">Jasa Profesional <span className="text-violet-200">untuk kebutuhanmu.</span></h1><p className="mt-2 max-w-2xl text-xs leading-[1.15rem] text-violet-100 sm:text-sm">Temukan penyedia jasa sesuai keahlian, lokasi, dan cara layanan yang kamu butuhkan.</p><div className="mt-3 flex flex-wrap gap-2 text-[10px] font-semibold text-white/90"><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><ShieldCheck className="h-3.5 w-3.5"/>Listing disetujui YUKU</span><span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Monitor className="h-3.5 w-3.5"/>Online & offline</span></div></div>
           </div>
-          <div className={`max-w-3xl ${isAndroidNative ? 'mt-2.5' : 'mt-5 sm:mt-7'}`}>
-            <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${isAndroidNative ? "border border-white/25 bg-white/15 text-white" : "border border-white/20 bg-white/10 text-violet-100"}`}><Sparkles className="h-3.5 w-3.5"/> Temukan Profesional Terpercaya</span>
-            <h1 className={`mt-2 font-black leading-[1.08] tracking-tight ${isAndroidNative ? 'text-[1.45rem] text-white' : 'text-[1.8rem] sm:text-4xl'}`}>Jasa Profesional <span className={isAndroidNative ? 'text-violet-200' : 'text-violet-200'}>untuk kebutuhanmu.</span></h1>
-            <p className={`mt-2 max-w-2xl text-xs leading-[1.15rem] ${isAndroidNative ? 'text-violet-100' : 'text-violet-100 sm:text-sm'}`}>Temukan penyedia jasa sesuai keahlian, lokasi, dan cara layanan yang kamu butuhkan.</p>
-            <div className={`mt-3 flex flex-wrap gap-2 text-[10px] font-semibold ${isAndroidNative ? 'text-white/90' : 'text-white/90'}`}><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-white/15 text-white' : 'bg-white/10'}`}><ShieldCheck className="h-3.5 w-3.5"/> Listing disetujui YUKU</span><span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 ${isAndroidNative ? 'bg-white/15 text-white' : 'bg-white/10'}`}><Monitor className="h-3.5 w-3.5"/> Online & offline</span></div>
-          </div>
-          
-        </div>
-      </section>
+        </section>
+      )}
 
       <div className={`relative mx-auto max-w-6xl px-3 sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
-        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'border border-[#E9E2F0] bg-[#FFFEFF] p-2.5 shadow-[0_5px_18px_rgba(48,16,83,0.05)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
+        <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'sticky top-14 z-30 -mx-3 rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] p-3 shadow-[0_3px_12px_rgba(48,16,83,0.06)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>
             <input aria-label="Cari jasa profesional" value={query} onChange={(event) => { setQuery(event.target.value); setShowAllProviders(false); }} placeholder="Cari keahlian atau nama penyedia..." className={`min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 ${isAndroidNative ? 'h-10' : 'h-12'}`}/>

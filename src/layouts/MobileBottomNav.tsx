@@ -31,85 +31,11 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const lastHomeScrollTop = useRef(0);
   const menuDialogRef = useRef<HTMLDivElement>(null);
 
-  // Hide the floating dock while deliberately scrolling down on long
-  // discovery pages, then reveal it when the visitor scrolls up. Ignore
-  // keyboard/focus viewport adjustments without a matching user gesture.
+  // Keep the bottom navigation visible on every route. Content pages
+  // reserve their own safe space so the floating dock never covers controls.
   useEffect(() => {
-    const isPhoneWeb = !isNativeApp && window.matchMedia('(max-width: 767px)').matches;
-    const autoHideRoute = currentPath === '/' || currentPath === '/jasa-profesional';
-    if ((!isNativeApp && !isPhoneWeb) || !autoHideRoute) {
-      setIsHomeDockHidden(false);
-      return;
-    }
-
-    const nativeMain = document.querySelector<HTMLElement>('.yuku-app-shell > main');
-    const documentScroller = document.scrollingElement as HTMLElement | null;
-    const scrollElement = isNativeApp ? nativeMain : documentScroller;
-    const scrollEventTarget: HTMLElement | Document = isNativeApp ? nativeMain! : document;
-    if (!scrollElement) {
-      setIsHomeDockHidden(false);
-      return;
-    }
-
-    let lastScrollTop = scrollElement.scrollTop;
-    let userScrollDirection: 'up' | 'down' | null = null;
-    let lastTouchY: number | null = null;
-
-    const handleTouchStart = (event: TouchEvent) => {
-      if (event.touches.length !== 1) {
-        lastTouchY = null;
-        userScrollDirection = null;
-        return;
-      }
-      lastTouchY = event.touches[0].clientY;
-      // A tap (including focusing search and opening the keyboard) is not scroll intent.
-      userScrollDirection = null;
-    };
-
-    const handleTouchMove = (event: TouchEvent) => {
-      if (lastTouchY === null || event.touches.length !== 1) return;
-      const nextY = event.touches[0].clientY;
-      const fingerDelta = lastTouchY - nextY;
-      if (Math.abs(fingerDelta) > 4) {
-        userScrollDirection = fingerDelta > 0 ? 'down' : 'up';
-      }
-      lastTouchY = nextY;
-    };
-
-    const handleWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || Math.abs(event.deltaY) < 1) return;
-      userScrollDirection = event.deltaY > 0 ? 'down' : 'up';
-    };
-
-    const handleScroll = () => {
-      if (isMenuOpen) return;
-      const scrollTop = scrollElement.scrollTop;
-      const delta = scrollTop - lastScrollTop;
-
-      // Only apply direction changes when an actual vertical scroll follows
-      // a vertical touch/trackpad gesture. Programmatic focus and keyboard
-      // viewport adjustments have no matching gesture and are ignored.
-      if (userScrollDirection === 'up' && delta < -1) {
-        setIsHomeDockHidden(false);
-      } else if (userScrollDirection === 'down' && delta > 1 && scrollTop > 72) {
-        setIsHomeDockHidden(true);
-      }
-
-      if (delta !== 0) lastScrollTop = scrollTop;
-    };
-
-    scrollEventTarget.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
-    document.addEventListener('touchmove', handleTouchMove, { passive: true, capture: true });
-    window.addEventListener('wheel', handleWheel, { passive: true, capture: true });
-
-    return () => {
-      scrollEventTarget.removeEventListener('scroll', handleScroll);
-      document.removeEventListener('touchstart', handleTouchStart, true);
-      document.removeEventListener('touchmove', handleTouchMove, true);
-      window.removeEventListener('wheel', handleWheel, true);
-    };
-  }, [isNativeApp, currentPath, isMenuOpen]);
+    setIsHomeDockHidden(false);
+  }, [currentPath]);
 
   useEffect(() => {
     const openMobileMenu = () => setIsMenuOpen(true);
@@ -341,9 +267,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     )}
     <nav
       aria-label="Navigasi utama YUKU"
-      className={`${navShell}${(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden ? ' yuku-home-dock-hidden' : ''}`}
-      aria-hidden={(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden}
-      inert={(currentPath === '/' || currentPath === '/jasa-profesional') && isHomeDockHidden}
+      className={navShell}
+      aria-hidden={false}
+      inert={false}
     >
       <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {

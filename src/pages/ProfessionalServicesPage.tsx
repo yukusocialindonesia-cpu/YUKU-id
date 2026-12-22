@@ -243,7 +243,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
             <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
           </div>
           {loading ? (
-            <div className={isAndroidNative ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"}>{[1,2,3,4,5,6].map((item) => <div key={item} className="h-32 animate-pulse rounded-2xl bg-white"/> )}</div>
+            <div className={isAndroidNative ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"}>{[1,2,3,4,5,6].map((item) => <div key={item} className={isAndroidNative ? "h-10 w-28 shrink-0 animate-pulse rounded-full bg-white" : "h-32 animate-pulse rounded-2xl bg-white"}/> )}</div>
           ) : visibleGroups.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-violet-200 bg-white p-8 text-center"><Search className="mx-auto h-7 w-7 text-violet-300"/><p className="mt-2 text-sm font-bold text-slate-800">Layanan tidak ditemukan</p><p className="mt-1 text-xs text-slate-500">Coba kata kunci atau metode layanan lain.</p><button onClick={() => { setQuery(''); setSelectedGroup('all'); setSelectedSubcategory(''); setMode('all'); }} className="mt-3 text-xs font-bold text-[#6819C8]">Atur ulang pencarian</button></div>
           ) : (

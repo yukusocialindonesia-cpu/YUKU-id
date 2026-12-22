@@ -178,7 +178,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="min-h-full w-full min-w-0 bg-[#F7F5FA]">
+    <div className={`min-h-full w-full min-w-0 ${isAndroidNative ? "bg-white pb-32" : "bg-[#F7F5FA]"}`}>
       <section className={`relative isolate overflow-hidden px-4 sm:px-6 ${isAndroidNative ? 'border-b border-[#EEE7F5] bg-white pb-3 pt-3 text-slate-900' : 'bg-gradient-to-br from-[#351064] via-[#54149B] to-[#6819C8] pb-9 pt-5 text-white sm:pb-14 sm:pt-8'}`} >
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[36px] border-white/10 sm:h-96 sm:w-96'}`} />
         <div aria-hidden="true" className={`${isAndroidNative ? 'hidden' : 'pointer-events-none absolute -bottom-36 left-[38%] h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl'}`} />
@@ -216,7 +216,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
         <section className={`sm:mt-9 ${isAndroidNative ? 'mt-4' : 'mt-7'}`}>
           <div className="mb-3 flex items-end justify-between gap-3">
-            <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
+            <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
           </div>
           <div className={isAndroidNative ? 'flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}>
@@ -237,7 +237,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
         {(!isAndroidNative || selectedGroup !== 'all') && <section className={`sm:mt-10 ${isAndroidNative ? 'mt-4' : 'mt-8'}`}>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-            <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
+            <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
             <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
           </div>
           {loading ? (
@@ -260,7 +260,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
         <section ref={providerSectionRef} className={`scroll-mt-4 sm:mt-11 ${isAndroidNative ? 'mt-5' : 'mt-8'}`}>
-          <div className="mb-3 flex items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]">Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan</span></div>
+          <div className="mb-3 flex items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Profil yang lolos persetujuan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Penyedia jasa</h2></div><span className="text-[10px] font-semibold text-slate-500">{visibleProviders.length} layanan</span></div>
           {visibleProviders.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (
@@ -276,11 +276,13 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           {providers.length < providerCount && !providerError && <div className="mt-4 flex flex-col items-center gap-2"><p className="text-[10px] text-slate-500">Memuat {providers.length} dari {providerCount} layanan penyedia</p><button type="button" onClick={() => void loadMoreProviders()} disabled={loadingMoreProviders} className="rounded-xl border border-[#E6DDF2] bg-white px-5 py-2.5 text-xs font-bold text-[#6819C8] disabled:opacity-50">{loadingMoreProviders ? 'Memuat...' : 'Muat penyedia lainnya'}</button></div>}
         </section>
 
-        <section className={`flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#3D1174] to-[#6819C8] text-white sm:flex-row sm:items-center sm:justify-between sm:p-6 ${isAndroidNative ? 'mt-5 p-4' : 'mt-9 p-5'}`}>
+        {!isAndroidNative && <section className={`flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#3D1174] to-[#6819C8] text-white sm:flex-row sm:items-center sm:justify-between sm:p-6 mt-9 p-5`}>
           <div><p className="text-sm font-extrabold">Punya keahlian yang ingin ditawarkan?</p><p className="mt-1 text-xs leading-5 text-violet-100">Daftarkan layanan profesionalmu dan ikuti proses pemeriksaan YUKU.</p></div>
           <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-extrabold text-[#4B148B]">Daftarkan jasa <ArrowRight className="h-4 w-4"/></button>
-        </section>
-        <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Pemesanan, jadwal, transaksi, dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan alur serta perlindungan pengguna.</p>
+        </section>}
+        {isAndroidNative
+          ? <p className="mt-4 rounded-xl border border-[#EEE7F5] bg-[#FAF8FC] px-3 py-2.5 text-[10px] leading-4 text-slate-500">Pemesanan dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan perlindungan pengguna.</p>
+          : <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Pemesanan, jadwal, transaksi, dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan alur serta perlindungan pengguna.</p>}
       </div>
     </div>
   );

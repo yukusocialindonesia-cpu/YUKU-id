@@ -38,11 +38,9 @@ const config: CapacitorConfig = {
     },
     CapacitorUpdater: isPreviewBuild
       ? {
-          // Prevent the preview APK from fetching or applying Production OTA bundles.
-          autoUpdate: 'atBackground',
-          updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
-          autoDeletePrevious: true,
-          periodCheckDelay: 600,
+          // Preview APKs must never poll or apply Production OTA bundles.
+          // Keep automatic updates disabled until a dedicated Preview OTA track exists.
+          autoUpdate: 'none',
         }
       : {
           autoUpdate: 'atBackground',

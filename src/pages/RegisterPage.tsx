@@ -60,7 +60,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       } else {
         // Penanda ini hanya diperlukan selama proses menuju formulir profesional.
         // Hapus setelah akun berhasil dibuat agar kunjungan berikutnya ke /register
-        // tetap menjadi halaman pendaftaran Member.
+        // tetap menjadi halaman pendaftaran Pelanggan.
         try {
           // Keep the Merchant intent until sign-in or the post-confirmation
           // onboarding redirect consumes it. This also supports existing accounts
@@ -94,15 +94,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               ? 'Buat satu akun YUKU untuk melanjutkan pendaftaran sebagai Penyedia Jasa Profesional.'
               : isMerchantOnboarding
               ? 'Buat satu akun YUKU untuk mendaftarkan bisnis sebagai Merchant Partner.'
-              : 'Daftar sebagai Member untuk menjelajahi dan memesan layanan YUKU.'}
+              : 'Daftar sebagai Pelanggan untuk menjelajahi dan memesan layanan YUKU.'}
           </p>
         </div>
 
-        {/* Halaman /register khusus untuk pendaftaran Member. Jalur Talent dan Jasa Profesional memiliki halaman masing-masing. */}
+        {/* Halaman /register khusus untuk pendaftaran Pelanggan. Jalur Talent dan Jasa Profesional memiliki halaman masing-masing. */}
         {(isProfessionalOnboarding || isMerchantOnboarding) && (
           <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-xs leading-relaxed text-blue-900">
             <p className="font-extrabold">{isMerchantOnboarding ? 'Pendaftaran Merchant Partner' : 'Pendaftaran Jasa Profesional'}</p>
-            <p className="mt-1">{isMerchantOnboarding ? 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda ke Merchant Center untuk membuat profil bisnis sebagai Owner.' : 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda kembali ke formulir Jasa Profesional. Anda tidak perlu mendaftar sebagai Talent atau memilih jalur Member.'}</p>
+            <p className="mt-1">{isMerchantOnboarding ? 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda ke Merchant Center untuk membuat profil bisnis sebagai Owner.' : 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda kembali ke formulir Jasa Profesional. Anda tidak perlu mendaftar sebagai Talent atau Pelanggan terlebih dahulu.'}</p>
           </div>
         )}
 
@@ -115,7 +115,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
         {!isRegistered ? (
           <>
-          {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Pendaftaran Member</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Member YUKU.</p></div>}
+          {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Pendaftaran Pelanggan</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Pelanggan YUKU.</p></div>}
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
               <label className="block font-bold text-slate-700 mb-1">

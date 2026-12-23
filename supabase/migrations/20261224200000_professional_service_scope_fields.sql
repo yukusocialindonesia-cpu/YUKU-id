@@ -201,6 +201,13 @@ BEGIN
   FROM public.professional_service_applications a
   WHERE a.applicant_id = NEW.provider_id
     AND a.subcategory_id = NEW.subcategory_id
+    AND a.service_description = NEW.service_description
+    AND a.experience_years = NEW.experience_years
+    AND a.service_city IS NOT DISTINCT FROM NEW.service_city
+    AND a.delivery_modes = NEW.delivery_modes
+    AND a.rate_amount = NEW.rate_amount
+    AND a.pricing_unit = NEW.pricing_unit
+    AND a.status IN ('pending', 'under_review', 'needs_revision')
   ORDER BY a.updated_at DESC, a.created_at DESC
   LIMIT 1;
 

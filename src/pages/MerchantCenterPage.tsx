@@ -736,10 +736,10 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         <h1 className="text-2xl font-black text-slate-900">Merchant Center</h1>
         <p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk mendaftarkan dan mengelola bisnis.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <button onClick={() => onNavigate('/register')} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar Akun YUKU</button>
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar sebagai Merchant</button>
           <button onClick={() => onNavigate('/login')} className="rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-bold text-purple-800">Sudah punya akun? Masuk</button>
         </div>
-        <p className="mt-3 text-xs leading-5 text-slate-500">Setelah membuat akun dan mengonfirmasi email, masuk kembali ke Merchant Center untuk mendaftarkan bisnis sebagai Owner. Akun Member Anda tetap dapat digunakan untuk layanan YUKU lainnya.</p>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Merchant Center untuk mendaftarkan bisnis sebagai Owner.</p>
       </section>
     );
   }

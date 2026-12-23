@@ -155,9 +155,9 @@ BEGIN
 
   IF position('actor_type' IN pg_get_functiondef(
        'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0
-     OR position("'user'" IN pg_get_functiondef(
+     OR position('''user''' IN pg_get_functiondef(
        'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0
-     OR position("'user'" IN pg_get_functiondef(
+     OR position('''user''' IN pg_get_functiondef(
        'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0 THEN
     RAISE EXCEPTION 'Professional completion history must use an actor type accepted by the existing booking history constraint';
   END IF;

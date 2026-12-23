@@ -22,8 +22,8 @@ Extend the existing booking aggregate additively rather than creating a disconne
 1. Add an explicit booking kind (legacy activity vs professional service) and a nullable `professional_talent_service_id` reference.
 2. Make the legacy category relationship nullable only after adding a database check that requires exactly one valid service reference for each booking kind. Existing rows remain legacy activity bookings.
 3. Add immutable pricing snapshots for professional service title, pricing unit, unit rate, quantity, and selected service mode. Do not reinterpret or overwrite legacy hourly snapshots.
-4. Add a dedicated `create_professional_service_booking` RPC. It must lock and validate the approved/active listing, active Talent account and approved profile, active category/subcategory, selected delivery mode, price snapshot, customer eligibility/KTP/age checks, schedule rules, and duplicate pending-payment guard.
-5. Branch financial calculation and validation triggers by booking kind. Keep the same gross, platform fee, Talent share, payment, escrow, and ledger invariants.
+4. Add a dedicated `create_professional_service_booking` RPC. It must lock and validate the approved/active listing, approved/active professional provider identity and eligible customer, active category/subcategory, selected delivery mode, price snapshot, customer eligibility/KTP/age checks, schedule rules, and duplicate pending-payment guard.
+5. Branch financial calculation and validation triggers by booking kind. Keep the same shared payment, escrow, and ledger invariants while routing professional earnings to the professional provider subledger; do not map a professional provider UUID into legacy talent_id.
 6. Audit every booking-dependent workflow before enabling the new kind: payment-route claim, QRIS and bank-transfer proof submission/review, settlement, payment expiry, booking status transitions, cancellation/refunds, disputes, earnings/commission ledgers, notifications, chat, reviews, customer history, Talent dashboard, and admin finance/support views.
 7. Add regression tests proving all existing activity booking flows and financial snapshots remain unchanged.
 
@@ -76,7 +76,7 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 - Existing completion trigger schedules escrow release immediately at completion, and the scheduled worker releases held earnings when there is no open/investigating report. This is acceptable only if the existing completion signal is authoritative for the service type.
 - For `per_project`, do not transition to the existing `completed` state merely because the Talent uploads a deliverable or the due date passes. Add a reviewed deliverable-submission/acceptance state machine, a bounded included-revision counter, explicit customer acceptance, timeout rules, and dispute hold before connecting project completion to the existing release worker.
 - Do not change the global escrow worker to infer project acceptance from a generic status or nullable timestamp. Any project-specific hold must be explicit, server-enforced, idempotent, and covered by payout/reversal tests.
-- For hourly/session/day services, define the completion authority and auto-completion fallback before reusing the existing immediate-release policy.
+- For direct hourly/session/day professional services, do not reuse the legacy automatic completion fallback. Implement provider completion request plus explicit customer confirmation, and ensure all dispute/refund/financial holds block release.
 
 ### Phase E — validation and rollout
 - Build a disposable Supabase project from the repository's full migration history; validate the migration chain from a clean database before considering production.
@@ -85,15 +85,20 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 - Run an activity regression fixture suite against representative legacy rows before and after every migration. Assert activity booking gross, fee, Talent share, status transitions, payment behavior, and UI labels remain unchanged.
 - Only after all tests and visual review pass may a separate release decision enable professional booking. Checkout/payment route activation remains a separate decision from listing publication.
 
-### Unresolved product decisions (must not be guessed in code)
-1. Whether customer must confirm all professional service completions, and the timeout/auto-completion period for hourly/session/day.
-2. Project acceptance window, number and timing of included revisions, evidence requirements, and what happens when the customer is unresponsive.
-3. Whether per-day means calendar day or fixed working-hours block, and how multi-day schedules/timezones are interpreted.
-4. Cancellation fee/refund schedule by unit and how provider/customer no-show is evidenced.
-5. Commission policy by service class; the legacy 20%/80% split must not be assumed without explicit approval.
-6. Project capacity and whether one provider can accept parallel projects.
+### Approved product decisions (2026-12-23)
+1. Direct professional fees: 20% YUKU / 80% provider, server-calculated in integer rupiah and frozen with policy version. Existing activity calculations remain unchanged.
+2. Direct professional cancellation: more than 24 hours = 100% refund request; 6–24 hours inclusive = 50% refund request and 50% held for Admin review; less than 6 hours or after start = Support/Admin review without automatic refund. Provider cancellation/verified failure follows full-refund review.
+3. Direct professional completion: provider requests completion; the booking-owning customer explicitly confirms through an authenticated server transition. No automatic completion by elapsed time, provider-only action, or customer silence. Disputes/refunds/financial holds block escrow release.
+4. `per_project` remains quote-only and checkout-disabled until its deliverable, revision, acceptance, dispute, cancellation and partial-refund lifecycle is implemented and tested.
+5. Referral rewards for professional bookings are not enabled by the activity referral policy.
+
+### Technical details still to define before affected features are enabled
+- Exact `per_day` working-hours block and timezone/day-boundary semantics.
+- Whether multiple `per_session` appointments may be grouped and how each is scheduled.
+- No-show, lateness and waiting-time grace period/evidence policy.
+- Project acceptance window, included revision rules, partial-work refunds and provider project capacity.
 
 ### Current implementation status
 - This is an architecture plan only. No booking schema migration, RPC, trigger, frontend booking action, payment route, or escrow behavior has been changed for professional services.
-- The existing legacy `create_booking` RPC still gates on `system_feature_flags.payment_checkout`; professional listings remain discovery-only.
+- The existing legacy `create_booking` RPC still gates on `system_feature_flags.payment_checkout`; professional listings remain discovery-only. The professional fail-closed guards remain required until every booking, payment, refund, escrow and payout consumer is provider-aware.
 - Existing immediate escrow release policy is a specific blocker for project services until acceptance semantics are implemented.

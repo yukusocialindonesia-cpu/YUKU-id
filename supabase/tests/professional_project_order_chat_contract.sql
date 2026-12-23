@@ -13,6 +13,10 @@ BEGIN
     RAISE EXCEPTION 'Professional project-order chat RLS must be enabled.';
   END IF;
 
+  IF (SELECT relreplident FROM pg_class WHERE oid='public.professional_project_order_messages'::regclass) <> 'f' THEN
+    RAISE EXCEPTION 'Project-order chat must retain full row identity for filtered Realtime events.';
+  END IF;
+
   IF has_table_privilege('authenticated','public.professional_project_order_messages','DELETE')
      OR has_table_privilege('authenticated','public.professional_project_order_messages','TRUNCATE') THEN
     RAISE EXCEPTION 'Authenticated users must not delete or truncate project-order messages.';

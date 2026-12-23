@@ -38,26 +38,91 @@ CREATE INDEX IF NOT EXISTS professional_project_order_payments_customer_idx
 CREATE INDEX IF NOT EXISTS professional_project_order_payments_status_idx
   ON public.professional_project_order_payments(status, created_at);
 
-CREATE TABLE IF NOT EXISTS public.professional_project_order_earnings (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  project_order_id uuid NOT NULL UNIQUE
-    REFERENCES public.professional_project_orders(id) ON DELETE RESTRICT,
-  payment_id uuid NOT NULL UNIQUE
-    REFERENCES public.professional_project_order_payments(id) ON DELETE RESTRICT,
-  provider_user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE RESTRICT,
-  gross_amount bigint NOT NULL CHECK (gross_amount > 0),
-  platform_fee_amount bigint NOT NULL CHECK (platform_fee_amount >= 0),
-  provider_net_amount bigint NOT NULL CHECK (provider_net_amount >= 0),
-  allocated_payout_amount bigint NOT NULL DEFAULT 0 CHECK (allocated_payout_amount >= 0),
-  paid_out_amount bigint NOT NULL DEFAULT 0 CHECK (paid_out_amount >= 0),
-  status text NOT NULL DEFAULT 'held_in_escrow'
-    CHECK (status IN ('held_in_escrow','disputed_hold','refund_review','refunded','available_for_payout','partially_paid_out','paid_out')),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT professional_project_order_earnings_split_check
-    CHECK (platform_fee_amount + provider_net_amount = gross_amount),
-  CONSTRAINT professional_project_order_earnings_allocations_check
-    CHECK (allocated_payout_amount + paid_out_amount <= provider_net_amount)
-);
+-- Extend the existing Professional payout ledger with a second, mutually exclusive
+-- source type. Existing booking-backed earnings and payout functions keep using the
+-- same rows; project orders now become eligible for the same payout engine.
+ALTER TABLE public.professional_provider_earnings
+  ALTER COLUMN booking_id DROP NOT NULL;
+
+ALTER TABLE public.professional_provider_earnings
+  ADD COLUMN IF NOT EXISTS project_order_id uuid
+    REFERENCES public.professional_project_orders(id) ON DELETE RESTRICT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS professional_provider_earnings_project_order_unique
+  ON public.professional_provider_earnings(project_order_id)
+  WHERE project_order_id IS NOT NULL;
+
+ALTER TABLE public.professional_provider_earnings
+  ADD CONSTRAINT professional_provider_earnings_exactly_one_source_check
+  CHECK ((booking_id IS NOT NULL AND project_order_id IS NULL)
+      OR (booking_id IS NULL AND project_order_id IS NOT NULL));
+
+CREATE OR REPLACE FUNCTION public.guard_professional_provider_earning_source()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $function$
+DECLARE
+  v_booking record;
+  v_order record;
+BEGIN
+  IF TG_OP = 'UPDATE'
+     AND (NEW.booking_id IS DISTINCT FROM OLD.booking_id
+       OR NEW.project_order_id IS DISTINCT FROM OLD.project_order_id
+       OR NEW.provider_user_id IS DISTINCT FROM OLD.provider_user_id) THEN
+    RAISE EXCEPTION 'Sumber transaksi dan penyedia pada ledger Profesional tidak dapat diubah.'
+      USING ERRCODE = '55000';
+  END IF;
+
+  IF NEW.project_order_id IS NOT NULL THEN
+    IF NEW.booking_id IS NOT NULL THEN
+      RAISE EXCEPTION 'Ledger hanya boleh memiliki satu sumber transaksi.'
+        USING ERRCODE = '23514';
+    END IF;
+    SELECT provider_id, agreed_amount
+      INTO v_order
+    FROM public.professional_project_orders
+    WHERE id = NEW.project_order_id
+    FOR KEY SHARE;
+
+    IF NOT FOUND OR v_order.provider_id IS DISTINCT FROM NEW.provider_user_id THEN
+      RAISE EXCEPTION 'Ledger proyek harus terhubung ke pesanan dan penyedia Profesional yang benar.'
+        USING ERRCODE = '23514';
+    END IF;
+    IF NEW.gross_earning <> v_order.agreed_amount
+       OR NEW.platform_fee_amount <> round(NEW.gross_earning * 0.20)::bigint
+       OR NEW.net_earning <> NEW.gross_earning - round(NEW.gross_earning * 0.20)::bigint THEN
+      RAISE EXCEPTION 'Ledger proyek harus sama dengan snapshot harga dan pembagian internal 20/80.'
+        USING ERRCODE = '23514';
+    END IF;
+  ELSE
+    SELECT booking_kind, professional_provider_user_id_snapshot,
+           gross_amount, platform_fee_amount, talent_gross_share
+      INTO v_booking
+    FROM public.bookings
+    WHERE id = NEW.booking_id
+    FOR KEY SHARE;
+
+    IF NOT FOUND
+       OR v_booking.booking_kind <> 'professional_service'
+       OR v_booking.professional_provider_user_id_snapshot IS DISTINCT FROM NEW.provider_user_id THEN
+      RAISE EXCEPTION 'Ledger booking hanya boleh terhubung ke booking Profesional dan penyedia yang tercatat pada snapshot booking.'
+        USING ERRCODE = '23514';
+    END IF;
+
+    IF NEW.gross_earning <> v_booking.gross_amount
+       OR NEW.platform_fee_amount <> v_booking.platform_fee_amount
+       OR NEW.net_earning <> v_booking.talent_gross_share
+       OR NEW.platform_fee_amount <> round(NEW.gross_earning * 0.20)::bigint
+       OR NEW.net_earning <> NEW.gross_earning - round(NEW.gross_earning * 0.20)::bigint THEN
+      RAISE EXCEPTION 'Ledger Profesional harus sama dengan snapshot booking dan pembagian internal 20/80.'
+        USING ERRCODE = '23514';
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
 
 CREATE TABLE IF NOT EXISTS public.professional_project_order_finance_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -105,10 +170,8 @@ USING (
 );
 
 ALTER TABLE public.professional_project_order_payments ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.professional_project_order_earnings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.professional_project_order_finance_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.professional_project_order_payments,
-  public.professional_project_order_earnings,
   public.professional_project_order_finance_events
   FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.professional_project_order_payments,
@@ -304,10 +367,10 @@ BEGIN
       admin_note = trim(p_admin_note), updated_at = now()
   WHERE id = p_payment_id;
 
-  INSERT INTO public.professional_project_order_earnings
-    (project_order_id,payment_id,provider_user_id,gross_amount,platform_fee_amount,provider_net_amount)
-  VALUES (v_order.id,p_payment_id,v_order.provider_id,v_payment.amount,v_fee,v_provider_net)
-  ON CONFLICT (project_order_id) DO NOTHING;
+  INSERT INTO public.professional_provider_earnings
+    (project_order_id,provider_user_id,gross_earning,platform_fee_amount,net_earning,status)
+  VALUES (v_order.id,v_order.provider_id,v_payment.amount,v_fee,v_provider_net,'held_in_escrow')
+  ON CONFLICT (project_order_id) WHERE project_order_id IS NOT NULL DO NOTHING;
 
   UPDATE public.professional_project_orders
   SET status = 'in_progress', updated_at = now()
@@ -331,8 +394,6 @@ GRANT EXECUTE ON FUNCTION public.admin_review_professional_project_order_payment
 
 COMMENT ON TABLE public.professional_project_order_payments IS
   'Dedicated QRIS payment proof and Finance review for Professional project orders; never writes shared Activity payments.';
-COMMENT ON TABLE public.professional_project_order_earnings IS
-  'Isolated Professional project earnings; approved QRIS funds remain held and are not payout-eligible until completion/refund/dispute lifecycle is implemented.';
 COMMENT ON FUNCTION public.admin_review_professional_project_order_payment(uuid,text,text) IS
   'Finance-only manual QRIS review. Approval creates an isolated 80/20 held ledger entry and starts project work; does not release or pay out funds.';
 
@@ -473,7 +534,7 @@ GRANT EXECUTE ON FUNCTION public.admin_review_professional_project_order_payment
 COMMENT ON TABLE public.professional_project_order_payments IS
   'Dedicated QRIS payment proof and Finance review for Professional project orders; never writes shared Activity payments.';
 COMMENT ON TABLE public.professional_project_order_earnings IS
-  'Isolated Professional project earnings; approved QRIS funds remain held and are not payout-eligible until completion/refund/dispute lifecycle is implemented.';
+  'Isolated Professional project payments are recorded in the shared Professional provider earnings ledger; held until release eligibility.';
 COMMENT ON FUNCTION public.admin_review_professional_project_order_payment(uuid,text,text) IS
   'Finance-only manual QRIS review. Approval creates an isolated 80/20 held ledger entry and starts project work; does not release or pay out funds.';
 

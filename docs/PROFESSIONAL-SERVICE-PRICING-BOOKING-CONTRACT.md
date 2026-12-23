@@ -89,7 +89,7 @@ Use a discriminated booking view model: `activity` or `professional_service`.
 
 - No partial-day billing.
 - No multi-milestone project payments.
-- No provider-entered custom quote negotiation.
+- `per_project` remains quote-only through the existing offer/acceptance flow. Quote acceptance does not create a booking or payment; project checkout stays disabled until deliverable handoff, revision limits, acceptance window, timeout, dispute hold, cancellation, and partial-work refund paths are implemented and tested.
 - No split payments or deposits.
 - No off-platform payment.
 - No professional-service booking/payment CTA until all release gates pass.

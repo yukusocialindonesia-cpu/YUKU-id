@@ -1039,3 +1039,44 @@ BEGIN
   END IF;
 END;
 $project_active_account_guards$;
+
+
+-- Finance-controlled dispute resolution: manual refund amount 0-100%, auditable,
+-- and partial/full refunds remain held until external transfer and reconciliation.
+DO $project_dispute_resolution$
+DECLARE v_definition text;
+BEGIN
+  IF to_regclass('public.professional_project_order_dispute_resolutions') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_class
+       WHERE oid='public.professional_project_order_dispute_resolutions'::regclass
+         AND relrowsecurity
+     )
+     OR has_table_privilege('anon','public.professional_project_order_dispute_resolutions','SELECT')
+     OR has_table_privilege('authenticated','public.professional_project_order_dispute_resolutions','SELECT') THEN
+    RAISE EXCEPTION 'Project dispute resolution records must be private and RLS protected';
+  END IF;
+  IF NOT has_function_privilege('authenticated',
+       'public.admin_record_professional_project_order_dispute_resolution(uuid,bigint,text,text)','EXECUTE')
+     OR has_function_privilege('anon',
+       'public.admin_record_professional_project_order_dispute_resolution(uuid,bigint,text,text)','EXECUTE') THEN
+    RAISE EXCEPTION 'Only authenticated Finance workflow may invoke dispute resolution';
+  END IF;
+  v_definition:=lower(pg_get_functiondef(
+    'public.admin_record_professional_project_order_dispute_resolution(uuid,bigint,text,text)'::regprocedure
+  ));
+  IF position('has_admin_permission(''finance'')' IN v_definition)=0
+     OR position('p_customer_refund_amount < 0' IN v_definition)=0
+     OR position('p_customer_refund_amount > v_payment.amount' IN v_definition)=0
+     OR position('disputed_hold' IN v_definition)=0
+     OR position('provider_share_reversal' IN v_definition)=0
+     OR position('platform_fee_reversal' IN v_definition)=0
+     OR position('partial_refund_reconciliation_pending' IN v_definition)=0
+     OR position('funds_remain_held' IN v_definition)=0 THEN
+    RAISE EXCEPTION 'Finance dispute resolution must validate 0-100% amount, preserve holds for partial refund, and record 20/80 reversal audit';
+  END IF;
+  IF position('status=''available_for_payout''' IN v_definition)=0 THEN
+    RAISE EXCEPTION 'No-refund dispute outcome must have an explicit Finance release path';
+  END IF;
+END;
+$project_dispute_resolution$;

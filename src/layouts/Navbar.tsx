@@ -18,7 +18,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const talentWorkspaceAvailable = accessSnapshot
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : userRole === 'talent';
-  const professionalWorkspaceAvailable = Boolean(accessSnapshot?.capabilities.professionalProvider);
+  const professionalProviderStatus = accessSnapshot?.capabilities.professionalProvider?.status ?? null;
+  const professionalWorkspaceRoute: AppRoute = professionalProviderStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional';
+  const professionalWorkspaceLabel = professionalProviderStatus === 'approved' ? 'Dashboard Jasa Profesional' : professionalProviderStatus ? 'Status Pengajuan Profesional' : 'Daftar Jasa Profesional';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
   const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => (membership.status === 'active' || membership.status === 'invited')) ?? false;
 
@@ -203,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   </button>
                 )}
 
-{merchantWorkspaceAvailable && (
+{currentUser && (
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
@@ -214,13 +216,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   title="Kelola atau daftarkan bisnis Merchant Partner"
                 >
                   <Store className="w-3.5 h-3.5" />
-                  <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
+                  <span>{merchantWorkspaceAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                 </button>
                 )}
 
-                {professionalWorkspaceAvailable && (
+                {currentUser && (
                   <button
-                    onClick={() => handleLinkClick('/daftar-jasa-profesional')}
+                    onClick={() => handleLinkClick(professionalWorkspaceRoute)}
                     className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors hidden 2xl:flex items-center gap-1.5 cursor-pointer ${
                       currentPath === '/daftar-jasa-profesional'
                         ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
@@ -229,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     title="Lihat status dan riwayat pengajuan jasa profesional"
                   >
                     <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Pengajuan Profesional</span>
+                    <span>{professionalWorkspaceLabel}</span>
                   </button>
                 )}
 
@@ -375,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                         </button>
                 )}
-                        {professionalWorkspaceAvailable && (
+                        {currentUser && (
                         <button
                           type="button"
                           role="menuitem"
@@ -593,7 +595,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </button>
                 )}
 
-                {professionalWorkspaceAvailable && (
+                {currentUser && (
                   <button
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${

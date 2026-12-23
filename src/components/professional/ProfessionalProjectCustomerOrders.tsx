@@ -41,7 +41,12 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     } finally { setLoading(false); }
   }, [user?.id]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    const refresh = () => { void load(); };
+    window.addEventListener('yuku-professional-project-orders-refresh', refresh);
+    return () => window.removeEventListener('yuku-professional-project-orders-refresh', refresh);
+  }, [load]);
 
   const startPayment = async (order: ProjectOrder) => {
     setBusyId(order.id); setError(''); setMessage('');

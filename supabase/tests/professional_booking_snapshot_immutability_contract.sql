@@ -24,8 +24,9 @@ begin
      or position('new.professional_talent_service_id is distinct from old.professional_talent_service_id' in lower(v_definition)) = 0
      or position('new.professional_unit_rate_snapshot is distinct from old.professional_unit_rate_snapshot' in lower(v_definition)) = 0
      or position('new.professional_policy_version_snapshot is distinct from old.professional_policy_version_snapshot' in lower(v_definition)) = 0
-     or position('service_role' in lower(v_definition)) = 0 then
-    raise exception 'Professional booking snapshot guard does not enforce the expected immutable fields and trusted backend bypass.';
+     or position('service_role' in lower(v_definition)) = 0
+     or position('pg_trigger_depth' in lower(v_definition)) > 0 then
+    raise exception 'Professional booking snapshot guard does not enforce the expected immutable fields, trusted backend bypass, or safe trigger-depth policy.';
   end if;
 
   -- The guard is update-only; it must not replace the separate fail-closed

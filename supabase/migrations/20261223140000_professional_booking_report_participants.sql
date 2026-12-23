@@ -135,6 +135,11 @@ BEGIN
         status = 'disputed_hold',
         updated_at = NOW()
     WHERE booking_id = NEW.booking_id
+      AND provider_id = (
+        SELECT b.professional_provider_id_snapshot
+        FROM public.bookings b
+        WHERE b.id = NEW.booking_id
+      )
       AND status <> 'voided'
       AND (held_amount > 0 OR available_amount > 0 OR allocated_amount > 0);
   END IF;
@@ -215,6 +220,11 @@ BEGIN
             status = 'disputed_hold',
             updated_at = NOW()
         WHERE booking_id = v_report.booking_id
+          AND provider_id = (
+            SELECT b.professional_provider_id_snapshot
+            FROM public.bookings b
+            WHERE b.id = v_report.booking_id
+          )
           AND status <> 'voided'
           AND (held_amount > 0 OR available_amount > 0 OR allocated_amount > 0);
       END IF;

@@ -15,7 +15,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   const [onboardingIntent] = useState(() => {
     try {
       const intent = localStorage.getItem('yuku_onboarding_intent');
-      return intent === 'professional_provider' || intent === 'merchant_partner' ? intent : null;
+      return intent === 'professional_provider' || intent === 'merchant_partner' ? intent : 'customer';
     } catch { return null; }
   });
   const isProfessionalOnboarding = onboardingIntent === 'professional_provider';

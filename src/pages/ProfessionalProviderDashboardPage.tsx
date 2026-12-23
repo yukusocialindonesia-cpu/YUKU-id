@@ -31,7 +31,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [listings, setListings] = useState<Listing[]>([]);
-  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);\n  const [financeSummary, setFinanceSummary] = useState<FinanceSummary | null>(null);\n  const [financeError, setFinanceError] = useState('');
+  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);
+  const [financeSummary, setFinanceSummary] = useState<FinanceSummary | null>(null);
+  const [financeError, setFinanceError] = useState('');
   const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});
   const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
   const [quoteActionError, setQuoteActionError] = useState('');
@@ -70,6 +72,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         supabase.from('professional_service_quote_requests')
           .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
           .eq('provider_id', user.id).order('created_at', { ascending: false }),
+        supabase.rpc('get_my_professional_provider_finance_summary'),
       ]);
       if (requestId !== loadRequestId.current) return;
       const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
@@ -88,7 +91,14 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       setProfile(profileResult.data as ProviderProfile | null);
       setApplications((applicationResult.data || []) as Application[]);
       setListings((listingResult.data || []) as Listing[]);
-      setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);\n      if (financeResult.error) {\n        setFinanceSummary(null);\n        setFinanceError('Ringkasan saldo belum tersedia. Pembayaran Jasa Profesional tetap terkunci sampai alur transaksi lengkap diaktifkan.');\n      } else {\n        setFinanceSummary(financeResult.data as FinanceSummary);\n        setFinanceError('');\n      }
+      setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
+      if (financeResult.error) {
+        setFinanceSummary(null);
+        setFinanceError('Ringkasan saldo belum tersedia. Pembayaran Jasa Profesional tetap terkunci sampai alur transaksi lengkap diaktifkan.');
+      } else {
+        setFinanceSummary(financeResult.data as FinanceSummary);
+        setFinanceError('');
+      }
       const nextLabels: Record<string,string> = {};
       (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
       setLabels(nextLabels);

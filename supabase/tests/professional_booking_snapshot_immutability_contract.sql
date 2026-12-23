@@ -1,0 +1,46 @@
+-- Contract for professional booking snapshot immutability.
+do $test$
+declare
+  v_definition text;
+begin
+  if not exists (
+    select 1
+    from pg_trigger t
+    join pg_class c on c.oid = t.tgrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public'
+      and c.relname = 'bookings'
+      and t.tgname = 'trg_guard_professional_booking_snapshot_update'
+      and not t.tgisinternal
+  ) then
+    raise exception 'Professional booking snapshot update guard trigger is missing.';
+  end if;
+
+  select pg_get_functiondef('public.guard_professional_booking_snapshot_update()'::regprocedure)
+    into v_definition;
+
+  if position('security invoker' in lower(v_definition)) = 0
+     or position('new.booking_kind is distinct from old.booking_kind' in lower(v_definition)) = 0
+     or position('new.professional_talent_service_id is distinct from old.professional_talent_service_id' in lower(v_definition)) = 0
+     or position('new.professional_unit_rate_snapshot is distinct from old.professional_unit_rate_snapshot' in lower(v_definition)) = 0
+     or position('new.professional_policy_version_snapshot is distinct from old.professional_policy_version_snapshot' in lower(v_definition)) = 0
+     or position('service_role' in lower(v_definition)) = 0 then
+    raise exception 'Professional booking snapshot guard does not enforce the expected immutable fields and trusted backend bypass.';
+  end if;
+
+  -- The guard is update-only; it must not replace the separate fail-closed
+  -- insert guard that blocks professional booking creation until lifecycle completion.
+  if not exists (
+    select 1
+    from pg_trigger t
+    join pg_class c on c.oid = t.tgrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public'
+      and c.relname = 'bookings'
+      and t.tgname = 'trg_guard_professional_booking_creation'
+      and not t.tgisinternal
+  ) then
+    raise exception 'Existing professional booking creation fail-closed guard is missing.';
+  end if;
+end;
+$test$;

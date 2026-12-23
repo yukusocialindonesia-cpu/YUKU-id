@@ -117,3 +117,22 @@ Important limitation: the same Production table still declares `activity_categor
 The Production inventory also confirmed that professional booking creation and completion guards remain fail-closed; quote acceptance does not create a booking/payment; financial calculation, earnings allocation, and escrow release still use the legacy Talent path. No production writes were made during this verification.
 
 Approved product rules (2026-12-24): provider requests completion and Customer confirms; after 24 hours without Customer response funds remain held and the case goes to Admin/Support, with no automatic completion/release. Per-day means whole calendar days in the timezone selected and snapshotted at booking. Project remains quote-only until deliverable acceptance, revision, timeout, dispute, and refund handling is implemented. Professional fee is 20% YUKU / 80% provider and is internal-only. Existing activity behavior must remain unchanged.
+
+## Authoritative product decisions and implementation gate (2026-12-24)
+
+This section is the current decision record and supersedes conflicting open questions or provisional policy statements in earlier sections of this design document.
+
+### Approved rules
+- Professional provider earnings use an internal-only 20% YUKU / 80% provider split. Do not expose this split in customer-facing UI.
+- For hourly, session, and day services, the provider submits a completion request and the Customer confirms it. If the Customer does not respond within 24 hours, funds remain held and the case is routed to Admin/Support for review. Silence must never trigger automatic completion or release.
+- A per-day quantity is measured in whole calendar days in the timezone selected for the booking; that timezone must be snapshotted and used consistently for date boundaries.
+- Per-project services remain quote-only until the complete deliverable handoff, included-revision, acceptance, timeout, dispute, cancellation/refund, and Finance-review paths are implemented and tested. Acceptance alone does not release funds.
+- Customer-facing booking choices remain simple: “Pesan Sekarang” for a published fixed price and “Minta Penawaran” for custom/project pricing. This does not authorize enabling a CTA before its server-side transaction lifecycle is ready.
+- Existing Activity booking, payment, refund, escrow, referral, and payout behavior must remain unchanged.
+
+### Current release gate
+The additive Professional earnings ledger and its contract checks are groundwork only. They do not constitute a live Professional transaction lifecycle. Professional booking creation, QRIS/payment settlement, escrow release, refunds/reversals, disputes, and payouts must remain fail-closed until they are implemented as one coherent, type-aware path and verified with transactional tests plus Activity regression tests. Do not reuse Activity-only booking/payment/ledger RPCs as a shortcut.
+
+Production scheduler status is a separate deployment verification: the backend-only overdue-completion router existing in the database does not prove that a scheduler is active. A release checklist must verify the actual scheduler target and active job before claiming automatic Admin routing is operational.
+
+No Production schema or data change is authorized by this design note.

@@ -3,6 +3,7 @@ DO $test$
 DECLARE
   v_function text;
   v_trigger_count integer;
+  v_trigger_definition text;
 BEGIN
   SELECT pg_get_functiondef('public.guard_professional_provider_payout_disabled()'::regprocedure)
     INTO v_function;
@@ -24,14 +25,16 @@ BEGIN
     RAISE EXCEPTION 'Legacy Talent payout inserts would fail the new beneficiary NOT NULL constraints.';
   END IF;
 
-  SELECT count(*) INTO v_trigger_count
+  SELECT count(*), max(pg_get_triggerdef(oid))
+    INTO v_trigger_count, v_trigger_definition
   FROM pg_trigger
   WHERE tgrelid = 'public.payout_requests'::regclass
     AND tgname = 'trg_guard_professional_provider_payout_disabled'
     AND NOT tgisinternal;
 
-  IF v_trigger_count <> 1 THEN
-    RAISE EXCEPTION 'Fail-closed professional payout trigger is missing.';
+  IF v_trigger_count <> 1
+     OR v_trigger_definition NOT ILIKE '%BEFORE INSERT OR UPDATE OF beneficiary_kind, beneficiary_user_id, talent_id%' THEN
+    RAISE EXCEPTION 'Fail-closed payout trigger is missing or does not cover legacy inserts and beneficiary changes.';
   END IF;
 
   IF has_function_privilege('anon', 'public.guard_professional_provider_payout_disabled()', 'EXECUTE')

@@ -85,6 +85,11 @@ BEGIN
     RAISE EXCEPTION 'Provider payout request RPC grants are incorrect';
   END IF;
 
+  IF position('pg_advisory_xact_lock(hashtextextended(p_idempotency_key::text, 0))'
+       IN pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Concurrent payout retries must be serialized by idempotency key';
+  END IF;
+
   IF NOT has_function_privilege('authenticated',
        'public.admin_process_professional_provider_payout(uuid,text,text,text)', 'EXECUTE')
      OR has_function_privilege('anon',

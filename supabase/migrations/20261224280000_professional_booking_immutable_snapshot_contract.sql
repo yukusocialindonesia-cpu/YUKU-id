@@ -76,6 +76,7 @@ BEGIN
               AND professional_start_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot > professional_start_at_snapshot
+              AND extract(epoch FROM (professional_end_at_snapshot - professional_start_at_snapshot)) / 60 = professional_duration_minutes_snapshot
               AND NULLIF(btrim(professional_timezone_snapshot), '') IS NOT NULL
               AND professional_start_date_snapshot IS NULL
               AND professional_end_date_snapshot IS NULL
@@ -87,6 +88,7 @@ BEGIN
               AND professional_start_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot > professional_start_at_snapshot
+              AND extract(epoch FROM (professional_end_at_snapshot - professional_start_at_snapshot)) / 60 = professional_duration_minutes_snapshot
               AND NULLIF(btrim(professional_timezone_snapshot), '') IS NOT NULL
               AND professional_start_date_snapshot IS NULL
               AND professional_end_date_snapshot IS NULL

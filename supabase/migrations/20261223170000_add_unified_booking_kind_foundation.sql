@@ -71,6 +71,7 @@ BEGIN
           AND professional_quantity_snapshot > 0
           AND professional_unit_rate_snapshot IS NOT NULL
           AND professional_unit_rate_snapshot > 0
+          AND professional_delivery_mode_snapshot IS NOT NULL
           AND professional_delivery_mode_snapshot IN ('online', 'offline', 'hybrid')
         )
       ) NOT VALID;

@@ -343,15 +343,22 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const runAction = async (action: () => Promise<{ error: { message: string } | null }>, done: string) => {
     const workspace = captureWorkspace();
     setSaving(true); setError(''); setSuccess('');
-    const result = await action();
-    if (!isWorkspaceCurrent(workspace)) return;
-    if (result.error) setError(result.error.message || 'Aksi belum berhasil. Coba lagi.');
-    else {
-      setSuccess(done);
-      await refreshRole();
-      if (isWorkspaceCurrent(workspace)) await load(workspace.businessId || undefined);
+    try {
+      const result = await action();
+      if (!isWorkspaceCurrent(workspace)) return;
+      if (result.error) setError(result.error.message || 'Aksi belum berhasil. Coba lagi.');
+      else {
+        setSuccess(done);
+        await refreshRole();
+        if (isWorkspaceCurrent(workspace)) await load(workspace.businessId || undefined);
+      }
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
   };
 
   const createBusiness = async (event: React.FormEvent) => {
@@ -360,29 +367,36 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const creatingUserId = user.id;
     setSaving(true); setError(''); setSuccess('');
-    const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
-      p_business_name: businessName.trim(),
-      p_description: description || null,
-      p_business_category: category || null,
-      p_public_phone: phone || null,
-      p_website_url: website || null,
-    });
-    if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
-    if (rpcError) {
-      setError(rpcError.message);
-    } else {
-      const createdBusinessId = String(data);
-      setActiveBusinessId(createdBusinessId);
-      setShowCreateBusinessForm(false);
-      setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
-      await refreshRole();
-      if (creatingUserId === (user?.id ?? null)) {
-        await load(createdBusinessId);
+    try {
+      const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
+        p_business_name: businessName.trim(),
+        p_description: description || null,
+        p_business_category: category || null,
+        p_public_phone: phone || null,
+        p_website_url: website || null,
+      });
+      if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
+      if (rpcError) {
+        setError(rpcError.message);
+      } else {
+        const createdBusinessId = String(data);
+        setActiveBusinessId(createdBusinessId);
+        setShowCreateBusinessForm(false);
+        setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
+        await refreshRole();
+        if (creatingUserId === (user?.id ?? null)) {
+          await load(createdBusinessId);
+        }
       }
+    } catch (cause) {
+      if (creatingUserId === (user?.id ?? null)) {
+        setError(cause instanceof Error ? cause.message : 'Pendaftaran bisnis gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      // The active business ID changes after creation, so only account identity
+      // is used to decide whether this request may update the current screen.
+      if (creatingUserId === (user?.id ?? null)) setSaving(false);
     }
-    // The active business ID changes after creation, so workspace equality is
-    // intentionally not used here; only the signed-in account must still match.
-    if (creatingUserId === (user?.id ?? null)) setSaving(false);
   };
 
   const saveBusiness = async (event: React.FormEvent) => {

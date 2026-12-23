@@ -842,7 +842,8 @@ BEGIN
   END IF;
 
   IF position('v_payment.customer_user_id <> auth.uid()' IN v_submit_definition) = 0
-     OR position('professional-project-payment-proofs/' IN v_submit_definition) = 0
+     OR position('storage.objects' IN v_submit_definition) = 0
+     OR position('professional-project-payment-proofs' IN v_submit_definition) = 0
      OR position('pending_review' IN v_submit_definition) = 0 THEN
     RAISE EXCEPTION 'Professional QRIS proof submission must enforce ownership, scoped evidence path, and review status';
   END IF;

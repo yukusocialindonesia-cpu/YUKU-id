@@ -588,3 +588,17 @@ The new chat participant RLS migration covers only rows in `public.bookings` whe
 ### Frontend boundary — chat authorization is not yet a usable Professional chat feature
 
 `BookingChatModal` still accepts the Activity-only summary (`start_time`, `duration_hours`, `meeting_location_name`) and is currently mounted by Customer Booking History and the Activity Talent Dashboard. It cannot render the Professional immutable schedule/scope snapshot or the separate `professional_project_orders` aggregate. The provider dashboard and project-order customer panel must receive a kind-discriminated chat entry point before users can access these prepared RLS policies. Until that UI work and the separate project-order conversation path are complete, do not claim Professional chat is available merely because the SQL authorization migration exists.
+
+
+## Separate Professional project-order chat — implementation added on branch
+
+Added a dedicated conversation path for `professional_project_orders`, rather than trying to force project orders into Activity `booking_messages`:
+
+- New table `professional_project_order_messages`, with sender-bound inserts, recipient-only read receipts, immutable message content, RLS, and no authenticated delete/truncate privileges.
+- Access checks use a narrowly scoped `SECURITY DEFINER` predicate against the parent order because `professional_project_orders` intentionally has no direct authenticated SELECT grant. The helper returns only a boolean for the caller's own participant relationship and enforces order lifecycle status.
+- Generic notifications route to the provider dashboard or Customer booking history and never include message text.
+- Added the table to `supabase_realtime` when that publication exists.
+- New shared `ProfessionalProjectOrderChat` component is mounted on both Customer project-order cards and the Professional provider project-order cards. It supports text messages, live updates, read receipts, and read-only history after completion. No attachments are enabled in this first version; this avoids creating a new file-sharing surface before its own storage threat model and contracts are ready.
+- Added `professional_project_order_chat_contract.sql` and wired it into disposable Supabase migration CI. The contract checks RLS, parent-table privilege isolation, lifecycle predicates, notification routing/privacy, and trigger presence.
+
+This is branch-only and awaits full Supabase replay and web/Android CI. It does not enable shared Professional booking checkout or alter Activity chat. Professional project-order chat is not deployed to Production.

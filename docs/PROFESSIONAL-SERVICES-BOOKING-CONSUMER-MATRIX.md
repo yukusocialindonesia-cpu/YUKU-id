@@ -7,7 +7,7 @@ Source: read-only inspection of production Supabase catalogs/function definition
 
 Professional booking must be a new kind inside the existing `public.bookings` aggregate, with an additive immutable snapshot contract. Do not create a parallel payments/earnings/payout system and do not route a professional listing through `create_booking()`.
 
-The first release must keep project bookings out of automatic escrow release until an explicit deliverable acceptance and timeout policy is designed.
+The first release must keep project bookings quote-only and out of checkout/automatic escrow release. For hourly/session/day professional services, the provider requests completion and the Customer confirms; if the Customer does not respond within 24 hours, funds remain held and the case is routed to Admin/Support review. Per-day bookings use whole calendar days in the booking's selected, snapshotted timezone. Existing activity booking behavior must remain unchanged.
 
 ## Database trigger inventory — confirmed on `public.bookings`
 

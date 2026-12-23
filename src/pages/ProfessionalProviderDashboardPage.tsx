@@ -60,12 +60,16 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
         .eq('provider_id', user.id).order('created_at', { ascending: false }),
     ]);
-    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, quoteResult.error].filter(Boolean);
+    // Quote negotiation is additive and may not exist in Production yet.
+    // Its absence must not make the existing provider dashboard unavailable.
+    const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
+    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error,
+      quoteTableUnavailable ? null : quoteResult.error].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setProfile(profileResult.data as ProviderProfile | null);
     setApplications((applicationResult.data || []) as Application[]);
     setListings((listingResult.data || []) as Listing[]);
-    setQuoteRequests((quoteResult.data || []) as QuoteRequest[]);
+    setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
     const nextLabels: Record<string,string> = {};
     (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
     setLabels(nextLabels);

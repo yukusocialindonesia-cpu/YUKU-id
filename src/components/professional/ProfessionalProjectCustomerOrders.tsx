@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock3, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
+import { ProfessionalProjectOrderChat } from './ProfessionalProjectOrderChat';
 
 type ProjectOrder = {
   id: string; customer_id: string; customer_brief: string; agreed_amount: number;
@@ -131,6 +132,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
       return <article key={order.id} className="rounded-xl border border-slate-200 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-900">Proyek · {order.id.slice(0,8).toUpperCase()}</p><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{statusLabel(order.status)}</span></div>
         <p className="mt-2 whitespace-pre-wrap text-[11px] text-slate-600">{order.customer_brief}</p>
+        <ProfessionalProjectOrderChat orderId={order.id} partnerName="Penyedia jasa" orderStatus={order.status} />
         <p className="mt-2 text-sm font-extrabold text-violet-900">Rp {Number(order.agreed_amount).toLocaleString('id-ID')}</p>
         {order.project_deliverables?.length>0 && <ul className="mt-2 list-disc pl-5 text-[10px] text-slate-600">{order.project_deliverables.map((item,index)=><li key={index}>{item}</li>)}</ul>}
         {order.acceptance_criteria && <p className="mt-2 text-[10px] text-slate-500">Kriteria penerimaan: {order.acceptance_criteria}</p>}

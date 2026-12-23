@@ -532,3 +532,24 @@ No chat RLS policy, review trigger, notification trigger, Edge Function, booking
 - Chat's message table has a direct FK to `bookings(id)` and is in Supabase Realtime publication. This preserves message identity, but does not fix participant authorization by itself.
 - The account-management Edge Function currently disables permanent deletion (always returns HTTP 409) and reports a read-only preflight. Its preflight counts shared bookings by `customer_id` / `talent_id`, and legacy payment/refund/payout tables; it does not yet enumerate Professional quote requests, project orders, project-order payments, Professional completion requests, Professional earnings, or Professional payout requests. Permanent deletion must remain disabled until this preflight and retention review are extended. This is not an immediate deletion vulnerability because the endpoint explicitly refuses permanent deletion.
 
+
+
+### Phase B — incident reports, chat attachment storage, and customer history (source-verified)
+
+| Surface | Exact existing assumption | Required Professional contract |
+|---|---|---|
+| `src/pages/BookingHistoryPage.tsx` history query | Selects `activity_category_id`, `talent_id`, `start_time`, `duration_hours` as if every booking were Activity; profile/category enrichment joins `talent_profiles` and `activity_categories`. | Use a discriminated query/view model. Professional rows must resolve provider user identity and immutable Professional category/service/schedule snapshots. Activity fields and enrichment stay unchanged for Activity rows. |
+| Customer review submit | Inserts `reviews(booking_id, customer_id, talent_id, rating, review_text)`; requires a completed Activity booking and Talent ID. | Professional reviews need a distinct provider target identity and a completion eligibility rule that only permits review after the Professional completion policy has actually closed the order. Keep existing Activity review payload unchanged. |
+| Incident report submit | Inserts `reports_complaints(reporter_id, reported_user_id, booking_id, category, description)`; reported party is inferred from customer-vs-`talent_id`. | Resolve the counterparty from the booking kind and Professional provider identity. Preserve the shared report/audit workflow only after Admin hold logic becomes kind-aware. |
+| `admin_resolve_report()` | On `p_hold_booking=true`, directly changes the linked booking status to Activity `disputed_hold` when in the legacy Activity statuses. | A report against a Professional order must hold Professional payment/earnings/deliverable state through a dedicated Professional dispute path; never use Activity booking status to simulate a Professional hold. |
+| `booking-chat-attachments` Storage | Private bucket; SELECT/INSERT/DELETE policies authorize only `bookings.customer_id` or `bookings.talent_id`; upload path is booking ID / sender user ID. | Add provider identity authorization to the same booking-bound path only after verifying the Professional booking discriminator and participant. Preserve private bucket, 5 MB limit, image MIME allowlist, sender folder binding, and status restrictions. |
+| `reports_complaints` schema | `booking_id` is nullable FK to `bookings`; reported party is a user ID; no explicit booking-kind/provider snapshot. | Store/resolve the Professional provider as a user identity with auditable kind context. Keep incident evidence and internal Admin notes private. |
+
+### Further safety blockers
+
+1. **Storage is part of chat authorization.** Extending chat message RLS without extending the private attachment bucket policies would produce text chat that works while image attachments fail for Professional participants. Weakening the bucket to authenticated-wide access is not acceptable.
+2. **Admin dispute path is Activity-specific.** `admin_resolve_report()` directly writes Activity booking status. It cannot be reused for Professional dispute resolution without routing to the Professional order/ledger hold and Finance decision path.
+3. **Customer history is not yet a polymorphic booking view.** Its query and enrichment currently require Activity-only columns and Talent profile IDs, so merely adding optional TypeScript fields would not make the page safe.
+4. **Review and report recipient resolution must be server-authoritative.** Do not trust a client-supplied `reported_user_id` or provider identity; resolve both from the immutable booking/order participant snapshot in an RPC or trigger.
+5. No Storage policy, review/report schema, Admin report RPC, BookingHistoryPage query, or Production behavior was changed in this audit.
+

@@ -478,7 +478,7 @@ BEGIN
   WHERE id = p_booking_id FOR UPDATE;
   IF NOT FOUND
      OR v_booking.booking_kind <> 'professional_service'
-     OR v_booking.professional_provider_user_id_snapshot <> v_actor
+     OR v_booking.professional_provider_user_id_snapshot IS DISTINCT FROM v_actor
      OR v_booking.status <> 'in_progress'::public.booking_status_type THEN
     RAISE EXCEPTION 'Booking Profesional tidak ditemukan, bukan milik penyedia ini, atau belum dalam pengerjaan.' USING ERRCODE = '42501';
   END IF;
@@ -828,7 +828,7 @@ BEGIN
   IF v_actor IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
   END IF;
-  IF p_decision NOT IN ('request_revision','accept')
+  IF p_decision IS NULL OR p_decision NOT IN ('request_revision','accept')
      OR (p_decision = 'request_revision'
          AND char_length(trim(coalesce(p_feedback,''))) NOT BETWEEN 5 AND 2000)
      OR char_length(trim(coalesce(p_feedback,''))) > 2000 THEN

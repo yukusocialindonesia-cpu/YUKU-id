@@ -24,7 +24,9 @@ BEGIN
   IF v_function NOT ILIKE '%professional_service%'
      OR v_function NOT ILIKE '%55000%'
      OR v_function NOT ILIKE '%payout%'
-     OR v_function NOT ILIKE '%OLD.booking_kind%' THEN
+     OR v_function NOT ILIKE '%OLD.booking_kind%'
+     OR position('IF TG_OP = ''UPDATE'' THEN' IN v_function) = 0
+     OR position('IF TG_OP = ''UPDATE'' THEN' IN v_function) > position('OLD.booking_kind' IN v_function) THEN
     RAISE EXCEPTION 'Professional booking guard does not fail closed for inserts and downgrade attempts.';
   END IF;
 

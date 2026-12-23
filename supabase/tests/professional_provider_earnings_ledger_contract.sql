@@ -403,22 +403,22 @@ BEGIN
     RAISE EXCEPTION 'Professional quote acceptance RPC is missing';
   END IF;
 
-  SELECT pg_get_functiondef(
-    'public.accept_professional_quote_offer(uuid)'::regprocedure
-  ) INTO v_quote_accept_definition;
+  -- Normalize whitespace and case because pg_get_functiondef formatting can
+  -- differ between local Supabase/PostgreSQL and Production.
+  v_quote_accept_definition := lower(regexp_replace(v_quote_accept_definition, '\\s+', '', 'g'));
 
   IF position('auth.uid()' IN v_quote_accept_definition) = 0
      OR position('v_quote.customer_id<>auth.uid()' IN v_quote_accept_definition) = 0
      OR position('v_quote.status<>''offered''' IN v_quote_accept_definition) = 0
      OR position('offer_expires_at' IN v_quote_accept_definition) = 0
      OR position('pricing_unit=''per_project''' IN v_quote_accept_definition) = 0
-     OR position('s.is_active is true' IN v_quote_accept_definition) = 0
+     OR position('s.is_activeistrue' IN v_quote_accept_definition) = 0
      OR position('booking_lifecycle_pending' IN v_quote_accept_definition) = 0 THEN
     RAISE EXCEPTION 'Professional quote acceptance must enforce customer ownership, offer expiry, approved active project service, and report booking as pending';
   END IF;
 
-  IF position('INSERT INTO PUBLIC.BOOKINGS' IN upper(v_quote_accept_definition)) > 0
-     OR position('INSERT INTO PUBLIC.PAYMENTS' IN upper(v_quote_accept_definition)) > 0 THEN
+  IF position('insertintopublic.bookings' IN v_quote_accept_definition) > 0
+     OR position('insertintopublic.payments' IN v_quote_accept_definition) > 0 THEN
     RAISE EXCEPTION 'Quote acceptance must not create an unintegrated booking or payment';
   END IF;
 

@@ -114,6 +114,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/merchant_professional_security_contract.sql
 
+      - name: Run registration identity and onboarding contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/registration_identity_onboarding_contract.sql
+
       - name: Run Talent local timezone availability contract
         shell: bash
         run: |

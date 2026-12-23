@@ -83,12 +83,14 @@ STABLE
 SECURITY DEFINER
 SET search_path=''
 AS $function$
-  SELECT auth.uid() IS NOT NULL AND EXISTS (
-    SELECT 1 FROM public.professional_project_orders o
-    WHERE o.id=p_order_id
-      AND o.provider_id=auth.uid()
-      AND o.status='in_progress'
-  );
+  SELECT auth.uid() IS NOT NULL
+    AND EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active')
+    AND EXISTS (
+      SELECT 1 FROM public.professional_project_orders o
+      WHERE o.id=p_order_id
+        AND o.provider_id=auth.uid()
+        AND o.status='in_progress'
+    );
 $function$;
 
 CREATE OR REPLACE FUNCTION public.can_read_professional_project_deliverable(p_order_id uuid)
@@ -98,14 +100,16 @@ STABLE
 SECURITY DEFINER
 SET search_path=''
 AS $function$
-  SELECT auth.uid() IS NOT NULL AND (
-    EXISTS (
-      SELECT 1 FROM public.professional_project_orders o
-      WHERE o.id=p_order_id
-        AND (o.customer_id=auth.uid() OR o.provider_id=auth.uid())
-    )
-    OR public.has_admin_permission('finance')
-  );
+  SELECT auth.uid() IS NOT NULL
+    AND EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active')
+    AND (
+      EXISTS (
+        SELECT 1 FROM public.professional_project_orders o
+        WHERE o.id=p_order_id
+          AND (o.customer_id=auth.uid() OR o.provider_id=auth.uid())
+      )
+      OR public.has_admin_permission('finance')
+    );
 $function$;
 
 REVOKE ALL ON FUNCTION public.can_upload_professional_project_deliverable(uuid) FROM PUBLIC,anon;
@@ -160,6 +164,9 @@ DECLARE
 BEGIN
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE='28000';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active') THEN
+    RAISE EXCEPTION 'Akun penyedia tidak aktif.' USING ERRCODE='42501';
   END IF;
   IF length(trim(coalesce(p_provider_note,''))) NOT BETWEEN 10 AND 4000
      OR coalesce(array_length(p_evidence_paths,1),0)>10 THEN
@@ -244,6 +251,9 @@ DECLARE
 BEGIN
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE='28000';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active') THEN
+    RAISE EXCEPTION 'Akun Customer tidak aktif.' USING ERRCODE='42501';
   END IF;
   IF p_decision IS NULL OR p_decision NOT IN ('accept','request_revision')
      OR length(trim(coalesce(p_feedback,'')))>2000
@@ -443,6 +453,9 @@ DECLARE v_result jsonb;
 BEGIN
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE='28000';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active') THEN
+    RAISE EXCEPTION 'Akun tidak aktif.' USING ERRCODE='42501';
   END IF;
 
   SELECT coalesce(jsonb_agg(

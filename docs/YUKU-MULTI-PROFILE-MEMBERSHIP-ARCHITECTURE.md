@@ -16,15 +16,18 @@ YUKU accounts represent people, not one mutually exclusive business role. A pers
 
 A single person may hold Talent + Professional Provider + Merchant access concurrently. These capabilities must not overwrite each other.
 
-## 2. Current-state constraints confirmed in the codebase
+## 2. Current-state constraints confirmed in Production and the current PR branch
 
-1. `AuthContext` currently normalizes one `public.users.role` value to `admin | talent | customer`; the client has no capability/membership collection.
-2. `AppRoute` has Talent and Professional Services routes, but no Merchant Center or merchant onboarding routes.
-3. The current professional application INSERT policy requires an existing `talent_profiles` row.
-4. The current professional application approval RPC requires an approved Talent profile before publishing a Professional Service.
-5. The public professional visibility helper currently requires `users.role = talent`, verified age/KTP, and an approved Talent profile.
+1. `public.users.role` remains a legacy/internal enum with `customer | talent | admin`. It is not a complete representation of all product workspaces.
+2. The current PR branch has a server-confirmed `accessSnapshot` in AuthContext, including Customer, Talent, Professional Provider and Merchant membership information. This is more capable than the older single-role description.
+3. Production `handle_new_user()` ignores signup metadata, always inserts the initial `users.role = customer`, and always creates a `customer_profiles` row.
+4. Talent signup declares its intent in Auth user metadata and continues through the existing `become_talent()` RPC; the trigger does not persist the original registration path.
+5. Merchant Partner uses a separate onboarding intent and a business Owner membership. `create_merchant_business()` requires an active account; membership, not a global role, grants Merchant workspace access.
+6. Professional Provider already has its own profile and application tables. Production owner-insert policies check active account, age verification, KTP verification, a completed Professional Provider profile, active taxonomy and applicant-owned document paths. These inspected policies do **not** require a Talent profile.
+7. Production `get_my_account_access_snapshot()` currently reports Customer capability from the existence of `customer_profiles`. Since the signup trigger creates that profile for every new account, non-Customer registrants can also use Customer capability. This is compatible with the product's one-account/multiple-capability model, but it must not be confused with the original registration path.
+8. The important missing field is a durable registration identity separate from current role and current capabilities. See `docs/proposals/YUKU-ACCOUNT-REGISTRATION-FOUNDATION.md`.
 
-Therefore Professional Services is currently coupled to Talent identity, despite being a separate product catalog. Merchant Partner is not yet a live account/workspace capability. These are design findings, not permission to change production.
+These findings supersede earlier statements in this document that Professional Services requires Talent identity. Registration identity, authorization role, provider profile, Merchant membership and Admin permission are separate concepts.
 
 ## 3. Recommended logical model
 

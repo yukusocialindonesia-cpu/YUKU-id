@@ -470,7 +470,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         <div className="mx-auto max-w-3xl">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><button onClick={() => onNavigate('/jasa-profesional')} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-blue-100"><ArrowLeft className="h-4 w-4"/> Kembali</button>{user && <button onClick={() => onNavigate('/dashboard-jasa-profesional')} className="rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-[10px] font-bold text-white">Dashboard penyedia</button>}</div>
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15"><BriefcaseBusiness className="h-5 w-5"/></span><div><p className="text-[10px] font-bold uppercase tracking-widest text-blue-200">PENDAFTARAN PENYEDIA JASA</p><h1 className="text-lg font-extrabold tracking-tight sm:text-xl">Daftar sebagai Penyedia Jasa Profesional</h1></div></div>
-          <p className="mt-3 max-w-xl text-xs leading-relaxed text-blue-100">Isi profil dan detail jasa yang ingin ditawarkan. Setelah itu, kirim dokumen yang diminta dan ajukan pemeriksaan Admin. Satu akun YUKU dapat digunakan untuk Member maupun penyedia jasa.</p>
+          <p className="mt-3 max-w-xl text-xs leading-relaxed text-blue-100">Isi profil dan detail jasa yang ingin ditawarkan. Setelah itu, kirim dokumen yang diminta dan ajukan pemeriksaan Admin. Satu akun YUKU dapat digunakan untuk Pelanggan maupun penyedia jasa.</p>
         </div>
       </header>
 

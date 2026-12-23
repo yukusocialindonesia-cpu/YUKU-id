@@ -83,7 +83,7 @@ const toLocalDateTimeInput = (value: string | null) => {
 };
 
 export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
-  const { user, accessSnapshot, refreshRole, isAuthLoading } = useAuth();
+  const { user, accessSnapshot, refreshRole, isAuthLoading, accountStatus } = useAuth();
   const [businesses, setBusinesses] = useState<MerchantBusiness[]>([]);
   const [locations, setLocations] = useState<MerchantLocation[]>([]);
   const [activeBusinessId, setActiveBusinessId] = useState('');
@@ -92,7 +92,14 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [businessName, setBusinessName] = useState('');
+  const [businessName, setBusinessName] = useState(() => String(user?.user_metadata?.merchant_business_name || ''));
+
+  // Auth context may finish loading after this page's first render; hydrate the
+  // one-time signup value when the authenticated user becomes available.
+  useEffect(() => {
+    const signupBusinessName = String(user?.user_metadata?.merchant_business_name || '').trim();
+    if (signupBusinessName && !businessName.trim()) setBusinessName(signupBusinessName);
+  }, [user?.id, user?.user_metadata?.merchant_business_name]);
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [phone, setPhone] = useState('');
@@ -416,6 +423,16 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         setError(rpcError.message);
       } else {
         const createdBusinessId = String(data);
+        // The signup-provided name is a one-time prefill; clear it after the
+        // business record has been created successfully.
+        if (user?.user_metadata?.merchant_business_name) {
+          try {
+            const { error: metadataError } = await supabase.auth.updateUser({ data: { merchant_business_name: null } });
+            if (metadataError) console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
+          } catch (metadataError) {
+            console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
+          }
+        }
         setActiveBusinessId(createdBusinessId);
         setShowCreateBusinessForm(false);
         setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
@@ -735,7 +752,11 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         <Building2 className="mx-auto mb-4 h-10 w-10 text-[#53169D]" />
         <h1 className="text-2xl font-black text-slate-900">Merchant Center</h1>
         <p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk mendaftarkan dan mengelola bisnis.</p>
-        <button onClick={() => onNavigate('/login')} className="mt-6 rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Masuk ke YUKU</button>
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar sebagai Merchant</button>
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/login'); }} className="rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-bold text-purple-800">Sudah punya akun? Masuk</button>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Merchant Center untuk mendaftarkan bisnis sebagai Owner.</p>
       </section>
     );
   }
@@ -765,6 +786,27 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
 
         {loading ? (
           <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Merchant Center...</div>
+        ) : (businesses.length === 0 || showCreateBusinessForm) && accountStatus !== 'active' ? (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm sm:p-7">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+              <div>
+                <h2 className="text-base font-extrabold text-amber-950">
+                  {accountStatus === 'pending_verification' ? 'Verifikasi akun diperlukan' : 'Status akun belum dapat dipastikan'}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-amber-900">
+                  {accountStatus === 'pending_verification'
+                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil bisnis Merchant Partner.'
+                    : 'YUKU belum dapat memastikan status akun Anda. Muat ulang halaman atau hubungi Bantuan YUKU sebelum membuat profil bisnis.'}
+                </p>
+                {accountStatus === 'pending_verification' && (
+                  <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="mt-4 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white">
+                    Lanjutkan Verifikasi KTP
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
         ) : businesses.length === 0 || showCreateBusinessForm ? (
           <form onSubmit={createBusiness} className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm sm:p-7">
             <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-slate-900">{businesses.length === 0 ? 'Daftarkan bisnis pertama' : 'Tambah bisnis Merchant Partner'}</h2>{businesses.length > 0 && <button type="button" onClick={() => { setShowCreateBusinessForm(false); setBusinessName(activeBusiness?.business_name || ''); setDescription(activeBusiness?.description || ''); setCategory(activeBusiness?.business_category || ''); setPhone(activeBusiness?.public_phone || ''); setWebsite(activeBusiness?.website_url || ''); }} className="text-xs font-bold text-slate-500">Batal</button>}</div>

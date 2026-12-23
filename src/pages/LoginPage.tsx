@@ -52,7 +52,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         }
         if (userRow.account_status !== 'active' && userRow.account_status !== 'pending_verification') {
           await supabase.auth.signOut({ scope: 'global' });
-          setErrorMsg('Status akun belum memenuhi syarat untuk masuk. Hubungi tim Support jika menurut lu ini keliru.');
+          setErrorMsg('Status akun belum memenuhi syarat untuk masuk. Hubungi tim Support jika menurut Anda ini keliru.');
           return;
         }
 
@@ -84,11 +84,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         const requestedTalentOnboarding =
           data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer';
 
+        let requestedMerchantOnboarding = data.user.user_metadata?.onboarding_intent === 'merchant_partner';
         let requestedProfessionalOnboarding = data.user.user_metadata?.onboarding_intent === 'professional_provider';
         try {
           requestedProfessionalOnboarding =
             requestedProfessionalOnboarding ||
             localStorage.getItem('yuku_onboarding_intent') === 'professional_provider';
+          requestedMerchantOnboarding =
+            requestedMerchantOnboarding ||
+            localStorage.getItem('yuku_onboarding_intent') === 'merchant_partner';
         } catch {
           // Penyimpanan lokal tidak tersedia; metadata akun tetap dapat membawa niat onboarding.
         }
@@ -96,6 +100,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         const targetRoute: AppRoute =
           userRow.role === 'admin'
             ? '/admin'
+            : requestedMerchantOnboarding && (userRow.role === 'customer' || userRow.role === 'talent')
+            ? '/merchant-center'
             : requestedProfessionalOnboarding && (userRow.role === 'customer' || userRow.role === 'talent')
             ? '/daftar-jasa-profesional'
             : (hasTalentDraft || requestedTalentOnboarding) && (userRow.role === 'customer' || userRow.role === 'talent')
@@ -103,6 +109,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
             : userRow.role === 'talent'
             ? '/dashboard-talent'
             : '/talent';
+
+        if (requestedMerchantOnboarding) {
+          try { localStorage.removeItem('yuku_onboarding_intent'); } catch {}
+          if (data.user.user_metadata?.onboarding_intent === 'merchant_partner') {
+            try {
+              const { error: metadataError } = await supabase.auth.updateUser({ data: { onboarding_intent: null } });
+              if (metadataError) console.warn('YUKU: penanda pendaftaran Merchant belum dapat dibersihkan.', metadataError);
+            } catch (metadataError) {
+              console.warn('YUKU: penanda pendaftaran Merchant belum dapat dibersihkan.', metadataError);
+            }
+          }
+        }
 
         if (requestedProfessionalOnboarding) {
           try { localStorage.removeItem('yuku_onboarding_intent'); } catch {}

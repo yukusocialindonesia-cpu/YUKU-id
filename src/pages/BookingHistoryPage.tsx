@@ -256,7 +256,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
       const relatedQueryErrors = [
         { label: 'profil Talent', error: 'error' in talentsRes ? talentsRes.error : null },
-        { label: 'profil Member', error: 'error' in customersRes ? customersRes.error : null },
+        { label: 'profil Pelanggan', error: 'error' in customersRes ? customersRes.error : null },
         { label: 'kategori aktivitas', error: 'error' in categoriesRes ? categoriesRes.error : null },
         { label: 'ulasan', error: 'error' in reviewsRes ? reviewsRes.error : null },
         { label: 'laporan', error: 'error' in reportsRes ? reportsRes.error : null },
@@ -314,7 +314,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           talentName: talent?.display_name || 'Talent YUKU',
           talentAvatar: talent?.avatar_url,
           talentCity: talent?.city,
-          customerName: customer?.display_name || 'Member YUKU',
+          customerName: customer?.display_name || 'Pelanggan YUKU',
           customerAvatar: customer?.avatar_url,
           activityTitle: b.service_title_snapshot || categoryMap.get(b.activity_category_id) || 'Aktivitas YUKU',
           refund: refundMap.has(b.id)
@@ -350,7 +350,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       setBookings(enriched);
 
       // Jika akun hanya memiliki booking sebagai Talent, buka tab Pesanan Masuk
-      // secara otomatis agar halaman tidak tampak kosong pada tab Member.
+      // secara otomatis agar halaman tidak tampak kosong pada tab Pelanggan.
       const hasOwnCustomerBookings = enriched.some((booking) => booking.customer_id === currentUser.id);
       const hasOwnTalentBookings = enriched.some((booking) => booking.talent_id === currentUser.id);
       if (!hasOwnCustomerBookings && hasOwnTalentBookings) {
@@ -430,7 +430,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     try {
       const { data: result, error: cancelError } = await supabase.rpc('request_customer_cancellation', {
         p_booking_id: bookingId,
-        p_reason: 'Dibatalkan oleh Member melalui aplikasi',
+        p_reason: 'Dibatalkan oleh Pelanggan melalui aplikasi',
       });
 
       if (cancelError) {
@@ -564,7 +564,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     }
 
     if (reviewTarget.customer_id !== currentUser.id) {
-      setReviewError('Hanya Member yang memesan yang dapat memberikan ulasan pada sesi ini.');
+      setReviewError('Hanya Pelanggan yang memesan yang dapat memberikan ulasan pada sesi ini.');
       return;
     }
 
@@ -730,7 +730,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
             <XCircle className="w-3.5 h-3.5" />
-            <span>Dibatalkan Member</span>
+            <span>Dibatalkan Pelanggan</span>
           </span>
         );
       case 'cancelled_by_talent':
@@ -898,7 +898,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Sebagai Member (Pesanan Saya)
+                Sebagai Pelanggan (Pesanan Saya)
               </button>
               <button
                 type="button"
@@ -914,7 +914,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             </div>
           ) : (
             <div className="text-xs font-bold text-purple-900 bg-[#F4F4F6] border border-[#6819C8]/15 px-3.5 py-2 rounded-xl">
-              Pesanan Saya (Member)
+              Pesanan Saya (Pelanggan)
             </div>
           )}
 
@@ -934,7 +934,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               <option value="completed">Selesai</option>
               <option value="disputed_hold">Dalam Penanganan Sengketa</option>
               <option value="refunded">Dana Dikembalikan</option>
-              <option value="cancelled_by_customer">Dibatalkan Member</option>
+              <option value="cancelled_by_customer">Dibatalkan Pelanggan</option>
               <option value="cancelled_by_talent">Dibatalkan Talent</option>
               <option value="expired">Kedaluwarsa</option>
             </select>
@@ -1054,7 +1054,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       {(roleFilter === 'customer' ? item.talentAvatar : item.customerAvatar) ? (
                         <img
                           src={roleFilter === 'customer' ? item.talentAvatar : item.customerAvatar}
-                          alt={roleFilter === 'customer' ? 'Foto Talent' : 'Foto Member Pemesan'}
+                          alt={roleFilter === 'customer' ? 'Foto Talent' : 'Foto Pelanggan Pemesan'}
                           loading="lazy"
                           decoding="async"
                           className="w-full h-full object-cover"
@@ -1065,7 +1065,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                     </div>
                     <div>
                       <span className="text-[11px] text-slate-400 uppercase font-bold block">
-                        {roleFilter === 'customer' ? 'Talent YUKU' : 'Member Pemesan'}
+                        {roleFilter === 'customer' ? 'Talent YUKU' : 'Pelanggan Pemesan'}
                       </span>
                       <h4 className="text-sm font-extrabold text-slate-900">
                         {roleFilter === 'customer' ? item.talentName : item.customerName}
@@ -1155,7 +1155,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-800">
-                              {roleFilter === 'customer' ? 'Ulasan Anda' : 'Ulasan dari Member'}
+                              {roleFilter === 'customer' ? 'Ulasan Anda' : 'Ulasan dari Pelanggan'}
                             </span>
                             <div className="flex items-center gap-0.5">
                               {[1, 2, 3, 4, 5].map((star) => (
@@ -1389,7 +1389,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
                         <span>
-                          Chat {roleFilter === 'customer' ? 'Talent' : 'Member'}
+                          Chat {roleFilter === 'customer' ? 'Talent' : 'Pelanggan'}
                         </span>
                       </button>
 
@@ -1412,7 +1412,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F4F6] hover:bg-purple-100 text-purple-900 border border-[#6819C8]/15 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#53169D]" />
-                      <span>Chat {roleFilter === 'customer' ? 'Talent' : 'Member'}</span>
+                      <span>Chat {roleFilter === 'customer' ? 'Talent' : 'Pelanggan'}</span>
                     </button>
                   </div>
                 )}
@@ -1719,10 +1719,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             chatTarget
               ? roleFilter === 'customer'
                 ? chatTarget.talentName || 'Talent YUKU'
-                : chatTarget.customerName || 'Member YUKU'
+                : chatTarget.customerName || 'Pelanggan YUKU'
               : ''
           }
-          partnerRoleLabel={roleFilter === 'customer' ? 'Talent YUKU' : 'Member'}
+          partnerRoleLabel={roleFilter === 'customer' ? 'Talent YUKU' : 'Pelanggan'}
           partnerAvatar={
             chatTarget
               ? roleFilter === 'customer'

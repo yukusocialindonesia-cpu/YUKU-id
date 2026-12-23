@@ -221,7 +221,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Lanjutkan dengan akun YUKU</p>
                   <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                    <span>Gunakan sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
+                    <span>Gunakan sebagai Pelanggan</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
                   <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
@@ -241,7 +241,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Bergabung dengan YUKU</p>
                   <button type="button" onClick={() => { try { localStorage.removeItem('yuku_onboarding_intent'); sessionStorage.removeItem('yuku_onboarding_intent'); } catch {} go('/register'); }} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                    <span>Daftar sebagai Member</span><span aria-hidden="true" className="text-base">›</span>
+                    <span>Daftar sebagai Pelanggan</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
                   <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>

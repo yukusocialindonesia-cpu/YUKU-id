@@ -674,13 +674,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 <div className="space-y-2">
                   <div className="px-1 pb-1">
                     <p className="text-sm font-extrabold text-slate-900">Bergabung dengan YUKU</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500">Pilih sesuai tujuanmu. Kamu tidak perlu menjadi Member atau Talent terlebih dahulu untuk mendaftar sebagai penyedia jasa.</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500">Pilih sesuai tujuanmu. Kamu tidak perlu menjadi Pelanggan atau Talent terlebih dahulu untuk mendaftar sebagai penyedia jasa.</p>
                   </div>
                   <button
                     onClick={() => handleLinkClick('/register')}
                     className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs flex items-center justify-between gap-3"
                   >
-                    <span>Daftar sebagai Member</span>
+                    <span>Daftar sebagai Pelanggan</span>
                     <span aria-hidden="true">›</span>
                   </button>
                   <button

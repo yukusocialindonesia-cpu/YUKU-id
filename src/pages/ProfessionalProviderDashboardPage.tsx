@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
 import { compressProfileImage } from '../utils/compressProfileImage';
+import { ProfessionalProjectOrderChat } from '../components/professional/ProfessionalProjectOrderChat';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; avatar_url: string | null; is_profile_complete: boolean; review_status: string; }
@@ -386,6 +387,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {projectOrders.length === 0 ? <p className="mt-3 rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500">Belum ada pesanan proyek.</p> : <div className="mt-3 space-y-3">{projectOrders.map((order) => <article key={order.id} className="rounded-xl border border-slate-200 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-900">Proyek · {order.id.slice(0,8).toUpperCase()}</p><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{order.status === "in_progress" ? "Sedang dikerjakan" : order.status === "customer_review" ? "Menunggu Customer" : order.status === "admin_review_required" ? "Pemeriksaan Admin" : order.status === "completion_review" ? "Pemeriksaan Finance" : order.status === "completed" ? "Selesai" : order.status === "disputed_hold" ? "Dana ditahan · sengketa" : order.status === "partially_refunded" ? "Refund parsial · saldo disesuaikan" : order.status === "refunded" ? "Refund penuh" : order.status}</span></div>
           <p className="mt-2 text-[11px] text-slate-600">{order.customer_brief}</p>
+          <ProfessionalProjectOrderChat orderId={order.id} partnerName="Customer" orderStatus={order.status} />
           <p className="mt-1 text-[10px] text-slate-500">Nilai kesepakatan: Rp {Number(order.agreed_amount).toLocaleString("id-ID")} · Pembayaran: {order.paymentStatus === "settled_held" ? "Terverifikasi · dana ditahan" : order.paymentStatus === "released_to_provider" ? "Dana dilepas Finance" : order.paymentStatus === "pending_review" ? "Menunggu verifikasi QRIS" : order.paymentStatus}</p>
           {order.project_deliverables?.length > 0 && <ul className="mt-2 list-disc pl-5 text-[10px] text-slate-600">{order.project_deliverables.map((item,index)=><li key={index}>{item}</li>)}</ul>}
           {order.acceptance_criteria && <p className="mt-2 text-[10px] text-slate-500">Kriteria penerimaan: {order.acceptance_criteria}</p>}

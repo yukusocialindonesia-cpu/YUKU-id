@@ -541,7 +541,7 @@ BEGIN
   ) ORDER BY o.updated_at),'[]'::jsonb)
   INTO v_result
   FROM public.professional_project_orders o
-  WHERE o.status IN ('completion_review','admin_review_required','disputed_hold');
+  WHERE o.status IN ('completion_review','admin_review_required');
   RETURN v_result;
 END;
 $function$;

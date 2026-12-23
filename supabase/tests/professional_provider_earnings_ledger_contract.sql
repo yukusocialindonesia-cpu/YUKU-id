@@ -171,6 +171,17 @@ BEGIN
     RAISE EXCEPTION 'Unexpected actor type in booking history constraint';
   END IF;
 
+
+  IF NOT EXISTS (
+    SELECT 1 FROM cron.job
+    WHERE jobname = 'professional-completion-overdue-router'
+      AND schedule = '*/5 * * * *'
+      AND command = 'SELECT public.route_overdue_professional_completions_to_admin();'
+      AND active IS TRUE
+  ) THEN
+    RAISE EXCEPTION 'The 24-hour Professional completion Admin routing cron job is missing or inactive';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

@@ -182,6 +182,56 @@ BEGIN
     RAISE EXCEPTION 'The 24-hour Professional completion Admin routing cron job is missing or inactive';
   END IF;
 
+
+  IF to_regclass('public.professional_project_deliverables') IS NULL
+     OR to_regclass('public.professional_project_deliverable_events') IS NULL THEN
+    RAISE EXCEPTION 'Professional project deliverable and revision tables are missing';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_project_deliverables'
+      AND c.relrowsecurity IS TRUE
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_project_deliverable_events'
+      AND c.relrowsecurity IS TRUE
+  ) OR has_table_privilege('anon', 'public.professional_project_deliverables', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_project_deliverables', 'SELECT')
+     OR has_table_privilege('anon', 'public.professional_project_deliverable_events', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_project_deliverable_events', 'SELECT') THEN
+    RAISE EXCEPTION 'Professional project delivery records must have RLS and no direct client reads';
+  END IF;
+
+  IF to_regprocedure('public.submit_professional_project_deliverable(uuid,text,text[])') IS NULL
+     OR to_regprocedure('public.customer_decide_professional_project_deliverable(uuid,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'Professional project deliverable/revision RPCs are missing';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated',
+       'public.submit_professional_project_deliverable(uuid,text,text[])', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated',
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.submit_professional_project_deliverable(uuid,text,text[])', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Professional project deliverable RPC grants are incorrect';
+  END IF;
+
+  IF position('IS DISTINCT FROM v_actor' IN pg_get_functiondef(
+       'public.submit_professional_project_deliverable(uuid,text,text[])'::regprocedure)) = 0
+     OR position('p_decision IS NULL' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0
+     OR position('customer_accepted_pending_finance' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Project delivery must enforce provider ownership, non-null customer decision, and Finance hold after acceptance';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

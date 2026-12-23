@@ -66,6 +66,19 @@ BEGIN
     RAISE EXCEPTION 'Legacy payout_requests.talent_id must remain NOT NULL until every consumer is beneficiary-aware.';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid='public.payout_requests'::regclass
+      AND conname='payout_requests_beneficiary_identity_check'
+      AND contype='c'
+      AND pg_get_constraintdef(oid) ILIKE '%beneficiary_kind = ''talent''%'
+      AND pg_get_constraintdef(oid) ILIKE '%beneficiary_user_id = talent_id%'
+      AND pg_get_constraintdef(oid) NOT ILIKE '%professional_provider%'
+  ) THEN
+    RAISE EXCEPTION 'Foundation identity constraint must permit Talent identity only; provider payout requires a later reviewed migration.';
+  END IF;
+
   IF EXISTS (
     SELECT 1 FROM public.payout_requests
     WHERE beneficiary_kind = 'professional_provider'

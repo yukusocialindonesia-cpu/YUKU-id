@@ -94,7 +94,7 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 6. Project capacity and whether one provider can accept parallel projects.
 
 ### Current implementation status
-- This is an architecture plan only. No booking schema migration, RPC, trigger, frontend booking action, payment route, or escrow behavior has been changed for professional services.
+- Historical status at the time of the initial architecture plan: no live Professional booking/payment route was enabled. The additive Professional provider earnings/completion foundation was subsequently implemented in the PR migration; see the Production foundation status below. No live Professional booking or payment route is enabled.
 - The existing legacy `create_booking` RPC still gates on `system_feature_flags.payment_checkout`; professional listings remain discovery-only.
 - Existing immediate escrow release policy is a specific blocker for project services until acceptance semantics are implemented.
 
@@ -135,4 +135,17 @@ The additive Professional earnings ledger and its contract checks are groundwork
 
 Production scheduler status is a separate deployment verification: the backend-only overdue-completion router existing in the database does not prove that a scheduler is active. A release checklist must verify the actual scheduler target and active job before claiming automatic Admin routing is operational.
 
-No Production schema or data change is authorized by this design note.
+
+
+
+## Production foundation status — verified 2026-12-24 (supersedes older no-write statements)
+
+The additive migration `20261224170000_professional_provider_earnings_ledger` was applied to the Production Supabase project with explicit authorization. Post-apply read-only verification confirmed:
+
+- Six isolated Professional earnings, payout, completion, and deliverable tables exist with RLS enabled; anon/authenticated direct table SELECT is not granted.
+- The required Professional provider payout, completion, deliverable, and Admin review RPCs exist with role-scoped execution grants.
+- The active cron job `professional-completion-overdue-router` runs every five minutes and invokes the backend-only overdue-completion router.
+- The Professional booking creation guard remains active and fail-closed.
+- The existing Activity payment-ledger trigger remains enabled and unchanged.
+
+This is a foundation-only Production deployment. It does not create Professional bookings, settle QRIS/payments, release escrow, process Professional refunds/reversals, or enable Professional booking/payment CTAs. Those paths remain blocked pending a separate type-aware implementation and full transactional plus Activity regression tests. Do not interpret this foundation migration as authorization to relax the booking guard or reuse Activity financial RPCs.

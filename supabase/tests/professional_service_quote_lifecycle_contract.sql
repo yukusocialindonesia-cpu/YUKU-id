@@ -25,6 +25,11 @@ BEGIN
     RAISE EXCEPTION 'Quote RPC grants are missing or too broad.';
   END IF;
 
+  SELECT pg_get_functiondef('public.create_professional_quote_request(uuid,text)'::regprocedure) INTO v_def;
+  IF v_def NOT ILIKE '%pricing_unit%' OR v_def NOT ILIKE '%per_project%' THEN
+    RAISE EXCEPTION 'Quote requests must be restricted to custom project-priced services.';
+  END IF;
+
   SELECT pg_get_functiondef('public.accept_professional_quote_offer(uuid)'::regprocedure) INTO v_def;
   IF v_def ILIKE '%insert into public.bookings%'
      OR v_def ILIKE '%process_simulated_payment%'

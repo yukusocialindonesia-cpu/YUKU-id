@@ -267,8 +267,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   useEffect(() => { void load(); }, [load]);
 
   const loadTeam = useCallback(async () => {
-    try {
     const requestId = ++teamRequestRef.current;
+    try {
     if (!activeBusiness || !['owner','manager'].includes(activeMembership?.role || '') || activeMembership?.status !== 'active') {
       setTeamMembers([]);
       setTeamLoading(false);
@@ -301,8 +301,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   useEffect(() => { void loadTeam(); }, [loadTeam]);
 
   const loadReviewHistory = useCallback(async () => {
-    try {
     const requestId = ++reviewHistoryRequestRef.current;
+    try {
     if (!activeBusiness || !isOwner) {
       setReviewHistory([]);
       setReviewHistoryLoading(false);
@@ -334,8 +334,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   useEffect(() => { void loadReviewHistory(); }, [loadReviewHistory]);
 
   const loadOfferHistory = useCallback(async () => {
-    try {
     const requestId = ++offerHistoryRequestRef.current;
+    try {
     if (!activeBusiness || !isOwner) {
       setOfferHistoryRows([]);
       return;

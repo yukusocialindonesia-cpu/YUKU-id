@@ -92,7 +92,7 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     setBusyId(row.resolution_id);setError('');setSuccess('');
     const {error}=await (supabase as any).rpc('admin_confirm_professional_project_order_refund_transfer',{p_resolution_id:row.resolution_id,p_transfer_reference:reference});
     if(error)setError(error.message||'Konfirmasi transfer refund gagal.');
-    else{setSuccess(Number(row.customer_refund_amount)===Number(row.agreed_amount)?'Transfer refund penuh tercatat.':'Transfer refund parsial tercatat; sisa dana tetap ditahan untuk rekonsiliasi ledger.');await load();}
+    else{setSuccess(Number(row.customer_refund_amount)===Number(row.agreed_amount)?'Transfer refund penuh tercatat.':'Transfer refund parsial tercatat; porsi refund sudah dikurangkan dari saldo penyedia sebelum sisa saldo tersedia untuk pencairan.');await load();}
     setBusyId(null);
   };
 

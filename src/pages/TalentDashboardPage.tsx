@@ -1464,6 +1464,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const handleDeleteAvailabilitySlot = async (slotId: string) => {
     if (!currentUser) return;
+    const confirmed = window.confirm('Hapus slot jadwal ini? Member tidak lagi dapat memesan pada slot tersebut.');
+    if (!confirmed) return;
     setIsSubmittingAction(true);
     setErrorMessage(null);
     try {
@@ -3015,7 +3017,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <Clock className="w-8 h-8 text-slate-300 mx-auto" />
                   <p className="text-sm font-bold text-slate-700">Belum Ada Jadwal Terdaftar</p>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Booking belum dibuka karena jadwal belum diatur. Tambahkan jadwal rutin mingguan atau tanggal khusus agar Member dapat memesan.
+                    Belum ada jadwal khusus. Untuk saat ini, Member masih dapat mengajukan booking pada waktu mendatang. Tambahkan jadwal rutin mingguan atau tanggal khusus jika ingin membatasi jam pemesanan.
                   </p>
                 </div>
               ) : (
@@ -3138,7 +3140,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}
                 </select>
-                <p className="text-[11px] text-slate-500">Kamu boleh menyediakan layanan di beberapa kategori. Profilmu akan muncul pada kategori yang memiliki minimal satu layanan aktif dan disetujui Admin. Kamu juga boleh membuat beberapa layanan dalam kategori yang sama.</p>
+                <p className="text-[11px] text-slate-500">Kamu boleh menyediakan layanan di beberapa kategori. Profilmu akan muncul pada kategori yang memiliki minimal satu layanan aktif dan disetujui Admin. Kamu juga boleh membuat beberapa layanan berbeda dalam kategori yang sama.</p>
               </div>
 
               <div className="space-y-1.5">

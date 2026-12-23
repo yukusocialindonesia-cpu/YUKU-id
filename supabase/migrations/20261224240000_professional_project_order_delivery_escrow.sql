@@ -76,16 +76,52 @@ ON CONFLICT (id) DO UPDATE
 SET public=false,file_size_limit=20971520,
     allowed_mime_types=ARRAY['image/jpeg','image/png','image/webp','application/pdf'];
 
+CREATE OR REPLACE FUNCTION public.can_upload_professional_project_deliverable(p_order_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path=''
+AS $function$
+  SELECT auth.uid() IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.professional_project_orders o
+    WHERE o.id=p_order_id
+      AND o.provider_id=auth.uid()
+      AND o.status='in_progress'
+  );
+$function$;
+
+CREATE OR REPLACE FUNCTION public.can_read_professional_project_deliverable(p_order_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path=''
+AS $function$
+  SELECT auth.uid() IS NOT NULL AND (
+    EXISTS (
+      SELECT 1 FROM public.professional_project_orders o
+      WHERE o.id=p_order_id
+        AND (o.customer_id=auth.uid() OR o.provider_id=auth.uid())
+    )
+    OR public.has_admin_permission('finance')
+  );
+$function$;
+
+REVOKE ALL ON FUNCTION public.can_upload_professional_project_deliverable(uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.can_upload_professional_project_deliverable(uuid) TO authenticated;
+REVOKE ALL ON FUNCTION public.can_read_professional_project_deliverable(uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.can_read_professional_project_deliverable(uuid) TO authenticated;
+
 DROP POLICY IF EXISTS professional_project_deliverables_provider_insert ON storage.objects;
 CREATE POLICY professional_project_deliverables_provider_insert
 ON storage.objects FOR INSERT TO authenticated
 WITH CHECK (
   bucket_id='professional-project-deliverables'
   AND (storage.foldername(name))[1]=auth.uid()::text
-  AND EXISTS (
-    SELECT 1 FROM public.professional_project_orders o
-    WHERE o.provider_id=auth.uid()
-      AND o.status IN ('in_progress','customer_review')
+  AND (storage.foldername(name))[2] IS NOT NULL
+  AND public.can_upload_professional_project_deliverable(
+    ((storage.foldername(name))[2])::uuid
   )
 );
 
@@ -96,12 +132,12 @@ USING (
   bucket_id='professional-project-deliverables'
   AND (
     (storage.foldername(name))[1]=auth.uid()::text
-    OR EXISTS (
-      SELECT 1 FROM public.professional_project_orders o
-      WHERE o.id::text=(storage.foldername(name))[2]
-        AND (o.customer_id=auth.uid() OR o.provider_id=auth.uid())
+    OR (
+      (storage.foldername(name))[2] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+      AND public.can_read_professional_project_deliverable(
+        ((storage.foldername(name))[2])::uuid
+      )
     )
-    OR public.has_admin_permission('finance')
   )
 );
 

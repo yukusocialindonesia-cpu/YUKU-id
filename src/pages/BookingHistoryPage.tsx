@@ -103,7 +103,9 @@ interface BookingItem {
 
 export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate }) => {
   const { user: currentUser, isAuthLoading: isCheckingAuth } = useAuth();
-  const [bookings, setBookings] = useState<BookingItem[]>([]);\n  const [professionalQuotes, setProfessionalQuotes] = useState<CustomerQuoteRequest[]>([]);\n  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
+  const [bookings, setBookings] = useState<BookingItem[]>([]);
+  const [professionalQuotes, setProfessionalQuotes] = useState<CustomerQuoteRequest[]>([]);
+  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const hasLoadedOnceRef = useRef(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);

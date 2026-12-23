@@ -228,7 +228,7 @@ BEGIN
     RAISE EXCEPTION 'Pesanan ini tidak dapat memulai pembayaran.' USING ERRCODE = '55000';
   END IF;
 
-  SELECT is_active INTO v_qris_active
+  SELECT (is_active AND nullif(trim(image_path),'') IS NOT NULL) INTO v_qris_active
   FROM public.qris_payment_settings WHERE id IS TRUE;
   IF COALESCE(v_qris_active,FALSE) IS NOT TRUE THEN
     RAISE EXCEPTION 'Pembayaran QRIS sedang tidak tersedia.' USING ERRCODE = '55000';

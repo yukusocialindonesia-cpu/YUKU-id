@@ -7,22 +7,28 @@ Scope: read-only inspection of Supabase Production project `sbqvltqzzcsqzijgumld
 
 Production contains `private.is_active_approved_professional_provider(uuid)`, a `SECURITY DEFINER` SQL function with an empty `search_path`. It returns whether an arbitrary supplied user UUID belongs to an active account with an approved `talent_profiles` row. Despite its name, it checks the legacy Talent profile table, not `professional_provider_profiles`.
 
-The function has EXECUTE granted to `anon` and `authenticated`. A read-only search of current Production RLS policies, triggers, and other database function bodies found no caller. Current public professional catalogue policies use `private.professional_provider_has_public_listing(uuid)` instead, which checks the professional provider profile and approved active listing/category state.
+Production currently grants EXECUTE to `anon` and `authenticated`. The historical migration that created the helper also grants those roles after first revoking them. That migration initially used the helper in the public professional-service listing policy.
+
+## Dependency status
+
+The helper is no longer the current public catalogue gate. Later migrations replaced the policy with `private.professional_provider_has_public_listing(uuid)`, and the current policy contract test asserts that the public policy uses that professional-provider helper. Current Production RLS policy inspection likewise identifies `professional_provider_has_public_listing` as the public professional listing gate.
+
+This means the earlier statement that the helper had no historical policy caller was incomplete: it did have a historical caller, which was subsequently replaced. No current RLS dependency was found. Frontend/client RPC references and Data API schema exposure still need confirmation before revoking grants.
 
 ## Risk and qualification
 
-If the `private` schema is exposed through PostgREST, the helper may provide a boolean approval-status oracle for arbitrary user UUIDs. SQL inspection alone did not establish whether `private` is included in the Data API Exposed Schemas setting. This function is not one of the two current Supabase Advisor anon SECURITY DEFINER findings, which are in `public`.
+If the `private` schema is exposed through PostgREST, the helper may provide a boolean legacy Talent approval-status oracle for arbitrary user UUIDs. SQL inspection alone did not establish whether `private` is included in the Data API Exposed Schemas setting. This function is not one of the two current Supabase Advisor anon SECURITY DEFINER findings, which are in `public`.
 
-The historical migration explicitly grants anon/authenticated EXECUTE, so the current grants are consistent with that migration. The dependency search suggests the helper may now be obsolete after the public professional visibility architecture changed, but a database-only search cannot rule out external client calls or dynamic SQL.
+The current grants are unnecessary for the known current RLS policy path because that path now calls `professional_provider_has_public_listing`. However, do not revoke until the Data API Exposed Schemas setting and client-side RPC usage have been checked.
 
-## Recommended next action
+## Next action
 
-1. Verify the Supabase Dashboard Data API Exposed Schemas setting.
-2. Search frontend/client code and all migration history for RPC calls to this exact helper.
-3. If no supported caller remains, create a forward-only migration to revoke EXECUTE from anon/authenticated (and retain only the required trusted role, if any).
-4. Add regression tests proving anonymous professional catalogue/profile reads continue through `professional_provider_has_public_listing`, and verify no app path calls the legacy helper.
+1. Check Supabase Dashboard → Project Settings → API → Exposed schemas and confirm whether `private` is exposed.
+2. Search all frontend/client code for RPC calls to `is_active_approved_professional_provider`.
+3. If `private` is exposed or any client call exists, verify whether it is intentional. If no supported caller remains, add a forward-only migration revoking EXECUTE from `anon` and `authenticated`; retain trusted-role access only if required.
+4. Keep the current `professional_provider_has_public_listing` helper and public listing policy unchanged; regression-test anonymous catalogue reads.
 
-Do not revoke grants directly from Production based solely on this audit. No Production grants, policies, functions, or Data API settings were changed.
+Do not revoke grants directly from Production based solely on this review. No Production grants, policies, functions, or Data API settings were changed.
 
 ## Related current Advisor findings
 

@@ -204,6 +204,19 @@ The professional-service default split is approved:
 - This approval does not automatically extend the activity referral reward to professional bookings; referral eligibility remains a separate Finance policy decision.
 - Refunds, disputes and payout holds must use the frozen 20/80 allocation and existing ledger, with tested proportional reversals before checkout is enabled.
 
+## Approved cancellation policy for direct professional bookings (Product decision, 2026-12-23)
+
+Apply the existing YUKU cancellation windows to direct professional bookings with a known price (per_hour, per_session, per_day):
+
+- More than 24 hours before the scheduled start: request a 100% refund.
+- From 6 hours up to and including 24 hours: request a 50% refund; the remaining 50% is held for Admin review.
+- Less than 6 hours before the scheduled start, or after service start: no automatic refund; Admin/Support handles the case with evidence.
+- Provider cancellation or verified provider failure: route to the existing full-refund review path; never edit balances directly.
+- Freeze policy version, cutoff timestamps, and booking timezone at creation. Finance executes refunds only through the existing payment/refund process.
+- Keep activity booking behavior unchanged. The same refund windows apply to direct professional services, with a distinct professional policy snapshot and audit record.
+
+For per_project, do not apply hourly cutoffs. A separate scope-aware cancellation and partial-work refund contract is required before project checkout; until then project quotes remain non-payment requests.
+
 ## Project request and quote (no instant checkout)
 
 For `per_project`, the intended customer journey is: request scope → provider quote → customer acceptance → payment → delivery → acceptance/revision/dispute. The quote must freeze deliverables, deadline, included revisions, acceptance criteria, amount, fee split and expiry. No payment or booking confirmation may occur before customer acceptance. The project state machine must prevent ordinary completion or due-date expiry from releasing escrow. Until all project escrow/refund/acceptance gates pass, project services remain non-payment requests only and cannot enter the paid booking path.

@@ -172,7 +172,12 @@ BEGIN
   END IF;
 
 
-  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron') THEN
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron')
+     AND coalesce(current_setting('cron.database_name', true), '') = current_database()
+     AND to_regclass('cron.job') IS NOT NULL THEN
+    -- Assert scheduling only when this database is the configured pg_cron
+    -- target. Local Supabase may install the extension while its scheduler
+    -- targets a different database; the backend-only router remains testable.
     IF NOT EXISTS (
       SELECT 1 FROM cron.job
       WHERE jobname = 'professional-completion-overdue-router'
@@ -182,12 +187,12 @@ BEGIN
       RAISE EXCEPTION 'The 24-hour Professional completion Admin routing cron job is missing or inactive';
     END IF;
   ELSE
-    -- Minimal local Supabase may not include pg_cron. The router must still
-    -- exist and remain service-role-only; deployment must supply scheduling.
+    -- When pg_cron is absent or targets another database, the router must
+    -- remain service-role-only and be scheduled by the deployment environment.
     IF to_regprocedure('public.route_overdue_professional_completions_to_admin()') IS NULL
        OR has_function_privilege('authenticated',
             'public.route_overdue_professional_completions_to_admin()', 'EXECUTE') THEN
-      RAISE EXCEPTION 'Overdue Professional completion router must remain backend-only when pg_cron is unavailable';
+      RAISE EXCEPTION 'Overdue Professional completion router must remain backend-only when pg_cron is unavailable for this database';
     END IF;
   END IF;
 

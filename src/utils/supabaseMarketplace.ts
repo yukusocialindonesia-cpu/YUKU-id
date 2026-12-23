@@ -96,12 +96,23 @@ async function keepServicesCompatibleWithTalentMode(
 ) {
   const categoryIds = [...new Set(services.map((service) => service.activity_category_id))];
   if (categoryIds.length === 0) return [];
-  const { data: categoryRows, error } = await supabase
-    .from('activity_categories')
-    .select('id,title,description,is_online_available,is_offline_available,is_active')
-    .in('id', categoryIds);
-  if (error) {
-    throw new Error(`Gagal memeriksa mode kategori layanan: ${error.message} (${error.code || 'UNKNOWN'})`);
+  let categoryRows: Array<{
+    id: string; title: string | null; description: string | null;
+    is_online_available: boolean; is_offline_available: boolean; is_active: boolean;
+  }> = [];
+  try {
+    const { data, error } = await supabase
+      .from('activity_categories')
+      .select('id,title,description,is_online_available,is_offline_available,is_active')
+      .in('id', categoryIds);
+    if (error) {
+      console.warn('Kategori layanan Talent gagal diverifikasi; layanan dinonaktifkan sementara:', error.message);
+      return [];
+    }
+    categoryRows = data || [];
+  } catch (error) {
+    console.warn('Kategori layanan Talent tidak dapat diverifikasi; layanan dinonaktifkan sementara:', error);
+    return [];
   }
   const categoryMode = new Map((categoryRows || []).map((category) => [
     category.id,

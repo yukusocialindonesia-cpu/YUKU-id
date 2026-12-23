@@ -395,6 +395,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         throw new Error(data?.message || 'Penawaran belum dapat disetujui. Muat ulang data dan coba lagi.');
       }
       setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'accepted' } : item));
+      window.dispatchEvent(new Event('yuku-professional-project-orders-refresh'));
       setSuccessMsg('Harga penawaran disetujui. Booking dan pembayaran belum dibuat; jangan mulai pekerjaan atau membayar di luar alur resmi YUKU.');
     } catch (error: any) {
       setErrorMsg(error?.message || 'Penawaran belum berhasil disetujui. Silakan coba lagi.');

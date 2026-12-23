@@ -61,3 +61,21 @@ Before enabling professional checkout:
 7. Only then stage and deploy the additive migration and enable a feature flag.
 
 No Production migration, payment, payout, or frontend change was performed in this audit.
+
+
+## Further payout RPC audit (Production, read-only)
+
+The payout path is also Talent-only, not merely the earning table:
+- `payout_requests.talent_id` is NOT NULL and the request stores the Talent's bank details.
+- `request_talent_payout()` checks `users.role = talent`, `talent_profiles`, Talent approval and Talent KTP verification. It rejects professional provider accounts.
+- `allocate_payout_earnings_after_insert()` allocates only from `talent_earnings` and `talent_affiliate_earnings` for `NEW.talent_id`.
+- `validate_payout_request_before_insert()` locks a `talent_profiles` row and calculates only those two Talent balance tables.
+- `handle_payout_status_update()` settles or releases allocations only against those same Talent ledgers.
+- payout notifications target `NEW.talent_id` and the legacy Talent dashboard route.
+- `admin_process_payout()` is a Finance-only audited transition, but it does not introduce a professional-provider beneficiary model.
+
+Therefore adding a professional booking row or a professional earning table alone would still strand the provider's funds. A safe shared payout path needs an explicit beneficiary type + beneficiary user identity on payout requests and allocations, provider-owned verified bank destination snapshots, and allocator/validator/settlement/notification functions that support both beneficiary types without changing existing Talent allocations. The professional balance must never be merged into an unrelated Talent's balance merely because both use the same booking table.
+
+## Confirmed scope boundary
+
+The current Production payout route is manual bank transfer (with payout provider forced to `manual`). The payout RPC is not a generic provider payout API. The 20/80 fee decision does not itself authorize referral rewards, professional bank payout eligibility, or project escrow release.

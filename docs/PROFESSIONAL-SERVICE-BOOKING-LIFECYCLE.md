@@ -52,7 +52,7 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 ## 5. Financial invariants
 
 - Frozen `gross_amount`, `platform_fee_amount`, and `talent_gross_share` must reconcile exactly to the settled payment and ledger rows.
-- Fee policy is versioned and chosen by YUKU Product/Finance. Do not assume the legacy 20% platform / 80% provider split automatically applies to every professional category.
+- Approved professional direct-booking fee policy: 20% YUKU / 80% provider, calculated server-side in integer rupiah and frozen with a policy version. Existing activity calculations remain unchanged.
 - Listing price edits after booking creation do not alter the booking.
 - A post-payment change of scope, quantity, time or price requires an auditable amendment accepted by both parties; never overwrite original snapshots.
 - Settlement, refund, reversal, referral reward and payout remain idempotent and ledger-driven.
@@ -84,24 +84,31 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 - [ ] Project escrow cannot be released by the ordinary due-date or generic completion path.
 - [ ] Project cancellation/refund and partial-work scenarios tested.
 
-## 8. Current non-goals
+## 8. Current release boundary
 
-- No production database changes.
-- No change to payment feature flags or payment route configuration.
-- No enabling of professional checkout.
-- No migration repair or production migration execution.
+- No production database changes or payment feature-flag changes until all consumer, ledger, refund, escrow and payout gates pass.
+- Professional checkout remains disabled while production triggers and consumers are Talent/activity-specific.
+- Project checkout remains disabled until the project lifecycle gates pass.
 - No new wallet or parallel ledger.
 - No project milestone payments, deposits, split payments, or off-platform payment in the first release.
 
-## 9. Product decisions still requiring explicit approval
+## 9. Approved decisions and remaining implementation rules
 
-1. Professional fee percentage by service class and the fee-policy version.
-2. Completion authority for hourly/session/day services (customer confirmation, provider confirmation, or a defined timeout fallback).
-3. Cancellation/no-show refund schedule for each pricing unit.
-4. Exact meaning of a per-day booking (calendar day versus fixed work-hours block) and timezone boundary.
-5. Whether providers may accept multiple concurrent project reservations in a future release.
+The following product decisions are approved and must be implemented as written:
 
-Until these are approved and implemented, code must not guess these business rules.
+1. Direct professional services (`per_hour`, `per_session`, `per_day`): 20% YUKU / 80% provider, server-calculated and frozen with policy version.
+2. Direct professional cancellation: more than 24 hours = 100% refund request; 6–24 hours inclusive = 50% refund request and 50% held for Admin review; less than 6 hours or after start = no automatic refund and Support/Admin review. Provider cancellation or verified provider failure follows full-refund review.
+3. Direct professional completion: provider requests completion; customer explicitly confirms through an authenticated owner-only server transition; no timer/provider-only completion. Disputes, refunds and financial holds block escrow release.
+4. Project services remain quote/request-only and cannot enter paid booking or ordinary completed/release states until their separate deliverable, revision, acceptance, dispute and partial-refund lifecycle is implemented.
+5. Activity booking rules and calculations remain unchanged.
+
+Still requiring a technical/product definition before the corresponding feature is enabled:
+- `per_day`: exact working-hours block and timezone/day-boundary semantics.
+- `per_session`: whether multiple sessions can be grouped into one booking and how each session is scheduled.
+- No-show, lateness and waiting-time grace period/evidence policy.
+- Project concurrency and project-specific cancellation/partial-work refund rules.
+
+Do not infer missing rules. Keep the affected checkout paths disabled until defined and tested.
 
 
 ## Additive shared-booking data contract (design gate; not yet a migration)

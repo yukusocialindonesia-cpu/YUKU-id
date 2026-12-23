@@ -62,13 +62,23 @@ BEGIN
   SELECT pg_get_functiondef('public.notify_on_booking_message_insert()'::regprocedure)
     INTO v_function;
 
-  IF v_function IS NULL
-     OR lower(v_function) NOT LIKE '%professional_provider_user_id_snapshot%'
-     OR lower(v_function) NOT LIKE '%/dashboard-jasa-profesional%'
-     OR lower(v_function) NOT LIKE '%/dashboard-talent%'
-     OR lower(v_function) NOT LIKE '%create_in_app_notification%'
-     THEN
-    RAISE EXCEPTION 'Chat notification must route by booking kind and never include private message text.';
+  IF v_function IS NULL THEN
+    RAISE EXCEPTION 'Booking chat notification function is missing.';
+  END IF;
+  IF lower(v_function) NOT LIKE '%professional_provider_user_id_snapshot%' THEN
+    RAISE EXCEPTION 'Booking chat notification function does not resolve the immutable Professional provider snapshot.';
+  END IF;
+  IF lower(v_function) NOT LIKE '%/dashboard-jasa-profesional%' THEN
+    RAISE EXCEPTION 'Booking chat notification function is missing the Professional provider dashboard route.';
+  END IF;
+  IF lower(v_function) NOT LIKE '%/dashboard-talent%' THEN
+    RAISE EXCEPTION 'Booking chat notification function is missing the Activity Talent dashboard route.';
+  END IF;
+  IF lower(v_function) NOT LIKE '%create_in_app_notification%' THEN
+    RAISE EXCEPTION 'Booking chat notification function no longer calls the generic notification service.';
+  END IF;
+  IF v_function ~* 'NEW[[:space:]]*\\.[[:space:]]*message([^[:alnum:]_]|$)' THEN
+    RAISE EXCEPTION 'Booking chat notification function must never read or copy the private message body.';
   END IF;
 
   IF obj_description('public.notify_on_booking_message_insert()'::regprocedure, 'pg_proc')

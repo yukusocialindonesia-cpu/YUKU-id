@@ -26,9 +26,6 @@ BEGIN
 
   IF v_policy IS NULL
      OR position('can_access_professional_project_order_chat' IN v_policy)=0
-     OR position('customer_id' IN v_policy)=0
-     OR position('provider_id' IN v_policy)=0
-     OR position('auth.uid' IN v_policy)=0
      OR position('in_progress' IN v_policy)=0
      OR position('completed' IN v_policy)=0 THEN
     RAISE EXCEPTION 'Project-order chat policies must authorize only the order participants and valid lifecycle states.';

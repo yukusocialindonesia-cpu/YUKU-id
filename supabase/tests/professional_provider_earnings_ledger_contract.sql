@@ -133,6 +133,15 @@ BEGIN
   END IF;
 
 
+
+  IF to_regprocedure('public.admin_review_professional_completion(uuid,text,text)') IS NULL
+     OR NOT has_function_privilege('authenticated',
+       'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Admin completion review RPC is missing or its grants are incorrect';
+  END IF;
+
   IF position('round(NEW.gross_earning * 0.20)' IN
        pg_get_functiondef('public.guard_professional_provider_earning_source()'::regprocedure)) = 0 THEN
     RAISE EXCEPTION 'Professional ledger must enforce the agreed 20/80 split';

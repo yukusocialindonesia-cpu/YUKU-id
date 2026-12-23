@@ -39,6 +39,11 @@ interface BookingHistoryPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
+interface CustomerQuoteRequest {
+  id: string; service_id: string; provider_id: string; customer_brief: string;
+  status: string; offer_amount: number | null; offer_message: string | null; created_at: string;
+}
+
 interface BookingItem {
   id: string;
   booking_code: string;
@@ -98,7 +103,7 @@ interface BookingItem {
 
 export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate }) => {
   const { user: currentUser, isAuthLoading: isCheckingAuth } = useAuth();
-  const [bookings, setBookings] = useState<BookingItem[]>([]);
+  const [bookings, setBookings] = useState<BookingItem[]>([]);\n  const [professionalQuotes, setProfessionalQuotes] = useState<CustomerQuoteRequest[]>([]);\n  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const hasLoadedOnceRef = useRef(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -177,6 +182,14 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     setErrorMsg(null);
 
     try {
+      const { data: quoteRows, error: quoteError } = await supabase
+        .from('professional_service_quote_requests')
+        .select('id,service_id,provider_id,customer_brief,status,offer_amount,offer_message,created_at')
+        .eq('customer_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (quoteError) throw new Error('Permintaan penawaran jasa profesional belum dapat dimuat.');
+      setProfessionalQuotes((quoteRows || []) as CustomerQuoteRequest[]);
+
       // 1. Fetch bookings for current user (handled safely by RLS)
       const { data: rawBookings, error: bookingsError } = await supabase
         .from('bookings')
@@ -352,6 +365,25 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       setIsLoading(false);
     }
   }, [currentUser, loadBookings]);
+
+  const handleAcceptProfessionalQuote = async (quote: CustomerQuoteRequest) => {
+    if (quoteActionId) return;
+    setQuoteActionId(quote.id); setErrorMsg(null);
+    const { error } = await supabase.rpc('accept_professional_quote_offer', { p_quote_request_id: quote.id });
+    setQuoteActionId(null);
+    if (error) { setErrorMsg(error.message || 'Penawaran belum berhasil disetujui.'); return; }
+    setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'accepted' } : item));
+    setSuccessMsg('Harga penawaran disetujui. Booking dan pembayaran belum dibuat; YUKU masih menyelesaikan integrasi transaksi jasa profesional.');
+  };
+
+  const handleWithdrawProfessionalQuote = async (quote: CustomerQuoteRequest) => {
+    if (quoteActionId) return;
+    setQuoteActionId(quote.id); setErrorMsg(null);
+    const { error } = await supabase.rpc('withdraw_professional_quote_request', { p_quote_request_id: quote.id });
+    setQuoteActionId(null);
+    if (error) { setErrorMsg(error.message || 'Permintaan belum berhasil dibatalkan.'); return; }
+    setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'withdrawn' } : item));
+  };
 
   // Cancel booking handler (Allowed for Customer on pending_payment)
   const handleCancelBooking = async (bookingId: string) => {
@@ -777,6 +809,18 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <span>Muat Ulang Data</span>
           </button>
         </div>
+
+        {professionalQuotes.length > 0 && <section className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-extrabold text-slate-900">Penawaran Jasa Profesional</h2><span className="text-[10px] text-slate-500">{professionalQuotes.length} permintaan</span></div>
+          <div className="mt-3 space-y-3">{professionalQuotes.map((quote) => <article key={quote.id} className="rounded-xl border border-slate-100 p-3">
+            <div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">Permintaan jasa proyek</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${quote.status === 'offered' ? 'bg-amber-50 text-amber-800' : quote.status === 'accepted' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>{quote.status === 'requested' ? 'Menunggu penawaran' : quote.status === 'offered' ? 'Menunggu persetujuanmu' : quote.status === 'accepted' ? 'Harga disetujui' : quote.status === 'declined' ? 'Tidak diterima penyedia' : quote.status === 'withdrawn' ? 'Dibatalkan' : quote.status}</span></div>
+            <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-slate-600">{quote.customer_brief}</p>
+            {quote.offer_amount !== null && <div className="mt-3 rounded-lg bg-violet-50 p-3"><p className="text-sm font-extrabold text-violet-900">Rp {Number(quote.offer_amount).toLocaleString('id-ID')}</p><p className="mt-1 whitespace-pre-wrap text-xs text-violet-800">{quote.offer_message}</p></div>}
+            {quote.status === 'offered' && <button type="button" disabled={quoteActionId !== null} onClick={() => void handleAcceptProfessionalQuote(quote)} className="mt-3 min-h-10 w-full rounded-lg bg-[#6819C8] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{quoteActionId === quote.id ? 'Memproses...' : 'Setujui Harga Penawaran'}</button>}
+            {['requested','offered'].includes(quote.status) && <button type="button" disabled={quoteActionId !== null} onClick={() => void handleWithdrawProfessionalQuote(quote)} className="mt-2 min-h-9 w-full rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-600 disabled:opacity-50">Batalkan permintaan</button>}
+            {quote.status === 'accepted' && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-900">Harga sudah disetujui, tetapi ini belum menjadi booking dan belum ada pembayaran. Jangan mulai pekerjaan atau mengirim pembayaran di luar alur resmi YUKU.</p>}
+          </article>)}</div>
+        </section>}
 
         {/* Role Selector Tabs (shown only if user also has bookings as Talent) */}
         <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">

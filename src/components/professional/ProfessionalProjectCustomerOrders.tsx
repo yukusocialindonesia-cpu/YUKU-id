@@ -109,7 +109,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     in_progress:'Sedang dikerjakan', customer_review:'Menunggu keputusan Anda',
     admin_review_required:'Pemeriksaan Admin', completion_review:'Pemeriksaan Finance',
     disputed_hold:'Dana ditahan · pemeriksaan sengketa', completed:'Selesai',
-    cancelled:'Dibatalkan', refunded:'Dikembalikan',
+    cancelled:'Dibatalkan', refunded:'Dikembalikan', partially_refunded:'Refund sebagian dikirim',
   }[status] || status);
 
   if (loading) return <section className="rounded-2xl border border-slate-100 bg-white p-4 text-xs text-slate-500">Memuat pesanan proyek Profesional…</section>;

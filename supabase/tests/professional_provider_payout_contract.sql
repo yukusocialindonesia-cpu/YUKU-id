@@ -170,6 +170,19 @@ BEGIN
     RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint must use the same integer rounding as the legacy booking ledger.';
   END IF;
 
+  IF position('professional_service' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
+     OR position('professional_provider_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
+     OR position('professional_provider_id_snapshot' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
+     OR position('talent_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_indexes
+       WHERE schemaname = 'public'
+         AND indexname = 'professional_provider_earnings_one_per_booking'
+         AND indexdef ILIKE '%UNIQUE%'
+     ) THEN
+    RAISE EXCEPTION 'Verified payment settlement must create one idempotent Professional Provider escrow earning while retaining the legacy Talent ledger branch.';
+  END IF;
+
   SELECT pg_get_functiondef('public.validate_booking_report_and_hold()'::regprocedure)
   INTO v_report_validation;
   SELECT pg_get_functiondef('public.admin_resolve_report(uuid,public.report_status_type,text,boolean)'::regprocedure)

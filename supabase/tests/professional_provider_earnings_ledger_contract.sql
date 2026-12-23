@@ -352,6 +352,27 @@ BEGIN
     RAISE EXCEPTION 'Professional payout queue must check Finance permission and read its own payout table';
   END IF;
 
+
+  -- No payment row may be inserted or changed for Professional bookings until
+  -- a dedicated type-aware settlement, escrow, refund, and dispute lifecycle exists.
+  IF to_regprocedure('public.guard_professional_payment_lifecycle_disabled()') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.payments'::regclass
+         AND tgname = 'trg_guard_professional_payment_lifecycle_disabled'
+         AND NOT tgisinternal
+         AND tgenabled <> 'D'
+     ) THEN
+    RAISE EXCEPTION 'Professional payment lifecycle must remain fail-closed';
+  END IF;
+
+  IF position('professional_service' IN pg_get_functiondef(
+       'public.guard_professional_payment_lifecycle_disabled()'::regprocedure)) = 0
+     OR position('belum diaktifkan' IN pg_get_functiondef(
+       'public.guard_professional_payment_lifecycle_disabled()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional payment guard must explicitly reject Professional payment writes';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

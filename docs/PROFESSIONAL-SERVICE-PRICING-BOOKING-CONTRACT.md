@@ -141,3 +141,16 @@ The branch now adds a dedicated manual-QRIS proof/review path for accepted per_p
 - Existing shared Activity booking/payment guards and Activity ledger triggers remain unchanged.
 
 This is an integration slice, not permission to launch checkout. Project-order earnings now share the existing Professional payout ledger, but they are not eligible for payout while held. The project-order lifecycle is not yet connected to deliverable/revision acceptance, dispute resolution, or actual refund execution. The existing booking-based completion and deliverable RPCs cannot be called with a project_order_id and remain separate. Do not enable customer-facing checkout or claim production readiness until those paths and the private storage bucket/policies are implemented and end-to-end tested. The migration is branch-only pending CI and staging verification.
+
+
+## Project-order delivery and Finance escrow decision (2026-12-24)
+
+- Quote acceptance snapshots the approved listing's project deliverables, included revision count, and acceptance criteria into the order.
+- After QRIS is approved, the provider can submit a versioned project result with private evidence. Only the order's provider can submit.
+- Customer can accept or request a revision within 24 hours. Acceptance changes the order to Finance review only; it does not make the balance withdrawable. Revision requests return the order to work-in-progress and are bounded by the snapshotted revision allowance.
+- If Customer does not respond within 24 hours, the scheduled router moves the order to Admin/Support review. The funds remain held.
+- Only Finance can release the held Professional ledger entry to available_for_payout, or place it on dispute hold. The existing provider payout engine can then process an available balance using its normal idempotent allocation flow.
+- The deliverable evidence bucket is private. Provider uploads are owner-folder scoped; the Customer, provider, and Finance can read evidence for the relevant order.
+- This project-order path remains isolated from Activity bookings and payments.
+
+Refund execution and dispute resolution after a hold are still not implemented. Customer-facing checkout/deliverable screens also require integration and end-to-end testing before launch. Do not apply the new migrations to Production or enable this flow until the complete CI replay and security review pass.

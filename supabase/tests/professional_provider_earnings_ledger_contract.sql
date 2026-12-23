@@ -2,6 +2,7 @@
 DO $test$
 DECLARE
   v_constraint_count integer;
+  v_quote_accept_definition text;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL THEN
     RAISE EXCEPTION 'professional_provider_earnings table is missing';
@@ -394,6 +395,45 @@ BEGIN
      OR to_regclass('public.idx_professional_project_deliverable_events_deliverable_id') IS NULL
      OR to_regclass('public.idx_professional_provider_payout_requests_processed_by_admin_id') IS NULL THEN
     RAISE EXCEPTION 'Professional workflow foreign-key supporting indexes are missing';
+  END IF;
+
+  -- Quote acceptance is deliberately not a booking or payment operation yet.
+  -- Protect the customer identity mapping and the explicit lifecycle boundary.
+  IF to_regprocedure('public.accept_professional_quote_offer(uuid)') IS NULL THEN
+    RAISE EXCEPTION 'Professional quote acceptance RPC is missing';
+  END IF;
+
+  SELECT pg_get_functiondef(
+    'public.accept_professional_quote_offer(uuid)'::regprocedure
+  ) INTO v_quote_accept_definition;
+
+  IF position('auth.uid()' IN v_quote_accept_definition) = 0
+     OR position('v_quote.customer_id<>auth.uid()' IN v_quote_accept_definition) = 0
+     OR position('v_quote.status<>''offered''' IN v_quote_accept_definition) = 0
+     OR position('offer_expires_at' IN v_quote_accept_definition) = 0
+     OR position('pricing_unit=''per_project''' IN v_quote_accept_definition) = 0
+     OR position('s.is_active is true' IN v_quote_accept_definition) = 0
+     OR position('booking_lifecycle_pending' IN v_quote_accept_definition) = 0 THEN
+    RAISE EXCEPTION 'Professional quote acceptance must enforce customer ownership, offer expiry, approved active project service, and report booking as pending';
+  END IF;
+
+  IF position('INSERT INTO PUBLIC.BOOKINGS' IN upper(v_quote_accept_definition)) > 0
+     OR position('INSERT INTO PUBLIC.PAYMENTS' IN upper(v_quote_accept_definition)) > 0 THEN
+    RAISE EXCEPTION 'Quote acceptance must not create an unintegrated booking or payment';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.customer_profiles'::regclass
+      AND conname = 'customer_profiles_id_fkey'
+      AND pg_get_constraintdef(oid) = 'FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_customer_id_fkey'
+      AND pg_get_constraintdef(oid) = 'FOREIGN KEY (customer_id) REFERENCES customer_profiles(id)'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking integration must resolve auth user through customer_profiles before writing bookings.customer_id';
   END IF;
 END;
 $test$;

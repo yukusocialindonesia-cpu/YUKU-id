@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power, Camera, Upload } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -40,40 +40,61 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [avatarSaving, setAvatarSaving] = useState(false);
   const [avatarMessage, setAvatarMessage] = useState('');
+  const loadRequestId = useRef(0);
 
   const load = useCallback(async () => {
-    if (!user) { setLoading(false); return; }
+    const requestId = ++loadRequestId.current;
+    if (!user) {
+      setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]);
+      setLabels({}); setError(''); setLoading(false); return;
+    }
     setLoading(true); setError('');
-    const [profileResult, applicationResult, listingResult, categoryResult, quoteResult] = await Promise.all([
-      supabase.from('professional_provider_profiles')
-        .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
-        .eq('user_id', user.id).maybeSingle(),
-      supabase.from('professional_service_applications')
-        .select('id,subcategory_id,status,admin_note,created_at,service_city,rate_amount,pricing_unit')
-        .eq('applicant_id', user.id).order('created_at', { ascending: false }),
-      supabase.from('professional_talent_services')
-        .select('id,subcategory_id,approval_status,is_active,service_city,rate_amount,pricing_unit,service_description,delivery_modes')
-        .eq('provider_id', user.id).order('created_at', { ascending: false }),
-      supabase.from('professional_service_categories')
-        .select('professional_service_subcategories(id,title)'),
-      supabase.from('professional_service_quote_requests')
-        .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
-        .eq('provider_id', user.id).order('created_at', { ascending: false }),
-    ]);
-    // Quote negotiation is additive and may not exist in Production yet.
-    // Its absence must not make the existing provider dashboard unavailable.
-    const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
-    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error,
-      quoteTableUnavailable ? null : quoteResult.error].filter(Boolean);
-    if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
-    setProfile(profileResult.data as ProviderProfile | null);
-    setApplications((applicationResult.data || []) as Application[]);
-    setListings((listingResult.data || []) as Listing[]);
-    setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
-    const nextLabels: Record<string,string> = {};
-    (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
-    setLabels(nextLabels);
-    setLoading(false);
+    try {
+      const [profileResult, applicationResult, listingResult, categoryResult, quoteResult] = await Promise.all([
+        supabase.from('professional_provider_profiles')
+          .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
+          .eq('user_id', user.id).maybeSingle(),
+        supabase.from('professional_service_applications')
+          .select('id,subcategory_id,status,admin_note,created_at,service_city,rate_amount,pricing_unit')
+          .eq('applicant_id', user.id).order('created_at', { ascending: false }),
+        supabase.from('professional_talent_services')
+          .select('id,subcategory_id,approval_status,is_active,service_city,rate_amount,pricing_unit,service_description,delivery_modes')
+          .eq('provider_id', user.id).order('created_at', { ascending: false }),
+        supabase.from('professional_service_categories')
+          .select('professional_service_subcategories(id,title)'),
+        supabase.from('professional_service_quote_requests')
+          .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
+          .eq('provider_id', user.id).order('created_at', { ascending: false }),
+      ]);
+      if (requestId !== loadRequestId.current) return;
+      const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
+      const failedSections = [
+        profileResult.error && 'profil',
+        applicationResult.error && 'riwayat pengajuan',
+        listingResult.error && 'daftar layanan',
+        categoryResult.error && 'kategori layanan',
+        !quoteTableUnavailable && quoteResult.error && 'permintaan penawaran',
+      ].filter(Boolean);
+      if (failedSections.length) {
+        setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setLabels({});
+        setError(`Data dashboard belum dapat dimuat (${failedSections.join(', ')}). Periksa koneksi dan izin akun, lalu coba muat ulang.`);
+        return;
+      }
+      setProfile(profileResult.data as ProviderProfile | null);
+      setApplications((applicationResult.data || []) as Application[]);
+      setListings((listingResult.data || []) as Listing[]);
+      setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
+      const nextLabels: Record<string,string> = {};
+      (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
+      setLabels(nextLabels);
+    } catch (loadError) {
+      if (requestId !== loadRequestId.current) return;
+      console.error('Failed to load professional provider dashboard:', loadError);
+      setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setLabels({});
+      setError('Dashboard gagal dimuat karena gangguan koneksi atau sistem. Coba muat ulang.');
+    } finally {
+      if (requestId === loadRequestId.current) setLoading(false);
+    }
   }, [user?.id]);
 
   useEffect(() => { if (!isAuthLoading) void load(); }, [isAuthLoading, load, refreshKey]);
@@ -109,20 +130,21 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
   const toggleListing = async (item: Listing) => {
     if (item.approval_status !== 'approved' || togglingId) return;
-    setTogglingId(item.id);
-    setToggleError('');
-    const { data, error: rpcError } = await supabase.rpc('set_my_professional_service_active', {
-      p_service_id: item.id,
-      p_is_active: !item.is_active,
-    });
-    if (rpcError || !data?.success) {
-      setToggleError(rpcError?.message || 'Status layanan belum berhasil diubah. Muat ulang dan coba lagi.');
-    } else {
-      setListings((current) => current.map((listing) => listing.id === item.id
-        ? { ...listing, is_active: Boolean(data.is_active) }
-        : listing));
-    }
-    setTogglingId(null);
+    setTogglingId(item.id); setToggleError('');
+    try {
+      const { data, error: rpcError } = await supabase.rpc('set_my_professional_service_active', {
+        p_service_id: item.id, p_is_active: !item.is_active,
+      });
+      if (rpcError || !data?.success) {
+        setToggleError(rpcError?.message || 'Status layanan belum berhasil diubah. Muat ulang dan coba lagi.');
+      } else {
+        setListings((current) => current.map((listing) => listing.id === item.id
+          ? { ...listing, is_active: Boolean(data.is_active) } : listing));
+      }
+    } catch (toggleError) {
+      console.error('Failed to update professional service visibility:', toggleError);
+      setToggleError('Status layanan belum berhasil diubah karena gangguan koneksi. Perbarui data sebelum mencoba lagi.');
+    } finally { setTogglingId(null); }
   };
 
   const submitQuoteOffer = async (quote: QuoteRequest) => {

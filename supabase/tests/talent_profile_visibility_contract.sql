@@ -1,7 +1,7 @@
 -- Contract checks for approved Talent profile visibility.
 -- Run after the full migration replay on a disposable/staging database.
--- Confirms profile visibility is independent of service publication while
--- service and availability reads retain their stricter eligibility gate.
+-- Profile visibility is independent of service publication; service and
+-- availability reads retain their stricter eligibility gate.
 
 do $talent_profile_visibility$
 declare
@@ -11,7 +11,8 @@ declare
   v_authenticated_policy text;
   v_services_anon_policy text;
   v_services_authenticated_policy text;
-  v_availability_policy text;
+  v_availability_anon_policy text;
+  v_availability_authenticated_policy text;
 begin
   v_helper := pg_get_functiondef(
     'private.is_talent_profile_publicly_visible(uuid)'::regprocedure
@@ -61,9 +62,6 @@ begin
     raise exception 'FAIL: authenticated Talent profile policy must preserve owner and Admin access';
   end if;
 
-  -- The service table intentionally uses separate anon and authenticated
-  -- policies. Check both; the authenticated policy also retains owner/Admin
-  -- access while public rows still require approved + active + visible Talent.
   select qual into v_services_anon_policy
   from pg_policies
   where schemaname = 'public'
@@ -92,15 +90,30 @@ begin
     raise exception 'FAIL: authenticated Talent service policy must preserve public visibility, owner, and Admin access';
   end if;
 
-  select qual into v_availability_policy
+  -- Availability was intentionally split by role: anon only sees public
+  -- availability; authenticated owners and Admins retain their own access.
+  select qual into v_availability_anon_policy
   from pg_policies
   where schemaname = 'public'
     and tablename = 'talent_availability'
-    and policyname = 'talent_availability_select_visible';
+    and policyname = 'talent_availability_select_anon';
 
-  if v_availability_policy is null
-     or position('is_talent_publicly_visible' in lower(v_availability_policy)) = 0 then
-    raise exception 'FAIL: Talent availability no longer uses the stricter service visibility gate';
+  select qual into v_availability_authenticated_policy
+  from pg_policies
+  where schemaname = 'public'
+    and tablename = 'talent_availability'
+    and policyname = 'talent_availability_select_authenticated';
+
+  if v_availability_anon_policy is null
+     or position('is_talent_publicly_visible' in lower(v_availability_anon_policy)) = 0 then
+    raise exception 'FAIL: anonymous availability policy lost the stricter Talent visibility gate';
+  end if;
+
+  if v_availability_authenticated_policy is null
+     or position('is_talent_publicly_visible' in lower(v_availability_authenticated_policy)) = 0
+     or position('auth.uid' in lower(v_availability_authenticated_policy)) = 0
+     or position('has_admin_permission' in lower(v_availability_authenticated_policy)) = 0 then
+    raise exception 'FAIL: authenticated availability policy must preserve public, owner, and Admin access';
   end if;
 
   v_legacy_helper := pg_get_functiondef(

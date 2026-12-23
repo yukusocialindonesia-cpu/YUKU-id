@@ -77,7 +77,7 @@ BEGIN
   IF lower(v_function) NOT LIKE '%create_in_app_notification%' THEN
     RAISE EXCEPTION 'Booking chat notification function no longer calls the generic notification service.';
   END IF;
-  IF v_function ~* 'NEW[[:space:]]*\\.[[:space:]]*message([^[:alnum:]_]|$)' THEN
+  IF v_function ~* 'NEW[[:space:]]*\.[[:space:]]*message([^[:alnum:]_]|$)' THEN
     RAISE EXCEPTION 'Booking chat notification function must never read or copy the private message body.';
   END IF;
 

@@ -196,7 +196,15 @@ BEGIN
   END IF;
   IF p_proof_storage_path IS NULL
      OR length(p_proof_storage_path) > 1024
-     OR p_proof_storage_path !~ ('^' || auth.uid()::text || '/[A-Za-z0-9][A-Za-z0-9._/-]{0,900}
+     OR p_proof_storage_path !~ ('^' || auth.uid()::text || '/[A-Za-z0-9][A-Za-z0-9._/-]{0,900}$')
+     OR p_proof_storage_path ~ '(^|/)\.\.(/|$)'
+     OR p_proof_storage_path ~ '//'
+     OR NOT EXISTS (
+       SELECT 1 FROM storage.objects o
+       WHERE o.bucket_id = 'professional-project-payment-proofs'
+         AND o.name = p_proof_storage_path
+     )
+     OR length(trim(coalesce(p_transfer_reference,''))) > 160
      OR length(trim(coalesce(p_customer_message,''))) > 1000 THEN
     RAISE EXCEPTION 'Bukti atau rincian pembayaran tidak valid.' USING ERRCODE = '22023';
   END IF;

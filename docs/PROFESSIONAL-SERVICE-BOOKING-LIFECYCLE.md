@@ -207,3 +207,16 @@ The professional-service default split is approved:
 ## Project request and quote (no instant checkout)
 
 For `per_project`, the intended customer journey is: request scope → provider quote → customer acceptance → payment → delivery → acceptance/revision/dispute. The quote must freeze deliverables, deadline, included revisions, acceptance criteria, amount, fee split and expiry. No payment or booking confirmation may occur before customer acceptance. The project state machine must prevent ordinary completion or due-date expiry from releasing escrow. Until all project escrow/refund/acceptance gates pass, project services remain non-payment requests only and cannot enter the paid booking path.
+
+## Approved completion and escrow-release rule (Product decision, 2026-12-23)
+
+For professional direct bookings (`per_hour`, `per_session`, `per_day`):
+- Provider submits a completion request with timestamp and any required service evidence; this is not itself completion and must not release funds.
+- Customer must explicitly confirm completion through an authenticated, booking-owner-only server transition.
+- Only after that customer confirmation may the booking enter the release-eligible completed state. The completion event and actor must be immutable/auditable.
+- No automatic completion or payout based only on scheduled end time, provider assertion, elapsed time, or silence from the customer.
+- Any open/investigating dispute, requested/approved refund, or other financial hold blocks release. Support/Finance resolution must use audited status and ledger transitions.
+- Escrow release must be idempotent and reconcile the frozen 20% YUKU fee / 80% provider share. Provider payout remains subject to the separate shared-beneficiary payout path and verified bank destination.
+- Existing activity completion behavior is not changed by this decision. Project services remain checkout-disabled until their separate deliverable/revision/acceptance/dispute state machine is implemented; the same customer-acceptance principle applies, but project acceptance cannot reuse a generic timer.
+
+Implementation gate: introduce and test the professional completion-request/customer-confirmation event and ensure `process_escrow_release()` only sees eligible completed professional bookings after customer confirmation. Do not repurpose `customer_completed_at` or weaken existing status guards without inspecting every trigger and consumer. No Production change is authorized by this product decision alone.

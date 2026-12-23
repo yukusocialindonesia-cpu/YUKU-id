@@ -42,6 +42,9 @@ ALTER TABLE public.payout_requests
   ALTER COLUMN beneficiary_kind SET NOT NULL,
   ALTER COLUMN beneficiary_user_id SET NOT NULL;
 
+ALTER TABLE public.payout_earnings_allocations
+  ADD COLUMN IF NOT EXISTS professional_provider_earning_id uuid;
+
 DO $migration$
 BEGIN
   IF NOT EXISTS (
@@ -80,9 +83,6 @@ BEGIN
   END IF;
 END;
 $migration$;
-
-ALTER TABLE public.payout_earnings_allocations
-  ADD COLUMN IF NOT EXISTS professional_provider_earning_id uuid;
 
 ALTER TABLE public.payout_earnings_allocations
   DROP CONSTRAINT IF EXISTS payout_earnings_allocations_exactly_one_source;

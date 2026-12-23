@@ -607,3 +607,8 @@ This is branch-only and awaits full Supabase replay and web/Android CI. It does 
 ### Chat retention after project-order closure
 
 The separate project-order conversation remains readable after terminal cancellation, refund, partial refund, or completion for recordkeeping. Sending is disabled for those terminal states. RLS enforces this server-side through the access predicate; the UI mirrors it only for presentation. This does not permit changes to closed order status or financial records.
+
+
+### Realtime row identity for project chat
+
+The project-order message table uses `REPLICA IDENTITY FULL` so filtered Realtime UPDATE events retain `project_order_id` when read receipts change. The SQL contract asserts this setting. Without it, new-message inserts could appear live while read-receipt updates might not reliably match the order-filtered subscription.

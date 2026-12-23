@@ -552,5 +552,87 @@ BEGIN
     RAISE EXCEPTION 'Professional project decisions must enforce Customer ownership and remain pending Finance or request revision';
   END IF;
 
+
+  -- Professional listing scope is structured in the database, not hidden in
+  -- free-text descriptions. These fields are additive and do not enable checkout.
+  IF NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'session_duration_minutes'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'daily_start_time'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'daily_end_time'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'project_deliverables'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'included_revisions'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_talent_services'
+         AND column_name = 'project_acceptance_criteria'
+     ) THEN
+    RAISE EXCEPTION 'Professional listing structured scope fields are incomplete';
+  END IF;
+
+  IF NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'public.professional_talent_services'::regclass
+         AND conname = 'professional_talent_services_session_duration_check'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'public.professional_talent_services'::regclass
+         AND conname = 'professional_talent_services_daily_hours_check'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'public.professional_talent_services'::regclass
+         AND conname = 'professional_talent_services_included_revisions_check'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'public.professional_talent_services'::regclass
+         AND conname = 'professional_talent_services_project_deliverables_count_check'
+     ) THEN
+    RAISE EXCEPTION 'Professional listing structured scope validation constraints are incomplete';
+  END IF;
+
+  -- Structured fields are prerequisites only. Never weaken the current
+  -- booking/payment guards as a side effect of adding listing metadata.
+  IF NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.bookings'::regclass
+         AND tgname = 'trg_guard_professional_booking_creation_disabled'
+         AND tgenabled <> 'D'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.payments'::regclass
+         AND tgname = 'trg_guard_professional_payment_lifecycle_disabled'
+         AND tgenabled <> 'D'
+     ) THEN
+    RAISE EXCEPTION 'Professional booking and payment guards must remain enabled after scope-field migration';
+  END IF;
+
 END;
 $test$;

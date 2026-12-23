@@ -178,17 +178,25 @@ BEGIN
     RAISE EXCEPTION 'Escrow release must route Professional Services to the snapshotted provider ledger and preserve legacy Talent behavior with dispute checks.';
   END IF;
 
-  IF position('professional_service' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
-     OR position('professional_provider_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
-     OR position('professional_provider_id_snapshot' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
-     OR position('talent_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
-     OR NOT EXISTS (
-       SELECT 1 FROM pg_indexes
-       WHERE schemaname = 'public'
-         AND indexname = 'professional_provider_earnings_one_per_booking'
-         AND indexdef ILIKE '%UNIQUE%'
-     ) THEN
-    RAISE EXCEPTION 'Verified payment settlement must create one idempotent Professional Provider escrow earning while retaining the legacy Talent ledger branch.';
+  IF position('professional_service' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Payment ledger bridge missing Professional Services branch.';
+  END IF;
+  IF position('professional_provider_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Payment ledger bridge missing Professional Provider earnings target.';
+  END IF;
+  IF position('professional_provider_id_snapshot' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Payment ledger bridge missing immutable provider snapshot validation.';
+  END IF;
+  IF position('talent_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Payment ledger bridge must preserve legacy Talent ledger branch.';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname = 'public'
+      AND indexname = 'professional_provider_earnings_one_per_booking'
+      AND indexdef ILIKE '%UNIQUE%'
+  ) THEN
+    RAISE EXCEPTION 'Professional Provider earnings must have a unique booking_id index for settlement idempotency.';
   END IF;
 
   SELECT pg_get_functiondef('public.validate_booking_report_and_hold()'::regprocedure)

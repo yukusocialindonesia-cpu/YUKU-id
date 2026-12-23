@@ -165,18 +165,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
       { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> },
     ] : []),
-    ...(merchantWorkspaceAvailable
-      ? [{ label: 'Merchant Center', path: '/merchant-center' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> }]
+    ...(loggedIn
+      ? [{ label: merchantWorkspaceAvailable ? 'Merchant Center' : 'Daftarkan Bisnis', path: '/merchant-center' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="store" className="h-4 w-4" /> : <Store className="h-4 w-4" /> }]
       : []),
-    ...(professionalProviderApproved
+    ...(loggedIn
       ? [
-          { label: 'Dashboard Jasa Profesional', path: '/dashboard-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <BriefcaseBusiness className="h-4 w-4" /> },
+          { label: professionalProviderApproved ? 'Dashboard Jasa Profesional' : professionalProviderStatus ? 'Pengajuan Jasa Profesional' : 'Daftar Jasa Profesional', path: professionalProviderApproved ? '/dashboard-jasa-profesional' as AppRoute : '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <BriefcaseBusiness className="h-4 w-4" /> },
         ]
-      : professionalProviderStatus
-        ? [
-            { label: 'Pengajuan Jasa Profesional', path: '/daftar-jasa-profesional' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
-          ]
-        : []),
+      : []),
     ...(loggedIn
       ? [{ label: 'Ganti Kata Sandi', path: '/ganti-sandi' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="key" className="h-4 w-4" /> : <KeyRound className="h-4 w-4" /> }]
       : []),
@@ -220,9 +216,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
               {loggedIn ? (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Lanjutkan dengan akun YUKU</p>
-                  <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                    <span>Gunakan sebagai Pelanggan</span><span aria-hidden="true" className="text-base">›</span>
-                  </button>
+                  {customerAvailable && <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Ruang Pelanggan</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>}
                   <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
                   </button>

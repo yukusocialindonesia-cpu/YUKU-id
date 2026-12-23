@@ -666,6 +666,14 @@ BEGIN
     RAISE EXCEPTION 'Professional listing structured scope validation constraints are incomplete';
   END IF;
 
+  IF NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid = 'public.professional_service_applications'::regclass
+         AND conname = 'professional_service_applications_pricing_scope_check'
+     ) THEN
+    RAISE EXCEPTION 'Professional application pricing-unit scope constraint is missing';
+  END IF;
+
   -- Structured fields are prerequisites only. Never weaken the current
   -- booking/payment guards as a side effect of adding listing metadata.
   IF NOT EXISTS (

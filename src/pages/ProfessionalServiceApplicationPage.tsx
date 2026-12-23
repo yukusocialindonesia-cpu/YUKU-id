@@ -27,6 +27,13 @@ interface Application {
   delivery_modes: string[];
   rate_amount: number;
   pricing_unit: string;
+  session_duration_minutes: number | null;
+  daily_start_time: string | null;
+  daily_end_time: string | null;
+  project_deliverables: string | null;
+  project_included_revisions: number | null;
+  project_due_days: number | null;
+  project_acceptance_criteria: string | null;
   credential_document_path: string | null;
   supporting_document_path: string | null;
 }
@@ -76,6 +83,13 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [modes, setModes] = useState<string[]>(['offline']);
   const [rate, setRate] = useState('');
   const [unit, setUnit] = useState('per_session');
+  const [sessionDuration, setSessionDuration] = useState('60');
+  const [dailyStart, setDailyStart] = useState('09:00');
+  const [dailyEnd, setDailyEnd] = useState('17:00');
+  const [projectDeliverables, setProjectDeliverables] = useState('');
+  const [projectRevisions, setProjectRevisions] = useState('1');
+  const [projectDueDays, setProjectDueDays] = useState('7');
+  const [projectAcceptance, setProjectAcceptance] = useState('');
   const [credentialFile, setCredentialFile] = useState<File | null>(null);
   const [supportingFile, setSupportingFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
@@ -141,7 +155,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         .eq('professional_service_subcategories.is_active', true)
         .order('sort_order', { ascending: true }),
       supabase.from('professional_service_applications')
-        .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,credential_document_path,supporting_document_path')
+        .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,session_duration_minutes,daily_start_time,daily_end_time,project_deliverables,project_included_revisions,project_due_days,project_acceptance_criteria,credential_document_path,supporting_document_path')
         .eq('applicant_id', user.id)
         .order('created_at', { ascending: false }),
       supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio').eq('user_id', user.id).maybeSingle(),
@@ -252,6 +266,9 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     if (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 80) { rejectSubmission('Pengalaman harus berupa angka bulat 0–80 tahun.'); return; }
     const rateAmount = Number(rate);
     if (!/^\d+$/.test(rate) || !Number.isSafeInteger(rateAmount) || rateAmount < 10000) { rejectSubmission('Tarif minimal Rp10.000 dan harus berupa angka yang valid.'); return; }
+    if (unit === 'per_session' && (!/^\\d+$/.test(sessionDuration) || Number(sessionDuration) < 1 || Number(sessionDuration) > 1440)) { rejectSubmission('Durasi sesi harus 1–1440 menit.'); return; }
+    if (unit === 'per_day' && (!dailyStart || !dailyEnd || dailyStart >= dailyEnd)) { rejectSubmission('Jam mulai dan selesai harian harus valid.'); return; }
+    if (unit === 'per_project' && (projectDeliverables.trim().length < 10 || projectAcceptance.trim().length < 10 || !/^\\d+$/.test(projectRevisions) || Number(projectRevisions) > 100 || !/^\\d+$/.test(projectDueDays) || Number(projectDueDays) < 1 || Number(projectDueDays) > 365)) { rejectSubmission('Lengkapi hasil pekerjaan, kriteria penerimaan, revisi 0–100, dan tenggat 1–365 hari.'); return; }
     if (!city.trim()) { rejectSubmission('Isi kota atau area layanan.'); return; }
     if (!modes.length) { rejectSubmission('Pilih minimal satu metode layanan.'); return; }
     if (requiresCredential && !credentialFile && !existingCredentialPath) { rejectSubmission('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }
@@ -315,6 +332,13 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         delivery_modes: modes,
         rate_amount: rateAmount,
         pricing_unit: unit,
+        session_duration_minutes: unit === 'per_session' ? Number(sessionDuration) : null,
+        daily_start_time: unit === 'per_day' ? dailyStart : null,
+        daily_end_time: unit === 'per_day' ? dailyEnd : null,
+        project_deliverables: unit === 'per_project' ? projectDeliverables.trim() : null,
+        project_included_revisions: unit === 'per_project' ? Number(projectRevisions) : null,
+        project_due_days: unit === 'per_project' ? Number(projectDueDays) : null,
+        project_acceptance_criteria: unit === 'per_project' ? projectAcceptance.trim() : null,
         credential_document_path: credentialPath,
         supporting_document_path: supportingPath,
         status: 'pending',
@@ -393,6 +417,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setModes(['offline']);
       setRate('');
       setUnit('per_session');
+      setSessionDuration('60'); setDailyStart('09:00'); setDailyEnd('17:00'); setProjectDeliverables(''); setProjectRevisions('1'); setProjectDueDays('7'); setProjectAcceptance('');
       setCredentialFile(null);
       setSupportingFile(null);
       setEditingApplicationId(null);
@@ -514,6 +539,9 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
             <label className="block text-xs font-bold text-slate-700">Satuan tarif<select value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs">{professionalPricingUnits.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
           </div>
 
+          {unit === 'per_session' && <label className="block text-xs font-bold text-slate-700">Durasi setiap sesi (menit)<input type="number" min="1" max="1440" value={sessionDuration} onChange={(e) => setSessionDuration(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs"/></label>}
+          {unit === 'per_day' && <div className="grid grid-cols-2 gap-3"><label className="block text-xs font-bold text-slate-700">Jam mulai<input type="time" value={dailyStart} onChange={(e) => setDailyStart(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs"/></label><label className="block text-xs font-bold text-slate-700">Jam selesai<input type="time" value={dailyEnd} onChange={(e) => setDailyEnd(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs"/></label></div>}
+          {unit === 'per_project' && <div className="space-y-3 rounded-xl border border-violet-100 bg-violet-50/50 p-3"><label className="block text-xs font-bold text-slate-700">Hasil pekerjaan / deliverables<textarea value={projectDeliverables} onChange={(e) => setProjectDeliverables(e.target.value)} minLength={10} maxLength={3000} required rows={3} placeholder="Apa saja hasil yang akan diterima customer?" className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-xs"/></label><div className="grid grid-cols-2 gap-3"><label className="block text-xs font-bold text-slate-700">Revisi termasuk<input type="number" min="0" max="100" value={projectRevisions} onChange={(e) => setProjectRevisions(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs"/></label><label className="block text-xs font-bold text-slate-700">Estimasi selesai (hari)<input type="number" min="1" max="365" value={projectDueDays} onChange={(e) => setProjectDueDays(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs"/></label></div><label className="block text-xs font-bold text-slate-700">Kriteria pekerjaan diterima<textarea value={projectAcceptance} onChange={(e) => setProjectAcceptance(e.target.value)} minLength={10} maxLength={3000} required rows={3} placeholder="Jelaskan syarat hasil pekerjaan dianggap selesai." className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-xs"/></label><p className="text-[10px] leading-relaxed text-slate-600">Harga proyek tetap melalui Minta Penawaran. Data ini membantu menyepakati ruang lingkup; belum mengaktifkan pembayaran otomatis.</p></div>}
           <section className="border-t border-slate-100 pt-4"><h2 className="text-sm font-extrabold text-slate-900">Dokumen verifikasi</h2><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Dokumen disimpan di penyimpanan privat dan hanya dapat diakses pemilik akun serta admin yang berwenang. Maksimal 10 MB per file (PDF/JPG/PNG/WebP).</p></section>
           <label className="block rounded-xl border border-dashed border-blue-300 bg-[#F4F4F6] p-3.5 sm:p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><Upload className="h-4 w-4 text-blue-700"/> Sertifikat, izin, SIM, atau bukti kompetensi {requiresCredential ? '(wajib)' : '(jika ada)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setCredentialFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{credentialFile ? <span className="mt-2 block text-[10px] text-emerald-700">{credentialFile.name}</span> : existingCredentialPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <label className="block rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><FileCheck2 className="h-4 w-4 text-blue-700"/> Portofolio, bukti pengalaman, atau dokumen referensi {requiresSupportingEvidence ? '(wajib untuk verifikasi referensi)' : '(opsional)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setSupportingFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{supportingFile ? <span className="mt-2 block text-[10px] text-emerald-700">{supportingFile.name}</span> : existingSupportingPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
@@ -524,7 +552,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
 
         <section className="rounded-2xl border border-[#E7E7EB] bg-white p-4 shadow-sm sm:p-5">
           <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
-          {loading ? <p className="mt-3 text-xs text-slate-500">Memuat riwayat...</p> : applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-slate-800">{statusLabels[item.status] || item.status}</span><span className="text-[10px] text-slate-500">{new Date(item.created_at).toLocaleDateString('id-ID')}</span></div><p className="mt-1 text-[11px] text-slate-600">{categories.flatMap((category) => category.items).find((itemCategory) => itemCategory.id === item.subcategory_id)?.title || 'Jasa profesional'}</p>{item.admin_note && <p className="mt-2 text-[11px] text-slate-600">Catatan admin: {item.admin_note}</p>}{statusHistory[item.id]?.length > 0 && <div className="mt-3 rounded-lg bg-slate-50 p-3"><p className="mb-2 text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Perjalanan pengajuan</p><ol className="space-y-3">{statusHistory[item.id].map((entry, index) => <li key={entry.id} className="relative pl-4"><span className={`absolute left-0 top-1.5 h-2 w-2 rounded-full ${index === statusHistory[item.id].length - 1 ? 'bg-blue-600' : 'bg-slate-300'}`}/><p className="text-[11px] font-bold text-slate-800">{entry.from_status ? (statusLabels[entry.from_status] || entry.from_status) + ' → ' : 'Pengajuan dibuat · '}{statusLabels[entry.to_status] || entry.to_status}</p><p className="mt-0.5 text-[10px] text-slate-500">{new Date(entry.created_at).toLocaleString('id-ID')} · {entry.actor_role === 'admin' ? 'Admin YUKU' : entry.actor_role === 'applicant' ? 'Pemohon' : 'Sistem'}</p>{entry.admin_note && <p className="mt-1 text-[10px] leading-relaxed text-slate-600">Catatan: {entry.admin_note}</p>}</li>)}</ol></div>}{item.status === 'needs_revision' && <button type="button" onClick={() => { setEditingApplicationId(item.id); setSubcategoryId(item.subcategory_id); setDescription(item.service_description); setExperience(String(item.experience_years)); setCity(item.service_city); setModes(item.delivery_modes || ['offline']); setRate(String(item.rate_amount)); setUnit(item.pricing_unit); setExistingCredentialPath(item.credential_document_path); setExistingSupportingPath(item.supporting_document_path); setCredentialFile(null); setSupportingFile(null); setError(''); setSuccess(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="mt-3 rounded-lg bg-blue-100 px-3 py-2 text-[10px] font-bold text-blue-800">Perbaiki & kirim ulang</button>}</article>)}</div>}
+          {loading ? <p className="mt-3 text-xs text-slate-500">Memuat riwayat...</p> : applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-slate-800">{statusLabels[item.status] || item.status}</span><span className="text-[10px] text-slate-500">{new Date(item.created_at).toLocaleDateString('id-ID')}</span></div><p className="mt-1 text-[11px] text-slate-600">{categories.flatMap((category) => category.items).find((itemCategory) => itemCategory.id === item.subcategory_id)?.title || 'Jasa profesional'}</p>{item.admin_note && <p className="mt-2 text-[11px] text-slate-600">Catatan admin: {item.admin_note}</p>}{statusHistory[item.id]?.length > 0 && <div className="mt-3 rounded-lg bg-slate-50 p-3"><p className="mb-2 text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Perjalanan pengajuan</p><ol className="space-y-3">{statusHistory[item.id].map((entry, index) => <li key={entry.id} className="relative pl-4"><span className={`absolute left-0 top-1.5 h-2 w-2 rounded-full ${index === statusHistory[item.id].length - 1 ? 'bg-blue-600' : 'bg-slate-300'}`}/><p className="text-[11px] font-bold text-slate-800">{entry.from_status ? (statusLabels[entry.from_status] || entry.from_status) + ' → ' : 'Pengajuan dibuat · '}{statusLabels[entry.to_status] || entry.to_status}</p><p className="mt-0.5 text-[10px] text-slate-500">{new Date(entry.created_at).toLocaleString('id-ID')} · {entry.actor_role === 'admin' ? 'Admin YUKU' : entry.actor_role === 'applicant' ? 'Pemohon' : 'Sistem'}</p>{entry.admin_note && <p className="mt-1 text-[10px] leading-relaxed text-slate-600">Catatan: {entry.admin_note}</p>}</li>)}</ol></div>}{item.status === 'needs_revision' && <button type="button" onClick={() => { setEditingApplicationId(item.id); setSubcategoryId(item.subcategory_id); setDescription(item.service_description); setExperience(String(item.experience_years)); setCity(item.service_city); setModes(item.delivery_modes || ['offline']); setRate(String(item.rate_amount)); setUnit(item.pricing_unit); setSessionDuration(String(item.session_duration_minutes || 60)); setDailyStart(item.daily_start_time || '09:00'); setDailyEnd(item.daily_end_time || '17:00'); setProjectDeliverables(item.project_deliverables || ''); setProjectRevisions(String(item.project_included_revisions ?? 1)); setProjectDueDays(String(item.project_due_days ?? 7)); setProjectAcceptance(item.project_acceptance_criteria || ''); setExistingCredentialPath(item.credential_document_path); setExistingSupportingPath(item.supporting_document_path); setCredentialFile(null); setSupportingFile(null); setError(''); setSuccess(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="mt-3 rounded-lg bg-blue-100 px-3 py-2 text-[10px] font-bold text-blue-800">Perbaiki & kirim ulang</button>}</article>)}</div>}
         </section>
         <p className="flex items-center gap-2 px-1 text-[10px] text-slate-500"><Clock3 className="h-3.5 w-3.5"/> Proses pemeriksaan memerlukan waktu. Layanan belum ditampilkan selama status belum disetujui.</p>
       </div>

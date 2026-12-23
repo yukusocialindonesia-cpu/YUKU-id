@@ -41,6 +41,60 @@ ALTER TABLE public.professional_provider_earnings ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.professional_provider_earnings FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.professional_provider_earnings TO service_role;
 
+
+CREATE OR REPLACE FUNCTION public.guard_professional_provider_earning_source()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $function$
+DECLARE
+  v_booking record;
+BEGIN
+  IF TG_OP = 'UPDATE'
+     AND (NEW.booking_id IS DISTINCT FROM OLD.booking_id
+       OR NEW.provider_user_id IS DISTINCT FROM OLD.provider_user_id) THEN
+    RAISE EXCEPTION 'Identitas booking dan penyedia pada ledger Profesional tidak dapat diubah.'
+      USING ERRCODE = '55000';
+  END IF;
+
+  SELECT booking_kind, professional_provider_user_id_snapshot,
+         gross_amount, platform_fee_amount, talent_gross_share
+    INTO v_booking
+  FROM public.bookings
+  WHERE id = NEW.booking_id
+  FOR KEY SHARE;
+
+  IF NOT FOUND
+     OR v_booking.booking_kind <> 'professional_service'
+     OR v_booking.professional_provider_user_id_snapshot IS DISTINCT FROM NEW.provider_user_id THEN
+    RAISE EXCEPTION 'Ledger hanya boleh terhubung ke booking Profesional dan penyedia yang tercatat pada snapshot booking.'
+      USING ERRCODE = '23514';
+  END IF;
+
+  IF NEW.gross_earning <> v_booking.gross_amount
+     OR NEW.platform_fee_amount <> v_booking.platform_fee_amount
+     OR NEW.net_earning <> v_booking.talent_gross_share THEN
+    RAISE EXCEPTION 'Nilai ledger harus sama dengan snapshot keuangan booking Profesional.'
+      USING ERRCODE = '23514';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.guard_professional_provider_earning_source()
+  FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS trg_guard_professional_provider_earning_source
+  ON public.professional_provider_earnings;
+
+CREATE TRIGGER trg_guard_professional_provider_earning_source
+BEFORE INSERT OR UPDATE OF booking_id, provider_user_id, gross_earning,
+  platform_fee_amount, net_earning
+ON public.professional_provider_earnings
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_professional_provider_earning_source();
+
 COMMENT ON TABLE public.professional_provider_earnings IS
   'Isolated Professional Services provider earnings ledger. No booking/payment/escrow/payout workflow is activated by this table.';
 COMMENT ON COLUMN public.professional_provider_earnings.provider_user_id IS

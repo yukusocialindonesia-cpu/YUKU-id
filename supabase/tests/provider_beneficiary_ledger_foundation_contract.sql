@@ -96,6 +96,37 @@ BEGIN
   END IF;
 
   IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger
+    WHERE tgrelid='public.payout_earnings_allocations'::regclass
+      AND tgname='trg_guard_payout_allocation_beneficiary_foundation'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Payout allocation beneficiary guard trigger is missing.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_proc
+    WHERE oid='public.guard_payout_allocation_beneficiary_foundation()'::regprocedure
+      AND prosecdef
+  ) THEN
+    RAISE EXCEPTION 'Payout allocation guard must perform its locked cross-table checks in a privileged trigger context.';
+  END IF;
+
+  IF (
+    SELECT pg_get_functiondef('public.guard_payout_allocation_beneficiary_foundation()'::regprocedure)
+  ) NOT ILIKE '%professional_provider_earning_id is not null%'
+     OR (
+    SELECT pg_get_functiondef('public.guard_payout_allocation_beneficiary_foundation()'::regprocedure)
+  ) NOT ILIKE '%v_source_owner_id is distinct from v_talent_id%'
+     OR (
+    SELECT pg_get_functiondef('public.guard_payout_allocation_beneficiary_foundation()'::regprocedure)
+  ) NOT ILIKE '%for update%' THEN
+    RAISE EXCEPTION 'Payout allocation guard must block professional source rows and enforce locked beneficiary/source ownership equality.';
+  END IF;
+
+  IF NOT EXISTS (
     SELECT 1 FROM pg_class
     WHERE oid='public.professional_provider_earnings'::regclass
       AND relrowsecurity

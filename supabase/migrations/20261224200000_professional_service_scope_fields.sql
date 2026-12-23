@@ -253,6 +253,6 @@ FOR EACH ROW
 EXECUTE FUNCTION public.sync_professional_listing_scope_from_application();
 
 COMMENT ON FUNCTION public.sync_professional_listing_scope_from_application() IS
-  'Copies structured session/day/project scope from the latest provider application into the listing during the existing Admin publication/upsert path. Does not enable booking/payment.';
+  'Copies structured scope only when exactly one active application matches the listing publication payload; fails closed on ambiguous matches. Does not enable booking/payment.';
 
 COMMIT;

@@ -59,14 +59,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Teman Aktivitas', href: '/talent' },
     { label: 'Jasa Profesional', href: '/jasa-profesional' },
     { label: 'Komunitas', href: '/komunitas' },
+    { label: 'Merchant Partner', href: '/merchant-partner' },
     { label: 'Cara Kerja', href: '/cara-kerja' },
-    { label: 'Download', href: '/download' },
   ];
 
-  // Visitor navigation mirrors the five primary desktop destinations.
+  // Navigasi utama pengunjung memuat layanan dan jalur mitra; informasi tambahan
+  // tetap tersedia di menu mobile tanpa menggandakan Merchant Partner.
   const visitorNavLinks = navLinks;
   const visitorInfoLinks: { label: string; href: AppRoute }[] = [
-    { label: 'Merchant Partner', href: '/merchant-partner' },
+    { label: 'Download', href: '/download' },
     { label: 'Tentang YUKU', href: '/tentang' },
     { label: 'Pusat Bantuan', href: '/bantuan' },
     { label: 'FAQ', href: '/faq' },

@@ -26,8 +26,7 @@ BEGIN
 
   IF v_policy IS NULL
      OR position('can_access_professional_project_order_chat' IN v_policy)=0
-     OR position('in_progress' IN v_policy)=0
-     OR position('completed' IN v_policy)=0 THEN
+     THEN
     RAISE EXCEPTION 'Project-order chat policies must authorize only the order participants and valid lifecycle states.';
   END IF;
 
@@ -42,8 +41,10 @@ BEGIN
      OR position('customer_id' IN v_access_function)=0
      OR position('provider_id' IN v_access_function)=0
      OR position('auth.uid' IN v_access_function)=0
+     OR position('in_progress' IN v_access_function)=0
      OR position('completed' IN v_access_function)=0
      OR position('disputed_hold' IN v_access_function)=0
+     OR position('cancelled' IN v_access_function)=0
      OR has_table_privilege('authenticated','public.professional_project_orders','SELECT') THEN
     RAISE EXCEPTION 'Project-order chat access predicate must securely resolve participants without granting direct parent-order SELECT.';
   END IF;

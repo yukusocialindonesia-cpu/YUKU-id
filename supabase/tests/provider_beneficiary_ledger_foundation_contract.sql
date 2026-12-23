@@ -54,6 +54,34 @@ BEGIN
     RAISE EXCEPTION 'Professional payout allocation uniqueness index is missing.';
   END IF;
 
+  -- This is a foundation-only phase: keep the legacy Talent FK/NOT NULL
+  -- contract intact and prove professional payout remains closed.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_attribute
+    WHERE attrelid='public.payout_requests'::regclass
+      AND attname='talent_id'
+      AND attnotnull
+      AND NOT attisdropped
+  ) THEN
+    RAISE EXCEPTION 'Legacy payout_requests.talent_id must remain NOT NULL until every consumer is beneficiary-aware.';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.payout_requests
+    WHERE beneficiary_kind = 'professional_provider'
+  ) THEN
+    RAISE EXCEPTION 'Professional payout requests must remain disabled in the foundation phase.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.payout_requests'::regclass
+      AND tgname='trg_guard_professional_provider_payout_disabled'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Fail-closed professional payout trigger is missing.';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_class
     WHERE oid='public.professional_provider_earnings'::regclass

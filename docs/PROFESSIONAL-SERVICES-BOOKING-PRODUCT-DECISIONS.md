@@ -52,6 +52,10 @@ This policy applies to the first-release professional services units (`per_hour`
 - The booking must snapshot the timezone and local dates and derive UTC instants server-side. A timezone or date change after payment requires the audited reschedule/amendment flow; never rewrite the original contract.
 - The provider's published availability must cover the full 09:00–17:00 window for every booked date. The server must reject a booking when any date is unavailable or overlaps a conflicting reservation.
 
+## Availability implementation contract
+
+The detailed provider schedule and reservation rules are recorded in `docs/PROFESSIONAL-PROVIDER-AVAILABILITY-CONTRACT.md`. Availability is configured per service listing, uses explicit IANA timezone, supports weekly windows and date overrides, and defaults to unavailable when no schedule exists. Booking-time overlap checks must be atomic and server-enforced.
+
 ## Still unresolved — must block checkout until approved
 
 1. Exact evidence requirements for provider completion by service category.

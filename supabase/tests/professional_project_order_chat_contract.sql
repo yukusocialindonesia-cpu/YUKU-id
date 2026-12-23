@@ -3,6 +3,7 @@ DO $test$
 DECLARE
   v_policy text;
   v_function text;
+  v_access_function text;
 BEGIN
   IF to_regclass('public.professional_project_order_messages') IS NULL THEN
     RAISE EXCEPTION 'Professional project-order chat table is missing.';
@@ -24,7 +25,7 @@ BEGIN
     AND tablename='professional_project_order_messages';
 
   IF v_policy IS NULL
-     OR position('professional_project_orders' IN v_policy)=0
+     OR position('can_access_professional_project_order_chat' IN v_policy)=0
      OR position('customer_id' IN v_policy)=0
      OR position('provider_id' IN v_policy)=0
      OR position('auth.uid' IN v_policy)=0
@@ -35,6 +36,20 @@ BEGIN
 
   SELECT pg_get_functiondef('public.notify_on_professional_project_order_message_insert()'::regprocedure)
     INTO v_function;
+
+  SELECT pg_get_functiondef('public.can_access_professional_project_order_chat(uuid,boolean)'::regprocedure)
+    INTO v_access_function;
+
+  IF v_access_function IS NULL
+     OR position('professional_project_orders' IN v_access_function)=0
+     OR position('customer_id' IN v_access_function)=0
+     OR position('provider_id' IN v_access_function)=0
+     OR position('auth.uid' IN v_access_function)=0
+     OR position('completed' IN v_access_function)=0
+     OR position('disputed_hold' IN v_access_function)=0
+     OR has_table_privilege('authenticated','public.professional_project_orders','SELECT') THEN
+    RAISE EXCEPTION 'Project-order chat access predicate must securely resolve participants without granting direct parent-order SELECT.';
+  END IF;
 
   IF v_function IS NULL
      OR position('professional_project_order_id' IN v_function)=0

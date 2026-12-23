@@ -266,9 +266,9 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     if (!Number.isInteger(experienceYears) || experienceYears < 0 || experienceYears > 80) { rejectSubmission('Pengalaman harus berupa angka bulat 0–80 tahun.'); return; }
     const rateAmount = Number(rate);
     if (!/^\d+$/.test(rate) || !Number.isSafeInteger(rateAmount) || rateAmount < 10000) { rejectSubmission('Tarif minimal Rp10.000 dan harus berupa angka yang valid.'); return; }
-    if (unit === 'per_session' && (!/^\\d+$/.test(sessionDuration) || Number(sessionDuration) < 1 || Number(sessionDuration) > 1440)) { rejectSubmission('Durasi sesi harus 1–1440 menit.'); return; }
+    if (unit === 'per_session' && (!/^\d+$/.test(sessionDuration) || Number(sessionDuration) < 1 || Number(sessionDuration) > 1440)) { rejectSubmission('Durasi sesi harus 1–1440 menit.'); return; }
     if (unit === 'per_day' && (!dailyStart || !dailyEnd || dailyStart >= dailyEnd)) { rejectSubmission('Jam mulai dan selesai harian harus valid.'); return; }
-    if (unit === 'per_project' && (projectDeliverables.trim().length < 10 || projectAcceptance.trim().length < 10 || !/^\\d+$/.test(projectRevisions) || Number(projectRevisions) > 100 || !/^\\d+$/.test(projectDueDays) || Number(projectDueDays) < 1 || Number(projectDueDays) > 365)) { rejectSubmission('Lengkapi hasil pekerjaan, kriteria penerimaan, revisi 0–100, dan tenggat 1–365 hari.'); return; }
+    if (unit === 'per_project' && (projectDeliverables.trim().length < 10 || projectAcceptance.trim().length < 10 || !/^\d+$/.test(projectRevisions) || Number(projectRevisions) > 100 || !/^\d+$/.test(projectDueDays) || Number(projectDueDays) < 1 || Number(projectDueDays) > 365)) { rejectSubmission('Lengkapi hasil pekerjaan, kriteria penerimaan, revisi 0–100, dan tenggat 1–365 hari.'); return; }
     if (!city.trim()) { rejectSubmission('Isi kota atau area layanan.'); return; }
     if (!modes.length) { rejectSubmission('Pilih minimal satu metode layanan.'); return; }
     if (requiresCredential && !credentialFile && !existingCredentialPath) { rejectSubmission('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }

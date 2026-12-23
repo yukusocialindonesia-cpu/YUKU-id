@@ -1,6 +1,6 @@
 # YUKU Account Registration Foundation — Proposal
 
-Status: **Proposal only; not applied to any database**  
+Status: **Production migration applied on 2026-12-23; login integration follow-up in progress**  
 Production project reviewed: `sbqvltqzzcsqzijgumld`  
 Related onboarding PR: #1592
 
@@ -108,20 +108,20 @@ Do not guess historical registration intent.
 
 Existing profiles, bookings, payment records, identity evidence, merchant ownership and admin permissions must remain unchanged.
 
-## 6. Required implementation sequence
+## 6. Implementation and release status
 
-1. **Schema proposal:** add `registration_type` with default `legacy`, check constraint and comment; no enum change and no role rewrite.
-2. **Trigger proposal:** allow-list onboarding intent and persist it; retain current role/status/profile behavior.
-3. **Type and AuthContext:** add the field to generated database types and load it from the authenticated `users` row.
-4. **Signup pages:** send the standard intent for all four non-admin paths.
-5. **Login continuation:** prefer persisted registration type; retain legacy fallback.
+1. **Production schema:** applied migration `20261223164706_registration_type_onboarding_identity`; added `registration_type` with default `legacy`, validated check constraint and descriptive comment.
+2. **Production trigger:** `handle_new_user()` now allow-lists onboarding intent and persists it; initial role/status/customer-profile behavior remains unchanged.
+3. **Frontend types and login:** add the database type and route login using the persisted registration type; CI and runtime verification remain outstanding.
+4. **Signup pages:** merged PR #1592 sends explicit intent for Pelanggan, Talent, Profesional and Merchant.
+5. **Login continuation:** use persisted registration type first, keep metadata/local-storage compatibility fallback, and keep legacy fallback.
 6. **UI labels:** render Pelanggan/Talent/Profesional/Merchant according to registration type and available workspaces, not by blindly printing the internal `role`.
-7. **Staging tests:** create one fresh test account for each of the four paths, complete email confirmation and login, verify correct continuation and capabilities; test a legacy user and all Admin safeguards.
-8. **Production release:** only after review, a healthy staging branch, staging pass, backup/rollback plan and explicit approval.
+7. **Runtime verification:** create one fresh test account for each of the four paths, complete email confirmation and login, verify correct continuation and capabilities; test a legacy user and all Admin safeguards.
+8. **Production follow-up:** schema and trigger are already live by explicit request. Do not claim end-to-end completion until signup/login tests pass for all five account types.
 
 ### Current staging blocker (2026-12-23)
 
-The Supabase project currently lists a single development branch named `main` with status `MIGRATIONS_FAILED` (preview project status `ACTIVE_HEALTHY`). There is no verified healthy staging database on which to execute this proposal. Do not treat the preview status alone as proof that migrations applied successfully. Resolve the branch migration failure or provision an approved staging environment before testing this SQL.
+The Supabase project still lists a development branch named `main` with status `MIGRATIONS_FAILED` (preview project status `ACTIVE_HEALTHY`). The registration migration has been applied directly to Production by explicit user instruction; this failed branch is not used as evidence of successful testing. Resolve it before future staging-based schema changes.
 
 ## 7. Explicitly out of scope
 

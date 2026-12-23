@@ -1073,7 +1073,7 @@ BEGIN
      OR position('platform_fee_reversal' IN v_definition)=0
      OR position('partial_refund_reconciliation_pending' IN v_definition)=0
      OR position('funds_remain_held' IN v_definition)=0 THEN
-    RAISE EXCEPTION 'Finance dispute resolution must validate 0-100% amount, preserve holds for partial refund, and record 20/80 reversal audit';
+    RAISE EXCEPTION 'Finance dispute resolution must validate amounts from zero to one hundred percent, preserve holds for partial refund, and record 20/80 reversal audit';
   END IF;
   IF position('status=''available_for_payout''' IN v_definition)=0 THEN
     RAISE EXCEPTION 'No-refund dispute outcome must have an explicit Finance release path';

@@ -9,6 +9,7 @@ DECLARE
   v_report_validation text;
   v_admin_resolution text;
   v_snapshot_guard text;
+  v_payment_bridge text;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL
      OR to_regclass('public.professional_provider_payout_requests') IS NULL
@@ -178,16 +179,20 @@ BEGIN
     RAISE EXCEPTION 'Escrow release must route Professional Services to the snapshotted provider ledger and preserve legacy Talent behavior with dispute checks.';
   END IF;
 
-  IF position('professional_service' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
-    RAISE EXCEPTION 'Payment ledger bridge missing Professional Services branch.';
+  SELECT p.prosrc INTO v_payment_bridge
+  FROM pg_proc p
+  WHERE p.oid = 'public.auto_generate_booking_financial_ledgers()'::regprocedure;
+
+  IF position('professional_service' IN lower(v_payment_bridge)) = 0 THEN
+    RAISE EXCEPTION 'Payment ledger bridge missing Professional Services branch. Installed function source begins: %', left(v_payment_bridge, 1200);
   END IF;
-  IF position('professional_provider_earnings' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
+  IF position('professional_provider_earnings' IN lower(v_payment_bridge)) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge missing Professional Provider earnings target.';
   END IF;
-  IF position('professional_provider_id_snapshot' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
+  IF position('professional_provider_id_snapshot' IN lower(v_payment_bridge)) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge missing immutable provider snapshot validation.';
   END IF;
-  IF position('talent_earnings' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
+  IF position('talent_earnings' IN lower(v_payment_bridge)) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge must preserve legacy Talent ledger branch.';
   END IF;
   IF NOT EXISTS (

@@ -92,7 +92,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [businessName, setBusinessName] = useState('');
+  const [businessName, setBusinessName] = useState(() => String(user?.user_metadata?.merchant_business_name || ''));
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [phone, setPhone] = useState('');
@@ -416,6 +416,16 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         setError(rpcError.message);
       } else {
         const createdBusinessId = String(data);
+        // The signup-provided name is a one-time prefill; clear it after the
+        // business record has been created successfully.
+        if (user?.user_metadata?.merchant_business_name) {
+          try {
+            const { error: metadataError } = await supabase.auth.updateUser({ data: { merchant_business_name: null } });
+            if (metadataError) console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
+          } catch (metadataError) {
+            console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
+          }
+        }
         setActiveBusinessId(createdBusinessId);
         setShowCreateBusinessForm(false);
         setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');

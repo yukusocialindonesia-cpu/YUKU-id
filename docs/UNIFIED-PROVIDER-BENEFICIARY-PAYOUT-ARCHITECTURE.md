@@ -15,6 +15,15 @@ Use a **professional earnings subledger with shared payout orchestration** (the 
 - A payout request snapshots the selected, verified bank destination. Later edits to a provider's bank destination must not alter an existing request.
 - Existing Talent and affiliate allocation order and behavior remain unchanged.
 
+
+## Required immutable booking beneficiary identity (implementation invariant)
+
+The unified booking row must carry `professional_provider_user_id_snapshot UUID` referencing `professional_provider_profiles(user_id)`. It is not enough to store `professional_talent_service_id` and later look up the listing owner: listing ownership or approval can change after the booking was created.
+
+The trusted professional booking RPC must lock the exact listing row, revalidate that the listing is active/approved and its provider account/profile is eligible, copy `provider_id` into this snapshot, and calculate the price/20-80 split server-side. A database invariant must ensure the snapshot corresponds to the selected listing at booking creation. The snapshot must be immutable to clients and included in the booking snapshot contract tests. The professional earning row's provider FK must be checked against this frozen booking snapshot, not against the listing's current owner.
+
+This column and its FK/guard/test are currently missing from the inspected PR foundation and current main discriminator migration. Do not connect settlement or payout until they exist and are verified.
+
 ## Required data contract
 
 ### Professional earning source

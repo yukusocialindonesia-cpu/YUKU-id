@@ -267,6 +267,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   useEffect(() => { void load(); }, [load]);
 
   const loadTeam = useCallback(async () => {
+    try {
     const requestId = ++teamRequestRef.current;
     if (!activeBusiness || !['owner','manager'].includes(activeMembership?.role || '') || activeMembership?.status !== 'active') {
       setTeamMembers([]);
@@ -287,11 +288,20 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       setTeamMembers((data || []) as MerchantMember[]);
     }
     setTeamLoading(false);
+    } catch (cause) {
+      if (requestId === teamRequestRef.current) {
+        setError(cause instanceof Error ? cause.message : 'Daftar anggota gagal dimuat.');
+        setTeamMembers([]);
+      }
+    } finally {
+      if (requestId === teamRequestRef.current) setTeamLoading(false);
+    }
   }, [activeBusiness?.id, activeMembership?.role, activeMembership?.status, user?.id]);
 
   useEffect(() => { void loadTeam(); }, [loadTeam]);
 
   const loadReviewHistory = useCallback(async () => {
+    try {
     const requestId = ++reviewHistoryRequestRef.current;
     if (!activeBusiness || !isOwner) {
       setReviewHistory([]);
@@ -311,11 +321,20 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     if (!historyError) setReviewHistory((data || []) as MerchantReviewEvent[]);
     else setReviewHistory([]);
     setReviewHistoryLoading(false);
+    } catch (cause) {
+      if (requestId === reviewHistoryRequestRef.current) {
+        setReviewHistory([]);
+        setError(cause instanceof Error ? cause.message : 'Riwayat verifikasi gagal dimuat.');
+      }
+    } finally {
+      if (requestId === reviewHistoryRequestRef.current) setReviewHistoryLoading(false);
+    }
   }, [activeBusiness?.id, isOwner, user?.id]);
 
   useEffect(() => { void loadReviewHistory(); }, [loadReviewHistory]);
 
   const loadOfferHistory = useCallback(async () => {
+    try {
     const requestId = ++offerHistoryRequestRef.current;
     if (!activeBusiness || !isOwner) {
       setOfferHistoryRows([]);
@@ -336,6 +355,14 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     if (requestId !== offerHistoryRequestRef.current) return;
     if (!historyError) setOfferHistoryRows((data || []) as MerchantOfferHistory[]);
     else setOfferHistoryRows([]);
+    } catch (cause) {
+      if (requestId === offerHistoryRequestRef.current) {
+        setOfferHistoryRows([]);
+        setError(cause instanceof Error ? cause.message : 'Riwayat promo gagal dimuat.');
+      }
+    } finally {
+      // No separate loading indicator for offer history.
+    }
   }, [activeBusiness?.id, isOwner, offers, user?.id]);
 
   useEffect(() => { void loadOfferHistory(); }, [loadOfferHistory]);

@@ -43,6 +43,19 @@ BEGIN
     FOR UPDATE;
 
     IF v_booking.booking_kind = 'professional_service' THEN
+      -- Never release provider funds unless the matching payment is still held
+      -- and the canonical commission row exists for this exact booking.
+      IF NOT EXISTS (
+        SELECT 1 FROM public.payments p
+        WHERE p.booking_id = v_booking.id
+          AND p.payment_status = 'settled_held'::public.payment_status_type
+      ) OR NOT EXISTS (
+        SELECT 1 FROM public.commission_records cr
+        WHERE cr.booking_id = v_booking.id
+      ) THEN
+        CONTINUE;
+      END IF;
+
       IF v_booking.professional_provider_id_snapshot IS NULL THEN
         RAISE EXCEPTION 'Snapshot penyedia Jasa Profesional tidak tersedia; escrow tidak dapat dilepas.';
       END IF;

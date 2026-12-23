@@ -13,8 +13,10 @@ BEGIN
     AND table_name = 'bookings'
     AND column_name = 'booking_kind';
 
-  IF v_default NOT ILIKE '%activity%' OR NOT v_not_null THEN
-    RAISE EXCEPTION 'Existing/new activity bookings must default to booking_kind=activity.';
+  IF v_default IS NULL
+     OR v_default NOT ILIKE '%activity%'
+     OR v_not_null IS DISTINCT FROM TRUE THEN
+    RAISE EXCEPTION 'Existing/new activity bookings must default to booking_kind=activity and be NOT NULL.';
   END IF;
 
   SELECT count(*) INTO v_trigger_count
@@ -31,7 +33,8 @@ BEGIN
     'public.guard_professional_booking_creation_disabled()'::regprocedure
   ) INTO v_function;
 
-  IF v_function NOT ILIKE '%professional_service%'
+  IF v_function IS NULL
+     OR v_function NOT ILIKE '%professional_service%'
      OR v_function NOT ILIKE '%55000%'
      OR v_function NOT ILIKE '%OLD.booking_kind%' THEN
     RAISE EXCEPTION 'Professional booking guard does not fail closed.';

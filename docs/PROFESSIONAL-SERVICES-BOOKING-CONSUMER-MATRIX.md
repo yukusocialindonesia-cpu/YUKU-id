@@ -513,7 +513,7 @@ A second targeted repository search and source read covered the remaining custom
 
 ### Additional blockers confirmed
 
-1. **Chat authorization:** A Professional booking that has no Activity `talent_id` cannot safely inherit the existing chat participant authorization without a dedicated provider identity check.
+1. **Chat authorization:** A Professional booking may have no Activity `talent_id`; the existing immutable `professional_provider_user_id_snapshot` must be explicitly added to a separately tested participant authorization path before Professional chat is enabled.
 2. **Account lifecycle:** The account-management Edge Function's active-booking counts use `customer_id` and `talent_id`; Professional provider snapshot and Professional project orders must be included before user closure/deletion.
 3. **Reviews:** Current rating sync is Talent-centric. Professional provider reviews must not be silently folded into Activity Talent rating aggregates.
 4. **Notifications:** Booking status and Admin notices need explicit kind-aware recipients and route metadata. A shared booking ID alone does not make an Activity notification payload correct for Professional.
@@ -526,7 +526,7 @@ No chat RLS policy, review trigger, notification trigger, Edge Function, booking
 
 ### Exact authorization and lifecycle definitions checked
 
-- Chat RLS in `20261117181610_yuku_17_booking_chat_messages.sql` uses `bookings.customer_id = auth.uid() OR bookings.talent_id = auth.uid()` for SELECT, INSERT and UPDATE/read-recipient checks. Admin has an additional SELECT path. This is not a generic "booking participant" resolver; Professional provider snapshot identity is not included.
+- Chat RLS in `20261117181610_yuku_17_booking_chat_messages.sql` uses `bookings.customer_id = auth.uid() OR bookings.talent_id = auth.uid()` for SELECT, INSERT and UPDATE/read-recipient checks. Admin has an additional SELECT path. This is not a generic "booking participant" resolver; Although `professional_provider_user_id_snapshot` already exists and is immutable, this RLS predicate does not reference it.
 - Review validation in `20261117181130_yuku_11_reviews_rating_sync.sql` requires the review's `customer_id` and `talent_id` to equal the booking's corresponding Activity fields and requires `bookings.status = 'completed'`. Rating aggregation writes only to `talent_profiles`. Professional review must therefore use a separate target/eligibility and aggregation model or an explicitly reviewed polymorphic contract.
 - Booking status notifications in `20261117181513_yuku_13_auto_notifications_triggers.sql` send provider-side messages to `NEW.talent_id` and use Activity-specific labels/routes (Dashboard Talent / Riwayat Booking). The Admin new-booking trigger is also unconditional for every row inserted into `bookings`. A Professional row must not be allowed to reach these notification functions until they are kind-aware.
 - Chat's message table has a direct FK to `bookings(id)` and is in Supabase Realtime publication. This preserves message identity, but does not fix participant authorization by itself.
@@ -542,7 +542,7 @@ No chat RLS policy, review trigger, notification trigger, Edge Function, booking
 | Customer review submit | Inserts `reviews(booking_id, customer_id, talent_id, rating, review_text)`; requires a completed Activity booking and Talent ID. | Professional reviews need a distinct provider target identity and a completion eligibility rule that only permits review after the Professional completion policy has actually closed the order. Keep existing Activity review payload unchanged. |
 | Incident report submit | Inserts `reports_complaints(reporter_id, reported_user_id, booking_id, category, description)`; reported party is inferred from customer-vs-`talent_id`. | Resolve the counterparty from the booking kind and Professional provider identity. Preserve the shared report/audit workflow only after Admin hold logic becomes kind-aware. |
 | `admin_resolve_report()` | On `p_hold_booking=true`, directly changes the linked booking status to Activity `disputed_hold` when in the legacy Activity statuses. | A report against a Professional order must hold Professional payment/earnings/deliverable state through a dedicated Professional dispute path; never use Activity booking status to simulate a Professional hold. |
-| `booking-chat-attachments` Storage | Private bucket; SELECT/INSERT/DELETE policies authorize only `bookings.customer_id` or `bookings.talent_id`; upload path is booking ID / sender user ID. | Add provider identity authorization to the same booking-bound path only after verifying the Professional booking discriminator and participant. Preserve private bucket, 5 MB limit, image MIME allowlist, sender folder binding, and status restrictions. |
+| `booking-chat-attachments` Storage | Private bucket; SELECT/INSERT/DELETE policies authorize only `bookings.customer_id` or `bookings.talent_id`; upload path is booking ID / sender user ID. | Add `professional_provider_user_id_snapshot` authorization to the same booking-bound path only after verifying the Professional booking discriminator and participant. Preserve private bucket, 5 MB limit, image MIME allowlist, sender folder binding, and status restrictions. |
 | `reports_complaints` schema | `booking_id` is nullable FK to `bookings`; reported party is a user ID; no explicit booking-kind/provider snapshot. | Store/resolve the Professional provider as a user identity with auditable kind context. Keep incident evidence and internal Admin notes private. |
 
 ### Further safety blockers
@@ -553,3 +553,10 @@ No chat RLS policy, review trigger, notification trigger, Edge Function, booking
 4. **Review and report recipient resolution must be server-authoritative.** Do not trust a client-supplied `reported_user_id` or provider identity; resolve both from the immutable booking/order participant snapshot in an RPC or trigger.
 5. No Storage policy, review/report schema, Admin report RPC, BookingHistoryPage query, or Production behavior was changed in this audit.
 
+
+
+### Correction — provider identity snapshot already exists
+
+The earlier matrix wording that could be read as "the Professional provider identity snapshot is absent" is inaccurate. The branch and Production-applied migration `20261223140800_professional_booking_provider_identity_snapshot.sql` add `bookings.professional_provider_user_id_snapshot uuid`, a foreign key to `public.users(id)`, a Professional-row presence constraint (`NOT VALID`), and an immutability trigger. The newer Phase A migration adds the remaining service/category/schedule/scope/policy snapshots and protects those values as well.
+
+The actual integration gap is downstream: current chat message RLS and private attachment Storage policies still authorize only `customer_id` / Activity `talent_id`; review/report recipient resolution and notifications also still use Activity Talent assumptions. Do not add a duplicate provider identity column. Reuse the existing immutable snapshot only after the kind-aware authorization paths and contracts are implemented.

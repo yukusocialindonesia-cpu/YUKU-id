@@ -83,7 +83,7 @@ const toLocalDateTimeInput = (value: string | null) => {
 };
 
 export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
-  const { user, accessSnapshot, refreshRole, isAuthLoading } = useAuth();
+  const { user, accessSnapshot, refreshRole, isAuthLoading, accountStatus } = useAuth();
   const [businesses, setBusinesses] = useState<MerchantBusiness[]>([]);
   const [locations, setLocations] = useState<MerchantLocation[]>([]);
   const [activeBusinessId, setActiveBusinessId] = useState('');
@@ -786,6 +786,27 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
 
         {loading ? (
           <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Merchant Center...</div>
+        ) : (businesses.length === 0 || showCreateBusinessForm) && accountStatus !== 'active' ? (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm sm:p-7">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+              <div>
+                <h2 className="text-base font-extrabold text-amber-950">
+                  {accountStatus === 'pending_verification' ? 'Verifikasi akun diperlukan' : 'Status akun belum dapat dipastikan'}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-amber-900">
+                  {accountStatus === 'pending_verification'
+                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil bisnis Merchant Partner.'
+                    : 'YUKU belum dapat memastikan status akun Anda. Muat ulang halaman atau hubungi Bantuan YUKU sebelum membuat profil bisnis.'}
+                </p>
+                {accountStatus === 'pending_verification' && (
+                  <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="mt-4 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white">
+                    Lanjutkan Verifikasi KTP
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
         ) : businesses.length === 0 || showCreateBusinessForm ? (
           <form onSubmit={createBusiness} className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm sm:p-7">
             <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-slate-900">{businesses.length === 0 ? 'Daftarkan bisnis pertama' : 'Tambah bisnis Merchant Partner'}</h2>{businesses.length > 0 && <button type="button" onClick={() => { setShowCreateBusinessForm(false); setBusinessName(activeBusiness?.business_name || ''); setDescription(activeBusiness?.description || ''); setCategory(activeBusiness?.business_category || ''); setPhone(activeBusiness?.public_phone || ''); setWebsite(activeBusiness?.website_url || ''); }} className="text-xs font-bold text-slate-500">Batal</button>}</div>

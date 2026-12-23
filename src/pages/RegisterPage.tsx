@@ -237,7 +237,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Kami mengirim link konfirmasi ke <strong className="text-slate-800">{email.trim()}</strong>.
-              Klik link tersebut (cek juga folder Spam). Setelah verifikasi dan login, Anda akan melanjutkan pendaftaran bisnis di Merchant Center.
+              {isMerchantOnboarding ? 'Klik link tersebut (cek juga folder Spam). Setelah verifikasi dan login, Anda akan melanjutkan pendaftaran bisnis di Merchant Center.' : 'Klik link tersebut (cek juga folder Spam) sebelum masuk ke YUKU.'}
             </p>
             <ResendConfirmation email={email} startCooldown />
             <button

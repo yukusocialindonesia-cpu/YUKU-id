@@ -3,6 +3,15 @@
 -- Existing listings remain readable; new booking RPCs must validate required fields
 -- according to pricing_unit rather than interpreting free-form descriptions.
 
+ALTER TABLE public.professional_service_applications
+  ADD COLUMN IF NOT EXISTS session_duration_minutes INTEGER,
+  ADD COLUMN IF NOT EXISTS daily_start_time TIME WITHOUT TIME ZONE,
+  ADD COLUMN IF NOT EXISTS daily_end_time TIME WITHOUT TIME ZONE,
+  ADD COLUMN IF NOT EXISTS project_deliverables TEXT,
+  ADD COLUMN IF NOT EXISTS project_included_revisions SMALLINT,
+  ADD COLUMN IF NOT EXISTS project_due_days INTEGER,
+  ADD COLUMN IF NOT EXISTS project_acceptance_criteria TEXT;
+
 ALTER TABLE public.professional_talent_services
   ADD COLUMN IF NOT EXISTS session_duration_minutes INTEGER,
   ADD COLUMN IF NOT EXISTS daily_start_time TIME WITHOUT TIME ZONE,
@@ -86,3 +95,16 @@ COMMENT ON COLUMN public.professional_talent_services.project_due_days IS
   'Expected project delivery window in calendar days from the agreed start.';
 COMMENT ON COLUMN public.professional_talent_services.project_acceptance_criteria IS
   'Customer-visible criteria used for project delivery acceptance and dispute review.';
+
+ALTER TABLE public.professional_service_applications
+  ADD CONSTRAINT professional_applications_session_duration_check
+    CHECK (session_duration_minutes IS NULL OR session_duration_minutes BETWEEN 1 AND 1440) NOT VALID,
+  ADD CONSTRAINT professional_applications_daily_hours_check
+    CHECK (
+      (daily_start_time IS NULL AND daily_end_time IS NULL)
+      OR (daily_start_time IS NOT NULL AND daily_end_time IS NOT NULL AND daily_start_time < daily_end_time)
+    ) NOT VALID,
+  ADD CONSTRAINT professional_applications_project_revisions_check
+    CHECK (project_included_revisions IS NULL OR project_included_revisions BETWEEN 0 AND 100) NOT VALID,
+  ADD CONSTRAINT professional_applications_project_due_days_check
+    CHECK (project_due_days IS NULL OR project_due_days BETWEEN 1 AND 365) NOT VALID;

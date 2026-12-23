@@ -411,3 +411,34 @@ Approved operating rules: provider requests completion; Customer confirms; no re
 ## Production overdue-router scheduler verification — 2026-12-24
 
 A direct read-only query of Production `cron.job` confirms `professional-completion-overdue-router` is active, scheduled every five minutes (`*/5 * * * *`), targets database `postgres`, and executes `SELECT public.route_overdue_professional_completions_to_admin();`. This supersedes any earlier scheduler-not-found observations in historical audit notes. It verifies the scheduled Admin-routing job only; it does not enable Professional booking/payment or establish that settlement, escrow, refund, dispute, or payout integration is complete.
+
+
+## Phase B continuation — branch source verification (2026-12-24)
+
+The current feature-branch tree was enumerated (754 tracked files; tree response was not truncated). A targeted source read was then performed against the following current branch files. This is a source-level compatibility audit only; it does not claim runtime or end-to-end coverage.
+
+### Confirmed frontend coupling from current branch source
+
+| File | Verified legacy assumption | Required Professional compatibility |
+|---|---|---|
+| `src/pages/BookingHistoryPage.tsx` | Booking row type requires `activity_category_id`, `start_time`, and `duration_hours`; query fetches legacy activity category IDs for all rows; card schedule and chat payload render start time and hours. | Discriminate on `booking_kind`; only resolve Activity categories for Activity rows; use Professional immutable title/unit/quantity/time-or-date/scope snapshots; preserve existing customer payment, cancel, report and review behavior. |
+| `src/pages/TalentDashboardPage.tsx` | Booking row type/query and action cards depend on `activity_category_id`, `booking_mode`, `start_time`, and `duration_hours`; booking chat payload also passes the legacy schedule. | Add Professional rows without changing Activity calculations/actions; render unit-specific snapshots and provider-side completion workflow; ensure earnings aggregation uses the Professional ledger only where appropriate. |
+| `src/pages/AdminPage.tsx` | Generic booking list selects `bookings.*`; booking view model requires legacy booking mode, start time and duration; Finance summary displays gross amount. | Admin/support/Finance rows must discriminate by kind and show snapshot context; avoid treating Professional scope or deadlines as Activity start time/hours. |
+| `src/components/chat/BookingChatModal.tsx` | Chat booking summary requires `start_time` and `duration_hours`, and renders an hours suffix. | Accept a discriminated booking summary with Professional title, pricing unit, quantity, and the relevant schedule/deadline; keep booking ID isolation and existing Activity chat rendering. |
+| `src/types/database.ts` | Central `BookingRow` type keeps Activity category, booking mode, start time and duration required. | Extend only after database compatibility contract is stable; retain required Activity fields for Activity rows while modelling Professional snapshots explicitly. |
+| `src/components/booking/QrisCustomerPaymentPanel.tsx`, `BankTransferCustomerPaymentPanel.tsx`, `QrisAdminPanel.tsx` | Payment panels are booking-ID/amount driven; bank transfer instructions display the server-returned gross amount. | Continue using server-returned frozen booking gross; add kind-aware labels/context at parent surfaces; never derive Professional payment amount from the live listing. |
+
+### Repository search scope
+
+The feature-branch Git tree contains relevant booking/payment/escrow/refund/chat files across frontend, Edge Functions and migrations. Targeted repository search additionally surfaced booking consumers in `supabase/functions/account-management/index.ts`, `src/utils/supabaseMarketplace.ts`, `src/pages/AdminPage.tsx`, `src/pages/BookingHistoryPage.tsx`, `src/pages/TalentDashboardPage.tsx`, payment proof panels, booking chat, database types, and the existing booking/payment/escrow/refund/review/notification migrations.
+
+This pass is not yet an exhaustive call-graph audit. In particular, every RPC/view consumer, report/review/export surface, realtime subscription, notification payload, storage access path, and Edge Function must still be traced before changing shared booking triggers or nullability.
+
+### Phase B decision and immediate blockers
+
+1. Do not relax the Activity-required `activity_category_id` or Activity-specific booking insert triggers yet.
+2. Do not route Professional through `create_booking()` or the Activity payment/escrow/refund paths.
+3. Before a Professional booking RPC is written, complete the trigger/function dependency graph and define a type-aware insert path that preserves the Activity branch byte-for-byte in behavior.
+4. Update the consumer matrix and source types in coordinated slices, then add contract tests for both booking kinds and all existing Activity invariants.
+5. Professional booking/payment fail-closed guards remain mandatory until those slices and controlled end-to-end payment/refund/payout tests pass.
+

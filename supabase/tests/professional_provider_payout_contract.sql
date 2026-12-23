@@ -170,6 +170,14 @@ BEGIN
     RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint must use the same integer rounding as the legacy booking ledger.';
   END IF;
 
+  IF position('professional_service' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
+     OR position('professional_provider_earnings' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
+     OR position('talent_earnings' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
+     OR position('professional_provider_id_snapshot' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
+     OR position('reports_complaints' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Escrow release must route Professional Services to the snapshotted provider ledger and preserve legacy Talent behavior with dispute checks.';
+  END IF;
+
   IF position('professional_service' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
      OR position('professional_provider_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0
      OR position('professional_provider_id_snapshot' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0

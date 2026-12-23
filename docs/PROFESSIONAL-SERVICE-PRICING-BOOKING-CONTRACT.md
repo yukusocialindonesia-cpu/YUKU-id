@@ -114,3 +114,24 @@ Use a discriminated booking view model: `activity` or `professional_service`.
 5. Run migration, RLS, concurrency, idempotency, and end-to-end financial tests in a disposable/staging Supabase project.
 
 Until those gates pass, professional-service profiles are discovery and pricing information only; the booking/payment CTA stays disabled.
+
+## Approved professional fee policy (Product decision, 2026-12-23)
+
+YUKU Product has approved one default professional-service split for the first release:
+- Platform fee: **20% of the booking gross**.
+- Provider share: **80% of the booking gross**.
+- Calculate in integer rupiah on the server. Freeze gross, platform fee, provider share, fee-policy identifier/version and currency on the booking at creation.
+- Reconcile: `gross_amount = platform_fee_amount + talent_gross_share`; do not accept client-supplied values.
+- The same 20/80 split applies to direct professional bookings and accepted fixed-price project quotes. Do not silently apply the activity referral reward to professional bookings; referral eligibility/rate remains a separate finance-policy decision.
+- Refunds, cancellations, disputes and payouts must reverse/hold these frozen allocations proportionally and through the existing ledger only. Checkout remains disabled until those paths are implemented and reconciled.
+
+### Project request/quote lifecycle
+
+For `per_project`, do not present an immediate-pay checkout. Use:
+1. Customer submits a project request with required scope, deliverables, expected deadline, delivery mode and acceptance criteria.
+2. Provider reviews and sends a priced quote with frozen scope, amount, deliverables, included revisions and expiry.
+3. Customer accepts or rejects the quote. An accepted quote becomes the immutable project booking contract.
+4. Only after the project acceptance, revision, dispute, cancellation and partial-refund state machine is implemented and tested may the customer pay through the existing YUKU payment route.
+5. Provider submits deliverables; customer accepts, requests an included revision, or opens a dispute. Funds remain held during revisions/disputes. Due date alone never releases escrow.
+
+Until project lifecycle gates pass, project request/quote may be collected as a non-payment lead only if customer/provider permissions and audit trail are implemented; do not create a paid booking or imply escrow protection.

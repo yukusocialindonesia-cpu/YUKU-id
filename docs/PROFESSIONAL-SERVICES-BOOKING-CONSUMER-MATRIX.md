@@ -442,3 +442,54 @@ This pass is not yet an exhaustive call-graph audit. In particular, every RPC/vi
 4. Update the consumer matrix and source types in coordinated slices, then add contract tests for both booking kinds and all existing Activity invariants.
 5. Professional booking/payment fail-closed guards remain mandatory until those slices and controlled end-to-end payment/refund/payout tests pass.
 
+
+
+## Phase B — database trigger and RPC dependency audit (2026-12-24)
+
+This section records the concrete database dependencies found by reading the current branch migrations and the existing Stage D contract test. The Stage D test is important because it asserts the final replayed catalog, not just the presence of a function definition in an old migration.
+
+### Booking INSERT path (Activity-only)
+
+| Order / surface | Database object | Current responsibility | Professional integration requirement |
+|---|---|---|---|
+| 1 | `create_booking()` and `create_booking_for_service(...)` | Existing customer-facing Activity booking RPCs; exact service RPC propagates the selected service identity into the insert-trigger context. | Do not reuse for Professional. Add a separate RPC with provider/listing eligibility, immutable snapshots, idempotency, and schedule locking. |
+| 2 | `trg_assign_booking_service_snapshot` → `assign_booking_service_snapshot()` | Resolves the exact approved active Talent Activity service; rejects missing/ambiguous legacy service matches. | Keep scoped to Activity booking rows; Professional category IDs are a separate taxonomy and must not be resolved against `talent_services`. |
+| 3 | `trg_calculate_booking_financials` → `calculate_booking_financials()` | Expires stale Activity reservations and calculates Activity gross, 20% platform fee, and 80% Talent share from Talent Activity rates. | Must not run the Activity rate lookup for Professional. Any type-aware change must preserve this branch's existing behavior. |
+| 4 | `trg_z_enforce_booking_talent_service_mode` → `enforce_booking_talent_service_mode()` | Enforces Talent profile Online Only / Offline Only / Offline & Online compatibility after service identity assignment. | Professional availability and delivery mode require their own eligibility contract; do not infer them from Talent profile mode. |
+| 5 | `trg_guard_booking_insert_status` → `guard_booking_insert_status()` | Restricts new shared booking rows to `pending_payment`. | Preserve pending-payment-only creation and add Professional-specific state requirements in its own path. |
+
+The existing `supabase/tests/stage_d_service_id_foundation.sql` checks that exact service assignment runs before Activity financial calculation, that the Talent mode guard runs after service assignment, and that the financial trigger remains present. It also checks the settlement, refund, completion, actor, and dispute dependencies below. Do not remove or weaken these invariants as part of Professional rollout.
+
+### Booking UPDATE / completion / refund path
+
+| Object | Current responsibility | Professional integration requirement |
+|---|---|---|
+| `trg_validate_booking_update` → `validate_booking_update()` | Protects Activity financial snapshots and restricts state transitions; later hardening narrows privileged bypasses to trusted database/backend execution. | Extend only with an explicit booking-kind branch; immutable Professional snapshots must remain immutable and Activity rules unchanged. |
+| `trg_guard_booking_status_actor` → `guard_booking_status_actor()` | Validates who may perform lifecycle transitions, two-party completion markers, and report/dispute holds. | Professional completion has its own request/confirm ledger; avoid accidentally routing it through Activity completion status transitions. |
+| `confirm_booking_completion()` | Existing Activity completion RPC and lifecycle. | Keep as Activity-only; Professional completion continues through its dedicated completion-request RPCs and Admin overdue review. |
+| `trg_handle_booking_refund_financials` → `handle_booking_refund_financials()` | Reverses/holds legacy Talent earnings and referral-related financial rows for Activity booking lifecycle outcomes. | Never point Professional refund events at `talent_earnings`; use Professional ledger adjustment/reconciliation records only. |
+| `request_customer_cancellation()`, `admin_process_refund()` and legacy refund RPCs | Existing Activity cancellation/refund and Finance/Admin review path, with later RPC ACL restrictions. | Professional cancellation/refund needs its own policy-aware state machine and audit trail; do not expose or call legacy RPCs for Professional IDs. |
+
+### Payment settlement and escrow path
+
+| Object | Current responsibility | Professional integration requirement |
+|---|---|---|
+| `trg_auto_generate_booking_financial_ledgers` → `auto_generate_booking_financial_ledgers()` on `payments` | On Activity settlement, creates booking-keyed commission, Talent earning, and eligible referral ledger rows from frozen Activity booking amounts. | A shared payment trigger must branch explicitly by booking kind before any Activity ledger insert. Until that exists, Professional payment writes stay blocked. |
+| `settle_booking_payment()`, QRIS proof submission/review RPCs | Existing Activity payment confirmation and QRIS/manual review flow. | Professional needs a coordinated payment route and server-side settlement path; do not point Professional payments to Activity settlement functions. |
+| `process_escrow_release()` and Activity payout/earnings tables | Releases legacy Activity Talent earnings under the existing release rules. | Professional escrow release must operate only on `professional_provider_earnings` and its dedicated payout allocations. |
+| Professional fail-closed payment guard | Rejects Professional payment INSERT/UPDATE while the shared payment trigger and checkout lifecycle are not type-aware. | Keep enabled until QRIS/manual review, payment ledger, refund reversal, escrow, dispute hold, and payout are integrated and tested together. |
+
+### Existing Professional-specific objects that are intentionally separate
+
+- Booking discriminator and creation fail-closed trigger: `trg_guard_professional_booking_creation_disabled`.
+- Completion fail-closed trigger: `trg_guard_professional_booking_completion_disabled`.
+- Payment lifecycle fail-closed guard: `trg_guard_professional_payment_lifecycle_disabled`.
+- Immutable provider identity snapshot guard and Phase A Professional booking snapshot immutability guard.
+- Dedicated Professional quote/order, deliverable, completion, provider earning, payout allocation, and partial-refund reconciliation RPC/table paths.
+
+### Verified conclusion
+
+The existing Stage D SQL contract already asserts the presence and source invariants of the Activity service assignment, Activity financial calculation, payment settlement ledger, booking refund handler, booking actor guard, escrow release, and payout dispute guard. The Professional discriminator contract separately asserts that the Professional booking and completion guards remain attached and enabled, and that the shared Activity payment ledger trigger remains present. These are deliberate compatibility boundaries, not cleanup candidates.
+
+**No shared Activity trigger, Activity RPC, payment settlement function, or Production fail-closed guard was changed in this audit.** The next implementation slice must be a dedicated Professional booking RPC plus isolated insert contract and concurrency tests; only after that should shared consumer/UI adaptation proceed. The complete type-aware payment/refund/escrow integration remains a release blocker.
+

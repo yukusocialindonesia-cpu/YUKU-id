@@ -195,6 +195,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     }
   };
 
+  const payoutRequestKey = useRef<{ fingerprint: string; key: string } | null>(null);
+
   const requestPayout = async () => {
     const amount = Number(payoutAmount);
     if (!Number.isSafeInteger(amount) || amount < 100000) {
@@ -208,18 +210,25 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     setPayoutSubmitting(true);
     setPayoutMessage('');
     try {
+      // Reuse the same idempotency key when a network timeout makes the result
+      // ambiguous; a changed payload receives a fresh key.
+      const fingerprint = JSON.stringify([amount, payoutBankName.trim(), payoutAccountNumber.trim(), payoutAccountHolder.trim()]);
+      if (payoutRequestKey.current?.fingerprint !== fingerprint) {
+        payoutRequestKey.current = { fingerprint, key: crypto.randomUUID() };
+      }
       const { error: rpcError } = await supabase.rpc('request_professional_provider_payout', {
         p_amount: amount,
         p_bank_name: payoutBankName.trim(),
         p_bank_account_number: payoutAccountNumber.trim(),
         p_bank_account_holder_name: payoutAccountHolder.trim(),
-        p_idempotency_key: crypto.randomUUID(),
+        p_idempotency_key: payoutRequestKey.current.key,
       });
       if (rpcError) throw new Error(rpcError.message || 'Permintaan pencairan belum berhasil.');
       setPayoutAmount('');
       setPayoutBankName('');
       setPayoutAccountNumber('');
       setPayoutAccountHolder('');
+      payoutRequestKey.current = null;
       setPayoutMessage('Permintaan pencairan berhasil dikirim dan menunggu pemeriksaan Admin Finance.');
       setRefreshKey((n) => n + 1);
     } catch (err) {

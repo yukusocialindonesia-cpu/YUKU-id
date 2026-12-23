@@ -149,3 +149,27 @@ The additive migration `20261224170000_professional_provider_earnings_ledger` wa
 - The existing Activity payment-ledger trigger remains enabled and unchanged.
 
 This is a foundation-only Production deployment. It does not create Professional bookings, settle QRIS/payments, release escrow, process Professional refunds/reversals, or enable Professional booking/payment CTAs. Those paths remain blocked pending a separate type-aware implementation and full transactional plus Activity regression tests. Do not interpret this foundation migration as authorization to relax the booking guard or reuse Activity financial RPCs.
+
+
+## Production trigger inventory — verified 2026-12-24
+
+A read-only Production inventory confirms that public.bookings still has the following Activity-oriented BEFORE INSERT paths enabled:
+
+- trg_assign_booking_service_snapshot → assign_booking_service_snapshot()
+- trg_assign_booking_talent_snapshot → assign_booking_talent_snapshot()
+- trg_calculate_booking_financials → calculate_booking_financials()
+- trg_enforce_activity_category_booking_mode → enforce_activity_category_booking_mode()
+- trg_enforce_approved_talent_service_for_booking → enforce_approved_talent_service_for_booking()
+- trg_enforce_talent_booking_accepting_flag → enforce_talent_booking_accepting_flag()
+- trg_enforce_talent_booking_availability → enforce_talent_booking_availability()
+- trg_enforce_talent_minimum_booking_hours → enforce_talent_minimum_booking_hours()
+- trg_z_enforce_booking_talent_service_mode → enforce_booking_talent_service_mode()
+
+The table also has Activity/shared status, refund, history, notification, QRIS, and availability triggers. On public.payments, trg_auto_generate_booking_financial_ledgers still calls auto_generate_booking_financial_ledgers() after payment INSERT/UPDATE. That function currently feeds the legacy Activity ledger path.
+
+The Professional fail-closed triggers are present and enabled:
+
+- trg_guard_professional_booking_creation_disabled
+- trg_guard_professional_booking_completion_disabled
+
+**Implementation consequence:** do not simply drop the guard, relax the NOT NULL activity columns, or change only the payment trigger. Before enabling Professional booking, implement and test a booking-kind-aware branch for every affected BEFORE INSERT validator/snapshot/financial trigger, payment settlement and ledger generation, refund reversal, completion/escrow worker, status history, QRIS review, and all RPC/UI consumers. The Activity branch must preserve its current semantics and pass existing Activity regression fixtures. This inventory is a release blocker map, not authorization to change Production transaction behavior.

@@ -633,6 +633,16 @@ BEGIN
     RAISE EXCEPTION 'Professional application structured scope fields are incomplete';
   END IF;
 
+  IF to_regprocedure('public.sync_professional_listing_scope_from_application()') IS NOT NULL
+     AND (
+       position('a.service_description = new.service_description' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.rate_amount = new.rate_amount' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.pricing_unit = new.pricing_unit' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.status in' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+     ) THEN
+    RAISE EXCEPTION 'Professional listing scope sync must match the exact application content under review';
+  END IF;
+
   IF to_regprocedure('public.sync_professional_listing_scope_from_application()') IS NULL
      OR NOT EXISTS (
        SELECT 1 FROM pg_trigger

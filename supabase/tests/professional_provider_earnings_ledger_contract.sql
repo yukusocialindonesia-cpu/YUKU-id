@@ -132,6 +132,17 @@ BEGIN
     RAISE EXCEPTION 'Overdue Professional completion routing must be backend-only';
   END IF;
 
+
+  IF position('round(NEW.gross_earning * 0.20)' IN
+       pg_get_functiondef('public.guard_professional_provider_earning_source()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional ledger must enforce the agreed 20/80 split';
+  END IF;
+
+  IF to_regprocedure('public.guard_professional_booking_creation_disabled()') IS NULL
+     OR to_regprocedure('public.guard_professional_booking_completion_disabled()') IS NULL THEN
+    RAISE EXCEPTION 'Fail-closed Professional booking guards must remain present until end-to-end integration is ready';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

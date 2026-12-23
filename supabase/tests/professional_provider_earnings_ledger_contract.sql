@@ -968,10 +968,13 @@ BEGIN
      OR position('disputed_hold' IN v_finance)=0 THEN
     RAISE EXCEPTION 'Finance escrow decision must control release/hold transitions';
   END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM cron.job WHERE jobname='professional-project-order-overdue-router'
-  ) THEN
-    RAISE EXCEPTION 'Professional project overdue review cron job is missing';
+  -- Minimal local Supabase stacks may omit pg_cron. Production has pg_cron
+  -- enabled; when present, the project router must be registered.
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname='pg_cron')
+     AND NOT EXISTS (
+       SELECT 1 FROM cron.job WHERE jobname='professional-project-order-overdue-router'
+     ) THEN
+    RAISE EXCEPTION 'Professional project overdue review cron job is missing while pg_cron is installed';
   END IF;
 END;
 $project_delivery$;

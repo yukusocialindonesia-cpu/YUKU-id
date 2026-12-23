@@ -25,7 +25,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
       '',
       'Pesan:',
       ticketData.message.trim(),
-    ].join('\\n');
+    ].join('\n');
     const mailto = `mailto:yukufriends@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
     setEmailDraftReady(true);

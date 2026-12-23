@@ -122,7 +122,8 @@ begin
     'project_order_id',v_order_id,
     'status','accepted',
     'agreed_amount',v_quote.offer_amount,
-    'next_step','payment_not_enabled'
+    'next_step','booking_lifecycle_pending',
+    'payment_status','payment_not_enabled'
   );
 end;
 $function$;

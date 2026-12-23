@@ -1161,6 +1161,7 @@ DECLARE
   v_trigger_enabled boolean;
   v_function_definition text;
   v_snapshot_check text;
+  v_snapshot_id_types integer;
 BEGIN
   SELECT count(*) INTO v_column_count
   FROM information_schema.columns
@@ -1195,6 +1196,15 @@ BEGIN
       AND column_name='activity_category_id' AND is_nullable='NO'
   ) THEN
     RAISE EXCEPTION 'Phase A must not relax the legacy Activity category requirement';
+  END IF;
+
+  SELECT count(*) INTO v_snapshot_id_types
+  FROM information_schema.columns
+  WHERE table_schema='public' AND table_name='bookings'
+    AND ((column_name='professional_category_id_snapshot' AND data_type='text')
+      OR (column_name='professional_subcategory_id_snapshot' AND data_type='text'));
+  IF v_snapshot_id_types <> 2 THEN
+    RAISE EXCEPTION 'Professional taxonomy snapshot IDs must match the text primary keys';
   END IF;
 
   SELECT convalidated INTO v_constraint_validated

@@ -1,13 +1,28 @@
 -- Production-applied additive provider identity snapshot for unified bookings.
--- Professional checkout remains disabled by the fail-closed booking guards.
+-- This migration is versioned before the full discriminator migration in GitHub.
+-- Bootstrap the shared discriminator here so a clean chronological replay can
+-- apply the provider constraint first; the later migration adds the remaining
+-- professional booking snapshots and fail-closed guards.
+-- Professional checkout remains disabled throughout.
 
 BEGIN;
 
 ALTER TABLE public.bookings
+  ADD COLUMN IF NOT EXISTS booking_kind text NOT NULL DEFAULT 'activity',
   ADD COLUMN IF NOT EXISTS professional_provider_user_id_snapshot uuid;
 
 DO $migration$
 BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_booking_kind_check'
+  ) THEN
+    ALTER TABLE public.bookings
+      ADD CONSTRAINT bookings_booking_kind_check
+      CHECK (booking_kind IN ('activity', 'professional_service'));
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.bookings'::regclass

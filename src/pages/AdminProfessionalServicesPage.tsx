@@ -293,7 +293,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     const canAccess = canReviewTalent || canReviewFinance;
     setAuthorized(canAccess);
     if (!canAccess) { setLoading(false); return; }
-    if (!canReviewTalent) setActiveQueue('payouts');
+    if (!canReviewTalent) { setActiveQueue('payouts'); setLoading(false); }
     if (canReviewTalent) void load();
     if (canReviewFinance) void loadPayouts();
   }, [isAuthLoading, canReviewTalent, canReviewFinance, load, loadPayouts]);

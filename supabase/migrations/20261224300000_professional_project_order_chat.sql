@@ -37,7 +37,7 @@ LANGUAGE sql
 STABLE
 SECURITY DEFINER
 SET search_path = ''
-AS $
+AS $project_chat_access$
   SELECT EXISTS (
     SELECT 1
     FROM public.professional_project_orders o
@@ -55,7 +55,7 @@ AS $
         ))
       )
   );
-$;
+$project_chat_access$;
 REVOKE ALL ON FUNCTION public.can_access_professional_project_order_chat(uuid, boolean)
   FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.can_access_professional_project_order_chat(uuid, boolean)

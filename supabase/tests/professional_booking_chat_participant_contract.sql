@@ -70,6 +70,15 @@ BEGIN
     RAISE EXCEPTION 'Chat notification must route by booking kind and never include private message text.';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.booking_messages'::regclass
+      AND tgname = 'trg_notify_booking_message_insert'
+      AND tgenabled <> 'D'
+  ) THEN
+    RAISE EXCEPTION 'Booking chat notification trigger must remain attached and enabled.';
+  END IF;
+
   SELECT count(*) INTO v_guard_count
   FROM pg_trigger
   WHERE tgrelid = 'public.bookings'::regclass

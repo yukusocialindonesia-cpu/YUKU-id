@@ -75,9 +75,10 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
   };
 
   const recordDisputeResolution=async(row:CompletionRow)=>{
-    const amount=Number(refundAmounts[row.project_order_id]||'');
+    const rawAmount=refundAmounts[row.project_order_id]||'';
+    const amount=Number(rawAmount);
     const note=(notes['dispute-'+row.project_order_id]||'').trim();
-    if(!Number.isSafeInteger(amount)||amount<0||amount>row.agreed_amount){setError('Nominal refund harus rupiah bulat antara Rp 0 dan nilai proyek.');return;}
+    if(rawAmount.trim()===''||!Number.isSafeInteger(amount)||amount<0||amount>row.agreed_amount){setError('Nominal refund harus rupiah bulat antara Rp 0 dan nilai proyek.');return;}
     if(note.length<5){setError('Alasan keputusan sengketa minimal 5 karakter.');return;}
     setBusyId(row.project_order_id);setError('');setSuccess('');
     const {error}=await (supabase as any).rpc('admin_record_professional_project_order_dispute_resolution',{p_project_order_id:row.project_order_id,p_customer_refund_amount:amount,p_resolution_note:note,p_refund_transfer_reference:null});

@@ -41,8 +41,16 @@ This policy applies to the first-release professional services units (`per_hour`
 
 - `per_hour`: integer hours; start/end and timezone required; initial maximum 12 hours.
 - `per_session`: exactly one session per booking; start/end (or structured duration), timezone and delivery mode required.
-- `per_day`: whole calendar days only for first release; start/end dates and timezone required. No partial-day rounding.
+- `per_day`: whole calendar days only for first release; each booked day covers 09:00–17:00 local time at the service location. The booking stores an IANA timezone derived from the service location and snapshots the start/end dates; no partial-day rounding. The end boundary is 17:00 on the final booked date.
 - `per_project`: excluded from first-release checkout.
+
+## Approved per-day working-hours rule
+
+- One `per_day` quantity means one calendar date of service from 09:00 to 17:00 local time.
+- Multiple days cover 09:00–17:00 on each consecutive booked calendar date; the final day ends at 17:00 local time.
+- The authoritative timezone is the IANA timezone of the service location, not the customer's device timezone. Online services must snapshot the provider's declared service timezone.
+- The booking must snapshot the timezone and local dates and derive UTC instants server-side. A timezone or date change after payment requires the audited reschedule/amendment flow; never rewrite the original contract.
+- The provider's published availability must cover the full 09:00–17:00 window for every booked date. The server must reject a booking when any date is unavailable or overlaps a conflicting reservation.
 
 ## Still unresolved — must block checkout until approved
 

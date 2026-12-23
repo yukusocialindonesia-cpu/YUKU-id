@@ -573,3 +573,8 @@ Added `supabase/migrations/20261224290000_professional_booking_chat_participant_
 - Added `supabase/tests/professional_booking_chat_participant_contract.sql` and wired it into the disposable Supabase migration replay workflow. The contract checks the RLS policy definitions, attachment bucket restrictions, notification routing/privacy, and that Professional booking creation remains fail-closed.
 
 This is a preparation step only. Professional booking creation/payment/completion remain blocked in Production and on the branch. No Production schema or policies were changed. CI on the latest code head is required before considering this branch migration validated.
+
+
+### Project-order messaging boundary
+
+The dedicated Professional project quote/order surfaces currently provide structured quote text, payment proof messages, deliverable provider notes, and Customer revision feedback. The inspected Customer order component and Provider dashboard do not expose a project-order conversation thread. The new kind-aware `booking_messages` work applies only to Professional rows in the shared `bookings` table; it does not create chat for the separate Professional project-order model. Do not attach a project order to a random shared booking ID or treat deliverable notes as private chat. If project-order chat is required, it needs a separate order-scoped message table, participant RLS based on immutable order Customer/provider IDs, private attachment bucket/path rules, notification routing, and Admin evidence-access policy. This is a separately tracked gap, not part of the current chat migration.

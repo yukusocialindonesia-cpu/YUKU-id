@@ -87,7 +87,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#172554] tracking-tight">
-            Buat Akun YUKU
+            {isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Buat Akun YUKU'}
           </h1>
           <p className="text-xs text-slate-500">
             {isProfessionalOnboarding
@@ -222,7 +222,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               disabled={loading}
               className="w-full py-3.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs rounded-2xl shadow-md shadow-blue-900/15 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              <span>{loading ? 'Memproses...' : 'Daftar Akun'}</span>
+              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -233,25 +233,25 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">
-              Satu langkah lagi: konfirmasi email
+              {isMerchantOnboarding ? 'Satu langkah lagi: verifikasi akun Merchant' : 'Satu langkah lagi: konfirmasi email'}
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Kami mengirim link konfirmasi ke <strong className="text-slate-800">{email.trim()}</strong>.
-              Klik link tersebut (cek juga folder Spam) sebelum masuk ke YUKU.
+              Klik link tersebut (cek juga folder Spam). Setelah verifikasi dan login, Anda akan melanjutkan pendaftaran bisnis di Merchant Center.
             </p>
             <ResendConfirmation email={email} startCooldown />
             <button
               onClick={() => onNavigate('/login')}
               className="px-5 py-2.5 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white text-xs font-semibold rounded-xl shadow-md shadow-[#1D4ED8]/15 hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
-              Masuk ke Halaman Login
+              {isMerchantOnboarding ? 'Lanjutkan Pendaftaran Merchant' : 'Masuk ke Halaman Login'}
             </button>
           </div>
         )}
 
         {/* Footer Link */}
         <div className="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
-          Sudah memiliki akun?{' '}
+          {isMerchantOnboarding ? 'Sudah punya akun YUKU?' : 'Sudah memiliki akun?'}{' '}
           <button
             onClick={() => onNavigate('/login')}
             className="text-[#2563EB] font-bold hover:text-[#1D4ED8] hover:underline transition-colors"

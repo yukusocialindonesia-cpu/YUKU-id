@@ -254,7 +254,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       raw.length ? supabase.from('professional_provider_payout_status_history').select('id,payout_request_id,actor_role,from_status,to_status,transfer_reference,note,created_at').in('payout_request_id', raw.map(row => row.id)).order('created_at', { ascending: true }) : Promise.resolve({ data: [], error: null } as any),
     ]);
     if (profilesError || historyError) setPayoutError('Data antrean dimuat, tetapi nama penyedia atau riwayat audit belum berhasil dimuat.');
-    const names = new Map((profiles || []).map((item: any) => [item.user_id, item.display_name]));
+    const names = new Map<string, string>((profiles || []).map((item: any) => [String(item.user_id), String(item.display_name)] as [string, string]));
     setPayoutRows(raw.map(row => ({ ...row, provider_name: names.get(row.provider_id) || 'Penyedia Profesional' })));
     setPayoutHistory((history || []).reduce((acc: Record<string, ProfessionalPayoutHistory[]>, item: ProfessionalPayoutHistory) => {
       (acc[item.payout_request_id] ||= []).push(item); return acc;

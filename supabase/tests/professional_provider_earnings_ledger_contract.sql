@@ -783,9 +783,9 @@ DECLARE
   v_create_definition text;
 BEGIN
   IF to_regclass('public.professional_project_order_payments') IS NULL
-     OR to_regclass('public.professional_project_order_earnings') IS NULL
-     OR to_regclass('public.professional_project_order_finance_events') IS NULL THEN
-    RAISE EXCEPTION 'Dedicated Professional project payment/earning/event tables are missing';
+     OR to_regclass('public.professional_project_order_finance_events') IS NULL
+     OR to_regclass('public.professional_provider_earnings') IS NULL THEN
+    RAISE EXCEPTION 'Professional project payment/event tables or shared provider earnings ledger are missing';
   END IF;
 
   IF NOT EXISTS (
@@ -793,18 +793,16 @@ BEGIN
     WHERE oid = 'public.professional_project_order_payments'::regclass AND relrowsecurity
   ) OR NOT EXISTS (
     SELECT 1 FROM pg_class
-    WHERE oid = 'public.professional_project_order_earnings'::regclass AND relrowsecurity
+    WHERE oid = 'public.professional_project_order_finance_events'::regclass AND relrowsecurity
   ) OR NOT EXISTS (
     SELECT 1 FROM pg_class
-    WHERE oid = 'public.professional_project_order_finance_events'::regclass AND relrowsecurity
+    WHERE oid = 'public.professional_provider_earnings'::regclass AND relrowsecurity
   ) THEN
     RAISE EXCEPTION 'Professional project finance tables must have RLS enabled';
   END IF;
 
   IF has_table_privilege('anon','public.professional_project_order_payments','SELECT')
      OR has_table_privilege('authenticated','public.professional_project_order_payments','SELECT')
-     OR has_table_privilege('anon','public.professional_project_order_earnings','SELECT')
-     OR has_table_privilege('authenticated','public.professional_project_order_earnings','SELECT')
      OR has_table_privilege('anon','public.professional_project_order_finance_events','SELECT')
      OR has_table_privilege('authenticated','public.professional_project_order_finance_events','SELECT') THEN
     RAISE EXCEPTION 'Professional project finance records must not be directly readable by client roles';
@@ -848,7 +846,9 @@ BEGIN
     RAISE EXCEPTION 'Professional QRIS proof submission must enforce ownership, scoped evidence path, and review status';
   END IF;
 
-  IF position('has_admin_permission(''finance'')' IN v_review_definition) = 0
+  IF position('insert into public.professional_provider_earnings' IN v_review_definition) = 0
+     OR position('project_order_id' IN v_review_definition) = 0
+     OR position('has_admin_permission(''finance'')' IN v_review_definition) = 0
      OR position('v_order.agreed_amount <> v_payment.amount' IN v_review_definition) = 0
      OR position('round(v_payment.amount::numeric * 0.20)' IN v_review_definition) = 0
      OR position('held_in_escrow' IN v_review_definition) = 0
@@ -880,3 +880,33 @@ BEGIN
   END IF;
 END;
 $test$;
+
+
+-- Project-origin earnings must feed the same payout ledger, while preserving
+-- the original booking-origin source contract.
+DO $project_ledger$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='professional_provider_earnings'
+      AND column_name='project_order_id'
+  ) THEN
+    RAISE EXCEPTION 'Shared Professional earnings ledger lacks project_order_id source';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.professional_provider_earnings'::regclass
+      AND conname='professional_provider_earnings_exactly_one_source_check'
+  ) THEN
+    RAISE EXCEPTION 'Shared Professional earnings ledger must enforce exactly one source';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.professional_provider_earnings'::regclass
+      AND tgname='trg_guard_professional_provider_earning_source'
+      AND tgenabled <> 'D'
+  ) THEN
+    RAISE EXCEPTION 'Shared Professional earnings source guard must remain enabled';
+  END IF;
+END;
+$project_ledger$;

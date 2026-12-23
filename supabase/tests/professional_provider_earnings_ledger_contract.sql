@@ -152,6 +152,54 @@ BEGIN
     RAISE EXCEPTION 'Fail-closed Professional booking guards must remain present until end-to-end integration is ready';
   END IF;
 
+  -- The guard functions existing is not enough: their live triggers must remain
+  -- attached and enabled, otherwise Professional inserts can reach Activity-only
+  -- NOT NULL columns and financial triggers.
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'bookings'
+      AND t.tgname = 'trg_guard_professional_booking_creation_disabled'
+      AND t.tgenabled IN ('O', 'A')
+      AND NOT t.tgisinternal
+      AND pg_get_triggerdef(t.oid) ILIKE '%BEFORE INSERT OR UPDATE OF booking_kind%'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking-creation fail-closed trigger must remain enabled for inserts and booking-kind changes';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'bookings'
+      AND t.tgname = 'trg_guard_professional_booking_completion_disabled'
+      AND t.tgenabled IN ('O', 'A')
+      AND NOT t.tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Professional completion fail-closed trigger must remain enabled';
+  END IF;
+
+  -- The shared payment trigger is Activity-ledger aware but not yet safe for
+  -- Professional settlement. Keep it intact while Professional checkout is gated.
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'payments'
+      AND t.tgname = 'trg_auto_generate_booking_financial_ledgers'
+      AND t.tgenabled IN ('O', 'A')
+      AND NOT t.tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Existing shared payment ledger trigger is missing or disabled; Activity payment regression risk';
+  END IF;
+
 
   IF position('actor_type' IN pg_get_functiondef(
        'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0

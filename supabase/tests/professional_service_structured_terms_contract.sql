@@ -4,6 +4,7 @@
 DO $test$
 DECLARE
   v_missing TEXT[];
+  v_approval_definition TEXT;
 BEGIN
   SELECT array_agg(required.name)
     INTO v_missing
@@ -20,8 +21,10 @@ BEGIN
     SELECT 1
     FROM information_schema.columns c
     WHERE c.table_schema = 'public'
-      AND c.table_name = 'professional_talent_services'
+      AND c.table_name IN ('professional_talent_services','professional_service_applications')
       AND c.column_name = required.name
+    GROUP BY required.name
+    HAVING count(DISTINCT c.table_name) = 2
   );
 
   IF v_missing IS NOT NULL THEN

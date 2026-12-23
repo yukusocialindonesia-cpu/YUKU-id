@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power, Camera, Upload } from 'lucide-react';
+import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power, Camera, Upload, Wallet, Banknote } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
@@ -11,6 +11,8 @@ interface ProviderProfile { user_id: string; display_name: string; city: string;
 interface Application { id: string; subcategory_id: string; status: string; admin_note: string | null; created_at: string; service_city: string; rate_amount: number; pricing_unit: string; }
 interface Listing { id: string; subcategory_id: string; approval_status: string; is_active: boolean; service_city: string; rate_amount: number; pricing_unit: string; service_description: string; delivery_modes: string[]; }
 interface ServiceLabel { id: string; title: string; }
+interface ProfessionalEarning { id: string; gross_amount: number; platform_fee_amount: number; provider_share_amount: number; held_amount: number; available_amount: number; allocated_amount: number; paid_amount: number; status: string; created_at: string; }
+interface ProfessionalPayout { id: string; payout_number: string; amount: number; payout_status: string; bank_name: string; created_at: string; payout_reference: string | null; admin_note: string | null; }
 interface ApplicationHistory { id: string; application_id: string; from_status: string | null; to_status: string; admin_note: string | null; actor_role: 'applicant' | 'admin' | 'system'; created_at: string; }
 
 const statusLabel: Record<string,string> = {
@@ -40,11 +42,20 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [profileDraft, setProfileDraft] = useState({display_name:'',city:'',headline:'',bio:''});
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileMessage, setProfileMessage] = useState('');
+  const [earnings, setEarnings] = useState<ProfessionalEarning[]>([]);
+  const [payouts, setPayouts] = useState<ProfessionalPayout[]>([]);
+  const [financeError, setFinanceError] = useState('');
+  const [payoutAmount, setPayoutAmount] = useState('');
+  const [bankName, setBankName] = useState('');
+  const [bankAccountNumber, setBankAccountNumber] = useState('');
+  const [bankAccountHolder, setBankAccountHolder] = useState('');
+  const [payoutSubmitting, setPayoutSubmitting] = useState(false);
+  const [payoutMessage, setPayoutMessage] = useState('');
 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true); setError('');
-    const [profileResult, applicationResult, listingResult, categoryResult, pendingProfileResult] = await Promise.all([
+    const [profileResult, applicationResult, listingResult, categoryResult, pendingProfileResult, earningsResult, payoutsResult] = await Promise.all([
       supabase.from('professional_provider_profiles')
         .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
         .eq('user_id', user.id).maybeSingle(),
@@ -58,6 +69,12 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         .select('professional_service_subcategories(id,title)'),
       supabase.from('professional_provider_profile_pending_changes')
         .select('display_name,city,headline,bio,updated_at').eq('provider_id', user.id).maybeSingle(),
+      supabase.from('professional_provider_earnings')
+        .select('id,gross_amount,platform_fee_amount,provider_share_amount,held_amount,available_amount,allocated_amount,paid_amount,status,created_at')
+        .eq('provider_id', user.id).order('created_at', { ascending: false }).limit(100),
+      supabase.from('professional_provider_payout_requests')
+        .select('id,payout_number,amount,payout_status,bank_name,created_at,payout_reference,admin_note')
+        .eq('provider_id', user.id).order('created_at', { ascending: false }).limit(50),
     ]);
     const applicationIds = (applicationResult.data || []).map((item: any) => item.id);
     const { data: historyData, error: historyError } = applicationIds.length
@@ -68,6 +85,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           .order('id', { ascending: true })
       : { data: [] as any[], error: null };
     const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, pendingProfileResult.error, historyError].filter(Boolean);
+    setFinanceError(earningsResult.error || payoutsResult.error ? 'Data pendapatan/pencairan belum tersedia. Pastikan migrasi ledger Jasa Profesional sudah diterapkan.' : '');
+    setEarnings((earningsResult.data || []) as ProfessionalEarning[]);
+    setPayouts((payoutsResult.data || []) as ProfessionalPayout[]);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setApplicationHistory((historyData || []).reduce((acc: Record<string, ApplicationHistory[]>, entry: ApplicationHistory) => {
       (acc[entry.application_id] ||= []).push(entry);
@@ -159,6 +179,32 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const approved = listings.filter((item) => item.approval_status === 'approved');
   const active = approved.filter((item) => item.is_active);
   const pending = applications.filter((item) => ['pending','under_review','needs_revision'].includes(item.status)).length;
+  const heldEarnings = earnings.reduce((sum, item) => sum + Number(item.held_amount || 0), 0);
+  const availableEarnings = earnings.reduce((sum, item) => sum + Number(item.available_amount || 0), 0);
+  const allocatedEarnings = earnings.reduce((sum, item) => sum + Number(item.allocated_amount || 0), 0);
+  const paidEarnings = earnings.reduce((sum, item) => sum + Number(item.paid_amount || 0), 0);
+  const formatRupiah = (value: number) => `Rp ${Math.max(0, Math.trunc(value)).toLocaleString('id-ID')}`;
+  const submitPayoutRequest = async () => {
+    if (!user || payoutSubmitting) return;
+    const amount = Number(payoutAmount.replace(/[^0-9]/g, ''));
+    if (!Number.isSafeInteger(amount) || amount <= 0 || amount > availableEarnings) { setPayoutMessage('Nominal harus berupa rupiah bulat dan tidak melebihi saldo tersedia.'); return; }
+    setPayoutSubmitting(true); setPayoutMessage('');
+    const { data, error: requestError } = await supabase.rpc('request_professional_provider_payout', {
+      p_amount: amount,
+      p_bank_name: bankName.trim(),
+      p_bank_account_number: bankAccountNumber.trim(),
+      p_bank_account_holder_name: bankAccountHolder.trim(),
+      p_idempotency_key: crypto.randomUUID(),
+    });
+    if (requestError || !data) {
+      setPayoutMessage(requestError?.message || 'Permintaan pencairan belum berhasil dikirim.');
+    } else {
+      setPayoutMessage('Permintaan pencairan berhasil diajukan. Admin Finance akan memprosesnya; transfer bank belum otomatis dilakukan.');
+      setPayoutAmount(''); setBankName(''); setBankAccountNumber(''); setBankAccountHolder('');
+      setRefreshKey((n) => n + 1);
+    }
+    setPayoutSubmitting(false);
+  };
 
   if (isAuthLoading || loading) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><p className="mx-auto max-w-xl text-sm text-slate-500">Memuat dashboard jasa profesional...</p></main>;
   if (!user) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional</h1><p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk melihat pengajuan dan layanan profesional.</p><button onClick={() => onNavigate('/login')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Masuk</button></section></main>;
@@ -238,7 +284,31 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
               {item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-blue-50 p-4"><div className="flex items-center gap-2 text-xs font-extrabold text-blue-900"><Clock3 className="h-4 w-4"/> Pemesanan & pendapatan</div><p className="mt-2 text-[11px] leading-relaxed text-blue-900">Belum ditampilkan sebagai fitur aktif. Sistem booking dan pembayaran Jasa Profesional belum terintegrasi dengan aman ke alur transaksi YUKU, jadi dashboard tidak menampilkan angka pesanan atau pendapatan palsu.</p></section>
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center gap-2"><Wallet className="h-4 w-4 text-violet-700"/><h2 className="text-sm font-extrabold text-slate-900">Pendapatan & pencairan</h2></div>
+        <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Angka berikut dibaca dari ledger Jasa Profesional. Saldo tertahan belum dapat dicairkan sampai booking selesai dan lolos pemeriksaan sengketa.</p>
+        {financeError ? <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900">{financeError}</div> : <>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="rounded-xl bg-amber-50 p-3"><p className="text-[10px] text-amber-800">Tertahan di escrow</p><p className="mt-1 text-sm font-extrabold text-amber-950">{formatRupiah(heldEarnings)}</p></div>
+            <div className="rounded-xl bg-emerald-50 p-3"><p className="text-[10px] text-emerald-800">Tersedia</p><p className="mt-1 text-sm font-extrabold text-emerald-950">{formatRupiah(availableEarnings)}</p></div>
+            <div className="rounded-xl bg-slate-50 p-3"><p className="text-[10px] text-slate-600">Dalam proses pencairan</p><p className="mt-1 text-sm font-extrabold text-slate-900">{formatRupiah(allocatedEarnings)}</p></div>
+            <div className="rounded-xl bg-slate-50 p-3"><p className="text-[10px] text-slate-600">Sudah dibayarkan</p><p className="mt-1 text-sm font-extrabold text-slate-900">{formatRupiah(paidEarnings)}</p></div>
+          </div>
+          {profile?.review_status === 'approved' && availableEarnings > 0 && <div className="mt-4 rounded-xl border border-violet-100 p-3">
+            <h3 className="text-xs font-extrabold text-slate-900">Ajukan pencairan</h3>
+            <p className="mt-1 text-[10px] text-slate-500">Permintaan akan dialokasikan dari saldo tersedia. Transfer tetap diproses manual oleh Admin Finance.</p>
+            <label className="mt-3 block text-[10px] font-semibold text-slate-600">Nominal (rupiah)<input inputMode="numeric" value={payoutAmount} onChange={e => setPayoutAmount(e.target.value.replace(/[^0-9]/g, ''))} placeholder="Contoh: 250000" className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900"/></label>
+            <label className="mt-2 block text-[10px] font-semibold text-slate-600">Nama bank<input value={bankName} onChange={e => setBankName(e.target.value)} maxLength={100} placeholder="Nama bank" className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900"/></label>
+            <label className="mt-2 block text-[10px] font-semibold text-slate-600">Nomor rekening<input inputMode="numeric" value={bankAccountNumber} onChange={e => setBankAccountNumber(e.target.value.replace(/[^0-9]/g, ''))} maxLength={40} placeholder="Nomor rekening" className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900"/></label>
+            <label className="mt-2 block text-[10px] font-semibold text-slate-600">Nama pemilik rekening sesuai identitas terverifikasi<input value={bankAccountHolder} onChange={e => setBankAccountHolder(e.target.value)} maxLength={150} placeholder="Nama lengkap sesuai identitas" className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900"/></label>
+            <button type="button" disabled={payoutSubmitting || !payoutAmount || !bankName.trim() || !bankAccountNumber.trim() || !bankAccountHolder.trim()} onClick={() => void submitPayoutRequest()} className="mt-3 w-full rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{payoutSubmitting ? 'Mengirim permintaan...' : 'Ajukan pencairan'}</button>
+          </div>}
+          {payoutMessage && <p role="status" className="mt-3 rounded-xl bg-slate-50 p-3 text-[10px] text-slate-700">{payoutMessage}</p>}
+          <div className="mt-4"><h3 className="text-xs font-extrabold text-slate-900">Riwayat pencairan</h3>
+            {payouts.length === 0 ? <p className="mt-2 text-[10px] text-slate-500">Belum ada permintaan pencairan.</p> : <div className="mt-2 space-y-2">{payouts.map(item => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div><p className="text-[10px] font-bold text-slate-800">{item.payout_number}</p><p className="mt-1 text-xs font-extrabold text-slate-900">{formatRupiah(Number(item.amount))}</p></div><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{({requested:'Menunggu Admin',processing:'Diproses',completed:'Selesai',rejected:'Ditolak',failed:'Gagal',cancelled:'Dibatalkan'} as Record<string,string>)[item.payout_status] || item.payout_status}</span></div><p className="mt-1 text-[9px] text-slate-500">{item.bank_name} · {new Date(item.created_at).toLocaleString('id-ID')}</p>{item.payout_reference && <p className="mt-1 text-[9px] text-slate-600">Referensi transfer: {item.payout_reference}</p>}{item.admin_note && <p className="mt-1 rounded-lg bg-amber-50 p-2 text-[9px] text-amber-900">Catatan Admin: {item.admin_note}</p>}</article>)}</div>}
+          </div>
+        </>}
+      </section>
       <div className="flex flex-wrap gap-2"><button onClick={() => setRefreshKey((n) => n+1)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/> Perbarui data</button><button onClick={() => onNavigate('/jasa-profesional')} className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Lihat katalog jasa</button></div>
     </div>
   </main>;

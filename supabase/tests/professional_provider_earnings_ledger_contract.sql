@@ -721,3 +721,54 @@ BEGIN
 
 END;
 $test$;
+
+
+-- Accepted project quotes must produce an immutable order snapshot, while
+-- payment remains explicitly disabled until its separate lifecycle is built.
+DO $test$
+DECLARE v_accept_definition text;
+BEGIN
+  IF to_regclass('public.professional_project_orders') IS NULL THEN
+    RAISE EXCEPTION 'Accepted Professional quotes must persist a project-order snapshot';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_project_orders'
+      AND c.relrowsecurity
+  ) THEN
+    RAISE EXCEPTION 'Professional project orders must have RLS enabled';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.professional_project_orders', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_project_orders', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_project_orders', 'INSERT')
+  THEN
+    RAISE EXCEPTION 'Professional project order snapshots must not be directly accessible to client roles';
+  END IF;
+
+  v_accept_definition := lower(pg_get_functiondef('public.accept_professional_quote_offer(uuid)'::regprocedure));
+  IF position('insert into public.professional_project_orders' in v_accept_definition) = 0
+     OR position('payment_not_enabled' in v_accept_definition) = 0
+     OR position('project_order_id' in v_accept_definition) = 0
+  THEN
+    RAISE EXCEPTION 'Quote acceptance must persist an order snapshot and remain fail-closed for payment';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.bookings'::regclass
+      AND tgname = 'trg_guard_professional_booking_creation_disabled'
+      AND tgenabled <> 'D'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.payments'::regclass
+      AND tgname = 'trg_guard_professional_payment_lifecycle_disabled'
+      AND tgenabled <> 'D'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking/payment guards must remain enabled';
+  END IF;
+END;
+$test$;

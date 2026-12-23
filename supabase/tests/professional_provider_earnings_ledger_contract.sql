@@ -1099,8 +1099,9 @@ BEGIN
      OR position('has_admin_permission(''finance'')' IN v_confirm)=0
      OR position('refund_transfer_recorded_at' IN v_confirm)=0
      OR position('allocated_payout_amount<>0' IN v_confirm)=0
-     OR position('partial_refund_transfer_confirmed' IN v_confirm)=0
+     OR position('partial_refund_reconciled' IN v_confirm)=0
      OR position('funds_remain_held' IN v_confirm)=0
+     OR position('professional_provider_earning_adjustments' IN v_confirm)=0
      OR position('status=''refunded''' IN v_confirm)=0 THEN
     RAISE EXCEPTION 'Refund transfer confirmation must be Finance-only, idempotent, reject allocated balances, and keep partial refunds held';
   END IF;
@@ -1114,3 +1115,32 @@ BEGIN
   END IF;
 END;
 $project_refund_transfer$;
+
+
+-- Partial refund reconciliation must reduce provider payout availability without
+-- mutating the immutable original gross earning snapshot.
+DO $project_partial_refund_ledger$
+DECLARE v_payout text; v_summary text; v_confirm text;
+BEGIN
+  IF to_regclass('public.professional_provider_earning_adjustments') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_class
+       WHERE oid='public.professional_provider_earning_adjustments'::regclass AND relrowsecurity
+     )
+     OR has_table_privilege('anon','public.professional_provider_earning_adjustments','SELECT')
+     OR has_table_privilege('authenticated','public.professional_provider_earning_adjustments','SELECT') THEN
+    RAISE EXCEPTION 'Provider earning adjustments must be private and RLS protected';
+  END IF;
+  v_payout:=lower(pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure));
+  v_summary:=lower(pg_get_functiondef('public.get_my_professional_provider_finance_summary()'::regprocedure));
+  v_confirm:=lower(pg_get_functiondef('public.admin_confirm_professional_project_order_refund_transfer(uuid,text)'::regprocedure));
+  IF position('professional_provider_earning_adjustments' IN v_payout)=0
+     OR position('adjusted_amount' IN v_payout)=0
+     OR position('professional_provider_earning_adjustments' IN v_summary)=0
+     OR position('partial_refund_reconciled' IN v_confirm)=0
+     OR position('status=''available_for_payout''' IN v_confirm)=0
+     OR position('status=''partially_refunded''' IN v_confirm)=0 THEN
+    RAISE EXCEPTION 'Partial refund must be applied to provider available balance and payout allocation only after transfer confirmation';
+  END IF;
+END;
+$project_partial_refund_ledger$;

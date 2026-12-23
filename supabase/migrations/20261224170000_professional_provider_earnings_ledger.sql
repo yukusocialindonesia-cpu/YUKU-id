@@ -502,7 +502,7 @@ BEGIN
   ) VALUES (
     p_booking_id, v_booking.status::text, v_booking.status::text, v_actor,
     'Penyedia Profesional mengajukan penyelesaian; menunggu konfirmasi Customer. Dana tetap ditahan.',
-    'professional_provider'
+    'user'
   );
   RETURN v_request_id;
 END;
@@ -544,7 +544,7 @@ BEGIN
   ) VALUES (
     v_request.booking_id, 'in_progress', 'in_progress', v_actor,
     'Customer mengonfirmasi penyelesaian Profesional; menunggu pemeriksaan Finance. Dana tetap ditahan.',
-    'customer'
+    'user'
   );
   RETURN TRUE;
 END;
@@ -602,7 +602,7 @@ BEGIN
     RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance yang dapat meninjau penyelesaian Profesional.'
       USING ERRCODE = '42501';
   END IF;
-  IF p_decision NOT IN ('approve','reject')
+  IF p_decision IS NULL OR p_decision NOT IN ('approve','reject')
      OR char_length(trim(coalesce(p_admin_note,''))) < 5
      OR char_length(trim(p_admin_note)) > 2000 THEN
     RAISE EXCEPTION 'Keputusan atau catatan Admin tidak valid.' USING ERRCODE = '22023';

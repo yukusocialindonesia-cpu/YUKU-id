@@ -60,7 +60,7 @@ A dedicated professional booking RPC must:
 
 - The existing financial ledger remains the single source of truth.
 - The booking row's frozen gross, platform fee, and provider share must reconcile exactly to the payment amount and ledger entries.
-- Fee calculation must use a versioned policy. The currently documented 20% platform / 80% provider split must not be assumed for all future service classes without product approval.
+- Approved first-release professional fee policy: 20% YUKU / 80% provider for direct hourly/session/day bookings and accepted fixed-price project quotes. Calculate server-side in integer rupiah and freeze the policy identifier/version and allocations. This does not change activity calculations.
 - Settlement remains server-only and idempotent.
 - Refund, cancellation, dispute, chargeback, and payout holds must operate on the same booking aggregate and reverse/hold the correct frozen allocations.
 - Provider listing edits after booking creation must not change any existing booking amount or scope.
@@ -68,7 +68,7 @@ A dedicated professional booking RPC must:
 
 ## Completion and acceptance
 
-- Hourly/session/day bookings need a clear service-completed signal and customer confirmation or the existing YUKU fallback/auto-completion policy.
+- Direct hourly/session/day bookings: provider submits a completion request; only the authenticated booking-owning customer may explicitly confirm completion through a server-side transition. No timer, provider-only action, or customer silence may complete the booking or release escrow. Disputes, refunds and financial holds block release. Activity completion remains unchanged.
 - Project bookings need deliverable submission evidence, an acceptance window, a revision path limited to the agreed included revisions, and a dispute path.
 - Do not auto-release project escrow solely because a due date elapsed. Define a reviewed acceptance/timeout policy first.
 - Keep evidence and identity documents in private storage; never place them in public buckets.

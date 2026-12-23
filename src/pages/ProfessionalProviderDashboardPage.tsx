@@ -13,6 +13,10 @@ interface Listing { id: string; subcategory_id: string; approval_status: string;
 interface ServiceLabel { id: string; title: string; }
 interface QuoteRequest { id: string; service_id: string; customer_brief: string; status: string; offer_amount: number | null; offer_message: string | null; created_at: string; }
 interface QuoteDraft { amount: string; message: string; }
+interface FinancePayout { id: string; payout_number: string; amount: number; status: string; rejection_reason: string | null; created_at: string; paid_at: string | null; }
+interface FinanceCompletion { id: string; booking_id: string; status: string; submitted_at: string; customer_response_deadline: string; customer_confirmed_at: string | null; }
+interface FinanceDeliverable { id: string; booking_id: string; version: number; status: string; submitted_at: string; customer_decision_at: string | null; customer_feedback: string | null; updated_at: string; }
+interface FinanceSummary { available_balance: number; held_balance: number; disputed_balance: number; paid_out_total: number; pending_payout_total: number; payout_requests: FinancePayout[]; completion_requests: FinanceCompletion[]; project_deliverables: FinanceDeliverable[]; }
 
 const statusLabel: Record<string,string> = {
   pending: 'Menunggu pemeriksaan', under_review: 'Sedang diperiksa',
@@ -27,7 +31,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [listings, setListings] = useState<Listing[]>([]);
-  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);
+  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);\n  const [financeSummary, setFinanceSummary] = useState<FinanceSummary | null>(null);\n  const [financeError, setFinanceError] = useState('');
   const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});
   const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
   const [quoteActionError, setQuoteActionError] = useState('');
@@ -51,7 +55,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     }
     setLoading(true); setError('');
     try {
-      const [profileResult, applicationResult, listingResult, categoryResult, quoteResult] = await Promise.all([
+      const [profileResult, applicationResult, listingResult, categoryResult, quoteResult, financeResult] = await Promise.all([
         supabase.from('professional_provider_profiles')
           .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
           .eq('user_id', user.id).maybeSingle(),
@@ -84,7 +88,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       setProfile(profileResult.data as ProviderProfile | null);
       setApplications((applicationResult.data || []) as Application[]);
       setListings((listingResult.data || []) as Listing[]);
-      setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
+      setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);\n      if (financeResult.error) {\n        setFinanceSummary(null);\n        setFinanceError('Ringkasan saldo belum tersedia. Pembayaran Jasa Profesional tetap terkunci sampai alur transaksi lengkap diaktifkan.');\n      } else {\n        setFinanceSummary(financeResult.data as FinanceSummary);\n        setFinanceError('');\n      }
       const nextLabels: Record<string,string> = {};
       (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
       setLabels(nextLabels);
@@ -279,7 +283,30 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-blue-50 p-4"><div className="flex items-center gap-2 text-xs font-extrabold text-blue-900"><Clock3 className="h-4 w-4"/> Pemesanan & pendapatan</div><p className="mt-2 text-[11px] leading-relaxed text-blue-900">Belum ditampilkan sebagai fitur aktif. Sistem booking dan pembayaran Jasa Profesional belum terintegrasi dengan aman ke alur transaksi YUKU, jadi dashboard tidak menampilkan angka pesanan atau pendapatan palsu.</p></section>
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900"><Clock3 className="h-4 w-4 text-violet-700"/> Saldo & transaksi Profesional</div>
+        {financeError ? <p className="mt-3 rounded-xl bg-blue-50 p-3 text-[11px] leading-relaxed text-blue-900">{financeError}</p> : financeSummary ? <>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="rounded-xl bg-emerald-50 p-3"><p className="text-[10px] text-emerald-800">Tersedia</p><p className="mt-1 text-base font-extrabold text-emerald-900">Rp {Number(financeSummary.available_balance || 0).toLocaleString('id-ID')}</p></div>
+            <div className="rounded-xl bg-amber-50 p-3"><p className="text-[10px] text-amber-800">Ditahan</p><p className="mt-1 text-base font-extrabold text-amber-900">Rp {Number(financeSummary.held_balance || 0).toLocaleString('id-ID')}</p></div>
+            <div className="rounded-xl bg-rose-50 p-3"><p className="text-[10px] text-rose-800">Dalam sengketa</p><p className="mt-1 text-base font-extrabold text-rose-900">Rp {Number(financeSummary.disputed_balance || 0).toLocaleString('id-ID')}</p></div>
+            <div className="rounded-xl bg-violet-50 p-3"><p className="text-[10px] text-violet-800">Sudah dicairkan</p><p className="mt-1 text-base font-extrabold text-violet-900">Rp {Number(financeSummary.paid_out_total || 0).toLocaleString('id-ID')}</p></div>
+          </div>
+          <p className="mt-2 text-[10px] text-slate-500">Permintaan pencairan yang masih diproses: Rp {Number(financeSummary.pending_payout_total || 0).toLocaleString('id-ID')}. Saldo ditampilkan dari ledger server; dana ditahan dan dana sengketa tidak dapat dicairkan.</p>
+          <div className="mt-4">
+            <h3 className="text-xs font-extrabold text-slate-800">Riwayat pencairan</h3>
+            {financeSummary.payout_requests.length === 0 ? <p className="mt-2 rounded-lg bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada permintaan pencairan.</p> : <div className="mt-2 space-y-2">{financeSummary.payout_requests.map((item) => <article key={item.id} className="rounded-lg border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-[11px] font-bold text-slate-800">{item.payout_number}</p><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{item.status === 'requested' ? 'Menunggu Admin' : item.status === 'processing' ? 'Diproses' : item.status === 'paid' ? 'Dibayar' : 'Ditolak'}</span></div><p className="mt-1 text-xs font-extrabold text-violet-800">Rp {Number(item.amount).toLocaleString('id-ID')}</p><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')}{item.paid_at ? ' · Dibayar '+new Date(item.paid_at).toLocaleString('id-ID') : ''}</p>{item.rejection_reason && <p className="mt-2 text-[10px] text-rose-700">Alasan: {item.rejection_reason}</p>}</article>)}</div>}
+          </div>
+          <div className="mt-4">
+            <h3 className="text-xs font-extrabold text-slate-800">Penyelesaian layanan</h3>
+            {financeSummary.completion_requests.length === 0 ? <p className="mt-2 rounded-lg bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada permintaan penyelesaian.</p> : <div className="mt-2 space-y-2">{financeSummary.completion_requests.map((item) => <article key={item.id} className="rounded-lg border border-slate-100 p-3"><p className="text-[10px] font-bold text-slate-800">Booking {item.booking_id.slice(0,8).toUpperCase()}</p><p className="mt-1 text-[10px] text-slate-600">{item.status === 'awaiting_customer' ? 'Menunggu konfirmasi Customer' : item.status === 'admin_review_required' ? 'Masuk pemeriksaan Admin' : item.status === 'customer_confirmed_pending_finance' ? 'Menunggu pemeriksaan Finance' : item.status === 'admin_approved_pending_finance' ? 'Disetujui Admin · menunggu proses Finance' : item.status === 'admin_rejected' ? 'Ditolak Admin' : item.status}</p><p className="mt-1 text-[10px] text-slate-400">Batas respons Customer: {new Date(item.customer_response_deadline).toLocaleString('id-ID')}</p></article>)}</div>}
+          </div>
+          <div className="mt-4">
+            <h3 className="text-xs font-extrabold text-slate-800">Hasil proyek & revisi</h3>
+            {financeSummary.project_deliverables.length === 0 ? <p className="mt-2 rounded-lg bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada hasil proyek yang dikirim.</p> : <div className="mt-2 space-y-2">{financeSummary.project_deliverables.map((item) => <article key={item.id} className="rounded-lg border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-[10px] font-bold text-slate-800">Booking {item.booking_id.slice(0,8).toUpperCase()} · Versi {item.version}</p><span className="text-[9px] font-bold text-slate-600">{item.status === 'submitted' ? 'Menunggu Customer' : item.status === 'revision_requested' ? 'Perlu revisi' : 'Diterima · menunggu Finance'}</span></div>{item.customer_feedback && <p className="mt-2 text-[10px] text-amber-800">Catatan Customer: {item.customer_feedback}</p>}</article>)}</div>}
+          </div>
+        </> : <p className="mt-3 text-[11px] text-slate-500">Belum ada data saldo Profesional.</p>}
+      </section>
       <div className="flex flex-wrap gap-2"><button onClick={() => setRefreshKey((n) => n+1)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/> Perbarui data</button><button onClick={() => onNavigate('/jasa-profesional')} className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Lihat katalog jasa</button></div>
     </div>
   </main>;

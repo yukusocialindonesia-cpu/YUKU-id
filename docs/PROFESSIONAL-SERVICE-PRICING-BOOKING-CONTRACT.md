@@ -8,6 +8,15 @@ Professional services must use the existing YUKU booking, payment, escrow, commi
 
 Keep the existing activity booking path behaviorally unchanged. Professional services are a second booking kind with their own validated pricing and immutable snapshots.
 
+## Simple customer-facing rule (approved product direction, 2026-12-23)
+
+The customer must see only two booking actions across YUKU:
+
+1. **Pesan Sekarang** — for any service whose total price can be calculated and shown before checkout. This includes professional `per_hour`, `per_session`, and `per_day` listings with a clear rate and quantity, as well as activity bookings. The UI may label the price as a rate or package, but must not introduce separate customer booking flows.
+2. **Minta Penawaran** — only for `per_project` services whose final price depends on the customer's scope. The customer submits the project brief; the provider returns one priced quote; the customer accepts or rejects it. Do not create a paid booking or collect payment until the quote and the project acceptance/revision/dispute lifecycle are fully implemented and tested.
+
+Do not expose separate customer concepts for "harga langsung" versus "harga tetap". Both are simply **Pesan Sekarang** when the final amount is known. Keep the existing activity booking behavior unchanged. This is a product-facing simplification; it does not bypass the technical release gates below.
+
 ## Pricing units (MVP contract)
 
 | Unit | Customer quantity | Required scheduling/scope data | Amount |

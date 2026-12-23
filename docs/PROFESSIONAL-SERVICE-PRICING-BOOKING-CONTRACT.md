@@ -135,9 +135,9 @@ The branch now adds a dedicated manual-QRIS proof/review path for accepted per_p
 
 - Customer can request a QRIS payment intent only for their own accepted project order and only while the Admin-managed QRIS setting is active.
 - Proof submission is scoped to the authenticated customer's private-storage path and enters Finance review.
-- Finance approval verifies the immutable order/payment amount and creates a dedicated 20/80 held accounting snapshot. The provider's 80% remains held; approval does not make it withdrawable.
+- Finance approval verifies the immutable order/payment amount and creates a 20/80 held row in the existing `professional_provider_earnings` ledger. The existing provider finance summary and payout allocation engine therefore see the same balance; held earnings remain ineligible for payout until a separate release decision.
 - Finance rejection leaves the order unpaid and permits a corrected proof submission.
 - Client roles have no direct table access; the RPCs enforce customer ownership and Finance permission.
 - Existing shared Activity booking/payment guards and Activity ledger triggers remain unchanged.
 
-This is an integration slice, not permission to launch checkout. The order-level held entry is not yet connected to the existing provider payout allocation engine, project deliverable/revision acceptance, dispute resolution, or actual refund execution. Do not enable customer-facing checkout or claim production readiness until those paths and the private storage bucket/policies are implemented and end-to-end tested. The migration is branch-only pending CI and staging verification.
+This is an integration slice, not permission to launch checkout. Project-order earnings now share the existing Professional payout ledger, but they are not eligible for payout while held. The project-order lifecycle is not yet connected to deliverable/revision acceptance, dispute resolution, or actual refund execution. The existing booking-based completion and deliverable RPCs cannot be called with a project_order_id and remain separate. Do not enable customer-facing checkout or claim production readiness until those paths and the private storage bucket/policies are implemented and end-to-end tested. The migration is branch-only pending CI and staging verification.

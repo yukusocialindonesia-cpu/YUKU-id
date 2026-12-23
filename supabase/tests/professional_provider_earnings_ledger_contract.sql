@@ -635,12 +635,28 @@ BEGIN
 
   IF to_regprocedure('public.sync_professional_listing_scope_from_application()') IS NOT NULL
      AND (
-       position('a.service_description = new.service_description' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       position('a.applicant_id = new.provider_id' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.subcategory_id = new.subcategory_id' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.service_description = new.service_description' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.experience_years = new.experience_years' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.service_city is not distinct from new.service_city' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('a.delivery_modes = new.delivery_modes' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('a.rate_amount = new.rate_amount' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('a.pricing_unit = new.pricing_unit' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('a.status in' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('row_security' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) > 0
      ) THEN
-    RAISE EXCEPTION 'Professional listing scope sync must match the exact application content under review';
+    RAISE EXCEPTION 'Professional listing scope sync must match all reviewed application fields and avoid explicit row-security bypass';
+  END IF;
+
+  IF to_regprocedure('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure) IS NOT NULL
+     AND (
+       position('insert into public.professional_talent_services' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure))) = 0
+       OR position('update public.professional_service_applications' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure))) = 0
+       OR position('insert into public.professional_talent_services' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure)))
+          > position('update public.professional_service_applications' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure)))
+     ) THEN
+    RAISE EXCEPTION 'Admin approval must publish while the selected application is still reviewable so the scope-sync trigger can match it';
   END IF;
 
   IF to_regprocedure('public.sync_professional_listing_scope_from_application()') IS NULL

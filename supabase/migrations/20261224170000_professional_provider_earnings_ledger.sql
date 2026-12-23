@@ -668,4 +668,224 @@ REVOKE ALL ON FUNCTION public.admin_review_professional_completion(uuid,text,tex
 GRANT EXECUTE ON FUNCTION public.admin_review_professional_completion(uuid,text,text) TO authenticated;
 
 
+
+
+-- Project-based Professional delivery and revision lifecycle.
+-- Acceptance remains pending Finance; this workflow never releases escrow.
+CREATE TABLE IF NOT EXISTS public.professional_project_deliverables (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id uuid NOT NULL UNIQUE REFERENCES public.bookings(id) ON DELETE RESTRICT,
+  provider_user_id uuid NOT NULL REFERENCES public.professional_provider_profiles(user_id) ON DELETE RESTRICT,
+  customer_user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE RESTRICT,
+  version integer NOT NULL DEFAULT 1 CHECK (version > 0),
+  delivery_note text NOT NULL CHECK (char_length(trim(delivery_note)) BETWEEN 10 AND 5000),
+  evidence_urls text[] NOT NULL DEFAULT ARRAY[]::text[],
+  status text NOT NULL DEFAULT 'submitted'
+    CHECK (status IN ('submitted','revision_requested','customer_accepted_pending_finance')),
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  customer_decision_at timestamptz,
+  customer_feedback text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (cardinality(evidence_urls) <= 10),
+  CHECK (status <> 'customer_accepted_pending_finance' OR customer_decision_at IS NOT NULL)
+);
+
+CREATE TABLE IF NOT EXISTS public.professional_project_deliverable_events (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  deliverable_id uuid NOT NULL REFERENCES public.professional_project_deliverables(id) ON DELETE RESTRICT,
+  booking_id uuid NOT NULL REFERENCES public.bookings(id) ON DELETE RESTRICT,
+  actor_user_id uuid REFERENCES public.users(id) ON DELETE SET NULL,
+  event_type text NOT NULL CHECK (event_type IN ('submitted','revision_requested','resubmitted','accepted')),
+  version integer NOT NULL CHECK (version > 0),
+  note text,
+  evidence_urls text[] NOT NULL DEFAULT ARRAY[]::text[],
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_professional_project_deliverables_provider
+  ON public.professional_project_deliverables(provider_user_id, status, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_professional_project_deliverables_customer
+  ON public.professional_project_deliverables(customer_user_id, status, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_professional_project_deliverable_events_booking
+  ON public.professional_project_deliverable_events(booking_id, created_at);
+
+ALTER TABLE public.professional_project_deliverables ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.professional_project_deliverable_events ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.professional_project_deliverables, public.professional_project_deliverable_events FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.professional_project_deliverables, public.professional_project_deliverable_events TO service_role;
+
+CREATE OR REPLACE FUNCTION public.submit_professional_project_deliverable(
+  p_booking_id uuid,
+  p_delivery_note text,
+  p_evidence_urls text[] DEFAULT ARRAY[]::text[]
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_booking public.bookings%ROWTYPE;
+  v_deliverable public.professional_project_deliverables%ROWTYPE;
+  v_id uuid;
+  v_event text;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
+  END IF;
+  IF char_length(trim(coalesce(p_delivery_note,''))) NOT BETWEEN 10 AND 5000
+     OR coalesce(cardinality(p_evidence_urls),0) > 10
+     OR EXISTS (
+       SELECT 1 FROM unnest(coalesce(p_evidence_urls,ARRAY[]::text[])) AS x(url)
+       WHERE length(x.url) > 2048 OR x.url !~ '^https://'
+     ) THEN
+    RAISE EXCEPTION 'Catatan atau bukti hasil proyek tidak valid.' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT * INTO v_booking
+  FROM public.bookings
+  WHERE id = p_booking_id
+  FOR UPDATE;
+  IF NOT FOUND
+     OR v_booking.booking_kind <> 'professional_service'
+     OR v_booking.professional_provider_user_id_snapshot <> v_actor
+     OR v_booking.status::text <> 'in_progress'
+     OR NOT EXISTS (
+       SELECT 1 FROM public.professional_talent_services s
+       WHERE s.id = v_booking.professional_talent_service_id
+         AND s.pricing_unit = 'per_project'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM public.payments p
+       WHERE p.booking_id = p_booking_id
+         AND p.payment_status::text = 'settled_held'
+     ) THEN
+    RAISE EXCEPTION 'Hanya penyedia pada proyek Profesional aktif dengan dana tertahan yang dapat mengirim hasil.' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT * INTO v_deliverable
+  FROM public.professional_project_deliverables
+  WHERE booking_id = p_booking_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    INSERT INTO public.professional_project_deliverables(
+      booking_id, provider_user_id, customer_user_id, delivery_note, evidence_urls
+    ) VALUES (
+      p_booking_id, v_actor, v_booking.customer_id, trim(p_delivery_note),
+      coalesce(p_evidence_urls,ARRAY[]::text[])
+    ) RETURNING id INTO v_id;
+    v_event := 'submitted';
+    SELECT * INTO v_deliverable FROM public.professional_project_deliverables WHERE id = v_id;
+  ELSE
+    IF v_deliverable.provider_user_id <> v_actor
+       OR v_deliverable.status <> 'revision_requested' THEN
+      RAISE EXCEPTION 'Hasil proyek hanya dapat dikirim ulang setelah Customer meminta revisi.' USING ERRCODE = '55000';
+    END IF;
+    UPDATE public.professional_project_deliverables
+       SET version = version + 1,
+           delivery_note = trim(p_delivery_note),
+           evidence_urls = coalesce(p_evidence_urls,ARRAY[]::text[]),
+           status = 'submitted',
+           submitted_at = now(),
+           customer_decision_at = NULL,
+           customer_feedback = NULL,
+           updated_at = now()
+     WHERE id = v_deliverable.id
+     RETURNING * INTO v_deliverable;
+    v_id := v_deliverable.id;
+    v_event := 'resubmitted';
+  END IF;
+
+  INSERT INTO public.professional_project_deliverable_events(
+    deliverable_id, booking_id, actor_user_id, event_type, version, note, evidence_urls
+  ) VALUES (
+    v_id, p_booking_id, v_actor, v_event, v_deliverable.version,
+    trim(p_delivery_note), coalesce(p_evidence_urls,ARRAY[]::text[])
+  );
+  RETURN v_id;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.customer_decide_professional_project_deliverable(
+  p_deliverable_id uuid,
+  p_decision text,
+  p_feedback text DEFAULT NULL
+)
+RETURNS text
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_deliverable public.professional_project_deliverables%ROWTYPE;
+  v_new_status text;
+  v_event text;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
+  END IF;
+  IF p_decision NOT IN ('request_revision','accept')
+     OR (p_decision = 'request_revision'
+         AND char_length(trim(coalesce(p_feedback,''))) NOT BETWEEN 5 AND 2000)
+     OR char_length(trim(coalesce(p_feedback,''))) > 2000 THEN
+    RAISE EXCEPTION 'Keputusan atau catatan revisi tidak valid.' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT * INTO v_deliverable
+  FROM public.professional_project_deliverables
+  WHERE id = p_deliverable_id
+  FOR UPDATE;
+  IF NOT FOUND OR v_deliverable.customer_user_id <> v_actor THEN
+    RAISE EXCEPTION 'Hasil proyek tidak ditemukan.' USING ERRCODE = '42501';
+  END IF;
+  IF v_deliverable.status <> 'submitted' THEN
+    RAISE EXCEPTION 'Hasil proyek ini tidak sedang menunggu keputusan Customer.' USING ERRCODE = '55000';
+  END IF;
+
+  IF p_decision = 'accept' THEN
+    v_new_status := 'customer_accepted_pending_finance';
+    v_event := 'accepted';
+  ELSE
+    v_new_status := 'revision_requested';
+    v_event := 'revision_requested';
+  END IF;
+
+  UPDATE public.professional_project_deliverables
+     SET status = v_new_status,
+         customer_decision_at = now(),
+         customer_feedback = nullif(trim(coalesce(p_feedback,'')),''),
+         updated_at = now()
+   WHERE id = p_deliverable_id;
+
+  INSERT INTO public.professional_project_deliverable_events(
+    deliverable_id, booking_id, actor_user_id, event_type, version, note, evidence_urls
+  ) VALUES (
+    p_deliverable_id, v_deliverable.booking_id, v_actor, v_event,
+    v_deliverable.version, nullif(trim(coalesce(p_feedback,'')),''), v_deliverable.evidence_urls
+  );
+
+  INSERT INTO public.booking_status_history(
+    booking_id, previous_status, new_status, changed_by_user_id, notes, actor_type
+  ) VALUES (
+    v_deliverable.booking_id, 'in_progress', 'in_progress', v_actor,
+    CASE WHEN p_decision = 'accept'
+      THEN 'Customer menerima hasil proyek Profesional; menunggu Finance. Dana tetap ditahan.'
+      ELSE 'Customer meminta revisi hasil proyek Profesional. Dana tetap ditahan.'
+    END,
+    'user'
+  );
+  RETURN v_new_status;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.submit_professional_project_deliverable(uuid,text,text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.submit_professional_project_deliverable(uuid,text,text[]) TO authenticated;
+REVOKE ALL ON FUNCTION public.customer_decide_professional_project_deliverable(uuid,text,text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.customer_decide_professional_project_deliverable(uuid,text,text) TO authenticated;
+
+
 COMMIT;

@@ -16,6 +16,7 @@ interface QuoteDraft { amount: string; message: string; }
 interface FinancePayout { id: string; payout_number: string; amount: number; status: string; rejection_reason: string | null; created_at: string; paid_at: string | null; }
 interface FinanceCompletion { id: string; booking_id: string; status: string; submitted_at: string; customer_response_deadline: string; customer_confirmed_at: string | null; }
 interface FinanceDeliverable { id: string; booking_id: string; version: number; status: string; submitted_at: string; customer_decision_at: string | null; customer_feedback: string | null; updated_at: string; }
+interface ProjectOrder { id: string; customer_brief: string; agreed_amount: number; project_deliverables: string[]; included_revisions: number; acceptance_criteria: string | null; status: string; customer_response_deadline: string | null; paymentStatus: string; latestDeliverable: { id: string; version: number; status: string; customer_feedback: string | null } | null; }
 interface FinanceSummary { available_balance: number; held_balance: number; disputed_balance: number; paid_out_total: number; pending_payout_total: number; payout_requests: FinancePayout[]; completion_requests: FinanceCompletion[]; project_deliverables: FinanceDeliverable[]; }
 
 const statusLabel: Record<string,string> = {
@@ -33,6 +34,11 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [listings, setListings] = useState<Listing[]>([]);
   const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);
   const [financeSummary, setFinanceSummary] = useState<FinanceSummary | null>(null);
+  const [projectOrders, setProjectOrders] = useState<ProjectOrder[]>([]);
+  const [projectNotes, setProjectNotes] = useState<Record<string,string>>({});
+  const [projectFiles, setProjectFiles] = useState<Record<string,File[]>>({});
+  const [projectSubmitId, setProjectSubmitId] = useState<string | null>(null);
+  const [projectSubmitMessage, setProjectSubmitMessage] = useState('');
   const [financeError, setFinanceError] = useState('');
   const [payoutAmount, setPayoutAmount] = useState('');
   const [payoutBankName, setPayoutBankName] = useState('');
@@ -63,7 +69,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     }
     setLoading(true); setError('');
     try {
-      const [profileResult, applicationResult, listingResult, categoryResult, quoteResult, financeResult] = await Promise.all([
+      const [profileResult, applicationResult, listingResult, categoryResult, quoteResult, financeResult, projectOrderResult] = await Promise.all([
         supabase.from('professional_provider_profiles')
           .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
           .eq('user_id', user.id).maybeSingle(),
@@ -79,6 +85,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
           .eq('provider_id', user.id).order('created_at', { ascending: false }),
         supabase.rpc('get_my_professional_provider_finance_summary'),
+        supabase.from('professional_project_orders').select('id,customer_brief,agreed_amount,project_deliverables,included_revisions,acceptance_criteria,status,customer_response_deadline').eq('provider_id', user.id).order('created_at', { ascending: false }),
       ]);
       if (requestId !== loadRequestId.current) return;
       const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
@@ -88,6 +95,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         listingResult.error && 'daftar layanan',
         categoryResult.error && 'kategori layanan',
         !quoteTableUnavailable && quoteResult.error && 'permintaan penawaran',
+        projectOrderResult.error && projectOrderResult.error.code !== '42P01' && projectOrderResult.error.code !== 'PGRST205' && 'pesanan proyek',
       ].filter(Boolean);
       if (failedSections.length) {
         setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setLabels({});
@@ -98,6 +106,16 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       setApplications((applicationResult.data || []) as Application[]);
       setListings((listingResult.data || []) as Listing[]);
       setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
+      const projectRows = projectOrderResult.error ? [] : (projectOrderResult.data || []) as any[];
+      if (projectRows.length) {
+        const orderIds = projectRows.map((row) => row.id);
+        const [paymentRows, deliverableRows] = await Promise.all([
+          supabase.from('professional_project_order_payments').select('project_order_id,status').in('project_order_id', orderIds),
+          supabase.from('professional_project_order_deliverables').select('id,project_order_id,version,status,customer_feedback').in('project_order_id', orderIds).order('version', { ascending: false }),
+        ]);
+        if (paymentRows.error || deliverableRows.error) throw new Error('Status pembayaran atau hasil proyek belum dapat dimuat.');
+        setProjectOrders(projectRows.map((row) => ({...row,paymentStatus: paymentRows.data?.find((p) => p.project_order_id === row.id)?.status || 'unpaid',latestDeliverable: deliverableRows.data?.find((d) => d.project_order_id === row.id) || null})) as ProjectOrder[]);
+      } else setProjectOrders([]);
       if (financeResult.error) {
         setFinanceSummary(null);
         setFinanceError('Ringkasan saldo belum tersedia. Pembayaran Jasa Profesional tetap terkunci sampai alur transaksi lengkap diaktifkan.');
@@ -172,6 +190,30 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     } finally { setTogglingId(null); }
   };
 
+  const submitProjectDeliverable = async (order: ProjectOrder) => {
+    if (!user || projectSubmitId) return;
+    const note = (projectNotes[order.id] || '').trim();
+    const files = projectFiles[order.id] || [];
+    if (note.length < 10 || files.length > 10) { setProjectSubmitMessage('Ringkasan hasil minimal 10 karakter dan maksimal 10 bukti.'); return; }
+    setProjectSubmitId(order.id); setProjectSubmitMessage('');
+    const paths: string[] = [];
+    try {
+      for (const file of files) {
+        if (file.size > 20 * 1024 * 1024 || !['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)) throw new Error('Bukti harus JPG, PNG, WebP, atau PDF dengan ukuran maksimal 20 MB per file.');
+        const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-100) || 'evidence';
+        const storagePath = user.id + '/' + order.id + '/' + crypto.randomUUID() + '-' + safeName;
+        const { error } = await supabase.storage.from('professional-project-deliverables').upload(storagePath, file, { upsert: false, contentType: file.type });
+        if (error) throw error;
+        paths.push(storagePath);
+      }
+      const { data, error } = await supabase.rpc('submit_professional_project_order_deliverable', { p_project_order_id: order.id, p_provider_note: note, p_evidence_paths: paths });
+      if (error) throw error;
+      if (!data?.success) throw new Error('Hasil proyek belum berhasil dikirim.');
+      setProjectNotes((current) => ({ ...current, [order.id]: '' })); setProjectFiles((current) => ({ ...current, [order.id]: [] }));
+      setProjectSubmitMessage('Hasil proyek berhasil dikirim. Customer memiliki waktu 24 jam untuk merespons.'); setRefreshKey((value) => value + 1);
+    } catch (error) { if (paths.length) await supabase.storage.from('professional-project-deliverables').remove(paths); setProjectSubmitMessage(error instanceof Error ? error.message : 'Hasil proyek gagal dikirim.'); }
+    finally { setProjectSubmitId(null); }
+  };
   const submitQuoteOffer = async (quote: QuoteRequest) => {
     const draft = quoteDrafts[quote.id];
     const amount = Number(draft?.amount);
@@ -342,6 +384,20 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
 
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <h2 className="text-sm font-extrabold text-slate-900">Pesanan proyek profesional</h2>
+        <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Kirim hasil kerja dan bukti sesuai ruang lingkup yang disepakati. Customer memiliki 24 jam untuk merespons. Dana tetap ditahan sampai keputusan Finance.</p>
+        {projectOrders.length === 0 ? <p className="mt-3 rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500">Belum ada pesanan proyek.</p> : <div className="mt-3 space-y-3">{projectOrders.map((order) => <article key={order.id} className="rounded-xl border border-slate-200 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-900">Proyek · {order.id.slice(0,8).toUpperCase()}</p><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{order.status === "in_progress" ? "Sedang dikerjakan" : order.status === "customer_review" ? "Menunggu Customer" : order.status === "admin_review_required" ? "Pemeriksaan Admin" : order.status === "completion_review" ? "Pemeriksaan Finance" : order.status === "completed" ? "Selesai" : order.status === "disputed_hold" ? "Dana ditahan · sengketa" : order.status}</span></div>
+          <p className="mt-2 text-[11px] text-slate-600">{order.customer_brief}</p>
+          <p className="mt-1 text-[10px] text-slate-500">Nilai kesepakatan: Rp {Number(order.agreed_amount).toLocaleString("id-ID")} · Pembayaran: {order.paymentStatus === "settled_held" ? "Terverifikasi · dana ditahan" : order.paymentStatus === "released_to_provider" ? "Dana dilepas Finance" : order.paymentStatus === "pending_review" ? "Menunggu verifikasi QRIS" : order.paymentStatus}</p>
+          {order.project_deliverables?.length > 0 && <ul className="mt-2 list-disc pl-5 text-[10px] text-slate-600">{order.project_deliverables.map((item,index)=><li key={index}>{item}</li>)}</ul>}
+          {order.acceptance_criteria && <p className="mt-2 text-[10px] text-slate-500">Kriteria penerimaan: {order.acceptance_criteria}</p>}
+          {order.latestDeliverable && <div className="mt-2 rounded-lg bg-slate-50 p-2 text-[10px]"><p className="font-bold text-slate-700">Hasil versi {order.latestDeliverable.version}: {order.latestDeliverable.status === "submitted" ? "Menunggu Customer" : order.latestDeliverable.status === "revision_requested" ? "Revisi diminta" : "Diterima · menunggu Finance"}</p>{order.latestDeliverable.customer_feedback && <p className="mt-1 text-amber-800">Catatan Customer: {order.latestDeliverable.customer_feedback}</p>}</div>}
+          {order.status === "in_progress" && order.paymentStatus === "settled_held" && <div className="mt-3 space-y-2"><textarea value={projectNotes[order.id] || ""} onChange={(event)=>setProjectNotes((current)=>({...current,[order.id]:event.target.value}))} rows={3} maxLength={4000} placeholder="Ringkasan hasil kerja (minimal 10 karakter)" className="w-full rounded-lg border border-slate-200 p-2.5 text-xs"/><label className="block text-[10px] font-semibold text-slate-600">Bukti hasil (maksimal 10 file, JPG/PNG/WebP/PDF, 20 MB per file)<input type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={(event)=>setProjectFiles((current)=>({...current,[order.id]:Array.from(event.target.files || [])}))} className="mt-2 block w-full text-[10px]"/></label><button type="button" disabled={projectSubmitId===order.id} onClick={()=>void submitProjectDeliverable(order)} className="rounded-lg bg-[#6819C8] px-4 py-2.5 text-[11px] font-bold text-white disabled:opacity-50">{projectSubmitId===order.id ? "Mengirim hasil…" : "Kirim hasil proyek"}</button></div>}
+        </article>)}</div>}
+        {projectSubmitMessage && <p role="status" className="mt-3 rounded-lg bg-blue-50 p-3 text-[10px] text-blue-900">{projectSubmitMessage}</p>}
+      </section>
       <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900"><Clock3 className="h-4 w-4 text-violet-700"/> Saldo & transaksi Profesional</div>
         {financeError ? <p className="mt-3 rounded-xl bg-blue-50 p-3 text-[11px] leading-relaxed text-blue-900">{financeError}</p> : financeSummary ? <>

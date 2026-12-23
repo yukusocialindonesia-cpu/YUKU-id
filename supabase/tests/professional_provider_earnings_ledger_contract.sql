@@ -35,6 +35,15 @@ BEGIN
     RAISE EXCEPTION 'Professional earnings ledger must not be readable by client roles';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.professional_provider_earnings'::regclass
+      AND tgname = 'trg_guard_professional_provider_earning_source'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Professional earnings ledger must validate its booking beneficiary and financial snapshots';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

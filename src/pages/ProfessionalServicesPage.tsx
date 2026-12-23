@@ -55,46 +55,75 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
   const [loading, setLoading] = useState(true);
   const [providerError, setProviderError] = useState('');
   const providerSectionRef = useRef<HTMLElement>(null);
+  const loadRequestRef = useRef(0);
 
   const load = async () => {
+    const requestId = ++loadRequestRef.current;
     setLoading(true);
-    const { data, error: fetchError } = await supabase
-      .from('professional_service_categories')
-      .select('id, title, description, icon_name, sort_order, professional_service_subcategories(id, title, description, verification_level, delivery_modes, sort_order)')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true })
-      .order('sort_order', { referencedTable: 'professional_service_subcategories', ascending: true })
-      .eq('professional_service_subcategories.is_active', true);
+    setProviderError('');
 
-    // Always show the complete service taxonomy, even before its database migration exists.
-    const liveGroups = !fetchError && data?.length ? data as ServiceGroup[] : PROFESSIONAL_SERVICES_CATALOG as ServiceGroup[];
-    setGroups(liveGroups);
+    try {
+      const { data, error: fetchError } = await supabase
+        .from('professional_service_categories')
+        .select('id, title, description, icon_name, sort_order, professional_service_subcategories(id, title, description, verification_level, delivery_modes, sort_order)')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('sort_order', { referencedTable: 'professional_service_subcategories', ascending: true })
+        .eq('professional_service_subcategories.is_active', true);
 
-    const professionalProviders = await supabase
-      .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))', { count: 'exact' })
-      .eq('approval_status', 'approved')
-      .eq('provider.is_profile_complete', true)
-      .eq('provider.review_status', 'approved')
-      .eq('subcategory.is_active', true)
-      .eq('subcategory.category.is_active', true)
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .range(0, PROVIDER_PAGE_SIZE - 1);
+      if (requestId !== loadRequestRef.current) return;
 
-    setProviderError(professionalProviders.error ? 'Daftar penyedia belum dapat dimuat. Coba lagi sebentar.' : '');
-    setProviderCount(professionalProviders.error ? 0 : (professionalProviders.count || 0));
-    const normalized = (professionalProviders.data || []).map((row: any) => ({
-      ...row,
-      provider: Array.isArray(row.provider) ? row.provider[0] : row.provider,
-      subcategory: Array.isArray(row.subcategory) ? row.subcategory[0] : row.subcategory,
-    }));
-    setProviders(normalized as ProviderItem[]);
-    setLoading(false);
+      // Keep the local taxonomy as a fallback, but never treat a failed provider
+      // query as an empty catalogue.
+      const liveGroups = !fetchError && data?.length
+        ? data as ServiceGroup[]
+        : PROFESSIONAL_SERVICES_CATALOG as ServiceGroup[];
+      setGroups(liveGroups);
+
+      const professionalProviders = await supabase
+        .from('professional_talent_services')
+        .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))', { count: 'exact' })
+        .eq('approval_status', 'approved')
+        .eq('provider.is_profile_complete', true)
+        .eq('provider.review_status', 'approved')
+        .eq('subcategory.is_active', true)
+        .eq('subcategory.category.is_active', true)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(0, PROVIDER_PAGE_SIZE - 1);
+
+      if (requestId !== loadRequestRef.current) return;
+
+      if (professionalProviders.error) {
+        setProviderError('Daftar penyedia belum dapat dimuat. Coba lagi sebentar.');
+        setProviderCount(0);
+        setProviders([]);
+        return;
+      }
+
+      const normalized = (professionalProviders.data || []).map((row: any) => ({
+        ...row,
+        provider: Array.isArray(row.provider) ? row.provider[0] : row.provider,
+        subcategory: Array.isArray(row.subcategory) ? row.subcategory[0] : row.subcategory,
+      }));
+      setProviderCount(professionalProviders.count || 0);
+      setProviders(normalized as ProviderItem[]);
+    } catch {
+      if (requestId === loadRequestRef.current) {
+        setProviderError('Daftar penyedia belum dapat dimuat. Periksa koneksi lalu coba lagi.');
+        setProviderCount(0);
+        setProviders([]);
+      }
+    } finally {
+      if (requestId === loadRequestRef.current) setLoading(false);
+    }
   };
 
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    void load();
+    return () => { loadRequestRef.current += 1; };
+  }, []);
 
   useEffect(() => {
     if (!selectedSubcategory) return;
@@ -105,21 +134,26 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
     if (loadingMoreProviders || providers.length >= providerCount) return;
     setLoadingMoreProviders(true);
     const start = providers.length;
-    const result = await supabase
-      .from('professional_talent_services')
-      .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))')
-      .eq('approval_status', 'approved')
-      .eq('provider.is_profile_complete', true)
-      .eq('provider.review_status', 'approved')
-      .eq('subcategory.is_active', true)
-      .eq('subcategory.category.is_active', true)
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .range(start, start + PROVIDER_PAGE_SIZE - 1);
-    if (result.error) {
-      setProviderError('Halaman penyedia berikutnya gagal dimuat. Coba lagi.');
-    } else {
+
+    try {
+      const result = await supabase
+        .from('professional_talent_services')
+        .select('id, service_description, rate_amount, pricing_unit, service_city, delivery_modes, provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, is_profile_complete, review_status), subcategory:professional_service_subcategories!inner(id, title, category_id, is_active, category:professional_service_categories!inner(is_active))')
+        .eq('approval_status', 'approved')
+        .eq('provider.is_profile_complete', true)
+        .eq('provider.review_status', 'approved')
+        .eq('subcategory.is_active', true)
+        .eq('subcategory.category.is_active', true)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(start, start + PROVIDER_PAGE_SIZE - 1);
+
+      if (result.error) {
+        setProviderError('Halaman penyedia berikutnya gagal dimuat. Coba lagi.');
+        return;
+      }
+
       const normalized = (result.data || []).map((row: any) => ({
         ...row,
         provider: Array.isArray(row.provider) ? row.provider[0] : row.provider,
@@ -129,11 +163,13 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         const existing = new Set(current.map((item) => item.id));
         return [...current, ...normalized.filter((item) => !existing.has(item.id))];
       });
-      // Stop paging if the result set changed while the customer was browsing.
       if (normalized.length < PROVIDER_PAGE_SIZE) setProviderCount(start + normalized.length);
       setProviderError('');
+    } catch {
+      setProviderError('Halaman penyedia berikutnya gagal dimuat. Periksa koneksi lalu coba lagi.');
+    } finally {
+      setLoadingMoreProviders(false);
     }
-    setLoadingMoreProviders(false);
   };
 
   const visibleGroups = useMemo(() => {

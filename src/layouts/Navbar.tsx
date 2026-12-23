@@ -699,6 +699,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     <span>Daftar sebagai Penyedia Jasa Profesional</span>
                     <span aria-hidden="true" className="text-blue-600">›</span>
                   </button>
+                  <button
+                    onClick={() => {
+                      try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {}
+                      handleLinkClick('/register');
+                    }}
+                    className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3"
+                  >
+                    <span>Daftar sebagai Merchant Partner</span>
+                    <span aria-hidden="true" className="text-blue-600">›</span>
+                  </button>
                 </div>
               </>
             )}

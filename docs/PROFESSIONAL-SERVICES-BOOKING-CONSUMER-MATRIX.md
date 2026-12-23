@@ -560,3 +560,16 @@ No chat RLS policy, review trigger, notification trigger, Edge Function, booking
 The earlier matrix wording that could be read as "the Professional provider identity snapshot is absent" is inaccurate. The branch and Production-applied migration `20261223140800_professional_booking_provider_identity_snapshot.sql` add `bookings.professional_provider_user_id_snapshot uuid`, a foreign key to `public.users(id)`, a Professional-row presence constraint (`NOT VALID`), and an immutability trigger. The newer Phase A migration adds the remaining service/category/schedule/scope/policy snapshots and protects those values as well.
 
 The actual integration gap is downstream: current chat message RLS and private attachment Storage policies still authorize only `customer_id` / Activity `talent_id`; review/report recipient resolution and notifications also still use Activity Talent assumptions. Do not add a duplicate provider identity column. Reuse the existing immutable snapshot only after the kind-aware authorization paths and contracts are implemented.
+
+
+## Phase B implementation — kind-aware booking chat preparation (branch-only)
+
+Added `supabase/migrations/20261224290000_professional_booking_chat_participant_rls.sql` on the feature branch.
+
+- `booking_messages` SELECT/INSERT/read-receipt UPDATE policies now accept either the existing Activity participant pair (`customer_id` / `talent_id`) or, only when `booking_kind='professional_service'`, the Customer and immutable `professional_provider_user_id_snapshot`.
+- Existing paid/live status gates remain unchanged: read after held payment through completed/disputed states; send only while paid/live.
+- Private `booking-chat-attachments` SELECT/INSERT/DELETE policies use the same kind-aware participant resolver while retaining booking-ID folder binding, sender-folder binding, status gates, private bucket, 5 MB cap, and JPEG/PNG/WebP allowlist.
+- `notify_on_booking_message_insert()` now routes Professional provider notifications to `/dashboard-jasa-profesional` and Customer notifications to `/riwayat-booking`; Activity routes are unchanged. Message body remains excluded from notification/push payloads.
+- Added `supabase/tests/professional_booking_chat_participant_contract.sql` and wired it into the disposable Supabase migration replay workflow. The contract checks the RLS policy definitions, attachment bucket restrictions, notification routing/privacy, and that Professional booking creation remains fail-closed.
+
+This is a preparation step only. Professional booking creation/payment/completion remain blocked in Production and on the branch. No Production schema or policies were changed. CI on the latest code head is required before considering this branch migration validated.

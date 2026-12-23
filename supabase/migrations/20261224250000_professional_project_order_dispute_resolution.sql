@@ -128,17 +128,10 @@ BEGIN
     SET status='completed',updated_at=now()
     WHERE id=v_order.id;
   ELSIF p_customer_refund_amount=v_payment.amount THEN
-    -- Full refund: mark the escrow earning as refunded; external transfer remains
-    -- a manual Finance operation and is explicitly marked pending until reference.
-    UPDATE public.professional_provider_earnings
-    SET status='refunded',status_before_dispute=NULL
-    WHERE id=v_earning.id AND status='disputed';
-    UPDATE public.professional_project_order_payments
-    SET status='refund_review',updated_at=now(),reviewed_by=auth.uid(),reviewed_at=now()
-    WHERE id=v_payment.id AND status='disputed_hold';
-    UPDATE public.professional_project_orders
-    SET status='refunded',updated_at=now()
-    WHERE id=v_order.id;
+    -- Full refund transfer is still manual. Keep payment, earning, and order in
+    -- dispute hold until Finance records the actual outbound transfer and final
+    -- ledger reconciliation in a separately verified settlement action.
+    NULL;
   END IF;
   -- Partial refunds deliberately remain in disputed_hold. The decision is auditable,
   -- but no funds become withdrawable until cash refund and ledger reconciliation exist.

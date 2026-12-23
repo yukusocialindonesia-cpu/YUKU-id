@@ -2802,7 +2802,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {activeTab === 'availability' && (
           <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-12 lg:gap-6">
             {/* Form Add Schedule */}
-            <div className="lg:col-span-5 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
+            <div className="lg:col-span-5 bg-white/95 p-4 sm:p-6 rounded-2xl sm:rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Tambah Slot Ketersediaan
@@ -3000,7 +3000,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
 
             {/* Existing Slots List */}
-            <div className="lg:col-span-7 bg-white/95 p-6 rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
+            <div className="lg:col-span-7 bg-white/95 p-4 sm:p-6 rounded-2xl sm:rounded-[28px] border border-white shadow-[0_14px_36px_rgba(76,29,149,0.09)] ring-1 ring-slate-200/80 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">

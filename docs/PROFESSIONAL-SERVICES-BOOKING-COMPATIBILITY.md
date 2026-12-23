@@ -133,7 +133,7 @@ This section is the current decision record and supersedes conflicting open ques
 ### Current release gate
 The additive Professional earnings ledger and its contract checks are groundwork only. They do not constitute a live Professional transaction lifecycle. Professional booking creation, QRIS/payment settlement, escrow release, refunds/reversals, disputes, and payouts must remain fail-closed until they are implemented as one coherent, type-aware path and verified with transactional tests plus Activity regression tests. Do not reuse Activity-only booking/payment/ledger RPCs as a shortcut.
 
-Production scheduler status is a separate deployment verification: the backend-only overdue-completion router existing in the database does not prove that a scheduler is active. A release checklist must verify the actual scheduler target and active job before claiming automatic Admin routing is operational.
+Production scheduler verification (2026-12-24): the active Production job `professional-completion-overdue-router` is confirmed in `cron.job`, runs every five minutes (`*/5 * * * *`) against database `postgres`, and invokes `SELECT public.route_overdue_professional_completions_to_admin();`. This verifies that the overdue-completion router is scheduled in Production. It does not enable Professional booking/payment, and it does not prove the complete payment, escrow, refund, or dispute lifecycle.
 
 
 

@@ -40,7 +40,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
       } else if (data.user) {
         const { data: userRow, error: userRowError } = await supabase
           .from('users')
-          .select('role,account_status')
+          .select('role,account_status,registration_type')
           .eq('id', data.user.id)
           .maybeSingle();
 
@@ -82,10 +82,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         // Metadata hanya menjadi penanda niat onboarding, bukan sumber otorisasi.
         // Role/akses tetap diverifikasi dari public.users dan RPC become_talent().
         const requestedTalentOnboarding =
-          data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer';
+          userRow.registration_type === 'talent' ||
+          (data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer');
 
-        let requestedMerchantOnboarding = data.user.user_metadata?.onboarding_intent === 'merchant_partner';
-        let requestedProfessionalOnboarding = data.user.user_metadata?.onboarding_intent === 'professional_provider';
+        let requestedMerchantOnboarding = userRow.registration_type === 'merchant_partner' || data.user.user_metadata?.onboarding_intent === 'merchant_partner';
+        let requestedProfessionalOnboarding = userRow.registration_type === 'professional_provider' || data.user.user_metadata?.onboarding_intent === 'professional_provider';
         try {
           requestedProfessionalOnboarding =
             requestedProfessionalOnboarding ||
@@ -104,7 +105,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
             ? '/merchant-center'
             : requestedProfessionalOnboarding && (userRow.role === 'customer' || userRow.role === 'talent')
             ? '/daftar-jasa-profesional'
-            : (hasTalentDraft || requestedTalentOnboarding) && (userRow.role === 'customer' || userRow.role === 'talent')
+            : userRow.role === 'customer' && (hasTalentDraft || requestedTalentOnboarding)
             ? '/daftar-talent'
             : userRow.role === 'talent'
             ? '/dashboard-talent'

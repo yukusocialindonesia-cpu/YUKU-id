@@ -11,6 +11,8 @@ interface ProviderProfile { user_id: string; display_name: string; city: string;
 interface Application { id: string; subcategory_id: string; status: string; admin_note: string | null; created_at: string; service_city: string; rate_amount: number; pricing_unit: string; }
 interface Listing { id: string; subcategory_id: string; approval_status: string; is_active: boolean; service_city: string; rate_amount: number; pricing_unit: string; service_description: string; delivery_modes: string[]; }
 interface ServiceLabel { id: string; title: string; }
+interface QuoteRequest { id: string; service_id: string; customer_brief: string; status: string; offer_amount: number | null; offer_message: string | null; created_at: string; }
+interface QuoteDraft { amount: string; message: string; }
 
 const statusLabel: Record<string,string> = {
   pending: 'Menunggu pemeriksaan', under_review: 'Sedang diperiksa',
@@ -23,7 +25,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const { user, isAuthLoading } = useAuth();
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
-  const [listings, setListings] = useState<Listing[]>([]);
+  const [listings, setListings] = useState<Listing[]>([]);\n  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);\n  const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});\n  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);\n  const [quoteActionError, setQuoteActionError] = useState('');
   const [labels, setLabels] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -38,7 +40,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const load = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true); setError('');
-    const [profileResult, applicationResult, listingResult, categoryResult] = await Promise.all([
+    const [profileResult, applicationResult, listingResult, categoryResult, quoteResult] = await Promise.all([
       supabase.from('professional_provider_profiles')
         .select('user_id,display_name,city,headline,bio,avatar_url,is_profile_complete,review_status')
         .eq('user_id', user.id).maybeSingle(),
@@ -51,11 +53,11 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       supabase.from('professional_service_categories')
         .select('professional_service_subcategories(id,title)'),
     ]);
-    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error].filter(Boolean);
+    const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, quoteResult.error].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setProfile(profileResult.data as ProviderProfile | null);
     setApplications((applicationResult.data || []) as Application[]);
-    setListings((listingResult.data || []) as Listing[]);
+    setListings((listingResult.data || []) as Listing[]);\n    setQuoteRequests((quoteResult.data || []) as QuoteRequest[]);
     const nextLabels: Record<string,string> = {};
     (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
     setLabels(nextLabels);
@@ -109,6 +111,32 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         : listing));
     }
     setTogglingId(null);
+  };
+
+  const submitQuoteOffer = async (quote: QuoteRequest) => {
+    const draft = quoteDrafts[quote.id];
+    const amount = Number(draft?.amount);
+    if (!Number.isSafeInteger(amount) || amount <= 0 || (draft?.message || '').trim().length < 10 || quoteActionId) return;
+    setQuoteActionId(quote.id); setQuoteActionError('');
+    const { error: rpcError } = await supabase.rpc('submit_professional_quote_offer', {
+      p_quote_request_id: quote.id, p_offer_amount: amount,
+      p_offer_message: draft.message.trim(), p_expires_at: null,
+    });
+    setQuoteActionId(null);
+    if (rpcError) { setQuoteActionError(rpcError.message || 'Penawaran belum berhasil dikirim.'); return; }
+    setQuoteDrafts((current) => { const next = { ...current }; delete next[quote.id]; return next; });
+    setRefreshKey((n) => n + 1);
+  };
+
+  const declineQuoteRequest = async (quote: QuoteRequest) => {
+    if (quoteActionId) return;
+    setQuoteActionId(quote.id); setQuoteActionError('');
+    const { error: rpcError } = await supabase.rpc('decline_professional_quote_request', {
+      p_quote_request_id: quote.id, p_reason: null,
+    });
+    setQuoteActionId(null);
+    if (rpcError) { setQuoteActionError(rpcError.message || 'Permintaan belum berhasil ditolak.'); return; }
+    setRefreshKey((n) => n + 1);
   };
 
   const approved = listings.filter((item) => item.approval_status === 'approved');
@@ -167,6 +195,26 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {listings.length === 0 ? <div className="mt-3 rounded-xl bg-slate-50 p-4 text-center"><BriefcaseBusiness className="mx-auto h-6 w-6 text-slate-400"/><p className="mt-2 text-xs text-slate-600">Belum ada layanan yang diterbitkan.</p><button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4"/> Ajukan layanan</button></div>
           : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit)?.label || 'tarif'}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif di katalog' : 'Tidak aktif di katalog'}</p>{item.approval_status === 'approved' && <button type="button" disabled={togglingId !== null} onClick={() => void toggleListing(item)} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold disabled:opacity-50 ${item.is_active ? 'border border-rose-200 text-rose-700' : 'bg-violet-700 text-white'}`}><Power className="h-3.5 w-3.5"/>{togglingId === item.id ? 'Menyimpan...' : item.is_active ? 'Nonaktifkan' : 'Aktifkan layanan'}</button>}</div></article>)}</div>}
         {toggleError && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-[10px] text-rose-800">{toggleError}</p>}<p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Hanya layanan yang sudah disetujui Admin yang dapat diaktifkan atau dinonaktifkan. Mengubah status tidak mengubah persetujuan, harga, atau detail layanan.</p>
+      </section>
+
+      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+        <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Permintaan penawaran masuk</h2><span className="text-[10px] text-slate-500">{quoteRequests.filter((q) => q.status === 'requested').length} menunggu</span></div>
+        <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Khusus layanan proyek dengan harga yang disepakati setelah kebutuhan diperiksa.</p>
+        {quoteActionError && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-2 text-[10px] text-rose-700">{quoteActionError}</p>}
+        {quoteRequests.length === 0 ? <p className="mt-3 rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">Belum ada permintaan penawaran.</p> : <div className="mt-3 space-y-3">{quoteRequests.map((quote) => {
+          const draft = quoteDrafts[quote.id] || { amount: '', message: '' };
+          return <article key={quote.id} className="rounded-xl border border-slate-100 p-3">
+            <div className="flex items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-900">{labels[listings.find((item) => item.id === quote.service_id)?.subcategory_id || ''] || 'Permintaan jasa proyek'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${quote.status === 'requested' ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-600'}`}>{quote.status === 'requested' ? 'Perlu ditinjau' : quote.status === 'offered' ? 'Penawaran terkirim' : quote.status === 'accepted' ? 'Disetujui customer' : quote.status === 'declined' ? 'Ditolak' : quote.status === 'withdrawn' ? 'Dibatalkan customer' : quote.status}</span></div>
+            <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-slate-700">{quote.customer_brief}</p>
+            <p className="mt-2 text-[10px] text-slate-400">{new Date(quote.created_at).toLocaleString('id-ID')}</p>
+            {quote.status === 'requested' && <div className="mt-3 space-y-2">
+              <label className="block text-[10px] font-bold text-slate-700">Harga penawaran (Rp)<input inputMode="numeric" value={draft.amount} onChange={(event) => setQuoteDrafts((current) => ({ ...current, [quote.id]: { ...draft, amount: event.target.value.replace(/[^0-9]/g, '') } }))} placeholder="Contoh: 2500000" className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs outline-none focus:border-violet-500" /></label>
+              <label className="block text-[10px] font-bold text-slate-700">Rincian penawaran<textarea value={draft.message} onChange={(event) => setQuoteDrafts((current) => ({ ...current, [quote.id]: { ...draft, message: event.target.value } }))} rows={3} maxLength={2000} placeholder="Jelaskan ruang lingkup, hasil, revisi, dan estimasi waktu..." className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs outline-none focus:border-violet-500" /></label>
+              <div className="flex flex-wrap gap-2"><button type="button" disabled={quoteActionId !== null || !Number.isSafeInteger(Number(draft.amount)) || Number(draft.amount) <= 0 || draft.message.trim().length < 10} onClick={() => void submitQuoteOffer(quote)} className="rounded-lg bg-[#6819C8] px-3 py-2 text-[10px] font-bold text-white disabled:opacity-40">{quoteActionId === quote.id ? 'Memproses...' : 'Kirim Penawaran'}</button><button type="button" disabled={quoteActionId !== null} onClick={() => void declineQuoteRequest(quote)} className="rounded-lg border border-rose-200 px-3 py-2 text-[10px] font-bold text-rose-700 disabled:opacity-40">Tolak permintaan</button></div>
+            </div>}
+            {quote.offer_amount !== null && <div className="mt-2 rounded-lg bg-violet-50 p-2 text-xs"><p className="font-bold text-violet-900">Rp {Number(quote.offer_amount).toLocaleString('id-ID')}</p><p className="mt-1 text-violet-800">{quote.offer_message}</p></div>}
+          </article>;
+        })}</div>}
       </section>
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">

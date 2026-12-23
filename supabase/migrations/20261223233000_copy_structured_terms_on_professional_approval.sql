@@ -68,6 +68,27 @@ begin
       raise exception 'Catatan verifikasi wajib minimal 20 karakter sebelum layanan dipublikasikan.' using errcode = '22023';
     end if;
 
+    -- A listing must have structured terms for its pricing unit before it can
+    -- be approved and published. Legacy free-text terms are not checkout-safe.
+    if v_application.pricing_unit = 'per_session'
+       and (v_application.session_duration_minutes is null
+         or v_application.session_duration_minutes not between 1 and 1440) then
+      raise exception 'Durasi per sesi wajib diisi antara 1 sampai 1440 menit.' using errcode = '22023';
+    elsif v_application.pricing_unit = 'per_day'
+       and (v_application.daily_start_time is null
+         or v_application.daily_end_time is null
+         or v_application.daily_start_time >= v_application.daily_end_time) then
+      raise exception 'Jam mulai dan selesai layanan per hari wajib diisi dengan benar.' using errcode = '22023';
+    elsif v_application.pricing_unit = 'per_project'
+       and (nullif(trim(coalesce(v_application.project_deliverables,'')), '') is null
+         or v_application.project_included_revisions is null
+         or v_application.project_included_revisions not between 0 and 100
+         or v_application.project_due_days is null
+         or v_application.project_due_days not between 1 and 365
+         or nullif(trim(coalesce(v_application.project_acceptance_criteria,'')), '') is null) then
+      raise exception 'Rincian proyek, revisi, estimasi hari, dan kriteria penerimaan wajib lengkap.' using errcode = '22023';
+    end if;
+
     select p.is_profile_complete,
       u.account_status::text,
       u.is_verified_18 is true,

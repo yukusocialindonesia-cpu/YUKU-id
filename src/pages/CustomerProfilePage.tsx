@@ -72,7 +72,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       onNavigateRef.current('/login');
       return;
     }
-    // Akun yang memulai pendaftaran Talent tidak boleh tersangkut di Profil Member.
+    // Akun yang memulai pendaftaran Talent tidak boleh tersangkut di Profil Pelanggan.
     // Metadata hanya penanda niat onboarding; role database tetap menjadi sumber otorisasi.
     const requestedTalentOnboarding = user.user_metadata?.user_role === 'talent' && role === 'customer';
     if (requestedTalentOnboarding) {
@@ -131,7 +131,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
       if (error) {
         setErrorMessage('Profil belum bisa dimuat. Silakan coba lagi.');
       } else if (!data) {
-        setErrorMessage('Data profil Member belum ditemukan. Silakan hubungi bantuan YUKU.');
+        setErrorMessage('Data profil Pelanggan belum ditemukan. Silakan hubungi bantuan YUKU.');
       } else {
         const loaded = data as CustomerProfile;
         setProfile(loaded);
@@ -339,7 +339,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         <div className="mb-4 px-1 pt-1 sm:mb-6 sm:px-0 sm:pt-0">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#7024C9]">
             <UserRound className="h-4 w-4" />
-            Akun Member
+            Akun Pelanggan
           </div>
           <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#241333] sm:text-3xl">Profil Saya</h1>
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
@@ -350,11 +350,11 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <div className="p-4">
             <div className="flex items-center gap-3.5">
               <div className="h-[76px] w-[76px] shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-[#F3EFF8] shadow-[0_0_0_1px_#E8DDF3]">
-                {currentAvatar ? <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><UserRound className="h-8 w-8 text-[#7024C9]" /></div>}
+                {currentAvatar ? <PhotoLightbox src={currentAvatar} alt="Foto profil Pelanggan" className="h-full w-full" imageClassName="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center"><UserRound className="h-8 w-8 text-[#7024C9]" /></div>}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7024C9]">Profil Member</p>
-                <h2 className="mt-1 truncate text-xl font-extrabold leading-tight text-[#241333]">{profile.display_name || 'Member YUKU'}</h2>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7024C9]">Profil Pelanggan</p>
+                <h2 className="mt-1 truncate text-xl font-extrabold leading-tight text-[#241333]">{profile.display_name || 'Pelanggan YUKU'}</h2>
                 <p className="mt-1 flex items-center gap-1 truncate text-sm text-slate-500"><MapPin className="h-3.5 w-3.5 shrink-0" />{profile.city || 'Tambahkan kota Anda'}</p>
               </div>
             </div>
@@ -402,7 +402,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <div className="relative shrink-0">
               <div className="w-[76px] h-[76px] sm:w-24 sm:h-24 rounded-2xl sm:rounded-full bg-[#F3ECFB] sm:bg-[#F4F4F6] border-2 sm:border-[5px] border-white shadow-[0_8px_20px_rgba(76,29,149,0.12)] sm:shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-[#E9DDF8] sm:ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (
-                  <PhotoLightbox src={currentAvatar} alt="Foto profil Member" className="h-full w-full" imageClassName="h-full w-full object-cover" />
+                  <PhotoLightbox src={currentAvatar} alt="Foto profil Pelanggan" className="h-full w-full" imageClassName="h-full w-full object-cover" />
                 ) : (
                   <UserRound className="w-10 h-10 text-purple-500" />
                 )}
@@ -413,7 +413,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               </label>
             </div>
             <div className="text-center sm:text-left min-w-0">
-              <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Member YUKU'}</h2>
+              <h2 className="break-words font-extrabold text-lg text-slate-900">{displayName || 'Pelanggan YUKU'}</h2>
               <p className="text-xs text-slate-500 mt-1">Foto JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
               {avatarFile && <p className="text-xs text-[#53169D] mt-2 break-all">Foto baru: {avatarFile.name}</p>}
             </div>

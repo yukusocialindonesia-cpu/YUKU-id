@@ -1080,3 +1080,37 @@ BEGIN
   END IF;
 END;
 $project_dispute_resolution$;
+
+
+-- Finance refund transfer confirmation: full refund closes only after transfer
+-- reference is recorded; partial refund remains held for ledger reconciliation.
+DO $project_refund_transfer$
+DECLARE v_queue text; v_confirm text;
+BEGIN
+  IF NOT has_function_privilege('authenticated','public.admin_list_professional_project_order_disputes()','EXECUTE')
+     OR has_function_privilege('anon','public.admin_list_professional_project_order_disputes()','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.admin_confirm_professional_project_order_refund_transfer(uuid,text)','EXECUTE')
+     OR has_function_privilege('anon','public.admin_confirm_professional_project_order_refund_transfer(uuid,text)','EXECUTE') THEN
+    RAISE EXCEPTION 'Project dispute Finance RPC grants are incorrect';
+  END IF;
+  v_queue:=lower(pg_get_functiondef('public.admin_list_professional_project_order_disputes()'::regprocedure));
+  v_confirm:=lower(pg_get_functiondef('public.admin_confirm_professional_project_order_refund_transfer(uuid,text)'::regprocedure));
+  IF position('has_admin_permission(''finance'')' IN v_queue)=0
+     OR position('has_admin_permission(''finance'')' IN v_confirm)=0
+     OR position('refund_transfer_recorded_at' IN v_confirm)=0
+     OR position('allocated_payout_amount<>0' IN v_confirm)=0
+     OR position('partial_refund_transfer_confirmed' IN v_confirm)=0
+     OR position('funds_remain_held' IN v_confirm)=0
+     OR position('status=''refunded''' IN v_confirm)=0 THEN
+    RAISE EXCEPTION 'Refund transfer confirmation must be Finance-only, idempotent, reject allocated balances, and keep partial refunds held';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.professional_project_order_payments'::regclass
+      AND conname='professional_project_order_payments_status_check'
+      AND pg_get_constraintdef(oid) LIKE '%released_to_provider%'
+  ) THEN
+    RAISE EXCEPTION 'Project payment status constraint must permit Finance release after 0% refund';
+  END IF;
+END;
+$project_refund_transfer$;

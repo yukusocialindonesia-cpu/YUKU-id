@@ -184,3 +184,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/booking_expiry_notification_contract.sql
+
+      - name: Run unified booking foundation compatibility contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/unified_booking_foundation_contract.sql

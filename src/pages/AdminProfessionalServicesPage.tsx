@@ -16,6 +16,12 @@ interface ApplicationRow {
   delivery_modes: string[];
   rate_amount: number;
   pricing_unit: string;
+  session_duration_minutes: number | null;
+  daily_start_time: string | null;
+  daily_end_time: string | null;
+  project_deliverables: string[];
+  included_revisions: number;
+  project_acceptance_criteria: string | null;
   credential_document_path: string | null;
   supporting_document_path: string | null;
   status: string;
@@ -88,7 +94,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     setError('');
     let query = supabase
       .from('professional_service_applications')
-      .select('id, applicant_id, subcategory_id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, credential_document_path, supporting_document_path, status, admin_note, created_at, subcategory:professional_service_subcategories!inner(title, verification_level, category:professional_service_categories!inner(title))', { count: 'exact' })
+      .select('id, applicant_id, subcategory_id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, session_duration_minutes, daily_start_time, daily_end_time, project_deliverables, included_revisions, project_acceptance_criteria, credential_document_path, supporting_document_path, status, admin_note, created_at, subcategory:professional_service_subcategories!inner(title, verification_level, category:professional_service_categories!inner(title))', { count: 'exact' })
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
       .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
@@ -330,6 +336,9 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
               </div>
               <div className="mt-4"><p className="text-[10px] font-bold uppercase tracking-wide text-violet-700">{row.subcategory?.category?.title}</p><h2 className="mt-1 text-base font-extrabold text-slate-900">{row.subcategory?.title}</h2><p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-600">{row.service_description}</p></div>
               <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-slate-600"><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.experience_years} tahun pengalaman</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.service_city}</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.delivery_modes.join(' / ')}</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{formatProfessionalRate(row.rate_amount, row.pricing_unit)}</span></div>
+              {row.pricing_unit === 'per_session' && <p className="mt-2 rounded-lg bg-blue-50 p-3 text-[10px] text-blue-900">Durasi sesi yang diajukan: <strong>{row.session_duration_minutes ? `${row.session_duration_minutes} menit` : 'Belum diisi'}</strong></p>}
+              {row.pricing_unit === 'per_day' && <p className="mt-2 rounded-lg bg-blue-50 p-3 text-[10px] text-blue-900">Jam layanan harian: <strong>{row.daily_start_time?.slice(0,5) || 'Belum diisi'}–{row.daily_end_time?.slice(0,5) || 'Belum diisi'}</strong></p>}
+              {row.pricing_unit === 'per_project' && <div className="mt-2 space-y-2 rounded-lg bg-blue-50 p-3 text-[10px] text-blue-900"><p className="font-bold">Deliverables yang diajukan</p><ul className="list-disc space-y-1 pl-4">{(row.project_deliverables || []).map((item, index) => <li key={index}>{item}</li>)}</ul><p>Revisi termasuk: <strong>{row.included_revisions}</strong></p><p className="font-bold">Kriteria penerimaan</p><p className="whitespace-pre-line">{row.project_acceptance_criteria || 'Belum diisi'}</p></div>}
               <div className="mt-3 rounded-xl bg-amber-50 p-3 text-[10px] leading-relaxed text-amber-950"><strong>Checklist verifikasi khusus {row.subcategory?.title}:</strong><ul className="mt-1 list-disc space-y-1 pl-4">{getProfessionalVerificationGuide(row.subcategory_id).reviewer.map((item, index) => <li key={index}>{item}</li>)}</ul><p className="mt-2 text-amber-800">Tier minimum: {row.subcategory?.verification_level}. Checklist ini panduan pemeriksaan; Admin tetap wajib memastikan aturan dan kewenangan yang berlaku.</p></div>
               <div className="mt-3 flex flex-wrap gap-2">{row.credential_url && <a href={row.credential_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-violet-700"><FileText className="h-3 w-3"/> Dokumen kompetensi <ExternalLink className="h-3 w-3"/></a>}{row.supporting_url && <a href={row.supporting_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-violet-700"><FileText className="h-3 w-3"/> Dokumen pendukung <ExternalLink className="h-3 w-3"/></a>}{(row.credential_url_error || row.supporting_url_error) && <span role="alert" className="text-[10px] font-semibold text-rose-700">Lampiran tercatat, tetapi tautan aman gagal dibuat. Muat ulang atau periksa akses Storage sebelum mengambil keputusan.</span>}{!row.credential_document_path && !row.supporting_document_path && <span className="text-[10px] text-slate-500">Tidak ada dokumen lampiran.</span>}</div>
               <label className="mt-4 block text-[10px] font-bold text-slate-700">Catatan verifikasi internal (wajib saat menyetujui)<textarea rows={3} value={verificationNotes[row.id] || ''} onChange={(e) => setVerificationNotes((current) => ({ ...current, [row.id]: e.target.value }))} maxLength={2000} placeholder="Catat apa yang diperiksa: identitas, penerbit dokumen, kecocokan nama, masa berlaku, ruang lingkup izin, atau referensi kerja. Minimal 20 karakter." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/></label>

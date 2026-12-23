@@ -27,7 +27,7 @@ Read-only inspection of Production confirmed:
 - `public.user_role_type` currently has `customer`, `talent`, and `admin`.
 - `public.handle_new_user()` remains attached to `auth.users` by the enabled trigger `trg_on_auth_user_created`; after migration it is owned by `postgres`, runs as `SECURITY DEFINER`, pins `search_path` to empty, writes the allow-listed `registration_type`, keeps initial `users.role = customer`, and creates `customer_profiles`.
 - Talent signup sends `user_role: talent` in user metadata and later uses the existing `become_talent()` RPC. That RPC changes the internal role from Customer to Talent.
-- Merchant and Professional signup intents are now persisted in `public.users.registration_type`; local storage/Auth metadata remain compatibility and continuation aids, not the durable identity source.
+- Merchant and Professional signup intents are persisted in `public.users.registration_type`. Browser local storage is used only to carry the selected path into the pre-auth registration form; after account creation, the database field is authoritative.
 - `create_merchant_business()` checks that the account is active, then creates a business and an Owner membership. It does not assign a new global user role.
 - Professional Provider profiles and applications already have their own tables and owner/review policies. Their insert rules check active account, age verification, KTP verification, completed Professional profile, active service taxonomy and applicant-owned document paths.
 - `get_my_account_access_snapshot()` reports Customer capability from the existence of `customer_profiles`. Because the signup trigger creates that profile for every new account, this currently means a person can also use Customer capability. That is compatible with multi-capability, but it must not be mistaken for the person's original registration path.
@@ -82,7 +82,7 @@ Standardize the explicit `onboarding_intent` values:
 
 PR #1592 aligns the Talent page to send `onboarding_intent: talent` in both signup branches without changing the existing `become_talent()` flow.
 
-Local storage may help resume navigation, but it must not be the permanent source of registration identity or access.
+Browser local storage may carry a selected path into the signup form before authentication. It must not override the persisted `registration_type` during login or grant access.
 
 ## 4. Login and navigation contract
 
@@ -114,7 +114,7 @@ Existing profiles, bookings, payment records, identity evidence, merchant owners
 2. **Production trigger:** `handle_new_user()` now allow-lists onboarding intent and persists it; initial role/status/customer-profile behavior remains unchanged.
 3. **Frontend types and login:** add the database type and route login using the persisted registration type; CI and runtime verification remain outstanding.
 4. **Signup pages:** merged PR #1592 sends explicit intent for Pelanggan, Talent, Profesional and Merchant.
-5. **Login continuation:** use persisted registration type first, keep metadata/local-storage compatibility fallback, and keep legacy fallback.
+5. **Login continuation:** use persisted registration type as the source of truth. Only accounts explicitly marked `legacy` may use their historical Auth metadata/draft as a routing fallback; browser local-storage markers are not used for post-login routing.
 6. **UI labels:** render Pelanggan/Talent/Profesional/Merchant according to registration type and available workspaces, not by blindly printing the internal `role`.
 7. **Runtime verification:** create one fresh test account for each of the four paths, complete email confirmation and login, verify correct continuation and capabilities; test a legacy user and all Admin safeguards.
 8. **Production follow-up:** schema and trigger are already live by explicit request. Do not claim end-to-end completion until signup/login tests pass for all five account types.

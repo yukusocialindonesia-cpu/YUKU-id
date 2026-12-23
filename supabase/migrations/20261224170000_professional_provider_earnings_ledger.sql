@@ -757,7 +757,7 @@ BEGIN
   FOR UPDATE;
   IF NOT FOUND
      OR v_booking.booking_kind <> 'professional_service'
-     OR v_booking.professional_provider_user_id_snapshot <> v_actor
+     OR v_booking.professional_provider_user_id_snapshot IS DISTINCT FROM v_actor
      OR v_booking.status::text <> 'in_progress'
      OR NOT EXISTS (
        SELECT 1 FROM public.professional_talent_services s

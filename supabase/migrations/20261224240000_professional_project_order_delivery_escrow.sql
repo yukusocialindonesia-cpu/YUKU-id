@@ -430,7 +430,6 @@ $cron$;
 COMMENT ON FUNCTION public.admin_review_professional_project_order_completion(uuid,text,text) IS
   'Finance-only project escrow decision. Customer acceptance and timeout routing never release funds; Finance release moves the held Professional ledger row to available_for_payout.';
 
-COMMIT;
 
 
 -- Client read model: expose only the caller's own project orders and safe payment
@@ -548,3 +547,5 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.admin_list_professional_project_order_completions() FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_list_professional_project_order_completions() TO authenticated;
+
+COMMIT;

@@ -28,8 +28,8 @@ CREATE TABLE IF NOT EXISTS public.professional_project_order_payments (
     CHECK (customer_user_id <> provider_user_id),
   CONSTRAINT professional_project_order_payment_proof_check
     CHECK (
-      (status IN ('awaiting_proof','rejected') AND proof_storage_path IS NULL)
-      OR (status NOT IN ('awaiting_proof','rejected') AND proof_storage_path IS NOT NULL)
+      (status = 'awaiting_proof' AND proof_storage_path IS NULL)
+      OR (status <> 'awaiting_proof' AND proof_storage_path IS NOT NULL)
     )
 );
 
@@ -208,7 +208,7 @@ BEGIN
   IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
     RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance yang dapat memeriksa pembayaran proyek Profesional.' USING ERRCODE = '42501';
   END IF;
-  IF p_decision NOT IN ('approve','reject')
+  IF p_decision IS NULL OR p_decision NOT IN ('approve','reject')
      OR length(trim(coalesce(p_admin_note,''))) < 5
      OR length(trim(p_admin_note)) > 2000 THEN
     RAISE EXCEPTION 'Keputusan atau catatan Admin tidak valid.' USING ERRCODE = '22023';

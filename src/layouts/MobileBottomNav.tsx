@@ -245,6 +245,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
                   <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Penyedia Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
                   </button>
+                  <button type="button" onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} go('/register'); }} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
+                    <span>Daftar sebagai Merchant Partner</span><span aria-hidden="true" className="text-base">›</span>
+                  </button>
                   <button type="button" onClick={() => go('/login')} className="min-h-11 w-full rounded-xl bg-[#6819C8] text-sm font-bold text-white transition-colors hover:bg-[#5714A8] active:scale-[0.99] motion-reduce:transition-none">Masuk ke Akun</button>
                 </div>
               )}

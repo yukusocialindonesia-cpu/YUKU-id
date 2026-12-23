@@ -102,6 +102,80 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_professional_earning_alloc
   ON public.payout_earnings_allocations (payout_request_id, professional_provider_earning_id)
   WHERE professional_provider_earning_id IS NOT NULL;
 
+-- Keep allocation writes aligned with the Talent-only payout foundation.
+-- Cross-table beneficiary checks cannot be expressed as ordinary CHECK
+-- constraints; this trigger locks the request and source row before accepting
+-- an allocation. Professional source allocations remain explicitly blocked.
+CREATE OR REPLACE FUNCTION public.guard_payout_allocation_beneficiary_foundation()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_beneficiary_kind text;
+  v_beneficiary_user_id uuid;
+  v_talent_id uuid;
+  v_source_owner_id uuid;
+BEGIN
+  IF TG_OP = 'UPDATE' AND (
+    NEW.payout_request_id IS DISTINCT FROM OLD.payout_request_id
+    OR NEW.talent_earning_id IS DISTINCT FROM OLD.talent_earning_id
+    OR NEW.affiliate_earning_id IS DISTINCT FROM OLD.affiliate_earning_id
+    OR NEW.professional_provider_earning_id IS DISTINCT FROM OLD.professional_provider_earning_id
+    OR NEW.allocated_amount IS DISTINCT FROM OLD.allocated_amount
+  ) THEN
+    RAISE EXCEPTION 'Identitas sumber dan nilai alokasi payout tidak boleh diubah.';
+  END IF;
+
+  IF NEW.professional_provider_earning_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Alokasi payout provider profesional belum tersedia.';
+  END IF;
+
+  SELECT pr.beneficiary_kind, pr.beneficiary_user_id, pr.talent_id
+    INTO v_beneficiary_kind, v_beneficiary_user_id, v_talent_id
+  FROM public.payout_requests pr
+  WHERE pr.id = NEW.payout_request_id
+  FOR UPDATE;
+
+  IF NOT FOUND
+     OR v_beneficiary_kind IS DISTINCT FROM 'talent'
+     OR v_beneficiary_user_id IS DISTINCT FROM v_talent_id THEN
+    RAISE EXCEPTION 'Penerima payout tidak sesuai dengan fondasi payout Talent.';
+  END IF;
+
+  IF NEW.talent_earning_id IS NOT NULL THEN
+    SELECT te.talent_id INTO v_source_owner_id
+    FROM public.talent_earnings te
+    WHERE te.id = NEW.talent_earning_id
+    FOR UPDATE;
+  ELSIF NEW.affiliate_earning_id IS NOT NULL THEN
+    SELECT tae.talent_id INTO v_source_owner_id
+    FROM public.talent_affiliate_earnings tae
+    WHERE tae.id = NEW.affiliate_earning_id
+    FOR UPDATE;
+  ELSE
+    RAISE EXCEPTION 'Sumber alokasi payout tidak valid.';
+  END IF;
+
+  IF v_source_owner_id IS NULL OR v_source_owner_id IS DISTINCT FROM v_talent_id THEN
+    RAISE EXCEPTION 'Sumber saldo payout bukan milik penerima yang sama.';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.guard_payout_allocation_beneficiary_foundation() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS trg_guard_payout_allocation_beneficiary_foundation
+  ON public.payout_earnings_allocations;
+CREATE TRIGGER trg_guard_payout_allocation_beneficiary_foundation
+BEFORE INSERT OR UPDATE ON public.payout_earnings_allocations
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_payout_allocation_beneficiary_foundation();
+
+
 COMMENT ON TABLE public.professional_provider_earnings IS
   'Professional provider earning subledger. Not yet connected to booking settlement or payout RPC; checkout remains disabled.';
 COMMENT ON COLUMN public.payout_requests.beneficiary_kind IS

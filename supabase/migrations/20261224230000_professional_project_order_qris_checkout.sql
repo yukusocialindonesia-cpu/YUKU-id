@@ -52,10 +52,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS professional_provider_earnings_project_order_u
   ON public.professional_provider_earnings(project_order_id)
   WHERE project_order_id IS NOT NULL;
 
-ALTER TABLE public.professional_provider_earnings
-  ADD CONSTRAINT professional_provider_earnings_exactly_one_source_check
-  CHECK ((booking_id IS NOT NULL AND project_order_id IS NULL)
-      OR (booking_id IS NULL AND project_order_id IS NOT NULL));
+DO $constraint$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_provider_earnings'::regclass
+      AND conname = 'professional_provider_earnings_exactly_one_source_check'
+  ) THEN
+    ALTER TABLE public.professional_provider_earnings
+      ADD CONSTRAINT professional_provider_earnings_exactly_one_source_check
+      CHECK ((booking_id IS NOT NULL AND project_order_id IS NULL)
+          OR (booking_id IS NULL AND project_order_id IS NOT NULL));
+  END IF;
+END;
+$constraint$;
 
 CREATE OR REPLACE FUNCTION public.guard_professional_provider_earning_source()
 RETURNS trigger
@@ -175,7 +185,6 @@ REVOKE ALL ON public.professional_project_order_payments,
   public.professional_project_order_finance_events
   FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.professional_project_order_payments,
-  public.professional_project_order_earnings,
   public.professional_project_order_finance_events TO service_role;
 
 CREATE OR REPLACE FUNCTION public.create_professional_project_order_payment(
@@ -506,10 +515,10 @@ BEGIN
       admin_note = trim(p_admin_note), updated_at = now()
   WHERE id = p_payment_id;
 
-  INSERT INTO public.professional_project_order_earnings
-    (project_order_id,payment_id,provider_user_id,gross_amount,platform_fee_amount,provider_net_amount)
-  VALUES (v_order.id,p_payment_id,v_order.provider_id,v_payment.amount,v_fee,v_provider_net)
-  ON CONFLICT (project_order_id) DO NOTHING;
+  INSERT INTO public.professional_provider_earnings
+    (project_order_id,provider_user_id,gross_earning,platform_fee_amount,net_earning,status)
+  VALUES (v_order.id,v_order.provider_id,v_payment.amount,v_fee,v_provider_net,'held_in_escrow')
+  ON CONFLICT (project_order_id) WHERE project_order_id IS NOT NULL DO NOTHING;
 
   UPDATE public.professional_project_orders
   SET status = 'in_progress', updated_at = now()
@@ -533,8 +542,6 @@ GRANT EXECUTE ON FUNCTION public.admin_review_professional_project_order_payment
 
 COMMENT ON TABLE public.professional_project_order_payments IS
   'Dedicated QRIS payment proof and Finance review for Professional project orders; never writes shared Activity payments.';
-COMMENT ON TABLE public.professional_project_order_earnings IS
-  'Isolated Professional project payments are recorded in the shared Professional provider earnings ledger; held until release eligibility.';
 COMMENT ON FUNCTION public.admin_review_professional_project_order_payment(uuid,text,text) IS
   'Finance-only manual QRIS review. Approval creates an isolated 80/20 held ledger entry and starts project work; does not release or pay out funds.';
 

@@ -49,6 +49,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
   useEffect(()=>{
     let mounted=true;
     const load=async()=>{
+      try {
       setLoading(true);setError('');
       const {data,error:businessError}=await supabase.from('merchant_businesses')
         .select('id,business_name,description,business_category,public_phone,website_url,review_status')
@@ -77,7 +78,14 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
       setBusinesses(cards);
       setSelectedId((current)=>cards.some((item)=>item.id===current)?current:(cards[0]?.id||''));
       setLoading(false);
-    };
+      } catch (cause) {
+        if(mounted){
+          setError(cause instanceof Error ? `Direktori Merchant gagal dimuat: ${cause.message}` : 'Direktori Merchant gagal dimuat. Silakan coba lagi.');
+          setBusinesses([]);
+        }
+      } finally {
+        if(mounted) setLoading(false);
+      };
     void load();
     return()=>{mounted=false;};
   },[reloadKey]);

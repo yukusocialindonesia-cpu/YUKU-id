@@ -1,3 +1,4 @@
+-- Professional booking checkout remains intentionally disabled until the provider-beneficiary payout lifecycle is implemented and validated.
 -- Contract for the additive unified-booking foundation.
 -- This is intentionally a schema-safety test, not a professional checkout test.
 DO $test$

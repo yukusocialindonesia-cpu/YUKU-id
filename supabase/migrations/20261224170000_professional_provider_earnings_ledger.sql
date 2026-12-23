@@ -100,4 +100,300 @@ COMMENT ON TABLE public.professional_provider_earnings IS
 COMMENT ON COLUMN public.professional_provider_earnings.provider_user_id IS
   'Immutable beneficiary identity from the approved Professional provider profile; not a Talent Activity profile id.';
 
+
+-- Separate payout requests and allocations for Professional providers.
+-- They do not reuse payout_requests.talent_id or Activity earnings allocations.
+CREATE TABLE IF NOT EXISTS public.professional_provider_payout_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  payout_number varchar(20) NOT NULL UNIQUE,
+  provider_user_id uuid NOT NULL REFERENCES public.professional_provider_profiles(user_id) ON DELETE RESTRICT,
+  amount bigint NOT NULL CHECK (amount >= 100000),
+  bank_name varchar(100) NOT NULL,
+  bank_account_number varchar(40) NOT NULL,
+  bank_account_holder_name varchar(150) NOT NULL,
+  idempotency_key uuid NOT NULL UNIQUE,
+  payout_status text NOT NULL DEFAULT 'requested'
+    CHECK (payout_status IN ('requested','processing','rejected','paid')),
+  rejection_reason text,
+  processed_by_admin_id uuid REFERENCES public.users(id) ON DELETE SET NULL,
+  payout_provider_ref varchar(150) UNIQUE,
+  processed_at timestamptz,
+  paid_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT professional_provider_payout_paid_reference_check
+    CHECK (payout_status <> 'paid' OR (payout_provider_ref IS NOT NULL AND paid_at IS NOT NULL))
+);
+
+CREATE TABLE IF NOT EXISTS public.professional_provider_payout_allocations (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  payout_request_id uuid NOT NULL REFERENCES public.professional_provider_payout_requests(id) ON DELETE RESTRICT,
+  earning_id uuid NOT NULL REFERENCES public.professional_provider_earnings(id) ON DELETE RESTRICT,
+  allocated_amount bigint NOT NULL CHECK (allocated_amount > 0),
+  status text NOT NULL DEFAULT 'reserved'
+    CHECK (status IN ('reserved','paid','released')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT professional_provider_payout_allocation_unique UNIQUE (payout_request_id, earning_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_professional_provider_payout_queue
+  ON public.professional_provider_payout_requests(payout_status, created_at);
+CREATE INDEX IF NOT EXISTS idx_professional_provider_payout_owner
+  ON public.professional_provider_payout_requests(provider_user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_professional_provider_payout_alloc_earning
+  ON public.professional_provider_payout_allocations(earning_id, status);
+
+ALTER TABLE public.professional_provider_payout_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.professional_provider_payout_allocations ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.professional_provider_payout_requests, public.professional_provider_payout_allocations FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.professional_provider_payout_requests, public.professional_provider_payout_allocations TO service_role;
+
+CREATE OR REPLACE FUNCTION public.request_professional_provider_payout(
+  p_amount bigint,
+  p_bank_name text,
+  p_bank_account_number text,
+  p_bank_account_holder_name text,
+  p_idempotency_key uuid
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_existing public.professional_provider_payout_requests%ROWTYPE;
+  v_payout_id uuid;
+  v_payout_number text;
+  v_remaining bigint;
+  v_earning record;
+  v_available bigint;
+  v_take bigint;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
+  END IF;
+  IF p_amount IS NULL OR p_amount < 100000 THEN
+    RAISE EXCEPTION 'Minimal pencairan saldo adalah Rp100.000.' USING ERRCODE = '22023';
+  END IF;
+  IF p_idempotency_key IS NULL THEN
+    RAISE EXCEPTION 'Kunci idempotensi wajib tersedia.' USING ERRCODE = '22023';
+  END IF;
+  IF char_length(trim(coalesce(p_bank_name,''))) NOT BETWEEN 2 AND 100
+     OR char_length(trim(coalesce(p_bank_account_number,''))) NOT BETWEEN 5 AND 40
+     OR char_length(trim(coalesce(p_bank_account_holder_name,''))) NOT BETWEEN 2 AND 150 THEN
+    RAISE EXCEPTION 'Data rekening bank tidak valid.' USING ERRCODE = '22023';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.professional_provider_profiles p
+    JOIN public.users u ON u.id = p.user_id
+    JOIN public.user_identities ui ON ui.id = u.id
+    WHERE p.user_id = v_actor
+      AND p.review_status = 'approved'
+      AND p.is_profile_complete IS TRUE
+      AND u.account_status::text = 'active'
+      AND u.is_verified_18 IS TRUE
+      AND ui.ktp_verification_status::text = 'verified'
+  ) THEN
+    RAISE EXCEPTION 'Hanya penyedia Profesional aktif yang sudah disetujui dan terverifikasi dapat mengajukan pencairan.' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT * INTO v_existing
+  FROM public.professional_provider_payout_requests
+  WHERE idempotency_key = p_idempotency_key
+  FOR UPDATE;
+  IF FOUND THEN
+    IF v_existing.provider_user_id <> v_actor
+       OR v_existing.amount <> p_amount
+       OR v_existing.bank_name <> trim(p_bank_name)
+       OR v_existing.bank_account_number <> trim(p_bank_account_number)
+       OR v_existing.bank_account_holder_name <> trim(p_bank_account_holder_name) THEN
+      RAISE EXCEPTION 'Kunci idempotensi sudah digunakan untuk permintaan pencairan yang berbeda.' USING ERRCODE = '23505';
+    END IF;
+    RETURN v_existing.id;
+  END IF;
+
+  -- Lock all eligible rows before calculating and reserving the balance.
+  PERFORM 1
+  FROM public.professional_provider_earnings e
+  WHERE e.provider_user_id = v_actor
+    AND e.status IN ('available_for_payout','partially_paid_out')
+    AND e.net_earning > e.allocated_payout_amount + e.paid_out_amount
+  ORDER BY e.available_at ASC NULLS LAST, e.created_at ASC
+  FOR UPDATE;
+
+  SELECT coalesce(sum(e.net_earning - e.allocated_payout_amount - e.paid_out_amount),0)::bigint
+    INTO v_available
+  FROM public.professional_provider_earnings e
+  WHERE e.provider_user_id = v_actor
+    AND e.status IN ('available_for_payout','partially_paid_out')
+    AND e.net_earning > e.allocated_payout_amount + e.paid_out_amount;
+
+  IF p_amount > v_available THEN
+    RAISE EXCEPTION 'Saldo Profesional tidak mencukupi. Tersedia: Rp%.', v_available USING ERRCODE = '22023';
+  END IF;
+
+  v_payout_number := 'YK' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,18));
+  INSERT INTO public.professional_provider_payout_requests(
+    payout_number, provider_user_id, amount, bank_name, bank_account_number,
+    bank_account_holder_name, idempotency_key
+  ) VALUES (
+    v_payout_number, v_actor, p_amount, trim(p_bank_name), trim(p_bank_account_number),
+    trim(p_bank_account_holder_name), p_idempotency_key
+  ) RETURNING id INTO v_payout_id;
+
+  v_remaining := p_amount;
+  FOR v_earning IN
+    SELECT e.id, e.net_earning, e.allocated_payout_amount, e.paid_out_amount
+    FROM public.professional_provider_earnings e
+    WHERE e.provider_user_id = v_actor
+      AND e.status IN ('available_for_payout','partially_paid_out')
+      AND e.net_earning > e.allocated_payout_amount + e.paid_out_amount
+    ORDER BY e.available_at ASC NULLS LAST, e.created_at ASC
+    FOR UPDATE
+  LOOP
+    EXIT WHEN v_remaining <= 0;
+    v_take := least(v_remaining, v_earning.net_earning - v_earning.allocated_payout_amount - v_earning.paid_out_amount);
+    INSERT INTO public.professional_provider_payout_allocations(payout_request_id, earning_id, allocated_amount)
+    VALUES (v_payout_id, v_earning.id, v_take);
+    UPDATE public.professional_provider_earnings
+       SET allocated_payout_amount = allocated_payout_amount + v_take
+     WHERE id = v_earning.id;
+    v_remaining := v_remaining - v_take;
+  END LOOP;
+
+  IF v_remaining <> 0 THEN
+    RAISE EXCEPTION 'Saldo berubah saat pencairan diproses; transaksi dibatalkan.' USING ERRCODE = '40001';
+  END IF;
+  RETURN v_payout_id;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.request_professional_provider_payout(bigint,text,text,text,uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.request_professional_provider_payout(bigint,text,text,text,uuid) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.admin_process_professional_provider_payout(
+  p_payout_id uuid,
+  p_new_status text,
+  p_rejection_reason text DEFAULT NULL,
+  p_provider_reference text DEFAULT NULL
+)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_payout public.professional_provider_payout_requests%ROWTYPE;
+  v_allocation record;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance yang dapat memproses pencairan Profesional.' USING ERRCODE = '42501';
+  END IF;
+
+  SELECT * INTO v_payout
+  FROM public.professional_provider_payout_requests
+  WHERE id = p_payout_id
+  FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Permintaan pencairan Profesional tidak ditemukan.' USING ERRCODE = 'P0002';
+  END IF;
+
+  IF p_new_status = 'processing' THEN
+    IF v_payout.payout_status <> 'requested' THEN
+      RAISE EXCEPTION 'Hanya pencairan berstatus requested yang dapat diproses.' USING ERRCODE = '55000';
+    END IF;
+    UPDATE public.professional_provider_payout_requests
+       SET payout_status = 'processing', processed_by_admin_id = auth.uid(), processed_at = now()
+     WHERE id = p_payout_id;
+
+  ELSIF p_new_status = 'rejected' THEN
+    IF v_payout.payout_status NOT IN ('requested','processing') THEN
+      RAISE EXCEPTION 'Status pencairan ini tidak dapat ditolak.' USING ERRCODE = '55000';
+    END IF;
+    IF char_length(trim(coalesce(p_rejection_reason,''))) < 5 THEN
+      RAISE EXCEPTION 'Alasan penolakan wajib diisi.' USING ERRCODE = '22023';
+    END IF;
+
+    FOR v_allocation IN
+      SELECT a.id, a.earning_id, a.allocated_amount
+      FROM public.professional_provider_payout_allocations a
+      WHERE a.payout_request_id = p_payout_id AND a.status = 'reserved'
+      FOR UPDATE
+    LOOP
+      UPDATE public.professional_provider_earnings
+         SET allocated_payout_amount = allocated_payout_amount - v_allocation.allocated_amount
+       WHERE id = v_allocation.earning_id
+         AND allocated_payout_amount >= v_allocation.allocated_amount;
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'Alokasi saldo tidak konsisten; penolakan dibatalkan.' USING ERRCODE = '23514';
+      END IF;
+      UPDATE public.professional_provider_payout_allocations SET status = 'released' WHERE id = v_allocation.id;
+    END LOOP;
+
+    UPDATE public.professional_provider_payout_requests
+       SET payout_status = 'rejected', rejection_reason = trim(p_rejection_reason),
+           processed_by_admin_id = auth.uid(), processed_at = now()
+     WHERE id = p_payout_id;
+
+  ELSIF p_new_status = 'paid' THEN
+    IF v_payout.payout_status <> 'processing' THEN
+      RAISE EXCEPTION 'Pencairan harus berstatus processing sebelum dinyatakan dibayar.' USING ERRCODE = '55000';
+    END IF;
+    IF char_length(trim(coalesce(p_provider_reference,''))) < 3 THEN
+      RAISE EXCEPTION 'Referensi transfer wajib diisi.' USING ERRCODE = '22023';
+    END IF;
+
+    FOR v_allocation IN
+      SELECT a.id, a.earning_id, a.allocated_amount
+      FROM public.professional_provider_payout_allocations a
+      WHERE a.payout_request_id = p_payout_id AND a.status = 'reserved'
+      FOR UPDATE
+    LOOP
+      UPDATE public.professional_provider_earnings
+         SET allocated_payout_amount = allocated_payout_amount - v_allocation.allocated_amount,
+             paid_out_amount = paid_out_amount + v_allocation.allocated_amount,
+             status = CASE
+               WHEN net_earning = paid_out_amount + v_allocation.allocated_amount THEN 'paid_out'
+               ELSE 'partially_paid_out'
+             END
+       WHERE id = v_allocation.earning_id
+         AND allocated_payout_amount >= v_allocation.allocated_amount;
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'Alokasi saldo tidak konsisten; penyelesaian pencairan dibatalkan.' USING ERRCODE = '23514';
+      END IF;
+      UPDATE public.professional_provider_payout_allocations SET status = 'paid' WHERE id = v_allocation.id;
+    END LOOP;
+
+    IF NOT EXISTS (
+      SELECT 1 FROM public.professional_provider_payout_allocations
+      WHERE payout_request_id = p_payout_id AND status = 'paid'
+    ) THEN
+      RAISE EXCEPTION 'Tidak ada alokasi saldo untuk pencairan ini.' USING ERRCODE = '23514';
+    END IF;
+    UPDATE public.professional_provider_payout_requests
+       SET payout_status = 'paid', payout_provider_ref = trim(p_provider_reference),
+           paid_at = now(), processed_by_admin_id = auth.uid(), processed_at = now(),
+           rejection_reason = NULL
+     WHERE id = p_payout_id;
+  ELSE
+    RAISE EXCEPTION 'Transisi status pencairan Profesional tidak diizinkan.' USING ERRCODE = '22023';
+  END IF;
+
+  INSERT INTO public.admin_audit_logs(
+    admin_user_id, action_type, target_table, target_id, old_data, new_data
+  ) VALUES (
+    auth.uid(), 'admin_process_professional_provider_payout',
+    'professional_provider_payout_requests', p_payout_id::text,
+    to_jsonb(v_payout),
+    (SELECT to_jsonb(pr) FROM public.professional_provider_payout_requests pr WHERE pr.id = p_payout_id)
+  );
+  RETURN TRUE;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.admin_process_professional_provider_payout(uuid,text,text,text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_process_professional_provider_payout(uuid,text,text,text) TO authenticated;
+
+
 COMMIT;

@@ -31,8 +31,20 @@ jobs:
         with:
           version: 3.4.0
 
+      - name: Diagnose local Supabase ports and Docker state
+        shell: bash
+        run: |
+          set +e
+          echo "Docker containers before Supabase startup:"
+          docker ps --format 'table {{.Names}}\\t{{.Ports}}'
+          echo "Potential Supabase port conflicts:"
+          for port in 54321 54322 54323 54327 54328 54329; do
+            sudo lsof -nP -iTCP:${port} -sTCP:LISTEN || true
+          done
+
       - name: Start disposable local Supabase stack
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit
+        timeout-minutes: 15
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit --debug
 
       - name: Replay the complete migration history
         run: supabase db reset --local

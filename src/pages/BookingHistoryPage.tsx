@@ -202,7 +202,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         .from('bookings')
         // Request only fields used by the customer/talent history UI and actions.
         // Avoid transferring unrelated internal booking columns to the browser.
-        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, activity_note, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, created_at')
+        .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, activity_note, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, talent_completed_at, created_at')
         .order('created_at', { ascending: false });
 
       if (bookingsError) {
@@ -487,6 +487,30 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     finally { setSavingRefundDestinationId(null); }
   };
 
+  const handleTalentBookingAction = async (booking: BookingItem, action: 'confirm' | 'start') => {
+    if (!currentUser || booking.talent_id !== currentUser.id) return;
+
+    setActionInProgressId(booking.id);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    try {
+      const rpcName = action === 'confirm' ? 'talent_confirm_booking' : 'talent_start_booking';
+      const { error } = await supabase.rpc(rpcName, { p_booking_id: booking.id });
+      if (error) throw new Error(error.message);
+
+      setSuccessMsg(
+        action === 'confirm'
+          ? 'Pesanan berhasil dikonfirmasi. Mulai aktivitas sesuai jadwal booking.'
+          : 'Aktivitas dimulai. Setelah sesi benar-benar selesai, ajukan penyelesaian agar Customer dapat mengonfirmasi.'
+      );
+      await loadBookings();
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Tindakan booking belum berhasil diproses.');
+    } finally {
+      setActionInProgressId(null);
+    }
+  };
+
   const handleConfirmCompletion = async (booking: BookingItem) => {
     if (!currentUser) return;
 
@@ -503,7 +527,9 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       setSuccessMsg(
         data.completed
           ? 'Kedua pihak telah mengonfirmasi sesi selesai. Saldo Talent akan tersedia jika tidak ada sengketa aktif.'
-          : 'Konfirmasi Anda tercatat. Booking menunggu konfirmasi penyelesaian dari Talent.'
+          : roleFilter === 'talent'
+            ? 'Pengajuan penyelesaian tercatat. Menunggu Customer mengonfirmasi sesi selesai.'
+            : 'Konfirmasi Anda tercatat. Booking menunggu penyelesaian dari Talent.'
       );
       await loadBookings();
     } catch (err: any) {
@@ -1236,22 +1262,74 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                   </div>
                 )}
 
-                {roleFilter === 'customer' && item.status === 'in_progress' && (
-                  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
-                    {item.customer_completed_at ? (
-                      <span className="text-amber-700 font-semibold">Konfirmasi Anda tercatat. Menunggu Talent mengonfirmasi sesi selesai.</span>
+                {roleFilter === 'talent' && item.status === 'paid_held_in_escrow' && (
+                  <div className="pt-3 border-t border-slate-100 flex flex-col gap-2 text-xs">
+                    <p className="text-slate-600">Pembayaran sudah diamankan di escrow. Konfirmasikan pesanan sebelum sesi dimulai.</p>
+                    <button
+                      type="button"
+                      onClick={() => handleTalentBookingAction(item, 'confirm')}
+                      disabled={actionInProgressId === item.id}
+                      className="min-h-11 w-full rounded-xl bg-[#53169D] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-purple-800 disabled:opacity-50 sm:w-auto"
+                    >
+                      {actionInProgressId === item.id ? 'Memproses...' : 'Konfirmasi Pesanan'}
+                    </button>
+                  </div>
+                )}
+
+                {roleFilter === 'talent' && item.status === 'confirmed_by_talent' && (
+                  <div className="pt-3 border-t border-slate-100 flex flex-col gap-2 text-xs">
+                    <p className="text-slate-600">Mulai sesi hanya pada rentang waktu yang diizinkan sesuai jadwal booking.</p>
+                    <button
+                      type="button"
+                      onClick={() => handleTalentBookingAction(item, 'start')}
+                      disabled={actionInProgressId === item.id}
+                      className="min-h-11 w-full rounded-xl bg-[#53169D] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-purple-800 disabled:opacity-50 sm:w-auto"
+                    >
+                      {actionInProgressId === item.id ? 'Memproses...' : 'Mulai Aktivitas'}
+                    </button>
+                  </div>
+                )}
+
+                {roleFilter === 'talent' && item.status === 'in_progress' && (
+                  <div className="pt-3 border-t border-slate-100 flex flex-col gap-2 text-xs">
+                    {item.talent_completed_at ? (
+                      <span className="text-amber-700 font-semibold">Pengajuan penyelesaian tercatat. Menunggu Customer mengonfirmasi sesi selesai.</span>
                     ) : (
                       <>
-                        <span className="text-slate-600">Jika sesi sudah benar-benar selesai, konfirmasikan di sini.</span>
+                        <p className="text-slate-600">Setelah aktivitas benar-benar selesai, ajukan penyelesaian. Dana tetap ditahan sampai Customer mengonfirmasi.</p>
                         <button
                           type="button"
-                          onClick={() => setCompletionTarget(item)}
+                          onClick={() => handleConfirmCompletion(item)}
                           disabled={actionInProgressId === item.id}
                           className="min-h-11 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:w-auto"
                         >
-                          {actionInProgressId === item.id ? 'Menyimpan...' : 'Konfirmasi Sesi Selesai'}
+                          {actionInProgressId === item.id ? 'Mengirim...' : 'Ajukan Sesi Selesai'}
                         </button>
                       </>
+                    )}
+                  </div>
+                )}
+
+                {roleFilter === 'customer' && item.status === 'in_progress' && (
+                  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+                    {item.talent_completed_at ? (
+                      item.customer_completed_at ? (
+                        <span className="text-amber-700 font-semibold">Konfirmasi Anda tercatat. Penyelesaian sedang disinkronkan.</span>
+                      ) : (
+                        <>
+                          <span className="text-slate-600">Talent telah mengajukan penyelesaian. Periksa sesi dan konfirmasikan hanya jika aktivitas benar-benar selesai.</span>
+                          <button
+                            type="button"
+                            onClick={() => setCompletionTarget(item)}
+                            disabled={actionInProgressId === item.id}
+                            className="min-h-11 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:w-auto"
+                          >
+                            {actionInProgressId === item.id ? 'Menyimpan...' : 'Konfirmasi Sesi Selesai'}
+                          </button>
+                        </>
+                      )
+                    ) : (
+                      <span className="text-amber-700 font-semibold">Menunggu Talent mengajukan penyelesaian sesi.</span>
                     )}
                   </div>
                 )}

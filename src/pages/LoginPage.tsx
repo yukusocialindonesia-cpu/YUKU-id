@@ -67,36 +67,38 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         // Jika ada isian pendaftaran talent yang tersimpan (dibuat sebelum konfirmasi email),
         // lanjutkan langsung ke formulir agar pengguna tidak tersesat di dashboard kosong.
         let hasTalentDraft = false;
-        try {
-          const rawDraft = localStorage.getItem('yuku_talent_registration_draft');
-          if (rawDraft) {
-            const draft = JSON.parse(rawDraft) as { email?: unknown };
-            hasTalentDraft =
-              typeof draft.email === 'string' &&
-              draft.email.trim().toLowerCase() === (data.user.email || email).trim().toLowerCase();
+        if (userRow.registration_type === 'legacy') {
+          try {
+            const rawDraft = localStorage.getItem('yuku_talent_registration_draft');
+            if (rawDraft) {
+              const draft = JSON.parse(rawDraft) as { email?: unknown };
+              hasTalentDraft =
+                typeof draft.email === 'string' &&
+                draft.email.trim().toLowerCase() === (data.user.email || email).trim().toLowerCase();
+            }
+          } catch {
+            // Draf rusak atau penyimpanan browser tidak tersedia: jangan gunakan draf.
           }
-        } catch {
-          // Draf rusak atau penyimpanan browser tidak tersedia: jangan gunakan draf.
         }
 
         // Metadata hanya menjadi penanda niat onboarding, bukan sumber otorisasi.
         // Role/akses tetap diverifikasi dari public.users dan RPC become_talent().
+        // registration_type adalah sumber utama. Metadata hanya dipakai untuk akun legacy
+        // yang dibuat sebelum identitas pendaftaran tersimpan di database.
+        const isLegacyRegistration = userRow.registration_type === 'legacy';
         const requestedTalentOnboarding =
           userRow.registration_type === 'talent' ||
-          (data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer');
+          (isLegacyRegistration && data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer');
 
-        let requestedMerchantOnboarding = userRow.registration_type === 'merchant_partner' || data.user.user_metadata?.onboarding_intent === 'merchant_partner';
-        let requestedProfessionalOnboarding = userRow.registration_type === 'professional_provider' || data.user.user_metadata?.onboarding_intent === 'professional_provider';
-        try {
-          requestedProfessionalOnboarding =
-            requestedProfessionalOnboarding ||
-            localStorage.getItem('yuku_onboarding_intent') === 'professional_provider';
-          requestedMerchantOnboarding =
-            requestedMerchantOnboarding ||
-            localStorage.getItem('yuku_onboarding_intent') === 'merchant_partner';
-        } catch {
-          // Penyimpanan lokal tidak tersedia; metadata akun tetap dapat membawa niat onboarding.
-        }
+        const requestedMerchantOnboarding =
+          userRow.registration_type === 'merchant_partner' ||
+          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'merchant_partner');
+        const requestedProfessionalOnboarding =
+          userRow.registration_type === 'professional_provider' ||
+          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'professional_provider');
+
+        // Hapus penanda browser lama agar tidak terbawa saat akun lain login di perangkat ini.
+        try { localStorage.removeItem('yuku_onboarding_intent'); } catch { /* storage optional */ }
 
         const targetRoute: AppRoute =
           userRow.role === 'admin'

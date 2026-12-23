@@ -66,6 +66,27 @@ Confirmed names include:
 - Messaging/notifications: `guard_booking_message_update`, `notify_on_booking_message_insert`, `notify_admin_bank_transfer_pending`, `notify_admin_qris_submitted`, `notify_admin_refund_requested`, `notify_bank_transfer_proof_rejected`, `notify_refund_processed`.
 - Other: `validate_review_insert`, `hold_booking_when_reported`, `purge_customer_talent_account`, `expire_stale_booking_reservations`.
 
+
+## Additional payout/Admin compatibility findings (Production + main source inspection)
+
+The read-only Production catalog and current `main` frontend/type definitions reveal more consumers that must be migrated before a professional beneficiary can enter the shared payout queue:
+
+- `payout_requests.talent_id` is currently NOT NULL and FK-bound to `talent_profiles(id)`. This is a hard schema blocker for provider-only accounts.
+- `get_admin_talent_labels(p_talent_ids)` returns labels only by joining `talent_profiles` and filtering payout requests by `talent_id`. A provider-only payout cannot be labelled through this RPC.
+- Current `src/pages/AdminPage.tsx` loads all payout rows, builds `payoutTalentIds` from `p.talent_id`, calls `get_admin_talent_labels`, and displays `talent_name` / `talent_city`. Its `AdminPayoutItem` contract requires `talent_id`; it has no beneficiary-kind/provider label contract. Do not simply make the SQL column nullable without updating this Finance UI and its RPC.
+- Current `src/types/database.ts` allocation type exposes only `talent_earning_id` and `affiliate_earning_id`; it does not model `professional_provider_earning_id`. The Admin/Finance types and any exports/reconciliation consumers must be updated together with the database contract.
+- Production `allocate_payout_earnings_after_insert()` allocates only Talent and affiliate earnings. `handle_payout_status_update()` likewise settles/releases only those two source types. The current rejection/failure and dispute-guard paths also join legacy Talent earnings. A third FK/check column alone is not an allocator.
+- `get_admin_talent_labels`, `get_admin_dashboard_overview`, `get_super_admin_dashboard_metrics`, and payout notification functions have Talent-specific assumptions; the Finance queue must resolve the beneficiary from kind + user ID and show the correct provider identity without leaking bank details.
+- Production `purge_customer_talent_account()` checks outstanding payouts, Talent earnings, affiliate earnings and allocations, but does not know about `professional_provider_earnings`. Before professional provider account deletion/cleanup exists, add explicit protection for unsettled provider ledger balances, reservations, and audit history; do not allow account deletion to orphan financial records.
+
+### Required release-gate checklist additions
+
+1. Make `talent_id` nullable only after every SQL/UI/RPC consumer is beneficiary-aware; add conditional constraints enforcing Talent ↔ `talent_id = beneficiary_user_id` and professional provider ↔ `talent_id IS NULL` + approved provider profile.
+2. Replace Talent-only label RPC with a Finance-only beneficiary label RPC returning a discriminated result (`beneficiary_kind`, `beneficiary_user_id`, display label, city where appropriate). Keep bank destination data out of general labels.
+3. Update Admin Finance UI and TypeScript allocation/payout contracts before the schema is enabled.
+4. Implement third-source reservation, release-on-rejection/failure, settle-on-confirmation, and dispute hold/restore in the same transaction, with row locks and idempotency.
+5. Extend account cleanup safeguards to professional earnings and payout allocations; retain audit history.
+
 ## Safe implementation order
 
 1. Define a formal booking-kind row contract and immutable provider/service/price snapshots; preserve current activity constraints and behavior.

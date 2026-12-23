@@ -134,6 +134,15 @@ BEGIN
 END;
 $function$;
 
+DROP TRIGGER IF EXISTS trg_guard_professional_provider_earning_source
+  ON public.professional_provider_earnings;
+CREATE TRIGGER trg_guard_professional_provider_earning_source
+BEFORE INSERT OR UPDATE OF booking_id, project_order_id, provider_user_id,
+  gross_earning, platform_fee_amount, net_earning
+ON public.professional_provider_earnings
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_professional_provider_earning_source();
+
 CREATE TABLE IF NOT EXISTS public.professional_project_order_finance_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   project_order_id uuid NOT NULL REFERENCES public.professional_project_orders(id) ON DELETE RESTRICT,

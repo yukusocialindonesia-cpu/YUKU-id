@@ -516,3 +516,35 @@ REVOKE ALL ON FUNCTION public.get_my_professional_project_orders() FROM PUBLIC,a
 GRANT EXECUTE ON FUNCTION public.get_my_professional_project_orders() TO authenticated;
 REVOKE ALL ON FUNCTION public.admin_list_professional_project_order_payments() FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_list_professional_project_order_payments() TO authenticated;
+
+
+CREATE OR REPLACE FUNCTION public.admin_list_professional_project_order_completions()
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path=''
+AS $function$
+DECLARE v_result jsonb;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance.' USING ERRCODE='42501';
+  END IF;
+  SELECT coalesce(jsonb_agg(jsonb_build_object(
+    'project_order_id',o.id,'customer_user_id',o.customer_id,'provider_user_id',o.provider_id,
+    'customer_brief',o.customer_brief,'agreed_amount',o.agreed_amount,
+    'status',o.status,'customer_response_deadline',o.customer_response_deadline,
+    'latest_deliverable',(
+      SELECT jsonb_build_object('id',d.id,'version',d.version,'provider_note',d.provider_note,
+        'evidence_paths',d.evidence_paths,'status',d.status,'customer_feedback',d.customer_feedback)
+      FROM public.professional_project_order_deliverables d
+      WHERE d.project_order_id=o.id ORDER BY d.version DESC LIMIT 1
+    )
+  ) ORDER BY o.updated_at),'[]'::jsonb)
+  INTO v_result
+  FROM public.professional_project_orders o
+  WHERE o.status IN ('completion_review','admin_review_required','disputed_hold');
+  RETURN v_result;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.admin_list_professional_project_order_completions() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_list_professional_project_order_completions() TO authenticated;

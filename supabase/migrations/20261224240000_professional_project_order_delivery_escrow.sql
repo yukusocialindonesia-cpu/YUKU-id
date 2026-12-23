@@ -431,3 +431,88 @@ COMMENT ON FUNCTION public.admin_review_professional_project_order_completion(uu
   'Finance-only project escrow decision. Customer acceptance and timeout routing never release funds; Finance release moves the held Professional ledger row to available_for_payout.';
 
 COMMIT;
+
+
+-- Client read model: expose only the caller's own project orders and safe payment
+-- status. The underlying financial tables remain inaccessible to client roles.
+CREATE OR REPLACE FUNCTION public.get_my_professional_project_orders()
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path=''
+AS $function$
+DECLARE v_result jsonb;
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE='28000';
+  END IF;
+
+  SELECT coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id',o.id,
+      'customer_id',o.customer_id,
+      'provider_id',o.provider_id,
+      'customer_brief',o.customer_brief,
+      'agreed_amount',o.agreed_amount,
+      'project_deliverables',o.project_deliverables,
+      'included_revisions',o.included_revisions,
+      'acceptance_criteria',o.acceptance_criteria,
+      'status',o.status,
+      'customer_response_deadline',o.customer_response_deadline,
+      'created_at',o.created_at,
+      'payment',CASE WHEN p.id IS NULL THEN NULL ELSE jsonb_build_object(
+        'id',p.id,'status',p.status,'amount',p.amount,
+        'proof_storage_path',CASE WHEN o.customer_id=auth.uid() THEN p.proof_storage_path ELSE NULL END,
+        'admin_note',CASE WHEN o.customer_id=auth.uid() AND p.status='rejected' THEN p.admin_note ELSE NULL END
+      ) END,
+      'latest_deliverable',(
+        SELECT jsonb_build_object(
+          'id',d.id,'version',d.version,'provider_note',d.provider_note,
+          'evidence_paths',d.evidence_paths,'status',d.status,
+          'customer_feedback',d.customer_feedback,'submitted_at',d.submitted_at
+        )
+        FROM public.professional_project_order_deliverables d
+        WHERE d.project_order_id=o.id
+        ORDER BY d.version DESC LIMIT 1
+      )
+    ) ORDER BY o.created_at DESC
+  ),'[]'::jsonb)
+  INTO v_result
+  FROM public.professional_project_orders o
+  LEFT JOIN public.professional_project_order_payments p ON p.project_order_id=o.id
+  WHERE o.customer_id=auth.uid() OR o.provider_id=auth.uid();
+
+  RETURN v_result;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.admin_list_professional_project_order_payments()
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path=''
+AS $function$
+DECLARE v_result jsonb;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance.' USING ERRCODE='42501';
+  END IF;
+  SELECT coalesce(jsonb_agg(jsonb_build_object(
+    'payment_id',p.id,'project_order_id',o.id,
+    'customer_user_id',p.customer_user_id,'provider_user_id',p.provider_user_id,
+    'amount',p.amount,'status',p.status,'proof_storage_path',p.proof_storage_path,
+    'transfer_reference',p.transfer_reference,'customer_message',p.customer_message,
+    'submitted_at',p.submitted_at,'reviewed_at',p.reviewed_at,
+    'admin_note',p.admin_note,'customer_brief',o.customer_brief,
+    'created_at',p.created_at
+  ) ORDER BY p.created_at DESC),'[]'::jsonb)
+  INTO v_result
+  FROM public.professional_project_order_payments p
+  JOIN public.professional_project_orders o ON o.id=p.project_order_id
+  WHERE p.status='pending_review';
+  RETURN v_result;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.get_my_professional_project_orders() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.get_my_professional_project_orders() TO authenticated;
+REVOKE ALL ON FUNCTION public.admin_list_professional_project_order_payments() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_list_professional_project_order_payments() TO authenticated;

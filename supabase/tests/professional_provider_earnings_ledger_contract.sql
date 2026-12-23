@@ -1160,6 +1160,7 @@ DECLARE
   v_index_definition text;
   v_trigger_enabled boolean;
   v_function_definition text;
+  v_snapshot_check text;
 BEGIN
   SELECT count(*) INTO v_column_count
   FROM information_schema.columns
@@ -1202,6 +1203,19 @@ BEGIN
     AND conname='bookings_professional_pricing_schedule_snapshot_check';
   IF v_constraint_validated IS DISTINCT FROM false THEN
     RAISE EXCEPTION 'Professional snapshot validation must remain staged as NOT VALID';
+  END IF;
+
+  SELECT pg_get_constraintdef(oid) INTO v_snapshot_check
+  FROM pg_constraint
+  WHERE conrelid='public.bookings'::regclass
+    AND conname='bookings_professional_pricing_schedule_snapshot_check';
+  IF v_snapshot_check IS NULL
+     OR position('COALESCE' IN upper(v_snapshot_check))=0
+     OR position('per_hour' IN v_snapshot_check)=0
+     OR position('per_session' IN v_snapshot_check)=0
+     OR position('per_day' IN v_snapshot_check)=0
+     OR position('per_project' IN v_snapshot_check)=0 THEN
+    RAISE EXCEPTION 'Professional pricing/schedule snapshot check must reject nulls and cover all four pricing units';
   END IF;
 
   SELECT indexdef INTO v_index_definition

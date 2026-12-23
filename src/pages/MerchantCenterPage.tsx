@@ -93,6 +93,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [businessName, setBusinessName] = useState(() => String(user?.user_metadata?.merchant_business_name || ''));
+
+  // Auth context may finish loading after this page's first render; hydrate the
+  // one-time signup value when the authenticated user becomes available.
+  useEffect(() => {
+    const signupBusinessName = String(user?.user_metadata?.merchant_business_name || '').trim();
+    if (signupBusinessName && !businessName.trim()) setBusinessName(signupBusinessName);
+  }, [user?.id, user?.user_metadata?.merchant_business_name]);
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [phone, setPhone] = useState('');

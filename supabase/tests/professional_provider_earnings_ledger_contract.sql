@@ -105,6 +105,51 @@ BEGIN
     RAISE EXCEPTION 'Admin payout processing must reject allocations that do not exactly equal the requested payout amount';
   END IF;
 
+  -- Payout requests must be safe under retries and concurrent reservations.
+  -- Verify the actual function body enforces payload-bound idempotency and
+  -- serializes balance reservations, not merely that a key column exists.
+  IF position('pg_advisory_xact_lock(hashtextextended(p_idempotency_key::text, 0))'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0
+     OR position('v_existing.provider_user_id <> v_actor'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0
+     OR position('v_existing.amount <> p_amount'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0
+     OR position('v_existing.bank_account_number <> trim(p_bank_account_number)'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0
+     OR position('FOR UPDATE'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0
+     OR position('v_remaining <> 0'
+       IN pg_get_functiondef(
+         'public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Payout request must serialize retries, bind idempotency to provider and full request payload, lock earnings, and fail if allocation is incomplete';
+  END IF;
+
+  -- Admin settlement must be authorized and serialized on the payout row.
+  -- Rejection releases reserved balance; paid settlement transfers the
+  -- reservation into paid_out_amount and requires an external transfer ref.
+  IF position('has_admin_permission(''finance'')'
+       IN pg_get_functiondef(
+         'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0
+     OR position('FOR UPDATE'
+       IN pg_get_functiondef(
+         'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0
+     OR position('allocated_payout_amount = allocated_payout_amount - v_allocation.allocated_amount'
+       IN pg_get_functiondef(
+         'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0
+     OR position('paid_out_amount = paid_out_amount + v_allocation.allocated_amount'
+       IN pg_get_functiondef(
+         'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0
+     OR position('p_provider_reference'
+       IN pg_get_functiondef(
+         'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Admin payout processing must require Finance permission, lock the payout, release rejected reservations, and mark paid allocations with a transfer reference';
+  END IF;
+
 
   IF to_regclass('public.professional_completion_requests') IS NULL THEN
     RAISE EXCEPTION 'Professional completion hand-off table is missing';

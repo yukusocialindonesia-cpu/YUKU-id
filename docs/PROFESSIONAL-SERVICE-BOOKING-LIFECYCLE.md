@@ -100,8 +100,7 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 1. Professional fee percentage by service class and the fee-policy version.
 2. Completion authority for hourly/session/day services (customer confirmation, provider confirmation, or a defined timeout fallback).
 3. Cancellation/no-show refund schedule for each pricing unit.
-4. Exact meaning of a per-day booking (calendar day versus fixed work-hours block) and timezone boundary.
-5. Whether providers may accept multiple concurrent project reservations in a future release.
+4. Whether providers may accept multiple concurrent project reservations in a future release.
 
 Until these are approved and implemented, code must not guess these business rules.
 

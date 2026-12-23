@@ -22,21 +22,50 @@ GRANT INSERT (project_order_id, sender_id, message)
 GRANT UPDATE (is_read)
   ON TABLE public.professional_project_order_messages TO authenticated;
 
+-- The parent order table intentionally has no direct authenticated SELECT grant.
+-- This scoped SECURITY DEFINER predicate lets RLS verify participant and status
+-- without exposing order rows or granting broad access to the parent table.
+CREATE OR REPLACE FUNCTION public.can_access_professional_project_order_chat(
+  p_project_order_id uuid,
+  p_for_send boolean DEFAULT false
+)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.professional_project_orders o
+    WHERE o.id = p_project_order_id
+      AND (o.customer_id = auth.uid() OR o.provider_id = auth.uid())
+      AND (
+        (p_for_send AND o.status IN (
+          'in_progress','customer_review','admin_review_required',
+          'completion_review','disputed_hold'
+        ))
+        OR
+        (NOT p_for_send AND o.status IN (
+          'in_progress','customer_review','admin_review_required',
+          'completion_review','disputed_hold','completed'
+        ))
+      )
+  );
+$;
+REVOKE ALL ON FUNCTION public.can_access_professional_project_order_chat(uuid, boolean)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.can_access_professional_project_order_chat(uuid, boolean)
+  TO authenticated;
+
 DROP POLICY IF EXISTS professional_project_order_messages_select_participants
   ON public.professional_project_order_messages;
 CREATE POLICY professional_project_order_messages_select_participants
 ON public.professional_project_order_messages
 FOR SELECT TO authenticated
 USING (
-  EXISTS (
-    SELECT 1
-    FROM public.professional_project_orders o
-    WHERE o.id = professional_project_order_messages.project_order_id
-      AND (o.customer_id = (SELECT auth.uid()) OR o.provider_id = (SELECT auth.uid()))
-      AND o.status IN (
-        'in_progress','customer_review','admin_review_required',
-        'completion_review','disputed_hold','completed'
-      )
+  public.can_access_professional_project_order_chat(
+    professional_project_order_messages.project_order_id, false
   )
 );
 
@@ -47,15 +76,8 @@ ON public.professional_project_order_messages
 FOR INSERT TO authenticated
 WITH CHECK (
   sender_id = (SELECT auth.uid())
-  AND EXISTS (
-    SELECT 1
-    FROM public.professional_project_orders o
-    WHERE o.id = professional_project_order_messages.project_order_id
-      AND (o.customer_id = (SELECT auth.uid()) OR o.provider_id = (SELECT auth.uid()))
-      AND o.status IN (
-        'in_progress','customer_review','admin_review_required',
-        'completion_review','disputed_hold'
-      )
+  AND public.can_access_professional_project_order_chat(
+    professional_project_order_messages.project_order_id, true
   )
 );
 
@@ -66,28 +88,14 @@ ON public.professional_project_order_messages
 FOR UPDATE TO authenticated
 USING (
   sender_id <> (SELECT auth.uid())
-  AND EXISTS (
-    SELECT 1
-    FROM public.professional_project_orders o
-    WHERE o.id = professional_project_order_messages.project_order_id
-      AND (o.customer_id = (SELECT auth.uid()) OR o.provider_id = (SELECT auth.uid()))
-      AND o.status IN (
-        'in_progress','customer_review','admin_review_required',
-        'completion_review','disputed_hold','completed'
-      )
+  AND public.can_access_professional_project_order_chat(
+    professional_project_order_messages.project_order_id, false
   )
 )
 WITH CHECK (
   sender_id <> (SELECT auth.uid())
-  AND EXISTS (
-    SELECT 1
-    FROM public.professional_project_orders o
-    WHERE o.id = professional_project_order_messages.project_order_id
-      AND (o.customer_id = (SELECT auth.uid()) OR o.provider_id = (SELECT auth.uid()))
-      AND o.status IN (
-        'in_progress','customer_review','admin_review_required',
-        'completion_review','disputed_hold','completed'
-      )
+  AND public.can_access_professional_project_order_chat(
+    professional_project_order_messages.project_order_id, false
   )
 );
 
@@ -143,6 +151,19 @@ DROP TRIGGER IF EXISTS trg_notify_professional_project_order_message_insert
 CREATE TRIGGER trg_notify_professional_project_order_message_insert
 AFTER INSERT ON public.professional_project_order_messages
 FOR EACH ROW EXECUTE FUNCTION public.notify_on_professional_project_order_message_insert();
+
+DO $realtime$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
+    BEGIN
+      ALTER PUBLICATION supabase_realtime
+        ADD TABLE public.professional_project_order_messages;
+    EXCEPTION WHEN duplicate_object THEN
+      NULL;
+    END;
+  END IF;
+END;
+$realtime$;
 
 COMMENT ON TABLE public.professional_project_order_messages IS
   'Private Customer-provider text conversation for Professional project orders; separate from Activity booking_messages.';

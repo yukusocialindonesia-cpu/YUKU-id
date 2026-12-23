@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS public.professional_project_order_messages (
 CREATE INDEX IF NOT EXISTS professional_project_order_messages_thread_idx
   ON public.professional_project_order_messages(project_order_id, created_at, id);
 
+-- Realtime UPDATE events must retain project_order_id for filtered subscriptions.
+ALTER TABLE public.professional_project_order_messages REPLICA IDENTITY FULL;
+
 ALTER TABLE public.professional_project_order_messages ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.professional_project_order_messages FROM PUBLIC, anon, authenticated;
 GRANT SELECT ON TABLE public.professional_project_order_messages TO authenticated;

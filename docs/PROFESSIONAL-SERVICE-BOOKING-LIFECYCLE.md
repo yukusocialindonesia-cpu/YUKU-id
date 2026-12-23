@@ -29,8 +29,10 @@ The chat timing above matches the existing booking-chat access model: paid/escro
 |---|---|---|---|
 | `per_hour` | Integer hours; initial cap 12 | Start/end, timezone, delivery mode, availability interval | Service end plus the approved customer/provider completion rule |
 | `per_session` | Exactly one | Agreed start/end or structured duration in minutes, timezone, delivery mode | Session end plus the approved customer/provider completion rule |
-| `per_day` | Whole calendar days only in first contract; no partial-day rounding | Start/end dates, timezone, explicitly defined daily working hours | Final booked day completed plus the approved customer/provider completion rule |
+| `per_day` | Whole calendar days only; each day is 09:00–17:00 local time at the service location | Start/end dates, IANA timezone for service location (online: provider-declared timezone), availability for every 09:00–17:00 window | Final booked day completed at 17:00 local time plus evidence and the 24-hour customer confirmation window |
 | `per_project` | Exactly one fixed-scope project | Deliverables, acceptance criteria, due date, included revisions, evidence and delivery mode | Explicit deliverable acceptance under a separate project state machine |
+
+For `per_day`, the server derives UTC start/end instants from the snapshotted local calendar dates and IANA timezone. It must verify provider availability across every booked date and reject conflicts atomically. Rescheduling must preserve the original paid snapshot and use an auditable amendment.
 
 No unit may be converted into fake hourly duration. No partial hours/days are rounded. All totals are calculated in integer rupiah on the server.
 

@@ -152,6 +152,25 @@ BEGIN
     RAISE EXCEPTION 'Fail-closed Professional booking guards must remain present until end-to-end integration is ready';
   END IF;
 
+
+  IF position('actor_type' IN pg_get_functiondef(
+       'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0
+     OR position("'user'" IN pg_get_functiondef(
+       'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0
+     OR position("'user'" IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional completion history must use an actor type accepted by the existing booking history constraint';
+  END IF;
+
+  IF position('professional_provider' IN (
+       SELECT pg_get_constraintdef(oid)
+       FROM pg_constraint
+       WHERE conrelid = 'public.booking_status_history'::regclass
+         AND conname = 'booking_status_history_actor_type_check'
+     )) > 0 THEN
+    RAISE EXCEPTION 'Unexpected actor type in booking history constraint';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

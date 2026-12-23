@@ -23,8 +23,9 @@ BEGIN
 
   IF v_function NOT ILIKE '%professional_service%'
      OR v_function NOT ILIKE '%55000%'
-     OR v_function NOT ILIKE '%payout%' THEN
-    RAISE EXCEPTION 'Professional booking guard does not fail closed with a lifecycle-specific error.';
+     OR v_function NOT ILIKE '%payout%'
+     OR v_function NOT ILIKE '%OLD.booking_kind%' THEN
+    RAISE EXCEPTION 'Professional booking guard does not fail closed for inserts and downgrade attempts.';
   END IF;
 
   IF has_function_privilege('anon', 'public.guard_professional_booking_creation_disabled()', 'EXECUTE')

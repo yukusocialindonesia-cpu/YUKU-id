@@ -772,3 +772,110 @@ BEGIN
   END IF;
 END;
 $test$;
+
+
+-- Dedicated QRIS checkout for Professional project orders must stay isolated
+-- from the shared Activity bookings/payments and ledger triggers.
+DO $test$
+DECLARE
+  v_review_definition text;
+  v_submit_definition text;
+  v_create_definition text;
+BEGIN
+  IF to_regclass('public.professional_project_order_payments') IS NULL
+     OR to_regclass('public.professional_project_order_earnings') IS NULL
+     OR to_regclass('public.professional_project_order_finance_events') IS NULL THEN
+    RAISE EXCEPTION 'Dedicated Professional project payment/earning/event tables are missing';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class
+    WHERE oid = 'public.professional_project_order_payments'::regclass AND relrowsecurity
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_class
+    WHERE oid = 'public.professional_project_order_earnings'::regclass AND relrowsecurity
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_class
+    WHERE oid = 'public.professional_project_order_finance_events'::regclass AND relrowsecurity
+  ) THEN
+    RAISE EXCEPTION 'Professional project finance tables must have RLS enabled';
+  END IF;
+
+  IF has_table_privilege('anon','public.professional_project_order_payments','SELECT')
+     OR has_table_privilege('authenticated','public.professional_project_order_payments','SELECT')
+     OR has_table_privilege('anon','public.professional_project_order_earnings','SELECT')
+     OR has_table_privilege('authenticated','public.professional_project_order_earnings','SELECT')
+     OR has_table_privilege('anon','public.professional_project_order_finance_events','SELECT')
+     OR has_table_privilege('authenticated','public.professional_project_order_finance_events','SELECT') THEN
+    RAISE EXCEPTION 'Professional project finance records must not be directly readable by client roles';
+  END IF;
+
+  IF to_regprocedure('public.create_professional_project_order_payment(uuid)') IS NULL
+     OR to_regprocedure('public.submit_professional_project_order_payment_proof(uuid,text,text,text)') IS NULL
+     OR to_regprocedure('public.admin_review_professional_project_order_payment(uuid,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'Professional project QRIS checkout/review RPCs are missing';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated','public.create_professional_project_order_payment(uuid)','EXECUTE')
+     OR has_function_privilege('anon','public.create_professional_project_order_payment(uuid)','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.submit_professional_project_order_payment_proof(uuid,text,text,text)','EXECUTE')
+     OR has_function_privilege('anon','public.submit_professional_project_order_payment_proof(uuid,text,text,text)','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.admin_review_professional_project_order_payment(uuid,text,text)','EXECUTE')
+     OR has_function_privilege('anon','public.admin_review_professional_project_order_payment(uuid,text,text)','EXECUTE') THEN
+    RAISE EXCEPTION 'Professional project QRIS RPC grants are incorrect';
+  END IF;
+
+  v_create_definition := lower(pg_get_functiondef(
+    'public.create_professional_project_order_payment(uuid)'::regprocedure
+  ));
+  v_submit_definition := lower(pg_get_functiondef(
+    'public.submit_professional_project_order_payment_proof(uuid,text,text,text)'::regprocedure
+  ));
+  v_review_definition := lower(pg_get_functiondef(
+    'public.admin_review_professional_project_order_payment(uuid,text,text)'::regprocedure
+  ));
+
+  IF position('v_order.customer_id <> auth.uid()' IN v_create_definition) = 0
+     OR position('qris_payment_settings' IN v_create_definition) = 0
+     OR position('for update' IN v_create_definition) = 0 THEN
+    RAISE EXCEPTION 'Professional QRIS intent must enforce customer ownership, active QRIS configuration, and row locking';
+  END IF;
+
+  IF position('v_payment.customer_user_id <> auth.uid()' IN v_submit_definition) = 0
+     OR position('professional-project-payment-proofs/' IN v_submit_definition) = 0
+     OR position('pending_review' IN v_submit_definition) = 0 THEN
+    RAISE EXCEPTION 'Professional QRIS proof submission must enforce ownership, scoped evidence path, and review status';
+  END IF;
+
+  IF position('has_admin_permission(''finance'')' IN v_review_definition) = 0
+     OR position('v_order.agreed_amount <> v_payment.amount' IN v_review_definition) = 0
+     OR position('round(v_payment.amount::numeric * 0.20)' IN v_review_definition) = 0
+     OR position('held_in_escrow' IN v_review_definition) = 0
+     OR position('insert into public.payments' IN v_review_definition) > 0
+     OR position('insert into public.talent_earnings' IN v_review_definition) > 0
+     OR position('insert into public.commission_records' IN v_review_definition) > 0 THEN
+    RAISE EXCEPTION 'Professional QRIS approval must require Finance, validate snapshots, create isolated 80/20 held earnings, and avoid Activity ledgers';
+  END IF;
+
+  IF position('insert into public.bookings' IN v_create_definition) > 0
+     OR position('insert into public.payments' IN v_create_definition) > 0
+     OR position('insert into public.bookings' IN v_submit_definition) > 0
+     OR position('insert into public.payments' IN v_submit_definition) > 0 THEN
+    RAISE EXCEPTION 'Professional project QRIS checkout must not write shared Activity booking/payment tables';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.bookings'::regclass
+      AND tgname = 'trg_guard_professional_booking_creation_disabled'
+      AND tgenabled <> 'D'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid = 'public.payments'::regclass
+      AND tgname = 'trg_guard_professional_payment_lifecycle_disabled'
+      AND tgenabled <> 'D'
+  ) THEN
+    RAISE EXCEPTION 'Shared Professional booking/payment guards must remain enabled until full escrow/refund/dispute integration';
+  END IF;
+END;
+$test$;

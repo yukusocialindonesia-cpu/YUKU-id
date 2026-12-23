@@ -275,6 +275,9 @@ BEGIN
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.users u WHERE u.id=auth.uid() AND u.account_status::text='active') THEN
+    RAISE EXCEPTION 'Akun Customer tidak aktif.' USING ERRCODE='42501';
+  END IF;
   IF p_proof_storage_path IS NULL
      OR length(p_proof_storage_path) > 1024
      OR p_proof_storage_path !~ ('^' || auth.uid()::text || '/[A-Za-z0-9][A-Za-z0-9._/-]{0,900}$')

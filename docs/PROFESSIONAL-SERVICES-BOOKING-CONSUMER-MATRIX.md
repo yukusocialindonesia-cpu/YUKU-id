@@ -522,3 +522,13 @@ A second targeted repository search and source read covered the remaining custom
 ### Scope and safety
 
 No chat RLS policy, review trigger, notification trigger, Edge Function, booking form, or account deletion behavior was changed in this audit. Professional booking creation/payment remains fail-closed. These findings extend the dependency matrix; they do not constitute end-to-end readiness.
+
+
+### Exact authorization and lifecycle definitions checked
+
+- Chat RLS in `20261117181610_yuku_17_booking_chat_messages.sql` uses `bookings.customer_id = auth.uid() OR bookings.talent_id = auth.uid()` for SELECT, INSERT and UPDATE/read-recipient checks. Admin has an additional SELECT path. This is not a generic "booking participant" resolver; Professional provider snapshot identity is not included.
+- Review validation in `20261117181130_yuku_11_reviews_rating_sync.sql` requires the review's `customer_id` and `talent_id` to equal the booking's corresponding Activity fields and requires `bookings.status = 'completed'`. Rating aggregation writes only to `talent_profiles`. Professional review must therefore use a separate target/eligibility and aggregation model or an explicitly reviewed polymorphic contract.
+- Booking status notifications in `20261117181513_yuku_13_auto_notifications_triggers.sql` send provider-side messages to `NEW.talent_id` and use Activity-specific labels/routes (Dashboard Talent / Riwayat Booking). The Admin new-booking trigger is also unconditional for every row inserted into `bookings`. A Professional row must not be allowed to reach these notification functions until they are kind-aware.
+- Chat's message table has a direct FK to `bookings(id)` and is in Supabase Realtime publication. This preserves message identity, but does not fix participant authorization by itself.
+- The account-management Edge Function currently disables permanent deletion (always returns HTTP 409) and reports a read-only preflight. Its preflight counts shared bookings by `customer_id` / `talent_id`, and legacy payment/refund/payout tables; it does not yet enumerate Professional quote requests, project orders, project-order payments, Professional completion requests, Professional earnings, or Professional payout requests. Permanent deletion must remain disabled until this preflight and retention review are extended. This is not an immediate deletion vulnerability because the endpoint explicitly refuses permanent deletion.
+

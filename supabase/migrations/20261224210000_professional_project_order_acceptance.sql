@@ -11,8 +11,12 @@ create table if not exists public.professional_project_orders (
   customer_brief text not null,
   agreed_amount bigint not null check (agreed_amount > 0),
   offer_message text not null,
+  project_deliverables text[] not null default ARRAY[]::text[],
+  included_revisions integer not null default 0 check (included_revisions between 0 and 20),
+  acceptance_criteria text,
+  customer_response_deadline timestamptz,
   status text not null default 'awaiting_payment_activation'
-    check (status in ('awaiting_payment_activation','payment_pending','in_progress','completion_review','disputed_hold','completed','cancelled','refunded')),
+    check (status in ('awaiting_payment_activation','payment_pending','in_progress','customer_review','admin_review_required','completion_review','disputed_hold','completed','cancelled','refunded')),
   accepted_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -34,11 +38,13 @@ create or replace function public.accept_professional_quote_offer(
 language plpgsql
 security definer
 set search_path = ''
-set row_security = 'off'
 as $function$
 declare
   v_quote public.professional_service_quote_requests%rowtype;
   v_listing_provider uuid;
+  v_project_deliverables text[];
+  v_included_revisions integer;
+  v_acceptance_criteria text;
   v_order_id uuid;
 begin
   if auth.uid() is null then
@@ -80,7 +86,10 @@ begin
     raise exception 'Akun pelanggan tidak aktif dan tidak dapat menyetujui penawaran.' using errcode = '42501';
   end if;
 
-  select s.provider_id into v_listing_provider
+  select s.provider_id, s.project_deliverables, s.included_revisions,
+         s.project_acceptance_criteria
+    into v_listing_provider, v_project_deliverables, v_included_revisions,
+         v_acceptance_criteria
   from public.professional_talent_services s
   join public.professional_provider_profiles p on p.user_id = s.provider_id
   join public.users u on u.id = p.user_id
@@ -103,10 +112,13 @@ begin
   where id = p_quote_request_id;
 
   insert into public.professional_project_orders
-    (quote_request_id, service_id, customer_id, provider_id, customer_brief, agreed_amount, offer_message)
+    (quote_request_id, service_id, customer_id, provider_id, customer_brief, agreed_amount, offer_message,
+     project_deliverables, included_revisions, acceptance_criteria)
   values
     (v_quote.id, v_quote.service_id, v_quote.customer_id, v_quote.provider_id,
-     v_quote.customer_brief, v_quote.offer_amount, v_quote.offer_message)
+     v_quote.customer_brief, v_quote.offer_amount, v_quote.offer_message,
+     coalesce(v_project_deliverables, ARRAY[]::text[]), coalesce(v_included_revisions,0),
+     v_acceptance_criteria)
   on conflict (quote_request_id) do update
     set quote_request_id = excluded.quote_request_id
   returning id into v_order_id;

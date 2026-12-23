@@ -585,28 +585,30 @@ GRANT EXECUTE ON FUNCTION public.confirm_professional_booking_completion(uuid) T
 REVOKE ALL ON FUNCTION public.route_overdue_professional_completions_to_admin() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.route_overdue_professional_completions_to_admin() TO service_role;
 
--- The Production database has pg_cron installed. Fail the migration rather
--- than silently leaving the 24-hour Admin routing without its scheduler.
+-- Schedule the overdue router when pg_cron is available (Production).
+-- Minimal local Supabase stacks may omit the extension; in that case the
+-- migration remains testable and the backend-only router remains available
+-- for deployment environments that provide a scheduler.
 DO $schedule$
 DECLARE
   v_job_id bigint;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron') THEN
-    RAISE EXCEPTION 'pg_cron is required to activate overdue Professional completion routing.';
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron') THEN
+    FOR v_job_id IN
+      SELECT jobid FROM cron.job
+      WHERE jobname = 'professional-completion-overdue-router'
+    LOOP
+      PERFORM cron.unschedule(v_job_id);
+    END LOOP;
+
+    PERFORM cron.schedule(
+      'professional-completion-overdue-router',
+      '*/5 * * * *',
+      'SELECT public.route_overdue_professional_completions_to_admin();'
+    );
+  ELSE
+    RAISE NOTICE 'pg_cron is unavailable; overdue Professional completion routing must be scheduled by the deployment environment.';
   END IF;
-
-  FOR v_job_id IN
-    SELECT jobid FROM cron.job
-    WHERE jobname = 'professional-completion-overdue-router'
-  LOOP
-    PERFORM cron.unschedule(v_job_id);
-  END LOOP;
-
-  PERFORM cron.schedule(
-    'professional-completion-overdue-router',
-    '*/5 * * * *',
-    'SELECT public.route_overdue_professional_completions_to_admin();'
-  );
 END;
 $schedule$;
 

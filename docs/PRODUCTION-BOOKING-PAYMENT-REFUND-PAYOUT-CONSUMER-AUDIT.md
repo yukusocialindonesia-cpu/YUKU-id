@@ -135,3 +135,37 @@ The four trigger functions below were fetched from Production with `pg_get_funct
 ### Resulting release decision
 
 The Production trigger consumers confirm that enabling professional booking rows now would risk incorrect actor authorization, missed provider notifications, and incomplete refund/earning reversals. The PR therefore keeps professional booking creation, completion, and payout fail-closed. The four legacy Production functions were not modified. Existing activity booking behavior is intentionally preserved. Reopen this decision only after a staging implementation has provider-aware actor, notification, refund, escrow, and payout paths and passes the full activity regression suite.
+
+
+## Security advisor verification (read-only, 2026-12-23)
+
+Supabase Security Advisor was rerun with severity `info`. The current findings include two anonymous-callable SECURITY DEFINER helpers, 94 authenticated-callable SECURITY DEFINER functions, leaked-password protection disabled, and ten RLS-enabled tables without policies.
+
+### Anonymous-callable helpers
+
+- `public.is_talent_publicly_visible(uuid)` returns only whether a Talent meets public eligibility conditions (active account, age/KTP verification, approved Talent profile, and at least one approved active Talent service). It is referenced by anonymous SELECT policies for Talent availability, Talent media and Talent services.
+- `public.can_read_talent_media_object(text)` checks that a requested Storage object path matches a `talent_media.storage_path`, that its first path segment equals the owning Talent UUID, and that it is approved/public or accessible to its owner/Admin. It is used by the `talent-media` Storage SELECT policy.
+- Both functions are SECURITY DEFINER with an empty search_path and are callable by `anon` through the public RPC schema. Their current behavior is a boolean eligibility/path decision, not a row-returning data API. This still creates an exposed RPC surface and must remain on the security backlog.
+- **Do not simply revoke anon EXECUTE or change them to SECURITY INVOKER:** the current anonymous RLS/Storage policies invoke these functions, so that change can break public Talent search/media. A safe remediation must replace the policy helper path and test anonymous catalog, availability and approved-media access before changing grants.
+
+### Authenticated SECURITY DEFINER review sample
+
+The following high-impact functions were inspected with `pg_get_functiondef`:
+
+- `admin_set_payment_checkout_enabled` checks non-null `auth.uid()` and `is_admin()`, validates active QRIS configuration before enabling checkout, locks the feature flag, and writes an Admin audit log.
+- `admin_process_payout` checks `auth.uid()` and Finance permission, locks the payout row, restricts status transitions and writes an Admin audit log.
+- `admin_process_refund_with_method` checks `auth.uid()` and Finance permission before setting a permitted refund method and delegating to the refund processor.
+- `admin_review_professional_provider_profile` checks Admin Talent permission, validates the decision/note, locks the provider profile and verifies account/age/KTP eligibility before approval.
+- `accept_professional_quote_offer` requires a signed-in caller, locks the quote, enforces customer ownership, checks expiry and active/approved provider/listing state, and only accepts the quote; it explicitly returns `booking_lifecycle_pending` and creates no booking/payment.
+
+These samples have in-function authorization checks. They do not prove that all 94 functions are safe; each remaining function needs caller/role and authorization review. Do not mass-revoke authenticated EXECUTE because legitimate RPC flows may depend on it.
+
+### RLS enabled without policies
+
+The ten Advisor findings include private admin/rate-limit/location tables and public booking-confirmation, push-token/delivery and OTA-release tables. A direct grants query for the six listed public tables found no `anon` or `authenticated` table privileges. Their no-policy RLS state is therefore currently fail-closed for those client roles; do not add broad policies just to silence the Advisor.
+
+### Remaining security action
+
+- Enable leaked-password protection in Supabase Auth settings and verify the setting afterward. The available database connection does not expose that Auth dashboard setting, so it was not changed here.
+- Continue per-function review of the remaining SECURITY DEFINER functions; preserve explicit authorization checks and narrow EXECUTE grants.
+- No Production grants, policies, functions, Auth settings, or application behavior were changed during this read-only audit.

@@ -153,4 +153,14 @@ This is an integration slice, not permission to launch checkout. Project-order e
 - The deliverable evidence bucket is private. Provider uploads are owner-folder scoped; the Customer, provider, and Finance can read evidence for the relevant order.
 - This project-order path remains isolated from Activity bookings and payments.
 
-Refund execution and dispute resolution after a hold are still not implemented. Customer-facing checkout/deliverable screens also require integration and end-to-end testing before launch. Do not apply the new migrations to Production or enable this flow until the complete CI replay and security review pass.
+Refund execution and dispute resolution after a hold are still not implemented. Customer, provider, and Admin Finance screens have now been added to the branch. They still require end-to-end testing before launch. Do not apply the new migrations to Production or enable this flow until the complete CI replay and security review pass.
+
+
+## Customer/provider/Finance project workflow UI (2026-12-24)
+
+- Customer booking history includes a separate Professional project-order panel for QRIS payment intent, QRIS display, private payment proof upload, Finance review status, private deliverable evidence, and Customer accept/revision actions.
+- Provider dashboard includes owned project orders and versioned deliverable submission with private evidence upload.
+- Admin Finance payout tab includes project QRIS payment review and project completion/escrow release-or-hold queue.
+- New read RPCs return only caller-owned Customer/Provider orders; Admin queue RPCs require Finance permission. Client roles still have no direct table access to project payment, deliverable, or ledger tables.
+- The customer/provider/Admin UI is branch-only and awaits the latest full CI replay and end-to-end regression.
+- Refund execution and post-dispute resolution remain blocked until YUKU's partial-work refund/reversal policy is explicitly defined. No Production migrations or activation have been performed.

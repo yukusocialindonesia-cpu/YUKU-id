@@ -451,5 +451,61 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Professional booking integration must resolve auth user through customer_profiles before writing bookings.customer_id';
   END IF;
+
+  -- Completion must be explicitly confirmed by the owning Customer. The
+  -- 24-hour timeout routes to Admin and must never auto-complete/release funds.
+  IF position('v_request.customer_user_id <> v_actor' IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0
+     OR position('v_request.status <> ''awaiting_customer''' IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0
+     OR position('now() > v_request.customer_response_deadline' IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0
+     OR position('admin_review_required' IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0
+     OR position('customer_confirmed_pending_finance' IN pg_get_functiondef(
+       'public.confirm_professional_booking_completion(uuid)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional completion confirmation must enforce Customer ownership, the 24-hour deadline, and Finance-pending status';
+  END IF;
+
+  IF position('customer_response_deadline <= now()' IN pg_get_functiondef(
+       'public.route_overdue_professional_completions_to_admin()'::regprocedure)) = 0
+     OR position('status = ''admin_review_required''' IN pg_get_functiondef(
+       'public.route_overdue_professional_completions_to_admin()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Overdue Professional completions must be routed to Admin without auto-completion';
+  END IF;
+
+  IF position('public.has_admin_permission(''finance'')' IN pg_get_functiondef(
+       'public.admin_review_professional_completion(uuid,text,text)'::regprocedure)) = 0
+     OR position('admin_approved_pending_finance' IN pg_get_functiondef(
+       'public.admin_review_professional_completion(uuid,text,text)'::regprocedure)) = 0
+     OR position('admin_rejected' IN pg_get_functiondef(
+       'public.admin_review_professional_completion(uuid,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional completion review must be Finance-authorized and remain a reviewed state transition';
+  END IF;
+
+  -- Project delivery is versioned and must remain tied to the provider,
+  -- Customer, in-progress Professional project, and a held payment.
+  IF position('professional_provider_user_id_snapshot IS DISTINCT FROM v_actor' IN
+       pg_get_functiondef('public.submit_professional_project_deliverable(uuid,text,text[])'::regprocedure)) = 0
+     OR position('revision_requested' IN pg_get_functiondef(
+       'public.submit_professional_project_deliverable(uuid,text,text[])'::regprocedure)) = 0
+     OR position('version = version + 1' IN pg_get_functiondef(
+       'public.submit_professional_project_deliverable(uuid,text,text[])'::regprocedure)) = 0
+     OR position('settled_held' IN pg_get_functiondef(
+       'public.submit_professional_project_deliverable(uuid,text,text[])'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional project delivery must enforce provider ownership, held payment, and versioned revisions';
+  END IF;
+
+  IF position('v_deliverable.customer_user_id <> v_actor' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0
+     OR position('v_deliverable.status <> ''submitted''' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0
+     OR position('customer_accepted_pending_finance' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0
+     OR position('revision_requested' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional project decisions must enforce Customer ownership and remain pending Finance or request revision';
+  END IF;
+
 END;
 $test$;

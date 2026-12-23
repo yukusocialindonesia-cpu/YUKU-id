@@ -1124,6 +1124,10 @@ DECLARE v_payout text; v_summary text; v_confirm text;
 BEGIN
   IF to_regclass('public.professional_provider_earning_adjustments') IS NULL
      OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger WHERE tgrelid='public.professional_provider_earning_adjustments'::regclass
+         AND tgname='trg_guard_professional_provider_earning_adjustment' AND tgenabled<>'D'
+     )
+     OR NOT EXISTS (
        SELECT 1 FROM pg_class
        WHERE oid='public.professional_provider_earning_adjustments'::regclass AND relrowsecurity
      )

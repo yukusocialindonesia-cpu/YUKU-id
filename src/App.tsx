@@ -160,6 +160,9 @@ export default function App() {
       if (cancelled) return;
       window.history.replaceState(null, '', targetPath);
       setCurrentPath(targetPath);
+      if (intent === 'merchant_partner') {
+        try { localStorage.removeItem('yuku_onboarding_intent'); } catch {}
+      }
       try {
         const { error } = await supabase.auth.updateUser({ data: { onboarding_intent: null } });
         if (error) console.warn('YUKU: penanda onboarding belum dapat dibersihkan.', error);

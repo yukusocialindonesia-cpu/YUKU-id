@@ -22,6 +22,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   const isMerchantOnboarding = onboardingIntent === 'merchant_partner';
   const role = 'customer' as const;
   const [name, setName] = useState('');
+  const [merchantBusinessName, setMerchantBusinessName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
@@ -34,6 +35,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    if (isMerchantOnboarding && !merchantBusinessName.trim()) {
+      setErrorMsg('Nama bisnis wajib diisi.');
+      return;
+    }
     if (password.length < 8) {
       setErrorMsg('Kata sandi minimal 8 karakter');
       return;
@@ -50,6 +55,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             phone_number: phone,
             user_role: role,
             ...(onboardingIntent ? { onboarding_intent: onboardingIntent } : {}),
+            ...(isMerchantOnboarding ? { merchant_business_name: merchantBusinessName.trim() } : {}),
           },
           emailRedirectTo: getEmailConfirmationRedirect(isMerchantOnboarding ? '/merchant-center' : '/'),
         },
@@ -117,6 +123,13 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           <>
           {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Pendaftaran Pelanggan</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Pelanggan YUKU.</p></div>}
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            {isMerchantOnboarding && (
+              <div>
+                <label className="mb-1 block font-bold text-slate-700">Nama Bisnis / Usaha *</label>
+                <input type="text" required value={merchantBusinessName} onChange={(e) => setMerchantBusinessName(e.target.value)} placeholder="Contoh: Kopi Senja" className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs focus:border-[#2563EB] focus:outline-none" />
+                <p className="mt-1 text-[11px] text-slate-500">Nama ini akan dibawa ke formulir pembuatan profil bisnis setelah email diverifikasi.</p>
+              </div>
+            )}
             <div>
               <label className="block font-bold text-slate-700 mb-1">
                 Nama Lengkap (sesuai KTP) *

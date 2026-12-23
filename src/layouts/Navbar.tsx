@@ -595,7 +595,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </button>
                 )}
 
-                {professionalWorkspaceAvailable && (
+                {currentUser && (
                   <button
                     onClick={() => handleLinkClick('/daftar-jasa-profesional')}
                     className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${

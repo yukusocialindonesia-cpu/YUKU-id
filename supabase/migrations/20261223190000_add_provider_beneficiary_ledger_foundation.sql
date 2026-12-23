@@ -25,6 +25,11 @@ CREATE INDEX IF NOT EXISTS idx_professional_provider_earnings_available
   (professional_provider_user_id, available_at, created_at)
   WHERE status IN ('available_for_payout','partially_paid_out');
 
+-- No direct client access to financial ledger rows. Future SECURITY DEFINER
+-- RPCs will expose only owner-scoped, audited operations.
+ALTER TABLE public.professional_provider_earnings ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.professional_provider_earnings FROM PUBLIC, anon, authenticated;
+
 -- Explicit beneficiary identity; legacy requests are backfilled to their
 -- existing Talent account identity. The legacy talent_id FK remains required.
 ALTER TABLE public.payout_requests

@@ -13,11 +13,22 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
     category: 'Pertanyaan Umum',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [emailDraftReady, setEmailDraftReady] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const subject = `Bantuan YUKU - ${ticketData.category}`;
+    const body = [
+      `Nama: ${ticketData.name.trim()}`,
+      `Email balasan: ${ticketData.email.trim()}`,
+      `Kategori: ${ticketData.category}`,
+      '',
+      'Pesan:',
+      ticketData.message.trim(),
+    ].join('\\n');
+    const mailto = `mailto:yukufriends@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    setEmailDraftReady(true);
   };
 
   return (
@@ -62,13 +73,13 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
               <div className="w-10 h-10 rounded-xl bg-[#6819C8] text-white flex items-center justify-center mb-3">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm mb-1">Tiket Bantuan Online</h3>
+              <h3 className="font-bold text-slate-900 text-sm mb-1">Formulir Email Bantuan</h3>
               <p className="text-xs text-slate-600 mb-3">
-                Sampaikan kendala jadwal, akun, atau verifikasi e-KTP melalui formulir di bawah ini.
+                Isi formulir di bawah. Pesan akan disiapkan di aplikasi email agar Anda dapat memeriksa dan mengirimkannya.
               </p>
             </div>
             <span className="text-xs font-bold text-emerald-700">
-              Respon via Email Terdaftar
+              Dikirim setelah Anda menekan Kirim
             </span>
           </div>
 
@@ -139,7 +150,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                 Silakan tuliskan kendalamu dan tim kami akan segera merespons.
               </p>
 
-              {!submitted ? (
+              {!emailDraftReady ? (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
@@ -214,13 +225,13 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h3 className="font-bold text-slate-900 text-base">
-                    Pesan Bantuan Berhasil Terkirim
+                    Draf email bantuan telah disiapkan
                   </h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Terima kasih telah menghubungi Tim Dukungan YUKU. Tim kami akan segera menanggapi pertanyaan Anda melalui email.
+                    Aplikasi email akan terbuka dengan pesan yang sudah diisi. Pesan belum terkirim sampai Anda menekan tombol Kirim di aplikasi email.
                   </p>
                   <button
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => setEmailDraftReady(false)}
                     className="rounded-xl bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5"
                   >
                     Kirim Pesan Lain

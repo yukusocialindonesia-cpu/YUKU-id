@@ -90,15 +90,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
           userRow.registration_type === 'talent' ||
           (isLegacyRegistration && data.user.user_metadata?.user_role === 'talent' && userRow.role === 'customer');
 
+        // Penanda pilihan halaman hanya dipakai untuk melanjutkan pengajuan kemampuan
+        // tambahan (mis. Customer lama mendaftar Merchant). Ini bukan sumber otorisasi.
+        let transientOnboardingIntent: string | null = null;
+        try {
+          transientOnboardingIntent = localStorage.getItem('yuku_onboarding_intent');
+          localStorage.removeItem('yuku_onboarding_intent');
+        } catch { /* storage optional */ }
+
         const requestedMerchantOnboarding =
           userRow.registration_type === 'merchant_partner' ||
-          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'merchant_partner');
+          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'merchant_partner') ||
+          transientOnboardingIntent === 'merchant_partner';
         const requestedProfessionalOnboarding =
           userRow.registration_type === 'professional_provider' ||
-          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'professional_provider');
-
-        // Hapus penanda browser lama agar tidak terbawa saat akun lain login di perangkat ini.
-        try { localStorage.removeItem('yuku_onboarding_intent'); } catch { /* storage optional */ }
+          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'professional_provider') ||
+          transientOnboardingIntent === 'professional_provider';
 
         const targetRoute: AppRoute =
           userRow.role === 'admin'

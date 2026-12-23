@@ -1,4 +1,5 @@
--- PROPOSAL ONLY — DO NOT APPLY TO PRODUCTION.
+-- HISTORICAL DRAFT — superseded by Production migration 20261223164706_registration_type_onboarding_identity.
+-- Do not apply this draft separately. The canonical migration is stored under supabase/migrations.
 -- Purpose: persist the original signup path separately from the legacy authorization role.
 -- Reviewed against Production project sbqvltqzzcsqzijgumld on 2026-12-23.
 -- This draft requires staging execution, policy/trigger review, tests and approval first.

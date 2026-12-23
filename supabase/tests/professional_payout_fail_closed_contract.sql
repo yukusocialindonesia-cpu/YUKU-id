@@ -17,6 +17,13 @@ BEGIN
     RAISE EXCEPTION 'Payout beneficiary identity must be immutable after request creation.';
   END IF;
 
+  -- Legacy Talent payout RPCs may omit the additive beneficiary columns.
+  -- The BEFORE trigger must populate them from the existing talent_id.
+  IF position('NEW.beneficiary_kind := ''talent''' IN v_function) = 0
+     OR position('NEW.beneficiary_user_id := NEW.talent_id' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Legacy Talent payout inserts would fail the new beneficiary NOT NULL constraints.';
+  END IF;
+
   SELECT count(*) INTO v_trigger_count
   FROM pg_trigger
   WHERE tgrelid = 'public.payout_requests'::regclass

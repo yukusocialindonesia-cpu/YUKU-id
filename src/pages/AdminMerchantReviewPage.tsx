@@ -159,12 +159,17 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       setError('Isi catatan minimal 8 karakter untuk revisi, penolakan, atau penonaktifan promo.');return;
     }
     setActingOfferId(id);setError('');setSuccess('');
-    const {error:rpcError}=await supabase.rpc('admin_review_merchant_offer',{
-      p_offer_id:id,p_decision:decision,p_decision_note:note||null,
-    });
-    if(rpcError)setError(rpcError.message);
-    else{setSuccess('Keputusan promo berhasil disimpan dan masuk ke riwayat audit.');setOfferNotes((old)=>({...old,[id]:''}));await loadOffers();}
-    setActingOfferId(null);
+    try {
+      const {error:rpcError}=await supabase.rpc('admin_review_merchant_offer',{
+        p_offer_id:id,p_decision:decision,p_decision_note:note||null,
+      });
+      if(rpcError)setError(rpcError.message);
+      else{setSuccess('Keputusan promo berhasil disimpan dan masuk ke riwayat audit.');setOfferNotes((old)=>({...old,[id]:''}));await loadOffers();}
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Keputusan promo gagal diproses. Silakan coba lagi.');
+    } finally {
+      setActingOfferId(null);
+    }
   };
 
   useEffect(()=>{
@@ -180,12 +185,17 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       setError('Isi catatan minimal 8 karakter untuk revisi, penolakan, atau penonaktifan.');return;
     }
     setActingId(id);setError('');setSuccess('');
-    const {error:rpcError}=await supabase.rpc('admin_review_merchant_business',{
-      p_business_id:id,p_decision:decision,p_decision_note:note||null,
-    });
-    if(rpcError)setError(rpcError.message);
-    else{setSuccess('Keputusan Merchant berhasil disimpan dan masuk ke riwayat audit.');setNotes((old)=>({...old,[id]:''}));await load();}
-    setActingId(null);
+    try {
+      const {error:rpcError}=await supabase.rpc('admin_review_merchant_business',{
+        p_business_id:id,p_decision:decision,p_decision_note:note||null,
+      });
+      if(rpcError)setError(rpcError.message);
+      else{setSuccess('Keputusan Merchant berhasil disimpan dan masuk ke riwayat audit.');setNotes((old)=>({...old,[id]:''}));await load();}
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Keputusan Merchant gagal diproses. Silakan coba lagi.');
+    } finally {
+      setActingId(null);
+    }
   };
 
   if(isAuthLoading||authorized===null)return <div className="min-h-[50vh] p-8 text-center text-sm text-slate-500">Memeriksa akses Super Admin...</div>;

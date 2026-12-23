@@ -1004,3 +1004,19 @@ BEGIN
   END IF;
 END;
 $project_read_models$;
+
+
+-- Disputed project escrows must remain visible to Finance and must never be
+-- exposed as releasable completion cases until a dispute-resolution policy exists.
+DO $project_dispute_queue$
+DECLARE v_queue text;
+BEGIN
+  v_queue:=lower(pg_get_functiondef('public.admin_list_professional_project_order_completions()'::regprocedure));
+  IF position('disputed_hold' IN v_queue)=0 THEN
+    RAISE EXCEPTION 'Finance project queue must retain visibility of disputed escrow cases';
+  END IF;
+  IF position('o.status in (''completion_review'',''admin_review_required'',''disputed_hold'')' IN v_queue)=0 THEN
+    RAISE EXCEPTION 'Finance project queue must explicitly include held dispute cases';
+  END IF;
+END;
+$project_dispute_queue$;

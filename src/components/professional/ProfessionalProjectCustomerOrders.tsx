@@ -28,7 +28,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     setLoading(true); setError('');
     try {
       const [ordersResult, qrisResult] = await Promise.all([
-        supabase.rpc('get_my_professional_project_orders'),
+        (supabase as any).rpc('get_my_professional_project_orders'),
         (supabase as any).from('qris_payment_settings').select('is_active,image_path,merchant_name,instructions').eq('id',true).maybeSingle(),
       ]);
       if (ordersResult.error) throw ordersResult.error;
@@ -46,7 +46,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
   const startPayment = async (order: ProjectOrder) => {
     setBusyId(order.id); setError(''); setMessage('');
     try {
-      const { error } = await supabase.rpc('create_professional_project_order_payment', { p_project_order_id: order.id });
+      const { error } = await (supabase as any).rpc('create_professional_project_order_payment', { p_project_order_id: order.id });
       if (error) throw error;
       setMessage('Instruksi pembayaran berhasil disiapkan.');
       await load();
@@ -66,7 +66,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     try {
       const { error: uploadError } = await supabase.storage.from('professional-project-payment-proofs').upload(path,file,{upsert:false,contentType:file.type});
       if (uploadError) throw uploadError;
-      const { error: submitError } = await supabase.rpc('submit_professional_project_order_payment_proof',{
+      const { error: submitError } = await (supabase as any).rpc('submit_professional_project_order_payment_proof',{
         p_payment_id:order.payment.id,p_proof_storage_path:path,
         p_transfer_reference:references[order.id]?.trim() || null,p_customer_message:null,
       });
@@ -87,7 +87,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     if (decision === 'request_revision' && note.trim().length < 5) { setError('Tuliskan catatan revisi minimal 5 karakter.'); return; }
     setBusyId(order.id); setError(''); setMessage('');
     try {
-      const { error } = await supabase.rpc('customer_decide_professional_project_order_deliverable',{
+      const { error } = await (supabase as any).rpc('customer_decide_professional_project_order_deliverable',{
         p_deliverable_id:order.latest_deliverable.id,p_decision:decision,p_feedback:note.trim() || null,
       });
       if (error) throw error;

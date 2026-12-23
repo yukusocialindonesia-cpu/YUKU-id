@@ -581,4 +581,66 @@ REVOKE ALL ON FUNCTION public.route_overdue_professional_completions_to_admin() 
 GRANT EXECUTE ON FUNCTION public.route_overdue_professional_completions_to_admin() TO service_role;
 
 
+
+-- Admin review is a decision record only. Approval does not release escrow;
+-- Finance settlement remains a separate, not-yet-enabled integration.
+CREATE OR REPLACE FUNCTION public.admin_review_professional_completion(
+  p_request_id uuid,
+  p_decision text,
+  p_admin_note text
+)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_request public.professional_completion_requests%ROWTYPE;
+  v_new_status text;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance yang dapat meninjau penyelesaian Profesional.'
+      USING ERRCODE = '42501';
+  END IF;
+  IF p_decision NOT IN ('approve','reject')
+     OR char_length(trim(coalesce(p_admin_note,''))) < 5
+     OR char_length(trim(p_admin_note)) > 2000 THEN
+    RAISE EXCEPTION 'Keputusan atau catatan Admin tidak valid.' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT * INTO v_request
+  FROM public.professional_completion_requests
+  WHERE id = p_request_id
+  FOR UPDATE;
+  IF NOT FOUND OR v_request.status NOT IN ('admin_review_required','customer_confirmed_pending_finance') THEN
+    RAISE EXCEPTION 'Kasus tidak ditemukan atau belum memenuhi syarat pemeriksaan Admin.'
+      USING ERRCODE = '55000';
+  END IF;
+
+  v_new_status := CASE WHEN p_decision = 'approve'
+    THEN 'admin_approved_pending_finance' ELSE 'admin_rejected' END;
+
+  UPDATE public.professional_completion_requests
+     SET status = v_new_status,
+         admin_reviewed_by = auth.uid(),
+         admin_reviewed_at = now(),
+         admin_note = trim(p_admin_note)
+   WHERE id = p_request_id;
+
+  INSERT INTO public.admin_audit_logs(
+    admin_user_id, action_type, target_table, target_id, old_data, new_data
+  ) VALUES (
+    auth.uid(), 'admin_review_professional_completion',
+    'professional_completion_requests', p_request_id::text,
+    to_jsonb(v_request),
+    (SELECT to_jsonb(r) FROM public.professional_completion_requests r WHERE r.id = p_request_id)
+  );
+  RETURN TRUE;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.admin_review_professional_completion(uuid,text,text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_review_professional_completion(uuid,text,text) TO authenticated;
+
+
 COMMIT;

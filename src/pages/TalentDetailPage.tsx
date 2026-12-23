@@ -242,7 +242,10 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     try {
       const [talentData, categoriesData, reviewsRes, availabilityRes, mediaRes] = await Promise.all([
         fetchTalentByIdFromSupabase(talentId),
-        fetchCategoriesFromSupabase(),
+        fetchCategoriesFromSupabase().catch((error) => {
+          console.warn('Kategori pada Detail Talent gagal dimuat; profil tetap ditampilkan:', error);
+          return [];
+        }),
         supabase
           .from('reviews')
           .select('id, booking_id, customer_id, rating, review_text, created_at')
@@ -287,20 +290,25 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       const signedUrlByPath = new Map<string, string>();
       for (let index = 0; index < storagePaths.length; index += 50) {
         const pathBatch = storagePaths.slice(index, index + 50);
-        const { data: signedRows, error: signedBatchError } = await supabase.storage
-          .from('talent-media')
-          .createSignedUrls(pathBatch, 1800);
-        if (signedBatchError) {
-          console.warn('Gagal membuat URL galeri Talent:', signedBatchError.message);
-          continue;
-        }
-        signedRows?.forEach((signedRow) => {
-          if (signedRow.path && signedRow.signedUrl && !signedRow.error) {
-            signedUrlByPath.set(signedRow.path, signedRow.signedUrl);
-          } else if (signedRow.path) {
-            console.warn('Gagal membuat URL item galeri Talent:', signedRow.path, signedRow.error);
+        try {
+          const { data: signedRows, error: signedBatchError } = await supabase.storage
+            .from('talent-media')
+            .createSignedUrls(pathBatch, 1800);
+          if (signedBatchError) {
+            console.warn('Gagal membuat URL galeri Talent:', signedBatchError.message);
+            continue;
           }
-        });
+          signedRows?.forEach((signedRow) => {
+            if (signedRow.path && signedRow.signedUrl && !signedRow.error) {
+              signedUrlByPath.set(signedRow.path, signedRow.signedUrl);
+            } else if (signedRow.path) {
+              console.warn('Gagal membuat URL item galeri Talent:', signedRow.path, signedRow.error);
+            }
+          });
+        } catch (error) {
+          // Gallery media is optional; a Storage outage must not hide the core profile.
+          console.warn('Storage galeri Talent tidak dapat dijangkau:', error);
+        }
       }
       const mediaWithSignedUrls = approvedMedia.map((item) => ({
         ...item,

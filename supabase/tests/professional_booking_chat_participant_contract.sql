@@ -66,7 +66,7 @@ BEGIN
      OR position('professional_provider_user_id_snapshot' IN v_function) = 0
      OR position('/dashboard-jasa-profesional' IN v_function) = 0
      OR position('/dashboard-talent' IN v_function) = 0
-     OR position('NEW.message' IN v_function) > 0 THEN
+     OR v_function ~ 'NEW[.]message([^[:alnum:]_]|$)' THEN
     RAISE EXCEPTION 'Chat notification must route by booking kind and never include private message text.';
   END IF;
 

@@ -590,13 +590,12 @@ BEGIN
     RAISE EXCEPTION 'pg_cron is required to activate overdue Professional completion routing.';
   END IF;
 
-  SELECT jobid INTO v_job_id
-  FROM cron.job
-  WHERE jobname = 'professional-completion-overdue-router';
-
-  IF v_job_id IS NOT NULL THEN
+  FOR v_job_id IN
+    SELECT jobid FROM cron.job
+    WHERE jobname = 'professional-completion-overdue-router'
+  LOOP
     PERFORM cron.unschedule(v_job_id);
-  END IF;
+  END LOOP;
 
   PERFORM cron.schedule(
     'professional-completion-overdue-router',

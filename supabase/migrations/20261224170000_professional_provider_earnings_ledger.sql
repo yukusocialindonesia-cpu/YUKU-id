@@ -580,6 +580,32 @@ GRANT EXECUTE ON FUNCTION public.confirm_professional_booking_completion(uuid) T
 REVOKE ALL ON FUNCTION public.route_overdue_professional_completions_to_admin() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.route_overdue_professional_completions_to_admin() TO service_role;
 
+-- The Production database has pg_cron installed. Fail the migration rather
+-- than silently leaving the 24-hour Admin routing without its scheduler.
+DO $schedule$
+DECLARE
+  v_job_id bigint;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron') THEN
+    RAISE EXCEPTION 'pg_cron is required to activate overdue Professional completion routing.';
+  END IF;
+
+  SELECT jobid INTO v_job_id
+  FROM cron.job
+  WHERE jobname = 'professional-completion-overdue-router';
+
+  IF v_job_id IS NOT NULL THEN
+    PERFORM cron.unschedule(v_job_id);
+  END IF;
+
+  PERFORM cron.schedule(
+    'professional-completion-overdue-router',
+    '*/5 * * * *',
+    'SELECT public.route_overdue_professional_completions_to_admin();'
+  );
+END;
+$schedule$;
+
 
 
 -- Admin review is a decision record only. Approval does not release escrow;

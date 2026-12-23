@@ -52,7 +52,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         }
         if (userRow.account_status !== 'active' && userRow.account_status !== 'pending_verification') {
           await supabase.auth.signOut({ scope: 'global' });
-          setErrorMsg('Status akun belum memenuhi syarat untuk masuk. Hubungi tim Support jika menurut lu ini keliru.');
+          setErrorMsg('Status akun belum memenuhi syarat untuk masuk. Hubungi tim Support jika menurut Anda ini keliru.');
           return;
         }
 

@@ -34,6 +34,12 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);
   const [financeSummary, setFinanceSummary] = useState<FinanceSummary | null>(null);
   const [financeError, setFinanceError] = useState('');
+  const [payoutAmount, setPayoutAmount] = useState('');
+  const [payoutBankName, setPayoutBankName] = useState('');
+  const [payoutAccountNumber, setPayoutAccountNumber] = useState('');
+  const [payoutAccountHolder, setPayoutAccountHolder] = useState('');
+  const [payoutSubmitting, setPayoutSubmitting] = useState(false);
+  const [payoutMessage, setPayoutMessage] = useState('');
   const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});
   const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
   const [quoteActionError, setQuoteActionError] = useState('');
@@ -189,6 +195,40 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     }
   };
 
+  const requestPayout = async () => {
+    const amount = Number(payoutAmount);
+    if (!Number.isSafeInteger(amount) || amount < 100000) {
+      setPayoutMessage('Minimal pencairan adalah Rp100.000.');
+      return;
+    }
+    if (!payoutBankName.trim() || !payoutAccountNumber.trim() || !payoutAccountHolder.trim() || payoutSubmitting) {
+      setPayoutMessage('Lengkapi nama bank, nomor rekening, dan nama pemilik rekening.');
+      return;
+    }
+    setPayoutSubmitting(true);
+    setPayoutMessage('');
+    try {
+      const { error: rpcError } = await supabase.rpc('request_professional_provider_payout', {
+        p_amount: amount,
+        p_bank_name: payoutBankName.trim(),
+        p_bank_account_number: payoutAccountNumber.trim(),
+        p_bank_account_holder_name: payoutAccountHolder.trim(),
+        p_idempotency_key: crypto.randomUUID(),
+      });
+      if (rpcError) throw new Error(rpcError.message || 'Permintaan pencairan belum berhasil.');
+      setPayoutAmount('');
+      setPayoutBankName('');
+      setPayoutAccountNumber('');
+      setPayoutAccountHolder('');
+      setPayoutMessage('Permintaan pencairan berhasil dikirim dan menunggu pemeriksaan Admin Finance.');
+      setRefreshKey((n) => n + 1);
+    } catch (err) {
+      setPayoutMessage(err instanceof Error ? err.message : 'Permintaan pencairan belum berhasil. Periksa saldo dan coba lagi.');
+    } finally {
+      setPayoutSubmitting(false);
+    }
+  };
+
   const declineQuoteRequest = async (quote: QuoteRequest) => {
     if (quoteActionId) return;
     setQuoteActionId(quote.id); setQuoteActionError('');
@@ -304,6 +344,18 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           </div>
           <p className="mt-2 text-[10px] text-slate-500">Permintaan pencairan yang masih diproses: Rp {Number(financeSummary.pending_payout_total || 0).toLocaleString('id-ID')}. Saldo ditampilkan dari ledger server; dana ditahan dan dana sengketa tidak dapat dicairkan.</p>
           <div className="mt-4">
+            <div className="mt-4 rounded-xl border border-violet-100 bg-violet-50/50 p-3">
+              <h3 className="text-xs font-extrabold text-slate-900">Ajukan pencairan saldo</h3>
+              <p className="mt-1 text-[10px] text-slate-600">Minimal Rp100.000. Hanya saldo tersedia yang dapat diminta; dana ditahan dan sengketa tidak bisa dicairkan.</p>
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <input type="number" min="100000" step="1000" value={payoutAmount} onChange={(e) => setPayoutAmount(e.target.value)} placeholder="Nominal pencairan (Rp)" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs" />
+                <input value={payoutBankName} onChange={(e) => setPayoutBankName(e.target.value)} placeholder="Nama bank" maxLength={100} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs" />
+                <input value={payoutAccountNumber} onChange={(e) => setPayoutAccountNumber(e.target.value)} placeholder="Nomor rekening" maxLength={40} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs" />
+                <input value={payoutAccountHolder} onChange={(e) => setPayoutAccountHolder(e.target.value)} placeholder="Nama pemilik rekening" maxLength={150} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs" />
+              </div>
+              {payoutMessage && <p role="status" className="mt-2 text-[10px] text-slate-700">{payoutMessage}</p>}
+              <button type="button" onClick={() => void requestPayout()} disabled={payoutSubmitting || Number(financeSummary.available_balance || 0) < 100000} className="mt-3 rounded-lg bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{payoutSubmitting ? 'Mengirim permintaan…' : 'Ajukan Pencairan'}</button>
+            </div>
             <h3 className="text-xs font-extrabold text-slate-800">Riwayat pencairan</h3>
             {financeSummary.payout_requests.length === 0 ? <p className="mt-2 rounded-lg bg-slate-50 p-3 text-[10px] text-slate-500">Belum ada permintaan pencairan.</p> : <div className="mt-2 space-y-2">{financeSummary.payout_requests.map((item) => <article key={item.id} className="rounded-lg border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-[11px] font-bold text-slate-800">{item.payout_number}</p><span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-700">{item.status === 'requested' ? 'Menunggu Admin' : item.status === 'processing' ? 'Diproses' : item.status === 'paid' ? 'Dibayar' : 'Ditolak'}</span></div><p className="mt-1 text-xs font-extrabold text-violet-800">Rp {Number(item.amount).toLocaleString('id-ID')}</p><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')}{item.paid_at ? ' · Dibayar '+new Date(item.paid_at).toLocaleString('id-ID') : ''}</p>{item.rejection_reason && <p className="mt-2 text-[10px] text-rose-700">Alasan: {item.rejection_reason}</p>}</article>)}</div>}
           </div>

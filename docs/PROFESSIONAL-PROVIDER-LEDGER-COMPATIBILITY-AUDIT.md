@@ -79,3 +79,45 @@ Therefore adding a professional booking row or a professional earning table alon
 ## Confirmed scope boundary
 
 The current Production payout route is manual bank transfer (with payout provider forced to `manual`). The payout RPC is not a generic provider payout API. The 20/80 fee decision does not itself authorize referral rewards, professional bank payout eligibility, or project escrow release.
+
+## Additional Production trigger and RLS inventory — 23 Dec 2026
+
+A second read-only catalog pass inspected active triggers and policies on the shared booking, payment, payout and professional-provider tables. This is a catalog inspection only; it did not read customer/payment rows or mutate Production.
+
+### Booking trigger coverage confirmed
+
+The Production `bookings` table has active BEFORE/AFTER triggers for:
+- service and Talent snapshot assignment;
+- activity-only financial calculation;
+- activity category / booking mode enforcement;
+- approved Talent service, accepting flag, availability, minimum-hour and overlap guards;
+- session start and Talent acceptance windows;
+- insert-status and status-actor authorization;
+- refund financial handling, completion timestamps and booking update validation;
+- immutable service identity;
+- QRIS submission closure and Admin/customer/Talent notifications;
+- booking status audit logging.
+
+The existing payment settlement trigger `auto_generate_booking_financial_ledgers()` still creates the legacy commission and Talent earning entries and checks the Talent referral relationship. It is not provider-kind aware. Professional booking must not be inserted into this trigger path until the settlement function has a safe provider-kind branch and a separate, explicitly eligible referral path.
+
+### Payout trigger coverage confirmed
+
+The Production `payout_requests` table has active triggers for:
+- BEFORE INSERT payout validation and balance locking;
+- AFTER INSERT allocation of Talent and affiliate earnings;
+- forcing the payout provider to `manual`;
+- blocking completion during a dispute;
+- reserving/releasing/settling payout allocations on status changes;
+- Admin payout-request notifications and Talent payout status notifications.
+
+The payout allocation table currently has exactly-one-source enforcement for `talent_earning_id` versus `affiliate_earning_id`. It has no professional earning source. The payout SELECT policies resolve ownership through `payout_requests.talent_id = auth.uid()`; payout allocation visibility also follows that Talent identity or Finance permission. Adding only a provider earnings table would therefore leave payout ownership, allocation and visibility incomplete.
+
+### Professional profile access confirmed
+
+The professional provider profile policies allow owner insert/update under active-account checks and public read only for a public listing, the owner, Super Admin or Talent Admin permission. There is no verified bank-beneficiary ownership or payout-account policy in this profile model.
+
+### Implementation consequence
+
+Do not alter the existing `payout_requests.talent_id` contract or replace its trigger functions in place as an isolated migration. First introduce a backward-compatible beneficiary identity and verified payout destination model; then add provider-specific earning allocation as an additional source while preserving the existing Talent + affiliate allocation order. Only after both payout branches are covered should the request, validation, allocation, settlement, rejection-release, dispute guard, notification and RLS functions be switched to a shared beneficiary-aware orchestration.
+
+The migration replay and CI contract pass on the current PR validates only the additive booking-kind foundation. It does not validate the beneficiary/payout lifecycle described above.

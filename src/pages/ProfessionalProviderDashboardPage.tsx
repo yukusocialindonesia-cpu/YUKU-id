@@ -85,7 +85,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
           .eq('provider_id', user.id).order('created_at', { ascending: false }),
         supabase.rpc('get_my_professional_provider_finance_summary'),
-        supabase.from('professional_project_orders').select('id,customer_brief,agreed_amount,project_deliverables,included_revisions,acceptance_criteria,status,customer_response_deadline').eq('provider_id', user.id).order('created_at', { ascending: false }),
+        supabase.rpc('get_my_professional_project_orders'),
       ]);
       if (requestId !== loadRequestId.current) return;
       const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
@@ -106,16 +106,12 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       setApplications((applicationResult.data || []) as Application[]);
       setListings((listingResult.data || []) as Listing[]);
       setQuoteRequests((quoteTableUnavailable ? [] : quoteResult.data || []) as QuoteRequest[]);
-      const projectRows = projectOrderResult.error ? [] : (projectOrderResult.data || []) as any[];
-      if (projectRows.length) {
-        const orderIds = projectRows.map((row) => row.id);
-        const [paymentRows, deliverableRows] = await Promise.all([
-          supabase.from('professional_project_order_payments').select('project_order_id,status').in('project_order_id', orderIds),
-          supabase.from('professional_project_order_deliverables').select('id,project_order_id,version,status,customer_feedback').in('project_order_id', orderIds).order('version', { ascending: false }),
-        ]);
-        if (paymentRows.error || deliverableRows.error) throw new Error('Status pembayaran atau hasil proyek belum dapat dimuat.');
-        setProjectOrders(projectRows.map((row) => ({...row,paymentStatus: paymentRows.data?.find((p) => p.project_order_id === row.id)?.status || 'unpaid',latestDeliverable: deliverableRows.data?.find((d) => d.project_order_id === row.id) || null})) as ProjectOrder[]);
-      } else setProjectOrders([]);
+      const projectRows = projectOrderResult.error ? [] : (Array.isArray(projectOrderResult.data) ? projectOrderResult.data : []) as any[];
+      setProjectOrders(projectRows.filter((row) => row.provider_id === user.id).map((row) => ({
+        ...row,
+        paymentStatus: row.payment?.status || 'unpaid',
+        latestDeliverable: row.latest_deliverable || null,
+      })) as ProjectOrder[]);
       if (financeResult.error) {
         setFinanceSummary(null);
         setFinanceError('Ringkasan saldo belum tersedia. Pembayaran Jasa Profesional tetap terkunci sampai alur transaksi lengkap diaktifkan.');

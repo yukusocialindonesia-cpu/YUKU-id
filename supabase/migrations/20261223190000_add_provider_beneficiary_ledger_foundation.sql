@@ -30,8 +30,9 @@ CREATE INDEX IF NOT EXISTS idx_professional_provider_earnings_available
 ALTER TABLE public.professional_provider_earnings ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.professional_provider_earnings FROM PUBLIC, anon, authenticated;
 
--- Explicit beneficiary identity; legacy requests are backfilled to their
--- existing Talent account identity. The legacy talent_id FK remains required.
+-- Explicit beneficiary identity; this foundation deliberately permits Talent
+-- requests only. Provider payout remains blocked at the database constraint,
+-- in addition to the fail-closed trigger, until every consumer is upgraded.
 ALTER TABLE public.payout_requests
   ADD COLUMN IF NOT EXISTS beneficiary_kind text,
   ADD COLUMN IF NOT EXISTS beneficiary_user_id uuid
@@ -70,9 +71,8 @@ BEGIN
     ALTER TABLE public.payout_requests
       ADD CONSTRAINT payout_requests_beneficiary_identity_check
       CHECK (
-        (beneficiary_kind = 'talent' AND beneficiary_user_id = talent_id)
-        OR
-        (beneficiary_kind = 'professional_provider' AND beneficiary_user_id IS NOT NULL)
+        beneficiary_kind = 'talent'
+        AND beneficiary_user_id = talent_id
       );
   END IF;
 
@@ -105,7 +105,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_professional_earning_alloc
 COMMENT ON TABLE public.professional_provider_earnings IS
   'Professional provider earning subledger. Not yet connected to booking settlement or payout RPC; checkout remains disabled.';
 COMMENT ON COLUMN public.payout_requests.beneficiary_kind IS
-  'Explicit payout beneficiary type. Existing rows are Talent; professional requests remain disabled pending verified destination and shared allocator.';
+  'Foundation phase permits Talent only. Provider requests require a later reviewed migration after all consumers are beneficiary-aware.';
 COMMENT ON COLUMN public.payout_requests.beneficiary_user_id IS
   'Authenticated account identity of the payout beneficiary; not interchangeable with legacy talent_id.';
 COMMENT ON COLUMN public.payout_earnings_allocations.professional_provider_earning_id IS

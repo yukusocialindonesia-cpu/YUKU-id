@@ -85,7 +85,8 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
         }
       } finally {
         if(mounted) setLoading(false);
-      };
+      }
+    };
     void load();
     return()=>{mounted=false;};
   },[reloadKey]);

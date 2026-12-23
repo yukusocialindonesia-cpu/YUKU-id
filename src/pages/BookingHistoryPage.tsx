@@ -396,11 +396,30 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   const handleWithdrawProfessionalQuote = async (quote: CustomerQuoteRequest) => {
     if (quoteActionId) return;
-    setQuoteActionId(quote.id); setErrorMsg(null);
-    const { error } = await supabase.rpc('withdraw_professional_quote_request', { p_quote_request_id: quote.id });
-    setQuoteActionId(null);
-    if (error) { setErrorMsg(error.message || 'Permintaan belum berhasil dibatalkan.'); return; }
-    setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'withdrawn' } : item));
+    setQuoteActionId(quote.id);
+    setErrorMsg(null);
+    try {
+      const { data, error } = await supabase.rpc('withdraw_professional_quote_request', {
+        p_quote_request_id: quote.id,
+      });
+      if (error) {
+        throw new Error(error.message || 'Permintaan belum berhasil dibatalkan.');
+      }
+      // Do not change the visible state unless the server confirms the
+      // locked quote transition. A stale page or concurrent provider action
+      // may make a previously withdrawable quote no longer withdrawable.
+      if (data?.success !== true || data.status !== 'withdrawn') {
+        throw new Error(data?.message || 'Permintaan sudah berubah dan tidak dapat dibatalkan. Muat ulang data.');
+      }
+      setProfessionalQuotes((items) =>
+        items.map((item) => item.id === quote.id ? { ...item, status: 'withdrawn' } : item)
+      );
+      setSuccessMsg('Permintaan penawaran berhasil dibatalkan.');
+    } catch (error: any) {
+      setErrorMsg(error?.message || 'Permintaan belum berhasil dibatalkan.');
+    } finally {
+      setQuoteActionId(null);
+    }
   };
 
   // Cancel booking handler (Allowed for Customer on pending_payment)

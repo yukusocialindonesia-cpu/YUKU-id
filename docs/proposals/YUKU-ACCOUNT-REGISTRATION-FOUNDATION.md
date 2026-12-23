@@ -25,7 +25,7 @@ One Supabase Auth account and one login remain. A person may later activate addi
 Read-only inspection of Production confirmed:
 
 - `public.user_role_type` currently has `customer`, `talent`, and `admin`.
-- `public.handle_new_user()` always writes `users.role = customer` and creates a `customer_profiles` row. It ignores signup metadata.
+- `public.handle_new_user()` is attached to `auth.users` by the enabled trigger `trg_on_auth_user_created`; the function is owned by `postgres`, runs as `SECURITY DEFINER`, and pins `search_path` to empty. It always writes `users.role = customer` and creates a `customer_profiles` row. It ignores signup metadata.
 - Talent signup sends `user_role: talent` in user metadata and later uses the existing `become_talent()` RPC. That RPC changes the internal role from Customer to Talent.
 - Merchant and Professional signup intents are currently carried in browser local storage / Auth user metadata to route the user after login. They are not persisted as a separate registration field in `public.users`.
 - `create_merchant_business()` checks that the account is active, then creates a business and an Owner membership. It does not assign a new global user role.
@@ -69,7 +69,7 @@ Update `handle_new_user()` only after a migration is reviewed:
 5. Keep the existing safe default `users.role = customer` for the initial Auth-created row; Talent continues through the existing `become_talent()` server RPC. Do not use user-editable metadata as an authorization claim.
 6. Keep current Customer profile creation during this compatibility stage. It is a usable Customer capability, not proof that the user originally registered as a Customer.
 
-The trigger must remain idempotent and preserve current account verification/status defaults. Do not overwrite an existing user's role, status, verification or registration type on Auth user updates.
+The trigger must remain idempotent and preserve current account verification/status defaults. Do not overwrite an existing user's role, status, verification or registration type on Auth user updates. Production currently has the enabled `trg_on_auth_user_created` trigger on `auth.users`; the migration must preserve that attachment and the existing `postgres` ownership / `SECURITY DEFINER` / empty `search_path` posture.
 
 ### Frontend signup metadata
 
@@ -117,7 +117,11 @@ Existing profiles, bookings, payment records, identity evidence, merchant owners
 5. **Login continuation:** prefer persisted registration type; retain legacy fallback.
 6. **UI labels:** render Pelanggan/Talent/Profesional/Merchant according to registration type and available workspaces, not by blindly printing the internal `role`.
 7. **Staging tests:** create one fresh test account for each of the four paths, complete email confirmation and login, verify correct continuation and capabilities; test a legacy user and all Admin safeguards.
-8. **Production release:** only after review, staging pass, backup/rollback plan and explicit approval.
+8. **Production release:** only after review, a healthy staging branch, staging pass, backup/rollback plan and explicit approval.
+
+### Current staging blocker (2026-12-23)
+
+The Supabase project currently lists a single development branch named `main` with status `MIGRATIONS_FAILED` (preview project status `ACTIVE_HEALTHY`). There is no verified healthy staging database on which to execute this proposal. Do not treat the preview status alone as proof that migrations applied successfully. Resolve the branch migration failure or provision an approved staging environment before testing this SQL.
 
 ## 7. Explicitly out of scope
 

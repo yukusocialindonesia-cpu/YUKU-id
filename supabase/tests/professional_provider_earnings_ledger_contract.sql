@@ -1207,6 +1207,22 @@ BEGIN
     RAISE EXCEPTION 'Professional taxonomy snapshot IDs must match the text primary keys';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.bookings'::regclass
+      AND conname='bookings_professional_category_snapshot_fk'
+      AND contype='f'
+      AND confrelid='public.professional_service_categories'::regclass
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.bookings'::regclass
+      AND conname='bookings_professional_subcategory_snapshot_fk'
+      AND contype='f'
+      AND confrelid='public.professional_service_subcategories'::regclass
+  ) THEN
+    RAISE EXCEPTION 'Professional booking taxonomy snapshot foreign keys are missing or target the wrong tables';
+  END IF;
+
   SELECT convalidated INTO v_constraint_validated
   FROM pg_constraint
   WHERE conrelid='public.bookings'::regclass

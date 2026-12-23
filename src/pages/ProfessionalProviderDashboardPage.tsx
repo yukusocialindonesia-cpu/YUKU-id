@@ -85,7 +85,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
           .eq('provider_id', user.id).order('created_at', { ascending: false }),
         supabase.rpc('get_my_professional_provider_finance_summary'),
-        supabase.rpc('get_my_professional_project_orders'),
+        (supabase as any).rpc('get_my_professional_project_orders'),
       ]);
       if (requestId !== loadRequestId.current) return;
       const quoteTableUnavailable = quoteResult.error?.code === '42P01' || quoteResult.error?.code === 'PGRST205';
@@ -202,7 +202,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         if (error) throw error;
         paths.push(storagePath);
       }
-      const { data, error } = await supabase.rpc('submit_professional_project_order_deliverable', { p_project_order_id: order.id, p_provider_note: note, p_evidence_paths: paths });
+      const { data, error } = await (supabase as any).rpc('submit_professional_project_order_deliverable', { p_project_order_id: order.id, p_provider_note: note, p_evidence_paths: paths });
       if (error) throw error;
       if (!data?.success) throw new Error('Hasil proyek belum berhasil dikirim.');
       setProjectNotes((current) => ({ ...current, [order.id]: '' })); setProjectFiles((current) => ({ ...current, [order.id]: [] }));

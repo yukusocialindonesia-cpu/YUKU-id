@@ -266,23 +266,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       ]);
       if (requestId !== detailRequestRef.current) return;
 
-      // Jangan tampilkan jadwal seolah-olah fleksibel jika pembacaan jadwal gagal.
-      if (availabilityRes.error) {
-        throw new Error('Jadwal ketersediaan Talent belum dapat dimuat. Silakan coba lagi.');
-      }
-      if (reviewsRes.error) {
-        throw new Error('Ulasan Talent belum dapat dimuat. Silakan coba lagi.');
-      }
-      // Fail closed: gallery moderation and private Storage migration are required.
-      // Never fall back to legacy public media URLs when the moderation schema is absent.
-      if (mediaRes.error) {
-        throw new Error('Galeri Talent belum dapat dimuat. Silakan coba lagi nanti.');
-      }
-      const mediaRows = (mediaRes.data || []) as any[];
+      // Profile detail is the primary resource. Optional panels must not hide
+      // the entire Talent page when one secondary query is unavailable.
+      // Booking remains fail-closed: without readable availability, the page
+      // receives an empty schedule and cannot imply that a slot is available.
+      const mediaRows = (mediaRes.error ? [] : (mediaRes.data || [])) as any[];
       setTalent(talentData);
       setDurationHours(Math.max(1, Math.min(23, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
-      setAvailabilitySlots((availabilityRes.data as TalentAvailabilityRow[]) || []);
+      setAvailabilitySlots((availabilityRes.error ? [] : availabilityRes.data || []) as TalentAvailabilityRow[]);
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
       // Batch signed-URL creation to avoid one Storage API round-trip per gallery item.
@@ -320,7 +312,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
         setSelectedServiceId(talentData.serviceOffers[0].id);
       }
 
-      const rawReviews = reviewsRes.data ?? [];
+      const rawReviews = reviewsRes.error ? [] : (reviewsRes.data ?? []);
       if (rawReviews.length > 0) {
         const customerIds = Array.from(new Set(rawReviews.map((r) => r.customer_id).filter((id): id is string => Boolean(id && isValidUuid(id)))));
         const customerNameMap = new Map<string, string>();

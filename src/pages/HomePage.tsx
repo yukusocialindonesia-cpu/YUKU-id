@@ -216,45 +216,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
   useEffect(() => {
     if (!isActive) return;
-    setIsLoadingPromotions(true);
-    const target = promoSectionRef.current;
-    if (!target) return;
-
     let isMounted = true;
-    let hasLoaded = false;
-    let observer: IntersectionObserver | null = null;
+    setIsLoadingPromotions(true);
 
+    // Promotions are a small, public catalogue query. Load them when Home is
+    // activated instead of waiting for an observer attached to a lazy section:
+    // on native/mobile navigation that observer can miss its target and leave
+    // the carousel permanently empty or loading.
     const loadPromotions = async () => {
-      if (hasLoaded) return;
-      hasLoaded = true;
       try {
         const data = await fetchPromotionsFromSupabase();
         if (isMounted) setPromotions(data);
-      } catch {
+      } catch (error) {
+        console.warn('Promosi Beranda tidak dapat dimuat:', error);
         if (isMounted) setPromotions([]);
       } finally {
         if (isMounted) setIsLoadingPromotions(false);
       }
     };
 
-    if (typeof IntersectionObserver === 'undefined') {
-      void loadPromotions();
-    } else {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            void loadPromotions();
-            observer?.disconnect();
-          }
-        },
-        { rootMargin: '300px 0px' }
-      );
-      observer.observe(target);
-    }
+    void loadPromotions();
 
     return () => {
       isMounted = false;
-      observer?.disconnect();
     };
   }, [isActive, refreshKey]);
 

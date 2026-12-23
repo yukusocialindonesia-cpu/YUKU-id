@@ -1149,3 +1149,95 @@ BEGIN
   END IF;
 END;
 $project_partial_refund_ledger$;
+
+
+-- Phase A unified Professional booking snapshot contract. This is additive only:
+-- legacy activity_category_id remains NOT NULL and Professional creation stays blocked.
+DO $professional_booking_snapshot_contract$
+DECLARE
+  v_column_count integer;
+  v_constraint_validated boolean;
+  v_index_definition text;
+  v_trigger_enabled boolean;
+  v_function_definition text;
+BEGIN
+  SELECT count(*) INTO v_column_count
+  FROM information_schema.columns
+  WHERE table_schema='public' AND table_name='bookings'
+    AND column_name IN (
+      'professional_category_id_snapshot',
+      'professional_subcategory_id_snapshot',
+      'professional_category_title_snapshot',
+      'professional_subcategory_title_snapshot',
+      'professional_service_description_snapshot',
+      'professional_currency_snapshot',
+      'professional_duration_minutes_snapshot',
+      'professional_timezone_snapshot',
+      'professional_start_at_snapshot',
+      'professional_end_at_snapshot',
+      'professional_start_date_snapshot',
+      'professional_end_date_snapshot',
+      'professional_due_at_snapshot',
+      'professional_scope_snapshot',
+      'professional_fee_policy_version_snapshot',
+      'professional_cancellation_policy_version_snapshot',
+      'professional_completion_policy_version_snapshot',
+      'professional_customer_idempotency_key'
+    );
+  IF v_column_count <> 18 THEN
+    RAISE EXCEPTION 'Professional booking immutable snapshot columns are incomplete';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='bookings'
+      AND column_name='activity_category_id' AND is_nullable='NO'
+  ) THEN
+    RAISE EXCEPTION 'Phase A must not relax the legacy Activity category requirement';
+  END IF;
+
+  SELECT convalidated INTO v_constraint_validated
+  FROM pg_constraint
+  WHERE conrelid='public.bookings'::regclass
+    AND conname='bookings_professional_pricing_schedule_snapshot_check';
+  IF v_constraint_validated IS DISTINCT FROM false THEN
+    RAISE EXCEPTION 'Professional snapshot validation must remain staged as NOT VALID';
+  END IF;
+
+  SELECT indexdef INTO v_index_definition
+  FROM pg_indexes
+  WHERE schemaname='public' AND tablename='bookings'
+    AND indexname='uq_bookings_professional_customer_idempotency';
+  IF v_index_definition IS NULL
+     OR position('UNIQUE' IN upper(v_index_definition))=0
+     OR position('professional_customer_idempotency_key' IN v_index_definition)=0 THEN
+    RAISE EXCEPTION 'Professional customer idempotency index is missing';
+  END IF;
+
+  SELECT (tgenabled <> 'D') INTO v_trigger_enabled
+  FROM pg_trigger
+  WHERE tgrelid='public.bookings'::regclass
+    AND tgname='trg_guard_professional_booking_snapshots_immutable';
+  IF v_trigger_enabled IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'Professional immutable snapshot trigger must be enabled';
+  END IF;
+
+  v_function_definition:=lower(pg_get_functiondef(
+    'public.guard_professional_booking_snapshots_immutable()'::regprocedure
+  ));
+  IF position('is distinct from' IN v_function_definition)=0
+     OR position('old.booking_kind = ''professional_service''' IN v_function_definition)=0
+     OR position('55000' IN v_function_definition)=0 THEN
+    RAISE EXCEPTION 'Professional snapshot immutability guard is incomplete';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.bookings'::regclass
+      AND tgname='trg_guard_professional_booking_creation_disabled'
+      AND tgenabled <> 'D'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking creation must remain fail-closed in Phase A';
+  END IF;
+END;
+$professional_booking_snapshot_contract$;

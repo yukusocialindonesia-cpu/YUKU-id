@@ -651,7 +651,7 @@ BEGIN
     RAISE EXCEPTION 'Professional listing scope sync must match all reviewed application fields and avoid explicit row-security bypass';
   END IF;
 
-  IF to_regprocedure('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure) IS NOT NULL
+  IF to_regprocedure('public.admin_review_professional_service_application(uuid,text,text,text)') IS NOT NULL
      AND (
        position('insert into public.professional_talent_services' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure))) = 0
        OR position('update public.professional_service_applications' in lower(pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure))) = 0

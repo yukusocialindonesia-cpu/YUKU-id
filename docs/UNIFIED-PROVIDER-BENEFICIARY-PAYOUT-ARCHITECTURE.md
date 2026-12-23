@@ -115,3 +115,20 @@ Add the corresponding FK and a strict exactly-one-source check. Retain positive 
 ## Approved professional completion gate (Product decision, 2026-12-23)
 
 Professional provider earnings remain held until the customer explicitly confirms that the booked service was completed. A provider completion submission is only a request for customer confirmation, not an escrow-release event. No timer, scheduled end, provider-only action, or customer silence may auto-release funds. Active disputes and refund holds block release. The confirmation actor/time and completion evidence must be auditable, and the release operation must be idempotent. This rule applies to direct hourly/session/day services; project checkout remains disabled until its separate acceptance/revision/dispute lifecycle is implemented. Existing Talent/activity completion and payout behavior must remain unchanged.
+
+
+## Additional cross-row beneficiary integrity gate (required before allocator work)
+
+Independent foreign keys are not sufficient to prove that money belongs to the same person across the booking, earning, payout request, and allocation rows. The current proposed foundation has separate FKs for the earning's provider and booking, and a separate FK from allocation to the earning. Those constraints can all pass while the identities disagree.
+
+Required database-enforced invariants:
+
+1. **Booking → listing → provider snapshot:** the booking's immutable `professional_provider_user_id_snapshot` must equal the provider owning the selected professional listing at trusted booking creation. The trusted RPC must lock and validate the listing/profile, and a database constraint/trigger must reject mismatched snapshots. Later listing ownership changes must not rewrite historical booking identity.
+2. **Booking → earning:** an earning may be inserted only when its provider equals the booking's frozen provider snapshot and the booking kind is `professional_service`. Enforce this with a composite FK backed by a matching unique key where practical, or a narrowly scoped SECURITY DEFINER creation function plus a database trigger that checks the same invariant under row lock. Keep the unique booking earning key for idempotency.
+3. **Payout request → allocation → earning:** a professional allocation may reference only a `professional_provider` payout request whose `beneficiary_user_id` equals the referenced earning's `professional_provider_user_id`. Enforce at the database boundary (composite FK with explicit beneficiary columns on the allocation, or a trigger/private allocator with locked parent rows); do not rely on frontend filtering or separate FKs alone.
+4. **No cross-kind allocation:** a Talent payout cannot allocate a professional earning; a professional payout cannot allocate Talent or affiliate earnings. The exactly-one-source CHECK only guarantees one source column is populated; it does not guarantee the source belongs to the payout beneficiary. Add contract tests for all cross-kind and cross-provider mismatch cases.
+5. **Concurrent mutation safety:** allocation and status transitions must lock the payout request and earning rows in deterministic order, re-check beneficiary identity and dispute/refund holds inside the same transaction, and remain idempotent under retries. Account deletion must not cascade-delete provider earnings, payout allocations, payout requests, or audit evidence.
+
+Release-blocking tests must attempt: provider A booking with provider B earning; provider A payout request allocating provider B earning; Talent payout allocating professional earning; professional payout allocating Talent/affiliate earning; and simultaneous allocation of the same earning by two payout requests. Every invalid case must fail atomically without changing any balance or reservation.
+
+Until these invariants and tests are present, the professional earnings table and third allocation FK are only structural placeholders. They must not be connected to payment settlement, escrow release, or Finance payout.

@@ -134,6 +134,16 @@ YUKU Product has approved one default professional-service split for the first r
 - The same 20/80 split applies to direct professional bookings and accepted fixed-price project quotes. Do not silently apply the activity referral reward to professional bookings; referral eligibility/rate remains a separate finance-policy decision.
 - Refunds, cancellations, disputes and payouts must reverse/hold these frozen allocations proportionally and through the existing ledger only. Checkout remains disabled until those paths are implemented and reconciled.
 
+### Approved cancellation policy for direct professional bookings (2026-12-23)
+
+For fixed-price direct services (`per_hour`, `per_session`, `per_day`), use the existing YUKU customer-facing cancellation windows while keeping activity behavior unchanged:
+- More than 24 hours before start: 100% refund request.
+- 6–24 hours before start: 50% refund request; remaining 50% held for Admin review.
+- Less than 6 hours or after service starts: no automatic refund; Admin/Support review with evidence.
+- Provider cancellation or verified provider failure: full-refund review path.
+
+Freeze the policy version, timezone, and cutoff timestamps at booking creation. Finance must process refunds through existing payment/refund controls. Do not apply this schedule to `per_project`; project cancellation and partial-work refunds require a separate scope-aware contract before project checkout.
+
 ### Project request/quote lifecycle
 
 For `per_project`, do not present an immediate-pay checkout. Use:

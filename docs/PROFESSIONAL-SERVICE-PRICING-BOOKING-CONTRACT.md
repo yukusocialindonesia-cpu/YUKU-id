@@ -183,6 +183,8 @@ Refund execution and dispute resolution after a hold are still not implemented. 
 - Admin Finance has a dedicated dispute queue to enter an exact refund amount in rupiah (0 through 100% of the frozen project value) and a mandatory reason.
 - A 0% refund decision is an explicit Finance release decision and makes the held provider earning available for payout; it is not automatic.
 - Full refunds remain held until Finance records the actual outbound refund transfer reference. Only then are the payment, earning, and project order marked refunded.
-- Partial refunds may have the outbound transfer reference recorded, but the payment, earning, and order remain in dispute hold. The provider's remaining share is not made withdrawable until the separate partial-ledger reconciliation is implemented and verified.
+- Partial refunds remain in dispute hold until Finance records the actual outbound transfer reference. That same transaction creates a private provider-earning adjustment and subtracts the provider's refund share from both the provider balance summary and payout allocator before marking the remaining provider balance available. The immutable original gross earning snapshot is not rewritten.
 - The UI requires a transfer reference and explicitly distinguishes a decision from a completed transfer. A reference is an Admin attestation, not bank-side verification.
 - This remains branch-only. Do not apply to Production or activate Professional checkout until partial-ledger adjustment, full end-to-end testing, and production finance controls are complete.
+
+- The payout allocator subtracts applied partial-refund adjustments before reserving funds. A payout request cannot allocate the refunded provider share, and the adjustment is scoped to the exact earning and one dispute resolution.

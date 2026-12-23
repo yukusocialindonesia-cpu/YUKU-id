@@ -53,5 +53,22 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Professional payout allocation uniqueness index is missing.';
   END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class
+    WHERE oid='public.professional_provider_earnings'::regclass
+      AND relrowsecurity
+  ) THEN
+    RAISE EXCEPTION 'Professional provider earnings must have RLS enabled.';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.professional_provider_earnings', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_earnings', 'SELECT')
+     OR has_table_privilege('anon', 'public.professional_provider_earnings', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_earnings', 'INSERT')
+     OR has_table_privilege('anon', 'public.professional_provider_earnings', 'UPDATE')
+     OR has_table_privilege('authenticated', 'public.professional_provider_earnings', 'UPDATE') THEN
+    RAISE EXCEPTION 'Client roles must not directly access professional provider earnings.';
+  END IF;
 END;
 $test$;

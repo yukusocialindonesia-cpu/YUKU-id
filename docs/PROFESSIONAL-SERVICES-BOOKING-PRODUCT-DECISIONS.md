@@ -54,10 +54,11 @@ This policy applies to the first-release professional services units (`per_hour`
 
 ## Still unresolved — must block checkout until approved
 
-1. Per-day daily working-hours expectation and local timezone boundary; calendar-day quantity alone does not define service hours.
-2. Exact evidence requirements for provider completion by service category.
-3. Whether a customer may create a second pending professional booking while another booking is awaiting payment; preserve the existing global pending-payment guard until a separate decision and regression test.
-4. Payment rail availability and production route authorization; never infer that a global checkout flag enables professional services.
+1. Exact evidence requirements for provider completion by service category.
+2. Whether a customer may create a second pending professional booking while another booking is awaiting payment; preserve the existing global pending-payment guard until a separate decision and regression test.
+3. Payment rail availability and production route authorization; never infer that a global checkout flag enables professional services.
+
+The per-day schedule contract is approved above: 09:00–17:00 on each booked calendar date, using the IANA timezone of the service location (or provider-declared timezone for online service).
 
 ## Release gates
 

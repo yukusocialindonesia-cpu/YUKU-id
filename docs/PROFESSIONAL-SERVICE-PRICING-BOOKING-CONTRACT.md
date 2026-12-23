@@ -114,3 +114,16 @@ Use a discriminated booking view model: `activity` or `professional_service`.
 5. Run migration, RLS, concurrency, idempotency, and end-to-end financial tests in a disposable/staging Supabase project.
 
 Until those gates pass, professional-service profiles are discovery and pricing information only; the booking/payment CTA stays disabled.
+
+
+## Structured listing scope fields — implementation slice (2026-12-24)
+
+The feature branch now adds structured fields to both `professional_service_applications` and `professional_talent_services`:
+- `per_session`: fixed session duration in minutes (15–1,440).
+- `per_day`: provider working-window start and end times; the actual booking timezone and calendar-day boundaries must still be snapshotted by the future booking RPC.
+- `per_project`: deliverables (up to 20), included revisions (0–20), and acceptance criteria.
+- `per_hour`: retains whole-hour quantity and interval selection at booking time; no extra listing field is required.
+
+The provider application form validates and stores these fields. The Admin Talent review queue displays them before approval. The existing publication upsert copies the latest matching application scope into the approved listing through a narrowly scoped database trigger.
+
+This is additive listing/application metadata only. It does not create bookings, set payment state, settle QRIS, release escrow, process refunds, or enable Professional checkout. Existing fail-closed booking and payment guards must remain active. The migration has not been applied to Production; CI replay/build validation is pending for the branch head.

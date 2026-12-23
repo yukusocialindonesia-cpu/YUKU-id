@@ -189,8 +189,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         .select('id,service_id,provider_id,customer_brief,status,offer_amount,offer_message,created_at')
         .eq('customer_id', currentUser.id)
         .order('created_at', { ascending: false });
-      if (quoteError) throw new Error('Permintaan penawaran jasa profesional belum dapat dimuat.');
-      setProfessionalQuotes((quoteRows || []) as CustomerQuoteRequest[]);
+      // Production may not have the additive quote tables until the coordinated
+      // database rollout. Keep the existing activity booking history available.
+      const quoteTableUnavailable = quoteError?.code === '42P01' || quoteError?.code === 'PGRST205';
+      if (quoteError && !quoteTableUnavailable) {
+        throw new Error('Permintaan penawaran jasa profesional belum dapat dimuat.');
+      }
+      setProfessionalQuotes((quoteTableUnavailable ? [] : quoteRows || []) as CustomerQuoteRequest[]);
 
       // 1. Fetch bookings for current user (handled safely by RLS)
       const { data: rawBookings, error: bookingsError } = await supabase

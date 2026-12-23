@@ -130,25 +130,41 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     const amount = Number(draft?.amount);
     if (!Number.isSafeInteger(amount) || amount <= 0 || (draft?.message || '').trim().length < 10 || quoteActionId) return;
     setQuoteActionId(quote.id); setQuoteActionError('');
-    const { error: rpcError } = await supabase.rpc('submit_professional_quote_offer', {
-      p_quote_request_id: quote.id, p_offer_amount: amount,
-      p_offer_message: draft.message.trim(), p_expires_at: null,
-    });
-    setQuoteActionId(null);
-    if (rpcError) { setQuoteActionError(rpcError.message || 'Penawaran belum berhasil dikirim.'); return; }
-    setQuoteDrafts((current) => { const next = { ...current }; delete next[quote.id]; return next; });
-    setRefreshKey((n) => n + 1);
+    try {
+      const { data, error: rpcError } = await supabase.rpc('submit_professional_quote_offer', {
+        p_quote_request_id: quote.id, p_offer_amount: amount,
+        p_offer_message: draft.message.trim(), p_expires_at: null,
+      });
+      if (rpcError) throw new Error(rpcError.message || 'Penawaran belum berhasil dikirim.');
+      if (data?.success !== true || data.status !== 'offered') {
+        throw new Error(data?.message || 'Server belum mengonfirmasi penawaran. Muat ulang dan periksa status permintaan.');
+      }
+      setQuoteDrafts((current) => { const next = { ...current }; delete next[quote.id]; return next; });
+      setRefreshKey((n) => n + 1);
+    } catch (actionError: any) {
+      setQuoteActionError(actionError?.message || 'Penawaran belum berhasil dikirim.');
+    } finally {
+      setQuoteActionId(null);
+    }
   };
 
   const declineQuoteRequest = async (quote: QuoteRequest) => {
     if (quoteActionId) return;
     setQuoteActionId(quote.id); setQuoteActionError('');
-    const { error: rpcError } = await supabase.rpc('decline_professional_quote_request', {
-      p_quote_request_id: quote.id, p_reason: null,
-    });
-    setQuoteActionId(null);
-    if (rpcError) { setQuoteActionError(rpcError.message || 'Permintaan belum berhasil ditolak.'); return; }
-    setRefreshKey((n) => n + 1);
+    try {
+      const { data, error: rpcError } = await supabase.rpc('decline_professional_quote_request', {
+        p_quote_request_id: quote.id, p_reason: null,
+      });
+      if (rpcError) throw new Error(rpcError.message || 'Permintaan belum berhasil ditolak.');
+      if (data?.success !== true || data.status !== 'declined') {
+        throw new Error(data?.message || 'Server belum mengonfirmasi penolakan. Muat ulang dan periksa status permintaan.');
+      }
+      setRefreshKey((n) => n + 1);
+    } catch (actionError: any) {
+      setQuoteActionError(actionError?.message || 'Permintaan belum berhasil ditolak.');
+    } finally {
+      setQuoteActionId(null);
+    }
   };
 
   const approved = listings.filter((item) => item.approval_status === 'approved');

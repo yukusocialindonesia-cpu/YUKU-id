@@ -240,3 +240,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_service_structured_terms_contract.sql
+
+      - name: Run professional booking snapshot immutability contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_booking_snapshot_immutability_contract.sql

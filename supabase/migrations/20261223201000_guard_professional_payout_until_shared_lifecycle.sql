@@ -9,6 +9,18 @@ SECURITY DEFINER
 SET search_path = ''
 AS $function$
 BEGIN
+  -- Backward compatibility: legacy Talent payout callers only submit talent_id.
+  -- Populate the new beneficiary snapshot before NOT NULL/check constraints run.
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.beneficiary_kind IS NULL THEN
+      NEW.beneficiary_kind := 'talent';
+    END IF;
+    IF NEW.beneficiary_kind = 'talent'
+       AND NEW.beneficiary_user_id IS NULL THEN
+      NEW.beneficiary_user_id := NEW.talent_id;
+    END IF;
+  END IF;
+
   IF NEW.beneficiary_kind = 'professional_provider' THEN
     RAISE EXCEPTION
       'Payout profesional belum tersedia: jalur payout bersama belum diaktifkan.'

@@ -97,3 +97,23 @@ This sequence is intentionally **not executable SQL**. It is the review contract
 - This is an architecture plan only. No booking schema migration, RPC, trigger, frontend booking action, payment route, or escrow behavior has been changed for professional services.
 - The existing legacy `create_booking` RPC still gates on `system_feature_flags.payment_checkout`; professional listings remain discovery-only.
 - Existing immediate escrow release policy is a specific blocker for project services until acceptance semantics are implemented.
+
+
+## Production schema reconciliation — verified 2026-12-24
+
+This section supersedes any earlier statement in this document that the booking-kind or professional snapshot columns do not yet exist. A read-only query against Production confirmed that `public.bookings` already contains:
+
+- `booking_kind` (text, NOT NULL, default `activity`)
+- `professional_talent_service_id` (uuid, nullable)
+- `professional_service_title_snapshot` (text, nullable)
+- `professional_pricing_unit_snapshot` (text, nullable)
+- `professional_quantity_snapshot` (numeric, nullable)
+- `professional_unit_rate_snapshot` (bigint, nullable)
+- `professional_delivery_mode_snapshot` (text, nullable)
+- `professional_provider_user_id_snapshot` (uuid, nullable)
+
+Important limitation: the same Production table still declares `activity_category_id`, `booking_mode`, `start_time`, `end_time`, `duration_hours`, `meeting_location_name`, and `hourly_rate_snapshot` as NOT NULL. Therefore the existing columns do not yet prove that a genuine professional booking can be inserted without synthetic activity values. Do not add duplicate booking-kind/snapshot columns. The next schema change must be a reviewed, forward-only migration that relaxes or replaces legacy constraints only after all activity consumers, triggers, RPCs, and RLS policies are compatible.
+
+The Production inventory also confirmed that professional booking creation and completion guards remain fail-closed; quote acceptance does not create a booking/payment; financial calculation, earnings allocation, and escrow release still use the legacy Talent path. No production writes were made during this verification.
+
+Approved product rules (2026-12-24): provider requests completion and Customer confirms; after 24 hours without Customer response funds remain held and the case goes to Admin/Support, with no automatic completion/release. Per-day means whole calendar days in the timezone selected and snapshotted at booking. Project remains quote-only until deliverable acceptance, revision, timeout, dispute, and refund handling is implemented. Professional fee is 20% YUKU / 80% provider and is internal-only. Existing activity behavior must remain unchanged.

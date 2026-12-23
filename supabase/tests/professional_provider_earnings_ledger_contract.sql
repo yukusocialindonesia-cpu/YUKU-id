@@ -975,3 +975,32 @@ BEGIN
   END IF;
 END;
 $project_delivery$;
+
+
+-- Client-facing project order read model must be ownership-scoped; Finance queues
+-- and escrow actions must require Finance permission in their function bodies.
+DO $project_read_models$
+DECLARE v_my_orders text; v_payment_queue text; v_completion_queue text;
+BEGIN
+  IF NOT has_function_privilege('authenticated','public.get_my_professional_project_orders()','EXECUTE')
+     OR has_function_privilege('anon','public.get_my_professional_project_orders()','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.admin_list_professional_project_order_payments()','EXECUTE')
+     OR has_function_privilege('anon','public.admin_list_professional_project_order_payments()','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.admin_list_professional_project_order_completions()','EXECUTE')
+     OR has_function_privilege('anon','public.admin_list_professional_project_order_completions()','EXECUTE') THEN
+    RAISE EXCEPTION 'Professional project read RPC grants are incorrect';
+  END IF;
+  v_my_orders:=lower(pg_get_functiondef('public.get_my_professional_project_orders()'::regprocedure));
+  v_payment_queue:=lower(pg_get_functiondef('public.admin_list_professional_project_order_payments()'::regprocedure));
+  v_completion_queue:=lower(pg_get_functiondef('public.admin_list_professional_project_order_completions()'::regprocedure));
+  IF position('auth.uid()' IN v_my_orders)=0
+     OR position('o.customer_id=auth.uid()' IN v_my_orders)=0
+     OR position('o.provider_id=auth.uid()' IN v_my_orders)=0 THEN
+    RAISE EXCEPTION 'Project order read model must return only the caller-owned Customer or Provider orders';
+  END IF;
+  IF position('has_admin_permission(''finance'')' IN v_payment_queue)=0
+     OR position('has_admin_permission(''finance'')' IN v_completion_queue)=0 THEN
+    RAISE EXCEPTION 'Professional project Finance queues must enforce Finance permission';
+  END IF;
+END;
+$project_read_models$;

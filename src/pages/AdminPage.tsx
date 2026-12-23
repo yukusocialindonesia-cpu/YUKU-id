@@ -53,6 +53,7 @@ import { ActivityCategoryAdminPanel } from '../components/admin/ActivityCategory
 import { CommunityModerationPanel } from '../components/admin/CommunityModerationPanel';
 import { TalentMediaModerationPanel } from '../components/admin/TalentMediaModerationPanel';
 import { AdminAuditLogPanel } from '../components/admin/AdminAuditLogPanel';
+import { AdminProfessionalPayoutQueue } from '../components/admin/AdminProfessionalPayoutQueue';
 
 const ADMIN_DATA_PAGE_SIZE = 250;
 
@@ -2143,6 +2144,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {/* TAB 2: PAYOUT REQUESTS APPROVAL */}
         {activeTab === 'payouts' && (
           <div className="space-y-4">
+            <AdminProfessionalPayoutQueue />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 {[

@@ -50,8 +50,11 @@ BEGIN
           professional_talent_service_id IS NOT NULL
           AND NULLIF(btrim(professional_service_title_snapshot), '') IS NOT NULL
           AND NULLIF(btrim(professional_pricing_unit_snapshot), '') IS NOT NULL
+          AND professional_quantity_snapshot IS NOT NULL
           AND professional_quantity_snapshot > 0
+          AND professional_unit_rate_snapshot IS NOT NULL
           AND professional_unit_rate_snapshot > 0
+          AND professional_delivery_mode_snapshot IS NOT NULL
           AND professional_delivery_mode_snapshot IN ('online','offline','hybrid')
         )
       ) NOT VALID;
@@ -74,10 +77,12 @@ BEGIN
       USING ERRCODE = '55000';
   END IF;
 
-  IF TG_OP = 'UPDATE' AND OLD.booking_kind = 'professional_service' THEN
-    RAISE EXCEPTION
-      'Jenis booking profesional tidak dapat diubah sebelum lifecycle transaksi lengkap.'
-      USING ERRCODE = '55000';
+  IF TG_OP = 'UPDATE' THEN
+    IF OLD.booking_kind = 'professional_service' THEN
+      RAISE EXCEPTION
+        'Jenis booking profesional tidak dapat diubah sebelum lifecycle transaksi lengkap.'
+        USING ERRCODE = '55000';
+    END IF;
   END IF;
 
   RETURN NEW;

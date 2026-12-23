@@ -1,4 +1,5 @@
 name: Supabase local migration validation
+# Includes regression contracts for the additive booking/provider foundation and fail-closed lifecycle guards.
 
 on:
   pull_request:

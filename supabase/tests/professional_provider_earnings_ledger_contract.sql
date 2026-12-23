@@ -330,6 +330,23 @@ BEGIN
     RAISE EXCEPTION 'Provider finance summary must use a hardened SECURITY DEFINER search_path';
   END IF;
 
+  IF to_regprocedure('public.admin_list_professional_provider_payouts()') IS NULL
+     OR NOT has_function_privilege('authenticated',
+          'public.admin_list_professional_provider_payouts()', 'EXECUTE')
+     OR has_function_privilege('anon',
+          'public.admin_list_professional_provider_payouts()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Professional Admin payout queue RPC is missing or exposed to the wrong roles';
+  END IF;
+
+  IF position('has_admin_permission' IN pg_get_functiondef(
+       'public.admin_list_professional_provider_payouts()'::regprocedure)) = 0
+     OR position('professional_provider_payout_requests' IN pg_get_functiondef(
+       'public.admin_list_professional_provider_payouts()'::regprocedure)) = 0
+     OR position('bank_account_number' IN pg_get_functiondef(
+       'public.admin_list_professional_provider_payouts()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Professional payout queue must check Finance permission and read its own payout table';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

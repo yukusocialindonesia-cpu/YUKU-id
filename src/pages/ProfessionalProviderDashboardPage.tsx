@@ -98,7 +98,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         projectOrderResult.error && projectOrderResult.error.code !== '42P01' && projectOrderResult.error.code !== 'PGRST205' && 'pesanan proyek',
       ].filter(Boolean);
       if (failedSections.length) {
-        setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setLabels({});
+        setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setProjectOrders([]); setFinanceSummary(null); setLabels({});
         setError(`Data dashboard belum dapat dimuat (${failedSections.join(', ')}). Periksa koneksi dan izin akun, lalu coba muat ulang.`);
         return;
       }
@@ -125,7 +125,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
     } catch (loadError) {
       if (requestId !== loadRequestId.current) return;
       console.error('Failed to load professional provider dashboard:', loadError);
-      setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setLabels({});
+      setProfile(null); setApplications([]); setListings([]); setQuoteRequests([]); setProjectOrders([]); setFinanceSummary(null); setLabels({});
       setError('Dashboard gagal dimuat karena gangguan koneksi atau sistem. Coba muat ulang.');
     } finally {
       if (requestId === loadRequestId.current) setLoading(false);

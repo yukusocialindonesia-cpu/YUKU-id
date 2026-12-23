@@ -595,6 +595,55 @@ BEGIN
   END IF;
 
   IF NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'session_duration_minutes'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'daily_start_time'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'daily_end_time'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'project_deliverables'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'included_revisions'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'professional_service_applications'
+         AND column_name = 'project_acceptance_criteria'
+     ) THEN
+    RAISE EXCEPTION 'Professional application structured scope fields are incomplete';
+  END IF;
+
+  IF to_regprocedure('public.sync_professional_listing_scope_from_application()') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_trigger
+       WHERE tgrelid = 'public.professional_talent_services'::regclass
+         AND tgname = 'trg_sync_professional_listing_scope_from_application'
+         AND tgenabled <> 'D'
+     ) THEN
+    RAISE EXCEPTION 'Admin publication must sync reviewed structured scope to Professional listings';
+  END IF;
+
+  IF NOT EXISTS (
        SELECT 1 FROM pg_constraint
        WHERE conrelid = 'public.professional_talent_services'::regclass
          AND conname = 'professional_talent_services_session_duration_check'

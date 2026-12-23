@@ -273,6 +273,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             full_name: formData.fullName.trim(),
             phone_number: formData.phone.trim(),
             user_role: 'talent',
+            onboarding_intent: 'talent',
             talent_registration_draft: {
               fullName: formData.fullName.trim(),
               email: formData.email.trim().toLowerCase(),
@@ -449,6 +450,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               full_name: formData.fullName.trim(),
               phone_number: formData.phone.trim(),
               user_role: 'talent', // Niat onboarding saja; role database tetap Customer sampai RPC.
+              onboarding_intent: 'talent',
               talent_registration_draft: safeTalentDraft,
             },
           },

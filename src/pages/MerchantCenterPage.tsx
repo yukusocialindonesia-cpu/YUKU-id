@@ -174,8 +174,9 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       return;
     }
     setLoading(true);
-    setError('');
-    setBusinesses([]);
+    try {
+      setError('');
+      setBusinesses([]);
     setLocations([]);
     setOffers([]);
     setTeamMembers([]);
@@ -252,7 +253,15 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       setLocations([]);
       setOffers([]);
     }
-    setLoading(false);
+    } catch (cause) {
+      if (isCurrentRequest()) {
+        setError(cause instanceof Error
+          ? `Data Merchant gagal dimuat: ${cause.message}`
+          : 'Data Merchant gagal dimuat. Silakan coba lagi.');
+      }
+    } finally {
+      if (isCurrentRequest()) setLoading(false);
+    }
   }, [user, activeBusinessId]);
 
   useEffect(() => { void load(); }, [load]);

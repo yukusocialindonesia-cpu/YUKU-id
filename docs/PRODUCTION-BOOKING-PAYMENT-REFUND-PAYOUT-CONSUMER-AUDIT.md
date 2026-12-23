@@ -169,3 +169,17 @@ The ten Advisor findings include private admin/rate-limit/location tables and pu
 - Enable leaked-password protection in Supabase Auth settings and verify the setting afterward. The available database connection does not expose that Auth dashboard setting, so it was not changed here.
 - Continue per-function review of the remaining SECURITY DEFINER functions; preserve explicit authorization checks and narrow EXECUTE grants.
 - No Production grants, policies, functions, Auth settings, or application behavior were changed during this read-only audit.
+
+## Professional catalogue RLS policy verification (read-only, 2026-12-23)
+
+The three SELECT policies on `public.professional_talent_services` were inspected individually in Production. They are not duplicate predicates; they intentionally cover different audiences and must not be collapsed by deleting one:
+
+- `professional_talent_services_admin_read`: authenticated Admin/Super Admin with Talent permission.
+- `professional_talent_services_owner_read`: authenticated provider can read their own listings, including listings not yet publicly approved.
+- `professional_talent_services_public_read`: anon and authenticated users can read only approved + active listings, with a publicly visible provider/profile and active category/subcategory whose delivery modes contain the listing modes.
+
+Postgres combines permissive policies with OR semantics. Removing the owner policy would hide pending/rejected listings from their provider; removing the Admin policy would impair moderation; removing the public policy would break catalogue discovery. The Advisor multiple-permissive-policy warning is therefore not, by itself, proof of an authorization defect. Keep all three until an equivalent consolidated policy is migration-tested against each audience.
+
+The table has RLS enabled and SELECT table privileges for anon/authenticated; the row policies are the effective boundary. The public policy calls `private.professional_provider_has_public_listing(uuid)`, which is SECURITY DEFINER, has an empty search_path and row_security=off, and returns a boolean based on provider visibility plus approved active listings. Production currently grants USAGE on schema `private` and EXECUTE on this helper (and its visibility helper) to anon/authenticated. This deserves a separate exposed-schema/RPC review: verify whether `private` is included in the PostgREST exposed schemas before treating direct RPC invocation as reachable. Do not revoke schema/function privileges until the public RLS catalogue query is regression-tested; the policy depends on this helper path.
+
+No policy, schema grant, function grant, or function body was changed.

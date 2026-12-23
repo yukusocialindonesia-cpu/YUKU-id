@@ -644,6 +644,8 @@ BEGIN
        OR position('a.rate_amount = new.rate_amount' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('a.pricing_unit = new.pricing_unit' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('a.status in' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('v_match_count > 1' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
+       OR position('into strict v_application' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) = 0
        OR position('row_security' in lower(pg_get_functiondef('public.sync_professional_listing_scope_from_application()'::regprocedure))) > 0
      ) THEN
     RAISE EXCEPTION 'Professional listing scope sync must match all reviewed application fields and avoid explicit row-security bypass';

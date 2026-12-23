@@ -5,6 +5,7 @@ DECLARE
   v_not_null boolean;
   v_trigger_count integer;
   v_function text;
+  v_required_trigger record;
 BEGIN
   SELECT column_default, is_nullable = 'NO'
     INTO v_default, v_not_null
@@ -52,8 +53,37 @@ BEGIN
     WHERE tgrelid = 'public.bookings'::regclass
       AND NOT tgisinternal
       AND tgname = 'trg_guard_professional_booking_completion_disabled'
+      AND tgenabled <> 'D'
   ) THEN
-    RAISE EXCEPTION 'Professional completion guard is missing.';
+    RAISE EXCEPTION 'Professional completion guard is missing or disabled.';
   END IF;
+
+  -- Protect the established activity transaction path while the new kind is additive.
+  FOR v_required_trigger IN
+    SELECT * FROM (VALUES
+      ('bookings', 'trg_calculate_booking_financials'),
+      ('bookings', 'trg_enforce_activity_category_booking_mode'),
+      ('bookings', 'trg_enforce_approved_talent_service_for_booking'),
+      ('bookings', 'trg_handle_booking_refund_financials'),
+      ('payments', 'trg_auto_generate_booking_financial_ledgers'),
+      ('payout_requests', 'trg_allocate_payout_earnings_after_insert'),
+      ('payout_requests', 'trg_handle_payout_status_update')
+    ) AS required(table_name, trigger_name)
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1
+      FROM pg_trigger t
+      JOIN pg_class c ON c.oid = t.tgrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname = v_required_trigger.table_name
+        AND t.tgname = v_required_trigger.trigger_name
+        AND NOT t.tgisinternal
+        AND t.tgenabled <> 'D'
+    ) THEN
+      RAISE EXCEPTION 'Existing activity lifecycle trigger %.% is missing or disabled.',
+        v_required_trigger.table_name, v_required_trigger.trigger_name;
+    END IF;
+  END LOOP;
 END;
 $test$;

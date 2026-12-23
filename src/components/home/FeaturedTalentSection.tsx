@@ -41,6 +41,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
   const [loading, setLoading] = useState(!cachedAtMount);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>('all');
+  const [mediaReloadKey, setMediaReloadKey] = useState(0);
   const reduceMotion = useReducedMotion();
   // Preserve the already-approved compact action treatment on mobile Beranda.
   // Platform-specific sizing is handled on Jelajah; do not change Beranda in this pass.
@@ -83,32 +84,11 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
       }
       setTalents(data);
 
-      // Ambil indikator media dalam kelompok kecil agar query tetap aman untuk daftar panjang.
-      const talentIds = data.map((talent) => talent.id);
-      let grouped: Record<string, string[]> = {};
-      if (talentIds.length > 0) {
-        try {
-          for (let i = 0; i < talentIds.length; i += 100) {
-            const batchIds = talentIds.slice(i, i + 100);
-            const { data: mediaRows, error } = await supabase
-              .from('talent_media')
-              .select('talent_id, media_type')
-              .in('talent_id', batchIds);
-            if (error) throw error;
-
-            (mediaRows ?? []).forEach((media: { talent_id: string; media_type: string }) => {
-              const types = grouped[media.talent_id] ?? [];
-              if (!types.includes(String(media.media_type))) types.push(String(media.media_type));
-              grouped[media.talent_id] = types;
-            });
-          }
-        } catch {
-          // Informasi media hanya indikator tambahan; kartu tetap tampil jika query gagal.
-          grouped = {};
-        }
-      }
-      setMediaTypesByTalent(grouped);
-      featuredTalentCache = { talents: data, mediaTypesByTalent: grouped, updatedAt: Date.now() };
+      // Media hanya dibutuhkan oleh empat kartu yang benar-benar tampil di Beranda.
+      // Query indikator media dilakukan terpisah setelah filter menghasilkan kartu terlihat.
+      setMediaTypesByTalent({});
+      setMediaReloadKey((key) => key + 1);
+      featuredTalentCache = { talents: data, mediaTypesByTalent: {}, updatedAt: Date.now() };
     } catch (err: any) {
       setErrorMsg('Daftar Talent belum dapat dimuat. Silakan coba lagi.');
     } finally {
@@ -165,6 +145,46 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
 
   // Beranda menampilkan maksimal empat Talent; daftar lengkap tetap tersedia melalui tombol Lihat Semua.
   const visibleTalents = talents.filter((t) => matchesQuickFilter(t, quickFilter, availableTodayIds)).slice(0, 4);
+  const visibleTalentIdsKey = visibleTalents.map((talent) => talent.id).join(',');
+
+  // Ambil indikator media hanya untuk kartu yang sedang terlihat (maksimal empat ID).
+  // Perubahan filter akan memuat indikator untuk empat hasil baru tanpa mengubah kandidat/filter.
+  useEffect(() => {
+    let active = true;
+    const talentIds = visibleTalentIdsKey ? visibleTalentIdsKey.split(',') : [];
+
+    if (talentIds.length === 0) return () => { active = false; };
+
+    const loadVisibleMedia = async () => {
+      try {
+        const { data: mediaRows, error } = await supabase
+          .from('talent_media')
+          .select('talent_id, media_type')
+          .in('talent_id', talentIds);
+        if (error) throw error;
+        if (!active) return;
+
+        const grouped: Record<string, string[]> = {};
+        (mediaRows ?? []).forEach((media: { talent_id: string; media_type: string }) => {
+          const types = grouped[media.talent_id] ?? [];
+          if (!types.includes(String(media.media_type))) types.push(String(media.media_type));
+          grouped[media.talent_id] = types;
+        });
+
+        setMediaTypesByTalent((current) => {
+          const next = { ...current };
+          talentIds.forEach((id) => delete next[id]);
+          Object.assign(next, grouped);
+          return next;
+        });
+      } catch {
+        // Indikator media bersifat tambahan; kartu tetap tampil bila query gagal.
+      }
+    };
+
+    void loadVisibleMedia();
+    return () => { active = false; };
+  }, [visibleTalentIdsKey, mediaReloadKey]);
 
   return (
     <section className="yuku-home-featured relative bg-transparent py-3 sm:py-8">

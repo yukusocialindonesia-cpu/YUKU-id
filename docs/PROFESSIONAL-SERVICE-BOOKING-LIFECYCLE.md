@@ -52,7 +52,7 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 ## 5. Financial invariants
 
 - Frozen `gross_amount`, `platform_fee_amount`, and `talent_gross_share` must reconcile exactly to the settled payment and ledger rows.
-- Fee policy is versioned and chosen by YUKU Product/Finance. Do not assume the legacy 20% platform / 80% provider split automatically applies to every professional category.
+- **Approved professional fee policy:** YUKU receives 20% of the professional booking gross and the provider receives 80%, across all professional service categories and pricing units. This split is internal financial allocation and must not be displayed to customers. The implementation must snapshot the applied policy/version and exact integer-rupiah amounts at booking creation; listing edits or later policy changes must not alter existing bookings.
 - Listing price edits after booking creation do not alter the booking.
 - A post-payment change of scope, quantity, time or price requires an auditable amendment accepted by both parties; never overwrite original snapshots.
 - Settlement, refund, reversal, referral reward and payout remain idempotent and ledger-driven.
@@ -95,7 +95,7 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 
 ## 9. Product decisions still requiring explicit approval
 
-1. Professional fee percentage by service class and the fee-policy version.
+1. **Resolved:** professional fee is 20% YUKU / 80% provider across all professional service categories and pricing units; do not display the split to customers. The implementation must assign and snapshot a fee-policy version.
 2. Completion authority for hourly/session/day services (customer confirmation, provider confirmation, or a defined timeout fallback).
 3. Cancellation/no-show refund schedule for each pricing unit.
 4. Exact meaning of a per-day booking (calendar day versus fixed work-hours block) and timezone boundary.

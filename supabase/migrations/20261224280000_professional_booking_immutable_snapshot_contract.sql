@@ -59,7 +59,7 @@ BEGIN
       ADD CONSTRAINT bookings_professional_pricing_schedule_snapshot_check
       CHECK (
         booking_kind <> 'professional_service'
-        OR (
+        OR COALESCE((
           professional_category_id_snapshot IS NOT NULL
           AND professional_subcategory_id_snapshot IS NOT NULL
           AND NULLIF(btrim(professional_category_title_snapshot), '') IS NOT NULL
@@ -74,6 +74,7 @@ BEGIN
               AND professional_quantity_snapshot = trunc(professional_quantity_snapshot)
               AND professional_duration_minutes_snapshot = professional_quantity_snapshot * 60
               AND professional_start_at_snapshot IS NOT NULL
+              AND professional_end_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot > professional_start_at_snapshot
               AND NULLIF(btrim(professional_timezone_snapshot), '') IS NOT NULL
               AND professional_start_date_snapshot IS NULL
@@ -84,6 +85,7 @@ BEGIN
               AND professional_quantity_snapshot = 1
               AND professional_duration_minutes_snapshot BETWEEN 15 AND 1440
               AND professional_start_at_snapshot IS NOT NULL
+              AND professional_end_at_snapshot IS NOT NULL
               AND professional_end_at_snapshot > professional_start_at_snapshot
               AND NULLIF(btrim(professional_timezone_snapshot), '') IS NOT NULL
               AND professional_start_date_snapshot IS NULL
@@ -95,6 +97,7 @@ BEGIN
               AND professional_quantity_snapshot = trunc(professional_quantity_snapshot)
               AND professional_duration_minutes_snapshot IS NULL
               AND professional_start_date_snapshot IS NOT NULL
+              AND professional_end_date_snapshot IS NOT NULL
               AND professional_end_date_snapshot >= professional_start_date_snapshot
               AND professional_quantity_snapshot =
                   (professional_end_date_snapshot - professional_start_date_snapshot + 1)
@@ -113,7 +116,7 @@ BEGIN
               AND professional_start_date_snapshot IS NULL
               AND professional_end_date_snapshot IS NULL)
           )
-        )
+        ), false)
       ) NOT VALID;
   END IF;
 END;

@@ -479,7 +479,12 @@ BEGIN
   IF NOT FOUND
      OR v_booking.booking_kind <> 'professional_service'
      OR v_booking.professional_provider_user_id_snapshot IS DISTINCT FROM v_actor
-     OR v_booking.status <> 'in_progress'::public.booking_status_type THEN
+     OR v_booking.status <> 'in_progress'::public.booking_status_type
+     OR EXISTS (
+       SELECT 1 FROM public.professional_talent_services s
+       WHERE s.id = v_booking.professional_talent_service_id
+         AND s.pricing_unit = 'per_project'
+     ) THEN
     RAISE EXCEPTION 'Booking Profesional tidak ditemukan, bukan milik penyedia ini, atau belum dalam pengerjaan.' USING ERRCODE = '42501';
   END IF;
   IF NOT EXISTS (
@@ -868,12 +873,30 @@ BEGIN
     v_deliverable.version, nullif(trim(coalesce(p_feedback,'')),''), v_deliverable.evidence_urls
   );
 
+  IF p_decision = 'accept' THEN
+    IF EXISTS (
+      SELECT 1 FROM public.professional_completion_requests r
+      WHERE r.booking_id = v_deliverable.booking_id
+        AND r.status NOT IN ('admin_rejected','withdrawn')
+    ) THEN
+      RAISE EXCEPTION 'Kasus penyelesaian aktif sudah ada untuk proyek ini.' USING ERRCODE = '55000';
+    END IF;
+    INSERT INTO public.professional_completion_requests(
+      booking_id, provider_user_id, customer_user_id, provider_note,
+      evidence_urls, customer_confirmed_at, status
+    ) VALUES (
+      v_deliverable.booking_id, v_deliverable.provider_user_id,
+      v_deliverable.customer_user_id, v_deliverable.delivery_note,
+      v_deliverable.evidence_urls, now(), 'customer_confirmed_pending_finance'
+    );
+  END IF;
+
   INSERT INTO public.booking_status_history(
     booking_id, previous_status, new_status, changed_by_user_id, notes, actor_type
   ) VALUES (
     v_deliverable.booking_id, 'in_progress', 'in_progress', v_actor,
     CASE WHEN p_decision = 'accept'
-      THEN 'Customer menerima hasil proyek Profesional; menunggu Finance. Dana tetap ditahan.'
+      THEN 'Customer menerima hasil proyek Profesional; masuk antrean Finance. Dana tetap ditahan.'
       ELSE 'Customer meminta revisi hasil proyek Profesional. Dana tetap ditahan.'
     END,
     'user'

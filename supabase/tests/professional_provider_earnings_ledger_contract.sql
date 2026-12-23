@@ -356,5 +356,16 @@ BEGIN
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';
   END IF;
+
+  -- Production Performance Advisor identified these uncovered Professional
+  -- workflow foreign keys. Keep their supporting indexes in the migration chain.
+  IF to_regclass('public.idx_professional_completion_requests_admin_reviewed_by') IS NULL
+     OR to_regclass('public.idx_professional_completion_requests_customer_user_id') IS NULL
+     OR to_regclass('public.idx_professional_completion_requests_provider_user_id') IS NULL
+     OR to_regclass('public.idx_professional_project_deliverable_events_actor_user_id') IS NULL
+     OR to_regclass('public.idx_professional_project_deliverable_events_deliverable_id') IS NULL
+     OR to_regclass('public.idx_professional_provider_payout_requests_processed_by_admin_id') IS NULL THEN
+    RAISE EXCEPTION 'Professional workflow foreign-key supporting indexes are missing';
+  END IF;
 END;
 $test$;

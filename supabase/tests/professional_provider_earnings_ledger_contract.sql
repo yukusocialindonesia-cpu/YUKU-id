@@ -1020,3 +1020,23 @@ BEGIN
   END IF;
 END;
 $project_dispute_queue$;
+
+
+-- Privileged project RPCs and Storage helpers must fail closed for suspended users.
+DO $project_active_account_guards$
+DECLARE v_submit text; v_customer_decide text; v_my_orders text; v_upload text; v_read text;
+BEGIN
+  v_submit:=lower(pg_get_functiondef('public.submit_professional_project_order_deliverable(uuid,text,text[])'::regprocedure));
+  v_customer_decide:=lower(pg_get_functiondef('public.customer_decide_professional_project_order_deliverable(uuid,text,text)'::regprocedure));
+  v_my_orders:=lower(pg_get_functiondef('public.get_my_professional_project_orders()'::regprocedure));
+  v_upload:=lower(pg_get_functiondef('public.can_upload_professional_project_deliverable(uuid)'::regprocedure));
+  v_read:=lower(pg_get_functiondef('public.can_read_professional_project_deliverable(uuid)'::regprocedure));
+  IF position('account_status::text=''active''' IN v_submit)=0
+     OR position('account_status::text=''active''' IN v_customer_decide)=0
+     OR position('account_status::text=''active''' IN v_my_orders)=0
+     OR position('account_status::text=''active''' IN v_upload)=0
+     OR position('account_status::text=''active''' IN v_read)=0 THEN
+    RAISE EXCEPTION 'Professional project RPCs and Storage helpers must require an active account';
+  END IF;
+END;
+$project_active_account_guards$;

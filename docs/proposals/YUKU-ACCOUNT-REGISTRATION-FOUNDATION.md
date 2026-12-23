@@ -1,4 +1,4 @@
-# YUKU Account Registration Foundation — Proposal
+# YUKU Account Registration Foundation
 
 Status: **Production migration applied on 2026-12-23; login integration follow-up in progress**  
 Production project reviewed: `sbqvltqzzcsqzijgumld`  
@@ -25,14 +25,14 @@ One Supabase Auth account and one login remain. A person may later activate addi
 Read-only inspection of Production confirmed:
 
 - `public.user_role_type` currently has `customer`, `talent`, and `admin`.
-- `public.handle_new_user()` is attached to `auth.users` by the enabled trigger `trg_on_auth_user_created`; the function is owned by `postgres`, runs as `SECURITY DEFINER`, and pins `search_path` to empty. It always writes `users.role = customer` and creates a `customer_profiles` row. It ignores signup metadata.
+- `public.handle_new_user()` remains attached to `auth.users` by the enabled trigger `trg_on_auth_user_created`; after migration it is owned by `postgres`, runs as `SECURITY DEFINER`, pins `search_path` to empty, writes the allow-listed `registration_type`, keeps initial `users.role = customer`, and creates `customer_profiles`.
 - Talent signup sends `user_role: talent` in user metadata and later uses the existing `become_talent()` RPC. That RPC changes the internal role from Customer to Talent.
-- Merchant and Professional signup intents are currently carried in browser local storage / Auth user metadata to route the user after login. They are not persisted as a separate registration field in `public.users`.
+- Merchant and Professional signup intents are now persisted in `public.users.registration_type`; local storage/Auth metadata remain compatibility and continuation aids, not the durable identity source.
 - `create_merchant_business()` checks that the account is active, then creates a business and an Owner membership. It does not assign a new global user role.
 - Professional Provider profiles and applications already have their own tables and owner/review policies. Their insert rules check active account, age verification, KTP verification, completed Professional profile, active service taxonomy and applicant-owned document paths.
 - `get_my_account_access_snapshot()` reports Customer capability from the existence of `customer_profiles`. Because the signup trigger creates that profile for every new account, this currently means a person can also use Customer capability. That is compatible with multi-capability, but it must not be mistaken for the person's original registration path.
 
-The current schema is therefore not proof that a Merchant or Professional is actually a Customer by product intent. The missing concept is a durable registration identity separate from the legacy role/capability model.
+The schema now stores durable registration identity separately from the legacy role/capability model. The registration field is descriptive only and never grants access.
 
 ## 3. Recommended minimal database change
 
@@ -49,7 +49,7 @@ registration_type text not null default 'legacy'
   ));
 ```
 
-This is a proposal, not executable migration SQL.
+Production migration `20261223164706_registration_type_onboarding_identity` implements this field. The source migration is tracked under `supabase/migrations/`.
 
 Meaning:
 - `registration_type` records the user's original chosen onboarding path.
@@ -60,7 +60,7 @@ Meaning:
 
 ### Signup trigger behavior
 
-Update `handle_new_user()` only after a migration is reviewed:
+Production `handle_new_user()` now applies the following behavior:
 
 1. Read `raw_user_meta_data->>'onboarding_intent'` as a requested registration path.
 2. Allow only `customer`, `talent`, `professional_provider`, or `merchant_partner`.
@@ -80,7 +80,7 @@ Standardize the explicit `onboarding_intent` values:
 - Jasa Profesional page: `professional_provider`
 - Merchant Partner page: `merchant_partner`
 
-The Talent page currently sends `user_role: talent` and a draft but does not consistently send the same `onboarding_intent` field. Align that metadata without changing the existing `become_talent()` flow.
+PR #1592 aligns the Talent page to send `onboarding_intent: talent` in both signup branches without changing the existing `become_talent()` flow.
 
 Local storage may help resume navigation, but it must not be the permanent source of registration identity or access.
 
@@ -131,7 +131,7 @@ The Supabase project still lists a development branch named `main` with status `
 - Do not weaken Merchant's active-account/KTP gate or Professional identity requirements.
 - Do not auto-approve any profile or business.
 - Do not alter existing users' roles or delete/backfill profile rows.
-- Do not apply any SQL to Production, merge PR #1592, or deploy as part of this proposal.
+- Do not add role values or grant capabilities through registration metadata. Production schema changes are already applied; remaining frontend changes are tracked in PR #1593.
 
 ## 8. Acceptance criteria
 

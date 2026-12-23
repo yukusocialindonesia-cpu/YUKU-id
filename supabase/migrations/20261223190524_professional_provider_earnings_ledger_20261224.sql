@@ -180,6 +180,10 @@ BEGIN
   IF p_idempotency_key IS NULL THEN
     RAISE EXCEPTION 'Kunci idempotensi wajib tersedia.' USING ERRCODE = '22023';
   END IF;
+
+  -- Serialize retries carrying the same key before checking the existing request.
+  -- This makes concurrent duplicate submissions return the original payout ID.
+  PERFORM pg_advisory_xact_lock(hashtextextended(p_idempotency_key::text, 0));
   IF char_length(trim(coalesce(p_bank_name,''))) NOT BETWEEN 2 AND 100
      OR char_length(trim(coalesce(p_bank_account_number,''))) NOT BETWEEN 5 AND 40
      OR char_length(trim(coalesce(p_bank_account_holder_name,''))) NOT BETWEEN 2 AND 150 THEN

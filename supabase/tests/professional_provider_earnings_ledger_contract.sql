@@ -232,6 +232,14 @@ BEGIN
     RAISE EXCEPTION 'Project delivery must enforce provider ownership, non-null customer decision, and Finance hold after acceptance';
   END IF;
 
+
+  IF position('pricing_unit = ''per_project''' IN pg_get_functiondef(
+       'public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)) = 0
+     OR position('INSERT INTO public.professional_completion_requests' IN pg_get_functiondef(
+       'public.customer_decide_professional_project_deliverable(uuid,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Project delivery must use its own revision flow and accepted deliverables must enter Finance review';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

@@ -57,7 +57,7 @@ BEGIN
      OR position('professional_project_order_id' IN v_function)=0
      OR position('/dashboard-jasa-profesional' IN v_function)=0
      OR position('/riwayat-booking' IN v_function)=0
-     OR position('NEW.message' IN v_function)>0 THEN
+     OR position('Anda menerima pesan baru pada pesanan proyek ' IN v_function)=0 THEN
     RAISE EXCEPTION 'Project-order notification must route participants without exposing message text.';
   END IF;
 

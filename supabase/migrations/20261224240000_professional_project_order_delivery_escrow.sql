@@ -143,7 +143,8 @@ BEGIN
   WHERE project_order_id=v_order.id FOR UPDATE;
   SELECT * INTO v_earning FROM public.professional_provider_earnings
   WHERE project_order_id=v_order.id FOR UPDATE;
-  IF NOT FOUND OR v_payment.status<>'settled_held'
+  IF v_payment.id IS NULL OR v_earning.id IS NULL
+     OR v_payment.status<>'settled_held'
      OR v_earning.status NOT IN ('held_in_escrow','disputed') THEN
     RAISE EXCEPTION 'Dana proyek tidak berada dalam status escrow yang benar.' USING ERRCODE='55000';
   END IF;
@@ -317,7 +318,8 @@ BEGIN
   WHERE project_order_id=v_order.id FOR UPDATE;
   SELECT * INTO v_earning FROM public.professional_provider_earnings
   WHERE project_order_id=v_order.id FOR UPDATE;
-  IF NOT FOUND OR v_payment.status<>'settled_held'
+  IF v_payment.id IS NULL OR v_earning.id IS NULL
+     OR v_payment.status<>'settled_held'
      OR v_earning.status<>'held_in_escrow' THEN
     RAISE EXCEPTION 'Pembayaran atau saldo proyek tidak berada dalam status ditahan.' USING ERRCODE='55000';
   END IF;

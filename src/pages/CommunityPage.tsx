@@ -268,7 +268,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate }) => {
                 </>
               ) : isAuthenticated ? (
                 <div className="mt-4 rounded-xl border border-[#E7E7EB] bg-[#F7F7F8] p-4 text-xs leading-5 text-[#77747F]">
-                  Hanya Talent terverifikasi yang dapat membuat postingan. Member tetap bisa menyukai dan berkomentar.
+                  Hanya Talent terverifikasi yang dapat membuat postingan. Pelanggan tetap bisa menyukai dan berkomentar.
                 </div>
               ) : (
                 <button type="button" onClick={() => onNavigate('/login')}

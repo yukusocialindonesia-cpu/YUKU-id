@@ -5,8 +5,8 @@
 BEGIN;
 
 ALTER TABLE public.bookings
-  ADD COLUMN IF NOT EXISTS professional_category_id_snapshot uuid,
-  ADD COLUMN IF NOT EXISTS professional_subcategory_id_snapshot uuid,
+  ADD COLUMN IF NOT EXISTS professional_category_id_snapshot text,
+  ADD COLUMN IF NOT EXISTS professional_subcategory_id_snapshot text,
   ADD COLUMN IF NOT EXISTS professional_category_title_snapshot text,
   ADD COLUMN IF NOT EXISTS professional_subcategory_title_snapshot text,
   ADD COLUMN IF NOT EXISTS professional_service_description_snapshot text,

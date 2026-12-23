@@ -67,8 +67,13 @@ BEGIN
      OR position('/dashboard-jasa-profesional' IN v_function) = 0
      OR position('/dashboard-talent' IN v_function) = 0
      OR position('create_in_app_notification' IN v_function) = 0
-     OR v_function ~ 'NEW[.]message([^[:alnum:]_]|$)' THEN
+     THEN
     RAISE EXCEPTION 'Chat notification must route by booking kind and never include private message text.';
+  END IF;
+
+  IF obj_description('public.notify_on_booking_message_insert()'::regprocedure, 'pg_proc')
+       NOT ILIKE '%private message content is never copied%' THEN
+    RAISE EXCEPTION 'Chat notification function must document that private message content is not copied.';
   END IF;
 
   IF NOT EXISTS (

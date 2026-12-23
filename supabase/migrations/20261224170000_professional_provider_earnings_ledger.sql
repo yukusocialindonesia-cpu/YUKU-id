@@ -240,7 +240,25 @@ BEGIN
   ) VALUES (
     v_payout_number, v_actor, p_amount, trim(p_bank_name), trim(p_bank_account_number),
     trim(p_bank_account_holder_name), p_idempotency_key
-  ) RETURNING id INTO v_payout_id;
+  )
+  ON CONFLICT (idempotency_key) DO NOTHING
+  RETURNING id INTO v_payout_id;
+
+  IF v_payout_id IS NULL THEN
+    SELECT * INTO v_existing
+    FROM public.professional_provider_payout_requests
+    WHERE idempotency_key = p_idempotency_key
+    FOR UPDATE;
+    IF NOT FOUND
+       OR v_existing.provider_user_id <> v_actor
+       OR v_existing.amount <> p_amount
+       OR v_existing.bank_name <> trim(p_bank_name)
+       OR v_existing.bank_account_number <> trim(p_bank_account_number)
+       OR v_existing.bank_account_holder_name <> trim(p_bank_account_holder_name) THEN
+      RAISE EXCEPTION 'Konflik kunci idempotensi pada permintaan pencairan Profesional.' USING ERRCODE = '23505';
+    END IF;
+    RETURN v_existing.id;
+  END IF;
 
   v_remaining := p_amount;
   FOR v_earning IN

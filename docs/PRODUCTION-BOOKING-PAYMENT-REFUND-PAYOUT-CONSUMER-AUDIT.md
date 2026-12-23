@@ -203,3 +203,21 @@ The two public-schema functions remain confirmed as callable through public RPC 
 The current Security Advisor still reports: 2 anon-callable public SECURITY DEFINER functions, 94 authenticated-callable public SECURITY DEFINER functions, and 10 RLS-enabled tables without policies. The 94 count is a lint category, not proof that all 94 functions are vulnerable; each callable function requires caller/authorization review. Leaked Password Protection remains intentionally deferred per owner instruction.
 
 No Production grants, schema settings, policies, or function bodies were changed.
+
+## SECURITY DEFINER dependency map and authorization review (read-only, 2026-12-23)
+
+The policy dependency query confirms that the private helpers are not unused:
+
+- `private.has_merchant_business_access` is called by merchant business/location/offer/membership/history RLS policies and by multiple owner/manager/merchant RPCs. Its body requires non-null `auth.uid()`, an active account, and a matching active membership with an allowed role. Calling it as anon returns false; do not revoke without testing merchant RLS and RPC flows.
+- `private.has_merchant_business_invitation` is used by the public/member read policy on merchant businesses. It requires non-null `auth.uid()` and a matching pending invitation; anon returns false.
+- `private.is_merchant_admin` is used in merchant read policies and requires `auth.uid()` plus `public.is_admin()`; anon returns false.
+- `private.professional_provider_has_public_listing` is directly used by anon/authenticated SELECT policies for professional provider profiles and services. It composes the professional visibility helper and approved/active listing/category checks. Preserve its behavior for public catalogue reads.
+- `private.is_professional_talent_publicly_visible` is called by the listing helper and checks provider eligibility, not caller identity. It returns a boolean about the supplied provider ID; assess whether the boolean lookup itself is an acceptable public disclosure before any privilege change.
+- `private.is_talent_profile_publicly_visible` is used by anon and authenticated Talent profile SELECT policies. It checks whether the supplied Talent profile meets public visibility conditions; it is intentionally part of public profile discovery.
+- `public.is_talent_publicly_visible` is used by anon/authenticated policies for Talent services, media and availability. `public.can_read_talent_media_object` is used by the Storage bucket SELECT policy and additionally checks object path ownership, moderation, owner and Admin access.
+- `private.is_active_approved_professional_provider` currently has anon EXECUTE and checks only whether the supplied user is active and has an approved Talent profile. No direct policy dependency was found in the dependency map. This helper is a candidate for a narrow privilege review, but before revoking anon EXECUTE inspect all SQL callers, frontend RPC use, and whether the private schema is exposed.
+- `private.has_merchant_business_access`, `private.has_merchant_business_invitation`, `private.is_merchant_admin`, `private.is_professional_talent_publicly_visible`, `private.is_talent_profile_publicly_visible`, and `private.professional_provider_has_public_listing` all have policy or function dependencies shown above. Their anon EXECUTE grants are not independently proof of a vulnerability because the first three return false without an authenticated identity, while the public-visibility helpers intentionally support anon SELECT policies.
+
+The dependency query found no direct policy dependency for `private.is_active_approved_professional_provider`; it did find callers of several merchant helpers inside SECURITY DEFINER RPCs. This is a prioritized review lead, not permission to revoke grants. A safe grant change requires a forward migration created by Supabase CLI, inspection of all callers, and regression tests for anonymous Talent/profile/media/catalog access, authenticated provider self-access, merchant membership/owner flows, and Admin moderation.
+
+No Production grants, policies, functions, or Data API settings were changed.

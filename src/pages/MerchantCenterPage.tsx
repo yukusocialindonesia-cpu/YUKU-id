@@ -174,8 +174,9 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       return;
     }
     setLoading(true);
-    setError('');
-    setBusinesses([]);
+    try {
+      setError('');
+      setBusinesses([]);
     setLocations([]);
     setOffers([]);
     setTeamMembers([]);
@@ -252,13 +253,22 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       setLocations([]);
       setOffers([]);
     }
-    setLoading(false);
+    } catch (cause) {
+      if (isCurrentRequest()) {
+        setError(cause instanceof Error
+          ? `Data Merchant gagal dimuat: ${cause.message}`
+          : 'Data Merchant gagal dimuat. Silakan coba lagi.');
+      }
+    } finally {
+      if (isCurrentRequest()) setLoading(false);
+    }
   }, [user, activeBusinessId]);
 
   useEffect(() => { void load(); }, [load]);
 
   const loadTeam = useCallback(async () => {
     const requestId = ++teamRequestRef.current;
+    try {
     if (!activeBusiness || !['owner','manager'].includes(activeMembership?.role || '') || activeMembership?.status !== 'active') {
       setTeamMembers([]);
       setTeamLoading(false);
@@ -278,12 +288,21 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       setTeamMembers((data || []) as MerchantMember[]);
     }
     setTeamLoading(false);
+    } catch (cause) {
+      if (requestId === teamRequestRef.current) {
+        setError(cause instanceof Error ? cause.message : 'Daftar anggota gagal dimuat.');
+        setTeamMembers([]);
+      }
+    } finally {
+      if (requestId === teamRequestRef.current) setTeamLoading(false);
+    }
   }, [activeBusiness?.id, activeMembership?.role, activeMembership?.status, user?.id]);
 
   useEffect(() => { void loadTeam(); }, [loadTeam]);
 
   const loadReviewHistory = useCallback(async () => {
     const requestId = ++reviewHistoryRequestRef.current;
+    try {
     if (!activeBusiness || !isOwner) {
       setReviewHistory([]);
       setReviewHistoryLoading(false);
@@ -302,12 +321,21 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     if (!historyError) setReviewHistory((data || []) as MerchantReviewEvent[]);
     else setReviewHistory([]);
     setReviewHistoryLoading(false);
+    } catch (cause) {
+      if (requestId === reviewHistoryRequestRef.current) {
+        setReviewHistory([]);
+        setError(cause instanceof Error ? cause.message : 'Riwayat verifikasi gagal dimuat.');
+      }
+    } finally {
+      if (requestId === reviewHistoryRequestRef.current) setReviewHistoryLoading(false);
+    }
   }, [activeBusiness?.id, isOwner, user?.id]);
 
   useEffect(() => { void loadReviewHistory(); }, [loadReviewHistory]);
 
   const loadOfferHistory = useCallback(async () => {
     const requestId = ++offerHistoryRequestRef.current;
+    try {
     if (!activeBusiness || !isOwner) {
       setOfferHistoryRows([]);
       return;
@@ -327,6 +355,14 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     if (requestId !== offerHistoryRequestRef.current) return;
     if (!historyError) setOfferHistoryRows((data || []) as MerchantOfferHistory[]);
     else setOfferHistoryRows([]);
+    } catch (cause) {
+      if (requestId === offerHistoryRequestRef.current) {
+        setOfferHistoryRows([]);
+        setError(cause instanceof Error ? cause.message : 'Riwayat promo gagal dimuat.');
+      }
+    } finally {
+      // No separate loading indicator for offer history.
+    }
   }, [activeBusiness?.id, isOwner, offers, user?.id]);
 
   useEffect(() => { void loadOfferHistory(); }, [loadOfferHistory]);
@@ -343,15 +379,22 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const runAction = async (action: () => Promise<{ error: { message: string } | null }>, done: string) => {
     const workspace = captureWorkspace();
     setSaving(true); setError(''); setSuccess('');
-    const result = await action();
-    if (!isWorkspaceCurrent(workspace)) return;
-    if (result.error) setError(result.error.message || 'Aksi belum berhasil. Coba lagi.');
-    else {
-      setSuccess(done);
-      await refreshRole();
-      if (isWorkspaceCurrent(workspace)) await load(workspace.businessId || undefined);
+    try {
+      const result = await action();
+      if (!isWorkspaceCurrent(workspace)) return;
+      if (result.error) setError(result.error.message || 'Aksi belum berhasil. Coba lagi.');
+      else {
+        setSuccess(done);
+        await refreshRole();
+        if (isWorkspaceCurrent(workspace)) await load(workspace.businessId || undefined);
+      }
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
   };
 
   const createBusiness = async (event: React.FormEvent) => {
@@ -360,29 +403,36 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const creatingUserId = user.id;
     setSaving(true); setError(''); setSuccess('');
-    const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
-      p_business_name: businessName.trim(),
-      p_description: description || null,
-      p_business_category: category || null,
-      p_public_phone: phone || null,
-      p_website_url: website || null,
-    });
-    if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
-    if (rpcError) {
-      setError(rpcError.message);
-    } else {
-      const createdBusinessId = String(data);
-      setActiveBusinessId(createdBusinessId);
-      setShowCreateBusinessForm(false);
-      setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
-      await refreshRole();
-      if (creatingUserId === (user?.id ?? null)) {
-        await load(createdBusinessId);
+    try {
+      const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
+        p_business_name: businessName.trim(),
+        p_description: description || null,
+        p_business_category: category || null,
+        p_public_phone: phone || null,
+        p_website_url: website || null,
+      });
+      if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
+      if (rpcError) {
+        setError(rpcError.message);
+      } else {
+        const createdBusinessId = String(data);
+        setActiveBusinessId(createdBusinessId);
+        setShowCreateBusinessForm(false);
+        setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
+        await refreshRole();
+        if (creatingUserId === (user?.id ?? null)) {
+          await load(createdBusinessId);
+        }
       }
+    } catch (cause) {
+      if (creatingUserId === (user?.id ?? null)) {
+        setError(cause instanceof Error ? cause.message : 'Pendaftaran bisnis gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      // The active business ID changes after creation, so only account identity
+      // is used to decide whether this request may update the current screen.
+      if (creatingUserId === (user?.id ?? null)) setSaving(false);
     }
-    // The active business ID changes after creation, so workspace equality is
-    // intentionally not used here; only the signed-in account must still match.
-    if (creatingUserId === (user?.id ?? null)) setSaving(false);
   };
 
   const saveBusiness = async (event: React.FormEvent) => {
@@ -408,6 +458,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const locationPayload = {
       p_business_id: businessId,
       p_location_name: locationName.trim(),
@@ -434,7 +485,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await load(businessId);
       if (isWorkspaceCurrent(workspace)) await loadReviewHistory();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const editLocation = (location: MerchantLocation) => {
@@ -483,6 +540,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { error: offerError } = await supabase.rpc('save_merchant_offer', {
       p_business_id: businessId,
       p_offer_id: editingOfferId,
@@ -505,7 +563,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await load(businessId);
       if (isWorkspaceCurrent(workspace)) await loadOfferHistory();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const editOffer = (offer: MerchantOffer) => {
@@ -528,6 +592,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { error: submitError } = await supabase.rpc('submit_merchant_offer_for_review', {
       p_offer_id: offerId,
     });
@@ -538,7 +603,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await load(businessId);
       if (isWorkspaceCurrent(workspace)) await loadOfferHistory();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const submitForReview = async () => {
@@ -546,6 +617,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { error: rpcError } = await supabase.rpc('submit_merchant_business_for_review', {
       p_business_id: businessId,
     });
@@ -556,7 +628,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await load(businessId);
       if (isWorkspaceCurrent(workspace)) await loadReviewHistory();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const acceptInvitation = async () => {
@@ -565,6 +643,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const membershipId = pendingInvitationIds[activeBusiness.id];
     if (!membershipId) return;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { data, error: acceptError } = await supabase.rpc('accept_merchant_invitation', {
       p_membership_id: membershipId,
     });
@@ -576,7 +655,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await refreshRole();
       if (isWorkspaceCurrent(workspace)) await load(workspace.businessId || undefined);
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const inviteMember = async (event: React.FormEvent) => {
@@ -585,6 +670,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { error: inviteError } = await supabase.rpc('invite_merchant_member_by_email', {
       p_business_id: businessId,
       p_email: inviteEmail.trim(),
@@ -598,7 +684,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await loadTeam();
       await refreshRole();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   const revokeMember = async (member: MerchantMember) => {
@@ -606,6 +698,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');
+    try {
     const { error: revokeError } = await supabase.rpc('revoke_merchant_business_member', {
       p_business_id: businessId,
       p_membership_id: member.membership_id,
@@ -617,7 +710,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       await loadTeam();
       await refreshRole();
     }
-    if (isWorkspaceCurrent(workspace)) setSaving(false);
+    } catch (cause) {
+      if (isWorkspaceCurrent(workspace)) {
+        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+      }
+    } finally {
+      if (isWorkspaceCurrent(workspace)) setSaving(false);
+    }
   };
 
   if (isAuthLoading) {

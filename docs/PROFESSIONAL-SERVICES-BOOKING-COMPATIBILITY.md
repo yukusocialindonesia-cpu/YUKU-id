@@ -173,3 +173,22 @@ The Professional fail-closed triggers are present and enabled:
 - trg_guard_professional_booking_completion_disabled
 
 **Implementation consequence:** do not simply drop the guard, relax the NOT NULL activity columns, or change only the payment trigger. Before enabling Professional booking, implement and test a booking-kind-aware branch for every affected BEFORE INSERT validator/snapshot/financial trigger, payment settlement and ledger generation, refund reversal, completion/escrow worker, status history, QRIS review, and all RPC/UI consumers. The Activity branch must preserve its current semantics and pass existing Activity regression fixtures. This inventory is a release blocker map, not authorization to change Production transaction behavior.
+
+
+## Implementation progress — Phase A snapshot foundation (2026-12-24)
+
+Branch-only migration `20261224280000_professional_booking_immutable_snapshot_contract.sql` adds the next safe, additive layer:
+- Frozen professional category/subcategory IDs and labels, service description, pricing unit, quantity, unit rate, currency, delivery mode, schedule, timezone, project due date/scope, and policy-version fields.
+- A customer-scoped idempotency key with a partial unique index.
+- Typed, staged checks for whole-hour (1–12), one session (15–1440 minutes), whole calendar days (1–30 in the snapshotted timezone), and one fixed-scope project.
+- An immutability trigger for Professional booking snapshots.
+- A SQL contract test proving the new fields and guard exist.
+
+This migration deliberately leaves `activity_category_id` NOT NULL, does not change any Activity trigger/RPC/payment behavior, and does not enable Professional booking. The existing fail-closed Professional booking and payment guards remain in force. This phase is a schema foundation, not a release authorization. It has not been applied to Production.
+
+### Remaining implementation sequence
+1. Complete inventory and type-aware refactor of every booking trigger, payment/settlement/refund consumer, RPC, Edge Function, view, generated type, and frontend consumer.
+2. Implement and test a dedicated booking RPC with listing/availability locks, eligibility, price calculation, idempotency, and interval/date overlap protection.
+3. Implement type-aware booking/payment/escrow/refund/completion flows without routing Professional entries through Activity-only commission or talent earnings triggers.
+4. Integrate all customer/provider/Admin/Finance/chat/notification/review/support consumers.
+5. Run the full Activity regression and Professional end-to-end test matrix in disposable/staging before considering Production.

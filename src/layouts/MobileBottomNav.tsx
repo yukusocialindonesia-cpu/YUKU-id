@@ -188,6 +188,28 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ] : []),
   ];
 
+  const menuSections = [
+    {
+      title: 'Jelajahi Layanan',
+      links: menuLinks.filter((link) => ['/talent', '/jasa-profesional', '/merchant-partner', '/download'].includes(link.path)),
+    },
+    {
+      title: 'Aktivitas Akun',
+      links: menuLinks.filter((link) => ['/profil-saya', '/riwayat-booking', '/verifikasi-ktp', '/ganti-sandi'].includes(link.path)),
+    },
+    {
+      title: 'Ruang Kerja',
+      links: menuLinks.filter((link) => [
+        '/admin', '/admin/merchant-partners', '/dashboard-talent', '/status-pendaftaran-talent',
+        '/merchant-center', '/daftar-jasa-profesional', '/dashboard-jasa-profesional',
+      ].includes(link.path)),
+    },
+    {
+      title: 'Bantuan & Informasi',
+      links: menuLinks.filter((link) => ['/cara-kerja', '/tentang', '/bantuan', '/syarat-ketentuan', '/kebijakan-privasi'].includes(link.path)),
+    },
+  ].filter((section) => section.links.length > 0);
+
   // Render fixed overlays at document.body level. A transformed/contained app shell
   // can otherwise become the containing block for position:fixed and shift/crop the dock.
   return createPortal((
@@ -204,33 +226,25 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
             <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Tutup menu" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6819C8] hover:bg-[#F7F7F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">{isNativeApp ? <YukuUtilityIcon name="close" className="h-5 w-5" /> : <X className="h-5 w-5" />}</button>
           </div>
           <div className="overflow-y-auto overscroll-contain p-3">
-            {menuLinks.length > 0 && <p className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Jelajahi YUKU</p>}
-            <div className="grid grid-cols-2 gap-2">
-              {menuLinks.map((link) => (
-                <button key={link.path} type="button" onClick={() => go(link.path)} className="group flex min-h-12 items-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E7E7EB] hover:bg-[#F7F7F8] hover:shadow-[0_4px_12px_rgba(79,22,157,0.08)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F7F7F8] text-[#6819C8] ring-1 ring-[#E7E7EB] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">{link.icon}</span><span>{link.label}</span>
-                </button>
-              ))}
-            </div>
+            {menuSections.map((section) => (
+              <section key={section.title} className="mb-4 last:mb-0">
+                <h3 className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">{section.title}</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {section.links.map((link) => (
+                    <button key={link.path} type="button" onClick={() => go(link.path)} className="group flex min-h-12 items-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E7E7EB] hover:bg-[#F7F7F8] hover:shadow-[0_4px_12px_rgba(79,22,157,0.08)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#842FE0]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F7F7F8] text-[#6819C8] ring-1 ring-[#E7E7EB] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">{link.icon}</span><span>{link.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
             <div className="mt-3 border-t border-[#E7E7EB] pt-3">
               {loggedIn ? (
                 <div className="space-y-2">
                   <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-[#77747F]">Lanjutkan dengan akun YUKU</p>
-                  {customerAvailable && <button type="button" onClick={() => go('/profil-saya')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                    <span>Ruang Pelanggan</span><span aria-hidden="true" className="text-base">›</span>
-                  </button>}
                   {!talentWorkspaceAvailable && !talentApplicationPending && <button type="button" onClick={() => go('/daftar-talent')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
                     <span>Daftar sebagai Teman Aktivitas</span><span aria-hidden="true" className="text-base">›</span>
                   </button>}
-                  {professionalProviderApproved ? (
-                    <button type="button" onClick={() => go('/dashboard-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                      <span>Dashboard Jasa Profesional</span><span aria-hidden="true" className="text-base">›</span>
-                    </button>
-                  ) : (
-                    <button type="button" onClick={() => go('/daftar-jasa-profesional')} className="flex min-h-11 w-full items-center justify-between rounded-xl border border-[#E5D8F5] bg-white px-3 text-left text-sm font-semibold text-[#4F129B] transition-colors hover:bg-[#F8F4FC] active:scale-[0.99] motion-reduce:transition-none">
-                      <span>{professionalProviderStatus ? 'Lihat Pengajuan Jasa Profesional' : 'Daftar sebagai Penyedia Jasa Profesional'}</span><span aria-hidden="true" className="text-base">›</span>
-                    </button>
-                  )}
                   <button type="button" onClick={handleLogout} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FDECEF] px-4 text-sm font-bold text-[#B4233D] transition-colors hover:bg-[#FCE1E7] active:scale-[0.99] motion-reduce:transition-none">{isNativeApp ? <YukuUtilityIcon name="logout" className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}Keluar dari Akun</button>
                 </div>
               ) : (

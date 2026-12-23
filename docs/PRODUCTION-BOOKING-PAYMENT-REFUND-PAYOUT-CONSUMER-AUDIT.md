@@ -80,3 +80,37 @@ Confirmed names include:
 ## Production safety
 
 This is an audit artifact only. No Production migration, DML, feature flag change, or deployment was performed. The professional booking and payout fail-closed guards must remain in place until the sequence above is complete and verified.
+
+## Exact Production trigger-function source findings (read-only)
+
+The four trigger functions below were fetched from Production with `pg_get_functiondef` on 2026-12-23. These findings are source-level, not inferred from function names.
+
+### `guard_booking_status_actor()`
+- Resolves the customer from `bookings.customer_id` and the service provider from `bookings.talent_id`.
+- Customer cancellation requires a matching `customer_cancellation_cases` row; Talent cancellation requires a full-refund request linked to the same Talent-era booking.
+- Talent confirmation/start transitions authorize against `OLD.talent_id`.
+- Finance status transitions depend on the existing `payments` and `refunds` rows and exact `gross_amount`.
+- Support dispute transitions use `reports_complaints` and `status_before_dispute`.
+- **Do not pass a professional provider auth UUID as `talent_id`.** That would authorize against the wrong identity domain.
+
+### `handle_booking_refund_financials()`
+- Reverses `talent_earnings` by `booking_id`, writes `financial_adjustments_reversals` with `NEW.talent_id`, and changes `referral_rewards`.
+- Refuses reversal after payout allocation or payment; cancellation cases pending Admin review hold earnings and referral rewards.
+- It has no professional provider subledger branch.
+- **Do not attach professional earnings to this legacy reversal path** until an idempotent professional-ledger reversal and reconciliation path exists.
+
+### `notify_on_booking_status_change()`
+- Sends booking/payment/completion/cancellation/dispute notifications to `NEW.talent_id` and `NEW.customer_id`.
+- Talent-facing routes target the Talent dashboard; there is no provider-identity-aware professional notification recipient.
+- **Do not use `talent_id` as a substitute for a professional provider user ID** to make notifications appear to work.
+
+### `validate_booking_update()`
+- Protects activity financial values and customer/Talent/category relations from client edits.
+- Locks activity start/end/duration/location after payment.
+- Allows status transitions according to the existing activity lifecycle, with Finance and Support exceptions.
+- Does not validate professional service IDs, provider identity, pricing-unit quantities, or professional snapshots; those are separately protected by the new PR snapshot guard.
+- **Do not treat this legacy validator as a professional booking contract.**
+
+### Resulting release decision
+
+The Production trigger consumers confirm that enabling professional booking rows now would risk incorrect actor authorization, missed provider notifications, and incomplete refund/earning reversals. The PR therefore keeps professional booking creation, completion, and payout fail-closed. The four legacy Production functions were not modified. Existing activity booking behavior is intentionally preserved. Reopen this decision only after a staging implementation has provider-aware actor, notification, refund, escrow, and payout paths and passes the full activity regression suite.

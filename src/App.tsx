@@ -146,31 +146,28 @@ export default function App() {
     };
   }, [parseCurrentLocation]);
 
-  // Jika konfirmasi email membuat sesi aktif, lanjutkan niat pendaftaran profesional
-  // yang disimpan saat pendaftar memilih "Buat akun YUKU". Metadata ini hanya penanda
-  // navigasi; kelayakan pengajuan tetap diperiksa oleh halaman aplikasi dan database.
+  // Lanjutkan onboarding setelah konfirmasi email membuat sesi aktif.
+  // Metadata hanya menentukan tujuan navigasi; otorisasi Merchant tetap diperiksa server.
   useEffect(() => {
-    if (isAuthLoading || !user || user.user_metadata?.onboarding_intent !== 'professional_provider') return;
-    if (role === 'admin' || currentPath === '/daftar-jasa-profesional') return;
+    const intent = user?.user_metadata?.onboarding_intent;
+    if (isAuthLoading || !user || (intent !== 'professional_provider' && intent !== 'merchant_partner')) return;
+    if (role === 'admin') return;
+    const targetPath: AppRoute = intent === 'merchant_partner' ? '/merchant-center' : '/daftar-jasa-profesional';
+    if (currentPath === targetPath) return;
 
     let cancelled = false;
-    const continueProfessionalOnboarding = async () => {
-      // Arahkan pengguna terlebih dahulu. Kegagalan jaringan saat membersihkan
-      // metadata tidak boleh membuat pengguna tertahan di Beranda/login.
+    const continueOnboarding = async () => {
       if (cancelled) return;
-      window.history.replaceState(null, '', '/daftar-jasa-profesional');
-      setCurrentPath('/daftar-jasa-profesional');
-
-      // Metadata hanya penanda sekali jalan; jika gagal dibersihkan, halaman
-      // pendaftaran tetap dapat dibuka dan penanda akan dicoba lagi saat sesi pulih.
+      window.history.replaceState(null, '', targetPath);
+      setCurrentPath(targetPath);
       try {
         const { error } = await supabase.auth.updateUser({ data: { onboarding_intent: null } });
-        if (error) console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', error);
+        if (error) console.warn('YUKU: penanda onboarding belum dapat dibersihkan.', error);
       } catch (error) {
-        console.warn('YUKU: penanda pendaftaran profesional belum dapat dibersihkan.', error);
+        console.warn('YUKU: penanda onboarding belum dapat dibersihkan.', error);
       }
     };
-    void continueProfessionalOnboarding();
+    void continueOnboarding();
     return () => { cancelled = true; };
   }, [currentPath, isAuthLoading, role, user]);
 

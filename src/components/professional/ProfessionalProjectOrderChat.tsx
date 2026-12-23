@@ -20,7 +20,7 @@ interface Props {
 
 const READABLE_STATUSES = new Set([
   'in_progress', 'customer_review', 'admin_review_required',
-  'completion_review', 'disputed_hold', 'completed',
+  'completion_review', 'disputed_hold', 'completed', 'cancelled', 'refunded', 'partially_refunded',
 ]);
 const SENDABLE_STATUSES = new Set([
   'in_progress', 'customer_review', 'admin_review_required',

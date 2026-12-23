@@ -192,3 +192,18 @@ No schema change or production mutation is included in this design document. Thi
 - Professional units: verify per-hour/per-session/per-day/per-project use their own cancellation, scheduling and completion rules; project remains checkout-disabled until acceptance/partial-refund lifecycle is approved.
 
 No reschedule, extension, pricing, cancellation, or production behavior was changed by this audit.
+
+## Approved professional fee policy (Product decision, 2026-12-23)
+
+The professional-service default split is approved:
+- 20% platform fee to YUKU.
+- 80% provider share.
+- Apply to direct hourly/session/day bookings and accepted fixed-price project quotes.
+- Compute on the server in integer rupiah and freeze the exact gross, fee, provider share, currency and fee-policy version on the booking. Enforce exact reconciliation; no client-supplied financial totals.
+- Existing activity financial calculations remain unchanged.
+- This approval does not automatically extend the activity referral reward to professional bookings; referral eligibility remains a separate Finance policy decision.
+- Refunds, disputes and payout holds must use the frozen 20/80 allocation and existing ledger, with tested proportional reversals before checkout is enabled.
+
+## Project request and quote (no instant checkout)
+
+For `per_project`, the intended customer journey is: request scope → provider quote → customer acceptance → payment → delivery → acceptance/revision/dispute. The quote must freeze deliverables, deadline, included revisions, acceptance criteria, amount, fee split and expiry. No payment or booking confirmation may occur before customer acceptance. The project state machine must prevent ordinary completion or due-date expiry from releasing escrow. Until all project escrow/refund/acceptance gates pass, project services remain non-payment requests only and cannot enter the paid booking path.

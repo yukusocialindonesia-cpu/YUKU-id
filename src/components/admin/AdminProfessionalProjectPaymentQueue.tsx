@@ -26,8 +26,8 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     if(!canFinance){setRows([]);setLoading(false);return;}
     setLoading(true);setError('');
     const [paymentResult,completionResult]=await Promise.all([
-      supabase.rpc('admin_list_professional_project_order_payments'),
-      supabase.rpc('admin_list_professional_project_order_completions'),
+      (supabase as any).rpc('admin_list_professional_project_order_payments'),
+      (supabase as any).rpc('admin_list_professional_project_order_completions'),
     ]);
     if(paymentResult.error||completionResult.error){setRows([]);setCompletionRows([]);setError(paymentResult.error?.message||completionResult.error?.message||'Antrean proyek gagal dimuat.');setLoading(false);return;}
     const list=(Array.isArray(paymentResult.data)?paymentResult.data:[]) as PaymentRow[];
@@ -48,7 +48,7 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     const note=(notes[row.payment_id]||'').trim();
     if(note.length<5){setError('Catatan Finance minimal 5 karakter.');return;}
     setBusyId(row.payment_id);setError('');setSuccess('');
-    const {error}=await supabase.rpc('admin_review_professional_project_order_payment',{
+    const {error}=await (supabase as any).rpc('admin_review_professional_project_order_payment',{
       p_payment_id:row.payment_id,p_decision:decision,p_admin_note:note,
     });
     if(error)setError(error.message||'Keputusan Finance gagal disimpan.');
@@ -60,7 +60,7 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     const note=(notes[row.project_order_id]||'').trim();
     if(note.length<5){setError('Catatan Finance minimal 5 karakter.');return;}
     setBusyId(row.project_order_id);setError('');setSuccess('');
-    const {error}=await supabase.rpc('admin_review_professional_project_order_completion',{
+    const {error}=await (supabase as any).rpc('admin_review_professional_project_order_completion',{
       p_project_order_id:row.project_order_id,p_decision:decision,p_admin_note:note,
     });
     if(error)setError(error.message||'Keputusan escrow gagal disimpan.');

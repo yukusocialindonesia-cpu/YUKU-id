@@ -1111,7 +1111,7 @@ BEGIN
       AND conname='professional_project_order_payments_status_check'
       AND pg_get_constraintdef(oid) LIKE '%released_to_provider%'
   ) THEN
-    RAISE EXCEPTION 'Project payment status constraint must permit Finance release after 0% refund';
+    RAISE EXCEPTION 'Project payment status constraint must permit Finance release after a zero-value refund';
   END IF;
 END;
 $project_refund_transfer$;

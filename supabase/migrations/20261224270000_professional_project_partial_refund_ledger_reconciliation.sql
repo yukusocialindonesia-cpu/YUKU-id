@@ -20,6 +20,45 @@ ALTER TABLE public.professional_provider_earning_adjustments ENABLE ROW LEVEL SE
 REVOKE ALL ON public.professional_provider_earning_adjustments FROM PUBLIC,anon,authenticated;
 GRANT SELECT,INSERT,UPDATE,DELETE ON public.professional_provider_earning_adjustments TO service_role;
 
+CREATE OR REPLACE FUNCTION public.guard_professional_provider_earning_adjustment()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path=''
+AS $function$
+DECLARE
+  v_earning public.professional_provider_earnings%ROWTYPE;
+  v_resolution public.professional_project_order_dispute_resolutions%ROWTYPE;
+BEGIN
+  IF TG_OP='UPDATE' AND (
+    NEW.earning_id IS DISTINCT FROM OLD.earning_id
+    OR NEW.provider_user_id IS DISTINCT FROM OLD.provider_user_id
+    OR NEW.dispute_resolution_id IS DISTINCT FROM OLD.dispute_resolution_id
+    OR NEW.amount IS DISTINCT FROM OLD.amount
+    OR NEW.adjustment_type IS DISTINCT FROM OLD.adjustment_type
+  ) THEN
+    RAISE EXCEPTION 'Identitas dan nominal penyesuaian saldo tidak dapat diubah.' USING ERRCODE='55000';
+  END IF;
+  SELECT * INTO v_earning FROM public.professional_provider_earnings
+  WHERE id=NEW.earning_id FOR KEY SHARE;
+  SELECT * INTO v_resolution FROM public.professional_project_order_dispute_resolutions
+  WHERE id=NEW.dispute_resolution_id FOR KEY SHARE;
+  IF NOT FOUND OR v_earning.id IS NULL
+     OR v_earning.project_order_id IS DISTINCT FROM v_resolution.project_order_id
+     OR v_earning.provider_user_id IS DISTINCT FROM NEW.provider_user_id
+     OR NEW.amount<>v_resolution.provider_share_reversal
+     OR NEW.amount>v_earning.net_earning THEN
+    RAISE EXCEPTION 'Penyesuaian harus cocok dengan saldo penyedia dan keputusan sengketa proyek.' USING ERRCODE='23514';
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_guard_professional_provider_earning_adjustment
+  ON public.professional_provider_earning_adjustments;
+CREATE TRIGGER trg_guard_professional_provider_earning_adjustment
+BEFORE INSERT OR UPDATE ON public.professional_provider_earning_adjustments
+FOR EACH ROW EXECUTE FUNCTION public.guard_professional_provider_earning_adjustment();
+
 ALTER TABLE public.professional_project_order_dispute_resolutions
   DROP CONSTRAINT IF EXISTS professional_project_order_dispute_resolutions_decision_status_check;
 ALTER TABLE public.professional_project_order_dispute_resolutions

@@ -165,3 +165,14 @@ Refund execution and dispute resolution after a hold are still not implemented. 
 - New read RPCs return only caller-owned Customer/Provider orders; Admin queue RPCs require Finance permission. Client roles still have no direct table access to project payment, deliverable, or ledger tables.
 - The customer/provider/Admin UI is branch-only and awaits the latest full CI replay and end-to-end regression.
 - Refund execution and post-dispute resolution remain blocked until YUKU's partial-work refund/reversal policy is explicitly defined. No Production migrations or activation have been performed.
+
+
+## Finance dispute resolution and manual refund range (2026-12-24)
+
+- Admin Finance may record a case-specific Customer refund amount from 0% through 100% of the frozen project amount, with a mandatory decision note and an immutable resolution/audit record.
+- The refund percentage is derived from the exact integer-rupiah refund amount. The internal 20/80 reversal allocation is recorded for Finance only and is never displayed to Customers.
+- A 0% refund outcome may release the held provider earning only through the Finance-authorized dispute-resolution RPC.
+- A partial or full refund decision does **not** automatically move money. The project payment, earning, and order remain held until Finance records the actual outbound refund transfer and completes the matching ledger reconciliation. Partial refunds cannot become provider-withdrawable by this decision alone.
+- Refund transfer is currently a manual Finance operation. The new RPC records the decision and required transfer reference; it is not a bank/QRIS payout integration and does not claim that a refund has been sent.
+- A second decision for the same project order is rejected to prevent duplicate or conflicting adjudication.
+- This is a branch implementation and contract-test change only. Do not apply the migration to Production or enable checkout until the outbound refund execution, partial provider-balance adjustment, dispute UI, and end-to-end tests are complete.

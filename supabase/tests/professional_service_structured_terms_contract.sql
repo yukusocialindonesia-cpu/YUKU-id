@@ -55,6 +55,39 @@ BEGIN
     RAISE EXCEPTION 'One or more structured professional service bounds are missing.';
   END IF;
 
+  SELECT pg_get_functiondef('public.admin_review_professional_service_application(uuid,text,text,text)'::regprocedure)
+    INTO v_approval_definition;
+  IF position('v_application.session_duration_minutes' in v_approval_definition) = 0
+     OR position('v_application.daily_start_time' in v_approval_definition) = 0
+     OR position('v_application.project_deliverables' in v_approval_definition) = 0
+     OR position('v_application.project_acceptance_criteria' in v_approval_definition) = 0 THEN
+    RAISE EXCEPTION 'Admin approval RPC does not copy structured terms into the published listing.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_service_applications'::regclass
+      AND conname = 'professional_applications_session_duration_check'
+      AND contype = 'c'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_service_applications'::regclass
+      AND conname = 'professional_applications_daily_hours_check'
+      AND contype = 'c'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_service_applications'::regclass
+      AND conname = 'professional_applications_project_revisions_check'
+      AND contype = 'c'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.professional_service_applications'::regclass
+      AND conname = 'professional_applications_project_due_days_check'
+      AND contype = 'c'
+  ) THEN
+    RAISE EXCEPTION 'Structured professional application bounds are missing.';
+  END IF;
+
   -- This migration must not make any of the structured fields mandatory globally:
   -- older listings require a compatibility period and unit-specific RPC validation.
   IF EXISTS (

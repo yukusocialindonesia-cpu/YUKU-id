@@ -97,6 +97,13 @@ BEGIN
     RAISE EXCEPTION 'Admin payout RPC grants are incorrect';
   END IF;
 
+  IF position('sum(a.allocated_amount)' IN pg_get_functiondef(
+       'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0
+     OR position('v_reserved_total <> v_payout.amount' IN pg_get_functiondef(
+       'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Admin payout processing must reject allocations that do not exactly equal the requested payout amount';
+  END IF;
+
 
   IF to_regclass('public.professional_completion_requests') IS NULL THEN
     RAISE EXCEPTION 'Professional completion hand-off table is missing';

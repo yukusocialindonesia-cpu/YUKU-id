@@ -62,7 +62,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         // Hapus setelah akun berhasil dibuat agar kunjungan berikutnya ke /register
         // tetap menjadi halaman pendaftaran Member.
         try {
-          if (onboardingIntent) localStorage.removeItem('yuku_onboarding_intent');
+          // Keep the Merchant intent until sign-in or the post-confirmation
+          // onboarding redirect consumes it. This also supports existing accounts
+          // when Supabase deliberately returns a non-enumerating sign-up response.
+          if (onboardingIntent && onboardingIntent !== 'merchant_partner') {
+            localStorage.removeItem('yuku_onboarding_intent');
+          }
         } catch {
           // Penyimpanan lokal mungkin tidak tersedia; metadata akun tetap membawa niat onboarding.
         }

@@ -11,8 +11,7 @@ set search_path = ''
 as $function$
 begin
   if session_user in ('postgres', 'supabase_admin')
-     or coalesce(auth.jwt() ->> 'role', '') = 'service_role'
-     or pg_trigger_depth() > 1 then
+     or coalesce(auth.jwt() ->> 'role', '') = 'service_role' then
     return new;
   end if;
 

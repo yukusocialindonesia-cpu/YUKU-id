@@ -127,3 +127,17 @@ The feature branch now adds structured fields to both `professional_service_appl
 The provider application form validates and stores these fields. The Admin Talent review queue displays them before approval. The existing publication upsert copies the latest matching application scope into the approved listing through a narrowly scoped database trigger.
 
 This is additive listing/application metadata only. It does not create bookings, set payment state, settle QRIS, release escrow, process refunds, or enable Professional checkout. Existing fail-closed booking and payment guards must remain active. The migration has not been applied to Production; CI replay/build validation is pending for the branch head.
+
+
+## Isolated project-order QRIS slice — implementation boundary (2026-12-24)
+
+The branch now adds a dedicated manual-QRIS proof/review path for accepted per_project orders. It deliberately does not write to public.bookings or public.payments, because their current triggers and NOT NULL contract are Activity-specific.
+
+- Customer can request a QRIS payment intent only for their own accepted project order and only while the Admin-managed QRIS setting is active.
+- Proof submission is scoped to the authenticated customer's private-storage path and enters Finance review.
+- Finance approval verifies the immutable order/payment amount and creates a dedicated 20/80 held accounting snapshot. The provider's 80% remains held; approval does not make it withdrawable.
+- Finance rejection leaves the order unpaid and permits a corrected proof submission.
+- Client roles have no direct table access; the RPCs enforce customer ownership and Finance permission.
+- Existing shared Activity booking/payment guards and Activity ledger triggers remain unchanged.
+
+This is an integration slice, not permission to launch checkout. The order-level held entry is not yet connected to the existing provider payout allocation engine, project deliverable/revision acceptance, dispute resolution, or actual refund execution. Do not enable customer-facing checkout or claim production readiness until those paths and the private storage bucket/policies are implemented and end-to-end tested. The migration is branch-only pending CI and staging verification.

@@ -5,6 +5,7 @@ DECLARE
   v_not_null boolean;
   v_trigger_count integer;
   v_function text;
+  v_completion_function text;
   v_required_trigger record;
 BEGIN
   SELECT column_default, is_nullable = 'NO'
@@ -20,14 +21,31 @@ BEGIN
     RAISE EXCEPTION 'Existing/new activity bookings must default to booking_kind=activity and be NOT NULL.';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_booking_kind_check'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_professional_service_fk'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_professional_service_snapshot_check'
+  ) THEN
+    RAISE EXCEPTION 'Professional booking discriminator or service snapshot constraints are missing.';
+  END IF;
+
   SELECT count(*) INTO v_trigger_count
   FROM pg_trigger
   WHERE tgrelid = 'public.bookings'::regclass
     AND NOT tgisinternal
-    AND tgname = 'trg_guard_professional_booking_creation_disabled';
+    AND tgname = 'trg_guard_professional_booking_creation_disabled'
+    AND tgenabled <> 'D';
 
   IF v_trigger_count <> 1 THEN
-    RAISE EXCEPTION 'Professional booking creation guard is missing.';
+    RAISE EXCEPTION 'Professional booking creation guard is missing or disabled.';
   END IF;
 
   SELECT pg_get_functiondef(
@@ -56,6 +74,25 @@ BEGIN
       AND tgenabled <> 'D'
   ) THEN
     RAISE EXCEPTION 'Professional completion guard is missing or disabled.';
+  END IF;
+
+  SELECT pg_get_functiondef(
+    'public.guard_professional_booking_completion_disabled()'::regprocedure
+  ) INTO v_completion_function;
+
+  IF v_completion_function IS NULL
+     OR v_completion_function NOT ILIKE '%professional_service%'
+     OR v_completion_function NOT ILIKE '%completed%'
+     OR v_completion_function NOT ILIKE '%55000%'
+     OR v_completion_function NOT ILIKE '%konfirmasi customer%' THEN
+    RAISE EXCEPTION 'Professional completion guard does not enforce customer confirmation.';
+  END IF;
+
+  IF has_function_privilege('anon',
+       'public.guard_professional_booking_completion_disabled()', 'EXECUTE')
+     OR has_function_privilege('authenticated',
+       'public.guard_professional_booking_completion_disabled()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Clients must not execute completion trigger function directly.';
   END IF;
 
   -- Protect the established activity transaction path while the new kind is additive.

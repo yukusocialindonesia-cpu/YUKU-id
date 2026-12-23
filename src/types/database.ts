@@ -11,6 +11,8 @@
 
 export type UserRole = 'customer' | 'talent' | 'admin';
 
+export type RegistrationType = 'customer' | 'talent' | 'professional_provider' | 'merchant_partner' | 'legacy';
+
 export type AccountStatus = 'pending_verification' | 'active' | 'suspended' | 'banned';
 
 export type KtpStatus = 'unsubmitted' | 'pending_review' | 'verified' | 'rejected';
@@ -102,6 +104,7 @@ export interface UserRow {
   full_name: string | null;
   phone_number: string | null;
   role: UserRole;
+  registration_type: RegistrationType;
   is_verified_18: boolean;
   account_status: AccountStatus;
   created_at: string;

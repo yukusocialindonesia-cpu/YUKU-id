@@ -93,15 +93,16 @@ Until then, project listings may be displayed and reviewed, but their booking/pa
 - No new wallet or parallel ledger.
 - No project milestone payments, deposits, split payments, or off-platform payment in the first release.
 
-## 9. Product decisions still requiring explicit approval
+## 9. Product decisions and approved operating rules
 
 1. **Resolved:** professional fee is 20% YUKU / 80% provider across all professional service categories and pricing units; do not display the split to customers. The implementation must assign and snapshot a fee-policy version.
-2. Completion authority for hourly/session/day services (customer confirmation, provider confirmation, or a defined timeout fallback).
-3. Cancellation/no-show refund schedule for each pricing unit.
-4. Exact meaning of a per-day booking (calendar day versus fixed work-hours block) and timezone boundary.
-5. Whether providers may accept multiple concurrent project reservations in a future release.
+2. **Approved completion authority:** the provider submits a completion request; the Customer confirms completion. If the Customer does not respond within 24 hours, funds remain held and the case is routed to Admin/Support review. There is no automatic completion or automatic escrow release on timeout.
+3. **Project services:** remain quote-only ("Minta Penawaran"). Do not create a booking or collect payment from quote acceptance until deliverable submission, revisions, acceptance window, timeout, dispute hold, and partial-work refund rules are implemented and tested.
+4. **Per-day definition:** whole calendar days, interpreted in the timezone explicitly selected and snapshotted at booking. No partial-day rounding.
+5. **Cancellation/no-show:** existing activity cancellation behavior must remain unchanged. The approved existing YUKU cancellation windows (>24h full refund; 6–24h 50% refund with 50% held for Admin decision; under 6h/after start routed to Support/Admin) are the baseline operational rule to implement for eligible professional cancellations using booking-time snapshots and timezone-aware cutoffs. Provider cancellation/failure requires full-refund review. No direct balance edits.
+6. Concurrent project reservations remain disabled until provider capacity and project acceptance rules are implemented.
 
-Until these are approved and implemented, code must not guess these business rules.
+These are approved product rules, but they do not authorize production checkout activation. Code, database transitions, and escrow release must enforce them before professional booking can go live.
 
 
 ## Additive shared-booking data contract (design gate; not yet a migration)

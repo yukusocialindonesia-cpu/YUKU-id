@@ -51,7 +51,7 @@ A dedicated professional booking RPC must:
 
 - The existing financial ledger remains the single source of truth.
 - The booking row's frozen gross, platform fee, and provider share must reconcile exactly to the payment amount and ledger entries.
-- Fee calculation must use a versioned policy. The currently documented 20% platform / 80% provider split must not be assumed for all future service classes without product approval.
+- **Approved fee policy (2026-12-24):** YUKU receives 20% and the Professional provider receives 80% of the frozen gross amount for every Professional service category and pricing unit. This split is internal only and must never be shown to customers. Snapshot the policy version and exact integer-rupiah allocations when the booking is created; later listing or policy changes must not alter existing bookings.
 - Settlement remains server-only and idempotent.
 - Refund, cancellation, dispute, chargeback, and payout holds must operate on the same booking aggregate and reverse/hold the correct frozen allocations.
 - Provider listing edits after booking creation must not change any existing booking amount or scope.

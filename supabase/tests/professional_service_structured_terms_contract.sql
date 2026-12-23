@@ -64,6 +64,12 @@ BEGIN
     RAISE EXCEPTION 'Admin approval RPC does not copy structured terms into the published listing.';
   END IF;
 
+  IF position('Durasi per sesi wajib diisi' in v_approval_definition) = 0
+     OR position('Jam mulai dan selesai layanan per hari wajib diisi' in v_approval_definition) = 0
+     OR position('Rincian proyek, revisi, estimasi hari, dan kriteria penerimaan wajib lengkap' in v_approval_definition) = 0 THEN
+    RAISE EXCEPTION 'Admin approval RPC does not enforce unit-specific structured terms before publication.';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.professional_service_applications'::regclass

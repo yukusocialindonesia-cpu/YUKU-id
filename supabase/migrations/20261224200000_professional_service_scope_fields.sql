@@ -191,7 +191,6 @@ RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
-SET row_security = 'off'
 AS $function$
 DECLARE
   v_application public.professional_service_applications%rowtype;
@@ -231,7 +230,7 @@ DROP TRIGGER IF EXISTS trg_sync_professional_listing_scope_from_application
   ON public.professional_talent_services;
 
 CREATE TRIGGER trg_sync_professional_listing_scope_from_application
-BEFORE INSERT OR UPDATE OF provider_id, subcategory_id, service_description, rate_amount, pricing_unit
+BEFORE INSERT OR UPDATE OF provider_id, subcategory_id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit
 ON public.professional_talent_services
 FOR EACH ROW
 EXECUTE FUNCTION public.sync_professional_listing_scope_from_application();

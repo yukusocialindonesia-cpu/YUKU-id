@@ -191,3 +191,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/unified_booking_foundation_contract.sql
+
+      - name: Run provider beneficiary ledger foundation contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/provider_beneficiary_ledger_foundation_contract.sql

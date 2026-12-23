@@ -194,9 +194,10 @@ SET search_path = ''
 AS $function$
 DECLARE
   v_application public.professional_service_applications%rowtype;
+  v_match_count integer;
 BEGIN
-  SELECT a.*
-    INTO v_application
+  SELECT count(*)::integer
+    INTO v_match_count
   FROM public.professional_service_applications a
   WHERE a.applicant_id = NEW.provider_id
     AND a.subcategory_id = NEW.subcategory_id
@@ -206,11 +207,27 @@ BEGIN
     AND a.delivery_modes = NEW.delivery_modes
     AND a.rate_amount = NEW.rate_amount
     AND a.pricing_unit = NEW.pricing_unit
-    AND a.status IN ('pending', 'under_review', 'needs_revision')
-  ORDER BY a.updated_at DESC, a.created_at DESC
-  LIMIT 1;
+    AND a.status IN ('pending', 'under_review', 'needs_revision');
 
-  IF FOUND THEN
+  IF v_match_count > 1 THEN
+    RAISE EXCEPTION 'Publikasi dibatalkan: terdapat lebih dari satu pengajuan aktif dengan rincian layanan identik. Admin harus meninjau pengajuan secara terpisah.'
+      USING ERRCODE = '21000';
+  END IF;
+
+  IF v_match_count = 1 THEN
+    SELECT a.*
+      INTO STRICT v_application
+    FROM public.professional_service_applications a
+    WHERE a.applicant_id = NEW.provider_id
+      AND a.subcategory_id = NEW.subcategory_id
+      AND a.service_description = NEW.service_description
+      AND a.experience_years = NEW.experience_years
+      AND a.service_city IS NOT DISTINCT FROM NEW.service_city
+      AND a.delivery_modes = NEW.delivery_modes
+      AND a.rate_amount = NEW.rate_amount
+      AND a.pricing_unit = NEW.pricing_unit
+      AND a.status IN ('pending', 'under_review', 'needs_revision');
+
     NEW.session_duration_minutes := v_application.session_duration_minutes;
     NEW.daily_start_time := v_application.daily_start_time;
     NEW.daily_end_time := v_application.daily_end_time;

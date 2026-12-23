@@ -85,6 +85,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
   const [actingOfferId,setActingOfferId] = useState<string|null>(null);
 
   const load = useCallback(async () => {
+    try {
     setLoading(true); setError(''); setHistoryReady(false);
     let query = supabase.from('merchant_businesses')
       .select('id,business_name,description,business_category,public_phone,website_url,review_status,created_at')
@@ -107,9 +108,16 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
     setLocations((locationRows||[]) as LocationRow[]);
     setHistory((historyRows||[]) as HistoryRow[]);
     setLoading(false);
+    } catch (cause) {
+      setError(cause instanceof Error ? `Antrean Merchant gagal dimuat: ${cause.message}` : 'Antrean Merchant gagal dimuat. Silakan coba lagi.');
+      setRows([]); setLocations([]); setHistory([]); setHistoryReady(false);
+    } finally {
+      setLoading(false);
+    }
   },[filter]);
 
   const loadOffers = useCallback(async () => {
+    try {
     setOfferLoading(true); setOfferHistoryReady(false);
     const { data, error: offerError } = await supabase
       .from('merchant_offers')
@@ -137,6 +145,12 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
     setOfferHistoryReady(!historyError && !businessError);
     if (historyError || businessError) setError('Detail bisnis atau riwayat promo gagal dimuat. Keputusan promo dikunci sampai data dapat diperiksa.');
     setOfferLoading(false);
+    } catch (cause) {
+      setOfferRows([]); setOfferHistory([]); setOfferHistoryReady(false);
+      setError(cause instanceof Error ? `Antrean promo gagal dimuat: ${cause.message}` : 'Antrean promo gagal dimuat. Silakan coba lagi.');
+    } finally {
+      setOfferLoading(false);
+    }
   },[]);
 
   const decideOffer=async(id:string,decision:'approved'|'needs_revision'|'rejected'|'suspended')=>{

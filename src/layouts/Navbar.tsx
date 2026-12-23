@@ -19,7 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : userRole === 'talent';
   const professionalProviderStatus = accessSnapshot?.capabilities.professionalProvider?.status ?? null;
-  const professionalWorkspaceAvailable = Boolean(professionalProviderStatus);
   const professionalWorkspaceRoute: AppRoute = professionalProviderStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional';
   const professionalWorkspaceLabel = professionalProviderStatus === 'approved' ? 'Dashboard Jasa Profesional' : 'Pengajuan Profesional';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
@@ -378,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
                         </button>
                 )}
-                        {professionalWorkspaceAvailable && (
+                        {currentUser && (
                         <button
                           type="button"
                           role="menuitem"

@@ -1143,7 +1143,8 @@ BEGIN
      OR position('professional_provider_earning_adjustments' IN v_summary)=0
      OR position('partial_refund_reconciled' IN v_confirm)=0
      OR position('status=''available_for_payout''' IN v_confirm)=0
-     OR position('status=''partially_refunded''' IN v_confirm)=0 THEN
+     OR position('status=''partially_refunded''' IN v_confirm)=0
+     OR position('professional_provider_earning_adjustments' IN lower(pg_get_functiondef('public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)))=0 THEN
     RAISE EXCEPTION 'Partial refund must be applied to provider available balance and payout allocation only after transfer confirmation';
   END IF;
 END;

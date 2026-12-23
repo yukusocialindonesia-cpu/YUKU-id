@@ -493,3 +493,32 @@ The existing Stage D SQL contract already asserts the presence and source invari
 
 **No shared Activity trigger, Activity RPC, payment settlement function, or Production fail-closed guard was changed in this audit.** The next implementation slice must be a dedicated Professional booking RPC plus isolated insert contract and concurrency tests; only after that should shared consumer/UI adaptation proceed. The complete type-aware payment/refund/escrow integration remains a release blocker.
 
+
+
+## Phase B — chat, reviews, notifications, and account lifecycle consumers (2026-12-24)
+
+A second targeted repository search and source read covered the remaining customer-facing and platform consumers. These findings are source-level only; no runtime behavior was changed.
+
+| Consumer | Verified current coupling | Required Professional adaptation |
+|---|---|---|
+| `src/pages/TalentDetailPage.tsx` | Customer detail page loads Activity `reviews`, Talent availability and Activity category/service data; its booking form calls `create_booking_for_service` with Activity mode/start/duration arguments and renders the returned `duration_hours`. | Keep this form and RPC Activity-only. Professional detail/booking entry must use Professional listing snapshots and the dedicated Professional RPC; do not mix Professional categories with Activity categories or availability. |
+| `public.reviews` validation and rating sync | `validate_review_insert()` validates a review against a row in `public.bookings`; `sync_talent_rating_stats()` aggregates the existing Talent rating model. | Decide and enforce Professional review eligibility separately (including accepted/completed Professional order and provider identity); do not assume `talent_id` identifies the Professional provider. |
+| `src/components/chat/BookingChatModal.tsx` | Message queries, inserts and realtime filters are keyed by `booking_id`; booking summary requires Activity `start_time` and `duration_hours`. | Add a Professional-safe participant resolver using the immutable provider user snapshot; adapt the schedule summary by unit. Preserve existing Activity participant and RLS checks. |
+| `public.booking_messages` policies and Realtime | Chat messages reference `bookings(id)`; RLS participant checks are based on booking customer/Talent identities; Realtime publishes the booking message table. | Verify and extend participant authorization for Professional provider identity before exposing Professional booking chat. Do not weaken the booking ownership checks. |
+| `notify_on_booking_status_change()` and `trg_notify_booking_status_change` | Status notifications derive Customer/Talent recipients and routes from the shared booking row, and metadata carries booking ID/code. | Add explicit Professional recipient and route resolution; avoid sending Professional provider notifications to the Activity Talent account field or generating misleading Activity status messages. |
+| `notify_admin_on_new_booking()` and Admin notification triggers | New booking / payment / refund / report notices look up booking code and use shared booking IDs; some payment notifications assume the legacy booking payment row. | Keep admin notifications type-aware and include Professional order context, but do not reuse Activity payment or refund state assumptions. |
+| `src/components/common/NotificationBell.tsx` and `supabase/functions/yuku-push/index.ts` | Client and push router use `metadata.booking_id` to route booking notices; push intentionally avoids exposing chat content. | Preserve privacy; use booking kind to route to Professional order detail where relevant. Do not expose scope or deliverable private contents in lock-screen previews. |
+| `supabase/functions/account-management/index.ts` | Account deletion/closure checks query `bookings` by `customer_id` or `talent_id`, including active booking statuses, and checks report relations. | Include Professional provider identity snapshots and project orders in active/retention checks before account deletion can proceed. A Professional provider must not bypass active order/escrow protections because `talent_id` is null. |
+| `src/pages/BookingHistoryPage.tsx`, `src/pages/TalentDashboardPage.tsx`, `src/pages/AdminPage.tsx` | Previously documented Activity-specific fields remain in their list/card/query models. | Add explicit discriminated rendering and preserve existing Activity controls and amounts. |
+
+### Additional blockers confirmed
+
+1. **Chat authorization:** A Professional booking that has no Activity `talent_id` cannot safely inherit the existing chat participant authorization without a dedicated provider identity check.
+2. **Account lifecycle:** The account-management Edge Function's active-booking counts use `customer_id` and `talent_id`; Professional provider snapshot and Professional project orders must be included before user closure/deletion.
+3. **Reviews:** Current rating sync is Talent-centric. Professional provider reviews must not be silently folded into Activity Talent rating aggregates.
+4. **Notifications:** Booking status and Admin notices need explicit kind-aware recipients and route metadata. A shared booking ID alone does not make an Activity notification payload correct for Professional.
+5. **Detail-page boundary:** The current Talent detail booking form is intentionally Activity-specific and should remain untouched while a separate Professional listing/order surface is integrated.
+
+### Scope and safety
+
+No chat RLS policy, review trigger, notification trigger, Edge Function, booking form, or account deletion behavior was changed in this audit. Professional booking creation/payment remains fail-closed. These findings extend the dependency matrix; they do not constitute end-to-end readiness.

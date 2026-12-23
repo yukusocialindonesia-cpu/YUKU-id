@@ -192,3 +192,17 @@ No schema change or production mutation is included in this design document. Thi
 - Professional units: verify per-hour/per-session/per-day/per-project use their own cancellation, scheduling and completion rules; project remains checkout-disabled until acceptance/partial-refund lifecycle is approved.
 
 No reschedule, extension, pricing, cancellation, or production behavior was changed by this audit.
+
+
+## Branch implementation note — provider escrow routing (2026-12-23)
+
+The feature branch now contains an additive migration, `20261223160000_professional_provider_escrow_release_branch.sql`, which changes the scheduled escrow worker's recipient routing without enabling Professional Services checkout.
+
+- Activity bookings retain the legacy Talent earnings and referral release path.
+- A Professional Services booking must have an immutable `professional_provider_id_snapshot` and a matching `professional_provider_earnings` row.
+- The worker verifies the provider ledger amounts against the booking's frozen gross, platform fee and provider share before release.
+- Professional Provider held funds move to that provider's available balance; they are never written to `talent_earnings` or referral rewards.
+- Open/investigating complaints continue to block release.
+- The worker remains service-role-only; client roles cannot invoke it directly.
+
+This is only the recipient-routing foundation. It does **not** implement completion evidence, customer acceptance, the 24-hour completion timeout, per-unit completion rules, project acceptance, or refund/reversal accounting. Those gates remain mandatory before any booking CTA or payment route is enabled. The migration is still awaiting a successful clean local migration replay and SQL contract run; it has not been applied to Staging or Production.

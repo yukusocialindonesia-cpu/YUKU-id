@@ -38,6 +38,11 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<ProfileTab>('about');
+  const [quoteService, setQuoteService] = useState<ProviderService | null>(null);
+  const [quoteBrief, setQuoteBrief] = useState('');
+  const [quoteSubmitting, setQuoteSubmitting] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
+  const [quoteFeedback, setQuoteFeedback] = useState('');
 
   useEffect(() => {
     let mounted = true;
@@ -93,6 +98,34 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     else { setError('ID penyedia tidak valid.'); setLoading(false); }
     return () => { mounted = false; };
   }, [providerId]);
+
+  const submitQuoteRequest = async () => {
+    if (!quoteService || quoteSubmitting) return;
+    if (quoteBrief.trim().length < 20) {
+      setQuoteError('Jelaskan kebutuhan minimal 20 karakter.');
+      return;
+    }
+    setQuoteSubmitting(true);
+    setQuoteError('');
+    const { data: authData } = await supabase.auth.getUser();
+    if (!authData.user) {
+      setQuoteSubmitting(false);
+      onNavigate('/login');
+      return;
+    }
+    const { error: requestError } = await supabase.rpc('create_professional_quote_request', {
+      p_service_id: quoteService.id,
+      p_customer_brief: quoteBrief.trim(),
+    });
+    setQuoteSubmitting(false);
+    if (requestError) {
+      setQuoteError(requestError.message || 'Permintaan penawaran belum berhasil dikirim. Coba lagi.');
+      return;
+    }
+    setQuoteService(null);
+    setQuoteBrief('');
+    setQuoteFeedback('Permintaan penawaran berhasil dikirim. Penyedia akan meninjau kebutuhanmu.');
+  };
 
   const experienceYears = useMemo(() => Math.max(0, ...services.map((service) => service.experience_years || 0)), [services]);
   const tabs: { id: ProfileTab; label: string }[] = [
@@ -184,6 +217,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                   {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : 'Offline'}</span>)}
                   {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
+                {service.pricing_unit === 'per_project' && <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button>}
               </div>
               <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400"/>
             </article>)}
@@ -202,12 +236,27 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
           </section>}
         </section>
 
+        {quoteFeedback && <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{quoteFeedback}</div>}
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-[#FFFBF2] p-4 text-amber-950">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"/>
           <div><p className="text-sm font-extrabold">Pemesanan belum dibuka</p><p className="mt-1 text-xs leading-5 text-amber-900/80">Profil dan layanan ditampilkan berdasarkan data yang telah disetujui YUKU. Fitur chat pemesanan, jadwal, transaksi, dan pembayaran jasa profesional belum aktif.</p></div>
         </div>
         <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
       </div>
+      {quoteService && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !quoteSubmitting) setQuoteService(null); }}>
+        <section role="dialog" aria-modal="true" aria-labelledby="professional-quote-title" className="w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl">
+          <div className="flex items-start justify-between gap-3">
+            <div><h2 id="professional-quote-title" className="text-lg font-black text-slate-900">Minta Penawaran</h2><p className="mt-1 text-xs text-slate-500">{quoteService.subcategory?.title} · {profile.display_name}</p></div>
+            <button type="button" disabled={quoteSubmitting} onClick={() => setQuoteService(null)} aria-label="Tutup" className="rounded-full px-3 py-1 text-lg text-slate-500 disabled:opacity-50">×</button>
+          </div>
+          <label htmlFor="professional-quote-brief" className="mt-4 block text-xs font-bold text-slate-700">Ceritakan kebutuhan dan ruang lingkup pekerjaan</label>
+          <textarea id="professional-quote-brief" value={quoteBrief} onChange={(event) => setQuoteBrief(event.target.value)} rows={5} maxLength={5000} placeholder="Jelaskan kebutuhan, hasil yang diharapkan, lokasi atau metode layanan, serta perkiraan waktu..." className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-800 outline-none focus:border-[#6819C8] focus:ring-2 focus:ring-[#6819C8]/15" />
+          <p className="mt-1 text-right text-[10px] text-slate-400">{quoteBrief.length}/5000 · minimal 20 karakter</p>
+          {quoteError && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{quoteError}</p>}
+          <button type="button" disabled={quoteSubmitting || quoteBrief.trim().length < 20} onClick={() => void submitQuoteRequest()} className="mt-4 min-h-11 w-full rounded-xl bg-[#6819C8] px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">{quoteSubmitting ? 'Mengirim...' : 'Kirim Permintaan Penawaran'}</button>
+          <p className="mt-2 text-[10px] leading-4 text-slate-500">Permintaan ini belum membuat booking atau pembayaran. Kamu akan menyetujui harga terlebih dahulu setelah penyedia mengirim penawaran.</p>
+        </section>
+      </div>}
     </main>
   );
 };

@@ -2255,6 +2255,17 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         )}
 
+        {activeTab !== 'overview' && (
+          <button
+            type="button"
+            onClick={() => openDashboardTab('overview')}
+            className="hidden max-[767px]:inline-flex min-h-10 items-center gap-2 self-start rounded-xl border border-purple-100 bg-white px-3 py-2 text-xs font-bold text-[#6819C8] shadow-sm"
+          >
+            <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+            Kembali ke Ringkasan
+          </button>
+        )}
+
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
@@ -2470,9 +2481,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 1: BOOKING MANAGEMENT */}
         {activeTab === 'bookings' && (
           <div className={`space-y-4 ${mobileDashboardView === 'overview' ? 'max-[767px]:hidden' : ''}`}>
-            <button type="button" onClick={() => { setActiveTab('overview'); setMobileDashboardView('overview'); }} className="mb-1 inline-flex min-h-9 items-center gap-2 rounded-lg border border-purple-100 bg-white px-3 text-xs font-bold text-[#6819C8] shadow-sm sm:hidden">
-              <ArrowRight className="h-3.5 w-3.5 rotate-180" /> Kembali ke Ringkasan
-            </button>
             {/* Filter Sub-nav */}
             <div className="yuku-talent-booking-filters flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-slate-400 font-semibold mr-1">Filter:</span>

@@ -414,4 +414,169 @@ REVOKE ALL ON FUNCTION public.admin_process_professional_provider_payout(uuid,te
 GRANT EXECUTE ON FUNCTION public.admin_process_professional_provider_payout(uuid,text,text,text) TO authenticated;
 
 
+
+-- Provider-to-customer completion hand-off; no status change on the
+-- Activity booking row and no automatic escrow release.
+CREATE TABLE IF NOT EXISTS public.professional_completion_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id uuid NOT NULL REFERENCES public.bookings(id) ON DELETE RESTRICT,
+  provider_user_id uuid NOT NULL REFERENCES public.professional_provider_profiles(user_id) ON DELETE RESTRICT,
+  customer_user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE RESTRICT,
+  provider_note text,
+  evidence_urls text[] NOT NULL DEFAULT ARRAY[]::text[],
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  customer_response_deadline timestamptz NOT NULL DEFAULT (now() + interval '24 hours'),
+  customer_confirmed_at timestamptz,
+  status text NOT NULL DEFAULT 'awaiting_customer'
+    CHECK (status IN ('awaiting_customer','customer_confirmed_pending_finance','admin_review_required','admin_approved_pending_finance','admin_rejected','withdrawn')),
+  admin_reviewed_by uuid REFERENCES public.users(id) ON DELETE SET NULL,
+  admin_reviewed_at timestamptz,
+  admin_note text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT professional_completion_deadline_check CHECK (customer_response_deadline > submitted_at),
+  CONSTRAINT professional_completion_customer_confirm_check
+    CHECK (status NOT IN ('customer_confirmed_pending_finance','admin_approved_pending_finance') OR customer_confirmed_at IS NOT NULL)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_professional_completion_one_active_booking
+  ON public.professional_completion_requests(booking_id)
+  WHERE status NOT IN ('admin_rejected','withdrawn');
+CREATE INDEX IF NOT EXISTS idx_professional_completion_admin_queue
+  ON public.professional_completion_requests(status, customer_response_deadline);
+ALTER TABLE public.professional_completion_requests ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.professional_completion_requests FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.professional_completion_requests TO service_role;
+
+CREATE OR REPLACE FUNCTION public.request_professional_booking_completion(
+  p_booking_id uuid,
+  p_provider_note text DEFAULT NULL,
+  p_evidence_urls text[] DEFAULT ARRAY[]::text[]
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_booking public.bookings%ROWTYPE;
+  v_request_id uuid;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
+  END IF;
+  IF coalesce(cardinality(p_evidence_urls),0) > 10
+     OR EXISTS (
+       SELECT 1 FROM unnest(coalesce(p_evidence_urls,ARRAY[]::text[])) AS x(url)
+       WHERE length(x.url) > 2048 OR x.url !~ '^https://'
+     ) THEN
+    RAISE EXCEPTION 'Bukti penyelesaian tidak valid.' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT * INTO v_booking FROM public.bookings
+  WHERE id = p_booking_id FOR UPDATE;
+  IF NOT FOUND
+     OR v_booking.booking_kind <> 'professional_service'
+     OR v_booking.professional_provider_user_id_snapshot <> v_actor
+     OR v_booking.status <> 'in_progress'::public.booking_status_type THEN
+    RAISE EXCEPTION 'Booking Profesional tidak ditemukan, bukan milik penyedia ini, atau belum dalam pengerjaan.' USING ERRCODE = '42501';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.payments p
+    WHERE p.booking_id = p_booking_id
+      AND p.payment_status = 'settled_held'::public.payment_status_type
+  ) THEN
+    RAISE EXCEPTION 'Dana booking belum berada dalam escrow.' USING ERRCODE = '55000';
+  END IF;
+
+  INSERT INTO public.professional_completion_requests(
+    booking_id, provider_user_id, customer_user_id, provider_note, evidence_urls
+  ) VALUES (
+    p_booking_id, v_actor, v_booking.customer_id, nullif(trim(p_provider_note),''),
+    coalesce(p_evidence_urls,ARRAY[]::text[])
+  ) RETURNING id INTO v_request_id;
+
+  INSERT INTO public.booking_status_history(
+    booking_id, previous_status, new_status, changed_by_user_id, notes, actor_type
+  ) VALUES (
+    p_booking_id, v_booking.status::text, v_booking.status::text, v_actor,
+    'Penyedia Profesional mengajukan penyelesaian; menunggu konfirmasi Customer. Dana tetap ditahan.',
+    'professional_provider'
+  );
+  RETURN v_request_id;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.confirm_professional_booking_completion(p_request_id uuid)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_request public.professional_completion_requests%ROWTYPE;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
+  END IF;
+  SELECT * INTO v_request FROM public.professional_completion_requests
+  WHERE id = p_request_id FOR UPDATE;
+  IF NOT FOUND OR v_request.customer_user_id <> v_actor THEN
+    RAISE EXCEPTION 'Permintaan penyelesaian tidak ditemukan.' USING ERRCODE = '42501';
+  END IF;
+  IF v_request.status <> 'awaiting_customer' THEN
+    RAISE EXCEPTION 'Permintaan ini tidak lagi menunggu konfirmasi Customer.' USING ERRCODE = '55000';
+  END IF;
+  IF now() > v_request.customer_response_deadline THEN
+    UPDATE public.professional_completion_requests
+       SET status = 'admin_review_required'
+     WHERE id = p_request_id;
+    RETURN FALSE;
+  END IF;
+
+  UPDATE public.professional_completion_requests
+     SET status = 'customer_confirmed_pending_finance', customer_confirmed_at = now()
+   WHERE id = p_request_id;
+  INSERT INTO public.booking_status_history(
+    booking_id, previous_status, new_status, changed_by_user_id, notes, actor_type
+  ) VALUES (
+    v_request.booking_id, 'in_progress', 'in_progress', v_actor,
+    'Customer mengonfirmasi penyelesaian Profesional; menunggu pemeriksaan Finance. Dana tetap ditahan.',
+    'customer'
+  );
+  RETURN TRUE;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.route_overdue_professional_completions_to_admin()
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_count integer;
+BEGIN
+  IF session_user NOT IN ('postgres','supabase_admin')
+     AND coalesce(auth.jwt() ->> 'role','') <> 'service_role'
+     AND NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak.' USING ERRCODE = '42501';
+  END IF;
+  UPDATE public.professional_completion_requests
+     SET status = 'admin_review_required'
+   WHERE status = 'awaiting_customer'
+     AND customer_response_deadline <= now();
+  GET DIAGNOSTICS v_count = ROW_COUNT;
+  RETURN v_count;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.request_professional_booking_completion(uuid,text,text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.request_professional_booking_completion(uuid,text,text[]) TO authenticated;
+REVOKE ALL ON FUNCTION public.confirm_professional_booking_completion(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.confirm_professional_booking_completion(uuid) TO authenticated;
+REVOKE ALL ON FUNCTION public.route_overdue_professional_completions_to_admin() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.route_overdue_professional_completions_to_admin() TO service_role;
+
+
 COMMIT;

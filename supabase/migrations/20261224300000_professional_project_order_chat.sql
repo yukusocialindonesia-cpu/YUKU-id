@@ -48,7 +48,7 @@ AS $
         OR
         (NOT p_for_send AND o.status IN (
           'in_progress','customer_review','admin_review_required',
-          'completion_review','disputed_hold','completed'
+          'completion_review','disputed_hold','completed','cancelled','refunded','partially_refunded'
         ))
       )
   );

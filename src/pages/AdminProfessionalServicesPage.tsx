@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, ShieldCheck, FileText, CheckCircle2, XCircle, Clock3, RefreshCw, AlertCircle, ExternalLink, Loader2 } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, FileText, CheckCircle2, XCircle, Clock3, RefreshCw, AlertCircle, ExternalLink, Loader2, Banknote } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
@@ -59,6 +59,8 @@ interface StatusHistoryEntry {
   actor_role: 'applicant' | 'admin' | 'system';
   created_at: string;
 }
+interface ProfessionalPayoutRow { id: string; payout_number: string; provider_id: string; amount: number; payout_status: string; bank_name: string; bank_account_number: string; bank_account_holder_name: string; created_at: string; payout_reference: string | null; admin_note: string | null; provider_name?: string; }
+interface ProfessionalPayoutHistory { id: string; payout_request_id: string; actor_role: string; from_status: string | null; to_status: string; transfer_reference: string | null; note: string | null; created_at: string; }
 interface Props { onNavigate: (path: AppRoute) => void; }
 const statusLabels: Record<string, string> = { pending: 'Menunggu', under_review: 'Sedang diperiksa', needs_revision: 'Perlu revisi', approved: 'Disetujui', rejected: 'Ditolak' };
 
@@ -69,7 +71,14 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const [profileRows, setProfileRows] = useState<ProfileReviewRow[]>([]);
   const [profileChangeHistory, setProfileChangeHistory] = useState<Record<string, ProfileChangeAuditEntry[]>>({});
   const [profileReviewNotes, setProfileReviewNotes] = useState<Record<string, string>>({});
-  const [activeQueue, setActiveQueue] = useState<'applications' | 'profiles'>('applications');
+  const [activeQueue, setActiveQueue] = useState<'applications' | 'profiles' | 'payouts'>('applications');
+  const [payoutRows, setPayoutRows] = useState<ProfessionalPayoutRow[]>([]);
+  const [payoutHistory, setPayoutHistory] = useState<Record<string, ProfessionalPayoutHistory[]>>({});
+  const [payoutNotes, setPayoutNotes] = useState<Record<string, string>>({});
+  const [payoutReferences, setPayoutReferences] = useState<Record<string, string>>({});
+  const [actingPayoutId, setActingPayoutId] = useState<string | null>(null);
+  const [payoutLoading, setPayoutLoading] = useState(false);
+  const [payoutError, setPayoutError] = useState('');
   const [actingProfileId, setActingProfileId] = useState<string | null>(null);
   const [statusHistory, setStatusHistory] = useState<Record<string, StatusHistoryEntry[]>>({});
   const [loading, setLoading] = useState(true);
@@ -81,8 +90,11 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const [totalRows, setTotalRows] = useState(0);
   const [error, setError] = useState('');
   const PAGE_SIZE = 20;
+  const canReviewTalent = role === 'admin' && !!adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.includes('talent'));
+  const canReviewFinance = role === 'admin' && !!adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.includes('finance'));
 
   const load = useCallback(async () => {
+    if (!canReviewTalent) { setRows([]); setProfileRows([]); setLoading(false); return; }
     setLoading(true);
     setError('');
     try {
@@ -221,7 +233,55 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     } finally {
       setLoading(false);
     }
-  }, [filter, page]);
+  }, [filter, page, canReviewTalent]);
+
+  const loadPayouts = useCallback(async () => {
+    if (!canReviewFinance) return;
+    setPayoutLoading(true); setPayoutError('');
+    const { data, error: queryError } = await supabase.from('professional_provider_payout_requests')
+      .select('id,payout_number,provider_id,amount,payout_status,bank_name,bank_account_number,bank_account_holder_name,created_at,payout_reference,admin_note')
+      .order('created_at', { ascending: false }).limit(100);
+    if (queryError) {
+      setPayoutRows([]);
+      setPayoutError('Antrean pencairan tidak dapat dimuat. Pastikan migrasi ledger dan izin Finance sudah aktif.');
+      setPayoutLoading(false);
+      return;
+    }
+    const raw = (data || []) as ProfessionalPayoutRow[];
+    const providerIds = [...new Set(raw.map(row => row.provider_id))];
+    const [{ data: profiles, error: profilesError }, { data: history, error: historyError }] = await Promise.all([
+      providerIds.length ? supabase.from('professional_provider_profiles').select('user_id,display_name').in('user_id', providerIds) : Promise.resolve({ data: [], error: null } as any),
+      raw.length ? supabase.from('professional_provider_payout_status_history').select('id,payout_request_id,actor_role,from_status,to_status,transfer_reference,note,created_at').in('payout_request_id', raw.map(row => row.id)).order('created_at', { ascending: true }) : Promise.resolve({ data: [], error: null } as any),
+    ]);
+    if (profilesError || historyError) setPayoutError('Data antrean dimuat, tetapi nama penyedia atau riwayat audit belum berhasil dimuat.');
+    const names = new Map((profiles || []).map((item: any) => [item.user_id, item.display_name]));
+    setPayoutRows(raw.map(row => ({ ...row, provider_name: names.get(row.provider_id) || 'Penyedia Profesional' })));
+    setPayoutHistory((history || []).reduce((acc: Record<string, ProfessionalPayoutHistory[]>, item: ProfessionalPayoutHistory) => {
+      (acc[item.payout_request_id] ||= []).push(item); return acc;
+    }, {}));
+    setPayoutLoading(false);
+  }, [canReviewFinance]);
+
+  const processPayout = async (row: ProfessionalPayoutRow, decision: 'processing' | 'completed' | 'rejected' | 'failed') => {
+    const note = (payoutNotes[row.id] || '').trim();
+    const reference = (payoutReferences[row.id] || '').trim();
+    if ((decision === 'rejected' || decision === 'failed') && note.length < 10) { setPayoutError('Catatan penolakan/kegagalan minimal 10 karakter.'); return; }
+    if (decision === 'completed' && reference.length < 4) { setPayoutError('Referensi transfer wajib diisi minimal 4 karakter.'); return; }
+    setActingPayoutId(row.id); setPayoutError('');
+    const { error: actionError } = await supabase.rpc('admin_process_professional_provider_payout', {
+      p_payout_request_id: row.id,
+      p_decision: decision,
+      p_transfer_reference: reference || null,
+      p_admin_note: note || null,
+    });
+    if (actionError) setPayoutError(actionError.message);
+    else {
+      setPayoutNotes(current => ({ ...current, [row.id]: '' }));
+      setPayoutReferences(current => ({ ...current, [row.id]: '' }));
+      await loadPayouts();
+    }
+    setActingPayoutId(null);
+  };
 
   useEffect(() => {
     const lastPage = Math.max(0, Math.ceil(totalRows / PAGE_SIZE) - 1);
@@ -230,15 +290,13 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
 
   useEffect(() => {
     if (isAuthLoading) return;
-    const check = async () => {
-      if (role !== 'admin' || !adminAccess) { setAuthorized(false); setLoading(false); return; }
-      const canReview = adminAccess.isSuperAdmin || adminAccess.permissions.includes('talent');
-      setAuthorized(canReview);
-      if (canReview) await load();
-      else setLoading(false);
-    };
-    void check();
-  }, [role, adminAccess, isAuthLoading, load]);
+    const canAccess = canReviewTalent || canReviewFinance;
+    setAuthorized(canAccess);
+    if (!canAccess) { setLoading(false); return; }
+    if (!canReviewTalent) setActiveQueue('payouts');
+    if (canReviewTalent) void load();
+    if (canReviewFinance) void loadPayouts();
+  }, [isAuthLoading, canReviewTalent, canReviewFinance, load, loadPayouts]);
 
   const review = async (id: string, decision: 'under_review' | 'approved' | 'rejected' | 'needs_revision') => {
     const application = rows.find((row) => row.id === id);
@@ -333,7 +391,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   };
 
   if (isAuthLoading || authorized === null) return <div className="yuku-admin-professional-services-state min-h-[50vh] p-8 text-center text-sm text-slate-500"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">Memeriksa akses admin...</div></div>;
-  if (!authorized) return <div className="yuku-admin-professional-services-state min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 min-h-[44px] rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div></div>;
+  if (!authorized) return <div className="yuku-admin-professional-services-state min-h-[60vh] bg-[#F4F4F6] px-4 py-12 text-center"><div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Halaman ini hanya untuk admin Talent, Finance, atau Super Admin.</p><button onClick={() => onNavigate('/admin')} className="mt-5 min-h-[44px] rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div></div>;
 
   const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
 
@@ -341,15 +399,38 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     <main className="w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-12">
       <header className="bg-gradient-to-br from-[#3D1174] to-[#5416B8] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
         <button onClick={() => onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
-        <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200">YUKU Admin · Talent</p><h1 className="mt-1 text-xl font-extrabold">Review Jasa Profesional</h1><p className="mt-2 text-xs text-violet-100">Periksa dokumen dan kelayakan layanan sebelum dipublikasikan.</p></div><button onClick={() => void load()} disabled={loading} className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div>
+        <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-widest text-violet-200">YUKU Admin · Talent</p><h1 className="mt-1 text-xl font-extrabold">Review Jasa Profesional</h1><p className="mt-2 text-xs text-violet-100">Periksa dokumen dan kelayakan layanan sebelum dipublikasikan.</p></div><button onClick={() => { if (canReviewTalent) void load(); if (canReviewFinance) void loadPayouts(); }} disabled={loading || payoutLoading} className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div>
       </div></header>
       <div className="mx-auto max-w-5xl px-4">
-        <div className="-mt-4 mb-4 flex gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-          <button onClick={() => setActiveQueue('applications')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pengajuan Jasa</button>
-          <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Ulang Profil ({profileRows.length})</button>
+        <div className="mb-4 flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+          {canReviewTalent && <><button onClick={() => setActiveQueue('applications')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pengajuan Jasa</button>
+          <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Ulang Profil ({profileRows.length})</button></>}
+          {canReviewFinance && <button onClick={() => setActiveQueue('payouts')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'payouts' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pencairan Penyedia ({payoutRows.filter(row => ['requested','processing'].includes(row.payout_status)).length})</button>}
         </div>
         {error && <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
-        {activeQueue === 'profiles' ? (
+        {activeQueue === 'payouts' ? (
+          !canReviewFinance ? <div className="rounded-2xl bg-white p-8 text-center text-xs text-slate-500">Akses Finance diperlukan.</div> :
+          payoutLoading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean pencairan...</div> :
+          payoutRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><Banknote className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Belum ada permintaan pencairan</p><p className="mt-1 text-xs text-slate-500">Permintaan dari penyedia Jasa Profesional akan muncul di sini.</p></div> :
+          <div className="space-y-4">{payoutRows.map(row => (
+            <article key={row.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-extrabold text-slate-900">{row.provider_name}</p><p className="mt-1 text-[10px] text-slate-500">{row.payout_number} · {new Date(row.created_at).toLocaleString('id-ID')}</p><p className="mt-2 text-xl font-extrabold text-violet-800">Rp {Number(row.amount).toLocaleString('id-ID')}</p></div><span className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-bold text-amber-900">{({requested:'Menunggu Finance',processing:'Sedang diproses',completed:'Selesai',rejected:'Ditolak',failed:'Gagal',cancelled:'Dibatalkan'} as Record<string,string>)[row.payout_status] || row.payout_status}</span></div>
+              <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-slate-50 p-3 text-xs sm:grid-cols-2"><div><p className="text-[10px] font-bold text-slate-500">Bank</p><p className="mt-1 text-slate-900">{row.bank_name}</p></div><div><p className="text-[10px] font-bold text-slate-500">Nomor rekening</p><p className="mt-1 text-slate-900">{row.bank_account_number}</p></div><div className="sm:col-span-2"><p className="text-[10px] font-bold text-slate-500">Nama pemilik rekening</p><p className="mt-1 text-slate-900">{row.bank_account_holder_name}</p></div></div>
+              {row.payout_status === 'requested' || row.payout_status === 'processing' ? <>
+                <label className="mt-3 block text-[10px] font-bold text-slate-700">Referensi transfer (wajib saat menandai selesai)<input value={payoutReferences[row.id] || ''} onChange={e => setPayoutReferences(current => ({...current,[row.id]:e.target.value}))} maxLength={200} placeholder="Nomor referensi / bukti transfer internal" className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/></label>
+                <label className="mt-3 block text-[10px] font-bold text-slate-700">Catatan Admin (wajib untuk penolakan/kegagalan)<textarea rows={2} value={payoutNotes[row.id] || ''} onChange={e => setPayoutNotes(current => ({...current,[row.id]:e.target.value}))} maxLength={1000} placeholder="Alasan keputusan atau catatan rekonsiliasi..." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/></label>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {row.payout_status === 'requested' && <button disabled={!!actingPayoutId} onClick={() => void processPayout(row,'processing')} className="rounded-lg bg-blue-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40">Tandai diproses</button>}
+                  {row.payout_status === 'processing' && <button disabled={!!actingPayoutId || (payoutReferences[row.id] || '').trim().length < 4} onClick={() => void processPayout(row,'completed')} className="rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-bold text-white disabled:opacity-40">Konfirmasi transfer selesai</button>}
+                  <button disabled={!!actingPayoutId || (payoutNotes[row.id] || '').trim().length < 10} onClick={() => void processPayout(row,'rejected')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[10px] font-bold text-rose-800 disabled:opacity-40">Tolak permintaan</button>
+                  {row.payout_status === 'processing' && <button disabled={!!actingPayoutId || (payoutNotes[row.id] || '').trim().length < 10} onClick={() => void processPayout(row,'failed')} className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-[10px] font-bold text-amber-900 disabled:opacity-40">Tandai gagal</button>}
+                </div>
+                {actingPayoutId === row.id && <p className="mt-2 text-[10px] text-slate-500">Menyimpan keputusan Finance...</p>}
+              </> : <div className="mt-3 rounded-xl bg-slate-50 p-3 text-[10px] text-slate-600">{row.payout_reference ? 'Referensi transfer: '+row.payout_reference : ''}{row.admin_note ? ' · Catatan: '+row.admin_note : ''}</div>}
+              {payoutHistory[row.id]?.length > 0 && <div className="mt-3 rounded-xl border border-slate-100 p-3"><p className="text-[10px] font-extrabold text-slate-600">Riwayat audit</p><ol className="mt-2 space-y-2">{payoutHistory[row.id].map(item => <li key={item.id} className="border-l-2 border-violet-200 pl-3"><p className="text-[10px] font-bold text-slate-800">{item.from_status ? item.from_status+' → ' : 'Dibuat · '}{item.to_status}</p><p className="text-[9px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.actor_role}</p>{item.transfer_reference && <p className="text-[9px] text-slate-600">Ref: {item.transfer_reference}</p>}{item.note && <p className="text-[9px] text-slate-600">Catatan: {item.note}</p>}</li>)}</ol></div>}
+            </article>
+          ))}</div>
+        ) : activeQueue === 'profiles' ? (
           loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
           profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini menampilkan profil yang memiliki minimal satu layanan yang pernah disetujui, termasuk layanan yang sedang dinonaktifkan.</p></div> :
           <div className="space-y-4">{profileRows.map((profile) => (

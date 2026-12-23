@@ -366,7 +366,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           <span>Review Merchant</span>
                         </button>
                         )}
-{merchantWorkspaceAvailable && (
+{currentUser && (
                         <button
                           type="button"
                           role="menuitem"
@@ -583,7 +583,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   </>
                 )}
 
-{merchantWorkspaceAvailable && (
+{currentUser && (
                 <button
                   onClick={() => handleLinkClick('/merchant-center')}
                   className={`text-left min-h-11 px-3 py-2.5 rounded-lg text-sm font-bold transition-colors flex items-center gap-2 ${

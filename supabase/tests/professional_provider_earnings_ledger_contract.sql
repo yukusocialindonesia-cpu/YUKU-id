@@ -303,6 +303,33 @@ BEGIN
     RAISE EXCEPTION 'Project delivery must use its own revision flow and accepted deliverables must enter Finance review';
   END IF;
 
+
+  IF to_regprocedure('public.get_my_professional_provider_finance_summary()') IS NULL
+     OR NOT has_function_privilege('authenticated',
+          'public.get_my_professional_provider_finance_summary()', 'EXECUTE')
+     OR has_function_privilege('anon',
+          'public.get_my_professional_provider_finance_summary()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Provider finance summary RPC is missing or exposed to the wrong roles';
+  END IF;
+
+  IF position('auth.uid()' IN pg_get_functiondef(
+       'public.get_my_professional_provider_finance_summary()'::regprocedure)) = 0
+     OR position('provider_user_id = v_actor' IN pg_get_functiondef(
+       'public.get_my_professional_provider_finance_summary()'::regprocedure)) = 0
+     OR position('bank_account_number' IN pg_get_functiondef(
+       'public.get_my_professional_provider_finance_summary()'::regprocedure)) > 0 THEN
+    RAISE EXCEPTION 'Provider finance summary must be scoped to auth.uid() and must not expose bank account details';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_proc p
+    WHERE p.oid = 'public.get_my_professional_provider_finance_summary()'::regprocedure
+      AND p.prosecdef IS TRUE
+      AND coalesce(array_to_string(p.proconfig, ','),'') LIKE '%search_path=%'
+  ) THEN
+    RAISE EXCEPTION 'Provider finance summary must use a hardened SECURITY DEFINER search_path';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

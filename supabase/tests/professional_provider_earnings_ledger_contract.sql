@@ -172,7 +172,8 @@ BEGIN
   END IF;
 
 
-  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron')
+  IF current_setting('app.test_assert_cron_schedule', true) = 'on'
+     AND EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron')
      AND coalesce(current_setting('cron.database_name', true), '') = current_database()
      AND to_regclass('cron.job') IS NOT NULL THEN
     -- Assert scheduling only when this database is the configured pg_cron

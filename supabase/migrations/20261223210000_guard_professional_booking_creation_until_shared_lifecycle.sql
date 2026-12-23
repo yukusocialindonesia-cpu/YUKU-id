@@ -10,11 +10,19 @@ LANGUAGE plpgsql
 SET search_path = ''
 AS $function$
 BEGIN
-  IF NEW.booking_kind = 'professional_service'
-     OR (TG_OP = 'UPDATE' AND OLD.booking_kind = 'professional_service') THEN
+  -- Keep INSERT and UPDATE record access separate: OLD is undefined on INSERT.
+  IF NEW.booking_kind = 'professional_service' THEN
     RAISE EXCEPTION
       'Booking jasa profesional belum tersedia: alur pembayaran, escrow, penyelesaian, refund, dan payout belum lengkap.'
       USING ERRCODE = '55000';
+  END IF;
+
+  IF TG_OP = 'UPDATE' THEN
+    IF OLD.booking_kind = 'professional_service' THEN
+      RAISE EXCEPTION
+        'Booking jasa profesional belum tersedia: perubahan jenis booking tidak diizinkan.'
+        USING ERRCODE = '55000';
+    END IF;
   END IF;
 
   RETURN NEW;

@@ -397,3 +397,13 @@ No Production settings, database records, or deployed functions were changed by 
 
 ## Xendit retirement update — 27 Nov 2026
 New checkout and server-side settlement allow only manual QRIS and bank transfer. Historical provider values/rows remain for read compatibility. Legacy pending Xendit bookings must be handled by YUKU Support; old payment links must not be reused. Migration `20261127190000_retire_xendit_booking_checkout.sql` is staged in source only, not applied. Full migration replay, Staging payment tests, secret/callback retirement, and release approval are still required. No Production change has been made.
+
+## Production schema reconciliation — verified 2026-12-24
+
+A read-only Production catalog query confirms that `public.bookings` already has `booking_kind` (NOT NULL, default `activity`) and these nullable professional fields: `professional_talent_service_id`, `professional_service_title_snapshot`, `professional_pricing_unit_snapshot`, `professional_quantity_snapshot`, `professional_unit_rate_snapshot`, `professional_delivery_mode_snapshot`, and `professional_provider_user_id_snapshot`.
+
+However, legacy activity columns remain NOT NULL: `activity_category_id`, `booking_mode`, `start_time`, `end_time`, `duration_hours`, `meeting_location_name`, and `hourly_rate_snapshot`. Do not create duplicate snapshot columns or assume a professional row can be inserted without synthetic activity values. Any constraint change requires a coordinated forward-only migration after all consumers and triggers are updated.
+
+Production still has explicit fail-closed guards for professional booking creation and completion. Quote acceptance currently does not create a booking/payment. Financial calculation, earning allocation, and escrow release are not yet professional-provider aware. No production writes were made during this verification.
+
+Approved operating rules: provider requests completion; Customer confirms; no response after 24 hours means funds stay held and the case goes to Admin/Support (no automatic completion/release). Per-day uses whole calendar days in the booking-selected, snapshotted timezone. Project stays quote-only until its full deliverable/revision/acceptance/dispute/refund lifecycle is implemented. Professional fee is 20% YUKU / 80% provider, internal-only. Existing activity behavior must remain unchanged.

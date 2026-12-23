@@ -170,7 +170,7 @@ BEGIN
     RAISE EXCEPTION 'The 20 percent YUKU platform fee constraint must use the same integer rounding as the legacy booking ledger.';
   END IF;
 
-  IF position('professional_service' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
+  IF position('professional_service' IN lower(pg_get_functiondef('public.process_escrow_release()'::regprocedure))) = 0
      OR position('professional_provider_earnings' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
      OR position('talent_earnings' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
      OR position('professional_provider_id_snapshot' IN pg_get_functiondef('public.process_escrow_release()'::regprocedure)) = 0
@@ -178,16 +178,16 @@ BEGIN
     RAISE EXCEPTION 'Escrow release must route Professional Services to the snapshotted provider ledger and preserve legacy Talent behavior with dispute checks.';
   END IF;
 
-  IF position('professional_service' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+  IF position('professional_service' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge missing Professional Services branch.';
   END IF;
-  IF position('professional_provider_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+  IF position('professional_provider_earnings' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge missing Professional Provider earnings target.';
   END IF;
-  IF position('professional_provider_id_snapshot' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+  IF position('professional_provider_id_snapshot' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge missing immutable provider snapshot validation.';
   END IF;
-  IF position('talent_earnings' IN pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure)) = 0 THEN
+  IF position('talent_earnings' IN lower(pg_get_functiondef('public.auto_generate_booking_financial_ledgers()'::regprocedure))) = 0 THEN
     RAISE EXCEPTION 'Payment ledger bridge must preserve legacy Talent ledger branch.';
   END IF;
   IF NOT EXISTS (

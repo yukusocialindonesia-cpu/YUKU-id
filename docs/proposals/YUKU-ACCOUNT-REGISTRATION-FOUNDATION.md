@@ -82,7 +82,7 @@ Standardize the explicit `onboarding_intent` values:
 
 PR #1592 aligns the Talent page to send `onboarding_intent: talent` in both signup branches without changing the existing `become_talent()` flow.
 
-Browser local storage may carry a selected path into the signup form before authentication. It must not override the persisted `registration_type` during login or grant access.
+Browser local storage may carry an explicit, one-time navigation intent for an additional capability application (for example, an existing Customer choosing Merchant). Login consumes and clears that marker; it only selects the next application page and never grants access. Persisted `registration_type` remains the canonical original signup identity.
 
 ## 4. Login and navigation contract
 
@@ -114,7 +114,7 @@ Existing profiles, bookings, payment records, identity evidence, merchant owners
 2. **Production trigger:** `handle_new_user()` now allow-lists onboarding intent and persists it; initial role/status/customer-profile behavior remains unchanged.
 3. **Frontend types and login:** add the database type and route login using the persisted registration type; CI and runtime verification remain outstanding.
 4. **Signup pages:** merged PR #1592 sends explicit intent for Pelanggan, Talent, Profesional and Merchant.
-5. **Login continuation:** use persisted registration type as the source of truth. Only accounts explicitly marked `legacy` may use their historical Auth metadata/draft as a routing fallback; browser local-storage markers are not used for post-login routing.
+5. **Login continuation:** persisted registration type is the source of truth for original signup identity. Historical Auth metadata is only a fallback for `legacy` accounts. A one-time browser marker may resume an explicitly selected additional capability application, is consumed at login, and never grants authorization.
 6. **UI labels:** render Pelanggan/Talent/Profesional/Merchant according to registration type and available workspaces, not by blindly printing the internal `role`.
 7. **Runtime verification:** create one fresh test account for each of the four paths, complete email confirmation and login, verify correct continuation and capabilities; test a legacy user and all Admin safeguards.
 8. **Production follow-up:** schema and trigger are already live by explicit request. Do not claim end-to-end completion until signup/login tests pass for all five account types.

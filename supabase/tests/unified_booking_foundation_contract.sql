@@ -12,15 +12,16 @@ BEGIN
     RAISE EXCEPTION 'Unified booking prerequisites are missing.';
   END IF;
 
-  SELECT column_default, attnotnull
+  SELECT cols.column_default, a.attnotnull
     INTO v_default, v_not_null
-  FROM pg_attribute a
-  JOIN pg_class c ON c.oid = a.attrelid
-  JOIN pg_namespace n ON n.oid = c.relnamespace
-  WHERE n.nspname = 'public'
-    AND c.relname = 'bookings'
-    AND a.attname = 'booking_kind'
-    AND NOT a.attisdropped;
+  FROM information_schema.columns cols
+  JOIN pg_attribute a
+    ON a.attrelid = 'public.bookings'::regclass
+   AND a.attname = cols.column_name
+   AND NOT a.attisdropped
+  WHERE cols.table_schema = 'public'
+    AND cols.table_name = 'bookings'
+    AND cols.column_name = 'booking_kind';
 
   IF v_default IS NULL OR position('activity' IN v_default) = 0 OR NOT v_not_null THEN
     RAISE EXCEPTION 'booking_kind must default to activity and be NOT NULL.';

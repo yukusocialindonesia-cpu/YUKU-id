@@ -21,7 +21,13 @@ BEGIN
   IF NOT has_function_privilege('authenticated','public.create_professional_quote_request(uuid,text)','EXECUTE')
      OR NOT has_function_privilege('authenticated','public.submit_professional_quote_offer(uuid,bigint,text,timestamp with time zone)','EXECUTE')
      OR NOT has_function_privilege('authenticated','public.accept_professional_quote_offer(uuid)','EXECUTE')
-     OR has_function_privilege('anon','public.create_professional_quote_request(uuid,text)','EXECUTE') THEN
+     OR NOT has_function_privilege('authenticated','public.decline_professional_quote_request(uuid,text)','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.withdraw_professional_quote_request(uuid)','EXECUTE')
+     OR has_function_privilege('anon','public.create_professional_quote_request(uuid,text)','EXECUTE')
+     OR has_function_privilege('anon','public.submit_professional_quote_offer(uuid,bigint,text,timestamp with time zone)','EXECUTE')
+     OR has_function_privilege('anon','public.accept_professional_quote_offer(uuid)','EXECUTE')
+     OR has_function_privilege('anon','public.decline_professional_quote_request(uuid,text)','EXECUTE')
+     OR has_function_privilege('anon','public.withdraw_professional_quote_request(uuid)','EXECUTE') THEN
     RAISE EXCEPTION 'Quote RPC grants are missing or too broad.';
   END IF;
 

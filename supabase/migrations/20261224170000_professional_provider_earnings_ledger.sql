@@ -73,8 +73,10 @@ BEGIN
 
   IF NEW.gross_earning <> v_booking.gross_amount
      OR NEW.platform_fee_amount <> v_booking.platform_fee_amount
-     OR NEW.net_earning <> v_booking.talent_gross_share THEN
-    RAISE EXCEPTION 'Nilai ledger harus sama dengan snapshot keuangan booking Profesional.'
+     OR NEW.net_earning <> v_booking.talent_gross_share
+     OR NEW.platform_fee_amount <> round(NEW.gross_earning * 0.20)::bigint
+     OR NEW.net_earning <> NEW.gross_earning - round(NEW.gross_earning * 0.20)::bigint THEN
+    RAISE EXCEPTION 'Ledger Profesional harus sama dengan snapshot booking dan pembagian 20%% YUKU / 80%% penyedia.'
       USING ERRCODE = '23514';
   END IF;
 

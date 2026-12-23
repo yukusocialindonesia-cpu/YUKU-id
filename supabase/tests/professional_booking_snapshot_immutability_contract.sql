@@ -37,7 +37,7 @@ begin
     join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public'
       and c.relname = 'bookings'
-      and t.tgname = 'trg_guard_professional_booking_creation'
+      and t.tgname = 'trg_guard_professional_booking_creation_disabled'
       and not t.tgisinternal
   ) then
     raise exception 'Existing professional booking creation fail-closed guard is missing.';

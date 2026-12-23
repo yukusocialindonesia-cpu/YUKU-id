@@ -102,3 +102,7 @@ Add the corresponding FK and a strict exactly-one-source check. Retain positive 
 - No fake Talent profile, duplicate wallet, or second payment provider is introduced.
 - No Android or mobile-web UI changes are part of the database foundation.
 - Do not claim payout verification until a bank-account ownership verification process is implemented and tested.
+
+## Approved professional completion gate (Product decision, 2026-12-23)
+
+Professional provider earnings remain held until the customer explicitly confirms that the booked service was completed. A provider completion submission is only a request for customer confirmation, not an escrow-release event. No timer, scheduled end, provider-only action, or customer silence may auto-release funds. Active disputes and refund holds block release. The confirmation actor/time and completion evidence must be auditable, and the release operation must be idempotent. This rule applies to direct hourly/session/day services; project checkout remains disabled until its separate acceptance/revision/dispute lifecycle is implemented. Existing Talent/activity completion and payout behavior must remain unchanged.

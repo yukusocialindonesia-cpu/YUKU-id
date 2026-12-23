@@ -245,3 +245,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_provider_earnings_ledger_contract.sql
+
+      - name: Run Professional booking chat participant contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_booking_chat_participant_contract.sql

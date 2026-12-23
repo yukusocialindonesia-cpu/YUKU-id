@@ -910,3 +910,68 @@ BEGIN
   END IF;
 END;
 $project_ledger$;
+
+
+-- Project-order delivery, 24-hour routing, and Finance-only escrow release.
+DO $project_delivery$
+DECLARE
+  v_submit text;
+  v_customer text;
+  v_router text;
+  v_finance text;
+BEGIN
+  IF to_regclass('public.professional_project_order_deliverables') IS NULL
+     OR to_regclass('public.professional_project_order_deliverable_events') IS NULL THEN
+    RAISE EXCEPTION 'Professional project order deliverable tables are missing';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.buckets
+    WHERE id='professional-project-deliverables' AND public IS FALSE
+  ) THEN
+    RAISE EXCEPTION 'Professional project deliverables bucket must be private';
+  END IF;
+  IF NOT has_function_privilege('authenticated','public.submit_professional_project_order_deliverable(uuid,text,text[])','EXECUTE')
+     OR has_function_privilege('anon','public.submit_professional_project_order_deliverable(uuid,text,text[])','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.customer_decide_professional_project_order_deliverable(uuid,text,text)','EXECUTE')
+     OR has_function_privilege('anon','public.customer_decide_professional_project_order_deliverable(uuid,text,text)','EXECUTE')
+     OR has_function_privilege('authenticated','public.route_overdue_professional_project_order_reviews()','EXECUTE')
+     OR has_function_privilege('anon','public.route_overdue_professional_project_order_reviews()','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.admin_review_professional_project_order_completion(uuid,text,text)','EXECUTE')
+     OR has_function_privilege('anon','public.admin_review_professional_project_order_completion(uuid,text,text)','EXECUTE') THEN
+    RAISE EXCEPTION 'Project deliverable and escrow RPC grants are incorrect';
+  END IF;
+
+  v_submit:=lower(pg_get_functiondef('public.submit_professional_project_order_deliverable(uuid,text,text[])'::regprocedure));
+  v_customer:=lower(pg_get_functiondef('public.customer_decide_professional_project_order_deliverable(uuid,text,text)'::regprocedure));
+  v_router:=lower(pg_get_functiondef('public.route_overdue_professional_project_order_reviews()'::regprocedure));
+  v_finance:=lower(pg_get_functiondef('public.admin_review_professional_project_order_completion(uuid,text,text)'::regprocedure));
+
+  IF position('v_order.provider_id<>auth.uid()' IN v_submit)=0
+     OR position('settled_held' IN v_submit)=0
+     OR position('customer_review' IN v_submit)=0
+     OR position('interval ''24 hours''' IN v_submit)=0 THEN
+    RAISE EXCEPTION 'Provider deliverable submission must enforce ownership, held payment, and 24-hour Customer review';
+  END IF;
+  IF position('v_order.customer_id<>auth.uid()' IN v_customer)=0
+     OR position('customer_response_deadline<now()' IN v_customer)=0
+     OR position('completion_review' IN v_customer)=0
+     OR position('available_for_payout' IN v_customer)>0 THEN
+    RAISE EXCEPTION 'Customer acceptance must enforce ownership/deadline and must not release funds';
+  END IF;
+  IF position('admin_review_required' IN v_router)=0
+     OR position('customer_timeout_routed' IN v_router)=0 THEN
+    RAISE EXCEPTION 'Overdue project reviews must be routed to Admin/Support';
+  END IF;
+  IF position('has_admin_permission(''finance'')' IN v_finance)=0
+     OR position('available_for_payout' IN v_finance)=0
+     OR position('released_to_provider' IN v_finance)=0
+     OR position('disputed_hold' IN v_finance)=0 THEN
+    RAISE EXCEPTION 'Finance escrow decision must control release/hold transitions';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM cron.job WHERE jobname='professional-project-order-overdue-router'
+  ) THEN
+    RAISE EXCEPTION 'Professional project overdue review cron job is missing';
+  END IF;
+END;
+$project_delivery$;

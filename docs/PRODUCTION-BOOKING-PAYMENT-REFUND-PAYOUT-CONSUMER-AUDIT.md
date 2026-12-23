@@ -183,3 +183,23 @@ Postgres combines permissive policies with OR semantics. Removing the owner poli
 The table has RLS enabled and SELECT table privileges for anon/authenticated; the row policies are the effective boundary. The public policy calls `private.professional_provider_has_public_listing(uuid)`, which is SECURITY DEFINER, has an empty search_path and row_security=off, and returns a boolean based on provider visibility plus approved active listings. Production currently grants USAGE on schema `private` and EXECUTE on this helper (and its visibility helper) to anon/authenticated. This deserves a separate exposed-schema/RPC review: verify whether `private` is included in the PostgREST exposed schemas before treating direct RPC invocation as reachable. Do not revoke schema/function privileges until the public RLS catalogue query is regression-tested; the policy depends on this helper path.
 
 No policy, schema grant, function grant, or function body was changed.
+
+## Additional SECURITY DEFINER surface inventory (read-only, 2026-12-23)
+
+A second catalog pass found seven SECURITY DEFINER functions in schema `private` with EXECUTE granted to `anon` (and authenticated), in addition to the two public-schema helpers already reported. The exact private functions are:
+
+- `has_merchant_business_access(uuid,text[])`: checks `auth.uid()`, active account, and active membership for the requested business/roles.
+- `has_merchant_business_invitation(uuid)`: checks `auth.uid()` and a pending invitation for that user/business.
+- `is_active_approved_professional_provider(uuid)`: boolean eligibility lookup for an active user with an approved Talent profile; does not check caller identity.
+- `is_merchant_admin()`: checks `auth.uid()` and `public.is_admin()`.
+- `is_professional_talent_publicly_visible(uuid)`: boolean public eligibility check for an active, age/KTP-verified user with a complete, approved professional provider profile.
+- `is_talent_profile_publicly_visible(uuid)`: boolean public eligibility check for an active, age/KTP-verified Talent with an approved profile.
+- `professional_provider_has_public_listing(uuid)`: boolean check for a publicly eligible provider with an approved active listing and active category/subcategory.
+
+The private schema also has USAGE granted to anon/authenticated. However, SQL cannot establish whether `private` is included in the project's PostgREST **Exposed schemas** setting: `current_setting('pgrst.db_schemas', true)` is unset in this database session and does not report the Dashboard configuration. Supabase's current documentation says custom schemas are reachable through the Data API only when explicitly added to Data API **Exposed schemas**. Therefore the seven private functions are confirmed as SQL-callable by anon at the database privilege layer, but direct `/rpc` exposure is **not confirmed**. Do not report them as externally reachable until the Dashboard setting is checked.
+
+The two public-schema functions remain confirmed as callable through public RPC by anon according to the Supabase Advisor. Their boolean/Storage-path checks are still a public API surface and should be minimized or replaced only with policy-tested alternatives. Do not revoke the seven private helper grants blindly: some are called from RLS policies and membership checks. First inventory every policy/function dependency and confirm the actual exposed-schema configuration, then apply a narrow forward migration and test anonymous Talent/catalog/media and merchant membership flows.
+
+The current Security Advisor still reports: 2 anon-callable public SECURITY DEFINER functions, 94 authenticated-callable public SECURITY DEFINER functions, and 10 RLS-enabled tables without policies. The 94 count is a lint category, not proof that all 94 functions are vulnerable; each callable function requires caller/authorization review. Leaked Password Protection remains intentionally deferred per owner instruction.
+
+No Production grants, schema settings, policies, or function bodies were changed.

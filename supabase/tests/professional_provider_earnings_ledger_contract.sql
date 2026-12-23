@@ -92,6 +92,46 @@ BEGIN
     RAISE EXCEPTION 'Admin payout RPC grants are incorrect';
   END IF;
 
+
+  IF to_regclass('public.professional_completion_requests') IS NULL THEN
+    RAISE EXCEPTION 'Professional completion hand-off table is missing';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_completion_requests'
+      AND c.relrowsecurity IS TRUE
+  ) OR has_table_privilege('anon', 'public.professional_completion_requests', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_completion_requests', 'SELECT') THEN
+    RAISE EXCEPTION 'Professional completion requests must be protected from direct client access';
+  END IF;
+
+  IF to_regprocedure('public.request_professional_booking_completion(uuid,text,text[])') IS NULL
+     OR to_regprocedure('public.confirm_professional_booking_completion(uuid)') IS NULL
+     OR to_regprocedure('public.route_overdue_professional_completions_to_admin()') IS NULL THEN
+    RAISE EXCEPTION 'Professional completion lifecycle RPC functions are missing';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated',
+       'public.request_professional_booking_completion(uuid,text,text[])', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated',
+       'public.confirm_professional_booking_completion(uuid)', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.request_professional_booking_completion(uuid,text,text[])', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.confirm_professional_booking_completion(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Professional completion RPC grants are incorrect';
+  END IF;
+
+  IF NOT has_function_privilege('service_role',
+       'public.route_overdue_professional_completions_to_admin()', 'EXECUTE')
+     OR has_function_privilege('authenticated',
+       'public.route_overdue_professional_completions_to_admin()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Overdue Professional completion routing must be backend-only';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

@@ -3,6 +3,9 @@
 DO $test$
 DECLARE
   v_count integer;
+  v_status_handler text;
+  v_allocator text;
+  v_dispute_guard text;
 BEGIN
   IF to_regclass('public.professional_provider_earnings') IS NULL THEN
     RAISE EXCEPTION 'Professional provider earning subledger is missing.';
@@ -124,6 +127,33 @@ BEGIN
     SELECT pg_get_functiondef('public.guard_payout_allocation_beneficiary_foundation()'::regprocedure)
   ) NOT ILIKE '%for update%' THEN
     RAISE EXCEPTION 'Payout allocation guard must block professional source rows and enforce locked beneficiary/source ownership equality.';
+  END IF;
+
+  -- Legacy payout consumers remain Talent/Affiliate-only. A third source
+  -- must not fall through an ELSE branch and be treated as affiliate earnings.
+  SELECT pg_get_functiondef('public.handle_payout_status_update()'::regprocedure)
+    INTO v_status_handler;
+  SELECT pg_get_functiondef('public.allocate_payout_earnings_after_insert()'::regprocedure)
+    INTO v_allocator;
+  SELECT pg_get_functiondef('public.guard_payout_completion_during_dispute()'::regprocedure)
+    INTO v_dispute_guard;
+
+  IF v_status_handler NOT ILIKE '%talent_earning_id%'
+     OR v_status_handler NOT ILIKE '%affiliate_earning_id%'
+     OR v_status_handler ILIKE '%professional_provider_earning_id%' THEN
+    RAISE EXCEPTION 'Legacy payout status handler changed; provider settlement requires a reviewed beneficiary-aware rewrite.';
+  END IF;
+
+  IF v_allocator NOT ILIKE '%talent_earnings%'
+     OR v_allocator NOT ILIKE '%talent_affiliate_earnings%'
+     OR v_allocator ILIKE '%professional_provider_earnings%' THEN
+    RAISE EXCEPTION 'Legacy payout allocator must remain Talent/Affiliate-only while professional allocations are blocked.';
+  END IF;
+
+  IF v_dispute_guard NOT ILIKE '%talent_earnings%'
+     OR v_dispute_guard NOT ILIKE '%talent_affiliate_earnings%'
+     OR v_dispute_guard ILIKE '%professional_provider_earnings%' THEN
+    RAISE EXCEPTION 'Legacy dispute guard changed; provider payout must remain disabled until its own hold checks are implemented.';
   END IF;
 
   IF NOT EXISTS (

@@ -25,7 +25,11 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   const { user, isAuthLoading } = useAuth();
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
-  const [listings, setListings] = useState<Listing[]>([]);\n  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);\n  const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});\n  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);\n  const [quoteActionError, setQuoteActionError] = useState('');
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [quoteRequests, setQuoteRequests] = useState<QuoteRequest[]>([]);
+  const [quoteDrafts, setQuoteDrafts] = useState<Record<string, QuoteDraft>>({});
+  const [quoteActionId, setQuoteActionId] = useState<string | null>(null);
+  const [quoteActionError, setQuoteActionError] = useState('');
   const [labels, setLabels] = useState<Record<string,string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -52,12 +56,16 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         .eq('provider_id', user.id).order('created_at', { ascending: false }),
       supabase.from('professional_service_categories')
         .select('professional_service_subcategories(id,title)'),
+      supabase.from('professional_service_quote_requests')
+        .select('id,service_id,customer_brief,status,offer_amount,offer_message,created_at')
+        .eq('provider_id', user.id).order('created_at', { ascending: false }),
     ]);
     const failed = [profileResult.error, applicationResult.error, listingResult.error, categoryResult.error, quoteResult.error].filter(Boolean);
     if (failed.length) setError('Sebagian data dashboard belum berhasil dimuat. Tekan Muat ulang untuk mencoba lagi.');
     setProfile(profileResult.data as ProviderProfile | null);
     setApplications((applicationResult.data || []) as Application[]);
-    setListings((listingResult.data || []) as Listing[]);\n    setQuoteRequests((quoteResult.data || []) as QuoteRequest[]);
+    setListings((listingResult.data || []) as Listing[]);
+    setQuoteRequests((quoteResult.data || []) as QuoteRequest[]);
     const nextLabels: Record<string,string> = {};
     (categoryResult.data || []).forEach((category: any) => (category.professional_service_subcategories || []).forEach((item: ServiceLabel) => { nextLabels[item.id] = item.title; }));
     setLabels(nextLabels);

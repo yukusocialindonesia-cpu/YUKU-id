@@ -403,9 +403,25 @@ BEGIN
     RAISE EXCEPTION 'Professional quote acceptance RPC is missing';
   END IF;
 
+  -- Load the actual deployed function definition before normalizing it.
+  -- A NULL/uninitialized value would make POSITION checks evaluate to NULL
+  -- and silently skip every acceptance security assertion.
+  v_quote_accept_definition := pg_get_functiondef(
+    'public.accept_professional_quote_offer(uuid)'::regprocedure
+  );
+
+  IF v_quote_accept_definition IS NULL THEN
+    RAISE EXCEPTION 'Professional quote acceptance function definition could not be loaded';
+  END IF;
+
   -- Normalize whitespace and case because pg_get_functiondef formatting can
   -- differ between local Supabase/PostgreSQL and Production.
-  v_quote_accept_definition := lower(regexp_replace(v_quote_accept_definition, '\\s+', '', 'g'));
+  v_quote_accept_definition := lower(regexp_replace(
+    v_quote_accept_definition,
+    '[[:space:]]+',
+    '',
+    'g'
+  ));
 
   IF position('auth.uid()' IN v_quote_accept_definition) = 0
      OR position('v_quote.customer_id<>auth.uid()' IN v_quote_accept_definition) = 0

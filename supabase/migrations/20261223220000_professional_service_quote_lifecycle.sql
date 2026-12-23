@@ -94,6 +94,7 @@ begin
   join public.users u on u.id = p.user_id
   where s.id = p_service_id
     and s.approval_status = 'approved' and s.is_active is true
+    and s.pricing_unit = 'per_project'
     and p.review_status = 'approved'
     and p.is_profile_complete is true
     and u.account_status::text = 'active'

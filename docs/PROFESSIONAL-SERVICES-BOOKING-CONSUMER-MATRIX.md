@@ -602,3 +602,8 @@ Added a dedicated conversation path for `professional_project_orders`, rather th
 - Added `professional_project_order_chat_contract.sql` and wired it into disposable Supabase migration CI. The contract checks RLS, parent-table privilege isolation, lifecycle predicates, notification routing/privacy, and trigger presence.
 
 This is branch-only and awaits full Supabase replay and web/Android CI. It does not enable shared Professional booking checkout or alter Activity chat. Professional project-order chat is not deployed to Production.
+
+
+### Chat retention after project-order closure
+
+The separate project-order conversation remains readable after terminal cancellation, refund, partial refund, or completion for recordkeeping. Sending is disabled for those terminal states. RLS enforces this server-side through the access predicate; the UI mirrors it only for presentation. This does not permit changes to closed order status or financial records.

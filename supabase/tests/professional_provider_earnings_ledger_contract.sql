@@ -44,6 +44,54 @@ BEGIN
     RAISE EXCEPTION 'Professional earnings ledger must validate its booking beneficiary and financial snapshots';
   END IF;
 
+
+  IF to_regclass('public.professional_provider_payout_requests') IS NULL
+     OR to_regclass('public.professional_provider_payout_allocations') IS NULL THEN
+    RAISE EXCEPTION 'Professional provider payout tables are missing';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_provider_payout_requests'
+      AND c.relrowsecurity IS TRUE
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public'
+      AND c.relname = 'professional_provider_payout_allocations'
+      AND c.relrowsecurity IS TRUE
+  ) THEN
+    RAISE EXCEPTION 'Professional payout tables must have RLS enabled';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.professional_provider_payout_requests', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_requests', 'SELECT')
+     OR has_table_privilege('anon', 'public.professional_provider_payout_allocations', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.professional_provider_payout_allocations', 'SELECT') THEN
+    RAISE EXCEPTION 'Professional payout tables must not be directly readable by client roles';
+  END IF;
+
+  IF to_regprocedure('public.request_professional_provider_payout(bigint,text,text,text,uuid)') IS NULL
+     OR to_regprocedure('public.admin_process_professional_provider_payout(uuid,text,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'Professional provider payout RPC functions are missing';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated',
+       'public.request_professional_provider_payout(bigint,text,text,text,uuid)', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.request_professional_provider_payout(bigint,text,text,text,uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Provider payout request RPC grants are incorrect';
+  END IF;
+
+  IF NOT has_function_privilege('authenticated',
+       'public.admin_process_professional_provider_payout(uuid,text,text,text)', 'EXECUTE')
+     OR has_function_privilege('anon',
+       'public.admin_process_professional_provider_payout(uuid,text,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Admin payout RPC grants are incorrect';
+  END IF;
+
   -- Existing Activity accounting remains structurally separate and untouched.
   IF to_regclass('public.talent_earnings') IS NULL THEN
     RAISE EXCEPTION 'Existing Activity earnings ledger is missing';

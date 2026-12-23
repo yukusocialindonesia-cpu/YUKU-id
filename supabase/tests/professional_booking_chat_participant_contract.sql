@@ -63,10 +63,10 @@ BEGIN
     INTO v_function;
 
   IF v_function IS NULL
-     OR position('professional_provider_user_id_snapshot' IN v_function) = 0
-     OR position('/dashboard-jasa-profesional' IN v_function) = 0
-     OR position('/dashboard-talent' IN v_function) = 0
-     OR position('create_in_app_notification' IN v_function) = 0
+     OR lower(v_function) NOT LIKE '%professional_provider_user_id_snapshot%'
+     OR lower(v_function) NOT LIKE '%/dashboard-jasa-profesional%'
+     OR lower(v_function) NOT LIKE '%/dashboard-talent%'
+     OR lower(v_function) NOT LIKE '%create_in_app_notification%'
      THEN
     RAISE EXCEPTION 'Chat notification must route by booking kind and never include private message text.';
   END IF;

@@ -5,6 +5,7 @@ DECLARE
   v_def text;
   v_proconfig text[];
   v_prosecdef boolean;
+  v_audit text;
   v_oid oid;
 BEGIN
   SELECT public INTO v_bucket_public
@@ -83,8 +84,15 @@ BEGIN
      OR v_def NOT LIKE '%provider_user_id = auth.uid()%'
      OR v_def NOT LIKE '%ktp_verification_status%'
      OR v_def NOT LIKE '%full_legal_name%'
+     OR v_def NOT LIKE '%p_decision IS NULL%'
      OR v_def NOT LIKE '%admin_audit_logs%' THEN
     RAISE EXCEPTION 'Finance review must enforce permission, no self-approval, KTP match and audit';
+  END IF;
+  v_audit := substring(v_def FROM position('INSERT INTO public.admin_audit_logs' IN v_def));
+  IF v_audit LIKE '%bank_account_number%'
+     OR v_audit LIKE '%bank_account_holder_name%'
+     OR v_audit LIKE '%ownership_proof_path%' THEN
+    RAISE EXCEPTION 'Finance audit must not persist bank details or private evidence paths';
   END IF;
 
   SELECT pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)

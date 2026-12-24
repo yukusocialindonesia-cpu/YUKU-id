@@ -416,8 +416,6 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Teman Aktivitas</button>}
             <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
             <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
-            <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Verifikasi Identitas</button>
-            <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Riwayat Pesanan</button>
           </div>
           <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
         </section>

@@ -72,6 +72,21 @@ BEGIN
          ));
   END IF;
 
+  -- UPDATE has both USING and WITH CHECK; both must retain the Activity boundary.
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_policies p
+    WHERE p.schemaname = 'public'
+      AND p.tablename = 'booking_messages'
+      AND p.policyname = 'booking_messages_update_read_recipient'
+      AND position('booking_kind' IN lower(coalesce(p.qual, ''))) > 0
+      AND position('activity' IN lower(coalesce(p.qual, ''))) > 0
+      AND position('booking_kind' IN lower(coalesce(p.with_check, ''))) > 0
+      AND position('activity' IN lower(coalesce(p.with_check, ''))) > 0
+  ) THEN
+    RAISE EXCEPTION 'Booking message read-receipt UPDATE policy must scope both USING and WITH CHECK to Activity bookings.';
+  END IF;
+
   IF EXISTS (
     SELECT 1
     FROM public.booking_messages m

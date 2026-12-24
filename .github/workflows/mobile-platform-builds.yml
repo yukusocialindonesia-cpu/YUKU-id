@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: yuku-mobile-build-${{ github.ref }}
+  group: yuku-mobile-build-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

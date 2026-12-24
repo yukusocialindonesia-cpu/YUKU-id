@@ -20,6 +20,13 @@ BEGIN
   IF v_actor IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.users u
+    WHERE u.id = v_actor
+      AND u.account_status = 'active'::public.account_status_type
+  ) THEN
+    RAISE EXCEPTION 'Akun penyedia tidak aktif.' USING ERRCODE = '42501';
+  END IF;
 
   IF coalesce(cardinality(p_evidence_urls),0) > 10
      OR EXISTS (
@@ -130,6 +137,14 @@ BEGIN
   IF v_request.status <> 'awaiting_customer' THEN
     RAISE EXCEPTION 'Permintaan ini tidak lagi menunggu konfirmasi Customer.'
       USING ERRCODE = '55000';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.users u
+    WHERE u.id = v_actor
+      AND u.account_status = 'active'::public.account_status_type
+  ) THEN
+    RAISE EXCEPTION 'Akun Customer tidak aktif.' USING ERRCODE = '42501';
   END IF;
 
   IF now() > v_request.customer_response_deadline THEN

@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';
 
+import '../styles/professional-services-android.css';
 interface ServiceItem {
   id: string;
   title: string;

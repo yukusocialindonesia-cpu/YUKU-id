@@ -259,3 +259,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_project_order_chat_contract.sql
+
+      - name: Run Professional provider booking history RLS contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_provider_booking_history_rls_contract.sql

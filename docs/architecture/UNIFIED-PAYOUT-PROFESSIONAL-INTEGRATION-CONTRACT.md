@@ -137,3 +137,13 @@ Any migration that changes the shared aggregate must include these consumers in 
 12. Clean database replay and in-place Production upgrade both pass with all historical allocations preserved and all source constraints validated.
 
 The above is the implementation contract. No migration has been applied to Production.
+
+
+## Migration inventory checkpoint (2026-12-25)
+
+- GitHub recursive tree inspection of branch `design/unified-professional-payout-contract-20261225` returns 324 entries under `supabase/migrations/`, of which 323 are SQL migration files and one is `README.md`.
+- Supabase `list_migrations` returns 359 applied version/name records. A separate read-only query confirms all 359 remote records have non-empty `statements` arrays, with 354 distinct names.
+- The inventory is therefore not a one-to-one filename reconciliation: Production has 36 more applied version records than local SQL files, and duplicate remote names exist. Name matching alone cannot establish equivalence, order, or whether a local migration was split/combined.
+- `list_migrations` exposes version/name metadata only; the actual SQL payloads must be exported from `supabase_migrations.schema_migrations.statements` in bounded batches and compared by normalized statement content against the 323 repository files. Do not mark, delete, reorder, or replay any version based on counts or names.
+- The current Supabase branch `main` remains reported as `MIGRATIONS_FAILED`; no verified failing migration/version or branch deployment error has yet been retrieved. The unrelated SQL/log probe errors previously observed are not evidence of the branch failure cause.
+- This checkpoint is documentation only. No Production DDL, data, migration history, or payout state was modified.

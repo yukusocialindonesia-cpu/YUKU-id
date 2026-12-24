@@ -406,6 +406,51 @@ BEGIN
   ELSIF p_new_status='completed_provider_confirmed'::public.payout_status_type THEN
     IF v_status<>'processing'::public.payout_status_type THEN RAISE EXCEPTION 'Pencairan harus berstatus processing sebelum diselesaikan.'; END IF;
     IF char_length(trim(coalesce(p_provider_reference,'')))<3 THEN RAISE EXCEPTION 'Referensi transfer wajib diisi.' USING ERRCODE='22023'; END IF;
+    -- Verify every reserved allocation belongs to the beneficiary's own ledger.
+    -- Do not rely only on the allocator trigger: Finance must fail closed if rows
+    -- were altered or inserted through another privileged path.
+    IF v_beneficiary='professional' THEN
+      IF EXISTS (
+        SELECT 1 FROM public.payout_earnings_allocations
+        WHERE payout_request_id=p_payout_id
+          AND status='reserved'::public.payout_allocation_status_type
+          AND (professional_earning_id IS NULL OR talent_earning_id IS NOT NULL OR affiliate_earning_id IS NOT NULL)
+      ) OR NOT EXISTS (
+        SELECT 1 FROM public.payout_earnings_allocations
+        WHERE payout_request_id=p_payout_id
+          AND status='reserved'::public.payout_allocation_status_type
+          AND professional_earning_id IS NOT NULL
+      ) THEN
+        RAISE EXCEPTION 'Alokasi payout Profesional tidak sesuai dengan buku penghasilan penerima.' USING ERRCODE='23514';
+      END IF;
+      PERFORM 1
+      FROM public.professional_provider_earnings pe
+      JOIN public.payout_earnings_allocations a ON a.professional_earning_id=pe.id
+      WHERE a.payout_request_id=p_payout_id
+        AND a.status='reserved'::public.payout_allocation_status_type
+        AND pe.provider_user_id=(SELECT professional_provider_user_id FROM public.payout_requests WHERE id=p_payout_id)
+      FOR UPDATE OF pe;
+      IF EXISTS (
+        SELECT 1 FROM public.payout_earnings_allocations a
+        JOIN public.professional_provider_earnings pe ON pe.id=a.professional_earning_id
+        WHERE a.payout_request_id=p_payout_id
+          AND a.status='reserved'::public.payout_allocation_status_type
+          AND pe.provider_user_id IS DISTINCT FROM
+            (SELECT professional_provider_user_id FROM public.payout_requests WHERE id=p_payout_id)
+      ) THEN
+        RAISE EXCEPTION 'Alokasi payout Profesional milik penyedia lain.' USING ERRCODE='23514';
+      END IF;
+    ELSE
+      IF EXISTS (
+        SELECT 1 FROM public.payout_earnings_allocations
+        WHERE payout_request_id=p_payout_id
+          AND status='reserved'::public.payout_allocation_status_type
+          AND professional_earning_id IS NOT NULL
+      ) THEN
+        RAISE EXCEPTION 'Alokasi penghasilan Profesional tidak dapat digunakan untuk payout Talent.' USING ERRCODE='23514';
+      END IF;
+    END IF;
+
     SELECT coalesce(sum(allocated_amount),0)::bigint INTO v_allocated
     FROM public.payout_earnings_allocations
     WHERE payout_request_id=p_payout_id AND status='reserved'::public.payout_allocation_status_type;

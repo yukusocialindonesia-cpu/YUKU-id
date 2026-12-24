@@ -70,6 +70,22 @@ BEGIN
     RETURN v_existing.id;
   END IF;
 
+  -- Preserve the prior integrity guard without locking a row owned by another
+  -- principal. The booking itself is already locked and verified as ours.
+  IF EXISTS (
+    SELECT 1
+    FROM public.professional_completion_requests
+    WHERE booking_id = p_booking_id
+      AND status NOT IN ('admin_rejected','withdrawn')
+      AND (
+        provider_user_id IS DISTINCT FROM v_actor
+        OR customer_user_id IS DISTINCT FROM v_booking.customer_id
+      )
+  ) THEN
+    RAISE EXCEPTION 'Data permintaan penyelesaian tidak cocok dengan booking.'
+      USING ERRCODE = '42501';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM public.payments p
     WHERE p.booking_id = p_booking_id

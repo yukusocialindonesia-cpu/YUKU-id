@@ -50,8 +50,11 @@ begin
     raise exception 'public review RPC must not return raw booking/customer identifiers';
   end if;
   if v_definition not ilike '%r.is_visible is true%'
-     or v_definition not ilike '%private.is_talent_publicly_visible%' then
-    raise exception 'public review RPC must enforce visible reviews and public Talent eligibility';
+     or v_definition not ilike '%private.is_talent_profile_publicly_visible%'
+     or v_definition not ilike '%public.talent_services%'
+     or v_definition not ilike '%ts.approval_status = ''approved''%'
+     or v_definition not ilike '%ts.is_active is true%' then
+    raise exception 'public review RPC must enforce visible reviews, approved profile, and approved active Talent service';
   end if;
 
   -- Preserve authenticated Booking History access and owner/Admin Talent profile reads.

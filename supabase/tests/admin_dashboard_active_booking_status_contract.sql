@@ -25,8 +25,18 @@ BEGIN
     RAISE EXCEPTION 'Booking status enum is missing expected active/completed states: %', v_enum_labels;
   END IF;
 
-  IF v_definition ILIKE '%status = ''confirmed''%' THEN
-    RAISE EXCEPTION 'Admin overview still compares against the invalid booking status confirmed.';
+  IF v_definition ILIKE '%status = ''confirmed''%'
+     OR v_definition ILIKE '%payout_status = ''paid''%' THEN
+    RAISE EXCEPTION 'Admin overview still compares against an invalid booking or payout status literal.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_type t JOIN pg_enum e ON e.enumtypid=t.oid
+    JOIN pg_namespace n ON n.oid=t.typnamespace
+    WHERE n.nspname='public' AND t.typname='payout_status_type'
+      AND e.enumlabel='completed_provider_confirmed'
+  ) OR v_definition NOT ILIKE '%completed_provider_confirmed%' THEN
+    RAISE EXCEPTION 'Admin overview paid-payout metric does not use the valid completed payout state.';
   END IF;
 
   IF v_definition NOT ILIKE '%confirmed_by_talent%'

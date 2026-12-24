@@ -141,6 +141,25 @@ BEGIN
     RAISE EXCEPTION 'Missing verified destination trigger on shared payout requests';
   END IF;
 
+  -- The request RPC must enforce Finance-verified bank details and KTP identity.
+  SELECT pg_get_functiondef('public.request_professional_payout(bigint,uuid)'::regprocedure)
+    INTO v_def;
+  IF position('status=''verified''' IN lower(v_def))=0
+     OR position('ktp_verification_status' IN lower(v_def))=0
+     OR position('full_legal_name' IN lower(v_def))=0
+     OR position('is_verified_18' IN lower(v_def))=0
+     OR position('review_status' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional payout request does not enforce verified destination, KTP name, age and provider approval';
+  END IF;
+
+  -- Legacy Finance UI actions must map paid to the shared completion status.
+  SELECT pg_get_functiondef('public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)
+    INTO v_def;
+  IF position('completed_provider_confirmed' IN lower(v_def))=0
+     OR position('admin_process_payout' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional Finance adapter does not use the shared payout processor';
+  END IF;
+
   -- Notifications must be beneficiary-aware and route Professional users separately.
   SELECT pg_get_functiondef('public.notify_on_payout_status_change()'::regprocedure)
     INTO v_def;

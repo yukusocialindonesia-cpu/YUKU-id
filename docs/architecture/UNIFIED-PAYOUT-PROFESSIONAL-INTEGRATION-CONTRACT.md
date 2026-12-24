@@ -1,0 +1,78 @@
+# Unified payout integration contract — Professional source
+
+Date: 2026-12-25
+Status: design/implementation gate; not executable migration.
+
+## Decision
+
+Professional provider payouts must use the existing `payout_requests` aggregate and `payout_earnings_allocations`. Do not merge the separate Professional payout tables into production behavior, do not copy balances, and do not create a second wallet/state machine. Preserve the existing Talent and Affiliate source paths.
+
+## Verified Production facts
+
+Read-only inspection of project `sbqvltqzzcsqzijgumld` on 2026-12-25:
+
+| Relation | Exact rows |
+|---|---:|
+| public.bookings | 3 |
+| public.payments | 2 |
+| public.talent_earnings | 2 |
+| public.talent_affiliate_earnings | 0 |
+| public.payout_requests | 0 |
+| public.payout_earnings_allocations | 0 |
+| public.professional_provider_earnings | 0 |
+| public.professional_provider_payout_requests | 0 |
+| public.professional_provider_payout_allocations | 0 |
+
+The two Talent earnings rows are real data and must remain untouched.
+
+Current shared allocation table has nullable `talent_earning_id` and `affiliate_earning_id`; it has no Professional source column or exactly-one-source constraint. Shared payout requests are Talent-shaped (`talent_id NOT NULL`) and have no provider beneficiary discriminator. The shared allocation and payout-status triggers only lock/update Talent and Affiliate ledgers. The Professional request RPC instead writes Professional request/allocation tables and reads the separate Professional earnings ledger.
+
+## Required additive schema design
+
+1. Add a Professional source reference to `payout_earnings_allocations`, e.g. nullable `professional_earning_id` referencing `professional_provider_earnings(id)` with RESTRICT deletion.
+2. Add a validated exactly-one-source constraint across `talent_earning_id`, `affiliate_earning_id`, and `professional_earning_id`. Before validating, scan and reject any legacy row with zero or multiple sources. Never silently repair financial rows.
+3. Generalize `payout_requests` beneficiary identity without changing historical Talent semantics: add a beneficiary-kind discriminator and nullable Professional provider user ID; retain Talent ID for existing Talent requests. Relax Talent ID NOT NULL only in the same migration that adds and validates an exactly-one-beneficiary check. Existing rows must remain Talent beneficiaries.
+4. Do not put bank account values in new logs or audit payloads. Reuse the already Finance-verified Professional payout destination. The request must snapshot destination ID and only the minimum immutable display/reference fields required by Finance; the account holder name must still match verified KTP legal name.
+5. Keep Affiliate earnings associated with the existing Talent beneficiary rules; do not let Professional requests allocate Affiliate rewards or vice versa.
+6. Retire the separate Professional payout request/allocation workflow only after the unified path has been deployed, regression-tested, and all readers/writers switched. Keep legacy tables read-only for an agreed compatibility period; no destructive drop in this release.
+
+## Required function/trigger changes
+
+All changes must be in one reviewed migration sequence, with functions recreated from their current production definitions (not guessed from stale repository copies):
+
+- `validate_payout_request_before_insert`: validate beneficiary kind/identity, eligibility, minimum, verified payout destination, KTP-name match, available balance, and lock rows in deterministic order. Existing Talent validation remains behaviorally identical.
+- `allocate_payout_earnings_after_insert`: allocate only from the beneficiary's eligible source rows; include Professional only for Professional beneficiary; ensure sum of reserved allocations equals requested amount.
+- `guard_payout_completion_during_dispute`: lock and reject settlement if any reserved source row is on dispute hold, including Professional.
+- `handle_payout_status_update`: release reservations on rejected/failed and settle on provider-confirmed completion for all three source kinds; update the corresponding ledger's allocated/paid-out/status fields atomically.
+- `request_talent_payout`: preserve signature and existing Talent behavior.
+- Add a dedicated `request_professional_payout` RPC that creates a row in shared `payout_requests`, accepts only the verified Finance destination reference (not arbitrary bank details), enforces provider/KTP eligibility, uses idempotency, and reserves Professional earnings in the shared allocation table.
+- `admin_process_payout`: retain Finance-only authorization and process either beneficiary kind without exposing raw bank details.
+- Update queue/list/detail/report/dashboard readers to consume the shared payout aggregate with a source discriminator. Do not show Professional requests in Talent-only views.
+
+## Financial invariants
+
+- A Professional earning is eligible only after authoritative completion, customer acceptance or the approved timeout/review outcome, escrow release, and no open dispute/refund hold.
+- Server-side booking snapshots remain the source of truth for gross, 20% platform fee and 80% provider net; no client-provided amount is trusted.
+- Sum(reserved allocations) + sum(settled allocations) must never exceed the earning's net amount.
+- A payout request's reserved allocations must sum exactly to its amount.
+- Idempotent retries return the same request only when actor, amount, beneficiary and destination all match.
+- Rejected/failed requests release reservations exactly once; paid requests settle exactly once.
+- Professional cannot access or reserve Talent/Affiliate earnings. Talent/Affiliate behavior and historical rows remain unchanged.
+- Dispute, refund, escrow hold, disabled provider, unverified destination, and KTP-name mismatch all block a new payout or settlement as appropriate.
+
+## Required tests before enabling
+
+1. Clean migration replay from the repository's complete history in disposable Supabase.
+2. Upgrade test from current Production schema snapshot.
+3. Existing Talent request, allocation, rejection, completion, retry and dispute regression fixtures.
+4. Affiliate allocation through existing Talent beneficiary; no Professional cross-allocation.
+5. Professional verified owner, invalid owner, KTP mismatch, unverified destination, inactive provider and unauthorized Finance actor.
+6. Concurrent requests against the same Professional earnings; lock ordering and no over-allocation.
+7. Idempotent duplicate and conflicting retries.
+8. Rejection/failure release, provider-confirmed settlement, dispute-before-settlement race, refund reversal and escrow hold.
+9. Verify audit logs, RPC results, Admin queue and provider UI never expose full bank-account values.
+10. Run Activity booking/payment/escrow/refund and Talent/Affiliate payout regression suites unchanged.
+
+## Explicit release gate
+
+This document does not authorize production DDL, data migration, payout activation, or enabling Professional checkout. The separate Professional payout RPC and tables remain fail-closed until the unified implementation passes all tests and is reviewed. No Production rows or schema were changed while preparing this contract.

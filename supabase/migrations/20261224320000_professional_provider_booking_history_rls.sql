@@ -9,6 +9,7 @@ DROP POLICY IF EXISTS bookings_select_parties_or_admin ON public.bookings;
 CREATE POLICY bookings_select_parties_or_admin
 ON public.bookings
 FOR SELECT
+TO authenticated
 USING (
   (SELECT auth.uid()) = customer_id
   OR (SELECT auth.uid()) = talent_id

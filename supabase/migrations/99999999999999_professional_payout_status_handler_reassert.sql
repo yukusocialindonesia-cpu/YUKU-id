@@ -75,3 +75,5 @@ END;
 $function$;
 
 COMMIT;
+
+-- Version is intentionally greater than all legacy numbered migrations so this handler is applied last.

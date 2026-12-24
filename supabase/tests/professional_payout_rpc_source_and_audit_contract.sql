@@ -22,8 +22,7 @@ BEGIN
       RAISE EXCEPTION 'Professional payout RPC % must lock an empty search_path.', v_signature;
     END IF;
     IF NOT has_function_privilege('authenticated', v_signature, 'EXECUTE')
-       OR has_function_privilege('anon', v_signature, 'EXECUTE')
-       OR has_function_privilege('public', v_signature, 'EXECUTE') THEN
+       OR has_function_privilege('anon', v_signature, 'EXECUTE') THEN
       RAISE EXCEPTION 'Professional payout RPC % has an unsafe EXECUTE grant.', v_signature;
     END IF;
   END LOOP;

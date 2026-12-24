@@ -86,11 +86,29 @@ BEGIN
 
   SELECT qual INTO v_qual FROM pg_policies
   WHERE schemaname='public' AND tablename='professional_talent_services'
-    AND policyname='professional_talent_services_public_read';
+    AND policyname='professional_talent_services_select';
   IF v_qual IS NULL OR position('approved' IN lower(v_qual))=0
      OR position('is_active' IN lower(v_qual))=0
-     OR position('professional_provider_has_public_listing' IN lower(v_qual))=0 THEN
-    RAISE EXCEPTION 'Public Professional services must require approved active listing and eligible provider';
+     OR position('professional_provider_has_public_listing' IN lower(v_qual))=0
+     OR position('provider_id' IN lower(v_qual))=0
+     OR position('auth.uid' IN lower(v_qual))=0
+     OR position('has_admin_permission' IN lower(v_qual))=0
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_policies
+       WHERE schemaname='public' AND tablename='professional_talent_services'
+         AND policyname='professional_talent_services_select'
+         AND roles @> ARRAY['anon','authenticated']::name[]
+     )
+     OR EXISTS (
+       SELECT 1 FROM pg_policies
+       WHERE schemaname='public' AND tablename='professional_talent_services'
+         AND policyname IN (
+           'professional_talent_services_public_read',
+           'professional_talent_services_owner_read',
+           'professional_talent_services_admin_read'
+         )
+     ) THEN
+    RAISE EXCEPTION 'Professional services must preserve public, owner, and admin visibility in one consolidated policy';
   END IF;
 
   SELECT with_check INTO v_check FROM pg_policies

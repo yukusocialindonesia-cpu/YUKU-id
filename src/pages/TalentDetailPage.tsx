@@ -1038,7 +1038,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             </div>
 
             {/* Safety pledge ditempatkan tepat setelah identitas profil agar terlihat sebelum galeri dan jadwal. */}
-            {isNativeApp && (
+            {(Capacitor.isNativePlatform() || ['android', 'ios'].includes(Capacitor.getPlatform())) && (
               <div className="yuku-talent-detail-safety-pledge -mx-3 sm:mx-0">
                 <SafetyPledgeBanner />
               </div>

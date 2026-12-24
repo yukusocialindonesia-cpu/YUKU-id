@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Capacitor } from '@capacitor/core';
+import '../styles/talent-detail-android.css';
 import { Share } from '@capacitor/share';
 import {
   ArrowLeft,

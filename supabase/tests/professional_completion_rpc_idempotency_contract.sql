@@ -43,6 +43,25 @@ BEGIN
     RAISE EXCEPTION 'FAIL: Professional completion RPC execute grants must be authenticated-only';
   END IF;
 
+  IF to_regclass('public.professional_completion_requests') IS NULL
+     OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.professional_completion_requests'::regclass)
+     OR has_table_privilege('anon','public.professional_completion_requests','SELECT')
+     OR has_table_privilege('authenticated','public.professional_completion_requests','SELECT')
+     OR NOT has_table_privilege('service_role','public.professional_completion_requests','SELECT')
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_indexes
+       WHERE schemaname='public'
+         AND tablename='professional_completion_requests'
+         AND indexname='idx_professional_completion_one_active_booking'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_constraint
+       WHERE conrelid='public.professional_completion_requests'::regclass
+         AND conname='professional_completion_requests_booking_id_fkey'
+     ) THEN
+    RAISE EXCEPTION 'FAIL: completion request table must exist with RLS, private direct access, active-booking uniqueness, and booking FK';
+  END IF;
+
   RAISE NOTICE 'PASS: Professional completion idempotency and Activity isolation contract';
 END;
 $$;

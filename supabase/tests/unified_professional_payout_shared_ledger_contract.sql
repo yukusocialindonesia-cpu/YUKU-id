@@ -174,12 +174,12 @@ BEGIN
      OR position('professional_provider_earnings' IN v_def)=0 THEN
     RAISE EXCEPTION 'Shared Finance processor does not process Professional allocations';
   END IF;
-  IF position('bank_account_number' IN v_def)>0
-     AND position('bank_account_number' IN v_def)=position('bank_account_number' IN v_def) THEN
-    -- Deliberately require the function to implement explicit audit redaction.
-    IF position('old_data' IN lower(v_def))=0 OR position('new_data' IN lower(v_def))=0 THEN
-      RAISE EXCEPTION 'Finance audit path missing old/new payload handling';
-    END IF;
+  IF position('bank_account_number' IN v_def)=0
+     OR position('bank_name' IN v_def)=0
+     OR position('bank_account_holder_name' IN v_def)=0
+     OR position('old_data' IN lower(v_def))=0
+     OR position('new_data' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Finance audit path must explicitly redact all bank snapshot fields';
   END IF;
 
   -- All payout notifications must select the actual beneficiary and route.

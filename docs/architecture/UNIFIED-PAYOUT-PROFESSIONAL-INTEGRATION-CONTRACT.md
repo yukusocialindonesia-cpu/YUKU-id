@@ -147,3 +147,23 @@ The above is the implementation contract. No migration has been applied to Produ
 - `list_migrations` exposes version/name metadata only; the actual SQL payloads must be exported from `supabase_migrations.schema_migrations.statements` in bounded batches and compared by normalized statement content against the 323 repository files. Do not mark, delete, reorder, or replay any version based on counts or names.
 - The current Supabase branch `main` remains reported as `MIGRATIONS_FAILED`; no verified failing migration/version or branch deployment error has yet been retrieved. The unrelated SQL/log probe errors previously observed are not evidence of the branch failure cause.
 - This checkpoint is documentation only. No Production DDL, data, migration history, or payout state was modified.
+
+
+## Exact applied Professional payout migration records (2026-12-25)
+
+A read-only query against `supabase_migrations.schema_migrations` filtered to Professional payout migration names returned these six applied records. Each contains exactly one SQL statement; statement payload sizes below are byte counts from the stored `text[]`:
+
+| Applied Production version | Stored migration name | SQL bytes |
+|---|---|---:|
+| `20261223193809` | `professional_provider_admin_payout_queue_20261224` | 1,495 |
+| `20261223195506` | `professional_provider_payout_allocation_exact_match_20261224` | 6,072 |
+| `20261224174412` | `20261225001000_professional_provider_earnings_payout_ledger_baseline` | 6,451 |
+| `20261224191241` | `fix_professional_payout_idempotent_retry` | 6,465 |
+| `20261224191916` | `track_professional_provider_payout_rpcs` | 13,599 |
+| `20261224193229` | `professional_payout_destination_verification` | 22,703 |
+
+Important reconciliation detail: the Production version for the Professional ledger baseline is `20261224174412`, while the repository filename embeds `20261225001000`. The stored name embeds the repository timestamp/name, but the applied version is different. Therefore, migration identity must be reconciled using the stored SQL statement content, not the filename timestamp. The same content comparison is required for the other five records before any history repair.
+
+These records confirm that the separate Professional payout workflow and destination verification migrations have already been applied in Production. They do not mean the shared payout integration is implemented: the live aggregate remains Talent-shaped and the Professional workflow still has separate request/allocation tables. Do not reapply these six migrations or use `migration repair` to rename versions without a complete statement-level equivalence check.
+
+This query was read-only. No Production schema, data, balances, payout requests, or migration records were modified.

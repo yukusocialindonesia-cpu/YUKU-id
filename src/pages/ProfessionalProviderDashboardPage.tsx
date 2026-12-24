@@ -6,6 +6,7 @@ import { AppRoute } from '../types/navigation';
 import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { ProfessionalProjectOrderChat } from '../components/professional/ProfessionalProjectOrderChat';
+import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; avatar_url: string | null; is_profile_complete: boolean; review_status: string; }
@@ -380,6 +381,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
+
+      <ProfessionalBookingHistory roleFilter="talent" />
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <h2 className="text-sm font-extrabold text-slate-900">Pesanan proyek profesional</h2>

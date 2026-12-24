@@ -1,0 +1,127 @@
+-- Contract assertions for unified Professional payouts.
+-- Run only after the unified payout migration is applied to a disposable/staging DB.
+-- This file intentionally performs no writes and creates no fixtures or balances.
+
+DO $contract$
+DECLARE
+  v_def text;
+BEGIN
+  -- Shared request discriminator and beneficiary identity.
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='payout_requests'
+      AND column_name='beneficiary_kind'
+  ) THEN
+    RAISE EXCEPTION 'Missing payout_requests.beneficiary_kind';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='payout_requests'
+      AND column_name='professional_provider_user_id'
+  ) THEN
+    RAISE EXCEPTION 'Missing payout_requests.professional_provider_user_id';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='payout_earnings_allocations'
+      AND column_name='professional_earning_id'
+  ) THEN
+    RAISE EXCEPTION 'Missing payout_earnings_allocations.professional_earning_id';
+  END IF;
+
+  -- A single allocation row must identify exactly one of the three source ledgers.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.payout_earnings_allocations'::regclass
+      AND conname='payout_earnings_allocations_exactly_one_source'
+      AND pg_get_constraintdef(oid) ILIKE '%professional_earning_id%'
+  ) THEN
+    RAISE EXCEPTION 'Shared payout allocation does not enforce exactly one of three source ledgers';
+  END IF;
+
+  -- Request ownership must be exclusive: legacy Talent or Professional, never both/neither.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.payout_requests'::regclass
+      AND conname='payout_requests_exactly_one_beneficiary'
+  ) THEN
+    RAISE EXCEPTION 'Missing exactly-one-beneficiary constraint';
+  END IF;
+
+  -- The Professional source must be protected by an FK and request-scoped uniqueness.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.payout_earnings_allocations'::regclass
+      AND contype='f'
+      AND pg_get_constraintdef(oid) ILIKE '%professional_provider_earnings%'
+  ) THEN
+    RAISE EXCEPTION 'Missing Professional earning foreign key on shared allocations';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname='public'
+      AND indexname='uq_payout_professional_earning_alloc'
+  ) THEN
+    RAISE EXCEPTION 'Missing Professional earning allocation uniqueness index';
+  END IF;
+
+  -- Public RPC surface: request, shared Finance processor, and provider summary.
+  IF to_regprocedure('public.request_professional_payout(bigint,uuid)') IS NULL THEN
+    RAISE EXCEPTION 'Missing request_professional_payout(bigint,uuid)';
+  END IF;
+  IF to_regprocedure('public.admin_process_payout(uuid,payout_status_type,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'Shared Finance processor signature changed unexpectedly';
+  END IF;
+
+  -- The critical shared trigger functions must contain Professional source handling.
+  SELECT pg_get_functiondef('public.allocate_payout_earnings_after_insert()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earnings' IN v_def)=0
+     OR position('professional_earning_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared allocator does not allocate Professional earnings';
+  END IF;
+
+  SELECT pg_get_functiondef('public.handle_payout_status_update()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earnings' IN v_def)=0
+     OR position('professional_earning_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared payout status handler does not release/settle Professional earnings';
+  END IF;
+
+  SELECT pg_get_functiondef('public.guard_payout_completion_during_dispute()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earnings' IN v_def)=0
+     OR position('professional_earning_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared dispute guard does not protect Professional allocations';
+  END IF;
+
+  -- Professional payout history must read from the shared aggregate.
+  SELECT pg_get_functiondef('public.get_my_professional_provider_finance_summary()'::regprocedure)
+    INTO v_def;
+  IF position('payout_requests' IN v_def)=0
+     OR position('professional_provider_payout_requests' IN v_def)>0 THEN
+    RAISE EXCEPTION 'Professional finance summary still reads the isolated payout request table';
+  END IF;
+
+  -- Professional queue must read shared requests and not expose full bank account numbers.
+  SELECT pg_get_functiondef('public.admin_list_professional_provider_payouts()'::regprocedure)
+    INTO v_def;
+  IF position('payout_requests' IN v_def)=0
+     OR position('professional_provider_payout_requests' IN v_def)>0 THEN
+    RAISE EXCEPTION 'Professional Finance queue still reads the isolated payout request table';
+  END IF;
+  IF position('bank_account_number' IN v_def)>0
+     AND position('right(' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional Finance queue appears to return unmasked account numbers';
+  END IF;
+
+  -- Notifications must be beneficiary-aware and route Professional users separately.
+  SELECT pg_get_functiondef('public.notify_on_payout_status_change()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_user_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Payout status notification is not beneficiary-aware';
+  END IF;
+
+  RAISE NOTICE 'Unified Professional payout contract assertions passed.';
+END;
+$contract$;

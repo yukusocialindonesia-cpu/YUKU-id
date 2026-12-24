@@ -564,6 +564,13 @@ BEGIN
   IF p_idempotency_key IS NULL THEN RAISE EXCEPTION 'Kunci idempotensi wajib tersedia.' USING ERRCODE='22023'; END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended(p_idempotency_key::text,0));
 
+  -- Resolve the currently Finance-verified destination before idempotency lookup,
+  -- so retries compare against a populated, current destination snapshot.
+  SELECT * INTO d FROM public.professional_provider_payout_destinations
+  WHERE provider_user_id=v_actor AND status='verified'
+  ORDER BY reviewed_at DESC,id DESC LIMIT 1 FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Rekening pencairan harus diverifikasi Finance.' USING ERRCODE='42501'; END IF;
+
   SELECT * INTO v_existing FROM public.payout_requests
   WHERE idempotency_key=p_idempotency_key FOR UPDATE;
   IF FOUND THEN
@@ -578,11 +585,6 @@ BEGIN
     END IF;
     RETURN v_existing.id;
   END IF;
-
-  SELECT * INTO d FROM public.professional_provider_payout_destinations
-  WHERE provider_user_id=v_actor AND status='verified'
-  ORDER BY reviewed_at DESC,id DESC LIMIT 1 FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'Rekening pencairan harus diverifikasi Finance.' USING ERRCODE='42501'; END IF;
 
   SELECT ui.full_legal_name INTO v_legal_name
   FROM public.user_identities ui

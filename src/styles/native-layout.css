@@ -388,15 +388,19 @@ html {
   background-image: none !important;
 }
 
-/* Native Beranda uses the neutral canvas; content layers stay transparent. */
+/* Native Beranda keeps iOS canvas behavior; Android gets one opaque white
+   canvas so transparent page layers cannot expose the gray shell after
+   returning from Jelajah. */
 .native-app body:has(.yuku-app-shell.yuku-route-home) {
   background-image: none !important;
 }
-.native-app body:has(.yuku-app-shell.yuku-route-home) #root,
-.native-app body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell,
-.native-app body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell > main,
-.native-app .yuku-app-home {
-  background: transparent !important;
+.native-android body:has(.yuku-app-shell.yuku-route-home) #root,
+.native-android body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell,
+.native-android body:has(.yuku-app-shell.yuku-route-home) .yuku-app-shell > main,
+.native-android body:has(.yuku-app-shell.yuku-route-home) .yuku-app-home {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
 }
 /* Legacy homepage decoration stays disabled in the current solid-canvas design. */
 .native-app .yuku-app-home::before {
@@ -677,11 +681,8 @@ html:not(.native-app) .yuku-app-home {
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
-    /* Geometry only. The shared ActivityCategoryIconTile owns the visual
-       treatment (purple surface, white glyph, border and raised shadow). */
-    width: 36px !important;
-    height: 36px !important;
-    flex: 0 0 36px !important;
+    /* Positional alignment only; the final tile dimensions are defined once
+       in the consolidated mobile-web category block below. */
     top: 0 !important;
     transform: none !important;
   }
@@ -693,15 +694,6 @@ html:not(.native-app) .yuku-app-home {
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
     top: 0 !important;
-    min-height: 32px !important;
-    font-size: 12px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories h2::after {
-    width: 24px !important;
-    height: 4px !important;
-    margin-left: 10px !important;
-    background: linear-gradient(90deg, #6819C8, #C58AF4) !important;
   }
 }
 
@@ -740,18 +732,6 @@ html:not(.native-app) .yuku-app-home {
 
 
 
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:first-child {
-    width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    flex: 0 0 34px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories button.group > span:last-child {
-    min-height: 30px !important;
-    font-size: 11px !important;
-  }
 
   html:not(.native-app) .yuku-app-home .yuku-home-activity-categories > section {
     padding-top: 0 !important;

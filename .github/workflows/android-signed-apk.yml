@@ -153,6 +153,13 @@ jobs:
               --target "$GITHUB_SHA" \
               --latest=false
           fi
+          # Keep the stable tag and release metadata aligned with the exact source used for this APK.
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/android-latest" \
+            -f sha="$GITHUB_SHA" \
+            -F force=true
+          RELEASE_ID="$(gh release view android-latest --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)"
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" \
+            -f target_commitish="$GITHUB_SHA"
           gh release upload android-latest YUKU-Android.apk \
             --repo "$GITHUB_REPOSITORY" \
             --clobber

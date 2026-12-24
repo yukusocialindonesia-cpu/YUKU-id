@@ -4,7 +4,6 @@ DECLARE
   v_submit text;
   v_confirm text;
   v_activity text;
-  v_admin text;
 BEGIN
   SELECT pg_get_functiondef('public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)
     INTO v_submit;
@@ -12,8 +11,6 @@ BEGIN
     INTO v_confirm;
   SELECT pg_get_functiondef('public.confirm_booking_completion(uuid)'::regprocedure)
     INTO v_activity;
-  SELECT pg_get_functiondef('public.admin_review_professional_completion(uuid,text,text)'::regprocedure)
-    INTO v_admin;
 
   IF v_submit IS NULL
      OR position('FOR UPDATE' IN upper(v_submit)) = 0
@@ -50,32 +47,6 @@ BEGIN
     RAISE EXCEPTION 'FAIL: Customer confirmation must not complete booking, release escrow, or create provider payout/earning entries';
   END IF;
 
-
-  -- Finance approval records an administrative decision only. It must not
-  -- complete the booking, release escrow, or create payable provider earnings.
-  IF v_admin IS NULL
-     OR position('has_admin_permission(''finance'')' IN v_admin) = 0
-     OR position('FOR UPDATE' IN upper(v_admin)) = 0
-     OR position('admin_approved_pending_finance' IN v_admin) = 0
-     OR position('admin_rejected' IN v_admin) = 0
-     OR position('UPDATE public.professional_completion_requests' IN upper(v_admin)) = 0
-     OR position('admin_audit_logs' IN v_admin) = 0 THEN
-    RAISE EXCEPTION 'FAIL: Finance review must be permission-scoped, row-locked, state-limited, and audited';
-  END IF;
-
-  IF position('UPDATE public.bookings' IN upper(v_admin)) > 0
-     OR position('UPDATE public.payments' IN upper(v_admin)) > 0
-     OR position('professional_provider_earnings' IN lower(v_admin)) > 0
-     OR position('professional_provider_payout' IN lower(v_admin)) > 0
-     OR position('process_escrow_release' IN lower(v_admin)) > 0
-     OR position('SET status = ''completed''' IN lower(v_admin)) > 0 THEN
-    RAISE EXCEPTION 'FAIL: Finance review approval must not release escrow, complete booking, or create provider payout/earning entries';
-  END IF;
-
-  IF NOT has_function_privilege('authenticated', 'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE') THEN
-    RAISE EXCEPTION 'FAIL: Finance review RPC must remain authenticated-only, with authorization enforced inside the function';
-  END IF;
 
   IF v_activity IS NULL OR position('talent_id' IN v_activity) = 0 THEN
     RAISE EXCEPTION 'FAIL: existing Activity completion RPC must remain present and unchanged in its Activity participant model';

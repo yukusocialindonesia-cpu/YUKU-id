@@ -28,8 +28,23 @@ BEGIN
      OR position('admin_approved_pending_finance' IN v_confirm) = 0
      OR position('admin_review_required' IN v_confirm) = 0
      OR position('Dana tetap ditahan' IN v_confirm) = 0
-     OR position('account_status' IN v_confirm) = 0 THEN
-    RAISE EXCEPTION 'FAIL: Professional confirmation must be retry-safe and preserve Admin review/held funds';
+     OR position('account_status' IN v_confirm) = 0
+     OR position('customer_response_deadline' IN v_confirm) = 0
+     OR position('now() > v_request.customer_response_deadline' IN v_confirm) = 0
+     OR position('SET status = ''admin_review_required''' IN v_confirm) = 0
+     OR position('RETURN FALSE' IN upper(v_confirm)) = 0 THEN
+    RAISE EXCEPTION 'FAIL: Professional confirmation must be retry-safe and route a missed 24-hour deadline to Admin review';
+  END IF;
+
+  -- Customer confirmation is not financial settlement: money must remain held
+  -- for a separate, explicitly authorized Finance workflow.
+  IF position('UPDATE public.bookings' IN upper(v_confirm)) > 0
+     OR position('UPDATE public.payments' IN upper(v_confirm)) > 0
+     OR position('process_escrow_release' IN lower(v_confirm)) > 0
+     OR position('professional_provider_earnings' IN lower(v_confirm)) > 0
+     OR position('professional_provider_payout' IN lower(v_confirm)) > 0
+     OR position('SET status = ''completed''' IN lower(v_confirm)) > 0 THEN
+    RAISE EXCEPTION 'FAIL: Customer confirmation must not complete booking, release escrow, or create provider payout/earning entries';
   END IF;
 
   IF v_activity IS NULL OR position('talent_id' IN v_activity) = 0 THEN

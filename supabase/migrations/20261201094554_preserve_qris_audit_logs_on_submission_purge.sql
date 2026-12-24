@@ -1,0 +1,2 @@
+ALTER TABLE public.qris_payment_audit_logs DROP CONSTRAINT qris_payment_audit_logs_submission_id_fkey;
+ALTER TABLE public.qris_payment_audit_logs ADD CONSTRAINT qris_payment_audit_logs_submission_id_fkey FOREIGN KEY (submission_id) REFERENCES public.qris_payment_submissions(id) ON DELETE SET NULL;

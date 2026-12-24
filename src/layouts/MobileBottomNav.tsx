@@ -1,6 +1,5 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { YukuUtilityIcon } from '../components/common/YukuUtilityIcon';
 import { YukuIcon } from '../components/common/YukuIcon';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
@@ -16,23 +15,15 @@ interface MobileBottomNavProps {
  * Akses akun/ruang kerja mengikuti capability pengguna; tidak ada menu drawer.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
-  const { user, role, adminAccess, accessSnapshot, isAuthLoading } = useAuth();
+  const { user, isAuthLoading } = useAuth();
   const loggedIn = Boolean(user);
-  const customerAvailable = accessSnapshot?.capabilities.customer.available ?? (role === 'customer' || role === 'talent');
-  const talentStatus = accessSnapshot?.capabilities.talent?.status ?? (role === 'talent' ? 'approved' : null);
-  const talentWorkspaceAvailable = talentStatus === 'approved';
-  const professionalStatus = accessSnapshot?.capabilities.professionalProvider?.status ?? null;
-  const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
-  const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active' || membership.status === 'invited') ?? false;
-
-  const accountRoute: AppRoute = '/profil-saya';
 
   const items = [
     { label: 'Beranda', route: '/' as AppRoute, icon: <YukuIcon name="home" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: isNativeApp ? 'Cari Teman' : 'Teman', route: '/talent' as AppRoute, icon: <YukuIcon name="explore" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: 'Komunitas', route: '/komunitas' as AppRoute, icon: <YukuIcon name="friends" className="block h-5 w-5 shrink-0" variant="plain" /> },
     ...(loggedIn ? [{ label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }] : []),
-    { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? accountRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
+    { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? '/profil-saya' as AppRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
   ];
 
   const navShell = isNativeApp

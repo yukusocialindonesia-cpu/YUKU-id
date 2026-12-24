@@ -31,7 +31,7 @@ Live read-only SQL inspection of project `sbqvltqzzcsqzijgumld` confirms the pay
 - `request_professional_provider_payout()` checks the verified payout destination and KTP name match, then reserves funds directly in the separate Professional ledger and allocation table.
 - The shared payout request path remains `request_talent_payout()`; it inserts into `payout_requests` and relies on the shared allocation trigger.
 
-These are structural facts from Production, not hypothetical PR-only concerns. No rows were modified and no migration was applied during this inspection. The current separate Professional payout path must remain disabled until it is safely reconciled; do not attempt to merge tables by copying balances or changing foreign keys in place.
+These are structural facts from Production, not hypothetical PR-only concerns. A read-only count also returned zero rows in each of these six tables at inspection time: Professional bookings, Professional earnings, Professional payout requests, Professional payout allocations, shared payout requests, and shared payout allocations. This means there is no current financial history in these queried tables to migrate, but it does not remove the need for a safe schema, trigger, RPC, RLS, UI, and regression cutover. No rows were modified and no migration was applied during this inspection. The current separate Professional payout path must remain disabled until it is safely reconciled; do not attempt to merge tables by copying balances or changing foreign keys in place.
 
 ## Safe work retained on current main
 

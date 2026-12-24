@@ -318,11 +318,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         />
       </m.div>
 
-      <m.nav aria-label="Informasi lainnya" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
-        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Mitra</button>
+      <m.nav aria-label="Informasi dan bantuan YUKU" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
+        <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="transition hover:text-[#6819C8]">Jasa Profesional</button>
+        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Merchant Partner</button>
         <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6819C8]">Cara Kerja</button>
-        <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6819C8]">Bantuan</button>
         <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6819C8]">Jadi Talent</button>
+        <button type="button" onClick={() => onNavigate('/download')} className="transition hover:text-[#6819C8]">Download Aplikasi</button>
+        <button type="button" onClick={() => onNavigate('/tentang')} className="transition hover:text-[#6819C8]">Tentang YUKU</button>
+        <button type="button" onClick={() => onNavigate('/faq')} className="transition hover:text-[#6819C8]">FAQ</button>
+        <button type="button" onClick={() => onNavigate('/bantuan')} className="transition hover:text-[#6819C8]">Pusat Bantuan</button>
+        <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="transition hover:text-[#6819C8]">Syarat & Ketentuan</button>
+        <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="transition hover:text-[#6819C8]">Kebijakan Privasi</button>
       </m.nav>
     </div>
     </LazyMotion>

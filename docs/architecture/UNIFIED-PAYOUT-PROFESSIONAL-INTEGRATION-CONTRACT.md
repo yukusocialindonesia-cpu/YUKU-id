@@ -185,3 +185,10 @@ A content recovery pass read the six Professional payout SQL payloads from the P
 The four renamed files retain their original SQL content; only their filenames were aligned to the applied version IDs. The two missing files were recreated from the SQL statements stored in `supabase_migrations.schema_migrations`. This is source-control recovery only: none of these files was executed against Production, and no migration was repaired, replayed, or reapplied.
 
 This recovery does **not** resolve the broader 359-record migration-history reconciliation and does not implement unified payout. The two recovered historical migrations also preserve the original Production behavior as-is, including legacy raw bank-detail handling; they are not a security-hardening change. The unified payout migration remains blocked on full function/trigger replacement, beneficiary-aware reads/notifications, and regression tests described above.
+
+
+## Executable contract gate added (2026-12-25)
+
+Added `supabase/tests/unified_professional_payout_shared_ledger_contract.sql`. It is a read-only post-migration assertion suite for the three-source allocation discriminator, exclusive payout beneficiary, Professional earning FK/uniqueness, shared request/settlement/dispute functions, Professional finance summary, masked Finance queue, and beneficiary-aware notifications.
+
+The test is intentionally expected to fail against the current Production schema because the unified implementation is not deployed. It has **not** been run against Production. Run it only after applying the implementation to a disposable/staging database and then run the existing Talent/Affiliate/Activity regression suites. The test file does not create rows, balances, or schema objects.

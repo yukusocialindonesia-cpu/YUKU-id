@@ -533,8 +533,13 @@ BEGIN
   SELECT * INTO v_existing FROM public.payout_requests
   WHERE idempotency_key=p_idempotency_key FOR UPDATE;
   IF FOUND THEN
-    IF v_existing.beneficiary_kind<>'professional'
-       OR v_existing.professional_provider_user_id<>v_actor OR v_existing.amount<>p_amount THEN
+    IF v_existing.beneficiary_kind IS DISTINCT FROM 'professional'
+       OR v_existing.professional_provider_user_id IS DISTINCT FROM v_actor
+       OR v_existing.amount<>p_amount
+       OR v_existing.payout_destination_id IS DISTINCT FROM d.id
+       OR v_existing.bank_name IS DISTINCT FROM d.bank_name
+       OR v_existing.bank_account_number IS DISTINCT FROM d.bank_account_number
+       OR v_existing.bank_account_holder_name IS DISTINCT FROM d.bank_account_holder_name THEN
       RAISE EXCEPTION 'Kunci idempotensi sudah digunakan untuk payout berbeda.' USING ERRCODE='23505';
     END IF;
     RETURN v_existing.id;
@@ -584,8 +589,13 @@ BEGIN
 
   IF v_id IS NULL THEN
     SELECT * INTO v_existing FROM public.payout_requests WHERE idempotency_key=p_idempotency_key FOR UPDATE;
-    IF NOT FOUND OR v_existing.beneficiary_kind<>'professional'
-      OR v_existing.professional_provider_user_id<>v_actor OR v_existing.amount<>p_amount THEN
+    IF NOT FOUND OR v_existing.beneficiary_kind IS DISTINCT FROM 'professional'
+      OR v_existing.professional_provider_user_id IS DISTINCT FROM v_actor
+      OR v_existing.amount<>p_amount
+      OR v_existing.payout_destination_id IS DISTINCT FROM d.id
+      OR v_existing.bank_name IS DISTINCT FROM d.bank_name
+      OR v_existing.bank_account_number IS DISTINCT FROM d.bank_account_number
+      OR v_existing.bank_account_holder_name IS DISTINCT FROM d.bank_account_holder_name THEN
       RAISE EXCEPTION 'Konflik kunci idempotensi payout Profesional.' USING ERRCODE='23505';
     END IF;
     RETURN v_existing.id;

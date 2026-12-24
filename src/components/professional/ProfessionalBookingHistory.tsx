@@ -3,6 +3,7 @@ import { CalendarClock, RefreshCw, AlertCircle, BriefcaseBusiness } from 'lucide
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatRupiah } from '../../utils/formatters';
+import { ProfessionalBookingChat } from './ProfessionalBookingChat';
 
 type ProfessionalBooking = {
   id: string;
@@ -132,6 +133,7 @@ export const ProfessionalBookingHistory: React.FC<Props> = ({ roleFilter }) => {
               </div>
               {schedule && <p className="mt-2 flex items-start gap-1.5 text-[10px] text-slate-600"><CalendarClock className="mt-0.5 h-3.5 w-3.5 shrink-0" />{schedule}</p>}
               <p className="mt-2 text-[9px] text-slate-400">Dibuat {new Date(booking.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} · {booking.professional_delivery_mode_snapshot === 'online' ? 'Online' : booking.professional_delivery_mode_snapshot === 'offline' ? 'Offline' : 'Hybrid'}</p>
+              <ProfessionalBookingChat bookingId={booking.id} bookingCode={booking.booking_code} partnerLabel={roleFilter === 'customer' ? 'Penyedia jasa' : 'Customer'} status={booking.status} />
             </article>
           );
         })}

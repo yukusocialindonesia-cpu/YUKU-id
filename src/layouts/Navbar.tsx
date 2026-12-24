@@ -59,14 +59,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Teman Aktivitas', href: '/talent' },
     { label: 'Jasa Profesional', href: '/jasa-profesional' },
     { label: 'Komunitas', href: '/komunitas' },
+    { label: 'Merchant Partner', href: '/merchant-partner' },
     { label: 'Cara Kerja', href: '/cara-kerja' },
-    { label: 'Download', href: '/download' },
   ];
 
-  // Visitor navigation mirrors the five primary desktop destinations.
+  // Navigasi utama pengunjung memuat layanan dan jalur mitra; informasi tambahan
+  // tetap tersedia di menu mobile tanpa menggandakan Merchant Partner.
   const visitorNavLinks = navLinks;
   const visitorInfoLinks: { label: string; href: AppRoute }[] = [
-    { label: 'Merchant Partner', href: '/merchant-partner' },
+    { label: 'Download', href: '/download' },
     { label: 'Tentang YUKU', href: '/tentang' },
     { label: 'Pusat Bantuan', href: '/bantuan' },
     { label: 'FAQ', href: '/faq' },
@@ -679,7 +680,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     <p className="mt-0.5 text-xs leading-relaxed text-slate-500">Pilih sesuai tujuanmu. Kamu tidak perlu menjadi Pelanggan atau Talent terlebih dahulu untuk mendaftar sebagai penyedia jasa.</p>
                   </div>
                   <button
-                    onClick={() => handleLinkClick('/register')}
+                    onClick={() => {
+                      try {
+                        localStorage.removeItem('yuku_onboarding_intent');
+                        sessionStorage.removeItem('yuku_onboarding_intent');
+                      } catch {}
+                      handleLinkClick('/register');
+                    }}
                     className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs flex items-center justify-between gap-3"
                   >
                     <span>Daftar sebagai Pelanggan</span>
@@ -697,6 +704,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3"
                   >
                     <span>Daftar sebagai Penyedia Jasa Profesional</span>
+                    <span aria-hidden="true" className="text-blue-600">›</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {}
+                      handleLinkClick('/register');
+                    }}
+                    className="w-full min-h-11 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3"
+                  >
+                    <span>Daftar sebagai Merchant Partner</span>
                     <span aria-hidden="true" className="text-blue-600">›</span>
                   </button>
                 </div>

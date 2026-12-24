@@ -11,7 +11,8 @@ VALUES
   ('a1000000-0000-4000-8000-000000000002', 'rls-legacy-talent@yuku.test', 'talent'),
   ('a1000000-0000-4000-8000-000000000003', 'rls-provider-a@yuku.test', 'customer'),
   ('a1000000-0000-4000-8000-000000000004', 'rls-provider-b@yuku.test', 'customer'),
-  ('a1000000-0000-4000-8000-000000000005', 'rls-super-admin@yuku.test', 'admin');
+  ('a1000000-0000-4000-8000-000000000005', 'rls-super-admin@yuku.test', 'admin'),
+  ('a1000000-0000-4000-8000-000000000006', 'rls-professional-placeholder-talent@yuku.test', 'talent');
 
 INSERT INTO private.admin_accounts (user_id, admin_level, is_active)
 VALUES ('a1000000-0000-4000-8000-000000000005', 'super_admin', true);
@@ -35,7 +36,7 @@ INSERT INTO public.bookings (
 VALUES
   (
     'b1000000-0000-4000-8000-000000000001', 'RLS-PRO-A',
-    'a1000000-0000-4000-8000-000000000001', NULL, 'ngopi-makan',
+    'a1000000-0000-4000-8000-000000000001', 'a1000000-0000-4000-8000-000000000006', 'ngopi-makan',
     'offline', now() + interval '1 day', now() + interval '1 day 1 hour',
     1, 'RLS fixture', 10000, 10000, 2000, 8000,
     'professional_service', 'a1000000-0000-4000-8000-000000000003',
@@ -47,7 +48,7 @@ VALUES
   ),
   (
     'b1000000-0000-4000-8000-000000000002', 'RLS-PRO-B',
-    'a1000000-0000-4000-8000-000000000001', NULL, 'ngopi-makan',
+    'a1000000-0000-4000-8000-000000000001', 'a1000000-0000-4000-8000-000000000006', 'ngopi-makan',
     'offline', now() + interval '2 days', now() + interval '2 days 1 hour',
     1, 'RLS fixture', 10000, 10000, 2000, 8000,
     'professional_service', 'a1000000-0000-4000-8000-000000000004',

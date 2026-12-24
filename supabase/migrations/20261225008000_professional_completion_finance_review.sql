@@ -2,9 +2,9 @@
 CREATE OR REPLACE FUNCTION public.admin_review_professional_completion(
   p_request_id uuid,
   p_decision text,
-  p_note text DEFAULT NULL::text
+  p_admin_note text DEFAULT NULL::text
 )
-RETURNS text
+RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
@@ -23,8 +23,8 @@ BEGIN
     RAISE EXCEPTION 'Keputusan Finance tidak valid.' USING ERRCODE = '22023';
   END IF;
 
-  IF length(coalesce(p_note, '')) > 2000
-     OR (p_decision = 'reject' AND nullif(trim(p_note), '') IS NULL) THEN
+  IF length(coalesce(p_admin_note, '')) > 2000
+     OR (p_decision = 'reject' AND nullif(trim(p_admin_note), '') IS NULL) THEN
     RAISE EXCEPTION 'Catatan wajib untuk penolakan dan maksimal 2.000 karakter.' USING ERRCODE = '22023';
   END IF;
 
@@ -45,7 +45,7 @@ BEGIN
   -- Safe retry: return an already-recorded identical decision without a
   -- duplicate audit row. A conflicting decision requires separate escalation.
   IF v_request.status = v_target_status THEN
-    RETURN v_request.status;
+    RETURN TRUE;
   END IF;
   IF v_request.status IN ('admin_approved_pending_finance', 'admin_rejected', 'withdrawn') THEN
     RAISE EXCEPTION 'Keputusan Finance sebelumnya sudah tercatat.' USING ERRCODE = '55000';
@@ -78,7 +78,7 @@ BEGIN
      SET status = v_target_status,
          admin_reviewed_by = v_actor,
          admin_reviewed_at = now(),
-         admin_note = nullif(trim(p_note), '')
+         admin_note = nullif(trim(p_admin_note), '')
    WHERE id = p_request_id;
 
   INSERT INTO public.admin_audit_logs(
@@ -94,13 +94,13 @@ BEGIN
     ),
     jsonb_build_object(
       'status', v_target_status,
-      'admin_note', nullif(trim(p_note), '')
+      'admin_note', nullif(trim(p_admin_note), '')
     )
   );
 
   -- Deliberately do not update bookings/payments, create earnings/payouts,
   -- or invoke escrow release. Settlement is a separate gated workflow.
-  RETURN v_target_status;
+  RETURN TRUE;
 END;
 $function$;
 

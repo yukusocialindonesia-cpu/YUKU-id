@@ -1,3 +1,4 @@
+import '../styles/professional-services.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { BriefcaseBusiness, Search, ShieldCheck, MapPin, Monitor, ChevronRight, BadgeCheck, MapPinned, HeartHandshake, UserRound, CarFront, House, Palette, CalendarDays, Sparkles, PawPrint, Wrench, GraduationCap, ArrowRight } from 'lucide-react';

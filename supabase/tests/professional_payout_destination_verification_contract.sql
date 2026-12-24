@@ -69,6 +69,14 @@ BEGIN
     END IF;
   END LOOP;
 
+  SELECT pg_get_functiondef('public.get_my_professional_payout_destination()'::regprocedure)
+    INTO v_def;
+  IF v_def NOT LIKE '%masked_account_number%'
+     OR v_def NOT LIKE '%right(d.bank_account_number, 4)%'
+     OR v_def LIKE '%''bank_account_number'', d.bank_account_number%' THEN
+    RAISE EXCEPTION 'Provider-facing destination status must mask the account number';
+  END IF;
+
   SELECT pg_get_functiondef('public.submit_professional_payout_destination(text,text,text,text)'::regprocedure)
     INTO v_def;
   IF v_def NOT LIKE '%ktp_verification_status%'

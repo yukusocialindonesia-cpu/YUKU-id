@@ -42,7 +42,35 @@ async function loadReleases() {
   return rows;
 }
 
-function buildPlan(rows) {
+// List actual Storage objects, not just historical release rows. The registry
+// intentionally retains metadata for many releases whose ZIPs were already
+// removed; attempting to remove those stale paths makes Storage cleanup fail.
+async function loadStoredObjectPaths() {
+  const paths = [];
+  const pendingFolders = [`releases/${appId}`];
+
+  while (pendingFolders.length) {
+    const folder = pendingFolders.pop();
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase.storage.from(bucket).list(folder, {
+        limit: pageSize,
+        offset,
+        sortBy: { column: "name", order: "asc" },
+      });
+      if (error) throw new Error(`Unable to list OTA Storage folder ${folder}: ${error.message}`);
+      for (const entry of data ?? []) {
+        const path = `${folder}/${entry.name}`;
+        if (entry.id === null) pendingFolders.push(path);
+        else paths.push(path);
+      }
+      if (!data || data.length < pageSize) break;
+      if (offset >= 100000) throw new Error(`Storage folder exceeded the safety pagination limit: ${folder}`);
+    }
+  }
+  return [...new Set(paths)].sort();
+}
+
+function buildPlan(rows, storedObjectPaths) {
   if (rows.length === 0) throw new Error("OTA release registry is empty; refusing to guess Storage paths.");
   for (const row of rows) {
     if (!row.bundle_path || !row.bundle_path.startsWith("releases/") ||
@@ -66,8 +94,16 @@ function buildPlan(rows) {
   );
   for (const row of newestInactiveShared) protectedPaths.add(row.bundle_path);
 
-  const allPaths = [...new Set(rows.map((row) => row.bundle_path))];
-  const deletePaths = allPaths.filter((path) => !protectedPaths.has(path));
+  const allRegistryPaths = new Set(rows.map((row) => row.bundle_path));
+  const missingActivePaths = [...protectedPaths].filter((path) => !storedObjectPaths.includes(path));
+  if (missingActivePaths.length) {
+    throw new Error(`Protected active/retained OTA object is missing: ${missingActivePaths.join(", ")}; refusing cleanup.`);
+  }
+  // Only delete objects that both exist in Storage and are referenced by the
+  // release registry. Unknown/unreferenced objects are preserved for review.
+  const deletePaths = storedObjectPaths.filter((path) =>
+    allRegistryPaths.has(path) && !protectedPaths.has(path)
+  );
 
   return {
     generatedAt: new Date().toISOString(),
@@ -76,7 +112,8 @@ function buildPlan(rows) {
     appId,
     dryRun,
     registryRows: rows.length,
-    distinctObjectPaths: allPaths.length,
+    distinctRegistryPaths: allRegistryPaths.size,
+    existingStorageObjects: storedObjectPaths.length,
     activeSharedRelease: activeShared[0].version,
     retainedInactiveShared: newestInactiveShared.map((row) => ({
       version: row.version,
@@ -84,18 +121,24 @@ function buildPlan(rows) {
       bundle_path: row.bundle_path,
     })),
     protectedPathCount: protectedPaths.size,
+    missingRegistryObjects: [...allRegistryPaths].filter((path) => !storedObjectPaths.includes(path)).length,
+    unreferencedStorageObjects: storedObjectPaths.filter((path) => !allRegistryPaths.has(path)).length,
     deleteCount: deletePaths.length,
     deletePaths,
   };
 }
 
 const initialRows = await loadReleases();
-const plan = buildPlan(initialRows);
+const initialStoragePaths = await loadStoredObjectPaths();
+const plan = buildPlan(initialRows, initialStoragePaths);
 await writeFile("ota-cleanup-plan.json", JSON.stringify(plan, null, 2));
 console.log(JSON.stringify({
   mode: dryRun ? "DRY RUN — NO OBJECTS DELETED" : "DELETE",
   registryRows: plan.registryRows,
-  distinctObjectPaths: plan.distinctObjectPaths,
+  distinctRegistryPaths: plan.distinctRegistryPaths,
+  existingStorageObjects: plan.existingStorageObjects,
+  missingRegistryObjects: plan.missingRegistryObjects,
+  unreferencedStorageObjects: plan.unreferencedStorageObjects,
   activeSharedRelease: plan.activeSharedRelease,
   retainedInactiveShared: plan.retainedInactiveShared.map((item) => item.version),
   protectedPathCount: plan.protectedPathCount,
@@ -114,7 +157,8 @@ if (plan.deleteCount === 0) {
 
 // Re-read immediately before destructive work to avoid acting on a stale release registry.
 const freshRows = await loadReleases();
-const freshPlan = buildPlan(freshRows);
+const freshStoragePaths = await loadStoredObjectPaths();
+const freshPlan = buildPlan(freshRows, freshStoragePaths);
 if (JSON.stringify([...plan.deletePaths].sort()) !== JSON.stringify([...freshPlan.deletePaths].sort())) {
   throw new Error("OTA release registry changed after planning; refusing deletion. Run a fresh dry run.");
 }

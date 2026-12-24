@@ -265,6 +265,45 @@ BEGIN
     RAISE EXCEPTION 'Processing notification does not route Professional beneficiaries';
   END IF;
 
+
+  -- Shared allocation trigger must enforce source ownership and reject mixed source kinds.
+  SELECT pg_get_functiondef('public.guard_payout_allocation_beneficiary()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earnings' IN v_def)=0
+     OR position('professional_provider_user_id' IN v_def)=0
+     OR position('talent_earnings' IN v_def)=0
+     OR position('talent_affiliate_earnings' IN v_def)=0
+     OR position('allocated_amount' IN v_def)=0
+     OR position('FOR UPDATE' IN upper(v_def))=0 THEN
+    RAISE EXCEPTION 'Shared allocation beneficiary guard is incomplete';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.payout_earnings_allocations'::regclass
+      AND tgname='trg_guard_payout_allocation_beneficiary'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Missing shared allocation beneficiary trigger';
+  END IF;
+
+  -- A payout beneficiary cannot be reassigned after earning allocations exist.
+  SELECT pg_get_functiondef('public.guard_payout_request_beneficiary_immutable()'::regprocedure)
+    INTO v_def;
+  IF position('payout_earnings_allocations' IN v_def)=0
+     OR position('beneficiary_kind' IN v_def)=0
+     OR position('professional_provider_user_id' IN v_def)=0
+     OR position('talent_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Payout beneficiary immutability guard is incomplete';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.payout_requests'::regclass
+      AND tgname='trg_guard_payout_request_beneficiary_immutable'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Missing payout beneficiary immutability trigger';
+  END IF;
+
   RAISE NOTICE 'Unified Professional payout contract assertions passed.';
 END;
 $contract$;

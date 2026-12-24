@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { User, Sparkles, LogOut, ShoppingBag, ShieldCheck, KeyRound, ChevronDown, Store } from 'lucide-react';
+import { User, Sparkles, LogOut, ShieldCheck, KeyRound, ChevronDown } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { NotificationBell } from '../components/common/NotificationBell';
 import { AppRoute } from '../types/navigation';

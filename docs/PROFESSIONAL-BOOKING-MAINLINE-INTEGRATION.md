@@ -1,6 +1,6 @@
 # Professional booking mainline integration
 
-Status: integration workspace only. This branch is intentionally based on current `main`; no production behavior is changed by this document.
+Status: active code integration branch based on current `main`. The implemented UI reads existing Professional booking snapshots only; no Production schema, payment, escrow, refund, or payout behavior is changed.
 
 ## Why the two existing feature branches cannot be merged directly
 
@@ -51,4 +51,4 @@ Status: integration workspace only. This branch is intentionally based on curren
 - Existing project-order overdue router is absent.
 - The separate completion-overdue router is present.
 
-This document records the safe integration path; it does not claim that code integration, staging tests or release are complete.
+This branch now includes the narrow read-only booking-history integration above. It does not claim that the full Professional transaction lifecycle, staging tests or release are complete.

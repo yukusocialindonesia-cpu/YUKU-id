@@ -242,8 +242,8 @@ BEGIN
      OR position('professional_provider_earnings' IN v_def)=0 THEN
     RAISE EXCEPTION 'Shared Finance processor does not process Professional allocations';
   END IF;
-  IF position('v_old-array[' IN lower(v_def))=0
-     OR position('v_new-array[' IN lower(v_def))=0
+  IF position('v_old-array[' IN regexp_replace(lower(v_def), '\\s+', '', 'g'))=0
+     OR position('v_new-array[' IN regexp_replace(lower(v_def), '\\s+', '', 'g'))=0
      OR position('bank_account_number' IN lower(v_def))=0
      OR position('bank_name' IN lower(v_def))=0
      OR position('bank_account_holder_name' IN lower(v_def))=0 THEN

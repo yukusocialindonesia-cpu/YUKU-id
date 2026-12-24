@@ -206,6 +206,7 @@ interface AdminBookingItem {
   customer_id: string;
   talent_id: string | null;
   booking_kind?: 'activity' | 'professional_service';
+  professional_provider_user_id_snapshot?: string | null;
   professional_service_title_snapshot?: string | null;
   professional_pricing_unit_snapshot?: string | null;
   professional_quantity_snapshot?: number | null;

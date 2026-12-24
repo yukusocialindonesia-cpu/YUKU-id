@@ -470,18 +470,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                 </div>
               </div>
             )}
-            {(talentStatus === 'approved' || talentStatus === 'pending_review') && (
-              <div className="rounded-xl border border-[#EAE6EF] p-3">
-                <p className="mb-2 text-xs font-bold text-slate-500">Talent Aktivitas</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {talentStatus === 'approved' && <>
-                    <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Talent</button>
-                    <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>
-                  </>}
-                  {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
-                </div>
+            <div className="rounded-xl border border-[#EAE6EF] p-3">
+              <p className="mb-2 text-xs font-bold text-slate-500">Talent Aktivitas</p>
+              <div className="grid grid-cols-2 gap-2">
+                {talentStatus === 'approved' && <>
+                  <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Talent</button>
+                  <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>
+                </>}
+                {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
+                {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
               </div>
-            )}
+            </div>
             {(merchantAvailable || professionalStatus === 'approved') && (
               <div className="rounded-xl border border-[#EAE6EF] p-3">
                 <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha</p>
@@ -493,14 +492,16 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             )}
           </div>
         </section>
-        <section aria-label="Layanan tambahan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
+        {(!merchantAvailable || professionalStatus !== 'approved') && (
+          <section aria-label="Layanan tambahan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
           <h2 className="mb-1 text-sm font-extrabold text-[#28133D]">Layanan Tambahan</h2>
           <p className="mb-3 text-xs leading-relaxed text-slate-500">Pilihan untuk mengembangkan usaha atau menawarkan keahlian profesional di YUKU.</p>
           <div className="grid grid-cols-2 gap-2">
             {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Bisnis</button>}
             {professionalStatus !== 'approved' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Jasa Profesional</button>}
           </div>
-        </section>
+          </section>
+        )}
         <section aria-label="Informasi dan bantuan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
           <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
           <div className="grid grid-cols-2 gap-2">

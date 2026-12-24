@@ -27,21 +27,21 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
    The fixed bottom CTA remains the single primary booking action on phones.
    All rules stay inside native-app and do not affect browser/mobile web. */
 @media (max-width:767px){
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div{
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div{
    padding:12px!important;gap:11px!important;border-radius:18px!important;
    box-shadow:0 3px 12px rgba(38,18,58,.055)!important;
  }
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:first-child{
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div>div:first-child{
    margin:-12px -12px 0!important;padding:12px 14px!important;border-radius:18px 18px 12px 12px!important;
  }
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:first-child>div:nth-child(2){
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div>div:first-child>div:nth-child(2){
    margin-top:3px!important;font-size:21px!important;line-height:1.15!important;
  }
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:nth-child(2){
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div>div:nth-child(2){
    gap:8px!important;font-size:11px!important;line-height:1.35!important;
  }
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>button,
- html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>p{
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div>button,
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child>div>p{
    display:none!important;
  }
  html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.border-dashed{

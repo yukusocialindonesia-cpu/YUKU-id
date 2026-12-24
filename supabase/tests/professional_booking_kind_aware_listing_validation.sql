@@ -32,6 +32,22 @@ BEGIN
     RAISE EXCEPTION 'Eligibility function must contain both the Professional and unchanged Activity branches.';
   END IF;
 
+  IF position('pts.approval_status = ''approved''' IN v_function) = 0
+     OR position('pts.is_active IS TRUE' IN v_function) = 0
+     OR position('pp.review_status = ''approved''' IN v_function) = 0
+     OR position('pp.is_profile_complete IS TRUE' IN v_function) = 0
+     OR position('u.account_status' IN v_function) = 0
+     OR position('professional_delivery_mode_snapshot' IN v_function) = 0
+     OR position('FOR SHARE OF pts, sc, c, pp, u' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Professional listing approval, account, delivery-mode, and row-lock checks are incomplete.';
+  END IF;
+
+  IF position('NEW.professional_provider_user_id_snapshot IS DISTINCT FROM v_provider_id' IN v_function) = 0
+     OR position('NEW.professional_subcategory_id_snapshot IS DISTINCT FROM v_subcategory_id' IN v_function) = 0
+     OR position('NEW.professional_category_id_snapshot IS DISTINCT FROM v_category_id' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Professional provider/category snapshots must match the selected listing.';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_trigger
      WHERE tgrelid = 'public.bookings'::regclass

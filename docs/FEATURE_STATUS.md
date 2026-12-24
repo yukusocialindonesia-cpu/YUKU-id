@@ -57,3 +57,19 @@ Xendit is retired from new YUKU checkout. New payment-route claims and server se
 - Snapshot Production saat audit: 50.00% dan aktif. Nilai tersebut tidak diubah oleh audit.
 - Migration `20261209180000_align_affiliate_reward_fallback_with_admin_settings.sql` menghilangkan fallback hard-coded 10% pada trigger ledger. Jika baris pengaturan tidak tersedia atau nilainya NULL, reward baru tidak dibuat sampai pengaturan dikonfigurasi; tidak ada tarif tersembunyi yang menggantikan pilihan Admin.
 - Migration ini disiapkan di branch untuk review dan belum diterapkan ke Production.
+
+
+## Checkpoint implementasi 24 Desember 2026 — branch Professional
+
+Sumber: branch `feat/professional-provider-earnings-ledger`, PR #1602 (masih Draft, belum digabung), commit `7af3d7dd9ba7d3864d80698506a897b6b30d5237`.
+
+- Implementasi Professional pada branch mencakup ledger pendapatan penyedia, antrean payout Admin Finance, pesanan proyek dari penawaran yang disetujui, pembayaran QRIS dengan verifikasi manual Finance, bukti penyerahan hasil, revisi terbatas, batas respons Customer 24 jam, pemeriksaan escrow Finance, penahanan sengketa, refund manual, dan penyesuaian ledger refund parsial.
+- Booking history dan chat Professional memiliki policy/tes RLS terpisah. Tes runtime isolasi riwayat penyedia lolos pada database Supabase sementara.
+- Validasi migration penuh dan kontrak SQL di CI lolos pada commit tersebut; build web dan Android Debug juga lolos. Ini bukan bukti transaksi end-to-end di perangkat atau transfer uang sungguhan.
+- Alur pembayaran/pencairan proyek pada branch masih memerlukan uji end-to-end dengan akun uji Customer, Professional, dan Admin Finance, termasuk retry/duplikasi, upload bukti, penolakan, revisi habis, timeout 24 jam, sengketa, refund penuh/parsial, dan payout setelah penyesuaian.
+- Migration riwayat booking Professional belum diterapkan ke Supabase Production. Tidak ada perubahan Production yang dilakukan dalam checkpoint ini.
+- Jangan mengaktifkan rilis/merge sebelum semua uji operasional tersebut lulus dan migration Production disetujui sebagai satu rilis terkoordinasi.
+
+## Batas klaim
+
+Status CI, status branch, status Production, dan hasil uji transaksi nyata adalah empat hal berbeda. Jangan menulis “siap produksi” hanya berdasarkan build atau replay migration. Booking dan keuangan Activity harus tetap lulus regresi tanpa perubahan perilaku.

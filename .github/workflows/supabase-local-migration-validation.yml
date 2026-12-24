@@ -186,6 +186,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_completion_rpc_idempotency_contract.sql
 
+      - name: Run Professional completion owner lock scope contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_completion_owner_lock_scope_contract.sql
+
       - name: Run Talent onboarding retry and NIK validation contract
         shell: bash
         run: |

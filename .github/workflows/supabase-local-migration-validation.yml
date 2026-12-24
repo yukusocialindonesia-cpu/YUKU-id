@@ -198,6 +198,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/public_talent_review_privacy_contract.sql
 
+      - name: Run authenticated review column privacy contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/authenticated_review_column_privacy_contract.sql
+
 
       - name: Run GPS discovery security and freshness contract
         shell: bash

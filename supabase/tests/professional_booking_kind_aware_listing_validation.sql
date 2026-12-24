@@ -20,6 +20,26 @@ BEGIN
   SELECT pg_get_functiondef('public.enforce_approved_talent_service_for_booking()'::regprocedure)
     INTO v_function;
 
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_trigger t
+    WHERE t.tgrelid = 'public.bookings'::regclass
+      AND t.tgname = 'trg_guard_professional_provider_snapshot_immutable'
+      AND NOT t.tgisinternal
+      AND position('professional_category_id_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_subcategory_id_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+  ) THEN
+    RAISE EXCEPTION 'Professional category snapshots must be covered by the immutable trigger.';
+  END IF;
+
+  SELECT pg_get_functiondef('public.guard_professional_provider_snapshot_immutable()'::regprocedure)
+    INTO v_function;
+
+  IF position('NEW.professional_category_id_snapshot' IN v_function) = 0
+     OR position('NEW.professional_subcategory_id_snapshot' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Professional category snapshots must be immutable after booking creation.';
+  END IF;
+
   IF position('OLD.talent_id IS NOT NULL' IN v_function) = 0
      OR position('NEW.talent_id IS NULL' IN v_function) = 0 THEN
     RAISE EXCEPTION 'Historical Activity booking cleanup behavior must remain intact.';

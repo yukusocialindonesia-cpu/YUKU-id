@@ -515,7 +515,6 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="mt-3 min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Keamanan & Ganti Kata Sandi</button>
         </section>
           <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
-        </section>
 
         <form onSubmit={handleSave} className={`${isEditing ? 'block' : 'hidden'} sm:block bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]`}>
           <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">

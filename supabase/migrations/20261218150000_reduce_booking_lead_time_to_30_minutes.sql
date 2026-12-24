@@ -1,6 +1,6 @@
--- Reduce the minimum booking lead time from two hours to 30 minutes.
--- Keep the rule in the trusted booking RPC so direct API calls cannot bypass the Customer UI.
--- This updates function logic only; it does not modify existing booking rows.
+-- Keep the trusted booking RPC minimum lead time at 30 minutes.
+-- An earlier timestamped migration may already have applied this exact change.
+-- This migration is intentionally idempotent across the duplicated historical entry.
 
 DO $migration$
 DECLARE
@@ -21,8 +21,19 @@ BEGIN
     'public.create_booking(uuid,text,public.booking_mode_type,timestamp with time zone,numeric,text,text)'::regprocedure
   ) INTO v_definition;
 
-  IF v_definition IS NULL OR position(v_old IN v_definition) = 0 THEN
-    RAISE EXCEPTION 'Could not find the expected two-hour booking lead-time guard in create_booking';
+  IF v_definition IS NULL THEN
+    RAISE EXCEPTION 'Could not find public.create_booking with the expected signature';
+  END IF;
+
+  -- The earlier 20261218073929 migration may already have installed the target guard.
+  IF position('INTERVAL ''30 minutes''' IN v_definition) > 0
+     AND position('Booking start time must be at least 30 minutes in the future' IN v_definition) > 0
+     AND position('INTERVAL ''2 hours''' IN v_definition) = 0 THEN
+    RETURN;
+  END IF;
+
+  IF position(v_old IN v_definition) = 0 THEN
+    RAISE EXCEPTION 'create_booking has neither the expected two-hour guard nor the verified 30-minute guard';
   END IF;
 
   v_updated := replace(v_definition, v_old, v_new);

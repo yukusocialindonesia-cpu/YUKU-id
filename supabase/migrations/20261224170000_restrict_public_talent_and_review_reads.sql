@@ -61,7 +61,14 @@ as $function$
     on cp.id = r.customer_id
   where r.talent_id = p_talent_id
     and r.is_visible is true
-    and private.is_talent_publicly_visible(p_talent_id)
+    and private.is_talent_profile_publicly_visible(p_talent_id)
+    and exists (
+      select 1
+      from public.talent_services ts
+      where ts.talent_id = p_talent_id
+        and ts.approval_status = 'approved'
+        and ts.is_active is true
+    )
   order by r.created_at desc;
 $function$;
 

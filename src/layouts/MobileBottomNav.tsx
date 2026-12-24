@@ -86,21 +86,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const professionalProviderApproved = professionalProviderStatus === 'approved';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
   const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => (membership.status === 'active' || membership.status === 'invited')) ?? false;
+  // The Profile tab must open a profile, never silently redirect to a workspace.
+  // Accounts without a customer/talent profile can still reach workspaces from Menu.
   const profileRoute: AppRoute | null = !loggedIn
     ? '/login'
-    : adminWorkspaceAvailable
-      ? '/admin'
+    : customerAvailable
+      ? '/profil-saya'
       : talentWorkspaceAvailable
-        ? '/dashboard-talent'
-        : professionalProviderApproved
-          ? '/dashboard-jasa-profesional'
-          : customerAvailable
-            ? '/profil-saya'
-            : professionalProviderStatus
-              ? '/daftar-jasa-profesional'
-              : merchantWorkspaceAvailable
-                ? '/merchant-center'
-                : null;
+        ? '/profil-talent'
+        : null;
 
   const openProfile = () => {
     if (profileRoute) {
@@ -120,7 +114,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       icon: <YukuIcon name="menu" className={icon} variant="plain" />,
       onPress: () => setIsMenuOpen(true),
     },
-    { label: loggedIn ? 'Profil' : 'Masuk', route: profileRoute, icon: <YukuIcon name="profile" className={icon} variant="plain" />, onPress: openProfile },
+    { label: loggedIn ? (profileRoute ? 'Profil' : 'Menu') : 'Masuk', route: profileRoute, icon: <YukuIcon name={loggedIn && !profileRoute ? 'menu' : 'profile'} className={icon} variant="plain" />, onPress: openProfile },
   ];
 
   const navShell = isNativeApp
@@ -161,6 +155,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ...(customerAvailable
       ? [{ label: talentWorkspaceAvailable ? 'Profil Customer' : 'Profil Saya', path: '/profil-saya' as AppRoute, icon: <User className="h-4 w-4" /> }]
       : []),
+    ...(talentWorkspaceAvailable
+      ? [{ label: 'Profil Talent', path: '/profil-talent' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="sparkle" className="h-4 w-4" /> : <Sparkles className="h-4 w-4" /> }]
+      : []),
     ...(customerAvailable ? [
       { label: 'Riwayat Booking', path: '/riwayat-booking' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shopping" className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" /> },
       { label: 'Verifikasi e-KTP', path: '/verifikasi-ktp' as AppRoute, icon: isNativeApp ? <YukuUtilityIcon name="shield" className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" /> },
@@ -188,7 +185,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
   const menuSections = [
     { title: 'Jelajahi Layanan', links: menuLinks.filter((link) => ['/talent', '/jasa-profesional', '/merchant-partner', '/download'].includes(link.path)) },
-    { title: 'Aktivitas Akun', links: menuLinks.filter((link) => ['/profil-saya', '/riwayat-booking', '/verifikasi-ktp'].includes(link.path)) },
+    { title: 'Aktivitas Akun', links: menuLinks.filter((link) => ['/profil-saya', '/profil-talent', '/riwayat-booking', '/verifikasi-ktp'].includes(link.path)) },
     { title: 'Pengaturan', links: menuLinks.filter((link) => ['/ganti-sandi'].includes(link.path)) },
     { title: 'Ruang Kerja', links: menuLinks.filter((link) => ['/admin', '/admin/merchant-partners', '/dashboard-talent', '/status-pendaftaran-talent', '/merchant-center', '/daftar-jasa-profesional', '/dashboard-jasa-profesional'].includes(link.path)) },
     { title: 'Bantuan & Informasi', links: menuLinks.filter((link) => ['/cara-kerja', '/tentang', '/bantuan', '/syarat-ketentuan', '/kebijakan-privasi'].includes(link.path)) },

@@ -1,0 +1,7 @@
+/* Native Android only: Merchant Center management. */
+html.native-app .yuku-merchant-center{background:#fff!important;padding:12px 12px calc(100px + env(safe-area-inset-bottom,0px))}
+html.native-app .yuku-merchant-center>div{max-width:760px}
+html.native-app .yuku-merchant-center :is(button,input,select,textarea){min-height:40px;touch-action:manipulation}
+html.native-app .yuku-merchant-center :is(input,select,textarea){font-size:14px}
+html.native-app .yuku-merchant-center .bg-gradient-to-br,html.native-app .yuku-merchant-center .bg-gradient-to-r{background-image:none!important;background-color:#6819c8}
+html.native-app .yuku-merchant-center :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}

@@ -3,7 +3,7 @@
 -- Professional creation/payment remain blocked by the separate fail-closed guard.
 BEGIN;
 
--- Extend the existing Professional identity guard to cover the new taxonomy snapshots.
+-- Protect every server-owned Professional listing and pricing snapshot from mutation.
 CREATE OR REPLACE FUNCTION public.guard_professional_provider_snapshot_immutable()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -12,15 +12,27 @@ AS $function$
 BEGIN
   IF OLD.booking_kind = 'professional_service'
      AND (
-       NEW.professional_provider_user_id_snapshot
+       NEW.professional_talent_service_id
+         IS DISTINCT FROM OLD.professional_talent_service_id
+       OR NEW.professional_provider_user_id_snapshot
          IS DISTINCT FROM OLD.professional_provider_user_id_snapshot
        OR NEW.professional_category_id_snapshot
          IS DISTINCT FROM OLD.professional_category_id_snapshot
        OR NEW.professional_subcategory_id_snapshot
          IS DISTINCT FROM OLD.professional_subcategory_id_snapshot
+       OR NEW.professional_service_title_snapshot
+         IS DISTINCT FROM OLD.professional_service_title_snapshot
+       OR NEW.professional_pricing_unit_snapshot
+         IS DISTINCT FROM OLD.professional_pricing_unit_snapshot
+       OR NEW.professional_quantity_snapshot
+         IS DISTINCT FROM OLD.professional_quantity_snapshot
+       OR NEW.professional_unit_rate_snapshot
+         IS DISTINCT FROM OLD.professional_unit_rate_snapshot
+       OR NEW.professional_delivery_mode_snapshot
+         IS DISTINCT FROM OLD.professional_delivery_mode_snapshot
      ) THEN
     RAISE EXCEPTION
-      'Identitas penyedia dan kategori pada booking profesional tidak dapat diubah.'
+      'Snapshot layanan, penyedia, dan harga booking profesional tidak dapat diubah.'
       USING ERRCODE = '55000';
   END IF;
 
@@ -33,9 +45,15 @@ DROP TRIGGER IF EXISTS trg_guard_professional_provider_snapshot_immutable
 
 CREATE TRIGGER trg_guard_professional_provider_snapshot_immutable
 BEFORE UPDATE OF
+  professional_talent_service_id,
   professional_provider_user_id_snapshot,
   professional_category_id_snapshot,
-  professional_subcategory_id_snapshot
+  professional_subcategory_id_snapshot,
+  professional_service_title_snapshot,
+  professional_pricing_unit_snapshot,
+  professional_quantity_snapshot,
+  professional_unit_rate_snapshot,
+  professional_delivery_mode_snapshot
 ON public.bookings
 FOR EACH ROW
 EXECUTE FUNCTION public.guard_professional_provider_snapshot_immutable();

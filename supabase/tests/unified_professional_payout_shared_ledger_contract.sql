@@ -186,6 +186,15 @@ BEGIN
     RAISE EXCEPTION 'Missing Professional provider beneficiary foreign key';
   END IF;
 
+  -- Admin dashboard must keep Talent totals isolated and expose Professional totals.
+  SELECT pg_get_functiondef('public.get_admin_dashboard_overview()'::regprocedure)
+    INTO v_def;
+  IF position('beneficiary_kind=''talent''' IN lower(v_def))=0
+     OR position('professional_payouts_pending' IN lower(v_def))=0
+     OR position('professional_payouts_paid' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Admin dashboard payout metrics are not separated by beneficiary';
+  END IF;
+
   -- The row-level read boundary must include the Professional owner explicitly.
   IF NOT EXISTS (
     SELECT 1 FROM pg_policies

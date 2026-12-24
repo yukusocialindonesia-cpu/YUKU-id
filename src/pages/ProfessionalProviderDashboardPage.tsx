@@ -6,6 +6,7 @@ import { AppRoute } from '../types/navigation';
 import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
+import { ProfessionalPayoutDestinationPanel } from '../components/professional/ProfessionalPayoutDestinationPanel';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; avatar_url: string | null; is_profile_complete: boolean; review_status: string; }
@@ -286,6 +287,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <div className="mt-3 flex items-start gap-2 text-xs text-slate-600"><ShieldCheck className="h-4 w-4 shrink-0 text-violet-700"/><span>{profile?.is_profile_complete ? 'Data profil utama sudah lengkap.' : 'Profil belum lengkap. Lengkapi data melalui halaman pengajuan.'} Perubahan nama, foto, kota, headline, atau bio dapat memicu pemeriksaan ulang oleh Admin.</span></div>
         <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
       </section>
+
+      {profile?.review_status === 'approved' && <ProfessionalPayoutDestinationPanel mode="provider" />}
 
       {profile?.review_status === 'approved' && <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-start justify-between gap-3"><div><h2 className="text-sm font-extrabold text-slate-900">Edit profil profesional</h2><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Perubahan akan diperiksa Admin. Profil publik tetap memakai data lama sampai disetujui.</p></div><span className="shrink-0 rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700">Review Admin</span></div>

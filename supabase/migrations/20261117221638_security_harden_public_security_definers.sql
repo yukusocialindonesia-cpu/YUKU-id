@@ -35,9 +35,9 @@ GRANT EXECUTE ON FUNCTION public.admin_process_refund(uuid,public.refund_status_
 GRANT EXECUTE ON FUNCTION public.admin_resolve_customer_cancellation_case(uuid,text,text,text,timestamptz) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_resolve_report(uuid,public.report_status_type,text,boolean) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_review_ktp(uuid,public.ktp_status_type,text) TO authenticated;
--- The QRIS RPC is restored by the later timestamped QRIS foundation migration.
--- Its client execution is granted there, then narrowed to the Finance wrapper by the Dec 17 migrations.
+-- QRIS Admin RPCs are intentionally omitted here: their definitions do not exist yet.
+-- The 20261124165700 foundation migration creates them and applies their temporary ACL;
+-- the Dec 17 migrations retire direct client execution and expose Finance-only wrappers.
 GRANT EXECUTE ON FUNCTION public.admin_review_talent(uuid,boolean,public.ktp_status_type,text) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.admin_update_qris_settings(boolean,text,text,text,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_admin_dashboard_overview() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.provision_admin_user(uuid) TO authenticated;

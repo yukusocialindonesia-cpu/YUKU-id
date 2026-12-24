@@ -35,9 +35,16 @@ BEGIN
   SELECT pg_get_functiondef('public.guard_professional_provider_snapshot_immutable()'::regprocedure)
     INTO v_function;
 
-  IF position('NEW.professional_category_id_snapshot' IN v_function) = 0
-     OR position('NEW.professional_subcategory_id_snapshot' IN v_function) = 0 THEN
-    RAISE EXCEPTION 'Professional category snapshots must be immutable after booking creation.';
+  IF position('NEW.professional_talent_service_id' IN v_function) = 0
+     OR position('NEW.professional_provider_user_id_snapshot' IN v_function) = 0
+     OR position('NEW.professional_category_id_snapshot' IN v_function) = 0
+     OR position('NEW.professional_subcategory_id_snapshot' IN v_function) = 0
+     OR position('NEW.professional_service_title_snapshot' IN v_function) = 0
+     OR position('NEW.professional_pricing_unit_snapshot' IN v_function) = 0
+     OR position('NEW.professional_quantity_snapshot' IN v_function) = 0
+     OR position('NEW.professional_unit_rate_snapshot' IN v_function) = 0
+     OR position('NEW.professional_delivery_mode_snapshot' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'All Professional listing and pricing snapshots must be immutable after booking creation.';
   END IF;
 
   IF position('OLD.talent_id IS NOT NULL' IN v_function) = 0

@@ -192,3 +192,12 @@ This recovery does **not** resolve the broader 359-record migration-history reco
 Added `supabase/tests/unified_professional_payout_shared_ledger_contract.sql`. It is a read-only post-migration assertion suite for the three-source allocation discriminator, exclusive payout beneficiary, Professional earning FK/uniqueness, shared request/settlement/dispute functions, Professional finance summary, masked Finance queue, and beneficiary-aware notifications.
 
 The test is intentionally expected to fail against the current Production schema because the unified implementation is not deployed. It has **not** been run against Production. Run it only after applying the implementation to a disposable/staging database and then run the existing Talent/Affiliate/Activity regression suites. The test file does not create rows, balances, or schema objects.
+
+
+## Clean-replay blocker recovered from Production history (2026-12-25)
+
+- The first clean local replay on PR #1660 failed at migration `20261223195506_professional_provider_payout_allocation_exact_match_20261224.sql`: PostgreSQL reported `relation public.professional_provider_payout_requests does not exist` while compiling `admin_process_professional_provider_payout`.
+- Read-only search of the Production migration ledger found the missing prerequisite migration `20261223190524_professional_provider_earnings_ledger_20261224`. Its stored SQL creates the Professional earnings, payout-request, and payout-allocation tables and defines the existing Professional payout RPCs. This is the dependency needed before the two recovered queue/allocation migrations.
+- Restored the exact 39,078-character SQL payload from Production as `supabase/migrations/20261223190524_professional_provider_earnings_ledger_20261224.sql` on the PR branch. The GitHub read-back was byte-for-byte equal to the extracted Production payload.
+- This is source-control recovery only. No Production SQL was executed, no migration repair was run, and no payout rows/balances were changed.
+- The prior failed replay stopped before migration replay completion and skipped all subsequent SQL contract tests. A fresh workflow result for the new commit is still required; do not claim clean replay success until that run completes.

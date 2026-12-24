@@ -111,3 +111,29 @@ These findings expand the migration/test scope. They do not authorize Production
 - The live function catalog scan found these database consumers of payout request tables: `admin_list_professional_provider_payouts`, `admin_process_payout`, `admin_process_professional_provider_payout`, `get_admin_dashboard_overview`, `get_admin_talent_labels`, `get_my_professional_provider_finance_summary`, `get_super_admin_dashboard_metrics`, `purge_customer_talent_account`, `request_professional_provider_payout`, and `request_talent_payout`. The legacy Professional admin list/process and request functions must be retired or made safely read-only only after callers are switched; they must not remain alternate writers to the separate ledger.
 
 Any migration that changes the shared aggregate must include these consumers in its regression matrix. No Production schema or payout data was changed.
+
+
+## Exact write-path blockers confirmed from live function bodies (2026-12-25)
+
+- Shared `request_talent_payout` inserts `payout_requests`; the BEFORE INSERT validator overwrites status/admin/provider fields and validates only Talent + Affiliate available balances. The AFTER INSERT allocator allocates Talent earnings first, then Affiliate earnings, and requires the full amount to be covered. A Professional request cannot pass this path until both functions branch on beneficiary kind and the validator enforces the Professional provider's active/approved/KTP/bank-destination checks.
+- The existing Talent RPC relies on the unique `idempotency_key` and conflict re-read; Professional RPC additionally serializes the key with `pg_advisory_xact_lock`. The unified Professional RPC should retain advisory locking (or prove an equivalent serializable unique-conflict flow) and verify the existing request's beneficiary, amount, and verified destination before returning it.
+- Shared status trigger `handle_payout_status_update` currently releases/settles only Talent and Affiliate earning rows. The dispute guard `guard_payout_completion_during_dispute` locks Activity bookings and Talent/Affiliate ledgers; Professional completion must instead lock the associated Professional booking/earning rows and re-check disputed/held states before settlement. Keep both branches in the same trigger transaction.
+- `admin_process_payout` currently accepts only the shared enum transitions and audits the entire payout row via `to_jsonb`; this is unsafe for a Professional beneficiary if raw bank snapshots are stored in shared columns. Redact account data in both old/new audit JSON and retain the Finance-only verified-destination workflow. Its current `completed_provider_confirmed` transition is the shared equivalent of Professional `paid`, but only after the Professional allocations are verified to sum exactly to the request amount.
+- The existing Professional admin processor contains important financial logic: checks reserved allocation sum, locks earning allocations, releases reserved amounts once on rejection, and increments paid-out once on payment. Port these invariants to the shared branch rather than simply switching the request table and status field.
+
+## Minimum acceptance tests before any production migration
+
+1. Existing Talent request creation still reserves Talent earnings only; existing Affiliate request creation still reserves Affiliate earnings only.
+2. Professional request creation reserves only eligible Professional earnings; never consumes Talent or Affiliate balances.
+3. Concurrent duplicate idempotency keys return one request and reserve earnings once; same key with different actor/amount/destination fails.
+4. A request amount above available balance rolls back request and every allocation.
+5. Rejection releases all reserved amounts exactly once; repeating rejection or status update cannot release twice.
+6. Completion requires `processing`, a provider transfer reference, and exact reserved-allocation sum; it settles exactly once.
+7. Disputed, escrow-held, incomplete, or unapproved Professional earnings cannot be requested or completed.
+8. Professional bank destination must remain Finance-verified and account-holder name must match verified KTP; changing/revoking the destination after request follows a documented snapshot/hold policy.
+9. Admin list and provider summary include the correct beneficiary; Professional rows never appear under Talent labels or Talent dashboard routes.
+10. Audit logs, notifications, and routine queue responses do not expose full bank account numbers; Finance reveal remains permission-gated.
+11. Existing Talent payout rows and the two existing Talent earnings rows remain unchanged by migration/replay.
+12. Clean database replay and in-place Production upgrade both pass with all historical allocations preserved and all source constraints validated.
+
+The above is the implementation contract. No migration has been applied to Production.

@@ -3,6 +3,12 @@
 -- Professional creation/payment remain blocked by the separate fail-closed guard.
 BEGIN;
 
+-- Keep this migration independently replayable from main. These immutable
+-- taxonomy snapshots were previously proposed on a separate draft branch.
+ALTER TABLE public.bookings
+  ADD COLUMN IF NOT EXISTS professional_category_id_snapshot text,
+  ADD COLUMN IF NOT EXISTS professional_subcategory_id_snapshot text;
+
 CREATE OR REPLACE FUNCTION public.enforce_approved_talent_service_for_booking()
 RETURNS trigger
 LANGUAGE plpgsql

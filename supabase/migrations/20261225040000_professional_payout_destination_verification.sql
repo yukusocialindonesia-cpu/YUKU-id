@@ -39,6 +39,47 @@ ALTER TABLE public.professional_provider_payout_requests
   REFERENCES public.professional_provider_payout_destinations(id)
   ON DELETE RESTRICT;
 
+CREATE OR REPLACE FUNCTION public.guard_professional_provider_payout_destination_snapshot()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_destination public.professional_provider_payout_destinations%ROWTYPE;
+BEGIN
+  IF NEW.payout_destination_id IS NULL THEN
+    RAISE EXCEPTION 'Permintaan pencairan Profesional wajib memakai rekening yang telah diverifikasi Finance.' USING ERRCODE = '23514';
+  END IF;
+
+  SELECT * INTO v_destination
+  FROM public.professional_provider_payout_destinations
+  WHERE id = NEW.payout_destination_id
+  FOR KEY SHARE;
+
+  IF NOT FOUND
+     OR v_destination.provider_user_id IS DISTINCT FROM NEW.provider_user_id
+     OR v_destination.status <> 'verified'
+     OR v_destination.bank_name IS DISTINCT FROM NEW.bank_name
+     OR v_destination.bank_account_number IS DISTINCT FROM NEW.bank_account_number
+     OR v_destination.bank_account_holder_name IS DISTINCT FROM NEW.bank_account_holder_name THEN
+    RAISE EXCEPTION 'Snapshot rekening pencairan tidak cocok dengan rekening terverifikasi milik penyedia.' USING ERRCODE = '23514';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_guard_professional_provider_payout_destination_snapshot
+  ON public.professional_provider_payout_requests;
+CREATE TRIGGER trg_guard_professional_provider_payout_destination_snapshot
+BEFORE INSERT OR UPDATE OF payout_destination_id, provider_user_id, bank_name,
+  bank_account_number, bank_account_holder_name
+ON public.professional_provider_payout_requests
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_professional_provider_payout_destination_snapshot();
+
+REVOKE ALL ON FUNCTION public.guard_professional_provider_payout_destination_snapshot() FROM PUBLIC, anon, authenticated;
+
 ALTER TABLE public.professional_provider_payout_destinations ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.professional_provider_payout_destinations FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.professional_provider_payout_destinations TO service_role;

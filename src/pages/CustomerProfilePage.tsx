@@ -315,16 +315,39 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7024C9]">Akun YUKU</p>
           <h1 className="mt-1 text-2xl font-extrabold text-[#241333]">Profil & Ruang Kerja</h1>
           <p className="mt-2 break-all text-sm text-slate-500">{user.email || 'Akun YUKU'}</p>
-          <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {adminAvailable && <button type="button" onClick={() => onNavigate('/admin')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Panel Admin</button>}
-            {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Review Merchant</button>}
-            {talentStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Dashboard Talent</button>}
-            {talentStatus === 'approved' && <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Profil Talent</button>}
-            {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
-            {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Daftar Teman Aktivitas</button>}
-            <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
-            <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
-            <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Ganti Kata Sandi</button>
+          <div className="mt-5 space-y-4">
+            <section aria-label="Ruang kerja yang tersedia" className="space-y-3">
+                <h2 className="text-sm font-extrabold text-[#28133D]">Ruang Kerja</h2>
+                {adminAvailable && (
+                  <div className="rounded-xl border border-[#EAE6EF] p-3">
+                    <p className="mb-2 text-xs font-bold text-slate-500">Administrasi YUKU</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Panel Admin</button>
+                      {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Review Merchant</button>}
+                    </div>
+                  </div>
+                )}
+                <div className="rounded-xl border border-[#EAE6EF] p-3">
+                  <p className="mb-2 text-xs font-bold text-slate-500">Talent Aktivitas</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {talentStatus === 'approved' && <>
+                      <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Talent</button>
+                      <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>
+                    </>}
+                    {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
+                    {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
+                  </div>
+                </div>
+            </section>
+            <section aria-label="Layanan tambahan" className="border-t border-[#EEEAF3] pt-4">
+              <h2 className="mb-2 text-sm font-extrabold text-[#28133D]">Layanan Tambahan</h2>
+              <p className="mb-3 text-xs leading-relaxed text-slate-500">Fitur usaha dan jasa profesional tersedia sebagai pilihan tambahan, terpisah dari layanan utama Teman Aktivitas.</p>
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
+                <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
+              </div>
+            </section>
+            <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Ganti Kata Sandi</button>
           </div>
           <section aria-label="Informasi dan bantuan" className="mt-4 border-t border-[#EEEAF3] pt-4">
             <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
@@ -435,31 +458,63 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           </button>
         </nav>
 
-        <section aria-label="Ruang kerja dan akun" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
-          <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Ruang Kerja & Akun</h2>
-          <div className="grid grid-cols-2 gap-2">
-            {adminAvailable && <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Panel Admin</button>}
-            {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Review Merchant</button>}
-            {talentStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Talent</button>}
-            {talentStatus === 'approved' && <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>}
-            {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
-            {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Teman Aktivitas</button>}
-            <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
-            <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
-          </div>
-          <div className="mt-4 border-t border-[#EEEAF3] pt-4">
-            <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Bantuan</button>
-              <button type="button" onClick={() => onNavigate('/faq')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">FAQ</button>
-              <button type="button" onClick={() => onNavigate('/tentang')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Tentang YUKU</button>
-              <button type="button" onClick={() => onNavigate('/download')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Download Aplikasi</button>
-              <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Syarat & Ketentuan</button>
-              <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Kebijakan Privasi</button>
+        <section aria-label="Ruang kerja" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
+          <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Ruang Kerja</h2>
+          <div className="space-y-3">
+            {adminAvailable && (
+              <div className="rounded-xl border border-[#EAE6EF] p-3">
+                <p className="mb-2 text-xs font-bold text-slate-500">Administrasi YUKU</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Panel Admin</button>
+                  {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Review Merchant</button>}
+                </div>
+              </div>
+            )}
+            <div className="rounded-xl border border-[#EAE6EF] p-3">
+              <p className="mb-2 text-xs font-bold text-slate-500">Talent Aktivitas</p>
+              <div className="grid grid-cols-2 gap-2">
+                {talentStatus === 'approved' && <>
+                  <button type="button" onClick={() => onNavigate('/dashboard-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Talent</button>
+                  <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>
+                </>}
+                {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Pendaftaran Talent</button>}
+                {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
+              </div>
             </div>
+            {(merchantAvailable || professionalStatus === 'approved') && (
+              <div className="rounded-xl border border-[#EAE6EF] p-3">
+                <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Merchant Center</button>}
+                  {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Profesional</button>}
+                </div>
+              </div>
+            )}
           </div>
-          <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
         </section>
+        {(!merchantAvailable || professionalStatus !== 'approved') && (
+          <section aria-label="Layanan tambahan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
+          <h2 className="mb-1 text-sm font-extrabold text-[#28133D]">Layanan Tambahan</h2>
+          <p className="mb-3 text-xs leading-relaxed text-slate-500">Pilihan untuk mengembangkan usaha atau menawarkan keahlian profesional di YUKU.</p>
+          <div className="grid grid-cols-2 gap-2">
+            {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Bisnis</button>}
+            {professionalStatus !== 'approved' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Jasa Profesional</button>}
+          </div>
+          </section>
+        )}
+        <section aria-label="Informasi dan bantuan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
+          <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Bantuan</button>
+            <button type="button" onClick={() => onNavigate('/faq')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">FAQ</button>
+            <button type="button" onClick={() => onNavigate('/tentang')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Tentang YUKU</button>
+            <button type="button" onClick={() => onNavigate('/download')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Download Aplikasi</button>
+            <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Syarat & Ketentuan</button>
+            <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Kebijakan Privasi</button>
+          </div>
+          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="mt-3 min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Keamanan & Ganti Kata Sandi</button>
+        </section>
+          <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
 
         <form onSubmit={handleSave} className={`${isEditing ? 'block' : 'hidden'} sm:block bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]`}>
           <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">

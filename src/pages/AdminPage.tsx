@@ -133,6 +133,8 @@ interface AdminPayoutItem {
   id: string;
   payout_number: string;
   talent_id: string;
+  beneficiary_kind?: 'talent' | 'professional';
+  professional_provider_user_id?: string | null;
   amount: number;
   bank_name: string;
   bank_account_number: string;
@@ -303,6 +305,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const customerKtpCloseButtonRef = useRef<HTMLButtonElement>(null);
   const [loadingCustomerKtpId, setLoadingCustomerKtpId] = useState<string | null>(null);
   const [payouts, setPayouts] = useState<AdminPayoutItem[]>([]);
+  const [revealedPayoutBankNumbers, setRevealedPayoutBankNumbers] = useState<Record<string, string>>({});
   const [refunds, setRefunds] = useState<AdminRefundItem[]>([]);
   const [customerCancellationCases, setCustomerCancellationCases] = useState<CustomerCancellationCaseItem[]>([]);
   const [bookings, setBookings] = useState<AdminBookingItem[]>([]);

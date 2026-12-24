@@ -1,0 +1,6 @@
+/* Native Android only: professional service application. */
+html.native-app .yuku-professional-application-page{background:#fff!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.native-app .yuku-professional-application-page>header{background:#6819c8!important;background-image:none!important;padding:16px 12px}
+html.native-app .yuku-professional-application-page :is(input,select,textarea){min-height:42px;font-size:14px}
+html.native-app .yuku-professional-application-page button{min-height:40px;touch-action:manipulation}
+html.native-app .yuku-professional-application-page :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}

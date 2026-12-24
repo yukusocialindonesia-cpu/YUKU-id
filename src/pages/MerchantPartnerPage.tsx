@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import '../styles/merchant-partner-android.css';
 import { ArrowLeft, Building2, MapPin, Search, Store, Phone, Globe2, RefreshCw, AlertCircle, ChevronRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
@@ -112,7 +113,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
     try{const parsed=new URL(url);return parsed.protocol==='https:'||parsed.protocol==='http:'?parsed.toString():null;}catch{return null;}
   };
 
-  return <main className="w-full min-w-0 min-h-[70vh] bg-[#F4F4F6] px-4 py-7 sm:py-10">
+  return <main className="yuku-merchant-partner w-full min-w-0 min-h-[70vh] bg-[#F4F4F6] px-4 py-7 sm:py-10">
     <div className="mx-auto max-w-6xl">
       <button onClick={()=>onNavigate('/talent')} className="mb-3 inline-flex items-center gap-2 text-xs font-bold text-purple-800"><ArrowLeft className="h-4 w-4"/> Kembali ke Jelajah</button>
       <nav aria-label="Pilih katalog YUKU" className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-purple-100 bg-white p-1 shadow-sm">

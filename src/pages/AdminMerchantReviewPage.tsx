@@ -1,3 +1,4 @@
+import '../styles/admin-merchant-android.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, Building2, CheckCircle2, Clock3, RefreshCw, ShieldCheck, XCircle, AlertCircle, Loader2, MapPin } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -204,7 +205,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
   // Filter "all" intentionally includes every review status, including draft,
   // revision, rejected and suspended records for complete Admin visibility.
   const visibleRows=filter==='all'?rows:rows.filter((row)=>row.review_status===filter);
-  return <main className="w-full min-w-0 min-h-screen bg-[#F8F7FC] pb-12">
+  return <main className="yuku-admin-merchant-review w-full min-w-0 min-h-screen bg-[#F8F7FC] pb-12">
     <header className="bg-gradient-to-br from-[#24105F] to-[#741C70] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
       <button onClick={()=>onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
       <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">YUKU Admin · Merchant Partner</p><h1 className="mt-1 text-2xl font-black">Review Bisnis</h1><p className="mt-2 text-xs text-violet-100">Periksa profil dan lokasi sebelum bisnis dipublikasikan.</p></div><button onClick={()=>{void load();void loadOffers();}} disabled={loading||offerLoading} aria-label="Muat ulang antrean" className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading?'animate-spin':''}`}/></button></div>

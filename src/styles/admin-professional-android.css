@@ -1,0 +1,6 @@
+/* Native Android only: Admin professional services review. */
+html.native-app .yuku-admin-professional-services{background:#fff!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.native-app .yuku-admin-professional-services>header{background:#6819c8!important;background-image:none!important;padding:16px 12px}
+html.native-app .yuku-admin-professional-services :is(button,input,select,textarea){min-height:40px;touch-action:manipulation}
+html.native-app .yuku-admin-professional-services :is(input,select,textarea){font-size:14px}
+html.native-app .yuku-admin-professional-services :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}

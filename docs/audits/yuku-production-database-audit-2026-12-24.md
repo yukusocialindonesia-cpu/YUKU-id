@@ -153,3 +153,17 @@ Recommended order:
 4. Enable leaked-password protection after UX confirmation.
 5. Define OTA metadata/object retention without deleting release history.
 6. Reassess unused indexes only after representative usage data and query-plan review.
+
+
+### 10. Storage consumption and scheduled jobs
+
+- PostgreSQL database size at the snapshot: approximately 37 MB.
+- Storage object metadata totals approximately 1.26 GB across 469 objects:
+  - `yuku-ota`: approximately 1,198 MB across 411 objects.
+  - `branding`: approximately 49 MB across 35 objects.
+  - `ktp-documents`: approximately 8.9 MB across 8 objects.
+  - Other buckets are each below approximately 2.5 MB.
+- The largest individual OTA bundles are approximately 4.6–4.9 MB each.
+- Cron history contains 63,058 runs from 2026-11-17 through 2026-12-24; all 63,058 are recorded as succeeded, with zero failed runs in the retained history.
+- Two tables showed modest dead-tuple estimates: `yuku_ota_releases` (245 dead / 3,590 estimated live) and `storage.objects` (106 dead / 469 estimated live). Both had recent autovacuum timestamps. No manual VACUUM or object deletion was performed.
+- The 37 MB figure is PostgreSQL database size; Storage object bytes are separate and must not be added to database size as if they were the same quota metric.

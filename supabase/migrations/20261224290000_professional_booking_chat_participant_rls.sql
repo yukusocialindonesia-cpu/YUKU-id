@@ -111,6 +111,52 @@ WITH CHECK (
   )
 );
 
+-- Keep the read-receipt integrity trigger aligned with the kind-aware RLS policy.
+-- Only the actual Customer or immutable Professional provider may mark a received
+-- message as read; legacy Activity Customer/Talent behavior remains unchanged.
+CREATE OR REPLACE FUNCTION public.guard_booking_message_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $
+BEGIN
+  IF NEW.id IS DISTINCT FROM OLD.id
+     OR NEW.booking_id IS DISTINCT FROM OLD.booking_id
+     OR NEW.sender_id IS DISTINCT FROM OLD.sender_id
+     OR NEW.message IS DISTINCT FROM OLD.message
+     OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+    RAISE EXCEPTION 'Isi dan identitas pesan tidak dapat diubah.';
+  END IF;
+
+  IF OLD.is_read IS TRUE OR NEW.is_read IS NOT TRUE THEN
+    RAISE EXCEPTION 'Status pesan hanya boleh berubah satu kali dari belum dibaca menjadi dibaca.';
+  END IF;
+
+  IF auth.uid() IS NULL OR OLD.sender_id = auth.uid() THEN
+    RAISE EXCEPTION 'Hanya penerima pesan yang dapat menandai pesan sebagai dibaca.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.bookings b
+    WHERE b.id = OLD.booking_id
+      AND (
+        (b.booking_kind = 'activity'
+          AND (b.customer_id = auth.uid() OR b.talent_id = auth.uid()))
+        OR
+        (b.booking_kind = 'professional_service'
+          AND (b.customer_id = auth.uid()
+            OR b.professional_provider_user_id_snapshot = auth.uid()))
+      )
+  ) THEN
+    RAISE EXCEPTION 'Anda bukan peserta booking ini.';
+  END IF;
+
+  RETURN NEW;
+END;
+$;
+
 DROP POLICY IF EXISTS booking_chat_attachments_participant_read ON storage.objects;
 CREATE POLICY booking_chat_attachments_participant_read
 ON storage.objects

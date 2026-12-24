@@ -1,4 +1,4 @@
--- Owner filters must be in the SELECT predicates before row locks.
+-- Owner filters must be in the SELECT predicates before their row locks.
 DO $$
 DECLARE
   v_request text := pg_get_functiondef(
@@ -7,22 +7,29 @@ DECLARE
   v_confirm text := pg_get_functiondef(
     'public.confirm_professional_booking_completion(uuid)'::regprocedure
   );
+  v_booking_select integer;
   v_booking_owner integer;
   v_booking_lock integer;
-  v_request_owner integer;
-  v_request_lock integer;
+  v_existing_select integer;
+  v_existing_owner integer;
+  v_existing_lock integer;
   v_customer_owner integer;
   v_customer_lock integer;
 BEGIN
+  v_booking_select := position('FROM public.bookings' IN v_request);
   v_booking_owner := position('professional_provider_user_id_snapshot = v_actor' IN v_request);
   v_booking_lock := position('FOR UPDATE' IN v_request);
-  IF v_booking_owner = 0 OR v_booking_lock = 0 OR v_booking_owner > v_booking_lock THEN
+  IF v_booking_select = 0 OR v_booking_owner < v_booking_select
+     OR v_booking_lock = 0 OR v_booking_owner > v_booking_lock THEN
     RAISE EXCEPTION 'Professional completion submission must scope booking provider before row lock';
   END IF;
 
-  v_request_owner := position('provider_user_id = v_actor' IN v_request);
-  v_request_lock := position('FOR UPDATE' IN v_request);
-  IF v_request_owner = 0 OR v_request_lock = 0 OR v_request_owner > v_request_lock THEN
+  v_existing_select := position('FROM public.professional_completion_requests' IN v_request);
+  v_existing_owner := position('provider_user_id = v_actor' IN v_request);
+  v_existing_lock := position('FOR UPDATE' IN substring(v_request FROM v_existing_select));
+  IF v_existing_select = 0 OR v_existing_owner < v_existing_select
+     OR v_existing_lock = 0
+     OR v_existing_owner > v_existing_select + v_existing_lock THEN
     RAISE EXCEPTION 'Existing completion request lookup must scope provider before row lock';
   END IF;
 

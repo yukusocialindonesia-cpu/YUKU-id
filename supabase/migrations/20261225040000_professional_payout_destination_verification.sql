@@ -51,7 +51,10 @@ VALUES (
   5242880,
   ARRAY['image/jpeg','image/png','image/webp','application/pdf']::text[]
 )
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO UPDATE
+SET public = false,
+    file_size_limit = 5242880,
+    allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 DROP POLICY IF EXISTS professional_payout_proof_owner_upload ON storage.objects;
 CREATE POLICY professional_payout_proof_owner_upload
@@ -100,6 +103,7 @@ BEGIN
   IF v_actor IS NULL THEN
     RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE = '28000';
   END IF;
+  PERFORM pg_advisory_xact_lock(hashtextextended(v_actor::text, 0));
   IF char_length(trim(coalesce(p_bank_name,''))) NOT BETWEEN 2 AND 100
      OR trim(coalesce(p_bank_account_number,'')) !~ '^[0-9]{5,40}$'
      OR char_length(trim(coalesce(p_bank_account_holder_name,''))) NOT BETWEEN 2 AND 150 THEN
@@ -269,8 +273,14 @@ BEGIN
   IF p_decision = 'verified' THEN
     SELECT ui.full_legal_name INTO v_legal_name
     FROM public.user_identities ui
+    JOIN public.users u ON u.id = ui.id
+    JOIN public.professional_provider_profiles p ON p.user_id = ui.id
     WHERE ui.id = v_destination.provider_user_id
-      AND ui.ktp_verification_status::text = 'verified';
+      AND ui.ktp_verification_status::text = 'verified'
+      AND u.account_status::text = 'active'
+      AND u.is_verified_18 IS TRUE
+      AND p.review_status = 'approved'
+      AND p.is_profile_complete IS TRUE;
 
     IF v_legal_name IS NULL
        OR upper(regexp_replace(trim(v_destination.bank_account_holder_name), '[^[:alnum:]]', '', 'g'))
@@ -308,7 +318,7 @@ BEGIN
     auth.uid(), 'professional_payout_destination_review',
     'professional_provider_payout_destinations', p_destination_id::text,
     jsonb_build_object('provider_user_id',v_destination.provider_user_id,'status',v_destination.status),
-    jsonb_build_object('status',p_decision,'review_note',trim(p_review_note))
+    jsonb_build_object('status',p_decision)
   );
 
   RETURN TRUE;
@@ -379,9 +389,9 @@ BEGIN
     RAISE EXCEPTION 'Rekening pencairan harus diverifikasi Finance sebelum mengajukan pencairan.' USING ERRCODE = '42501';
   END IF;
 
-  IF trim(coalesce(p_bank_name,'')) <> v_destination.bank_name
-     OR trim(coalesce(p_bank_account_number,'')) <> v_destination.bank_account_number
-     OR trim(coalesce(p_bank_account_holder_name,'')) <> v_destination.bank_account_holder_name THEN
+  IF trim(coalesce(p_bank_name,'')) IS DISTINCT FROM v_destination.bank_name
+     OR trim(coalesce(p_bank_account_number,'')) IS DISTINCT FROM v_destination.bank_account_number
+     OR trim(coalesce(p_bank_account_holder_name,'')) IS DISTINCT FROM v_destination.bank_account_holder_name THEN
     RAISE EXCEPTION 'Data rekening harus sama dengan rekening terverifikasi Finance.' USING ERRCODE = '22023';
   END IF;
 

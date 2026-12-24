@@ -29,6 +29,14 @@ This is a point-in-time audit, not a penetration test or a manual line-by-line r
 - 4 active Edge Functions.
 - 12 Storage buckets.
 
+## Constraint validation
+
+- Public tables have primary keys; no public/private application table without a primary key was found.
+- No duplicate public indexes were found.
+- Three CHECK constraints are marked `NOT VALID`: two Professional booking snapshot guards on `bookings`, and the minimum custom Talent service rate guard.
+- A read-only scan found zero current rows violating any of those three checks.
+- These constraints still protect new/updated rows, but historical rows have not been certified by PostgreSQL. Consider validating them in a separate tested migration after confirming compatibility; no Production DDL was run.
+
 ## Findings — good
 
 - No `public` table without RLS.

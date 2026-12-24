@@ -3,6 +3,11 @@
 -- Professional creation/payment remain blocked by the separate fail-closed guard.
 BEGIN;
 
+-- Add taxonomy snapshots before defining triggers that reference them.
+ALTER TABLE public.bookings
+  ADD COLUMN IF NOT EXISTS professional_category_id_snapshot text,
+  ADD COLUMN IF NOT EXISTS professional_subcategory_id_snapshot text;
+
 -- Protect every server-owned Professional listing and pricing snapshot from mutation.
 CREATE OR REPLACE FUNCTION public.guard_professional_provider_snapshot_immutable()
 RETURNS trigger
@@ -13,7 +18,7 @@ BEGIN
   IF OLD.booking_kind = 'professional_service'
      AND (
        NEW.booking_kind IS DISTINCT FROM OLD.booking_kind
-       OR        NEW.professional_talent_service_id
+       OR NEW.professional_talent_service_id
          IS DISTINCT FROM OLD.professional_talent_service_id
        OR NEW.professional_provider_user_id_snapshot
          IS DISTINCT FROM OLD.professional_provider_user_id_snapshot
@@ -59,12 +64,6 @@ BEFORE UPDATE OF
 ON public.bookings
 FOR EACH ROW
 EXECUTE FUNCTION public.guard_professional_provider_snapshot_immutable();
-
--- Keep this migration independently replayable from main. These immutable
--- taxonomy snapshots were previously proposed on a separate draft branch.
-ALTER TABLE public.bookings
-  ADD COLUMN IF NOT EXISTS professional_category_id_snapshot text,
-  ADD COLUMN IF NOT EXISTS professional_subcategory_id_snapshot text;
 
 CREATE OR REPLACE FUNCTION public.enforce_approved_talent_service_for_booking()
 RETURNS trigger

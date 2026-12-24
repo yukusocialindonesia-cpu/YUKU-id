@@ -5,13 +5,13 @@ BEGIN;
 
 SET LOCAL session_replication_role = replica;
 
-INSERT INTO public.users (id, email, role)
+INSERT INTO public.users (id, email, role, account_status)
 VALUES
-  ('a1000000-0000-4000-8000-000000000001', 'rls-customer@yuku.test', 'customer'),
-  ('a1000000-0000-4000-8000-000000000002', 'rls-legacy-talent@yuku.test', 'talent'),
-  ('a1000000-0000-4000-8000-000000000003', 'rls-provider-a@yuku.test', 'customer'),
-  ('a1000000-0000-4000-8000-000000000004', 'rls-provider-b@yuku.test', 'customer'),
-  ('a1000000-0000-4000-8000-000000000005', 'rls-super-admin@yuku.test', 'admin'),
+  ('a1000000-0000-4000-8000-000000000001', 'rls-customer@yuku.test', 'customer', 'active'),
+  ('a1000000-0000-4000-8000-000000000002', 'rls-legacy-talent@yuku.test', 'talent', 'active'),
+  ('a1000000-0000-4000-8000-000000000003', 'rls-provider-a@yuku.test', 'customer', 'active'),
+  ('a1000000-0000-4000-8000-000000000004', 'rls-provider-b@yuku.test', 'customer', 'active'),
+  ('a1000000-0000-4000-8000-000000000005', 'rls-super-admin@yuku.test', 'admin', 'active'),
   ('a1000000-0000-4000-8000-000000000006', 'rls-professional-placeholder-talent@yuku.test', 'talent');
 
 INSERT INTO private.admin_accounts (user_id, admin_level, is_active)

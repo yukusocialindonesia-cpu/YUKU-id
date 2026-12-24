@@ -125,6 +125,23 @@ This is a point-in-time audit, not a penetration test or a manual line-by-line r
   - `admin-management` has platform JWT verification and additionally checks the user and Super Admin access.
 - Continue to keep service-role keys server-side only.
 
+## Storage capacity and OTA retention
+
+The PostgreSQL database is approximately 37 MB; the storage footprint is the material capacity concern:
+
+- `yuku-ota`: 411 objects, approximately 1,198 MB (about 1.2 GB).
+- `branding`: 35 objects, approximately 49 MB.
+- `ktp-documents`: 8 objects, approximately 8.9 MB.
+- Other buckets are comparatively small.
+- Two active OTA releases have valid files (about 5.5 MB combined).
+- 409 inactive OTA files account for approximately 1,140 MB.
+- A read-only retention calculation for `yuku.app` indicates 394 existing object candidates (about 1,152 MB) if retaining the active release and the five newest inactive shared-track releases. This is a calculated candidate set, not a completed dry run or deletion.
+- There are 63,058 cron run records, all successful in the inspected period; `cron.job_run_details` accounts for approximately 11 MB of PostgreSQL storage.
+
+The existing OTA cleanup script previously derived deletion paths from release-history rows alone. Since many historical rows already point to missing Storage objects, the cleanup could try to remove nonexistent paths and fail its own count check. The script was hardened on the branch to enumerate actual Storage objects first, only consider existing objects that are also referenced by the release registry, protect active and five newest inactive shared releases, re-read state before deletion, and preserve unreferenced objects for manual review.
+
+The manual workflow is deliberately dry-run by default. No OTA object, release metadata, or cron history was deleted during this audit. Run and review the dry-run artifact before any deletion; keep the active package and five rollback packages. The `yuku.app.preview` track is excluded from this cleanup.
+
 ## Release and cleanup boundary
 
 No Production schema, RLS, grants, Auth settings, Storage objects, or transaction data were changed during this audit. The branch migration is not applied to Production. Do not merge or apply it until its full migration/contract/runtime checks pass and the Activity booking/payment regression suite remains green.

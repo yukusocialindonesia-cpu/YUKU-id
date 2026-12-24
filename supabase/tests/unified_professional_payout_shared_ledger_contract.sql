@@ -83,10 +83,6 @@ BEGIN
 
   SELECT pg_get_functiondef('public.handle_payout_status_update()'::regprocedure)
     INTO v_def;
-  RAISE NOTICE 'DEBUG payout status handler has professional table %, source column %, definition: %',
-    position('professional_provider_earnings' IN v_def)>0,
-    position('professional_earning_id' IN v_def)>0,
-    v_def;
   IF position('professional_provider_earnings' IN v_def)=0
      OR position('professional_earning_id' IN v_def)=0 THEN
     RAISE EXCEPTION 'Shared payout status handler does not release/settle Professional earnings';

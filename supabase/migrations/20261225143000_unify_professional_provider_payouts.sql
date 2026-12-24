@@ -630,7 +630,7 @@ BEGIN
     SELECT r.id,r.payout_number,r.professional_provider_user_id AS provider_user_id,r.amount,
       r.bank_name,
       repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number,\n      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number_masked,
-      r.bank_account_holder_name,\n      CASE WHEN r.payout_status='completed_provider_confirmed'::public.payout_status_type THEN 'paid' ELSE r.payout_status::text END AS payout_status,\n      r.rejection_reason,r.payout_provider_ref,
+      r.bank_account_holder_name,\n      r.payout_status,\n      r.rejection_reason,r.payout_provider_ref,
       r.provider_confirmed_at AS paid_at,r.created_at,p.display_name AS provider_display_name,p.city AS provider_city
     FROM public.payout_requests r
     JOIN public.professional_provider_profiles p ON p.user_id=r.professional_provider_user_id

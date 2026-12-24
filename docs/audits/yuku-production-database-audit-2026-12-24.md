@@ -77,7 +77,7 @@ This is a point-in-time audit, not a penetration test or a manual line-by-line r
 ### 4. RLS policy consolidation
 
 - Advisor reported one multiple-permissive-policy issue on `professional_talent_services`.
-- Branch migration `20261224330000_consolidate_professional_talent_service_select_policy.sql` consolidates public, owner, and Admin SELECT paths into one policy.
+- Branch migration `20261224990000_consolidate_professional_talent_service_select_policy.sql` consolidates public, owner, and Admin SELECT paths into one policy.
 - Production has not received this migration.
 - Its security contract initially expected the old policy name; the test was updated to assert the consolidated policy and all three access paths. Re-run CI before considering release.
 

@@ -65,6 +65,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [profileCity, setProfileCity] = useState('');
   const [profileHeadline, setProfileHeadline] = useState('');
   const [profileBio, setProfileBio] = useState('');
+  const [profileApproved, setProfileApproved] = useState(false);
   const [applications, setApplications] = useState<Application[]>([]);
   const [statusHistory, setStatusHistory] = useState<Record<string, StatusHistoryEntry[]>>({});
   const [editingApplicationId, setEditingApplicationId] = useState<string | null>(null);
@@ -115,6 +116,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setProfileCity('');
       setProfileHeadline('');
       setProfileBio('');
+      setProfileApproved(false);
       setEditingApplicationId(null);
       setExistingCredentialPath(null);
       setExistingSupportingPath(null);
@@ -133,6 +135,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     setProfileCity('');
     setProfileHeadline('');
     setProfileBio('');
+    setProfileApproved(false);
     setError('');
     setSuccess('');
     const [{ data: categoryRows, error: categoryError }, { data: applicationRows, error: applicationError }, { data: professionalProfile, error: professionalProfileError }, { data: accountRow, error: accountError }, { data: identityRow, error: identityError }] = await Promise.all([
@@ -145,7 +148,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,credential_document_path,supporting_document_path')
         .eq('applicant_id', user.id)
         .order('created_at', { ascending: false }),
-      supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio').eq('user_id', user.id).maybeSingle(),
+      supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio,review_status').eq('user_id', user.id).maybeSingle(),
       supabase.from('users').select('account_status,is_verified_18').eq('id', user.id).maybeSingle(),
       supabase.from('user_identities').select('ktp_verification_status').eq('id', user.id).maybeSingle(),
     ]);
@@ -185,6 +188,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setProfileCity(professionalProfile.city || '');
       setProfileHeadline(professionalProfile.headline || '');
       setProfileBio(professionalProfile.bio || '');
+      setProfileApproved(professionalProfile.review_status === 'approved');
     } else {
       setProfileName((user.user_metadata?.full_name || user.user_metadata?.name || '').toString());
     }
@@ -243,10 +247,10 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       rejectSubmission('Selesaikan verifikasi akun, usia 18+, dan KTP terlebih dahulu sebelum mengirim atau memperbaiki pengajuan.');
       return;
     }
-    if (profileName.trim().length < 2) { rejectSubmission('Isi nama tampilan profesional minimal 2 karakter.'); return; }
-    if (profileCity.trim().length < 2) { rejectSubmission('Isi kota domisili profil profesional.'); return; }
-    if (profileHeadline.trim().length < 3) { rejectSubmission('Isi judul keahlian profesional minimal 3 karakter.'); return; }
-    if (profileBio.trim().length < 20) { rejectSubmission('Bio profesional minimal 20 karakter.'); return; }
+    if (!profileApproved && profileName.trim().length < 2) { rejectSubmission('Isi nama tampilan profesional minimal 2 karakter.'); return; }
+    if (!profileApproved && profileCity.trim().length < 2) { rejectSubmission('Isi kota domisili profil profesional.'); return; }
+    if (!profileApproved && profileHeadline.trim().length < 3) { rejectSubmission('Isi judul keahlian profesional minimal 3 karakter.'); return; }
+    if (!profileApproved && profileBio.trim().length < 20) { rejectSubmission('Bio profesional minimal 20 karakter.'); return; }
     if (!selectedSubcategory) { rejectSubmission('Pilih jenis jasa yang ingin ditawarkan.'); return; }
     if (description.trim().length < 30) { rejectSubmission('Deskripsi layanan minimal 30 karakter.'); return; }
     const experienceYears = Number(experience);
@@ -274,6 +278,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     const uploadedPaths: string[] = [];
     let applicationWriteAttempted = false;
     try {
+      if (!profileApproved) {
       const { error: profileSaveError } = await supabase.from('professional_provider_profiles').upsert({
         user_id: user.id,
         display_name: profileName.trim(),
@@ -283,6 +288,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         is_profile_complete: true,
       }, { onConflict: 'user_id' });
       if (profileSaveError) throw new Error('Profil profesional belum berhasil disimpan: ' + profileSaveError.message);
+      }
 
       const uploadPrivate = async (file: File | null, label: string) => {
         if (!file) return null;

@@ -167,3 +167,21 @@ Important reconciliation detail: the Production version for the Professional led
 These records confirm that the separate Professional payout workflow and destination verification migrations have already been applied in Production. They do not mean the shared payout integration is implemented: the live aggregate remains Talent-shaped and the Professional workflow still has separate request/allocation tables. Do not reapply these six migrations or use `migration repair` to rename versions without a complete statement-level equivalence check.
 
 This query was read-only. No Production schema, data, balances, payout requests, or migration records were modified.
+
+
+## Migration-history recovery (2026-12-25)
+
+A content recovery pass read the six Professional payout SQL payloads from the Production migration ledger. The repository branch now contains all six applied versions under filenames whose 14-digit prefixes match the actual Production versions:
+
+| Production version | Repository migration file | Recovery |
+|---|---|---|
+| `20261223193809` | `20261223193809_professional_provider_admin_payout_queue_20261224.sql` | Recovered from the stored Production SQL payload; was absent from the branch |
+| `20261223195506` | `20261223195506_professional_provider_payout_allocation_exact_match_20261224.sql` | Recovered from the stored Production SQL payload; was absent from the branch |
+| `20261224174412` | `20261224174412_professional_provider_earnings_payout_ledger_baseline.sql` | Existing file renamed to the applied Production version |
+| `20261224191241` | `20261224191241_fix_professional_payout_idempotent_retry.sql` | Existing file renamed to the applied Production version |
+| `20261224191916` | `20261224191916_track_professional_provider_payout_rpcs.sql` | Existing file renamed to the applied Production version |
+| `20261224193229` | `20261224193229_professional_payout_destination_verification.sql` | Existing file renamed to the applied Production version |
+
+The four renamed files retain their original SQL content; only their filenames were aligned to the applied version IDs. The two missing files were recreated from the SQL statements stored in `supabase_migrations.schema_migrations`. This is source-control recovery only: none of these files was executed against Production, and no migration was repaired, replayed, or reapplied.
+
+This recovery does **not** resolve the broader 359-record migration-history reconciliation and does not implement unified payout. The two recovered historical migrations also preserve the original Production behavior as-is, including legacy raw bank-detail handling; they are not a security-hardening change. The unified payout migration remains blocked on full function/trigger replacement, beneficiary-aware reads/notifications, and regression tests described above.

@@ -12,7 +12,7 @@ VALUES
   ('a1000000-0000-4000-8000-000000000003', 'rls-provider-a@yuku.test', 'customer', 'active'),
   ('a1000000-0000-4000-8000-000000000004', 'rls-provider-b@yuku.test', 'customer', 'active'),
   ('a1000000-0000-4000-8000-000000000005', 'rls-super-admin@yuku.test', 'admin', 'active'),
-  ('a1000000-0000-4000-8000-000000000006', 'rls-professional-placeholder-talent@yuku.test', 'talent');
+  ('a1000000-0000-4000-8000-000000000006', 'rls-professional-placeholder-talent@yuku.test', 'talent', 'active');
 
 INSERT INTO private.admin_accounts (user_id, admin_level, is_active)
 VALUES ('a1000000-0000-4000-8000-000000000005', 'super_admin', true);

@@ -100,8 +100,11 @@ BEGIN
     INTO v_def;
   IF position('payout_destination_id' IN v_def)=0
      OR position('bank_account_number' IN v_def)=0
-     OR position('bank_account_holder_name' IN v_def)=0 THEN
-    RAISE EXCEPTION 'Professional payout idempotency is not bound to its verified bank snapshot';
+     OR position('bank_account_holder_name' IN v_def)=0
+     OR position('select * into d from public.professional_provider_payout_destinations' IN lower(v_def))=0
+     OR position('select * into d from public.professional_provider_payout_destinations' IN lower(v_def)) >
+        position('select * into v_existing from public.payout_requests' IN lower(v_def)) THEN
+    RAISE EXCEPTION 'Professional payout idempotency is not bound to a populated verified bank snapshot';
   END IF;
 
   -- Professional payout history must read from the shared aggregate.

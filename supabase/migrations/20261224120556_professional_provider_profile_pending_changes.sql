@@ -16,7 +16,10 @@ alter table public.professional_provider_profile_pending_changes enable row leve
 revoke all on table public.professional_provider_profile_pending_changes from public, anon, authenticated;
 grant select on table public.professional_provider_profile_pending_changes to authenticated;
 drop policy if exists professional_provider_profile_pending_changes_admin_read on public.professional_provider_profile_pending_changes;
+drop policy if exists professional_provider_profile_pending_changes_admin_read on public.professional_provider_profile_pending_changes;
+drop policy if exists professional_provider_profile_pending_changes_owner_or_admin_read on public.professional_provider_profile_pending_changes;
 create policy professional_provider_profile_pending_changes_admin_read on public.professional_provider_profile_pending_changes for select to authenticated using (public.is_super_admin() or public.has_admin_permission('talent'));
+drop policy if exists professional_provider_profile_pending_changes_owner_read on public.professional_provider_profile_pending_changes;
 drop policy if exists professional_provider_profile_pending_changes_owner_read on public.professional_provider_profile_pending_changes;
 create policy professional_provider_profile_pending_changes_owner_read on public.professional_provider_profile_pending_changes for select to authenticated using (provider_id = auth.uid());
 create or replace function public.guard_professional_provider_profile_update()

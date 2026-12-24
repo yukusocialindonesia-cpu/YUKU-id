@@ -17,8 +17,8 @@ BEGIN
      OR position('NEW.booking_id' IN v_definition) = 0
      OR position('OLD.booking_id' IN v_definition) = 0
      OR position('booking_kind' IN v_definition) = 0
-     OR position('activity' IN v_definition) = 0
-     OR position('Jalur chat Jasa Profesional belum tersedia' IN v_definition) = 0 THEN
+     OR position('activity' IN lower(v_definition)) = 0
+     OR position('jalur chat jasa profesional belum tersedia' IN lower(v_definition)) = 0 THEN
     RAISE EXCEPTION 'Booking message guard is missing secure context or booking-kind checks.';
   END IF;
 
@@ -50,11 +50,11 @@ BEGIN
       'booking_messages_insert_participants',
       'booking_messages_update_read_recipient'
     )
-    AND position('booking_kind' IN coalesce(p.qual, '') || coalesce(p.with_check, '')) > 0
-    AND position('activity' IN coalesce(p.qual, '') || coalesce(p.with_check, '')) > 0;
+    AND position('booking_kind' IN lower(coalesce(p.qual, '') || coalesce(p.with_check, ''))) > 0
+    AND position('activity' IN lower(coalesce(p.qual, '') || coalesce(p.with_check, ''))) > 0;
 
   IF v_policy_count <> 3 THEN
-    RAISE EXCEPTION 'All three participant chat policies must scope access to Activity bookings.';
+    RAISE EXCEPTION 'All three participant chat policies must scope access to Activity bookings (found %).', v_policy_count;
   END IF;
 
   IF EXISTS (

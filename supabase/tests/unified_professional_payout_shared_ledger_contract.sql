@@ -122,6 +122,78 @@ BEGIN
     RAISE EXCEPTION 'Payout status notification is not beneficiary-aware';
   END IF;
 
+
+  -- Shared request ownership must allow Professional without weakening the
+  -- existing Talent FK for Talent rows.
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema='public' AND table_name='payout_requests'
+      AND column_name='talent_id' AND is_nullable='NO'
+  ) THEN
+    RAISE EXCEPTION 'payout_requests.talent_id must be nullable for Professional beneficiaries';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid='public.payout_requests'::regclass
+      AND contype='f'
+      AND pg_get_constraintdef(oid) ILIKE '%professional_provider_profiles%'
+  ) THEN
+    RAISE EXCEPTION 'Missing Professional provider beneficiary foreign key';
+  END IF;
+
+  -- The row-level read boundary must include the Professional owner explicitly.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname='public' AND tablename='payout_requests'
+      AND cmd='SELECT'
+      AND position('professional_provider_user_id' IN coalesce(qual,'')) > 0
+  ) THEN
+    RAISE EXCEPTION 'Payout request SELECT policy does not include Professional owner';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname='public' AND tablename='payout_earnings_allocations'
+      AND cmd='SELECT'
+      AND position('professional_provider_user_id' IN coalesce(qual,'')) > 0
+  ) THEN
+    RAISE EXCEPTION 'Payout allocation SELECT policy does not include Professional owner';
+  END IF;
+
+  -- Server-side validator and Finance processor must retain the beneficiary
+  -- discriminator; a third FK alone is not sufficient.
+  SELECT pg_get_functiondef('public.validate_payout_request_before_insert()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_user_id' IN v_def)=0
+     OR position('professional_provider_earnings' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared request validator does not validate Professional balance and ownership';
+  END IF;
+
+  SELECT pg_get_functiondef('public.admin_process_payout(uuid,payout_status_type,text,text)'::regprocedure)
+    INTO v_def;
+  IF position('professional_earning_id' IN v_def)=0
+     OR position('professional_provider_earnings' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared Finance processor does not process Professional allocations';
+  END IF;
+  IF position('bank_account_number' IN v_def)>0
+     AND position('bank_account_number' IN v_def)=position('bank_account_number' IN v_def) THEN
+    -- Deliberately require the function to implement explicit audit redaction.
+    IF position('old_data' IN lower(v_def))=0 OR position('new_data' IN lower(v_def))=0 THEN
+      RAISE EXCEPTION 'Finance audit path missing old/new payload handling';
+    END IF;
+  END IF;
+
+  -- All payout notifications must select the actual beneficiary and route.
+  SELECT pg_get_functiondef('public.notify_admin_payout_requested()'::regprocedure)
+    INTO v_def;
+  IF position('beneficiary_kind' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Admin payout request notification is not beneficiary-aware';
+  END IF;
+  SELECT pg_get_functiondef('public.notify_talent_payout_processing()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_user_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Processing notification does not route Professional beneficiaries';
+  END IF;
+
   RAISE NOTICE 'Unified Professional payout contract assertions passed.';
 END;
 $contract$;

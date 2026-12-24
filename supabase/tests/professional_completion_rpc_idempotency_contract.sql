@@ -58,7 +58,7 @@ BEGIN
      OR position('FOR UPDATE' IN upper(v_admin)) = 0
      OR position('admin_approved_pending_finance' IN v_admin) = 0
      OR position('admin_rejected' IN v_admin) = 0
-     OR position('UPDATE public.professional_completion_requests' IN upper(v_admin)) = 0
+     OR position('UPDATE PUBLIC.PROFESSIONAL_COMPLETION_REQUESTS' IN upper(v_admin)) = 0
      OR position('admin_audit_logs' IN lower(v_admin)) = 0
      OR position('admin_reviewed_by' IN lower(v_admin)) = 0 THEN
     RAISE EXCEPTION 'FAIL: Finance review must permission-check, lock the request, record a decision and write an audit log';

@@ -18,13 +18,24 @@ BEGIN
      OR position('booking_kind' IN v_definition) = 0
      OR position('activity' IN v_definition) = 0
      OR position('NEW.payment_route' IN v_definition) = 0
-     OR position('NEW.booking_id' IN v_definition) = 0 THEN
+     OR position('NEW.booking_id' IN v_definition) = 0
+     OR position('NEW.status IS DISTINCT FROM OLD.status' IN v_definition) = 0 THEN
     RAISE EXCEPTION 'Payment guard is missing its fixed search path or booking-kind checks.';
   END IF;
 
   IF has_function_privilege('anon', 'public.guard_activity_only_booking_payment_path()', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.guard_activity_only_booking_payment_path()', 'EXECUTE') THEN
     RAISE EXCEPTION 'Trigger guard must not be directly executable by browser roles.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger t
+    WHERE t.tgrelid = 'public.bookings'::regclass
+      AND t.tgname = 'trg_guard_activity_only_booking_payment_route'
+      AND NOT t.tgisinternal
+      AND position('status' IN pg_get_triggerdef(t.oid)) > 0
+  ) THEN
+    RAISE EXCEPTION 'Professional booking status transitions are not guarded.';
   END IF;
 
   FOREACH v_table_name IN ARRAY ARRAY[

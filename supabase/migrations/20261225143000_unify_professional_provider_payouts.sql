@@ -736,6 +736,41 @@ BEGIN
 END;
 $function$;
 
+
+-- Bind the verified destination snapshot to the shared payout request row.
+CREATE OR REPLACE FUNCTION public.guard_shared_professional_payout_destination()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+DECLARE d public.professional_provider_payout_destinations%ROWTYPE;
+BEGIN
+  IF NEW.beneficiary_kind <> 'professional' THEN RETURN NEW; END IF;
+  IF NEW.payout_destination_id IS NULL THEN
+    RAISE EXCEPTION 'Payout Profesional wajib memakai rekening terverifikasi Finance.' USING ERRCODE='23514';
+  END IF;
+  SELECT * INTO d
+  FROM public.professional_provider_payout_destinations
+  WHERE id=NEW.payout_destination_id
+  FOR SHARE;
+  IF NOT FOUND
+    OR d.provider_user_id IS DISTINCT FROM NEW.professional_provider_user_id
+    OR d.status <> 'verified'
+    OR d.bank_name IS DISTINCT FROM NEW.bank_name
+    OR d.bank_account_number IS DISTINCT FROM NEW.bank_account_number
+    OR d.bank_account_holder_name IS DISTINCT FROM NEW.bank_account_holder_name THEN
+    RAISE EXCEPTION 'Snapshot rekening tidak cocok dengan rekening terverifikasi milik penyedia.' USING ERRCODE='23514';
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_guard_shared_professional_payout_destination ON public.payout_requests;
+CREATE TRIGGER trg_guard_shared_professional_payout_destination
+BEFORE INSERT OR UPDATE OF payout_destination_id,professional_provider_user_id,beneficiary_kind,bank_name,bank_account_number,bank_account_holder_name
+ON public.payout_requests
+FOR EACH ROW EXECUTE FUNCTION public.guard_shared_professional_payout_destination();
+
 REVOKE ALL ON FUNCTION public.request_professional_payout(bigint,uuid) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.request_professional_payout(bigint,uuid) TO authenticated;
 REVOKE ALL ON FUNCTION public.admin_get_professional_payout_bank_details(uuid) FROM PUBLIC,anon;

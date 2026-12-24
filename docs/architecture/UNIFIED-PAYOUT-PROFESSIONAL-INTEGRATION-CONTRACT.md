@@ -25,12 +25,13 @@ Read-only inspection of project `sbqvltqzzcsqzijgumld` on 2026-12-25:
 
 The two Talent earnings rows are real data and must remain untouched.
 
-Current shared allocation table has nullable `talent_earning_id` and `affiliate_earning_id`; it has no Professional source column or exactly-one-source constraint. Shared payout requests are Talent-shaped (`talent_id NOT NULL`) and have no provider beneficiary discriminator. The shared allocation and payout-status triggers only lock/update Talent and Affiliate ledgers. The Professional request RPC instead writes Professional request/allocation tables and reads the separate Professional earnings ledger.
+Current shared allocation table has nullable `talent_earning_id` and `affiliate_earning_id`, and an existing `payout_earnings_allocations_exactly_one_source` CHECK requiring exactly one of those two references. It also has a Talent-only unique constraint on `(payout_request_id, talent_earning_id)`; affiliate-source uniqueness is not represented by that constraint. There is no Professional source column. Shared payout requests are Talent-shaped (`talent_id NOT NULL`) and have no provider beneficiary discriminator. The shared allocation and payout-status triggers only lock/update Talent and Affiliate ledgers. The Professional request RPC instead writes Professional request/allocation tables and reads the separate Professional earnings ledger. The new migration must replace/extend the existing two-source CHECK (not add a conflicting second CHECK), preserve its historical guarantee, and add source-specific uniqueness for the Professional path.
 
 ## Required additive schema design
 
-1. Add a Professional source reference to `payout_earnings_allocations`, e.g. nullable `professional_earning_id` referencing `professional_provider_earnings(id)` with RESTRICT deletion.
-2. Add a validated exactly-one-source constraint across `talent_earning_id`, `affiliate_earning_id`, and `professional_earning_id`. Before validating, scan and reject any legacy row with zero or multiple sources. Never silently repair financial rows.
+1. Add nullable `professional_earning_id` referencing `professional_provider_earnings(id)` with `ON DELETE RESTRICT`.
+2. Replace the existing two-source `payout_earnings_allocations_exactly_one_source` CHECK with a three-source exactly-one CHECK across Talent, Affiliate, and Professional IDs. Do this transactionally after checking all existing rows; preserve all existing source assignments. Never silently repair financial rows.
+3. Add a partial unique index for `(payout_request_id, professional_earning_id)` when the Professional ID is not null. Assess and add the equivalent Affiliate partial unique index only if duplicate Affiliate allocations are not intentionally supported; do not change existing Talent uniqueness semantics.
 3. Generalize `payout_requests` beneficiary identity without changing historical Talent semantics: add a beneficiary-kind discriminator and nullable Professional provider user ID; retain Talent ID for existing Talent requests. Relax Talent ID NOT NULL only in the same migration that adds and validates an exactly-one-beneficiary check. Existing rows must remain Talent beneficiaries.
 4. Do not put bank account values in new logs or audit payloads. Reuse the already Finance-verified Professional payout destination. The request must snapshot destination ID and only the minimum immutable display/reference fields required by Finance; the account holder name must still match verified KTP legal name.
 5. Keep Affiliate earnings associated with the existing Talent beneficiary rules; do not let Professional requests allocate Affiliate rewards or vice versa.
@@ -76,3 +77,15 @@ All changes must be in one reviewed migration sequence, with functions recreated
 ## Explicit release gate
 
 This document does not authorize production DDL, data migration, payout activation, or enabling Professional checkout. The separate Professional payout RPC and tables remain fail-closed until the unified implementation passes all tests and is reviewed. No Production rows or schema were changed while preparing this contract.
+
+
+## Additional live-schema findings (2026-12-25)
+
+- `payout_earnings_allocations` already has the two-source exactly-one CHECK named `payout_earnings_allocations_exactly_one_source`; the migration must replace that constraint with a three-source version, not leave the old CHECK in place.
+- Existing allocation foreign keys point to `talent_earnings` and `talent_affiliate_earnings`. The payout request FK `payout_requests_talent_id_fkey` points to `talent_profiles(id)`.
+- `payout_requests` has required legacy bank snapshot columns (`bank_name`, `bank_account_number`, `bank_account_holder_name`) and a unique `idempotency_key`; the Professional request path must populate compatible safe snapshots or deliberately redesign nullability under explicit constraints. It must not bypass existing validation or notification triggers.
+- The live trigger chain includes validation, allocation, dispute guard, status settlement, forced-manual-provider, active-account guards, and notification triggers. Replacing trigger functions must preserve the existing invariants and notification behavior.
+- The Professional ledger uses text status values (including `held_in_escrow` and dispute state), whereas Talent/Affiliate ledgers use `talent_earning_status_type`. The unified implementation must explicitly map/validate statuses; it must not cast Professional status text blindly to the Talent enum.
+- Professional earnings store `provider_user_id`, gross, platform fee, net, allocated, paid-out, availability, and dispute snapshot fields. The separate Professional payout request table already stores `payout_destination_id`, but also duplicates raw bank values. The unified RPC should resolve the verified destination server-side and avoid copying full account numbers into new payout rows/logs.
+
+These findings are implementation blockers, not approval to apply DDL. No Production schema or data was changed.

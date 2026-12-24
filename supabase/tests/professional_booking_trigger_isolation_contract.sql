@@ -1,0 +1,123 @@
+-- Regression contract: keep the established Activity lifecycle intact while
+-- Professional booking/payment/refund/chat/review paths remain explicitly blocked.
+DO $contract$
+DECLARE
+  v_required record;
+  v_missing text[] := ARRAY[]::text[];
+  v_disabled text[] := ARRAY[]::text[];
+BEGIN
+  -- Activity-only consumers must remain installed and enabled. The future
+  -- Professional release must replace these with explicit kind-aware branches,
+  -- not remove them or weaken their Activity behavior.
+  FOR v_required IN
+    SELECT * FROM (VALUES
+      ('bookings', 'trg_assign_booking_service_snapshot'),
+      ('bookings', 'trg_assign_booking_talent_snapshot'),
+      ('bookings', 'trg_calculate_booking_financials'),
+      ('bookings', 'trg_enforce_activity_category_booking_mode'),
+      ('bookings', 'trg_enforce_approved_talent_service_for_booking'),
+      ('bookings', 'trg_enforce_booking_session_start_window'),
+      ('bookings', 'trg_enforce_talent_booking_acceptance_window'),
+      ('bookings', 'trg_enforce_talent_booking_accepting_flag'),
+      ('bookings', 'trg_enforce_talent_booking_availability'),
+      ('bookings', 'trg_enforce_talent_minimum_booking_hours'),
+      ('bookings', 'trg_guard_booking_talent_availability'),
+      ('bookings', 'trg_handle_booking_refund_financials'),
+      ('bookings', 'trg_notify_admin_on_new_booking'),
+      ('bookings', 'trg_notify_booking_status_change'),
+      ('bookings', 'trg_set_booking_completion_timestamps'),
+      ('bookings', 'trg_validate_booking_update'),
+      ('bookings', 'trg_z_enforce_booking_talent_service_mode'),
+      ('payments', 'trg_auto_generate_booking_financial_ledgers'),
+      ('payout_requests', 'trg_allocate_payout_earnings_after_insert'),
+      ('payout_requests', 'trg_handle_payout_status_update'),
+      ('reviews', 'trg_sync_talent_rating_stats'),
+      ('reviews', 'trg_validate_review_insert')
+    ) AS required(table_name, trigger_name)
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1
+      FROM pg_trigger t
+      JOIN pg_class c ON c.oid = t.tgrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname = v_required.table_name
+        AND t.tgname = v_required.trigger_name
+        AND NOT t.tgisinternal
+    ) THEN
+      v_missing := array_append(v_missing, v_required.table_name || '.' || v_required.trigger_name);
+    ELSIF NOT EXISTS (
+      SELECT 1
+      FROM pg_trigger t
+      JOIN pg_class c ON c.oid = t.tgrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname = v_required.table_name
+        AND t.tgname = v_required.trigger_name
+        AND NOT t.tgisinternal
+        AND t.tgenabled <> 'D'
+    ) THEN
+      v_disabled := array_append(v_disabled, v_required.table_name || '.' || v_required.trigger_name);
+    END IF;
+  END LOOP;
+
+  IF cardinality(v_missing) > 0 THEN
+    RAISE EXCEPTION 'Required Activity lifecycle triggers are missing: %', array_to_string(v_missing, ', ');
+  END IF;
+  IF cardinality(v_disabled) > 0 THEN
+    RAISE EXCEPTION 'Required Activity lifecycle triggers are disabled: %', array_to_string(v_disabled, ', ');
+  END IF;
+
+  -- Fail-closed gates must remain enabled until the dedicated Professional
+  -- booking and downstream lifecycle have passed end-to-end regression.
+  FOR v_required IN
+    SELECT * FROM (VALUES
+      ('bookings', 'trg_guard_professional_booking_creation_disabled'),
+      ('bookings', 'trg_guard_professional_booking_completion_disabled'),
+      ('payments', 'trg_guard_professional_payment_lifecycle_disabled'),
+      ('refunds', 'trg_guard_activity_only_refund_rows'),
+      ('booking_messages', 'trg_guard_activity_only_booking_message_rows'),
+      ('reviews', 'trg_validate_review_insert')
+    ) AS required(table_name, trigger_name)
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1
+      FROM pg_trigger t
+      JOIN pg_class c ON c.oid = t.tgrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relname = v_required.table_name
+        AND t.tgname = v_required.trigger_name
+        AND NOT t.tgisinternal
+        AND t.tgenabled <> 'D'
+    ) THEN
+      RAISE EXCEPTION 'Professional fail-closed gate %.% is missing or disabled.',
+        v_required.table_name, v_required.trigger_name;
+    END IF;
+  END LOOP;
+
+  -- Legacy Activity-only NOT NULL columns are intentionally retained.
+  IF EXISTS (
+    SELECT 1
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'bookings'
+      AND column_name = ANY (ARRAY[
+        'activity_category_id', 'booking_mode', 'start_time', 'end_time',
+        'duration_hours', 'meeting_location_name', 'hourly_rate_snapshot'
+      ])
+      AND is_nullable <> 'NO'
+  ) OR (
+    SELECT count(*)
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'bookings'
+      AND column_name = ANY (ARRAY[
+        'activity_category_id', 'booking_mode', 'start_time', 'end_time',
+        'duration_hours', 'meeting_location_name', 'hourly_rate_snapshot'
+      ])
+  ) <> 7 THEN
+    RAISE EXCEPTION 'Legacy Activity booking columns must remain present and NOT NULL until coordinated consumer migration.';
+  END IF;
+END;
+$contract$;

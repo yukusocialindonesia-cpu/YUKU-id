@@ -73,7 +73,7 @@ BEGIN
     SELECT * FROM (VALUES
       ('bookings', 'trg_guard_professional_booking_creation_disabled'),
       ('bookings', 'trg_guard_professional_booking_completion_disabled'),
-      ('payments', 'trg_guard_professional_payment_lifecycle_disabled'),
+      ('payments', 'trg_guard_activity_only_payment_rows'),
       ('refunds', 'trg_guard_activity_only_refund_rows'),
       ('booking_messages', 'trg_guard_activity_only_booking_message_rows'),
       ('reviews', 'trg_validate_review_insert')

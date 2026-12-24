@@ -21,6 +21,14 @@ DECLARE
   v_category_id text;
   v_delivery_modes text[];
 BEGIN
+  -- Preserve historical Activity bookings when a Talent profile is intentionally purged.
+  IF TG_OP = 'UPDATE'
+     AND OLD.booking_kind = 'activity'
+     AND OLD.talent_id IS NOT NULL
+     AND NEW.talent_id IS NULL THEN
+    RETURN NEW;
+  END IF;
+
   IF NEW.booking_kind = 'professional_service' THEN
     SELECT
       pts.provider_id,

@@ -393,6 +393,16 @@ BEGIN
     IF v_status NOT IN ('requested'::public.payout_status_type,'processing'::public.payout_status_type) THEN RAISE EXCEPTION 'Status pencairan ini tidak dapat ditolak.'; END IF;
     IF char_length(trim(coalesce(p_rejection_reason,'')))<5 THEN RAISE EXCEPTION 'Alasan penolakan minimal 5 karakter.' USING ERRCODE='22023'; END IF;
     UPDATE public.payout_requests SET payout_status='rejected',rejection_reason=trim(p_rejection_reason),processed_by_admin_id=auth.uid() WHERE id=p_payout_id;
+  ELSIF p_new_status='failed'::public.payout_status_type THEN
+    IF v_status NOT IN ('requested'::public.payout_status_type,'processing'::public.payout_status_type) THEN
+      RAISE EXCEPTION 'Status pencairan ini tidak dapat ditandai gagal.';
+    END IF;
+    IF char_length(trim(coalesce(p_rejection_reason,'')))<5 THEN
+      RAISE EXCEPTION 'Alasan kegagalan minimal 5 karakter.' USING ERRCODE='22023';
+    END IF;
+    UPDATE public.payout_requests
+      SET payout_status='failed',rejection_reason=trim(p_rejection_reason),processed_by_admin_id=auth.uid()
+      WHERE id=p_payout_id;
   ELSIF p_new_status='completed_provider_confirmed'::public.payout_status_type THEN
     IF v_status<>'processing'::public.payout_status_type THEN RAISE EXCEPTION 'Pencairan harus berstatus processing sebelum diselesaikan.'; END IF;
     IF char_length(trim(coalesce(p_provider_reference,'')))<3 THEN RAISE EXCEPTION 'Referensi transfer wajib diisi.' USING ERRCODE='22023'; END IF;
@@ -587,7 +597,8 @@ BEGIN
     AND payout_status IN ('requested'::public.payout_status_type,'processing'::public.payout_status_type);
 
   SELECT coalesce(jsonb_agg(jsonb_build_object(
-    'id',x.id,'payout_number',x.payout_number,'amount',x.amount,\n    'status',CASE WHEN x.payout_status='completed_provider_confirmed'::public.payout_status_type THEN 'paid' ELSE x.payout_status::text END,
+    'id',x.id,'payout_number',x.payout_number,'amount',x.amount,
+    'status',CASE WHEN x.payout_status='completed_provider_confirmed'::public.payout_status_type THEN 'paid' ELSE x.payout_status::text END,
     'rejection_reason',x.rejection_reason,'created_at',x.created_at,'paid_at',x.provider_confirmed_at
   ) ORDER BY x.created_at DESC),'[]'::jsonb) INTO v_payouts
   FROM (SELECT id,payout_number,amount,payout_status,rejection_reason,created_at,provider_confirmed_at
@@ -629,8 +640,11 @@ BEGIN
   FROM (
     SELECT r.id,r.payout_number,r.professional_provider_user_id AS provider_user_id,r.amount,
       r.bank_name,
-      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number,\n      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number_masked,
-      r.bank_account_holder_name,\n      r.payout_status,\n      r.rejection_reason,r.payout_provider_ref,
+      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number,
+      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number_masked,
+      r.bank_account_holder_name,
+      r.payout_status,
+      r.rejection_reason,r.payout_provider_ref,
       r.provider_confirmed_at AS paid_at,r.created_at,p.display_name AS provider_display_name,p.city AS provider_city
     FROM public.payout_requests r
     JOIN public.professional_provider_profiles p ON p.user_id=r.professional_provider_user_id

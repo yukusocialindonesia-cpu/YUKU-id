@@ -2,9 +2,9 @@
 DO $test$
 DECLARE
   v_using text;
-  v_cmd "char";
+  v_cmd text;
   v_roles name[];
-  v_permissive boolean;
+  v_permissive text;
   v_guard boolean;
 BEGIN
   SELECT qual, cmd, permissive, roles
@@ -18,7 +18,7 @@ BEGIN
     RAISE EXCEPTION 'Bookings participant SELECT policy is missing.';
   END IF;
 
-  IF v_cmd <> 'r' OR NOT v_permissive THEN
+  IF v_cmd <> 'SELECT' OR v_permissive <> 'PERMISSIVE' THEN
     RAISE EXCEPTION 'Bookings participant policy must remain a permissive SELECT policy.';
   END IF;
 

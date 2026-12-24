@@ -174,12 +174,10 @@ BEGIN
      OR position('professional_provider_earnings' IN v_def)=0 THEN
     RAISE EXCEPTION 'Shared Finance processor does not process Professional allocations';
   END IF;
-  IF position('bank_account_number' IN v_def)=0
-     OR position('bank_name' IN v_def)=0
-     OR position('bank_account_holder_name' IN v_def)=0
-     OR position('old_data' IN lower(v_def))=0
-     OR position('new_data' IN lower(v_def))=0 THEN
-    RAISE EXCEPTION 'Finance audit path must explicitly redact all bank snapshot fields';
+  IF position('- ''bank_account_number''' IN lower(v_def))=0
+     OR position('- ''bank_name''' IN lower(v_def))=0
+     OR position('- ''bank_account_holder_name''' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Finance audit path must explicitly strip all bank snapshot fields before logging';
   END IF;
 
   -- All payout notifications must select the actual beneficiary and route.

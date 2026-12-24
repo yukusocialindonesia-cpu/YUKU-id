@@ -60,7 +60,7 @@ export const ProfessionalBookingChat: React.FC<Props> = ({ bookingId, bookingCod
 
   const send = async () => {
     const message = draft.trim();
-    if (!user || !canSend || !message || message.length > 4000 || sending) return;
+    if (!user || !canSend || !message || message.length > 1000 || sending) return;
     setSending(true); setError('');
     try {
       const { error: insertError } = await (supabase as any).from('booking_messages')
@@ -100,7 +100,7 @@ export const ProfessionalBookingChat: React.FC<Props> = ({ bookingId, bookingCod
         </div>
         <div className="border-t border-slate-100 bg-white p-3">
           {canSend ? <div className="flex items-end gap-2">
-            <textarea value={draft} onChange={(event)=>setDraft(event.target.value)} maxLength={4000} rows={2} placeholder="Tulis pesan…" className="min-h-[44px] flex-1 resize-none rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-violet-400"/>
+            <textarea value={draft} onChange={(event)=>setDraft(event.target.value)} maxLength={1000} rows={2} placeholder="Tulis pesan…" className="min-h-[44px] flex-1 resize-none rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-violet-400"/>
             <button type="button" disabled={!draft.trim() || sending} onClick={()=>void send()} aria-label="Kirim pesan" className="rounded-xl bg-violet-700 p-3 text-white disabled:opacity-40">{sending ? <Loader2 className="h-4 w-4 animate-spin"/> : <Send className="h-4 w-4"/>}</button>
           </div> : <p className="text-center text-[10px] text-slate-500">Booking ini hanya dapat dibaca melalui chat.</p>}
           <button type="button" onClick={()=>void load()} className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500"><RefreshCw className="h-3 w-3"/> Perbarui pesan</button>

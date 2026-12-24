@@ -4,12 +4,12 @@ html:not(.native-app) .yuku-professional-services-page {
   background: #fff !important;
   color: #292333;
 }
-html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero {
+html:not(.native-app) .yuku-professional-services-page > section.yuku-professional-hero.relative {
   background: #4D128D !important;
   background-image: none !important;
   padding: 18px 20px 26px !important;
 }
-html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero [aria-hidden="true"] {
+html:not(.native-app) .yuku-professional-services-page > section.yuku-professional-hero.relative [aria-hidden="true"] {
   display: none !important;
 }
 html:not(.native-app) .yuku-professional-services-page > div {
@@ -226,10 +226,10 @@ html:not(.native-app) .yuku-professional-services-page .yuku-professional-provid
   html:not(.native-app) .yuku-professional-services-page > div {
     padding: 0 14px 28px;
   }
-  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero {
+  html:not(.native-app) .yuku-professional-services-page > section.yuku-professional-hero.relative {
     padding: 12px 14px 22px !important;
   }
-  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero h1 {
+  html:not(.native-app) .yuku-professional-services-page > section.yuku-professional-hero.relative h1 {
     font-size: 25px !important;
     line-height: 1.12 !important;
   }

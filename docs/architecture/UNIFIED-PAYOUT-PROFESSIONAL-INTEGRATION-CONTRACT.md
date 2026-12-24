@@ -201,3 +201,22 @@ The test is intentionally expected to fail against the current Production schema
 - Restored the exact 39,078-character SQL payload from Production as `supabase/migrations/20261223190524_professional_provider_earnings_ledger_20261224.sql` on the PR branch. The GitHub read-back was byte-for-byte equal to the extracted Production payload.
 - This is source-control recovery only. No Production SQL was executed, no migration repair was run, and no payout rows/balances were changed.
 - The prior failed replay stopped before migration replay completion and skipped all subsequent SQL contract tests. A fresh workflow result for the new commit is still required; do not claim clean replay success until that run completes.
+
+
+## Full shared-schema and policy verification (2026-12-25)
+
+A second read-only production inspection confirmed the exact shared objects and their current behavior:
+
+- payout_requests.talent_id is NOT NULL and references talent_profiles(id). bank_name, bank_account_number, and bank_account_holder_name are also NOT NULL. amount has a minimum Rp100,000 check; idempotency_key, payout_number, and payout_provider_ref are unique.
+- payout_earnings_allocations currently has nullable talent_earning_id and affiliate_earning_id, one two-source XOR CHECK, FKs to the two legacy ledgers, unique (payout_request_id, talent_earning_id), and a partial unique Affiliate index. The migration must preserve both existing uniqueness rules and add Professional uniqueness.
+- The shared enum is exactly requested, processing, completed_provider_confirmed, rejected, failed. Professional's legacy text status paid must map to completed_provider_confirmed; do not add a competing paid enum label.
+- RLS SELECT policies on both shared tables are Talent-or-Finance only. Allocation SELECT joins payout_requests.talent_id; payout request SELECT compares auth.uid() with talent_id. Both policies must be extended to Professional ownership without widening Finance authorization or exposing cross-beneficiary allocations.
+- validate_payout_request_before_insert() currently overwrites status/admin/provider reference fields and locks/checks only Talent and Affiliate balances. It must gain a Professional branch while preserving all existing Talent/Affiliate logic.
+- allocate_payout_earnings_after_insert() only allocates Talent and Affiliate ledgers. handle_payout_status_update() only releases/settles those two ledgers. guard_payout_completion_during_dispute() only locks/checks Talent/Affiliate bookings and earnings.
+- notify_admin_payout_requested() hardcodes Talent. notify_on_payout_status_change() and notify_talent_payout_processing() dereference NEW.talent_id and route to /dashboard-talent. All three need a beneficiary discriminator and Professional recipient route.
+- The live admin_process_payout(uuid,payout_status_type,text,text) signature is confirmed. It currently audits to_jsonb(payout_requests) without redacting bank fields. The unified version must redact bank values and keep Finance permission checks.
+- The current Professional payout RPC uses an advisory lock on the idempotency key, resolves a Finance-verified destination, verifies provider ownership and KTP holder-name match, requires an approved/complete/active/18+ provider, locks eligible earnings, and reserves oldest-first. These are mandatory invariants to preserve in the new shared RPC.
+- The current Professional Finance queue RPC returns full account numbers; its replacement must mask ordinary queue results. A separately permissioned reveal operation may be retained only if Finance workflow requires it.
+- Existing shared RLS policies and trigger functions are not currently compatible with a Professional beneficiary. Merely adding nullable columns or a third allocation FK would leave ownership, balance reservations, settlement, disputes, notifications, and Finance processing inconsistent.
+
+This inspection did not modify Production. It also confirms that a safe unified migration cannot be treated as a schema-only patch: all RLS policies, trigger functions, RPCs, Finance readers, notification routing, and audit redaction must change together.

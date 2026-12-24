@@ -84,6 +84,7 @@ BEGIN
     RAISE EXCEPTION 'Raw Merchant membership reads must be limited to the current member or Merchant Admin';
   END IF;
 
+  -- The single policy must retain public listing visibility plus owner and Admin access.
   SELECT qual INTO v_qual FROM pg_policies
   WHERE schemaname='public' AND tablename='professional_talent_services'
     AND policyname='professional_talent_services_select';

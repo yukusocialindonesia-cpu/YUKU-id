@@ -1,8 +1,12 @@
 DO $$
 BEGIN
-  IF to_regclass('public.hero_slides') IS NOT NULL
-     AND (SELECT count(*) FROM public.hero_slides) > 0 THEN
-    RAISE EXCEPTION 'hero_slides berisi data; perubahan dibatalkan demi keamanan.';
+  -- Keep the destructive replacement fail-closed when a populated table exists.
+  -- Use nested IF so PostgreSQL never parses a query against a table that is
+  -- absent in a clean replay database.
+  IF to_regclass('public.hero_slides') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.hero_slides LIMIT 1) THEN
+      RAISE EXCEPTION 'hero_slides berisi data; perubahan dibatalkan demi keamanan.';
+    END IF;
   END IF;
 END $$;
 

@@ -116,13 +116,26 @@ BEGIN
     RAISE EXCEPTION 'Finance audit must not persist bank details or private evidence paths';
   END IF;
 
+  -- The legacy frontend adapter must compare supplied details with the Finance-
+  -- verified destination, then delegate request creation to the shared-ledger RPC.
   SELECT pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)
     INTO v_def;
-  IF v_def NOT LIKE '%status = ''verified''%'
+  IF v_def NOT LIKE '%status=''verified''%'
+     OR v_def NOT LIKE '%d.bank_account_number%'
+     OR v_def NOT LIKE '%p_bank_account_number IS NOT NULL%'
+     OR v_def NOT LIKE '%request_professional_payout(p_amount,p_idempotency_key)%' THEN
+    RAISE EXCEPTION 'Legacy payout adapter must accept only the verified destination and delegate to the shared ledger';
+  END IF;
+
+  -- The shared RPC must persist the exact verified destination reference and
+  -- the matching bank snapshot into the shared payout request.
+  SELECT pg_get_functiondef('public.request_professional_payout(bigint,uuid)'::regprocedure)
+    INTO v_def;
+  IF v_def NOT LIKE '%status=''verified''%'
      OR v_def NOT LIKE '%payout_destination_id%'
-     OR v_def NOT LIKE '%v_destination.bank_account_number%'
-     OR v_def NOT LIKE '%p_bank_account_number IS NOT NULL%' THEN
-    RAISE EXCEPTION 'New payout requests must snapshot only a verified destination';
+     OR v_def NOT LIKE '%d.bank_account_number%'
+     OR v_def NOT LIKE '%d.bank_account_holder_name%' THEN
+    RAISE EXCEPTION 'Shared payout requests must snapshot only the verified destination';
   END IF;
 END;
 $contract$;

@@ -21,6 +21,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const items = [
     { label: 'Beranda', route: '/' as AppRoute, icon: <YukuIcon name="home" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: isNativeApp ? 'Cari Teman' : 'Teman', route: '/talent' as AppRoute, icon: <YukuIcon name="explore" className="block h-5 w-5 shrink-0" variant="plain" /> },
+    ...(!loggedIn ? [{ label: 'Profesional', route: '/jasa-profesional' as AppRoute, icon: <YukuIcon name="professional" className="block h-5 w-5 shrink-0" variant="plain" /> }] : []),
     { label: 'Komunitas', route: '/komunitas' as AppRoute, icon: <YukuIcon name="friends" className="block h-5 w-5 shrink-0" variant="plain" /> },
     ...(loggedIn ? [{ label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }] : []),
     { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? '/profil-saya' as AppRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
@@ -41,7 +42,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
 
   return createPortal(
     <nav aria-label="Navigasi utama YUKU" className={navShell} aria-busy={isAuthLoading}>
-      <ul className={`mx-auto grid w-full max-w-xl gap-1 ${loggedIn ? 'grid-cols-5' : 'grid-cols-4'}`}>
+      <ul className="mx-auto grid w-full max-w-xl grid-cols-5 gap-1">
         {items.map((item) => {
           const active = currentPath === item.route || (item.route !== '/' && currentPath.startsWith(item.route));
           return (

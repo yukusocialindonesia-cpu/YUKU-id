@@ -2,6 +2,7 @@
 -- Community publishing is reserved for approved, active Talents.
 -- Members retain read, like, report, and comment capabilities.
 DROP POLICY IF EXISTS community_posts_member_insert ON public.community_posts;
+DROP POLICY IF EXISTS community_posts_approved_talent_insert ON public.community_posts;
 CREATE POLICY community_posts_approved_talent_insert
 ON public.community_posts
 FOR INSERT

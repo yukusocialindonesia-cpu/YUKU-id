@@ -12,6 +12,7 @@ DECLARE
   v_booking_lock integer;
   v_existing_select integer;
   v_existing_owner integer;
+  v_existing_customer integer;
   v_existing_lock integer;
   v_customer_owner integer;
   v_customer_lock integer;
@@ -26,10 +27,13 @@ BEGIN
 
   v_existing_select := position('FROM public.professional_completion_requests' IN v_request);
   v_existing_owner := position('provider_user_id = v_actor' IN v_request);
+  v_existing_customer := position('customer_user_id = v_booking.customer_id' IN v_request);
   v_existing_lock := position('FOR UPDATE' IN substring(v_request FROM v_existing_select));
   IF v_existing_select = 0 OR v_existing_owner < v_existing_select
+     OR v_existing_customer < v_existing_select
      OR v_existing_lock = 0
-     OR v_existing_owner > v_existing_select + v_existing_lock THEN
+     OR v_existing_owner > v_existing_select + v_existing_lock
+     OR v_existing_customer > v_existing_select + v_existing_lock THEN
     RAISE EXCEPTION 'Existing completion request lookup must scope provider before row lock';
   END IF;
 

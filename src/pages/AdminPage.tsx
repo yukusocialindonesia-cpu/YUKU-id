@@ -133,6 +133,8 @@ interface AdminPayoutItem {
   id: string;
   payout_number: string;
   talent_id: string;
+  beneficiary_kind?: 'talent' | 'professional';
+  professional_provider_user_id?: string | null;
   amount: number;
   bank_name: string;
   bank_account_number: string;
@@ -303,6 +305,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const customerKtpCloseButtonRef = useRef<HTMLButtonElement>(null);
   const [loadingCustomerKtpId, setLoadingCustomerKtpId] = useState<string | null>(null);
   const [payouts, setPayouts] = useState<AdminPayoutItem[]>([]);
+  const [revealedPayoutBankNumbers, setRevealedPayoutBankNumbers] = useState<Record<string, string>>({});
   const [refunds, setRefunds] = useState<AdminRefundItem[]>([]);
   const [customerCancellationCases, setCustomerCancellationCases] = useState<CustomerCancellationCaseItem[]>([]);
   const [bookings, setBookings] = useState<AdminBookingItem[]>([]);
@@ -528,19 +531,35 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       if (canFinance) {
         try {
         const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
-          supabase.from('payout_requests').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+          supabase.from('payout_requests').select('*').eq('beneficiary_kind', 'talent')
+            .order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
         );
         if (payoutErr) throw payoutErr;
+        const { data: professionalPayoutRows, error: professionalPayoutErr } =
+          await supabase.rpc('admin_list_professional_provider_payouts');
+        if (professionalPayoutErr) throw professionalPayoutErr;
+
         const payoutTalentIds = Array.from(new Set((payoutRows || []).map((p) => p.talent_id)));
         const { data: payoutTalentLabels } = payoutTalentIds.length
           ? await supabase.rpc('get_admin_talent_labels', { p_talent_ids: payoutTalentIds })
           : { data: [] as any[] };
         const payoutTalentMap = new Map<string, any>((payoutTalentLabels || []).map((t: any) => [t.id, t] as [string, any]));
-        setPayouts((payoutRows || []).map((p) => ({
+        const talentPayoutItems = (payoutRows || []).map((p) => ({
           ...p,
+          beneficiary_kind: 'talent' as const,
           talent_name: payoutTalentMap.get(p.talent_id)?.display_name || 'Talent YUKU',
           talent_city: payoutTalentMap.get(p.talent_id)?.city || '-',
-        })));
+        }));
+        const professionalPayoutItems = ((professionalPayoutRows || []) as any[]).map((p) => ({
+          ...p,
+          beneficiary_kind: 'professional' as const,
+          professional_provider_user_id: p.provider_user_id,
+          talent_id: '',
+          bank_account_number: p.bank_account_number_masked || p.bank_account_number || '',
+          talent_name: p.provider_display_name || 'Penyedia Profesional',
+          talent_city: p.provider_city || '-',
+        }));
+        setPayouts([...talentPayoutItems, ...professionalPayoutItems]);
 
         const { data: refundRows, error: refundErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('refunds').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
@@ -925,6 +944,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       await loadAdminData();
     } catch (err: any) {
       setErrorMessage(`Gagal memproses refund: ${err?.message}`);
+    } finally {
+      setIsSubmittingAction(false);
+    }
+  };
+
+  // Reveal a Professional provider's full bank account only on explicit Finance action.
+  const handleRevealProfessionalPayoutBank = async (payoutId: string) => {
+    setIsSubmittingAction(true);
+    setErrorMessage(null);
+    try {
+      const { data, error } = await supabase.rpc('admin_get_professional_payout_bank_details', {
+        p_payout_id: payoutId,
+      });
+      if (error) throw error;
+      const accountNumber = typeof data?.bank_account_number === 'string' ? data.bank_account_number : '';
+      if (!accountNumber) throw new Error('Nomor rekening tidak tersedia.');
+      setRevealedPayoutBankNumbers((current) => ({ ...current, [payoutId]: accountNumber }));
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'Gagal membuka nomor rekening Profesional.');
     } finally {
       setIsSubmittingAction(false);
     }
@@ -2219,7 +2257,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3 space-y-2 text-xs">
                       <div className="flex justify-between gap-3"><span className="text-slate-500">Bank / E-Wallet</span><strong className="text-slate-800 text-right">{p.bank_name}</strong></div>
-                      <div className="flex justify-between gap-3"><span className="text-slate-500">Nomor Rekening</span><strong className="font-mono text-slate-800 text-right break-all">{p.bank_account_number}</strong></div>
+                      <div className="flex justify-between gap-3"><span className="text-slate-500">Nomor Rekening</span><strong className="font-mono text-slate-800 text-right break-all">{revealedPayoutBankNumbers[p.id] || p.bank_account_number}</strong></div>
+                      {p.beneficiary_kind === 'professional' && (
+                        <button type="button" onClick={() => revealedPayoutBankNumbers[p.id]
+                          ? setRevealedPayoutBankNumbers((current) => { const next = { ...current }; delete next[p.id]; return next; })
+                          : handleRevealProfessionalPayoutBank(p.id)}
+                          disabled={isSubmittingAction}
+                          className="text-[11px] font-semibold text-purple-700 underline underline-offset-2 self-end disabled:opacity-50">
+                          {revealedPayoutBankNumbers[p.id] ? 'Sembunyikan nomor rekening' : 'Lihat nomor rekening'}
+                        </button>
+                      )}
                       <div className="flex justify-between gap-3"><span className="text-slate-500">Atas Nama</span><strong className="text-slate-800 text-right break-words">{p.bank_account_holder_name}</strong></div>
                     </div>
                     <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2">
@@ -2262,7 +2309,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           <td className="p-3.5 font-mono font-bold text-purple-900">{p.payout_number}</td>
                           <td className="p-3.5 font-semibold text-slate-900">{p.talent_name}</td>
                           <td className="p-3.5 font-semibold text-purple-950">{p.bank_name}</td>
-                          <td className="p-3.5 font-mono text-slate-700">{p.bank_account_number}</td>
+                          <td className="p-3.5 font-mono text-slate-700">
+                            {revealedPayoutBankNumbers[p.id] || p.bank_account_number}
+                            {p.beneficiary_kind === 'professional' && (
+                              <button type="button" onClick={() => revealedPayoutBankNumbers[p.id]
+                                ? setRevealedPayoutBankNumbers((current) => { const next = { ...current }; delete next[p.id]; return next; })
+                                : handleRevealProfessionalPayoutBank(p.id)}
+                                disabled={isSubmittingAction}
+                                className="ml-2 text-[10px] font-semibold text-purple-700 underline underline-offset-2 disabled:opacity-50">
+                                {revealedPayoutBankNumbers[p.id] ? 'Sembunyikan' : 'Lihat'}
+                              </button>
+                            )}
+                          </td>
                           <td className="p-3.5 text-slate-700 font-medium">{p.bank_account_holder_name}</td>
                           <td className="p-3.5 font-black text-slate-900 tabular-nums">{formatRupiah(p.amount)}</td>
                           <td className="p-3.5">

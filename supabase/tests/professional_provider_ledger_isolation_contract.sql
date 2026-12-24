@@ -103,15 +103,30 @@ BEGIN
     RAISE EXCEPTION 'Professional completion requests need a booking FK and one-active-request uniqueness.';
   END IF;
 
-  -- The legacy Talent payout table remains a separate contract.
+  -- Shared payout_requests permits Professional beneficiaries, while every
+  -- Talent row must retain its original talent_id identity.
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
     WHERE table_schema = 'public'
       AND table_name = 'payout_requests'
       AND column_name = 'talent_id'
-      AND is_nullable = 'NO'
+      AND is_nullable = 'YES'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'payout_requests'
+      AND column_name = 'beneficiary_kind'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.payout_requests'::regclass
+      AND conname = 'payout_requests_exactly_one_beneficiary'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.payout_requests'::regclass
+      AND pg_get_constraintdef(oid) ILIKE '%beneficiary_kind%'
+      AND pg_get_constraintdef(oid) ILIKE '%talent_id IS NOT NULL%'
   ) THEN
-    RAISE EXCEPTION 'Legacy Talent payout_requests identity changed; review compatibility before release.';
+    RAISE EXCEPTION 'Shared payout_requests must enforce exactly one beneficiary and preserve Talent identity.';
   END IF;
 
   RAISE NOTICE 'PASS: Professional provider ledger, completion, and payout isolation contract';

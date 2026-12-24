@@ -30,6 +30,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
     ? 'yuku-app-bottom-nav relative isolate fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+4px)] z-50 mx-auto w-auto max-w-xl rounded-[19px] border border-[#E7E7EB] bg-white shadow-[0_6px_18px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,1)] px-1.5 py-0.5'
     : 'yuku-app-bottom-nav relative isolate lg:hidden fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+4px)] z-50 mx-auto w-auto max-w-xl rounded-[19px] border border-[#E7E7EB] bg-white shadow-[0_6px_18px_rgba(65,31,97,0.12),inset_0_1px_0_rgba(255,255,255,1)] px-1.5 py-0.5';
 
+  if (isAuthLoading) {
+    return createPortal(
+      <nav aria-hidden="true" className={navShell}>
+        <div className="grid min-h-[48px] grid-cols-5" />
+      </nav>,
+      document.body,
+    );
+  }
+
   return createPortal(
     <nav aria-label="Navigasi utama YUKU" className={navShell} aria-busy={isAuthLoading}>
       <ul className={`mx-auto grid w-full max-w-xl gap-1 ${loggedIn ? 'grid-cols-5' : 'grid-cols-4'}`}>

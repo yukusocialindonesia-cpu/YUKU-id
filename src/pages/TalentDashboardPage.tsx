@@ -478,6 +478,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           service_description_snapshot
         `)
         .eq('talent_id', userId)
+        .eq('booking_kind', 'activity')
         .order('created_at', { ascending: false });
       bookingRows = bookingResult.data;
       bookingErr = bookingResult.error;
@@ -489,6 +490,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .from('bookings')
           .select(legacyBookingSelect)
           .eq('talent_id', userId)
+          .eq('booking_kind', 'activity')
           .order('created_at', { ascending: false });
         bookingRows = legacyResult.data;
         bookingErr = legacyResult.error;

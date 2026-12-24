@@ -191,10 +191,15 @@ BEGIN
      OR position('professional_provider_earnings' IN v_def)=0 THEN
     RAISE EXCEPTION 'Shared Finance processor does not process Professional allocations';
   END IF;
-  IF position('- ''bank_account_number''' IN lower(v_def))=0
-     OR position('- ''bank_name''' IN lower(v_def))=0
-     OR position('- ''bank_account_holder_name''' IN lower(v_def))=0 THEN
+  IF position('v_old - array[' IN lower(v_def))=0
+     OR position('v_new - array[' IN lower(v_def))=0
+     OR position('bank_account_number' IN lower(v_def))=0
+     OR position('bank_name' IN lower(v_def))=0
+     OR position('bank_account_holder_name' IN lower(v_def))=0 THEN
     RAISE EXCEPTION 'Finance audit path must explicitly strip all bank snapshot fields before logging';
+  END IF;
+  IF position('p_new_status=''failed''' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Shared Finance processor must release allocations for failed transfers';
   END IF;
 
   -- All payout notifications must select the actual beneficiary and route.

@@ -100,3 +100,14 @@ These findings are implementation blockers, not approval to apply DDL. No Produc
 - The Professional payout destination snapshot trigger currently requires the request's copied bank fields to exactly match the verified destination. For the unified aggregate, prefer a `professional_payout_destination_id` FK and a Professional-specific validation branch that locks and validates the destination. Because legacy shared bank columns are NOT NULL and Talent requests depend on them, any nullability change must be paired with a strict beneficiary-kind CHECK and reviewed for every consumer; alternatively retain a controlled immutable snapshot while redacting it from all logs and routine API responses.
 
 These findings expand the migration/test scope. They do not authorize Production deployment. No Production schema or payout data was changed.
+
+
+## Additional payout consumers found in Production (2026-12-25)
+
+- `get_admin_dashboard_overview` and `get_super_admin_dashboard_metrics` currently count/sum only `public.payout_requests`; once Professional requests move into the shared aggregate, pending counts and amounts will include them automatically, but any Talent-specific labels/metrics must remain explicitly filtered by beneficiary kind.
+- `get_admin_talent_labels(p_talent_ids)` is intentionally Talent-only and joins `payout_requests.talent_id`; retain this behavior for Talent labels rather than broadening it to Professional providers.
+- `get_my_professional_provider_finance_summary()` currently reads `professional_provider_payout_requests` for pending totals and payout history. It must switch to the shared payout aggregate filtered by Professional beneficiary and continue returning only the provider's own requests. The current Professional status vocabulary (`paid`) must map to the shared completed status.
+- `purge_customer_talent_account` checks Talent payout requests and reserved Talent/Affiliate allocations. It is scoped to Customer/Talent accounts; do not broaden it to Professional accounts as part of this payout migration. Add separate lifecycle handling only if Professional account deletion is independently designed.
+- The live function catalog scan found these database consumers of payout request tables: `admin_list_professional_provider_payouts`, `admin_process_payout`, `admin_process_professional_provider_payout`, `get_admin_dashboard_overview`, `get_admin_talent_labels`, `get_my_professional_provider_finance_summary`, `get_super_admin_dashboard_metrics`, `purge_customer_talent_account`, `request_professional_provider_payout`, and `request_talent_payout`. The legacy Professional admin list/process and request functions must be retired or made safely read-only only after callers are switched; they must not remain alternate writers to the separate ledger.
+
+Any migration that changes the shared aggregate must include these consumers in its regression matrix. No Production schema or payout data was changed.

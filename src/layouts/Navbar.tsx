@@ -38,14 +38,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const navLinks: { label: string; href: AppRoute }[] = [
-    { label: 'Beranda', href: '/' },
-    { label: 'Teman Aktivitas', href: '/talent' },
-    { label: 'Jasa Profesional', href: '/jasa-profesional' },
-    { label: 'Komunitas', href: '/komunitas' },
-    { label: 'Merchant Partner', href: '/merchant-partner' },
-    { label: 'Cara Kerja', href: '/cara-kerja' },
-  ];
+  const navLinks: { label: string; href: AppRoute }[] = currentUser
+    ? [
+        { label: 'Beranda', href: '/' },
+        { label: 'Teman', href: '/talent' },
+        { label: 'Komunitas', href: '/komunitas' },
+        { label: 'Pesanan', href: '/riwayat-booking' },
+        { label: 'Profil', href: '/profil-saya' },
+      ]
+    : [
+        { label: 'Beranda', href: '/' },
+        { label: 'Teman Aktivitas', href: '/talent' },
+        { label: 'Jasa Profesional', href: '/jasa-profesional' },
+        { label: 'Komunitas', href: '/komunitas' },
+        { label: 'Merchant Partner', href: '/merchant-partner' },
+        { label: 'Cara Kerja', href: '/cara-kerja' },
+      ];
 
   const handleLinkClick = (href: AppRoute) => {
     setIsAccountMenuOpen(false);
@@ -165,128 +173,59 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       </div>
 
                       <div className="py-1">
-                        {talentWorkspaceAvailable && (
-                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                            <span>Profil Talent</span>
+                        {customerAvailable && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-saya')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                            <User className="w-3.5 h-3.5 text-blue-600" />
+                            <span>Profil Saya</span>
                           </button>
                         )}
-                        {customerAvailable && (
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => handleLinkClick('/profil-saya')}
-                            className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-                              currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'
-                            }`}
-                          >
-                            <User className="w-3.5 h-3.5 text-blue-600" />
-                            <span>{talentWorkspaceAvailable ? 'Ruang Customer' : 'Profil Saya'}</span>
+                        {talentWorkspaceAvailable && (
+                          <>
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                              <span>Profil Talent</span>
+                            </button>
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/dashboard-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/dashboard-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                              <span>Dashboard Talent</span>
+                            </button>
+                          </>
+                        )}
+                        {accessSnapshot?.capabilities.talent?.status === 'pending_review' && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                            <span>Status Pendaftaran Talent</span>
                           </button>
                         )}
                         {adminWorkspaceAvailable && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/admin')}
-                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
-                          <span>Admin Panel</span>
-                        </button>
-                        )}
-                        {talentWorkspaceAvailable && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/dashboard-talent')}
-                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                          <span>Dashboard Talent</span>
-                        </button>
-                        )}
-                        {accessSnapshot?.capabilities.talent?.status === 'pending_review' && (
-                        <button type="button" role="menuitem" onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                          <span>Status Pendaftaran Talent</span>
-                        </button>
-                        )}
-                        {customerAvailable && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/riwayat-booking')}
-                          className="xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
-                          <span>Pesanan Saya</span>
-                        </button>
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/admin')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50">
+                            <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                            <span>Panel Admin</span>
+                          </button>
                         )}
                         {adminAccess?.isSuperAdmin && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/admin/merchant-partners')}
-                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
-                          <span>Review Merchant</span>
-                        </button>
-                        )}
-{currentUser && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/merchant-center')}
-                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <Store className="w-3.5 h-3.5 text-blue-600" />
-                          <span>{accessSnapshot?.capabilities.merchantMemberships.length ? 'Merchant Center' : 'Daftarkan Bisnis'}</span>
-                        </button>
-                )}
-                        {currentUser && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/daftar-jasa-profesional')}
-                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
-                          <span>Pengajuan Profesional</span>
-                        </button>
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/admin/merchant-partners')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50">
+                            <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                            <span>Review Merchant</span>
+                          </button>
                         )}
                         {customerAvailable && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/verifikasi-ktp')}
-                          className="2xl:hidden w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50"
-                        >
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Verifikasi KTP</span>
-                        </button>
+                          <>
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/riwayat-booking')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/riwayat-booking' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
+                              <span>Pesanan Saya</span>
+                            </button>
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/verifikasi-ktp' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                              <span>Verifikasi KTP</span>
+                            </button>
+                          </>
                         )}
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => handleLinkClick('/ganti-sandi')}
-                          className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-                            currentPath === '/ganti-sandi'
-                              ? 'bg-[#F4F4F6] text-blue-700 font-bold'
-                              : 'text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
+                        <button type="button" role="menuitem" onClick={() => handleLinkClick('/ganti-sandi')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/ganti-sandi' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
                           <KeyRound className="w-3.5 h-3.5 text-blue-600" />
                           <span>Ganti Kata Sandi</span>
                         </button>
-
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={handleLogout}
-                          className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer"
-                        >
+                        <button type="button" role="menuitem" onClick={handleLogout} className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer">
                           <LogOut className="w-3.5 h-3.5" />
                           <span>Keluar</span>
                         </button>

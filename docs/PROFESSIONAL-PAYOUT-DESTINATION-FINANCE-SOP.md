@@ -24,7 +24,7 @@ For every pending destination, Finance must:
 - Reject unclear, cropped, altered, contradictory, or unverifiable evidence and provide a reason of at least five characters.
 - Approve only after all three comparisons (bank, account number, account-holder name) pass.
 
-Do not copy raw bank account details or evidence contents into audit notes, support tickets, chat, or general Admin comments. The database audit event stores only provider ID, destination ID, status transition, and the review note.
+Do not copy raw bank account details or evidence contents into audit notes, support tickets, chat, or general Admin comments. The rejection reason is stored on the private destination record. The database audit event stores only provider ID, destination ID, and status transition.
 
 ## State and payout behavior
 

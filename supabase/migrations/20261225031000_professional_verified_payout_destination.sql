@@ -228,7 +228,7 @@ BEGIN
   IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
     RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance yang dapat menyetujui rekening Profesional.' USING ERRCODE = '42501';
   END IF;
-  IF p_decision NOT IN ('verified','rejected') THEN
+  IF p_decision IS NULL OR p_decision NOT IN ('verified','rejected') THEN
     RAISE EXCEPTION 'Keputusan hanya boleh verified atau rejected.' USING ERRCODE = '22023';
   END IF;
 
@@ -238,6 +238,9 @@ BEGIN
   FOR UPDATE;
   IF NOT FOUND OR v_destination.status <> 'pending_review' THEN
     RAISE EXCEPTION 'Pengajuan rekening tidak ditemukan atau sudah diproses.' USING ERRCODE = '55000';
+  END IF;
+  IF v_destination.provider_user_id = auth.uid() THEN
+    RAISE EXCEPTION 'Admin tidak boleh menyetujui rekening milik akunnya sendiri.' USING ERRCODE = '42501';
   END IF;
 
   SELECT ui.full_legal_name INTO v_legal_name

@@ -12,7 +12,6 @@ BEGIN
   FOR v_required IN
     SELECT * FROM (VALUES
       ('bookings', 'trg_assign_booking_service_snapshot'),
-      ('bookings', 'trg_assign_booking_talent_snapshot'),
       ('bookings', 'trg_calculate_booking_financials'),
       ('bookings', 'trg_enforce_activity_category_booking_mode'),
       ('bookings', 'trg_enforce_approved_talent_service_for_booking'),

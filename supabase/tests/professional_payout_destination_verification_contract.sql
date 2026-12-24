@@ -51,6 +51,19 @@ BEGIN
     RAISE EXCEPTION 'Payout request destination snapshot reference is missing';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.professional_provider_payout_requests'::regclass
+      AND tgname='trg_guard_professional_provider_payout_destination_snapshot'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Payout request destination snapshot trigger is missing';
+  END IF;
+  IF has_function_privilege('authenticated','public.guard_professional_provider_payout_destination_snapshot()','EXECUTE')
+     OR has_function_privilege('anon','public.guard_professional_provider_payout_destination_snapshot()','EXECUTE') THEN
+    RAISE EXCEPTION 'Internal payout destination trigger function must not be directly executable by clients';
+  END IF;
+
   FOREACH v_oid IN ARRAY ARRAY[
     'public.submit_professional_payout_destination(text,text,text,text)'::regprocedure::oid,
     'public.get_my_professional_payout_destination()'::regprocedure::oid,

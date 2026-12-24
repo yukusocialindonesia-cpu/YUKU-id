@@ -4,10 +4,6 @@ CREATE INDEX IF NOT EXISTS idx_far_original_talent_earning_id ON public.financia
 CREATE INDEX IF NOT EXISTS idx_far_refund_id ON public.financial_adjustments_reversals (refund_id);
 CREATE INDEX IF NOT EXISTS idx_far_talent_id ON public.financial_adjustments_reversals (talent_id);
 CREATE INDEX IF NOT EXISTS idx_promotions_created_by ON public.promotions (created_by);
-CREATE INDEX IF NOT EXISTS idx_qris_audit_actor_user_id ON public.qris_payment_audit_logs (actor_user_id);
-CREATE INDEX IF NOT EXISTS idx_qris_audit_booking_id ON public.qris_payment_audit_logs (booking_id);
-CREATE INDEX IF NOT EXISTS idx_qris_audit_submission_id ON public.qris_payment_audit_logs (submission_id);
-CREATE INDEX IF NOT EXISTS idx_qris_settings_updated_by ON public.qris_payment_settings (updated_by);
 CREATE INDEX IF NOT EXISTS idx_referral_relationships_referrer_id ON public.referral_relationships (referrer_id);
 CREATE INDEX IF NOT EXISTS idx_referral_rewards_relationship_id ON public.referral_rewards (referral_relationship_id);
 CREATE INDEX IF NOT EXISTS idx_reports_reported_user_id ON public.reports_complaints (reported_user_id);
@@ -21,3 +17,6 @@ CREATE INDEX IF NOT EXISTS idx_tscl_talent_id ON public.talent_service_change_lo
 CREATE INDEX IF NOT EXISTS idx_tscl_talent_service_id ON public.talent_service_change_log (talent_service_id);
 CREATE INDEX IF NOT EXISTS idx_talent_services_reviewed_by ON public.talent_services (reviewed_by);
 CREATE INDEX IF NOT EXISTS idx_user_identities_verified_by_admin_id ON public.user_identities (verified_by_admin_id);
+
+-- QRIS tables are introduced later in timestamp order by 20261124165700.
+-- Their Production foreign-key indexes are replayed after that foundation.

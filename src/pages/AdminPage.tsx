@@ -531,19 +531,35 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       if (canFinance) {
         try {
         const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
-          supabase.from('payout_requests').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+          supabase.from('payout_requests').select('*').eq('beneficiary_kind', 'talent')
+            .order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
         );
         if (payoutErr) throw payoutErr;
+        const { data: professionalPayoutRows, error: professionalPayoutErr } =
+          await supabase.rpc('admin_list_professional_provider_payouts');
+        if (professionalPayoutErr) throw professionalPayoutErr;
+
         const payoutTalentIds = Array.from(new Set((payoutRows || []).map((p) => p.talent_id)));
         const { data: payoutTalentLabels } = payoutTalentIds.length
           ? await supabase.rpc('get_admin_talent_labels', { p_talent_ids: payoutTalentIds })
           : { data: [] as any[] };
         const payoutTalentMap = new Map<string, any>((payoutTalentLabels || []).map((t: any) => [t.id, t] as [string, any]));
-        setPayouts((payoutRows || []).map((p) => ({
+        const talentPayoutItems = (payoutRows || []).map((p) => ({
           ...p,
+          beneficiary_kind: 'talent' as const,
           talent_name: payoutTalentMap.get(p.talent_id)?.display_name || 'Talent YUKU',
           talent_city: payoutTalentMap.get(p.talent_id)?.city || '-',
-        })));
+        }));
+        const professionalPayoutItems = ((professionalPayoutRows || []) as any[]).map((p) => ({
+          ...p,
+          beneficiary_kind: 'professional' as const,
+          professional_provider_user_id: p.provider_user_id,
+          talent_id: '',
+          bank_account_number: p.bank_account_number_masked || p.bank_account_number || '',
+          talent_name: p.provider_display_name || 'Penyedia Profesional',
+          talent_city: p.provider_city || '-',
+        }));
+        setPayouts([...talentPayoutItems, ...professionalPayoutItems]);
 
         const { data: refundRows, error: refundErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('refunds').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)

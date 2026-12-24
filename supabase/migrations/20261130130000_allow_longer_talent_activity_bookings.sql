@@ -8,11 +8,14 @@ DECLARE
 BEGIN
   v_definition := pg_get_functiondef(v_signature);
 
-  IF position('p_duration_hours > 5' IN v_definition) = 0 THEN
-    RAISE EXCEPTION 'Expected five-hour booking limit was not found; inspect create_booking before applying this migration.';
+  IF position('p_duration_hours > 5' IN v_definition) > 0 THEN
+    v_definition := replace(v_definition, 'p_duration_hours > 5', 'p_duration_hours > 23');
+    EXECUTE v_definition;
+  ELSIF position('p_duration_hours > 23' IN v_definition) > 0 THEN
+    -- An earlier replayed definition already carries the intended daily limit.
+    NULL;
+  ELSE
+    RAISE EXCEPTION 'Expected booking duration guard was not found; inspect create_booking before applying this migration.';
   END IF;
-
-  v_definition := replace(v_definition, 'p_duration_hours > 5', 'p_duration_hours > 23');
-  EXECUTE v_definition;
 END;
 $migration$;

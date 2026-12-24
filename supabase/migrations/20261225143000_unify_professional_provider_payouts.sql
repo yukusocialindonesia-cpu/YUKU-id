@@ -40,10 +40,22 @@ ALTER TABLE public.payout_earnings_allocations
 
 ALTER TABLE public.payout_earnings_allocations
   ADD CONSTRAINT payout_earnings_allocations_exactly_one_source
-    CHECK (num_nonnulls(talent_earning_id, affiliate_earning_id, professional_earning_id) = 1),
-  ADD CONSTRAINT payout_earnings_allocations_professional_earning_id_fkey
-    FOREIGN KEY (professional_earning_id)
-    REFERENCES public.professional_provider_earnings(id);
+    CHECK (num_nonnulls(talent_earning_id, affiliate_earning_id, professional_earning_id) = 1);
+
+DO $migration$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.payout_earnings_allocations'::regclass
+      AND conname = 'payout_earnings_allocations_professional_earning_id_fkey'
+  ) THEN
+    ALTER TABLE public.payout_earnings_allocations
+      ADD CONSTRAINT payout_earnings_allocations_professional_earning_id_fkey
+      FOREIGN KEY (professional_earning_id)
+      REFERENCES public.professional_provider_earnings(id);
+  END IF;
+END;
+$migration$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_professional_earning_alloc
   ON public.payout_earnings_allocations(payout_request_id, professional_earning_id)

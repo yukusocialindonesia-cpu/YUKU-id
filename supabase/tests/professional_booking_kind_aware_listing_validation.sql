@@ -35,7 +35,8 @@ BEGIN
   SELECT pg_get_functiondef('public.guard_professional_provider_snapshot_immutable()'::regprocedure)
     INTO v_function;
 
-  IF position('NEW.professional_talent_service_id' IN v_function) = 0
+  IF position('NEW.booking_kind IS DISTINCT FROM OLD.booking_kind' IN v_function) = 0
+     OR position('NEW.professional_talent_service_id' IN v_function) = 0
      OR position('NEW.professional_provider_user_id_snapshot' IN v_function) = 0
      OR position('NEW.professional_category_id_snapshot' IN v_function) = 0
      OR position('NEW.professional_subcategory_id_snapshot' IN v_function) = 0

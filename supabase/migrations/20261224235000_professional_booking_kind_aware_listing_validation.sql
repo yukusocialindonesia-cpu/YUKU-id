@@ -12,7 +12,8 @@ AS $function$
 BEGIN
   IF OLD.booking_kind = 'professional_service'
      AND (
-       NEW.professional_talent_service_id
+       NEW.booking_kind IS DISTINCT FROM OLD.booking_kind
+       OR        NEW.professional_talent_service_id
          IS DISTINCT FROM OLD.professional_talent_service_id
        OR NEW.professional_provider_user_id_snapshot
          IS DISTINCT FROM OLD.professional_provider_user_id_snapshot
@@ -45,6 +46,7 @@ DROP TRIGGER IF EXISTS trg_guard_professional_provider_snapshot_immutable
 
 CREATE TRIGGER trg_guard_professional_provider_snapshot_immutable
 BEFORE UPDATE OF
+  booking_kind,
   professional_talent_service_id,
   professional_provider_user_id_snapshot,
   professional_category_id_snapshot,

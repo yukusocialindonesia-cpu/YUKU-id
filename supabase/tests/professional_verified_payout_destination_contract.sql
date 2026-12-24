@@ -54,8 +54,10 @@ BEGIN
   SELECT pg_get_functiondef('public.admin_review_professional_provider_payout_destination(uuid,text,text)'::regprocedure)
     INTO v_def;
   IF position('has_admin_permission(''finance'')' IN v_def)=0
-     OR position('admin_audit_logs' IN v_def)=0 THEN
-    RAISE EXCEPTION 'Destination approval must be Finance-gated and audited.';
+     OR position('admin_audit_logs' IN v_def)=0
+     OR position('provider_user_id = auth.uid()' IN v_def)=0
+     OR position('p_decision IS NULL' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Destination approval must be Finance-gated, audited, null-safe, and prohibit self-approval.';
   END IF;
 
   SELECT pg_get_functiondef('public.request_professional_provider_payout(bigint,text,text,text,uuid)'::regprocedure)

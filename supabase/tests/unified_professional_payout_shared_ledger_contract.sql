@@ -156,7 +156,8 @@ BEGIN
   SELECT pg_get_functiondef('public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure)
     INTO v_def;
   IF position('completed_provider_confirmed' IN lower(v_def))=0
-     OR position('admin_process_payout' IN lower(v_def))=0 THEN
+     OR position('admin_process_payout' IN lower(v_def))=0
+     OR position('has_admin_permission(''finance'')' IN lower(v_def))=0 THEN
     RAISE EXCEPTION 'Professional Finance adapter does not use the shared payout processor';
   END IF;
 

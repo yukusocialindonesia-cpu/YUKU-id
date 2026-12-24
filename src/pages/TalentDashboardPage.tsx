@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import '../styles/talent-dashboard-android.css';
 import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import {
   User,

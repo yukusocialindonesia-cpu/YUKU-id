@@ -205,6 +205,10 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         // Request only fields used by the customer/talent history UI and actions.
         // Avoid transferring unrelated internal booking columns to the browser.
         .select('id, booking_code, customer_id, talent_id, activity_category_id, service_title_snapshot, start_time, duration_hours, meeting_location_name, meeting_location_address, activity_note, gross_amount, status, payment_expires_at, payment_route, customer_completed_at, talent_completed_at, created_at')
+        // Professional bookings have their own snapshot-aware history component.
+        // Keep this legacy view strictly Activity-only so null activity fields are
+        // never enriched or rendered as if they were hourly Activity bookings.
+        .eq('booking_kind', 'activity')
         .order('created_at', { ascending: false });
 
       if (bookingsError) {

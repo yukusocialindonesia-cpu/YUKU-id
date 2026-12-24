@@ -326,6 +326,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
             <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-12 rounded-xl border border-[#EAE6EF] px-4 py-3 text-left text-sm font-semibold text-[#4F129B]">Ganti Kata Sandi</button>
           </div>
+          <section aria-label="Informasi dan bantuan" className="mt-4 border-t border-[#EEEAF3] pt-4">
+            <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Bantuan</button>
+              <button type="button" onClick={() => onNavigate('/faq')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">FAQ</button>
+              <button type="button" onClick={() => onNavigate('/tentang')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Tentang YUKU</button>
+              <button type="button" onClick={() => onNavigate('/download')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Download Aplikasi</button>
+              <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Syarat & Ketentuan</button>
+              <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Kebijakan Privasi</button>
+            </div>
+          </section>
           <button type="button" onClick={async () => { await signOut(); onNavigate('/'); }} className="mt-5 min-h-12 w-full rounded-xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">Keluar dari Akun</button>
         </div>
       </div>
@@ -435,6 +446,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Teman Aktivitas</button>}
             <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
             <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Profesional' : 'Jasa Profesional'}</button>
+          </div>
+          <div className="mt-4 border-t border-[#EEEAF3] pt-4">
+            <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Bantuan</button>
+              <button type="button" onClick={() => onNavigate('/faq')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">FAQ</button>
+              <button type="button" onClick={() => onNavigate('/tentang')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Tentang YUKU</button>
+              <button type="button" onClick={() => onNavigate('/download')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Download Aplikasi</button>
+              <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Syarat & Ketentuan</button>
+              <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Kebijakan Privasi</button>
+            </div>
           </div>
           <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
         </section>

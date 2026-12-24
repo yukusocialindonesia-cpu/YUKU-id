@@ -676,6 +676,9 @@ SET search_path TO ''
 AS $function$
 DECLARE v_status public.payout_status_type;
 BEGIN
+  IF auth.uid() IS NULL OR NOT public.has_admin_permission('finance') THEN
+    RAISE EXCEPTION 'Akses ditolak: hanya Admin Finance.' USING ERRCODE='42501';
+  END IF;
   IF p_new_status='paid' THEN
     v_status:='completed_provider_confirmed'::public.payout_status_type;
   ELSIF p_new_status IN ('processing','rejected','failed') THEN

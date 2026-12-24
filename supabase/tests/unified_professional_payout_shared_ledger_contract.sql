@@ -115,6 +115,23 @@ BEGIN
     RAISE EXCEPTION 'Professional Finance queue appears to return unmasked account numbers';
   END IF;
 
+  -- Shared requests must validate the exact verified payout destination snapshot.
+  SELECT pg_get_functiondef('public.guard_shared_professional_payout_destination()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_payout_destinations' IN v_def)=0
+     OR position('bank_account_number' IN v_def)=0
+     OR position('professional_provider_user_id' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Shared Professional payout does not bind the verified destination snapshot';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgrelid='public.payout_requests'::regclass
+      AND tgname='trg_guard_shared_professional_payout_destination'
+      AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Missing verified destination trigger on shared payout requests';
+  END IF;
+
   -- Notifications must be beneficiary-aware and route Professional users separately.
   SELECT pg_get_functiondef('public.notify_on_payout_status_change()'::regprocedure)
     INTO v_def;

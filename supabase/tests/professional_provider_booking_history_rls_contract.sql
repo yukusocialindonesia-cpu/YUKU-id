@@ -3,11 +3,12 @@ DO $test$
 DECLARE
   v_using text;
   v_cmd "char";
+  v_roles name[];
   v_permissive boolean;
   v_guard boolean;
 BEGIN
-  SELECT qual, cmd, permissive
-    INTO v_using, v_cmd, v_permissive
+  SELECT qual, cmd, permissive, roles
+    INTO v_using, v_cmd, v_permissive, v_roles
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'bookings'
@@ -19,6 +20,10 @@ BEGIN
 
   IF v_cmd <> 'r' OR NOT v_permissive THEN
     RAISE EXCEPTION 'Bookings participant policy must remain a permissive SELECT policy.';
+  END IF;
+
+  IF NOT ('authenticated'::name = ANY(v_roles)) OR 'public'::name = ANY(v_roles) THEN
+    RAISE EXCEPTION 'Bookings participant SELECT policy must target authenticated users only.';
   END IF;
 
   IF position('customer_id' IN v_using) = 0

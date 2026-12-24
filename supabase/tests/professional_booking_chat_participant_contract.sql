@@ -27,6 +27,15 @@ BEGIN
     RAISE EXCEPTION 'Chat RLS must authorize the immutable Professional provider snapshot and preserve Activity/status predicates.';
   END IF;
 
+  SELECT pg_get_functiondef('public.guard_booking_message_update()'::regprocedure)
+    INTO v_function;
+  IF v_function IS NULL
+     OR position('professional_provider_user_id_snapshot' IN v_function) = 0
+     OR position('booking_kind' IN v_function) = 0
+     OR position('OLD.is_read' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Read-receipt integrity trigger must authorize the immutable Professional provider without allowing message edits.';
+  END IF;
+
   SELECT string_agg(coalesce(qual, '') || ' ' || coalesce(with_check, ''), ' ')
     INTO v_policy
   FROM pg_policies

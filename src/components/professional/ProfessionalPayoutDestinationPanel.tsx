@@ -58,7 +58,7 @@ export const ProfessionalPayoutDestinationPanel: React.FC<{ mode: PanelMode }> =
   const [message, setMessage] = useState('');
 
   const load = useCallback(async () => {
-    if (!user) {
+    if (!user?.id) {
       setLoading(false);
       return;
     }

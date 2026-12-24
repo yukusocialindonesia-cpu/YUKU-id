@@ -56,8 +56,6 @@ interface TalentDetailPageProps {
 
 interface PublicReviewItem {
   id: string;
-  booking_id: string;
-  customer_id: string;
   rating: number;
   review_text: string | null;
   created_at: string;
@@ -248,12 +246,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           console.warn('Kategori pada Detail Talent gagal dimuat; profil tetap ditampilkan:', error);
           return [];
         }),
-        supabase
-          .from('reviews')
-          .select('id, booking_id, customer_id, rating, review_text, created_at')
-          .eq('talent_id', talentId)
-          .eq('is_visible', true)
-          .order('created_at', { ascending: false }),
+        supabase.rpc('get_public_talent_reviews' as any, { p_talent_id: talentId }),
         supabase
           .from('talent_availability')
           .select('id, talent_id, day_of_week, specific_date, start_time, end_time, is_available, created_at')
@@ -324,30 +317,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
       const rawReviews = reviewsRes.error ? [] : (reviewsRes.data ?? []);
       if (rawReviews.length > 0) {
-        const customerIds = Array.from(new Set(rawReviews.map((r) => r.customer_id).filter((id): id is string => Boolean(id && isValidUuid(id)))));
-        const customerNameMap = new Map<string, string>();
-        if (customerIds.length > 0) {
-          const { data: customerProfiles } = await supabase
-            .from('customer_profiles')
-            .select('id, display_name')
-            .in('id', customerIds);
-          if (requestId !== detailRequestRef.current) return;
-          customerProfiles?.forEach((c) => {
-            if (c.display_name) {
-              customerNameMap.set(c.id, c.display_name);
-            }
-          });
-        }
-
         setReviews(
-          rawReviews.map((r) => ({
+          rawReviews.map((r: any) => ({
             id: r.id,
-            booking_id: r.booking_id,
-            customer_id: r.customer_id,
             rating: Number(r.rating),
             review_text: r.review_text ?? null,
             created_at: r.created_at,
-            reviewerName: customerNameMap.get(r.customer_id) || 'Customer YUKU',
+            reviewerName: r.reviewer_name || 'Customer YUKU',
           }))
         );
       } else {

@@ -193,7 +193,7 @@ CREATE OR REPLACE FUNCTION public.admin_review_qris_payment_finance(
   p_approve boolean,
   p_admin_notes text,
   p_transfer_reference text,
-  p_customer_message text
+  p_customer_message text DEFAULT NULL
 )
 RETURNS boolean
 LANGUAGE plpgsql

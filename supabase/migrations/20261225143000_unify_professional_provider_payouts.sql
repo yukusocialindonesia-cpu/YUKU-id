@@ -629,7 +629,7 @@ BEGIN
   FROM (
     SELECT r.id,r.payout_number,r.professional_provider_user_id AS provider_user_id,r.amount,
       r.bank_name,
-      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number_masked,
+      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number,\n      repeat('•',greatest(length(r.bank_account_number)-4,0))||right(r.bank_account_number,4) AS bank_account_number_masked,
       r.bank_account_holder_name,r.payout_status,r.rejection_reason,r.payout_provider_ref,
       r.provider_confirmed_at AS paid_at,r.created_at,p.display_name AS provider_display_name,p.city AS provider_city
     FROM public.payout_requests r
@@ -698,7 +698,7 @@ DECLARE recipient uuid; route text;
 BEGIN
   IF NEW.payout_status IS NOT DISTINCT FROM OLD.payout_status THEN RETURN NEW; END IF;
   recipient:=CASE WHEN NEW.beneficiary_kind='professional' THEN NEW.professional_provider_user_id ELSE NEW.talent_id END;
-  route:=CASE WHEN NEW.beneficiary_kind='professional' THEN '/dashboard-professional' ELSE '/dashboard-talent' END;
+  route:=CASE WHEN NEW.beneficiary_kind='professional' THEN '/dashboard-jasa-profesional' ELSE '/dashboard-talent' END;
   IF NEW.payout_status='completed_provider_confirmed'::public.payout_status_type THEN
     PERFORM public.create_in_app_notification(recipient,'Pencairan Dana Berhasil Ditransfer',
       'Permohonan penarikan '||NEW.payout_number||' telah berhasil ditransfer ke rekening Anda.',
@@ -724,7 +724,7 @@ BEGIN
   BEGIN
     IF NEW.payout_status::text='processing' AND OLD.payout_status IS DISTINCT FROM NEW.payout_status THEN
       recipient:=CASE WHEN NEW.beneficiary_kind='professional' THEN NEW.professional_provider_user_id ELSE NEW.talent_id END;
-      route:=CASE WHEN NEW.beneficiary_kind='professional' THEN '/dashboard-professional' ELSE '/dashboard-talent' END;
+      route:=CASE WHEN NEW.beneficiary_kind='professional' THEN '/dashboard-jasa-profesional' ELSE '/dashboard-talent' END;
       label:=CASE WHEN NEW.beneficiary_kind='professional' THEN 'Pencairan Profesional' ELSE 'Pencairan Talent' END;
       PERFORM public.create_in_app_notification(recipient,'Pencairan Dana Sedang Diproses',
         'Permohonan penarikan '||NEW.payout_number||' sedang diproses Admin.',

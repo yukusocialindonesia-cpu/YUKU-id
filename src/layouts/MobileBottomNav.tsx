@@ -25,36 +25,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
   const merchantWorkspaceAvailable = accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active' || membership.status === 'invited') ?? false;
 
-  let accountRoute: AppRoute = '/profil-saya';
-  let accountLabel = 'Profil';
-  let accountIcon: React.ReactNode = <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" />;
-  if (customerAvailable) {
-    accountRoute = '/profil-saya';
-  } else if (talentWorkspaceAvailable) {
-    accountRoute = '/profil-talent';
-  } else if (adminWorkspaceAvailable) {
-    accountRoute = '/admin';
-    accountLabel = 'Admin';
-    accountIcon = <YukuUtilityIcon name="shield" className="block h-5 w-5 shrink-0" />;
-  } else if (merchantWorkspaceAvailable) {
-    accountRoute = '/merchant-center';
-    accountLabel = 'Bisnis';
-    accountIcon = <YukuUtilityIcon name="store" className="block h-5 w-5 shrink-0" />;
-  } else if (professionalStatus) {
-    accountRoute = professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional';
-    accountLabel = 'Profesional';
-    accountIcon = <YukuUtilityIcon name="shopping" className="block h-5 w-5 shrink-0" />;
-  } else if (talentStatus === 'pending_review') {
-    accountRoute = '/status-pendaftaran-talent';
-    accountLabel = 'Status';
-  }
+  const accountRoute: AppRoute = '/profil-saya';
 
   const items = [
     { label: 'Beranda', route: '/' as AppRoute, icon: <YukuIcon name="home" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: isNativeApp ? 'Cari Teman' : 'Teman', route: '/talent' as AppRoute, icon: <YukuIcon name="explore" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: 'Komunitas', route: '/komunitas' as AppRoute, icon: <YukuIcon name="friends" className="block h-5 w-5 shrink-0" variant="plain" /> },
     ...(loggedIn ? [{ label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }] : []),
-    { label: loggedIn ? accountLabel : 'Masuk', route: loggedIn ? accountRoute : '/login' as AppRoute, icon: loggedIn ? accountIcon : <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
+    { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? accountRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
   ];
 
   const navShell = isNativeApp

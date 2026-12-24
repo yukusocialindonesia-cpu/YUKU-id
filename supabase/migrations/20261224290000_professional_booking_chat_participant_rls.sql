@@ -119,7 +119,7 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
-AS $
+AS $professional_guard$
 BEGIN
   IF NEW.id IS DISTINCT FROM OLD.id
      OR NEW.booking_id IS DISTINCT FROM OLD.booking_id
@@ -155,7 +155,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$;
+$professional_guard$;
 
 DROP POLICY IF EXISTS booking_chat_attachments_participant_read ON storage.objects;
 CREATE POLICY booking_chat_attachments_participant_read

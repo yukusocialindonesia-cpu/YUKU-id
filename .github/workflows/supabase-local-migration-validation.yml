@@ -346,3 +346,10 @@ jobs:
           set -euo pipefail
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_payout_rpc_source_and_audit_contract.sql
+
+      - name: Run verified Professional payout destination contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_verified_payout_destination_contract.sql

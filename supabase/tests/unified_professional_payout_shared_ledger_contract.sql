@@ -176,6 +176,15 @@ BEGIN
     RAISE EXCEPTION 'Payout allocation SELECT policy does not include Professional owner';
   END IF;
 
+  -- Talent idempotency must never resolve to a Professional payout row.
+  SELECT pg_get_functiondef('public.request_talent_payout(bigint,text,text,text,uuid)'::regprocedure)
+    INTO v_def;
+  IF position('beneficiary_kind' IN v_def)=0
+     OR position('is distinct from ''talent''' IN lower(v_def))=0
+     OR position('talent_id is distinct from' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Talent payout idempotency is not isolated from Professional beneficiaries';
+  END IF;
+
   -- Server-side validator and Finance processor must retain the beneficiary
   -- discriminator; a third FK alone is not sufficient.
   SELECT pg_get_functiondef('public.validate_payout_request_before_insert()'::regprocedure)

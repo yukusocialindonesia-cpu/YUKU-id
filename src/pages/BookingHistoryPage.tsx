@@ -29,6 +29,7 @@ import { BookingChatModal } from '../components/chat/BookingChatModal';
 import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import { QrisCustomerPaymentPanel } from '../components/booking/QrisCustomerPaymentPanel';
 import { BankTransferCustomerPaymentPanel } from '../components/booking/BankTransferCustomerPaymentPanel';
+import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
 import { ReportCategory } from '../types/database';
 import {
   REPORT_CATEGORY_OPTIONS,
@@ -887,6 +888,8 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <span>Muat Ulang Data</span>
           </button>
         </div>
+
+        <ProfessionalBookingHistory roleFilter={roleFilter} />
 
         {professionalQuotes.length > 0 && <section className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-extrabold text-slate-900">Penawaran Jasa Profesional</h2><span className="text-[10px] text-slate-500">{professionalQuotes.length} permintaan</span></div>

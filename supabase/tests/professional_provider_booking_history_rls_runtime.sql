@@ -68,7 +68,7 @@ VALUES
     'offline', now() + interval '3 days', now() + interval '3 days 1 hour',
     1, 'RLS fixture', 10000, 10000, 2000, 8000,
     'activity', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
   );
 
 SET LOCAL session_replication_role = origin;

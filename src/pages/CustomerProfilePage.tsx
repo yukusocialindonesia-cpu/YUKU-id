@@ -316,8 +316,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <h1 className="mt-1 text-2xl font-extrabold text-[#241333]">Profil & Ruang Kerja</h1>
           <p className="mt-2 break-all text-sm text-slate-500">{user.email || 'Akun YUKU'}</p>
           <div className="mt-5 space-y-4">
-            {(adminAvailable || talentStatus || merchantAvailable || professionalStatus) && (
-              <section aria-label="Ruang kerja yang tersedia" className="space-y-3">
+            <section aria-label="Ruang kerja yang tersedia" className="space-y-3">
                 <h2 className="text-sm font-extrabold text-[#28133D]">Ruang Kerja</h2>
                 {adminAvailable && (
                   <div className="rounded-xl border border-[#EAE6EF] p-3">
@@ -339,8 +338,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                     {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
                   </div>
                 </div>
-              </section>
-            )}
+            </section>
             <section aria-label="Layanan tambahan" className="border-t border-[#EEEAF3] pt-4">
               <h2 className="mb-2 text-sm font-extrabold text-[#28133D]">Layanan Tambahan</h2>
               <p className="mb-3 text-xs leading-relaxed text-slate-500">Fitur usaha dan jasa profesional tersedia sebagai pilihan tambahan, terpisah dari layanan utama Teman Aktivitas.</p>

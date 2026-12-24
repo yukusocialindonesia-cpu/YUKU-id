@@ -62,6 +62,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_professional_earning_alloc
   WHERE professional_earning_id IS NOT NULL;
 
 DROP POLICY IF EXISTS payout_requests_select_talent_or_admin ON public.payout_requests;
+DROP POLICY IF EXISTS payout_requests_select_beneficiary_or_admin ON public.payout_requests;
 CREATE POLICY payout_requests_select_beneficiary_or_admin
 ON public.payout_requests FOR SELECT TO authenticated
 USING (
@@ -71,6 +72,7 @@ USING (
 );
 
 DROP POLICY IF EXISTS payout_earnings_alloc_talent_or_admin ON public.payout_earnings_allocations;
+DROP POLICY IF EXISTS payout_earnings_alloc_beneficiary_or_admin ON public.payout_earnings_allocations;
 CREATE POLICY payout_earnings_alloc_beneficiary_or_admin
 ON public.payout_earnings_allocations FOR SELECT TO authenticated
 USING (

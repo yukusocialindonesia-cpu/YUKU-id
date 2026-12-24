@@ -12,10 +12,17 @@ Status: integration workspace only. This branch is intentionally based on curren
   - `src/pages/AdminProfessionalServicesPage.tsx`
   - `src/pages/BookingHistoryPage.tsx`
   - `src/pages/ProfessionalProviderDashboardPage.tsx`
-- In `BookingHistoryPage.tsx`, PR #1575 adds quote loading/acceptance while PR #1602 adds robust acceptance handling and the project-order/history UI. These behaviors must be combined, not choose-one.
-- In `ProfessionalProviderDashboardPage.tsx`, PR #1575 adds quote negotiation while PR #1602 adds finance, completion, deliverable, payout, project-order and chat state. The final page must preserve both sets while safely handling missing Production tables.
+- Fresh inspection of current `main` confirms that `BookingHistoryPage.tsx` already contains customer quote loading/acceptance/withdrawal, and `ProfessionalProviderDashboardPage.tsx` already contains provider quote negotiation. Do not re-import those baseline features from PR #1575; retain and regression-test them.
+- PR #1602 adds the newer project-order/history/chat and finance/completion/deliverable/payout surfaces. Integrate only what is genuinely missing from current `main`, preserving its existing quote behavior and its existing Activity history/payment/refund UI. The Customer quote acceptance handler on `main` still uses a non-`try/finally` pattern; the PR #1602 version improves error/finally handling, so that narrow hardening can be considered independently after checking its RPC contract.
 - In `AdminProfessionalServicesPage.tsx`, both branches extend structured pricing/scope fields; reconcile selected columns and UI fields against the exact migrations.
 - Both branches extend the same migration-validation workflow with different SQL contracts. Preserve all valid tests and run them against a clean local Supabase replay.
+
+## Mainline baseline verified 2026-12-24
+
+- `src/pages/BookingHistoryPage.tsx` on current `main` already has `CustomerQuoteRequest`, quote state, quote acceptance and withdrawal handlers. The acceptance handler still needs defensive `try/catch/finally` hardening so loading state is always released after an exception.
+- `src/pages/ProfessionalProviderDashboardPage.tsx` on current `main` already loads quote requests and supports quote offers/declines. This portion of PR #1575 is therefore not missing from main.
+- `src/lib/professionalServicePricing.ts` on current `main` already defines all four pricing units: per hour, session, day and project.
+- Consequently, the integration is narrower than the two old PRs suggest: preserve the existing quote and pricing foundation, then reconcile the additive project-order and provider finance lifecycle from PR #1602 against current main and Production.
 
 ## Required integration order
 

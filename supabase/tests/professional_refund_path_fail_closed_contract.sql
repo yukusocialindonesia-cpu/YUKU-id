@@ -17,7 +17,8 @@ BEGIN
      OR position('OLD.booking_id' IN v_definition) = 0
      OR position('booking_kind' IN v_definition) = 0
      OR position('activity' IN v_definition) = 0
-     OR position('Jalur refund Jasa Profesional belum tersedia' IN v_definition) = 0 THEN
+     OR position('Jalur refund Jasa Profesional belum tersedia' IN v_definition) = 0
+     OR position('Permit cleanup of an orphaned refund row on DELETE' IN v_definition) = 0 THEN
     RAISE EXCEPTION 'Refund guard is missing its secure context or booking-kind checks.';
   END IF;
 

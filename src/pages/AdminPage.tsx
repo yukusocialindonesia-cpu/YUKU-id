@@ -2257,7 +2257,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="rounded-lg bg-slate-50 p-3 space-y-2 text-xs">
                       <div className="flex justify-between gap-3"><span className="text-slate-500">Bank / E-Wallet</span><strong className="text-slate-800 text-right">{p.bank_name}</strong></div>
-                      <div className="flex justify-between gap-3"><span className="text-slate-500">Nomor Rekening</span><strong className="font-mono text-slate-800 text-right break-all">{p.bank_account_number}</strong></div>
+                      <div className="flex justify-between gap-3"><span className="text-slate-500">Nomor Rekening</span><strong className="font-mono text-slate-800 text-right break-all">{revealedPayoutBankNumbers[p.id] || p.bank_account_number}</strong></div>
+                      {p.beneficiary_kind === 'professional' && (
+                        <button type="button" onClick={() => revealedPayoutBankNumbers[p.id]
+                          ? setRevealedPayoutBankNumbers((current) => { const next = { ...current }; delete next[p.id]; return next; })
+                          : handleRevealProfessionalPayoutBank(p.id)}
+                          disabled={isSubmittingAction}
+                          className="text-[11px] font-semibold text-purple-700 underline underline-offset-2 self-end disabled:opacity-50">
+                          {revealedPayoutBankNumbers[p.id] ? 'Sembunyikan nomor rekening' : 'Lihat nomor rekening'}
+                        </button>
+                      )}
                       <div className="flex justify-between gap-3"><span className="text-slate-500">Atas Nama</span><strong className="text-slate-800 text-right break-words">{p.bank_account_holder_name}</strong></div>
                     </div>
                     <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2">
@@ -2300,7 +2309,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           <td className="p-3.5 font-mono font-bold text-purple-900">{p.payout_number}</td>
                           <td className="p-3.5 font-semibold text-slate-900">{p.talent_name}</td>
                           <td className="p-3.5 font-semibold text-purple-950">{p.bank_name}</td>
-                          <td className="p-3.5 font-mono text-slate-700">{p.bank_account_number}</td>
+                          <td className="p-3.5 font-mono text-slate-700">
+                            {revealedPayoutBankNumbers[p.id] || p.bank_account_number}
+                            {p.beneficiary_kind === 'professional' && (
+                              <button type="button" onClick={() => revealedPayoutBankNumbers[p.id]
+                                ? setRevealedPayoutBankNumbers((current) => { const next = { ...current }; delete next[p.id]; return next; })
+                                : handleRevealProfessionalPayoutBank(p.id)}
+                                disabled={isSubmittingAction}
+                                className="ml-2 text-[10px] font-semibold text-purple-700 underline underline-offset-2 disabled:opacity-50">
+                                {revealedPayoutBankNumbers[p.id] ? 'Sembunyikan' : 'Lihat'}
+                              </button>
+                            )}
+                          </td>
                           <td className="p-3.5 text-slate-700 font-medium">{p.bank_account_holder_name}</td>
                           <td className="p-3.5 font-black text-slate-900 tabular-nums">{formatRupiah(p.amount)}</td>
                           <td className="p-3.5">

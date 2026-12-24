@@ -2,13 +2,12 @@
 DO $test$
 DECLARE
   v_using text;
-  v_roles text[];
   v_cmd "char";
   v_permissive boolean;
   v_guard boolean;
 BEGIN
-  SELECT qual, roles, cmd, permissive
-    INTO v_using, v_roles, v_cmd, v_permissive
+  SELECT qual, cmd, permissive
+    INTO v_using, v_cmd, v_permissive
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'bookings'

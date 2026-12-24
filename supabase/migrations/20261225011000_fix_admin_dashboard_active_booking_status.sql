@@ -49,7 +49,7 @@ BEGIN
     ), 0),
     'talent_payouts_paid', coalesce((
       SELECT sum(amount) FROM public.payout_requests
-      WHERE payout_status = 'paid'
+      WHERE payout_status = 'completed_provider_confirmed'::public.payout_status_type
     ), 0)
   ) INTO v_result;
 

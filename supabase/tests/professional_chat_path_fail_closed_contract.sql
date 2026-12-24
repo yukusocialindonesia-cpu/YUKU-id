@@ -4,6 +4,7 @@ DECLARE
   v_definition text;
   v_trigger_count integer;
   v_policy_count integer;
+  v_policy_details text;
 BEGIN
   IF to_regprocedure('public.guard_activity_only_booking_message_path()') IS NULL THEN
     RAISE EXCEPTION 'Activity-only booking message guard function is missing.';
@@ -40,8 +41,13 @@ BEGIN
     RAISE EXCEPTION 'Expected one enabled booking message DML guard.';
   END IF;
 
-  SELECT count(*)::integer
-    INTO v_policy_count
+  SELECT count(*)::integer,
+         string_agg(
+           format('%s [%s] qual=%s check=%s', p.policyname, p.cmd,
+             coalesce(p.qual, '<null>'), coalesce(p.with_check, '<null>')),
+           E'\n' ORDER BY p.policyname
+         )
+    INTO v_policy_count, v_policy_details
   FROM pg_policies p
   WHERE p.schemaname = 'public'
     AND p.tablename = 'booking_messages'
@@ -54,7 +60,16 @@ BEGIN
     AND position('activity' IN lower(coalesce(p.qual, '') || coalesce(p.with_check, ''))) > 0;
 
   IF v_policy_count <> 3 THEN
-    RAISE EXCEPTION 'All three participant chat policies must scope access to Activity bookings (found %).', v_policy_count;
+    RAISE EXCEPTION 'All three participant chat policies must scope access to Activity bookings (found %). Matching policies: %. Actual named policies: %.',
+      v_policy_count, coalesce(v_policy_details, '<none>'),
+      (SELECT string_agg(format('%s [%s]', p.policyname, p.cmd), ', ' ORDER BY p.policyname)
+       FROM pg_policies p
+       WHERE p.schemaname = 'public' AND p.tablename = 'booking_messages'
+         AND p.policyname IN (
+           'booking_messages_select_participants',
+           'booking_messages_insert_participants',
+           'booking_messages_update_read_recipient'
+         ));
   END IF;
 
   IF EXISTS (

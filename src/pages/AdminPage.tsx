@@ -204,7 +204,13 @@ interface AdminBookingItem {
   id: string;
   booking_code: string;
   customer_id: string;
-  talent_id: string;
+  talent_id: string | null;
+  booking_kind?: 'activity' | 'professional_service';
+  professional_provider_user_id_snapshot?: string | null;
+  professional_service_title_snapshot?: string | null;
+  professional_pricing_unit_snapshot?: string | null;
+  professional_quantity_snapshot?: number | null;
+  professional_delivery_mode_snapshot?: string | null;
   booking_mode: string;
   start_time: string;
   duration_hours: number;
@@ -604,20 +610,28 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           );
           if (bookingErr) throw bookingErr;
           const custIds = Array.from(new Set((bookingRows || []).map((b) => b.customer_id)));
-          const talIds = Array.from(new Set((bookingRows || []).map((b) => b.talent_id)));
-          const [{ data: customers }, { data: talProfiles }] = await Promise.all([
+          const talIds = Array.from(new Set((bookingRows || []).map((b) => b.talent_id).filter(Boolean)));
+          const providerIds = Array.from(new Set((bookingRows || [])
+            .filter((b) => b.booking_kind === 'professional_service')
+            .map((b) => b.professional_provider_user_id_snapshot)
+            .filter(Boolean)));
+          const [{ data: customers }, { data: talProfiles }, { data: providerProfiles }] = await Promise.all([
             custIds.length ? supabase.from('customer_profiles').select('id,display_name').in('id', custIds) : Promise.resolve({ data: [] as any[] }),
             talIds.length ? supabase.from('talent_profiles').select('id,display_name').in('id', talIds) : Promise.resolve({ data: [] as any[] }),
+            providerIds.length ? supabase.from('professional_provider_profiles').select('user_id,display_name').in('user_id', providerIds) : Promise.resolve({ data: [] as any[] }),
           ]);
           const custMap = new Map((customers || []).map((c) => [c.id, c.display_name]));
           const talMap = new Map((talProfiles || []).map((t) => [t.id, t.display_name]));
+          const providerMap = new Map((providerProfiles || []).map((p) => [p.user_id, p.display_name]));
           enrichedBookings = (bookingRows || []).map((b) => ({
             ...b,
             customer_name: custMap.get(b.customer_id) || 'Member',
-            talent_name: talMap.get(b.talent_id) || 'Talent',
+            talent_name: b.booking_kind === 'professional_service'
+              ? providerMap.get(b.professional_provider_user_id_snapshot) || 'Penyedia Profesional'
+              : talMap.get(b.talent_id) || 'Talent',
           }));
         } else {
-          const { data: bookingRows, error: bookingErr } = await supabase.rpc('get_admin_bookings');
+          const { data: bookingRows, error: bookingErr } = await supabase.rpc('get_admin_bookings_v2');
           if (bookingErr) throw bookingErr;
           enrichedBookings = (bookingRows || []) as AdminBookingItem[];
         }
@@ -2470,6 +2484,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="font-mono text-xs font-black text-purple-900 break-all">{b.booking_code}</p>
+                        {b.booking_kind === 'professional_service' && <p className="mt-1 text-[11px] font-semibold text-indigo-700">Jasa Profesional · {b.professional_service_title_snapshot || 'Layanan'}</p>}
                         <p className="mt-1 text-[11px] text-slate-500">{new Date(b.created_at).toLocaleString('id-ID')}</p>
                       </div>
                       <div className="shrink-0">
@@ -2485,12 +2500,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         <p className="font-semibold text-slate-800 break-words">{b.customer_name}</p>
                       </div>
                       <div className="rounded-lg bg-slate-50 p-2 min-w-0">
-                        <p className="text-[10px] text-slate-500">Talent</p>
+                        <p className="text-[10px] text-slate-500">{b.booking_kind === 'professional_service' ? 'Penyedia' : 'Talent'}</p>
                         <p className="font-semibold text-purple-900 break-words">{b.talent_name}</p>
                       </div>
                     </div>
                     <div className="text-[11px] text-slate-600">
-                      <span className="text-slate-500">Lokasi:</span> {b.meeting_location_name || '-'}
+                      <span className="text-slate-500">{b.booking_kind === 'professional_service' ? 'Mode layanan:' : 'Lokasi:'}</span> {b.booking_kind === 'professional_service' ? (b.professional_delivery_mode_snapshot || '-') : (b.meeting_location_name || '-')}{b.booking_kind === 'professional_service' && b.professional_pricing_unit_snapshot ? <span className="ml-2 text-slate-500">· {b.professional_quantity_snapshot ?? 1} {b.professional_pricing_unit_snapshot}</span> : null}
                     </div>
                     {isSuperAdmin && (
                       <div className="rounded-lg border border-slate-100 p-2.5 grid grid-cols-1 gap-2">
@@ -2514,8 +2529,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <tr>
                       <th className="p-3.5">Kode Booking</th>
                       <th className="p-3.5">Member</th>
-                      <th className="p-3.5">Talent</th>
-                      <th className="p-3.5">Lokasi Publik</th>
+                      <th className="p-3.5">Penyedia / Talent</th>
+                      <th className="p-3.5">Mode / Lokasi</th>
 {isSuperAdmin && (
                         <>
                           <th className="p-3.5">Total Bayar</th>
@@ -2531,8 +2546,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                       <tr key={b.id} className="hover:bg-slate-50/60">
                         <td className="p-3.5 font-mono font-bold text-purple-900">{b.booking_code}</td>
                         <td className="p-3.5 font-semibold text-slate-900">{b.customer_name}</td>
-                        <td className="p-3.5 font-semibold text-purple-950">{b.talent_name}</td>
-                        <td className="p-3.5 text-slate-600 max-w-[180px] truncate">{b.meeting_location_name}</td>
+                        <td className="p-3.5 font-semibold text-purple-950"><div>{b.talent_name}</div>{b.booking_kind === 'professional_service' && <div className="mt-1 text-[10px] font-medium text-indigo-700">{b.professional_service_title_snapshot || 'Jasa Profesional'}</div>}</td>
+                        <td className="p-3.5 text-slate-600 max-w-[180px] truncate">{b.booking_kind === 'professional_service' ? (b.professional_delivery_mode_snapshot || '-') : (b.meeting_location_name || '-')}</td>
 {isSuperAdmin && (
                           <>
                             <td className="p-3.5 font-bold text-slate-900 tabular-nums">{formatRupiah(b.gross_amount || 0)}</td>

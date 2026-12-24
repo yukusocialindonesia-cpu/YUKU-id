@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import '../styles/professional-provider-android.css';
 import { ArrowLeft, BadgeCheck, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle, ChevronRight, Star, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
@@ -149,7 +150,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   );
 
   return (
-    <main className={`min-h-screen w-full min-w-0 pb-28 ${isAndroidNative ? 'bg-[#FAF8FC]' : 'bg-[#F8F6FB]'}`}>
+    <main className={`yuku-professional-provider-profile min-h-screen w-full min-w-0 pb-28 ${isAndroidNative ? 'bg-[#FAF8FC]' : 'bg-[#F8F6FB]'}`}>
       <section className="relative mx-auto max-w-5xl overflow-hidden bg-[#421078] text-white sm:mt-5 sm:rounded-[30px]">
         <div className="absolute inset-0">
           {profile.avatar_url && <img src={profile.avatar_url} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-35"/>}

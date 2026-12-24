@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </div>
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7 text-[13px] xl:text-sm font-semibold text-[#81758E] min-w-0">
+          <nav className="hidden lg:flex items-center gap-2 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
             {navLinks.map((link) => {
               const isActive =
                 currentPath === link.href ||

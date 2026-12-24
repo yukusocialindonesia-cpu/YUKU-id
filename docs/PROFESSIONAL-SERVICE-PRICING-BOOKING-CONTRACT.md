@@ -1,6 +1,6 @@
 # YUKU Professional Service — Pricing & Booking Contract
 
-Status: design specification only. No booking CTA, schema migration, RPC, payment path, or production data change is authorized by this document.
+Status: product and financial contract. A partial implementation exists on PR #1602 (`feat/professional-provider-earnings-ledger`), including project quote acceptance, manual QRIS proof review, deliverable/revision workflow, Finance escrow review, dispute/refund handling, and a separate Professional provider earnings/payout ledger. The branch is still Draft and is not released to Production. CI migration replay and SQL contract tests pass, but full end-to-end operational testing remains a release gate. This document does not authorize Production migration or deployment.
 
 ## Product decision
 

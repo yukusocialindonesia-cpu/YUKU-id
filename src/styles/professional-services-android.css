@@ -1,0 +1,42 @@
+/* Android-only visual refresh for the Professional Services page.
+   Scoped to html.native-app and this page; no Activity, booking or shared component styles. */
+html.native-app .yuku-professional-services-page{background:#fff!important;color:#292333}
+html.native-app .yuku-professional-services-page>section.yuku-professional-hero{position:sticky;top:0;z-index:40;min-height:58px;padding:8px 16px;background:#fff!important;color:#4d128d!important;border-bottom:1px solid #f0eaf5;box-shadow:0 2px 10px rgba(35,10,60,.06)!important}
+html.native-app .yuku-professional-services-page>section.yuku-professional-hero>div>span:first-child{background:#f2eafb;color:#6819c8}
+html.native-app .yuku-professional-services-page>section.yuku-professional-hero button{min-height:38px;background:#6819c8;color:#fff}
+html.native-app .yuku-professional-services-page>div.relative{padding:0 14px 28px;margin-top:0!important}
+html.native-app .yuku-professional-services-page .yuku-professional-search{margin:12px 0 0;padding:12px!important;border:1px solid #eee7f4!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 16px rgba(42,20,65,.06)!important}
+html.native-app .yuku-professional-services-page .yuku-professional-search>div:first-child,html.native-app .yuku-professional-services-page .yuku-professional-search>div:nth-child(2){min-height:44px;border:1px solid #eae3f0;border-radius:12px;background:#faf9fc}
+html.native-app .yuku-professional-services-page .yuku-professional-search input{font-size:13px}
+html.native-app .yuku-professional-services-page .yuku-professional-search>div:last-child{padding:4px 0 0;gap:7px}
+html.native-app .yuku-professional-services-page .yuku-professional-search>div:last-child button{min-height:34px;padding:7px 12px;border:1px solid #eae3f0;border-radius:999px;background:#fff;color:#5d5368;font-size:10px}
+html.native-app .yuku-professional-services-page .yuku-professional-search>div:last-child button[aria-pressed=true]{border-color:#6819c8;background:#6819c8;color:#fff}
+html.native-app .yuku-professional-services-page .yuku-professional-categories,html.native-app .yuku-professional-services-page .yuku-professional-subcategories,html.native-app .yuku-professional-services-page .yuku-professional-providers{margin-top:22px!important}
+html.native-app .yuku-professional-services-page :is(.yuku-professional-categories,.yuku-professional-subcategories,.yuku-professional-providers) h2{color:#292333;font-size:17px!important;line-height:1.25;letter-spacing:-.025em}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid::-webkit-scrollbar{display:none}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid>button{width:92px;min-width:92px;min-height:88px;flex:0 0 92px;gap:7px;padding:9px 7px;border:1px solid #eee8f4;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(42,20,65,.035)}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid>button[aria-pressed=true]{border-color:#b99add;background:#f8f3fd}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid>button>span:first-child{width:34px;height:34px;border-radius:11px}
+html.native-app .yuku-professional-services-page .yuku-professional-category-grid>button>span:last-child{width:100%;color:#332a3d;text-align:center;font-size:10px;line-height:1.2}
+html.native-app .yuku-professional-services-page .yuku-professional-subcategories>div:last-child{gap:8px;scrollbar-width:none}
+html.native-app .yuku-professional-services-page .yuku-professional-subcategories>div:last-child>button{min-height:36px;border-radius:999px;border-color:#eae4f0;background:#fff}
+html.native-app .yuku-professional-services-page .yuku-professional-subcategories>div:last-child>button[aria-pressed=true]{border-color:#6819c8;background:#f2eafb}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-card{padding:10px;border:1px solid #ece7f1;border-radius:17px;background:#fff;box-shadow:0 3px 12px rgba(42,20,65,.055)}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-main{display:flex;align-items:flex-start;gap:11px}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-avatar{width:92px;height:108px;flex:0 0 92px;border-radius:13px;object-fit:cover;background:#f3eef8}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-info{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:#292333;font-size:13px;font-weight:850;line-height:1.25}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-specialty{color:#6819c8;font-size:11px;font-weight:800}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-headline{display:-webkit-box;overflow:hidden;color:#77717f;font-size:10px;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-location{display:flex;align-items:center;gap:4px;color:#77717f;font-size:10px}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-modes{display:flex;flex-wrap:wrap;gap:5px}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-modes>span{padding:4px 7px;border-radius:999px;font-size:9px;font-weight:800}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-modes>.is-online{background:#eaf7ef;color:#187a48}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-modes>.is-offline{background:#f0eff4;color:#5d586b}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #f0ecf3}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-rate{color:#58149e;font-size:12px;font-weight:900}
+html.native-app .yuku-professional-services-page .yuku-professional-provider-cta{display:inline-flex;min-height:36px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border-radius:11px;background:#6819c8;color:#fff;font-size:10px;font-weight:850;white-space:nowrap}
+html.native-app .yuku-professional-services-page .yuku-professional-trust{border-color:#eee7f4;background:#faf8fc}
+@media(max-width:359px){html.native-app .yuku-professional-services-page .yuku-professional-provider-avatar{width:80px;height:100px;flex-basis:80px}html.native-app .yuku-professional-services-page .yuku-professional-category-grid>button{width:86px;min-width:86px;flex-basis:86px}}

@@ -32,8 +32,11 @@ BEGIN
   IF v_function IS NULL
      OR position('professional_provider_user_id_snapshot' IN v_function) = 0
      OR position('booking_kind' IN v_function) = 0
-     OR position('OLD.is_read' IN v_function) = 0 THEN
-    RAISE EXCEPTION 'Read-receipt integrity trigger must authorize the immutable Professional provider without allowing message edits.';
+     OR position('OLD.is_read' IN v_function) = 0
+     OR position('activity' IN v_function) = 0
+     OR position('customer_id' IN v_function) = 0
+     OR position('talent_id' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Read-receipt trigger must authorize the immutable Professional provider and preserve Activity Customer/Talent participants without allowing message edits.';
   END IF;
 
   SELECT string_agg(coalesce(qual, '') || ' ' || coalesce(with_check, ''), ' ')

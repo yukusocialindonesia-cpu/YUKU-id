@@ -949,6 +949,25 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     }
   };
 
+  // Reveal a Professional provider's full bank account only on explicit Finance action.
+  const handleRevealProfessionalPayoutBank = async (payoutId: string) => {
+    setIsSubmittingAction(true);
+    setErrorMessage(null);
+    try {
+      const { data, error } = await supabase.rpc('admin_get_professional_payout_bank_details', {
+        p_payout_id: payoutId,
+      });
+      if (error) throw error;
+      const accountNumber = typeof data?.bank_account_number === 'string' ? data.bank_account_number : '';
+      if (!accountNumber) throw new Error('Nomor rekening tidak tersedia.');
+      setRevealedPayoutBankNumbers((current) => ({ ...current, [payoutId]: accountNumber }));
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'Gagal membuka nomor rekening Profesional.');
+    } finally {
+      setIsSubmittingAction(false);
+    }
+  };
+
   // Action: Process Payout (requested -> processing -> transfer confirmed)
   const handleProcessPayout = async (
     payoutId: string,

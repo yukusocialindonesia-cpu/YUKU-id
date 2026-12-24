@@ -1,0 +1,3 @@
+ALTER TABLE public.bookings VALIDATE CONSTRAINT bookings_professional_provider_snapshot_check;
+ALTER TABLE public.bookings VALIDATE CONSTRAINT bookings_professional_service_snapshot_check;
+ALTER TABLE public.talent_services VALIDATE CONSTRAINT talent_services_custom_rate_min_check;

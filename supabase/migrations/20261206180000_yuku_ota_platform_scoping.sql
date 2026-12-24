@@ -1,26 +1,49 @@
--- Separate self-hosted OTA release tracks for Android and iOS.
--- Existing shared releases are retained for both platforms so the migration
--- does not silently strand existing iOS installations.
-alter table public.yuku_ota_releases
-  add column platform text not null default 'android',
-  add constraint yuku_ota_releases_platform_check
-    check (platform in ('android', 'ios'));
+-- Compatibility replay for an obsolete second platform-split migration.
+-- The earlier 20261206155704 migration already introduced platform-scoped
+-- releases, and 20261206155909 subsequently consolidated them into "shared".
+-- Keep this historical migration safe on clean replay without reverting the
+-- shared native release track or duplicating iOS rows.
 
-alter table public.yuku_ota_releases
-  drop constraint if exists yuku_ota_releases_app_version_unique;
+DO $migration$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'yuku_ota_releases'
+      AND column_name = 'platform'
+  ) THEN
+    ALTER TABLE public.yuku_ota_releases
+      ADD COLUMN platform text NOT NULL DEFAULT 'android';
+  END IF;
 
-alter table public.yuku_ota_releases
-  add constraint yuku_ota_releases_app_platform_version_unique
-    unique (app_id, platform, version);
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'public.yuku_ota_releases'::regclass
+      AND conname = 'yuku_ota_releases_platform_check'
+  ) THEN
+    ALTER TABLE public.yuku_ota_releases
+      ADD CONSTRAINT yuku_ota_releases_platform_check
+      CHECK (platform IN ('android', 'ios', 'shared'));
+  END IF;
 
-insert into public.yuku_ota_releases (
-  app_id, platform, version, bundle_path, checksum, active, created_at
-)
-select
-  app_id, 'ios', version, bundle_path, checksum, active, created_at
-from public.yuku_ota_releases
-on conflict (app_id, platform, version) do nothing;
+  ALTER TABLE public.yuku_ota_releases
+    DROP CONSTRAINT IF EXISTS yuku_ota_releases_app_version_unique;
 
-create index if not exists yuku_ota_releases_active_platform_idx
-  on public.yuku_ota_releases (app_id, platform, created_at desc)
-  where active = true;
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'public.yuku_ota_releases'::regclass
+      AND conname = 'yuku_ota_releases_app_platform_version_unique'
+  ) THEN
+    ALTER TABLE public.yuku_ota_releases
+      ADD CONSTRAINT yuku_ota_releases_app_platform_version_unique
+      UNIQUE (app_id, platform, version);
+  END IF;
+END
+$migration$;
+
+CREATE INDEX IF NOT EXISTS yuku_ota_releases_active_platform_idx
+  ON public.yuku_ota_releases (app_id, platform, created_at DESC)
+  WHERE active = true;

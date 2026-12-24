@@ -31,8 +31,9 @@ jobs:
         with:
           version: 3.4.0
 
+      # Replay includes the complete timestamped history plus audited recovery baselines.
       - name: Start disposable local Supabase stack
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,inbucket
 
       - name: Replay the complete migration history

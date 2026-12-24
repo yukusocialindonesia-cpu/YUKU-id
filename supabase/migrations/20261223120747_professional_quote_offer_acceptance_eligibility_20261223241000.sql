@@ -1,0 +1,22 @@
+begin;
+create or replace function public.accept_professional_quote_offer(p_quote_request_id uuid)
+returns jsonb language plpgsql security definer set search_path='' set row_security='off' as $f$
+declare v_quote public.professional_service_quote_requests%rowtype; v_listing_provider uuid;
+begin
+ if auth.uid() is null then raise exception 'Login diperlukan.' using errcode='28000'; end if;
+ select * into v_quote from public.professional_service_quote_requests where id=p_quote_request_id for update;
+ if not found then raise exception 'Penawaran tidak ditemukan.' using errcode='P0002'; end if;
+ if v_quote.customer_id<>auth.uid() then raise exception 'Hanya customer peminta yang dapat menyetujui penawaran.' using errcode='42501'; end if;
+ if v_quote.status<>'offered' then raise exception 'Penawaran tidak sedang menunggu persetujuan.' using errcode='55000'; end if;
+ if v_quote.offer_expires_at is not null and v_quote.offer_expires_at<=now() then update public.professional_service_quote_requests set status='expired',updated_at=now() where id=p_quote_request_id; insert into public.professional_service_quote_events(quote_request_id,actor_id,event_type,event_data) values(p_quote_request_id,auth.uid(),'expired','{}'::jsonb); return jsonb_build_object('success',false,'status','expired','message','Penawaran sudah kedaluwarsa.'); end if;
+ if not exists(select 1 from public.users u where u.id=auth.uid() and u.account_status::text='active') then raise exception 'Akun pelanggan tidak aktif dan tidak dapat menyetujui penawaran.' using errcode='42501'; end if;
+ select s.provider_id into v_listing_provider from public.professional_talent_services s join public.professional_provider_profiles p on p.user_id=s.provider_id join public.users u on u.id=p.user_id
+ where s.id=v_quote.service_id and s.provider_id=v_quote.provider_id and s.approval_status='approved' and s.is_active is true and s.pricing_unit='per_project' and p.review_status='approved' and p.is_profile_complete is true and u.account_status::text='active' for share of s,p;
+ if v_listing_provider is null then raise exception 'Layanan atau akun penyedia sudah tidak tersedia; penawaran tidak dapat disetujui.' using errcode='55000'; end if;
+ update public.professional_service_quote_requests set status='accepted',accepted_at=now(),updated_at=now() where id=p_quote_request_id;
+ insert into public.professional_service_quote_events(quote_request_id,actor_id,event_type,event_data) values(p_quote_request_id,auth.uid(),'offer_accepted',jsonb_build_object('accepted_amount',v_quote.offer_amount));
+ return jsonb_build_object('success',true,'quote_request_id',p_quote_request_id,'status','accepted','agreed_amount',v_quote.offer_amount,'next_step','booking_lifecycle_pending');
+end;$f$;
+revoke all on function public.accept_professional_quote_offer(uuid) from public,anon;
+grant execute on function public.accept_professional_quote_offer(uuid) to authenticated;
+commit;

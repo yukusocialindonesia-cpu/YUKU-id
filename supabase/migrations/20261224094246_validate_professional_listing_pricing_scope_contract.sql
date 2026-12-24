@@ -1,0 +1,1 @@
+ALTER TABLE public.professional_talent_services VALIDATE CONSTRAINT professional_talent_services_pricing_scope_check;

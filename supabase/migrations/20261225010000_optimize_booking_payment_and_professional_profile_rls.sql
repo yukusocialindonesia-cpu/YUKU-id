@@ -45,6 +45,8 @@ DROP POLICY IF EXISTS professional_provider_profile_pending_changes_admin_read
   ON public.professional_provider_profile_pending_changes;
 DROP POLICY IF EXISTS professional_provider_profile_pending_changes_owner_read
   ON public.professional_provider_profile_pending_changes;
+DROP POLICY IF EXISTS professional_provider_profile_pending_changes_owner_or_admin_read
+  ON public.professional_provider_profile_pending_changes;
 CREATE POLICY professional_provider_profile_pending_changes_owner_or_admin_read
   ON public.professional_provider_profile_pending_changes
   FOR SELECT

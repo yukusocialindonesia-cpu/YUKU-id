@@ -7,7 +7,34 @@ DECLARE
   v_function text;
   v_completion_function text;
   v_required_trigger record;
+  v_required_activity_column text;
 BEGIN
+  -- Do not relax legacy Activity requirements before every consumer is kind-aware.
+  -- This protects the live Activity booking path while Professional checkout is blocked.
+  FOREACH v_required_activity_column IN ARRAY ARRAY[
+    'activity_category_id',
+    'booking_mode',
+    'start_time',
+    'end_time',
+    'duration_hours',
+    'meeting_location_name',
+    'hourly_rate_snapshot'
+  ]
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1
+      FROM information_schema.columns
+      WHERE table_schema = 'public'
+        AND table_name = 'bookings'
+        AND column_name = v_required_activity_column
+        AND is_nullable = 'NO'
+    ) THEN
+      RAISE EXCEPTION
+        'Legacy Activity column public.bookings.% must remain NOT NULL until the coordinated lifecycle migration.',
+        v_required_activity_column;
+    END IF;
+  END LOOP;
+
   SELECT column_default, is_nullable = 'NO'
     INTO v_default, v_not_null
   FROM information_schema.columns

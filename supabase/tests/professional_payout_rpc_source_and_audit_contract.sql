@@ -27,13 +27,22 @@ BEGIN
     END IF;
   END LOOP;
 
+  -- The legacy Professional Finance RPC is now only a permission-checked
+  -- adapter; the shared Finance processor owns status transitions and audit.
   SELECT pg_get_functiondef(
     'public.admin_process_professional_provider_payout(uuid,text,text,text)'::regprocedure
   ) INTO v_definition;
+  IF position('has_admin_permission(''finance'')' IN v_definition) = 0
+     OR position('admin_process_payout(p_payout_id,v_status,p_rejection_reason,p_provider_reference)' IN v_definition) = 0 THEN
+    RAISE EXCEPTION 'Professional Finance adapter must enforce Finance permission and delegate to shared payout processor.';
+  END IF;
 
-  IF position('to_jsonb(v_payout) - ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']' IN v_definition) = 0
-     OR position('to_jsonb(pr) - ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']' IN v_definition) = 0 THEN
-    RAISE EXCEPTION 'Professional payout audit log must redact raw bank destination fields from old and new snapshots.';
+  SELECT pg_get_functiondef(
+    'public.admin_process_payout(uuid,public.payout_status_type,text,text)'::regprocedure
+  ) INTO v_definition;
+  IF position('v_old-ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']' IN v_definition) = 0
+     OR position('v_new-ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']' IN v_definition) = 0 THEN
+    RAISE EXCEPTION 'Shared payout audit log must redact raw bank destination fields from old and new snapshots.';
   END IF;
 
   RAISE NOTICE 'PASS: Professional payout RPC source, grants, search_path, and audit redaction contract';

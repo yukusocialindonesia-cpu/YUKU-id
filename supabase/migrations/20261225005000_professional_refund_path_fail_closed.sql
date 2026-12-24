@@ -25,6 +25,11 @@ BEGIN
   WHERE b.id = v_booking_id;
 
   IF NOT FOUND THEN
+    -- Permit cleanup of an orphaned refund row on DELETE; never create/update
+    -- a refund without a resolvable booking.
+    IF TG_OP = 'DELETE' THEN
+      RETURN OLD;
+    END IF;
     RAISE EXCEPTION 'Booking refund tidak ditemukan.';
   END IF;
 

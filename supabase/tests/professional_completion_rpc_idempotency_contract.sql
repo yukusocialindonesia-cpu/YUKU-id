@@ -3,12 +3,15 @@ DO $$
 DECLARE
   v_submit text;
   v_confirm text;
+  v_admin text;
   v_activity text;
 BEGIN
   SELECT pg_get_functiondef('public.request_professional_booking_completion(uuid,text,text[])'::regprocedure)
     INTO v_submit;
   SELECT pg_get_functiondef('public.confirm_professional_booking_completion(uuid)'::regprocedure)
     INTO v_confirm;
+  SELECT pg_get_functiondef('public.admin_review_professional_completion(uuid,text,text)'::regprocedure)
+    INTO v_admin;
   SELECT pg_get_functiondef('public.confirm_booking_completion(uuid)'::regprocedure)
     INTO v_activity;
 
@@ -47,6 +50,30 @@ BEGIN
     RAISE EXCEPTION 'FAIL: Customer confirmation must not complete booking, release escrow, or create provider payout/earning entries';
   END IF;
 
+
+  -- Finance approval/rejection is an audited decision gate only. It must
+  -- never complete the booking or release/allocate escrow funds.
+  IF v_admin IS NULL
+     OR position('has_admin_permission(''finance'')' IN v_admin) = 0
+     OR position('FOR UPDATE' IN upper(v_admin)) = 0
+     OR position('admin_approved_pending_finance' IN v_admin) = 0
+     OR position('admin_rejected' IN v_admin) = 0
+     OR position('UPDATE PUBLIC.PROFESSIONAL_COMPLETION_REQUESTS' IN upper(v_admin)) = 0
+     OR position('admin_audit_logs' IN lower(v_admin)) = 0
+     OR position('admin_reviewed_by' IN lower(v_admin)) = 0 THEN
+    RAISE EXCEPTION 'FAIL: Finance review must permission-check, lock the request, record a decision and write an audit log';
+  END IF;
+
+  IF position('UPDATE PUBLIC.BOOKINGS' IN upper(v_admin)) > 0
+     OR position('UPDATE PUBLIC.PAYMENTS' IN upper(v_admin)) > 0
+     OR position('PROFESSIONAL_PROVIDER_EARNINGS' IN upper(v_admin)) > 0
+     OR position('PROFESSIONAL_PROVIDER_PAYOUT' IN upper(v_admin)) > 0
+     OR position('PROCESS_ESCROW_RELEASE' IN upper(v_admin)) > 0
+     OR position('SET STATUS = ''COMPLETED''' IN upper(v_admin)) > 0 THEN
+    RAISE EXCEPTION 'FAIL: Finance review decision must not settle escrow, create earnings/payout, or complete booking';
+  END IF;
+
+
   IF v_activity IS NULL OR position('talent_id' IN v_activity) = 0 THEN
     RAISE EXCEPTION 'FAIL: existing Activity completion RPC must remain present and unchanged in its Activity participant model';
   END IF;
@@ -54,7 +81,9 @@ BEGIN
   IF NOT has_function_privilege('authenticated', 'public.request_professional_booking_completion(uuid,text,text[])', 'EXECUTE')
      OR has_function_privilege('anon', 'public.request_professional_booking_completion(uuid,text,text[])', 'EXECUTE')
      OR NOT has_function_privilege('authenticated', 'public.confirm_professional_booking_completion(uuid)', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.confirm_professional_booking_completion(uuid)', 'EXECUTE') THEN
+     OR has_function_privilege('anon', 'public.confirm_professional_booking_completion(uuid)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.admin_review_professional_completion(uuid,text,text)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FAIL: Professional completion RPC execute grants must be authenticated-only';
   END IF;
 

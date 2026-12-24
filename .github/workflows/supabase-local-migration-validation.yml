@@ -21,7 +21,7 @@ jobs:
   replay-migrations:
     name: Replay migrations in disposable local Supabase
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,9 +32,11 @@ jobs:
           version: 3.4.0
 
       - name: Start disposable local Supabase stack
+        timeout-minutes: 12
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,inbucket
 
       - name: Replay the complete migration history
+        timeout-minutes: 35
         run: supabase db reset --local
 
       - name: Run Professional booking listing validation contract

@@ -89,3 +89,14 @@ This document does not authorize production DDL, data migration, payout activati
 - Professional earnings store `provider_user_id`, gross, platform fee, net, allocated, paid-out, availability, and dispute snapshot fields. The separate Professional payout request table already stores `payout_destination_id`, but also duplicates raw bank values. The unified RPC should resolve the verified destination server-side and avoid copying full account numbers into new payout rows/logs.
 
 These findings are implementation blockers, not approval to apply DDL. No Production schema or data was changed.
+
+
+## RPC and notification compatibility findings (2026-12-25)
+
+- The live `request_professional_provider_payout` accepts optional bank fields for retry comparison, but resolves the latest Finance-verified destination, checks provider ownership, KTP legal-name equality, approved/active provider status, and idempotency under an advisory transaction lock. The unified RPC should preserve these checks while changing the input contract to destination ID (or no client destination input if only one verified destination can exist).
+- The existing Professional payout admin RPC transitions `requested` → `processing` → `paid` or `rejected`; the shared enum instead uses `completed_provider_confirmed` and `rejected`/`failed`. The unified admin action must map status semantics explicitly and must not reuse the old `paid` literal.
+- The shared `notify_admin_payout_requested` message says every request is from Talent. `notify_on_payout_status_change` and `notify_talent_payout_processing` unconditionally notify `NEW.talent_id` and route to `/dashboard-talent`. These must become beneficiary-aware, with Professional notifications routed to the Professional provider dashboard. Keep the admin notification generic and do not include account data.
+- The existing Professional admin list RPC returns raw bank details to Finance, while its audit payload redacts those fields. The unified Admin view should resolve the verified destination through a Finance-only query/RPC and mask account numbers in ordinary queue/list results; reveal full details only where Finance operationally requires them.
+- The Professional payout destination snapshot trigger currently requires the request's copied bank fields to exactly match the verified destination. For the unified aggregate, prefer a `professional_payout_destination_id` FK and a Professional-specific validation branch that locks and validates the destination. Because legacy shared bank columns are NOT NULL and Talent requests depend on them, any nullability change must be paired with a strict beneficiary-kind CHECK and reviewed for every consumer; alternatively retain a controlled immutable snapshot while redacting it from all logs and routine API responses.
+
+These findings expand the migration/test scope. They do not authorize Production deployment. No Production schema or payout data was changed.

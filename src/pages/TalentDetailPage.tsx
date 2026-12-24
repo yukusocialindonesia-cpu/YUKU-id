@@ -37,6 +37,7 @@ import { AppRoute } from '../types/navigation';
 import { Modal } from '../components/common/Modal';
 import { PhotoLightbox } from '../components/common/PhotoLightbox';
 import { VerifiedBadge } from '../components/talent/VerifiedBadge';
+import { SafetyPledgeBanner } from '../components/common/SafetyPledgeBanner';
 import { fetchTalentByIdFromSupabase, fetchCategoriesFromSupabase } from '../utils/supabaseMarketplace';
 import { supabase } from '../lib/supabase';
 import { getIndonesiaTimezone, getIndonesiaTimeLabel, getZonedDateString, zonedDateTimeToIso } from '../utils/indonesiaTimezones';
@@ -1035,6 +1036,13 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </div>
               </div>
             </div>
+
+            {/* Safety pledge ditempatkan tepat setelah identitas profil agar terlihat sebelum galeri dan jadwal. */}
+            {(Capacitor.isNativePlatform() || ['android', 'ios'].includes(Capacitor.getPlatform())) && (
+              <div className="yuku-talent-detail-safety-pledge -mx-3 sm:mx-0">
+                <SafetyPledgeBanner />
+              </div>
+            )}
 
             {/* Voice Intro Card (if available) */}
             {voiceMedia.length > 0 && (

@@ -98,7 +98,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       )}
 
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
-      {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && !currentPath.startsWith('/talent/') && (
+      {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && (
         <header className="yuku-app-header lg:hidden sticky top-0 z-40 border-b border-[#ECECEF] bg-white px-4 pt-[env(safe-area-inset-top)]">
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
@@ -112,7 +112,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       <main className="min-w-0 w-full flex-1">
         {children}
-        {!isAuthLoading && role !== 'customer' && currentPath !== '/' && currentPath !== '/jasa-profesional' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && (
+        {!isAuthLoading && role !== 'customer' && currentPath !== '/' && currentPath !== '/jasa-profesional' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && !(isNativeApp && currentPath.startsWith('/talent/')) && (
           <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>
             <SafetyPledgeBanner />
           </div>

@@ -22,3 +22,57 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
  html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>[class~="lg:hidden"]>div:nth-child(3){padding:12px 10px}
  html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>[class~="lg:hidden"]>div:nth-child(3) h1{font-size:16px}
 }
+
+/* Compact native Android Talent detail: one booking action, clearer sections.
+   The fixed bottom CTA remains the single primary booking action on phones.
+   All rules stay inside native-app and do not affect browser/mobile web. */
+@media (max-width:767px){
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div{
+   padding:12px!important;gap:11px!important;border-radius:18px!important;
+   box-shadow:0 3px 12px rgba(38,18,58,.055)!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:first-child{
+   margin:-12px -12px 0!important;padding:12px 14px!important;border-radius:18px 18px 12px 12px!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:first-child>div:nth-child(2){
+   margin-top:3px!important;font-size:21px!important;line-height:1.15!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>div:nth-child(2){
+   gap:8px!important;font-size:11px!important;line-height:1.35!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>button,
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:last-child>div>p{
+   display:none!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.border-dashed{
+   padding:14px 12px!important;border-radius:15px!important;background:#faf9fb!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.border-dashed p:first-of-type{
+   font-size:13px!important;line-height:1.35!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.border-dashed p:last-of-type{
+   font-size:11px!important;line-height:1.45!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .bg-gradient-to-br.from-purple-950{
+   padding:14px!important;gap:9px!important;border-radius:17px!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .bg-gradient-to-br.from-purple-950 ul{
+   font-size:11px!important;line-height:1.5!important;color:#f0e8fa!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .bg-gradient-to-br.from-purple-950 li{
+   margin-top:4px!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .space-y-4.text-xs{
+   gap:10px!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta{
+   background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+   padding-top:8px!important;box-shadow:0 -4px 16px rgba(38,18,58,.09)!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta>div{
+   gap:7px!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button{
+   min-height:44px!important;border-radius:12px!important;box-shadow:none!important;
+ }
+}

@@ -26,8 +26,15 @@ BEGIN
     WHERE t.tgrelid = 'public.bookings'::regclass
       AND t.tgname = 'trg_guard_professional_provider_snapshot_immutable'
       AND NOT t.tgisinternal
+      AND position('booking_kind' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_talent_service_id' IN pg_get_triggerdef(t.oid)) > 0
       AND position('professional_category_id_snapshot' IN pg_get_triggerdef(t.oid)) > 0
       AND position('professional_subcategory_id_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_service_title_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_pricing_unit_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_quantity_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_unit_rate_snapshot' IN pg_get_triggerdef(t.oid)) > 0
+      AND position('professional_delivery_mode_snapshot' IN pg_get_triggerdef(t.oid)) > 0
   ) THEN
     RAISE EXCEPTION 'Professional category snapshots must be covered by the immutable trigger.';
   END IF;

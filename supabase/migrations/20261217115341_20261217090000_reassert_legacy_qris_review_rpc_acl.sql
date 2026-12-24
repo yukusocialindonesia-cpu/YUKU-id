@@ -28,7 +28,8 @@ CREATE OR REPLACE FUNCTION public.admin_review_qris_payment_finance(
   p_submission_id UUID,
   p_approve BOOLEAN,
   p_admin_notes TEXT,
-  p_transfer_reference TEXT DEFAULT NULL
+  p_transfer_reference TEXT DEFAULT NULL,
+  p_customer_message TEXT DEFAULT NULL
 ) RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -39,7 +40,7 @@ BEGIN
     RAISE EXCEPTION 'Akses ditolak: izin Finance diperlukan.';
   END IF;
   RETURN public.admin_review_qris_payment(
-    p_submission_id, p_approve, p_admin_notes, p_transfer_reference
+    p_submission_id, p_approve, p_admin_notes, p_transfer_reference, p_customer_message
   );
 END;
 $$;
@@ -48,16 +49,16 @@ REVOKE ALL ON FUNCTION public.admin_update_qris_settings_finance(BOOLEAN, TEXT, 
   FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_update_qris_settings_finance(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
   TO authenticated;
-REVOKE ALL ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT)
+REVOKE ALL ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT, TEXT)
   FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT)
+GRANT EXECUTE ON FUNCTION public.admin_review_qris_payment_finance(UUID, BOOLEAN, TEXT, TEXT, TEXT)
   TO authenticated;
 
 -- The wrappers above are the only supported authenticated QRIS Admin entry
 -- points. Legacy SECURITY DEFINER implementations remain internal.
 REVOKE ALL ON FUNCTION public.admin_update_qris_settings(BOOLEAN, TEXT, TEXT, TEXT, TEXT)
   FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT)
+REVOKE ALL ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT, TEXT)
   FROM PUBLIC, anon, authenticated;
 
 DO $$
@@ -74,12 +75,12 @@ BEGIN
      )
      OR has_function_privilege(
        'anon',
-       'public.admin_review_qris_payment(uuid,boolean,text,text)',
+       'public.admin_review_qris_payment(uuid,boolean,text,text,text)',
        'EXECUTE'
      )
      OR has_function_privilege(
        'authenticated',
-       'public.admin_review_qris_payment(uuid,boolean,text,text)',
+       'public.admin_review_qris_payment(uuid,boolean,text,text,text)',
        'EXECUTE'
      ) THEN
     RAISE EXCEPTION 'Legacy QRIS Admin RPC remains directly executable';
@@ -92,7 +93,7 @@ BEGIN
      )
      OR NOT has_function_privilege(
        'authenticated',
-       'public.admin_review_qris_payment_finance(uuid,boolean,text,text)',
+       'public.admin_review_qris_payment_finance(uuid,boolean,text,text,text)',
        'EXECUTE'
      ) THEN
     RAISE EXCEPTION 'Supported Finance QRIS RPC wrapper is not executable';
@@ -102,5 +103,5 @@ $$;
 
 COMMENT ON FUNCTION public.admin_update_qris_settings(BOOLEAN, TEXT, TEXT, TEXT, TEXT) IS
   'Internal legacy QRIS settings implementation. Direct client execution is revoked; authenticated Finance users must call admin_update_qris_settings_finance.';
-COMMENT ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT) IS
+COMMENT ON FUNCTION public.admin_review_qris_payment(UUID, BOOLEAN, TEXT, TEXT, TEXT) IS
   'Internal legacy QRIS review implementation. Direct client execution is revoked; authenticated Finance users must call admin_review_qris_payment_finance.';

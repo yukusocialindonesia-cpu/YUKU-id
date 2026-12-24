@@ -17,7 +17,8 @@ BEGIN
      OR position('professional_completion_requests' IN v_submit) = 0
      OR position('RETURN v_existing.id' IN v_submit) = 0
      OR position('admin_rejected' IN v_submit) = 0
-     OR position('settled_held' IN v_submit) = 0 THEN
+     OR position('settled_held' IN v_submit) = 0
+     OR position('account_status' IN v_submit) = 0 THEN
     RAISE EXCEPTION 'FAIL: Professional submit RPC must serialize booking retries, return the existing active request, and require held escrow';
   END IF;
 
@@ -26,7 +27,8 @@ BEGIN
      OR position('customer_confirmed_pending_finance' IN v_confirm) = 0
      OR position('admin_approved_pending_finance' IN v_confirm) = 0
      OR position('admin_review_required' IN v_confirm) = 0
-     OR position('Dana tetap ditahan' IN v_confirm) = 0 THEN
+     OR position('Dana tetap ditahan' IN v_confirm) = 0
+     OR position('account_status' IN v_confirm) = 0 THEN
     RAISE EXCEPTION 'FAIL: Professional confirmation must be retry-safe and preserve Admin review/held funds';
   END IF;
 

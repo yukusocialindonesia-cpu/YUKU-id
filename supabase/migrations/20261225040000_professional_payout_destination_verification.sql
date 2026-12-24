@@ -54,7 +54,7 @@ BEGIN
   SELECT * INTO v_destination
   FROM public.professional_provider_payout_destinations
   WHERE id = NEW.payout_destination_id
-  FOR KEY SHARE;
+  FOR SHARE;
 
   IF NOT FOUND
      OR v_destination.provider_user_id IS DISTINCT FROM NEW.provider_user_id

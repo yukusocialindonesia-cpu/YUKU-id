@@ -455,7 +455,8 @@ BEGIN
     'platform_revenue', coalesce((SELECT sum(platform_fee_amount) FROM public.bookings WHERE status = 'completed'::public.booking_status_type), 0),
     'talent_payouts_pending', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='talent' AND payout_status = 'requested'), 0),
     'talent_payouts_paid', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='talent' AND payout_status = 'completed_provider_confirmed'::public.payout_status_type), 0),
-    'professional_payouts_pending', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='professional' AND payout_status IN ('requested'::public.payout_status_type,'processing'::public.payout_status_type)), 0),
+    'professional_payouts_pending', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='professional' AND payout_status = 'requested'::public.payout_status_type), 0),
+    'professional_payouts_processing', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='professional' AND payout_status = 'processing'::public.payout_status_type), 0),
     'professional_payouts_paid', coalesce((SELECT sum(amount) FROM public.payout_requests WHERE beneficiary_kind='professional' AND payout_status = 'completed_provider_confirmed'::public.payout_status_type), 0)
   ) INTO v_result;
   RETURN v_result;

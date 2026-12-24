@@ -37,7 +37,7 @@ GRANT EXECUTE ON FUNCTION public.admin_list_qris_submission_notes_finance(uuid[]
 DROP FUNCTION IF EXISTS public.admin_review_qris_payment_finance(uuid, boolean, text, text);
 DROP FUNCTION IF EXISTS public.admin_review_qris_payment(uuid, boolean, text, text);
 
-CREATE FUNCTION public.admin_review_qris_payment(
+CREATE OR REPLACE FUNCTION public.admin_review_qris_payment(
   p_submission_id uuid,
   p_approve boolean,
   p_admin_notes text,
@@ -188,7 +188,7 @@ $$;
 REVOKE ALL ON FUNCTION public.admin_review_qris_payment(uuid, boolean, text, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.admin_review_qris_payment(uuid, boolean, text, text, text) TO authenticated;
 
-CREATE FUNCTION public.admin_review_qris_payment_finance(
+CREATE OR REPLACE FUNCTION public.admin_review_qris_payment_finance(
   p_submission_id uuid,
   p_approve boolean,
   p_admin_notes text,

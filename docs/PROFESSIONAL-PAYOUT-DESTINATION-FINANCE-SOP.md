@@ -42,5 +42,5 @@ Do not copy raw bank account details or evidence contents into audit notes, supp
 - Finance can read evidence for manual review; other Admin permission groups have no read policy from this migration.
 - No public read, object update, or object delete policy is created.
 - Destination records have RLS enabled and no direct table grants to anon/authenticated. RPCs are the only client-facing database access path.
-- Provider status response masks all but the last four account-number digits.
+- Provider status response masks all but the last four account-number digits. New payout requests use the server-held verified destination; the client does not need to retrieve or resubmit the full account number.
 - RPCs use an empty search path, derive actor identity from `auth.uid()`, and are executable only by authenticated users.

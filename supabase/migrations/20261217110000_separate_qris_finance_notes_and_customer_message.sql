@@ -35,6 +35,7 @@ GRANT EXECUTE ON FUNCTION public.admin_list_qris_submission_notes_finance(uuid[]
 -- Replace the old four-argument RPCs so the customer-facing message can never
 -- be conflated with the internal Finance note.
 DROP FUNCTION IF EXISTS public.admin_review_qris_payment_finance(uuid, boolean, text, text);
+DROP FUNCTION IF EXISTS public.admin_review_qris_payment_finance(uuid, boolean, text, text, text);
 DROP FUNCTION IF EXISTS public.admin_review_qris_payment(uuid, boolean, text, text);
 
 CREATE OR REPLACE FUNCTION public.admin_review_qris_payment(

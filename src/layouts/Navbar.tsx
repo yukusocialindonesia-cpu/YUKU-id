@@ -173,12 +173,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       </div>
 
                       <div className="py-1">
-                        {customerAvailable && (
-                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-saya')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-saya' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                            <User className="w-3.5 h-3.5 text-blue-600" />
-                            <span>Profil Saya</span>
-                          </button>
-                        )}
                         {talentWorkspaceAvailable && (
                           <>
                             <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
@@ -210,16 +204,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                           </button>
                         )}
                         {customerAvailable && (
-                          <>
-                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/riwayat-booking')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/riwayat-booking' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                              <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
-                              <span>Pesanan Saya</span>
-                            </button>
-                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/verifikasi-ktp' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                              <span>Verifikasi KTP</span>
-                            </button>
-                          </>
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/verifikasi-ktp' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>Verifikasi KTP</span>
+                          </button>
                         )}
                         <button type="button" role="menuitem" onClick={() => handleLinkClick('/ganti-sandi')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/ganti-sandi' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
                           <KeyRound className="w-3.5 h-3.5 text-blue-600" />

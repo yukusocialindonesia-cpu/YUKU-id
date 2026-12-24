@@ -3,6 +3,43 @@
 -- Professional creation/payment remain blocked by the separate fail-closed guard.
 BEGIN;
 
+-- Extend the existing Professional identity guard to cover the new taxonomy snapshots.
+CREATE OR REPLACE FUNCTION public.guard_professional_provider_snapshot_immutable()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $function$
+BEGIN
+  IF OLD.booking_kind = 'professional_service'
+     AND (
+       NEW.professional_provider_user_id_snapshot
+         IS DISTINCT FROM OLD.professional_provider_user_id_snapshot
+       OR NEW.professional_category_id_snapshot
+         IS DISTINCT FROM OLD.professional_category_id_snapshot
+       OR NEW.professional_subcategory_id_snapshot
+         IS DISTINCT FROM OLD.professional_subcategory_id_snapshot
+     ) THEN
+    RAISE EXCEPTION
+      'Identitas penyedia dan kategori pada booking profesional tidak dapat diubah.'
+      USING ERRCODE = '55000';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_guard_professional_provider_snapshot_immutable
+  ON public.bookings;
+
+CREATE TRIGGER trg_guard_professional_provider_snapshot_immutable
+BEFORE UPDATE OF
+  professional_provider_user_id_snapshot,
+  professional_category_id_snapshot,
+  professional_subcategory_id_snapshot
+ON public.bookings
+FOR EACH ROW
+EXECUTE FUNCTION public.guard_professional_provider_snapshot_immutable();
+
 -- Keep this migration independently replayable from main. These immutable
 -- taxonomy snapshots were previously proposed on a separate draft branch.
 ALTER TABLE public.bookings

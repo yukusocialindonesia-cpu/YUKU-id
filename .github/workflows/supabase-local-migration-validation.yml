@@ -320,6 +320,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_profile_history_admin_fk_index_contract.sql
 
+      - name: Run Admin dashboard active booking status contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/admin_dashboard_active_booking_status_contract.sql
+
       - name: Run Professional booking trigger isolation contract
         shell: bash
         run: |

@@ -145,6 +145,7 @@ BEGIN
   SELECT pg_get_functiondef('public.request_professional_payout(bigint,uuid)'::regprocedure)
     INTO v_def;
   IF position('status=''verified''' IN lower(v_def))=0
+     OR position('ownership_proof_path' IN lower(v_def))=0
      OR position('ktp_verification_status' IN lower(v_def))=0
      OR position('full_legal_name' IN lower(v_def))=0
      OR position('is_verified_18' IN lower(v_def))=0

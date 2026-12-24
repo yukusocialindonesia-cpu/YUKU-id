@@ -29,6 +29,7 @@ import { BookingChatModal } from '../components/chat/BookingChatModal';
 import { BookingConfirmationCountdown } from '../components/booking/BookingConfirmationCountdown';
 import { QrisCustomerPaymentPanel } from '../components/booking/QrisCustomerPaymentPanel';
 import { BankTransferCustomerPaymentPanel } from '../components/booking/BankTransferCustomerPaymentPanel';
+import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
 import { ReportCategory } from '../types/database';
 import {
   REPORT_CATEGORY_OPTIONS,
@@ -376,23 +377,37 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   const handleAcceptProfessionalQuote = async (quote: CustomerQuoteRequest) => {
     if (quoteActionId) return;
-    setQuoteActionId(quote.id); setErrorMsg(null);
-    const { data, error } = await supabase.rpc('accept_professional_quote_offer', { p_quote_request_id: quote.id });
-    setQuoteActionId(null);
-    if (error) { setErrorMsg(error.message || 'Penawaran belum berhasil disetujui.'); return; }
-    // The RPC can return success:false when the offer expired between page load
-    // and confirmation. Do not present that stale offer as accepted.
-    if (!data?.success || data.status !== 'accepted') {
-      if (data?.status === 'expired') {
-        setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'expired' } : item));
-        setErrorMsg('Penawaran sudah kedaluwarsa. Minta penyedia mengirim penawaran baru.');
-      } else {
-        setErrorMsg(data?.message || 'Penawaran belum dapat disetujui. Muat ulang data dan coba lagi.');
+    setQuoteActionId(quote.id);
+    setErrorMsg(null);
+    try {
+      const { data, error } = await supabase.rpc('accept_professional_quote_offer', {
+        p_quote_request_id: quote.id,
+      });
+      if (error) {
+        throw new Error(error.message || 'Penawaran belum berhasil disetujui.');
       }
-      return;
+
+      // The RPC can return success:false when the offer expires between page
+      // load and confirmation. Never present a stale offer as accepted.
+      if (!data?.success || data.status !== 'accepted') {
+        if (data?.status === 'expired') {
+          setProfessionalQuotes((items) =>
+            items.map((item) => item.id === quote.id ? { ...item, status: 'expired' } : item)
+          );
+          throw new Error('Penawaran sudah kedaluwarsa. Minta penyedia mengirim penawaran baru.');
+        }
+        throw new Error(data?.message || 'Penawaran belum dapat disetujui. Muat ulang data dan coba lagi.');
+      }
+
+      setProfessionalQuotes((items) =>
+        items.map((item) => item.id === quote.id ? { ...item, status: 'accepted' } : item)
+      );
+      setSuccessMsg('Harga penawaran disetujui. Booking dan pembayaran belum dibuat; YUKU masih menyelesaikan integrasi transaksi jasa profesional.');
+    } catch (error: unknown) {
+      setErrorMsg(error instanceof Error ? error.message : 'Penawaran belum berhasil disetujui. Silakan coba lagi.');
+    } finally {
+      setQuoteActionId(null);
     }
-    setProfessionalQuotes((items) => items.map((item) => item.id === quote.id ? { ...item, status: 'accepted' } : item));
-    setSuccessMsg('Harga penawaran disetujui. Booking dan pembayaran belum dibuat; YUKU masih menyelesaikan integrasi transaksi jasa profesional.');
   };
 
   const handleWithdrawProfessionalQuote = async (quote: CustomerQuoteRequest) => {
@@ -873,6 +888,8 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             <span>Muat Ulang Data</span>
           </button>
         </div>
+
+        <ProfessionalBookingHistory roleFilter={roleFilter} />
 
         {professionalQuotes.length > 0 && <section className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-extrabold text-slate-900">Penawaran Jasa Profesional</h2><span className="text-[10px] text-slate-500">{professionalQuotes.length} permintaan</span></div>

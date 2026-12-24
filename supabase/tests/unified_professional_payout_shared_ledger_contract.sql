@@ -95,6 +95,15 @@ BEGIN
     RAISE EXCEPTION 'Shared dispute guard does not protect Professional allocations';
   END IF;
 
+  -- A Professional idempotent retry is bound to the same verified bank destination.
+  SELECT pg_get_functiondef('public.request_professional_payout(bigint,uuid)'::regprocedure)
+    INTO v_def;
+  IF position('payout_destination_id' IN v_def)=0
+     OR position('bank_account_number' IN v_def)=0
+     OR position('bank_account_holder_name' IN v_def)=0 THEN
+    RAISE EXCEPTION 'Professional payout idempotency is not bound to its verified bank snapshot';
+  END IF;
+
   -- Professional payout history must read from the shared aggregate.
   SELECT pg_get_functiondef('public.get_my_professional_provider_finance_summary()'::regprocedure)
     INTO v_def;

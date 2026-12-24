@@ -587,9 +587,11 @@ BEGIN
   SELECT ui.full_legal_name INTO v_legal_name
   FROM public.user_identities ui
   WHERE ui.id=v_actor AND ui.ktp_verification_status::text='verified';
-  IF v_legal_name IS NULL OR
-    upper(regexp_replace(trim(d.bank_account_holder_name),'[^[:alnum:]]','','g'))<>
-    upper(regexp_replace(trim(v_legal_name),'[^[:alnum:]]','','g')) THEN
+  IF NULLIF(trim(d.ownership_proof_path),'') IS NULL
+    OR NULLIF(trim(d.bank_account_holder_name),'') IS NULL
+    OR NULLIF(trim(v_legal_name),'') IS NULL
+    OR upper(regexp_replace(trim(d.bank_account_holder_name),'[^[:alnum:]]','','g'))<>
+       upper(regexp_replace(trim(v_legal_name),'[^[:alnum:]]','','g')) THEN
     RAISE EXCEPTION 'Nama pemilik rekening harus sama dengan KTP terverifikasi.' USING ERRCODE='42501';
   END IF;
 

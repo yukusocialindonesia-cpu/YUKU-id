@@ -6,7 +6,7 @@ export type YukuIconName =
   | 'travel' | 'food' | 'art' | 'location' | 'booking'
   | 'payment' | 'shopping' | 'settings' | 'notification' | 'favorite' | 'professional' | 'event'
   | 'pets' | 'education' | 'vehicle'
-  | 'close' | 'send' | 'calendar' | 'shield' | 'check' | 'checkDouble'
+  | 'close' | 'send' | 'calendar' | 'shield' | 'info' | 'check' | 'checkDouble'
   | 'alert' | 'clock' | 'star' | 'user' | 'image' | 'video' | 'mic' | 'play' | 'pause' | 'lock';
 
 type Props = { name: YukuIconName; className?: string; title?: string; variant?: 'tile' | 'plain' };
@@ -54,6 +54,7 @@ export const YukuIcon: React.FC<Props> = ({ name, className = 'h-6 w-6', title, 
     send: <><path d="m2.3 3.1 19.1 8a1 1 0 0 1 0 1.8l-19.1 8a1 1 0 0 1-1.3-1.2l2-6.1 9-1.7-9-1.7-2-5.9a1 1 0 0 1 1.3-1.2Z"/></>,
     calendar: <><path d="M6 2a1.5 1.5 0 0 1 3 0v1h6V2a1.5 1.5 0 0 1 3 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h1V2Zm-1 7v9h14V9H5Z"/><path d="m9 13 2 2 4-4" fill="none" stroke="#6819C8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></>,
     shield: <><path d="M12 2 21 5v6c0 5.5-3.8 9.2-9 11-5.2-1.8-9-5.5-9-11V5l9-3Z"/><path d="m8 11.8 2.6 2.6 5.5-5.5" fill="none" stroke="#6819C8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>,
+    info: <><circle cx="12" cy="12" r="10"/><path d="M12 10.5v6" fill="none" stroke={plain ? "#FFFFFF" : "#6819C8"} strokeWidth="2" strokeLinecap="round"/><circle cx="12" cy="7" r="1.2" fill={plain ? "#FFFFFF" : "#6819C8"}/></>,
     check: <><path d="m3 12.5 5.5 5.2L21 5.5l-2.2-2.2L8.5 13.6l-3.3-3.2L3 12.5Z"/></>,
     checkDouble: <><path d="m1.5 12.5 4.2 4 2-2-4.2-4-2 2Zm5.2 0 2.5 2.4L20.8 3.5l-2.1-2.1L8.9 11.2l-2.2-2.1-2 2 2 1.4Zm4.1 4 2.1 2.1L23 8.5l-2.1-2.1-8 8-2.1-2.1-2 2Z"/></>,
     alert: <><path d="M12 2 1.8 20a1.4 1.4 0 0 0 1.2 2h18a1.4 1.4 0 0 0 1.2-2L12 2Z"/><path d="M12 8v6" stroke="#6819C8" strokeWidth="2.2" strokeLinecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="#6819C8"/></>,

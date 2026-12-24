@@ -370,9 +370,9 @@ BEGIN
   IF FOUND THEN
     IF v_existing.provider_user_id <> v_actor
        OR v_existing.amount <> p_amount
-       OR v_existing.bank_name <> trim(coalesce(p_bank_name,''))
-       OR v_existing.bank_account_number <> trim(coalesce(p_bank_account_number,''))
-       OR v_existing.bank_account_holder_name <> trim(coalesce(p_bank_account_holder_name,'')) THEN
+       OR (p_bank_name IS NOT NULL AND v_existing.bank_name <> trim(p_bank_name))
+       OR (p_bank_account_number IS NOT NULL AND v_existing.bank_account_number <> trim(p_bank_account_number))
+       OR (p_bank_account_holder_name IS NOT NULL AND v_existing.bank_account_holder_name <> trim(p_bank_account_holder_name)) THEN
       RAISE EXCEPTION 'Kunci idempotensi sudah digunakan untuk permintaan pencairan yang berbeda.' USING ERRCODE = '23505';
     END IF;
     RETURN v_existing.id;
@@ -389,9 +389,9 @@ BEGIN
     RAISE EXCEPTION 'Rekening pencairan harus diverifikasi Finance sebelum mengajukan pencairan.' USING ERRCODE = '42501';
   END IF;
 
-  IF trim(coalesce(p_bank_name,'')) IS DISTINCT FROM v_destination.bank_name
-     OR trim(coalesce(p_bank_account_number,'')) IS DISTINCT FROM v_destination.bank_account_number
-     OR trim(coalesce(p_bank_account_holder_name,'')) IS DISTINCT FROM v_destination.bank_account_holder_name THEN
+  IF (p_bank_name IS NOT NULL AND trim(p_bank_name) IS DISTINCT FROM v_destination.bank_name)
+     OR (p_bank_account_number IS NOT NULL AND trim(p_bank_account_number) IS DISTINCT FROM v_destination.bank_account_number)
+     OR (p_bank_account_holder_name IS NOT NULL AND trim(p_bank_account_holder_name) IS DISTINCT FROM v_destination.bank_account_holder_name) THEN
     RAISE EXCEPTION 'Data rekening harus sama dengan rekening terverifikasi Finance.' USING ERRCODE = '22023';
   END IF;
 

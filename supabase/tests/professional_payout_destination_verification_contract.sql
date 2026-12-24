@@ -107,7 +107,8 @@ BEGIN
     INTO v_def;
   IF v_def NOT LIKE '%status = ''verified''%'
      OR v_def NOT LIKE '%payout_destination_id%'
-     OR v_def NOT LIKE '%v_destination.bank_account_number%' THEN
+     OR v_def NOT LIKE '%v_destination.bank_account_number%'
+     OR v_def NOT LIKE '%p_bank_account_number IS NOT NULL%' THEN
     RAISE EXCEPTION 'New payout requests must snapshot only a verified destination';
   END IF;
 END;

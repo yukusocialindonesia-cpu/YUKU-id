@@ -20,6 +20,11 @@ BEGIN
   SELECT pg_get_functiondef('public.enforce_approved_talent_service_for_booking()'::regprocedure)
     INTO v_function;
 
+  IF position('OLD.talent_id IS NOT NULL' IN v_function) = 0
+     OR position('NEW.talent_id IS NULL' IN v_function) = 0 THEN
+    RAISE EXCEPTION 'Historical Activity booking cleanup behavior must remain intact.';
+  END IF;
+
   IF position('NEW.booking_kind = ''professional_service''' IN v_function) = 0
      OR position('public.professional_provider_profiles' IN v_function) = 0
      OR position('public.talent_services' IN v_function) = 0

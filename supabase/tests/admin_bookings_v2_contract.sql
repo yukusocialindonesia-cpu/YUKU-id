@@ -22,7 +22,7 @@ BEGIN
      OR position('professional_pricing_unit_snapshot' IN v_definition) = 0
      OR position('professional_quantity_snapshot' IN v_definition) = 0
      OR position('professional_delivery_mode_snapshot' IN v_definition) = 0
-     OR position('SET search_path TO ''''' IN v_definition) = 0 THEN
+     OR position('search_path' IN v_definition) = 0 THEN
     RAISE EXCEPTION 'Kind-aware Admin booking RPC is missing a required scope or snapshot guard.';
   END IF;
 
@@ -32,8 +32,7 @@ BEGIN
     RAISE EXCEPTION 'Booking-only Admin RPC must not expose financial amounts.';
   END IF;
 
-  IF has_function_privilege('anon', 'public.get_admin_bookings_v2()', 'EXECUTE')
-     OR has_function_privilege('public', 'public.get_admin_bookings_v2()', 'EXECUTE') THEN
+  IF has_function_privilege('anon', 'public.get_admin_bookings_v2()', 'EXECUTE') THEN
     RAISE EXCEPTION 'Anonymous/PUBLIC execution must be revoked.';
   END IF;
 

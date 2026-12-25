@@ -41,6 +41,7 @@ LANGUAGE plpgsql
 SET search_path TO ''
 AS $function$
 DECLARE
+  v_timezone text;
   v_start_local timestamp;
   v_end_local timestamp;
   v_has_any_schedule boolean;
@@ -50,8 +51,15 @@ BEGIN
     RETURN NEW;
   END IF;
 
-  v_start_local := NEW.start_time AT TIME ZONE 'Asia/Jakarta';
-  v_end_local := NEW.end_time AT TIME ZONE 'Asia/Jakarta';
+  SELECT public.indonesia_timezone_for_city(tp.city)
+    INTO v_timezone
+  FROM public.talent_profiles tp
+  WHERE tp.id = NEW.talent_id;
+  IF v_timezone IS NULL THEN
+    RAISE EXCEPTION 'Lokasi layanan Talent belum memiliki zona waktu Indonesia yang valid.';
+  END IF;
+  v_start_local := NEW.start_time AT TIME ZONE v_timezone;
+  v_end_local := NEW.end_time AT TIME ZONE v_timezone;
 
   IF v_start_local::date <> v_end_local::date THEN
     RAISE EXCEPTION 'Booking tidak dapat melewati tengah malam karena jadwal Talent menggunakan slot harian.';

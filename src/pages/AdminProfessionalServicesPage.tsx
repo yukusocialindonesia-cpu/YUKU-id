@@ -182,10 +182,9 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     }
     const { data: pendingProfiles, error: pendingProfilesError } = await supabase
       .from('professional_provider_profiles')
-      .select('user_id,display_name,avatar_url,city,headline,bio,is_profile_complete,review_status,updated_at,professional_talent_services!inner(id,approval_status,is_active)')
+      .select('user_id,display_name,avatar_url,city,headline,bio,is_profile_complete,review_status,updated_at,professional_talent_services(id,approval_status,is_active)')
       .eq('review_status', 'pending_review')
       .eq('is_profile_complete', true)
-      .in('professional_talent_services.approval_status', ['approved', 'suspended'])
       .order('updated_at', { ascending: false });
     if (pendingProfilesError) {
       setError('Antrean aplikasi dimuat, tetapi antrean pemeriksaan ulang profil gagal dimuat.');
@@ -348,7 +347,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
       <div className="mx-auto max-w-5xl px-4">
         <div className="-mt-4 mb-4 flex gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
           <button onClick={() => setActiveQueue('applications')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Pengajuan Jasa</button>
-          <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Ulang Profil ({profileRows.length})</button>
+          <button onClick={() => setActiveQueue('profiles')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Review Profil Penyedia ({profileRows.length})</button>
           <button onClick={() => setActiveQueue('profile_changes')} className={`flex-1 rounded-xl px-3 py-3 text-xs font-bold ${activeQueue === 'profile_changes' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>Perubahan Profil ({pendingProfileChanges.length})</button>
         </div>
         {error && <div className="mb-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4"/>{error}</div>}
@@ -364,7 +363,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
           </article>)}</div>
         ) : activeQueue === 'profiles' ? (
           loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
-          profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil yang menunggu pemeriksaan ulang</p><p className="mt-1 text-xs text-slate-500">Antrean ini menampilkan profil yang memiliki minimal satu layanan yang pernah disetujui, termasuk layanan yang sedang dinonaktifkan.</p></div> :
+          profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil penyedia yang menunggu pemeriksaan</p><p className="mt-1 text-xs text-slate-500">Antrean ini mencakup pendaftaran penyedia baru dan pemeriksaan ulang profil. Profil baru tetap dapat diperiksa sebelum mengajukan layanan pertama.</p></div> :
           <div className="space-y-4">{profileRows.map((profile) => (
             <article key={profile.user_id} className="rounded-2xl border border-amber-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-start gap-3">
@@ -372,7 +371,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-extrabold text-slate-900">{profile.display_name}</p>
                   <p className="mt-1 text-xs text-slate-600">{profile.city || 'Kota belum diisi'} · {profile.headline || 'Headline belum diisi'}</p>
-                  <p className="mt-1 text-[10px] text-amber-700">Profil berubah pada {new Date(profile.updated_at).toLocaleString('id-ID')} · {profile.professional_talent_services.length} listing sebelumnya disetujui</p>
+                  <p className="mt-1 text-[10px] text-amber-700">Profil berubah pada {new Date(profile.updated_at).toLocaleString('id-ID')} · {profile.professional_talent_services.length} layanan terkait</p>
                 </div>
                 <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800">Perlu diperiksa</span>
               </div>

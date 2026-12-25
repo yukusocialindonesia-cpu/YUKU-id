@@ -5,7 +5,6 @@ import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { AppRoute } from '../types/navigation';
 import { formatProfessionalRate } from '../lib/professionalServicePricing';
-import { BookNowForm } from '../components/professional/BookNowForm';
 
 interface Props {
   providerId: string;
@@ -46,8 +45,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   const [quoteSubmitting, setQuoteSubmitting] = useState(false);
   const [quoteError, setQuoteError] = useState('');
   const [quoteFeedback, setQuoteFeedback] = useState('');
-  const [bookingService, setBookingService] = useState<ProviderService | null>(null);
-  const [bookingFeedback, setBookingFeedback] = useState('');
 
   useEffect(() => {
     let mounted = true;
@@ -223,7 +220,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                   {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : mode === 'offline' ? 'Offline' : mode === 'hybrid' ? 'Online & Offline' : mode}</span>)}
                   {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
-                {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" onClick={() => { setBookingService(service); setBookingFeedback(''); }} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Pesan Sekarang</button>{bookingService?.id === service.id && <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/40 p-3"><BookNowForm serviceId={service.id} pricingUnit={service.pricing_unit as 'per_session' | 'per_hour' | 'per_day'} rateAmount={service.rate_amount} dailyStartTime={service.daily_start_time || undefined} onCancel={() => setBookingService(null)} onCreated={(orderId) => { setBookingService(null); setBookingFeedback('Pesanan berhasil dibuat. Nomor pesanan: ' + orderId + '. Lanjutkan pembayaran QRIS dari detail pesanan.'); }} /></div>}</div>}
+                {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" disabled aria-disabled="true" className="inline-flex min-h-10 cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 px-4 text-xs font-extrabold text-slate-500">Pesan Sekarang</button><p className="mt-1 text-[10px] leading-4 text-slate-500">Segera tersedia setelah pembayaran, perlindungan booking, dan riwayat pesanan terintegrasi.</p></div>}
               </div>
               <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400"/>
             </article>)}
@@ -242,11 +239,10 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
           </section>}
         </section>
 
-        {bookingFeedback && <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{bookingFeedback}</div>}
         {quoteFeedback && <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{quoteFeedback}</div>}
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#E6DDF2] bg-white p-4 text-slate-700">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6819C8]"/>
-          <div><p className="text-sm font-extrabold text-slate-900">Informasi pemesanan</p><p className="mt-1 text-xs leading-5 text-slate-600">Layanan per proyek dapat mengirim permintaan penawaran. Layanan dengan harga tetap (per jam, per sesi, atau per hari) belum dapat dibayar atau dipesan langsung sampai perlindungan booking dan pembayaran jasa profesional selesai diaktifkan.</p></div>
+          <div><p className="text-sm font-extrabold text-slate-900">Informasi pemesanan</p><p className="mt-1 text-xs leading-5 text-slate-600">Layanan per proyek dapat mengirim permintaan penawaran. Tarif tetap per jam, per sesi, dan per hari tetap ditampilkan, tetapi tombol Pesan Sekarang belum diaktifkan sampai pembayaran, riwayat pesanan Customer, perlindungan escrow, refund, dan dashboard penyedia terintegrasi serta diuji.</p></div>
         </div>
         <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
       </div>

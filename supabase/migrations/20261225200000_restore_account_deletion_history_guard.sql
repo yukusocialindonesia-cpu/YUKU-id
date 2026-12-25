@@ -1,41 +1,28 @@
--- Restore the deletion guard until account tombstoning can preserve every
--- booking/payment/refund FK chain. Removing this guard alone is unsafe:
--- customer_profiles is referenced by bookings, which retain payment and refund
--- history. Do not allow the generic FK-closure purge to erase those records.
-
-DO $restore$
+-- Validate that Super Admin account removal is a retention-safe tombstone.
+-- Historical booking, payment, refund, and cancellation rows must remain intact.
+DO $verify$
 DECLARE
   v_definition text;
-  v_marker text := $marker$  IF EXISTS (
-    SELECT 1 FROM public.referral_rewards rr
-    WHERE rr.referrer_id = ANY(v_current_ids)
-      AND rr.status = 'pending_completion'::public.referral_reward_status_type
-  ) OR EXISTS ($marker$;
-  v_guard text := $guard$  -- Keep cancellation and refund history intact until a retention-safe account tombstone is implemented.
-  IF EXISTS (
-    SELECT 1
-    FROM public.customer_cancellation_cases cc
-    LEFT JOIN public.bookings b ON b.id = cc.booking_id
-    WHERE cc.customer_id = ANY(v_current_ids)
-       OR b.talent_id = ANY(v_current_ids)
-  ) THEN
-    RAISE EXCEPTION 'Pembersihan ditahan: riwayat pembatalan terhubung ke akun ini dan harus tetap utuh.';
-  END IF;
-
-$guard$;
 BEGIN
+  IF to_regprocedure('public.purge_customer_talent_account(uuid,uuid)') IS NULL THEN
+    RAISE EXCEPTION 'Account cleanup function is missing; cannot validate deletion safety.';
+  END IF;
+
   SELECT pg_get_functiondef('public.purge_customer_talent_account(uuid,uuid)'::regprocedure)
-  INTO v_definition;
+    INTO v_definition;
 
-  IF position('riwayat pembatalan terhubung ke akun ini' in v_definition) > 0 THEN
-    RETURN;
+  IF position('UPDATE public.users' in v_definition) = 0
+     OR position('UPDATE public.customer_profiles' in v_definition) = 0
+     OR position('UPDATE public.talent_profiles' in v_definition) = 0
+     OR position('history_preserved' in v_definition) = 0 THEN
+    RAISE EXCEPTION 'Account cleanup is not using the expected retention-safe tombstone flow.';
   END IF;
 
-  IF position(v_marker in v_definition) = 0 THEN
-    RAISE EXCEPTION 'Safe insertion point not found; no change applied.';
+  IF position('DELETE FROM public.bookings' in v_definition) > 0
+     OR position('DELETE FROM public.payments' in v_definition) > 0
+     OR position('DELETE FROM public.customer_cancellation_cases' in v_definition) > 0
+     OR position('DELETE FROM public.refunds' in v_definition) > 0 THEN
+    RAISE EXCEPTION 'Account cleanup must not delete financial or cancellation history.';
   END IF;
-
-  v_definition := replace(v_definition, v_marker, v_guard || v_marker);
-  EXECUTE v_definition;
 END;
-$restore$;
+$verify$;

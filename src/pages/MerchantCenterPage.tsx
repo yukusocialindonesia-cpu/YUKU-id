@@ -751,13 +751,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     return (
       <section className="mx-auto max-w-xl px-4 py-16 text-center">
         <Building2 className="mx-auto mb-4 h-10 w-10 text-[#53169D]" />
-        <h1 className="text-2xl font-black text-slate-900">Merchant Center</h1>
+        <h1 className="text-2xl font-black text-slate-900">Pusat Bisnis Merchant</h1>
         <p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk mendaftarkan dan mengelola bisnis.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar sebagai Merchant</button>
           <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/login'); }} className="rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-bold text-purple-800">Sudah punya akun? Masuk</button>
         </div>
-        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Merchant Center untuk mendaftarkan bisnis sebagai Owner.</p>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Pusat Bisnis Merchant untuk mendaftarkan bisnis sebagai Owner.</p>
       </section>
     );
   }
@@ -771,8 +771,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
             <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-purple-100" /></div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-200">YUKU Business Ecosystem</p>
-              <h1 className="mt-1 text-2xl font-black sm:text-3xl">Merchant Center</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-purple-100">Kelola profil bisnis dan cabang usaha. Setelah disetujui, bisnis dapat ditemukan pelanggan melalui Merchant Partner.</p>
+              <h1 className="mt-1 text-2xl font-black sm:text-3xl">Pusat Bisnis Merchant</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-purple-100">Kelola profil, lokasi, tim, dan promo bisnis. Setelah disetujui YUKU, bisnis dapat ditemukan pelanggan di Jelajah.</p>
             </div>
           </div>
           <div className="mt-5 grid gap-2 text-xs text-purple-100 sm:grid-cols-3">
@@ -786,7 +786,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         {success && <div role="status" className="mb-4 flex gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 className="h-4 w-4 shrink-0" />{success}</div>}
 
         {loading ? (
-          <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Merchant Center...</div>
+          <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Pusat Bisnis Merchant...</div>
         ) : (businesses.length === 0 || showCreateBusinessForm) && accountStatus !== 'active' ? (
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm sm:p-7">
             <div className="flex items-start gap-3">
@@ -892,12 +892,12 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
               </>}
             </section>
             <aside className="h-fit rounded-2xl border border-amber-200 bg-amber-50/80 p-5">
-              <h3 className="text-sm font-extrabold text-amber-950">Cara kerja Merchant Partner</h3>
+              <h3 className="text-sm font-extrabold text-amber-950">Langkah mengaktifkan bisnis</h3>
               <ol className="mt-3 space-y-3 text-xs leading-5 text-amber-900">
                 <li><b>1. Daftarkan bisnis</b><br/>Isi profil usaha dan kontak publik.</li>
                 <li><b>2. Tambahkan lokasi</b><br/>Masukkan alamat cabang yang ingin ditampilkan.</li>
                 <li><b>3. Ajukan verifikasi</b><br/>Tim YUKU memeriksa informasi bisnis.</li>
-                <li><b>4. Tampil di Jelajah</b><br/>Hanya bisnis yang disetujui yang dapat ditampilkan ke publik.</li>
+                <li><b>4. Bisnis tampil di Jelajah</b><br/>Hanya bisnis yang disetujui yang dapat ditampilkan ke publik.</li>
               </ol>
               <div className="mt-4 rounded-xl border border-amber-200 bg-white/70 p-3 text-[11px] leading-5 text-amber-900">Transaksi barang/jasa merchant dibayar langsung ke merchant. Checkout, voucher, komisi, dan settlement merchant belum termasuk tahap ini.</div>
             </aside>

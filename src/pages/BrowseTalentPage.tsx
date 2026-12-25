@@ -16,6 +16,25 @@ import { resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIco
 import { ActivityCategoryIconTile } from '../components/common/ActivityCategoryIconTile';
 import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 
+// Keep the nine official category labels consistent with Beranda while
+// retaining the original Supabase category IDs for filtering and booking.
+const BROWSE_CATEGORY_LABELS: Record<string, string> = {
+  'belajar-produktivitas': 'Belajar & Produktivitas',
+  'belanja-lifestyle': 'Belanja',
+  'game-online-mabar': 'Game & Mabar',
+  'jalan-wisata': 'Jalan & Wisata',
+  'kreatif-konten': 'Kreatif & Konten',
+  'menghadiri-acara': 'Hadir Acara',
+  'ngopi-makan': 'Ngopi & Makan',
+  'olahraga-hobi': 'Olahraga & Hiburan',
+  'teman-mengobrol': 'Teman Ngobrol',
+};
+
+const getBrowseCategoryLabel = (category: ActivityCategory): string => {
+  const key = resolveOfficialActivityCategoryKey(category.id, category.title);
+  return (key && BROWSE_CATEGORY_LABELS[key]) || category.title;
+};
+
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -800,13 +819,14 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
               </button>
               {categories.map((cat) => {
                 const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
+                const categoryLabel = getBrowseCategoryLabel(cat);
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedActivity(cat.id)}
                     aria-pressed={selectedActivity === cat.id}
-                    title={cat.title}
+                    title={categoryLabel}
                     className={`box-border flex ${useAndroidMobileLayout ? "h-[40px] min-h-[40px] max-h-[40px] w-[110px] flex-row items-center justify-start gap-1.5 overflow-hidden rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-0.5 text-left" : "min-h-[80px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-center"} shrink-0 snap-start border transition-all duration-200 active:scale-[0.97] ${selectedActivity === cat.id ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
                   >
                     <ActivityCategoryIconTile
@@ -826,7 +846,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                         whiteSpace: 'normal',
                         overflowWrap: 'anywhere',
                       } : undefined}
-                    >{cat.title}</span>
+                    >{categoryLabel}</span>
                   </button>
                 );
               })}

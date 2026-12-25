@@ -178,7 +178,7 @@ interface CustomerCancellationCaseItem {
   customer_name?: string;
 }
 
-type AdminTab = 'talents' | 'service_reviews' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'home_appearance' | 'welcome_popup' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
+type AdminTab = 'talents' | 'customer_ktp' | 'payouts' | 'refunds' | 'bookings' | 'reports' | 'promos' | 'qris' | 'bank_transfer' | 'branding' | 'home_appearance' | 'welcome_popup' | 'affiliate' | 'overview' | 'admin_management' | 'account_management' | 'activity_categories' | 'community_moderation' | 'media_moderation' | 'activity_logs';
 
 interface SuperAdminDashboardMetrics {
   total_customers: number;
@@ -1838,8 +1838,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-purple-600">Pusat Kendali YUKU</p>
                 <h2 className="text-base font-black text-slate-900 sm:text-lg">
                   {({
-                    talents: 'Kurasi Talent',
-                    service_reviews: 'Verifikasi Talent',
+                    talents: 'Kelola Layanan',
                     customer_ktp: 'Verifikasi KTP Member',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',

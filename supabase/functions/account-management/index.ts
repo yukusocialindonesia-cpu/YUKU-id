@@ -105,6 +105,36 @@ Deno.serve(async (req: Request) => {
         return json({ error: 'Konfirmasi penghapusan tidak cocok.' }, 400);
       }
 
+      // Recheck the complete retention gate on the server. The UI preflight is
+      // informational only and must never be the authorization boundary.
+      const isTalent = target.role === 'talent';
+      const historyChecks = await Promise.all([
+        countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`)),
+        countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' })),
+        isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
+        countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' })),
+        countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`)),
+        isTalent
+          ? countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).or(`referrer_id.eq.${targetUserId},referee_talent_id.eq.${targetUserId}`))
+          : countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
+        countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
+        countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true }).eq('id', targetUserId)),
+        isTalent ? Promise.resolve(0) : countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact, head: true }).eq('customer_id', targetUserId)),
+        countRows(serviceClient.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', targetUserId)),
+        isTalent
+          ? countRows(serviceClient.from('customer_cancellation_cases').select('id,bookings!inner(talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(`talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`, { foreignTable: 'bookings' }))
+          : countRows(serviceClient.from('customer_cancellation_cases').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
+        countRows(serviceClient.from('admin_audit_logs').select('id', { count: 'exact', head: true }).eq('target_id', targetUserId)),
+        isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
+        isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
+        isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId)) : Promise.resolve(0),
+      ]);
+      if (historyChecks.some((count) => count > 0)) {
+        return json({
+          error: 'Penghapusan ditahan: akun masih memiliki riwayat transaksi, identitas, referral, payout, laporan, atau audit yang harus dipertahankan. Selesaikan atau tinjau data tersebut terlebih dahulu.',
+        }, 409);
+      }
+
       // The database function repeats the critical financial, booking,
       // dispute, referral, payout and Super Admin checks under row locks.
       const { data: purgeResult, error: purgeError } = await serviceClient.rpc(

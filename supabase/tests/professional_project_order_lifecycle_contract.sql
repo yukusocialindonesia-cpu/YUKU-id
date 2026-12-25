@@ -20,7 +20,7 @@ BEGIN
      OR to_regprocedure('public.submit_professional_project_order_deliverable(uuid,text,text[])') IS NULL
      OR to_regprocedure('public.customer_decide_professional_project_order_deliverable(uuid,text,text)') IS NULL
      OR to_regprocedure('public.admin_review_professional_project_order_completion(uuid,text,text)') IS NULL
-     OR to_regprocedure('public.admin_record_professional_project_order_dispute_resolution(uuid,bigint,text)') IS NULL
+     OR to_regprocedure('public.admin_record_professional_project_order_dispute_resolution(uuid,bigint,text,text)') IS NULL
      OR to_regprocedure('public.admin_confirm_professional_project_order_refund_transfer(uuid,text)') IS NULL THEN
     RAISE EXCEPTION 'Required Professional project-order RPC is missing';
   END IF;

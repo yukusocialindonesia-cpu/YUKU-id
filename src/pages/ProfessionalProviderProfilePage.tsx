@@ -215,7 +215,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                 <p className="mt-2 text-sm font-black text-[#6819C8]">{formatProfessionalRate(service.rate_amount, service.pricing_unit)}</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-slate-500">
                   {service.service_city && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3"/>{service.service_city}</span>}
-                  {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : 'Offline'}</span>)}
+                  {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : mode === 'offline' ? 'Offline' : mode === 'hybrid' ? 'Online & Offline' : mode}</span>)}
                   {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
                 {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" disabled aria-disabled="true" className="inline-flex min-h-10 cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 px-4 text-xs font-extrabold text-slate-500">Pesan Sekarang</button><p className="mt-1 text-[10px] text-slate-500">Segera tersedia setelah sistem transaksi profesional siap.</p></div>}

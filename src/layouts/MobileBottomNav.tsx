@@ -15,15 +15,18 @@ interface MobileBottomNavProps {
  * Akses akun/ruang kerja mengikuti capability pengguna; tidak ada menu drawer.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, onNavigate, isNativeApp = false }) => {
-  const { user, isAuthLoading } = useAuth();
+  const { user, role, adminAccess, isAuthLoading } = useAuth();
   const loggedIn = Boolean(user);
+  const adminBookingAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.includes('booking')));
 
   const items = [
     { label: 'Beranda', route: '/' as AppRoute, icon: <YukuIcon name="home" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: isNativeApp ? 'Cari Teman' : 'Teman', route: '/talent' as AppRoute, icon: <YukuIcon name="explore" className="block h-5 w-5 shrink-0" variant="plain" /> },
     { label: 'Komunitas', route: '/komunitas' as AppRoute, icon: <YukuIcon name="friends" className="block h-5 w-5 shrink-0" variant="plain" /> },
     ...(loggedIn
-      ? [{ label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }]
+      ? [role === 'admin'
+          ? { label: adminBookingAvailable ? 'Kelola' : 'Panel', route: (adminBookingAvailable ? '/admin/pesanan' : '/admin') as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }
+          : { label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }]
       : [{ label: 'Cara Kerja', route: '/cara-kerja' as AppRoute, icon: <YukuIcon name="info" className="block h-5 w-5 shrink-0" variant="plain" /> }]),
     { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? '/profil-saya' as AppRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
   ];

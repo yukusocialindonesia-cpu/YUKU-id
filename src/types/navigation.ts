@@ -22,6 +22,7 @@ export type AppRoute =
   | '/riwayat-booking'
   | '/profil-saya'
   | '/admin'
+  | '/admin/pesanan'
   | '/admin/jasa-profesional'
   | '/download'
   | '/tentang'

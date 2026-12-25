@@ -14,7 +14,7 @@ CREATE POLICY professional_talent_services_public_read
   USING (
     approval_status = 'approved'
     AND is_active = true
-    AND private.is_professional_talent_publicly_visible(provider_id)
+    AND private.professional_provider_has_public_listing(provider_id)
     AND EXISTS (
       SELECT 1
       FROM public.professional_service_subcategories sc
@@ -52,7 +52,7 @@ CREATE POLICY professional_talent_services_authenticated_read
     OR (
       approval_status = 'approved'
       AND is_active = true
-      AND private.is_professional_talent_publicly_visible(provider_id)
+      AND private.professional_provider_has_public_listing(provider_id)
       AND EXISTS (
         SELECT 1
         FROM public.professional_service_subcategories sc

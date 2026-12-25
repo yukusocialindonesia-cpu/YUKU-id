@@ -2204,7 +2204,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               <div className="min-w-0 rounded-xl border border-slate-100 p-2">
                 <span className="block text-[11px] font-semibold leading-snug text-slate-500">Dana dalam proses</span>
                 <strong className="mt-1 block break-words text-base font-extrabold leading-tight text-slate-900 tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</strong>
-                <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dana di escrow</span>
+                <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dana pesanan yang masih ditahan</span>
               </div>
             </div>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-1.5 text-[11px]">
@@ -2271,7 +2271,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
         {/* 4 Financial & Operational Metric Cards */}
         <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-          {/* Card 2: Total Akumulasi Pendapatan & Dana di Escrow */}
+          {/* Card 2: Total Akumulasi Pendapatan & Dana pesanan yang masih ditahan */}
           <div className="min-w-0 rounded-[16px] border border-slate-100 bg-white p-2.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-slate-500 uppercase">Total Pendapatan</span>
@@ -2288,7 +2288,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 Sudah Dicairkan: {payoutDataUnavailable ? 'Belum tersedia' : formatRupiah(totalPaidOut)}
               </div>
               <div className="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-md font-medium inline-block">
-                Dana di Escrow: {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(escrowBalance)}
+                Dana pesanan yang masih ditahan: {financialDataUnavailable ? 'Belum tersedia' : formatRupiah(escrowBalance)}
               </div>
             </div>
           </div>

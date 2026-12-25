@@ -16,6 +16,25 @@ import { resolveOfficialActivityCategoryKey } from '../utils/activityCategoryIco
 import { ActivityCategoryIconTile } from '../components/common/ActivityCategoryIconTile';
 import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 
+// Keep the nine official category labels consistent with Beranda while
+// retaining the original Supabase category IDs for filtering and booking.
+const BROWSE_CATEGORY_LABELS: Record<string, string> = {
+  'belajar-produktivitas': 'Belajar & Kerja',
+  'belanja-lifestyle': 'Belanja',
+  'game-online-mabar': 'Game & Mabar',
+  'jalan-wisata': 'Jalan & Wisata',
+  'kreatif-konten': 'Kreatif & Konten',
+  'menghadiri-acara': 'Hadir Acara',
+  'ngopi-makan': 'Ngopi & Makan',
+  'olahraga-hobi': 'Olahraga & Hiburan',
+  'teman-mengobrol': 'Teman Ngobrol',
+};
+
+const getBrowseCategoryLabel = (category: ActivityCategory): string => {
+  const key = resolveOfficialActivityCategoryKey(category.id, category.title);
+  return (key && BROWSE_CATEGORY_LABELS[key]) || category.title;
+};
+
 
 const PromotionBannerVisual: React.FC<{ imageUrl: string; title: string }> = ({ imageUrl, title }) => {
   const [imageFailed, setImageFailed] = useState(false);
@@ -799,7 +818,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                 <span className={`flex h-4 min-h-0 min-w-0 flex-1 items-center truncate ${useAndroidMobileLayout ? "justify-start text-left" : "justify-center text-center"} text-[10px] font-semibold leading-tight sm:text-[11px]`}>Semua</span>
               </button>
               {categories.map((cat) => {
-                const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);
+                const categoryKey = resolveOfficialActivityCategoryKey(cat.id, cat.title);\n                const categoryLabel = getBrowseCategoryLabel(cat);
                 return (
                   <button
                     key={cat.id}
@@ -826,7 +845,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                         whiteSpace: 'normal',
                         overflowWrap: 'anywhere',
                       } : undefined}
-                    >{cat.title}</span>
+                    >{categoryLabel}</span>
                   </button>
                 );
               })}

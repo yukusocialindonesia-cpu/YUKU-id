@@ -517,7 +517,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
 
         <form onSubmit={handleSave} className={`${isEditing ? 'block' : 'hidden'} sm:block bg-white rounded-[24px] sm:rounded-[28px] border border-[#E9E3F1] shadow-[0_10px_28px_-22px_rgba(45,20,80,0.28)] ring-0 overflow-hidden sm:border-[#E7E7EB] sm:shadow-[0_12px_36px_-26px_rgba(24,24,27,0.18)]`}>
-          <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-gradient-to-b from-[#FBF9FE] to-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">
+          <div className="p-4 sm:p-7 border-b border-[#EEEAF3] bg-white flex flex-row sm:flex-row items-center sm:items-start gap-3 sm:gap-4 text-left sm:bg-white sm:border-[#E7E7EB]">
             <div className="relative shrink-0">
               <div className="w-[76px] h-[76px] sm:w-24 sm:h-24 rounded-2xl sm:rounded-full bg-[#F3ECFB] sm:bg-[#F4F4F6] border-2 sm:border-[5px] border-white shadow-[0_8px_20px_rgba(76,29,149,0.12)] sm:shadow-[0_12px_28px_rgba(76,29,149,0.24)] ring-1 ring-[#E9DDF8] sm:ring-purple-200 overflow-hidden flex items-center justify-center">
                 {currentAvatar ? (

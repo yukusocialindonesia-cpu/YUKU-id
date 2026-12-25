@@ -20,7 +20,7 @@ const statusLabels: Record<AccountStatus, string> = {
   banned: 'Diblokir',
 };
 
-export const AccountManagementPanel: React.FC = () => {
+export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promise<void> | void }> = ({ onAccountsChanged }) => {
   const [accounts, setAccounts] = useState<ManagedAccount[]>([]);
   const [page, setPage] = useState(1);
   const [totalAccounts, setTotalAccounts] = useState(0);
@@ -80,6 +80,7 @@ export const AccountManagementPanel: React.FC = () => {
       if (!data?.success) throw new Error(data?.error || 'Penghapusan akun gagal.');
       setMessage(data.message || `Akun ${account.email} berhasil dihapus.`);
       await load(page);
+      await onAccountsChanged?.();
     } catch (err: any) {
       setError(err?.message || 'Penghapusan akun gagal.');
     } finally {
@@ -154,9 +155,7 @@ export const AccountManagementPanel: React.FC = () => {
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">Tidak ada akun yang cocok dengan pencarian.</div>
       ) : (
         <div className="space-y-2">
-          {filteredAccounts.map((account) => {
-            const preflight = preflightResults[account.id];
-            return (
+          {filteredAccounts.map((account) => (
               <article key={account.id} className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
@@ -186,8 +185,7 @@ export const AccountManagementPanel: React.FC = () => {
                 </div>
 
               </article>
-            );
-          })}
+          ))}
         </div>
       )}
 

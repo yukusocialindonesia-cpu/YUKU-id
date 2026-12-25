@@ -1899,7 +1899,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'welcome_popup' && isSuperAdmin && <WelcomePopupAdminPanel />}
         {activeTab === 'affiliate' && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
-        {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel />}
+        {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel onAccountsChanged={loadAdminData} />}
         {activeTab === 'activity_categories' && isSuperAdmin && <ActivityCategoryAdminPanel />}
 
         {/* Overview: Premium Command Center untuk Super Admin */}

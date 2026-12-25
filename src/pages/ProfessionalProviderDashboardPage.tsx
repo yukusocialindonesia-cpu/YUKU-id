@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
 import { compressProfileImage } from '../utils/compressProfileImage';
+import { ProfessionalProjectProviderOrders } from '../components/professional/ProfessionalProjectProviderOrders';
 import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
 import { ProfessionalPayoutDestinationPanel } from '../components/professional/ProfessionalPayoutDestinationPanel';
 
@@ -310,6 +311,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit)?.label || 'tarif'}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif di katalog' : 'Tidak aktif di katalog'}</p>{item.approval_status === 'approved' && <button type="button" disabled={togglingId !== null} onClick={() => void toggleListing(item)} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold disabled:opacity-50 ${item.is_active ? 'border border-rose-200 text-rose-700' : 'bg-violet-700 text-white'}`}><Power className="h-3.5 w-3.5"/>{togglingId === item.id ? 'Menyimpan...' : item.is_active ? 'Nonaktifkan' : 'Aktifkan layanan'}</button>}</div></article>)}</div>}
         {toggleError && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-[10px] text-rose-800">{toggleError}</p>}<p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Hanya layanan yang sudah disetujui Admin yang dapat diaktifkan atau dinonaktifkan. Mengubah status tidak mengubah persetujuan, harga, atau detail layanan.</p>
       </section>
+
+      <ProfessionalProjectProviderOrders />
 
       <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Permintaan penawaran masuk</h2><span className="text-[10px] text-slate-500">{quoteRequests.filter((q) => q.status === 'requested').length} menunggu</span></div>

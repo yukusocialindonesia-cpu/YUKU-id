@@ -1,6 +1,5 @@
 -- Partial refund adjustments integrated with the current shared payout allocator.
 -- Retains the Finance-verified payout destination and legal-name checks.
-BEGIN;
 -- Reconcile partial project refunds against Professional provider payout balances.
 BEGIN;
 

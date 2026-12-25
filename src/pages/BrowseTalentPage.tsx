@@ -20,7 +20,7 @@ import { PromotionPosterFrame } from '../components/promo/PromotionPosterFrame';
 // retaining the original Supabase category IDs for filtering and booking.
 const BROWSE_CATEGORY_LABELS: Record<string, string> = {
   'belajar-produktivitas': 'Belajar & Produktivitas',
-  'belanja-lifestyle': 'Belanja',
+  'belanja-lifestyle': 'Belanja & Lifestyle',
   'game-online-mabar': 'Game & Mabar',
   'jalan-wisata': 'Jalan & Wisata',
   'kreatif-konten': 'Kreatif & Konten',

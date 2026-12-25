@@ -363,6 +363,13 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/unified_professional_payout_shared_ledger_contract.sql
 
 
+      - name: Run Professional payout adjustment correlation contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/professional_payout_adjustment_correlation_contract.sql
+
       - name: Run Professional project-order payment, delivery, dispute and refund lifecycle contract
         shell: bash
         run: |

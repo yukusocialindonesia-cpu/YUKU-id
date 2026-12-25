@@ -62,6 +62,14 @@ BEGIN
     RAISE EXCEPTION 'Professional schedule ledger must not be directly readable by client roles.';
   END IF;
 
+  -- Activity's established no-schedule fallback remains open booking.
+  SELECT pg_get_functiondef('public.enforce_talent_booking_availability()'::regprocedure)
+    INTO v_def;
+  IF position('IF NOT v_has_any_schedule THEN' IN v_def) = 0
+     OR position('IF NOT v_has_any_schedule THEN' IN v_def) > position('RETURN NEW;' IN v_def) THEN
+    RAISE EXCEPTION 'Activity bookings without configured availability must retain the open-booking fallback.';
+  END IF;
+
   -- The schedule foundation must never change the existing Activity overlap model.
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint

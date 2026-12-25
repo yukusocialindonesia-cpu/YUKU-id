@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import '../styles/professional-dashboard-android.css';
 import { ArrowLeft, BriefcaseBusiness, CheckCircle2, Clock3, AlertCircle, FileText, Plus, RefreshCw, ShieldCheck, Power, Camera, Upload } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -245,7 +246,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   if (!accessSnapshot) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Akses belum dapat diverifikasi</h1><p className="mt-2 text-sm text-slate-600">YUKU belum dapat memeriksa hak akses penyedia profesional. Muat ulang atau kembali ke beranda.</p><button onClick={() => onNavigate('/')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Kembali ke Beranda</button></section></main>;
   if (!professionalWorkspaceAvailable) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional belum tersedia</h1><p className="mt-2 text-sm text-slate-600">Dashboard hanya dapat digunakan penyedia yang sudah disetujui. Silakan lanjutkan atau periksa status pengajuan Anda.</p><button onClick={() => onNavigate(role === 'admin' ? '/admin' : '/daftar-jasa-profesional')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">{role === 'admin' ? 'Buka Admin' : 'Buka Pengajuan Jasa Profesional'}</button></section></main>;
 
-  return <main className="min-h-[70vh] bg-white px-3 py-5 sm:px-5 sm:py-8">
+  return <main className="yuku-professional-dashboard min-h-[70vh] bg-white px-3 py-5 sm:px-5 sm:py-8">
     <div className="mx-auto max-w-3xl space-y-4">
       <button onClick={() => onNavigate('/jasa-profesional')} className="flex items-center gap-2 text-xs font-bold text-violet-800"><ArrowLeft className="h-4 w-4"/> Jelajah Jasa Profesional</button>
       <header className="rounded-2xl bg-[#6819C8] p-5 text-white shadow-sm">

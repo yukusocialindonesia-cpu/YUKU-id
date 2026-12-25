@@ -350,7 +350,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {
     const tabs: AdminTab[] = [];
-    if (canAccess('talent')) tabs.push('media_moderation');
+    if (canAccess('talent')) tabs.push('talents', 'media_moderation');
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
@@ -1611,7 +1611,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <span>Ringkasan</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Verifikasi & Talent</div>
+          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Layanan Talent</div>
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
@@ -1620,7 +1620,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Verifikasi Talent</span>
+            <span>Kelola Layanan</span>
           </button>
           )}
           
@@ -2016,176 +2016,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               </div>
             </section>
           </section>
-        )}
-
-        {/* TAB 1: TALENT CURATION & KTP APPROVAL */}
-        {activeTab === 'talents' && (
-          <div className="space-y-4">
-            {/* Filter & Search Bar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                {[
-                  { label: `Perlu Review (${talents.filter((t) => !t.is_approved).length})`, val: 'pending' },
-                  { label: `Sudah Disetujui (${talents.filter((t) => t.is_approved).length})`, val: 'approved' },
-                  { label: `Semua Talent (${talents.length})`, val: 'all' },
-                ].map((f) => (
-                  <button
-                    key={f.val}
-                    onClick={() => setTalentFilter(f.val as any)}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
-                      talentFilter === f.val
-                        ? 'bg-purple-50 text-purple-900 border-purple-300 font-bold'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Cari nama atau kota..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-xs"
-                />
-              </div>
-            </div>
-
-            {isLoading ? (
-              <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2">
-                <Loader2 className="w-6 h-6 animate-spin text-purple-700 mx-auto" />
-                <p className="text-xs text-slate-500">Memuat berkas profil talent dari database Supabase...</p>
-              </div>
-            ) : filteredTalents.length === 0 ? (
-              <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2 p-6">
-                <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-                <h3 className="text-sm font-bold text-slate-800">
-                  Semua Berkas Talent Selesai Ditinjau
-                </h3>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Tidak ada permohonan pendaftaran Talent yang membutuhkan peninjauan saat ini.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {filteredTalents.map((t) => (
-                  <div
-                    key={t.id}
-                    className="bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-5 shadow-xs hover:border-purple-200 transition-all space-y-4 sm:space-y-5"
-                  >
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      {/* Avatar and Basic Info */}
-                      <div className="flex items-start gap-3 min-w-0">
-                        <div className="w-14 h-14 rounded-xl overflow-hidden bg-purple-50 border border-purple-200 shrink-0 relative flex items-center justify-center">
-                          {t.avatar_url ? (
-                            <img src={t.avatar_url} alt={t.display_name} className="w-full h-full object-contain" />
-                          ) : (
-                            <User className="w-8 h-8 text-purple-400" />
-                          )}
-                        </div>
-
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2 min-w-0">
-                            <h3 className="text-sm sm:text-base font-black text-slate-900 break-words">{t.display_name}</h3>
-                            <span className="text-xs text-slate-400">({t.gender}, {t.city})</span>
-                            {t.is_approved ? (
-                              <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
-                                Tayang di Katalog
-                              </span>
-                            ) : (
-                              <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-bold rounded-full">
-                                Menunggu Review
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="text-xs text-purple-700 font-semibold line-clamp-1">{t.headline}</p>
-                          <div className="text-[11px] text-slate-500 mt-0.5">
-                            Email: <strong>{t.email || '-'}</strong> • Tarif: <strong>{formatRupiah(t.hourly_rate)}/jam</strong>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Status Badges */}
-                      <div className="flex items-center gap-2">
-                        {t.ktp_verification_status === 'verified' ? (
-                          <span className="px-2.5 py-1 bg-purple-100 text-purple-900 text-xs font-bold rounded-lg flex items-center gap-1">
-                            <ShieldCheck className="w-3.5 h-3.5" />
-                            <span>KTP 18+ Sah</span>
-                          </span>
-                        ) : t.ktp_verification_status === 'pending_review' ? (
-                          <span className="px-2.5 py-1 bg-amber-100 text-amber-900 text-xs font-bold rounded-lg flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5" />
-                            <span>KTP Menunggu Verifikasi</span>
-                          </span>
-                        ) : t.ktp_verification_status === 'rejected' ? (
-                          <span className="px-2.5 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-lg flex items-center gap-1">
-                            <XCircle className="w-3.5 h-3.5" />
-                            <span>KTP Ditolak</span>
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg">
-                            KTP Belum Diunggah
-                          </span>
-                        )}
-                      </div>
-                      {!t.is_approved && getTalentApprovalBlockReason(t) && (
-                        <p className="mt-2 text-[11px] font-medium text-amber-700">
-                          {getTalentApprovalBlockReason(t)}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Bio & Details Box */}
-                    <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-600 space-y-1">
-                      <div><strong>Nama Legal KTP:</strong> {t.full_legal_name || t.display_name}</div>
-                      <div><strong>Tanggal Lahir:</strong> {t.date_of_birth || '-'}</div>
-                      <div><strong>Nomor e-KTP:</strong> {t.ktp_number ? <span className="font-mono">{t.ktp_number}</span> : 'Belum diisi saat pendaftaran'}</div>
-                      {t.emergency_contact_phone && <div><strong>Kontak Darurat / WA:</strong> {t.emergency_contact_phone}</div>}
-                      {t.bio && <div className="pt-1 text-slate-500 italic line-clamp-2">"{t.bio}"</div>}
-                    </div>
-
-                    {/* Curation Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => setSelectedKtpItem(t)}
-                          className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg flex items-center gap-1 cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Lihat Berkas KTP Lengkap</span>
-                        </button>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-                        <button
-                          onClick={() => handleRejectTalent(t)}
-                          disabled={isSubmittingAction}
-                          className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg transition-colors cursor-pointer"
-                        >
-                          Tolak Berkas
-                        </button>
-
-                        <button
-                          onClick={() => handleApproveTalent(t)}
-                          disabled={isSubmittingAction || t.is_approved || Boolean(getTalentApprovalBlockReason(t))}
-                          title={getTalentApprovalBlockReason(t) || undefined}
-                          className="px-4 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>{t.is_approved ? 'Sudah Aktif di Katalog' : 'Setujui & Terbitkan Profil'}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
         )}
 
         {/* TAB 2: PAYOUT REQUESTS APPROVAL */}

@@ -65,6 +65,7 @@ const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute 
   if (pathname === '/riwayat-booking') return '/riwayat-booking';
   if (pathname === '/profil-saya') return '/profil-saya';
   if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
+  if (pathname === '/admin/pesanan') return '/admin/pesanan';
   if (pathname === '/admin') return '/admin';
   if (pathname === '/download') return '/download';
   if (pathname === '/tentang') return '/tentang';
@@ -321,6 +322,8 @@ export default function App() {
         return <CustomerProfilePage onNavigate={handleNavigate} />;
       case '/admin/jasa-profesional':
         return <AdminProfessionalServicesPage onNavigate={handleNavigate} />;
+      case '/admin/pesanan':
+        return <AdminPage initialTab="bookings" onNavigate={handleNavigate} />;
       case '/admin':
         return <AdminPage onNavigate={handleNavigate} />;
       case '/download':

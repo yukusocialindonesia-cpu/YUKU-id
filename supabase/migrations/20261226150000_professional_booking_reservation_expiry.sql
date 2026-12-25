@@ -3,6 +3,10 @@
 -- It does not enable booking creation, payments, refunds, or escrow.
 BEGIN;
 
+-- Older numeric migration 33 is not replayed by the timestamp-only migration runner.
+-- Ensure pg_cron exists before this timestamped migration references cron.job.
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
 CREATE OR REPLACE FUNCTION public.guard_activity_only_booking_payment_path()
 RETURNS trigger
 LANGUAGE plpgsql

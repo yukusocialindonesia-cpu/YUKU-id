@@ -95,18 +95,10 @@ BEGIN
     END IF;
   END LOOP;
 
-  -- Legacy Activity-only NOT NULL columns are intentionally retained.
-  IF EXISTS (
-    SELECT 1
-    FROM information_schema.columns
-    WHERE table_schema = 'public'
-      AND table_name = 'bookings'
-      AND column_name = ANY (ARRAY[
-        'activity_category_id', 'booking_mode', 'start_time', 'end_time',
-        'duration_hours', 'meeting_location_name', 'hourly_rate_snapshot'
-      ])
-      AND is_nullable <> 'NO'
-  ) OR (
+  -- These legacy fields are nullable at the table level so Professional rows
+  -- can omit them. Activity rows must still provide all seven fields through
+  -- the validated kind-aware CHECK constraint; Professional rows must omit them.
+  IF (
     SELECT count(*)
     FROM information_schema.columns
     WHERE table_schema = 'public'
@@ -116,7 +108,37 @@ BEGIN
         'duration_hours', 'meeting_location_name', 'hourly_rate_snapshot'
       ])
   ) <> 7 THEN
-    RAISE EXCEPTION 'Legacy Activity booking columns must remain present and NOT NULL until coordinated consumer migration.';
+    RAISE EXCEPTION 'Legacy Activity booking columns must remain present.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint c
+    WHERE c.conrelid = 'public.bookings'::regclass
+      AND c.conname = 'bookings_activity_fields_required_check'
+      AND c.contype = 'c'
+      AND c.convalidated IS TRUE
+      AND pg_get_constraintdef(c.oid) ILIKE '%booking_kind%activity%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%activity_category_id%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%booking_mode%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%start_time%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%end_time%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%duration_hours%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%meeting_location_name%'
+      AND pg_get_constraintdef(c.oid) ILIKE '%hourly_rate_snapshot%'
+  ) THEN
+    RAISE EXCEPTION 'Activity booking required fields are not enforced by a validated kind-aware constraint.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint c
+    WHERE c.conrelid = 'public.bookings'::regclass
+      AND c.conname = 'bookings_professional_fields_exclude_activity_check'
+      AND c.contype = 'c'
+      AND c.convalidated IS TRUE
+  ) THEN
+    RAISE EXCEPTION 'Professional bookings must be prevented from populating Activity-only fields.';
   END IF;
 END;
 $contract$;

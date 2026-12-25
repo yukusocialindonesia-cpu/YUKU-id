@@ -160,7 +160,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.request_professional_payout(p_amount bigint, p_idempotency_key uuid)
  RETURNS uuid
@@ -258,7 +258,7 @@ BEGIN
   END IF;
   RETURN v_id;
 END;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.handle_payout_status_update()
  RETURNS trigger
@@ -330,7 +330,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.get_my_professional_provider_finance_summary()
  RETURNS jsonb

@@ -83,6 +83,7 @@ async function fetchAllAdminRows<T>(
 
 interface AdminPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
+  initialTab?: AdminTab;
 }
 
 interface TalentCurationItem {
@@ -286,11 +287,14 @@ interface AdminReportItem {
   booking_status?: string | null;
 }
 
-export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
+export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = 'overview' }) => {
   const { user: currentUser, role, adminAccess, isAuthLoading: isCheckingAuth } = useAuth();
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [activeTab, setActiveTab] = useState<AdminTab>(initialTab);
+  useEffect(() => {
+    if (initialTab) setActiveTab(initialTab);
+  }, [initialTab]);
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
 
   // Data States

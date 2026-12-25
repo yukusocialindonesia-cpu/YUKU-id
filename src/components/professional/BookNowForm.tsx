@@ -85,7 +85,7 @@ export const BookNowForm: React.FC<Props> = ({
       <button type="button" className="w-full rounded-xl bg-[#7928CA] p-3 font-semibold text-white disabled:opacity-50" disabled={!ready} onClick={() => void submit()}>
         {busy ? 'Memproses…' : 'Buat Pesanan'}
       </button>
-      <p className="text-[10px] leading-4 text-slate-500">Nominal dan ketersediaan jadwal diverifikasi ulang oleh server. Setelah pesanan dibuat, lanjutkan pembayaran QRIS dari detail pesanan.</p>
+      <p className="text-[10px] leading-4 text-slate-500">Setelah pesanan berhasil dibuat, kamu bisa melanjutkan pembayaran melalui QRIS di halaman Detail Pesanan.</p>
     </div>
   );
 };

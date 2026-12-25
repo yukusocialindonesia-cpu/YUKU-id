@@ -177,78 +177,48 @@ Deno.serve(async (req: Request) => {
         const pendingRefundStatuses = ['requested', 'approved'];
         const activeReportStatuses = ['open', 'investigating'];
         const activeEarningStatuses = ['held_in_escrow', 'disputed_hold', 'available_for_payout', 'partially_paid_out'];
-
         const [
-          totalBookings, activeBookings, pendingPayments, pendingPayouts, pendingRefunds,
-          activeReports, referralLinks, pendingRewards, affiliateEarnings, identityRows,
-          qrisSubmissions, orders, cancellationCases, auditRecords, talentEarnings, outstandingTalentEarnings, reservedAllocations,
-          totalPayments, totalPayoutRequests, totalRefunds, totalReports, totalReferralRewards, totalAffiliateEarnings, totalPayoutAllocations,
+          activeBookings, pendingPayments, pendingPayouts, pendingRefunds,
+          activeReports, cancellationCases, pendingRewards, talentEarnings,
+          affiliateEarnings, reservedAllocations,
         ] = await Promise.all([
-          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`)),
-          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`).in('status', activeBookingStatuses)),
-          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('payment_status', pendingPaymentStatuses)),
+          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId}`).in('status', activeBookingStatuses)),
+          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('payment_status', pendingPaymentStatuses)),
           isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('payout_status', pendingPayoutStatuses)) : Promise.resolve(0),
-          countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('status', pendingRefundStatuses)),
+          countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('status', pendingRefundStatuses)),
           countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`).in('status', activeReportStatuses)),
-          isTalent ? countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).or(`referrer_id.eq.${targetUserId},referee_talent_id.eq.${targetUserId}`)) : countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
+          isTalent
+            ? countRows(serviceClient.from('customer_cancellation_cases').select('id,bookings!inner(talent_id)', { count: 'exact', head: true }).eq('bookings.talent_id', targetUserId))
+            : countRows(serviceClient.from('customer_cancellation_cases').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
           countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId).eq('status', 'pending_completion')),
-          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
-          countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true }).eq('id', targetUserId)),
-          isTalent ? Promise.resolve(0) : countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
-          countRows(serviceClient.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', targetUserId)),
-          isTalent ? countRows(serviceClient.from('customer_cancellation_cases').select('id,bookings!inner(talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(`talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`, { foreignTable: 'bookings' })) : countRows(serviceClient.from('customer_cancellation_cases').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
-          countRows(serviceClient.from('admin_audit_logs').select('id', { count: 'exact', head: true }).eq('target_id', targetUserId)),
-          isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
           isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
+          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
           isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId).eq('status', 'reserved')) : Promise.resolve(0),
-          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' })),
-          isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('refunds').select('id,bookings!inner(talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(`talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`, { foreignTable: 'bookings' })) : countRows(serviceClient.from('refunds').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
-          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`)),
-          countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
-          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId)) : Promise.resolve(0),
         ]);
-
         const checks = [
-          { key: 'active_bookings', label: 'Booking belum selesai', count: activeBookings, blocker: activeBookings > 0 },
-          { key: 'pending_payments', label: 'Pembayaran tertahan / belum selesai', count: pendingPayments, blocker: pendingPayments > 0 },
-          { key: 'pending_payouts', label: 'Payout menunggu / diproses', count: pendingPayouts, blocker: pendingPayouts > 0 },
-          { key: 'pending_refunds', label: 'Refund menunggu / disetujui', count: pendingRefunds, blocker: pendingRefunds > 0 },
-          { key: 'active_reports', label: 'Laporan atau sengketa terbuka', count: activeReports, blocker: activeReports > 0 },
-          { key: 'pending_rewards', label: 'Reward referral belum dikreditkan', count: pendingRewards, blocker: pendingRewards > 0 },
-          { key: 'talent_earnings', label: 'Saldo dan earning Talent yang belum selesai', count: outstandingTalentEarnings, blocker: outstandingTalentEarnings > 0 },
-          { key: 'reserved_allocations', label: 'Saldo yang sedang dialokasikan untuk payout', count: reservedAllocations, blocker: reservedAllocations > 0 },
-          { key: 'affiliate_earnings', label: 'Saldo affiliate / earning aktif', count: affiliateEarnings, blocker: affiliateEarnings > 0 },
-          { key: 'talent_earnings_history', label: 'Riwayat ledger penghasilan Talent', count: talentEarnings, blocker: false, manualReview: talentEarnings > 0 },
-          { key: 'identity_records', label: 'Catatan identitas / KTP', count: identityRows, blocker: false, manualReview: identityRows > 0 },
-          { key: 'qris_submissions', label: 'Bukti pembayaran QRIS', count: qrisSubmissions, blocker: false, manualReview: qrisSubmissions > 0 },
-          { key: 'orders', label: 'Riwayat pesanan', count: orders, blocker: false, manualReview: orders > 0 },
-          { key: 'referral_links', label: 'Relasi referral', count: referralLinks, blocker: false, manualReview: referralLinks > 0 },
-          { key: 'total_bookings', label: 'Total riwayat booking', count: totalBookings, blocker: false, manualReview: totalBookings > 0 },
-          { key: 'cancellation_cases', label: 'Riwayat kasus pembatalan (wajib tinjauan manual)', count: cancellationCases, blocker: cancellationCases > 0 },
-          { key: 'audit_records', label: 'Catatan audit terkait akun', count: auditRecords, blocker: false, manualReview: auditRecords > 0 },
-          { key: 'payment_history', label: 'Seluruh riwayat pembayaran', count: totalPayments, blocker: false, manualReview: totalPayments > 0 },
-          { key: 'payout_history', label: 'Seluruh riwayat payout', count: totalPayoutRequests, blocker: false, manualReview: totalPayoutRequests > 0 },
-          { key: 'refund_history', label: 'Seluruh riwayat refund', count: totalRefunds, blocker: false, manualReview: totalRefunds > 0 },
-          { key: 'report_history', label: 'Seluruh riwayat laporan', count: totalReports, blocker: false, manualReview: totalReports > 0 },
-          { key: 'referral_reward_history', label: 'Seluruh riwayat reward referral', count: totalReferralRewards, blocker: false, manualReview: totalReferralRewards > 0 },
-          { key: 'affiliate_earning_history', label: 'Seluruh riwayat earning affiliate', count: totalAffiliateEarnings, blocker: false, manualReview: totalAffiliateEarnings > 0 },
-          { key: 'payout_allocation_history', label: 'Seluruh riwayat alokasi payout', count: totalPayoutAllocations, blocker: false, manualReview: totalPayoutAllocations > 0 },
+          { key: 'active_bookings', label: 'Booking aktif', count: activeBookings, blocker: activeBookings > 0 },
+          { key: 'pending_payments', label: 'Pembayaran belum diselesaikan', count: pendingPayments, blocker: pendingPayments > 0 },
+          { key: 'pending_payouts', label: 'Pencairan Talent belum selesai', count: pendingPayouts, blocker: pendingPayouts > 0 },
+          { key: 'pending_refunds', label: 'Refund belum selesai', count: pendingRefunds, blocker: pendingRefunds > 0 },
+          { key: 'active_reports', label: 'Laporan/sengketa aktif', count: activeReports, blocker: activeReports > 0 },
+          { key: 'cancellation_cases', label: 'Kasus pembatalan yang perlu dipertahankan', count: cancellationCases, blocker: cancellationCases > 0 },
+          { key: 'pending_rewards', label: 'Reward referral belum selesai', count: pendingRewards, blocker: pendingRewards > 0 },
+          { key: 'talent_earnings', label: 'Saldo/earning Talent belum selesai', count: talentEarnings, blocker: talentEarnings > 0 },
+          { key: 'affiliate_earnings', label: 'Saldo affiliate belum selesai', count: affiliateEarnings, blocker: affiliateEarnings > 0 },
+          { key: 'reserved_allocations', label: 'Alokasi payout aktif', count: reservedAllocations, blocker: reservedAllocations > 0 },
         ];
         const blockers = checks.filter((item) => item.blocker).length;
-        const manualReviews = checks.filter((item) => item.manualReview).length;
         return json({
           success: true,
           preflight: {
             status: blockers > 0 ? 'blocked' : 'eligible',
             blockers,
-            manualReviews,
+            manualReviews: 0,
             checks,
             permanentDeletionEnabled: blockers === 0,
             note: blockers === 0
-              ? 'Tidak ditemukan kewajiban aktif. Riwayat yang wajib dipertahankan diperiksa oleh pengaman database saat penghapusan.'
-              : 'Penghapusan ditahan sampai kewajiban aktif diselesaikan.',
+              ? 'Akun dapat dihapus. Riwayat transaksi yang terikat akan dibersihkan sesuai aturan database; kewajiban keuangan aktif tetap dilindungi.'
+              : 'Penghapusan ditahan hanya karena kewajiban aktif yang tercantum belum diselesaikan.',
           },
         });
       } catch (_error) {

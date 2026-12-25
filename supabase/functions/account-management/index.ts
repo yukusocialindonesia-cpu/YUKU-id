@@ -119,7 +119,7 @@ Deno.serve(async (req: Request) => {
           : countRows(serviceClient.from('referral_relationships').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
         countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId)),
         countRows(serviceClient.from('user_identities').select('id', { count: 'exact', head: true }).eq('id', targetUserId)),
-        isTalent ? Promise.resolve(0) : countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact, head: true }).eq('customer_id', targetUserId)),
+        isTalent ? Promise.resolve(0) : countRows(serviceClient.from('qris_payment_submissions').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
         countRows(serviceClient.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', targetUserId)),
         isTalent
           ? countRows(serviceClient.from('customer_cancellation_cases').select('id,bookings!inner(talent_id,professional_provider_user_id_snapshot)', { count: 'exact', head: true }).or(`talent_id.eq.${targetUserId},professional_provider_user_id_snapshot.eq.${targetUserId}`, { foreignTable: 'bookings' }))

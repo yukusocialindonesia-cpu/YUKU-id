@@ -322,12 +322,12 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                   <div className="rounded-xl border border-[#EAE6EF] p-3">
                     <p className="mb-2 text-xs font-bold text-slate-500">Pengelolaan YUKU</p>
                     <div className="grid grid-cols-2 gap-2">
-                      <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Admin</button>
+                      <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{adminAccess?.isSuperAdmin ? 'Dashboard Superadmin' : 'Dashboard Admin'}</button>
                       {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Persetujuan Bisnis</button>}
                     </div>
                   </div>
                 )}
-                <div className="rounded-xl border border-[#EAE6EF] p-3">
+                {talentStatus && <div className="rounded-xl border border-[#EAE6EF] p-3">
                   <p className="mb-2 text-xs font-bold text-slate-500">Talent Aktivitas</p>
                   <div className="grid grid-cols-2 gap-2">
                     {talentStatus === 'approved' && <>
@@ -335,18 +335,10 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                       <button type="button" onClick={() => onNavigate('/profil-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Profil Talent</button>
                     </>}
                     {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Daftar Talent</button>}
-                    {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
                   </div>
-                </div>
+                </div>}
             </section>
-            <section aria-label="Layanan tambahan" className="border-t border-[#EEEAF3] pt-4">
-              <h2 className="mb-2 text-sm font-extrabold text-[#28133D]">Fitur Usaha dan Jasa</h2>
-              <p className="mb-3 text-xs leading-relaxed text-slate-500">Teman Aktivitas adalah layanan utama YUKU. Pengelolaan bisnis dan jasa profesional tersedia sebagai fitur terpisah.</p>
-              <div className="grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{merchantAvailable ? 'Merchant Center' : 'Daftarkan Bisnis'}</button>
-                <button type="button" onClick={() => onNavigate(professionalStatus === 'approved' ? '/dashboard-jasa-profesional' : '/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{professionalStatus === 'approved' ? 'Dashboard Jasa Profesional' : 'Jasa Profesional'}</button>
-              </div>
-            </section>
+
             <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Ganti Kata Sandi</button>
           </div>
           <section aria-label="Informasi dan bantuan" className="mt-4 border-t border-[#EEEAF3] pt-4">
@@ -465,7 +457,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <div className="rounded-xl border border-[#EAE6EF] p-3">
                 <p className="mb-2 text-xs font-bold text-slate-500">Pengelolaan YUKU</p>
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Admin</button>
+                  <button type="button" onClick={() => onNavigate('/admin')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">{adminAccess?.isSuperAdmin ? 'Dashboard Superadmin' : 'Dashboard Admin'}</button>
                   {adminAccess?.isSuperAdmin && <button type="button" onClick={() => onNavigate('/admin/merchant-partners')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Persetujuan Bisnis</button>}
                 </div>
               </div>

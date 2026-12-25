@@ -8,6 +8,7 @@ DECLARE
   v_completion_function text;
   v_required_trigger record;
   v_activity_constraint text;
+  v_required_activity_column text;
 BEGIN
   -- Professional rows intentionally leave Activity-only columns NULL.
   -- Preserve Activity requirements with a booking_kind-aware CHECK constraint,

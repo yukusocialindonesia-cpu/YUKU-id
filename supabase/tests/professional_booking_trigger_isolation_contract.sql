@@ -84,7 +84,8 @@ BEGIN
     IF NOT EXISTS (
       SELECT 1 FROM pg_proc p
       JOIN pg_namespace n ON n.oid = p.pronamespace
-      WHERE (n.nspname || '.' || p.proname || '()') = v_required.function_signature
+      WHERE p.prokind = 'f'
+        AND (n.nspname || '.' || p.proname || '()') = v_required.function_signature
         AND pg_get_functiondef(p.oid) ILIKE '%' || v_required.required_fragment || '%'
         AND pg_get_functiondef(p.oid) ILIKE '%professional_service%'
     ) THEN

@@ -245,10 +245,10 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   if (!accessSnapshot) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Akses belum dapat diverifikasi</h1><p className="mt-2 text-sm text-slate-600">YUKU belum dapat memeriksa hak akses penyedia profesional. Muat ulang atau kembali ke beranda.</p><button onClick={() => onNavigate('/')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Kembali ke Beranda</button></section></main>;
   if (!professionalWorkspaceAvailable) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional belum tersedia</h1><p className="mt-2 text-sm text-slate-600">Dashboard hanya dapat digunakan penyedia yang sudah disetujui. Silakan lanjutkan atau periksa status pengajuan Anda.</p><button onClick={() => onNavigate(role === 'admin' ? '/admin' : '/daftar-jasa-profesional')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">{role === 'admin' ? 'Buka Admin' : 'Buka Pengajuan Jasa Profesional'}</button></section></main>;
 
-  return <main className="min-h-[70vh] bg-[#F7F7F8] px-3 py-5 sm:px-5 sm:py-8">
+  return <main className="min-h-[70vh] bg-white px-3 py-5 sm:px-5 sm:py-8">
     <div className="mx-auto max-w-3xl space-y-4">
       <button onClick={() => onNavigate('/jasa-profesional')} className="flex items-center gap-2 text-xs font-bold text-violet-800"><ArrowLeft className="h-4 w-4"/> Jelajah Jasa Profesional</button>
-      <header className="rounded-2xl bg-gradient-to-br from-[#200650] via-[#4B1687] to-[#7928CA] p-5 text-white shadow-sm">
+      <header className="rounded-2xl bg-[#6819C8] p-5 text-white shadow-sm">
         <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-violet-200">Ruang penyedia</p><h1 className="mt-1 text-xl font-extrabold">Dashboard Jasa Profesional</h1><p className="mt-1 text-xs text-violet-100">Kelola informasi dan pantau proses layananmu.</p></div><BriefcaseBusiness className="h-8 w-8 shrink-0 text-violet-200"/></div>
         <p className="mt-4 text-base font-bold">{profile?.display_name || user.user_metadata?.full_name || 'Penyedia Jasa Profesional'}</p>
         <p className="mt-1 text-xs text-violet-100">{profile?.headline || 'Lengkapi profil profesionalmu'}{profile?.city ? ' · '+profile.city : ''}</p>
@@ -256,14 +256,20 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
       {error && <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><AlertCircle className="h-4 w-4 shrink-0"/><span>{error}</span><button onClick={() => setRefreshKey((n) => n+1)} className="ml-auto shrink-0 font-bold underline">Muat ulang</button></div>}
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Total pengajuan</p><p className="mt-1 text-2xl font-extrabold text-slate-900">{applications.length}</p></div>
-        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Perlu perhatian</p><p className="mt-1 text-2xl font-extrabold text-amber-600">{pending}</p></div>
-        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Layanan disetujui</p><p className="mt-1 text-2xl font-extrabold text-emerald-700">{approved.length}</p></div>
-        <div className="rounded-xl border border-slate-100 bg-white p-3"><p className="text-[10px] text-slate-500">Aktif di katalog</p><p className="mt-1 text-2xl font-extrabold text-violet-700">{active.length}</p></div>
+      <section aria-label="Ringkasan usaha profesional" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-500">Total pengajuan</p><p className="mt-1 text-2xl font-extrabold text-slate-900">{applications.length}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-500">Perlu perhatian</p><p className="mt-1 text-2xl font-extrabold text-amber-600">{pending}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-500">Layanan disetujui</p><p className="mt-1 text-2xl font-extrabold text-emerald-700">{approved.length}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-500">Aktif di katalog</p><p className="mt-1 text-2xl font-extrabold text-violet-700">{active.length}</p></div>
       </section>
 
-      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+      <nav aria-label="Navigasi dashboard profesional" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {[{label:'Proyek & pesanan',target:'project-orders'},{label:'Permintaan penawaran',target:'quote-requests'},{label:'Layanan saya',target:'my-listings'},{label:'Riwayat pengajuan',target:'application-history'}].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-10 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6]">{item.label}</button>)}
+      </nav>
+
+      <div id="project-orders" className="scroll-mt-24"><ProfessionalProjectProviderOrders /></div>
+
+      <section id="profile-photo" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-extrabold text-slate-900">Foto profil profesional</h2>
         <p className="mt-1 text-[11px] leading-relaxed text-slate-500">Foto ini tampil di kartu penyedia pada halaman Profesional Pilihan. Gunakan foto diri yang jelas, bukan foto KTP.</p>
         <div className="mt-3 flex items-center gap-3">
@@ -283,7 +289,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {!profile && <p className="mt-2 text-[10px] text-amber-700">Profil penyedia belum tersedia. Lengkapi pengajuan terlebih dahulu.</p>}
       </section>
 
-      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+      <section id="profile-status" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Status profil profesional</h2><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${statusTone(profile?.review_status || 'pending')}`}>{statusLabel[profile?.review_status || ''] || (profile ? profile.review_status : 'Belum dibuat')}</span></div>
         <div className="mt-3 flex items-start gap-2 text-xs text-slate-600"><ShieldCheck className="h-4 w-4 shrink-0 text-violet-700"/><span>{profile?.is_profile_complete ? 'Data profil utama sudah lengkap.' : 'Profil belum lengkap. Lengkapi data melalui halaman pengajuan.'} Perubahan nama, foto, kota, headline, atau bio dapat memicu pemeriksaan ulang oleh Admin.</span></div>
         <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
@@ -305,16 +311,15 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <button type="button" onClick={() => void saveProfileChange()} disabled={savingProfile} className="mt-3 w-full rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{savingProfile ? 'Mengirim usulan...' : hasPendingProfileChange ? 'Perbarui usulan perubahan' : 'Kirim perubahan untuk diperiksa'}</button>
       </section>}
 
-      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+      <section id="my-listings" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between"><h2 className="text-sm font-extrabold text-slate-900">Layanan saya</h2><span className="text-[10px] text-slate-500">{listings.length} layanan</span></div>
         {listings.length === 0 ? <div className="mt-3 rounded-xl bg-slate-50 p-4 text-center"><BriefcaseBusiness className="mx-auto h-6 w-6 text-slate-400"/><p className="mt-2 text-xs text-slate-600">Belum ada layanan yang diterbitkan.</p><button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4"/> Ajukan layanan</button></div>
           : <div className="mt-3 space-y-3">{listings.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><h3 className="text-xs font-extrabold text-slate-900">{labels[item.subcategory_id] || 'Layanan profesional'}</h3><p className="mt-1 text-[10px] text-slate-500">{item.service_city} · {(item.delivery_modes || []).map((mode) => mode === 'online' ? 'Online' : 'Offline').join(' / ')}</p></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.approval_status)}`}>{statusLabel[item.approval_status] || item.approval_status}</span></div><p className="mt-2 text-xs font-bold text-violet-800">Rp {Number(item.rate_amount || 0).toLocaleString('id-ID')} · {getProfessionalPricingUnit(item.pricing_unit)?.label || 'tarif'}</p><p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-600">{item.service_description}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-500">{item.is_active ? 'Ditampilkan aktif di katalog' : 'Tidak aktif di katalog'}</p>{item.approval_status === 'approved' && <button type="button" disabled={togglingId !== null} onClick={() => void toggleListing(item)} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold disabled:opacity-50 ${item.is_active ? 'border border-rose-200 text-rose-700' : 'bg-violet-700 text-white'}`}><Power className="h-3.5 w-3.5"/>{togglingId === item.id ? 'Menyimpan...' : item.is_active ? 'Nonaktifkan' : 'Aktifkan layanan'}</button>}</div></article>)}</div>}
         {toggleError && <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-[10px] text-rose-800">{toggleError}</p>}<p className="mt-3 rounded-lg bg-slate-50 p-3 text-[10px] leading-relaxed text-slate-600">Hanya layanan yang sudah disetujui Admin yang dapat diaktifkan atau dinonaktifkan. Mengubah status tidak mengubah persetujuan, harga, atau detail layanan.</p>
       </section>
 
-      <ProfessionalProjectProviderOrders />
 
-      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+      <section id="quote-requests" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Permintaan penawaran masuk</h2><span className="text-[10px] text-slate-500">{quoteRequests.filter((q) => q.status === 'requested').length} menunggu</span></div>
         <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Khusus layanan proyek dengan harga yang disepakati setelah kebutuhan diperiksa.</p>
         {quoteActionError && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-2 text-[10px] text-rose-700">{quoteActionError}</p>}
@@ -334,7 +339,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         })}</div>}
       </section>
 
-      <section className="rounded-2xl border border-slate-100 bg-white p-4">
+      <section id="application-history" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>

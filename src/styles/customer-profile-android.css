@@ -7,3 +7,9 @@ html.native-app .yuku-app-profile :is(input,select,textarea){min-height:42px;fon
 html.native-app .yuku-app-profile button{min-height:40px}
 html.native-app .yuku-app-profile .bg-gradient-to-r,html.native-app .yuku-app-profile .bg-gradient-to-br{background-image:none!important}
 @media(max-width:359px){html.native-app .yuku-app-profile{padding-left:9px;padding-right:9px!important}html.native-app .yuku-app-profile h1{font-size:21px}}
+/* Keep the account workspace readable on narrow Android screens and mobile web. */
+.yuku-app-profile{min-width:0;overflow-x:clip}
+.yuku-app-profile>.mx-auto{width:100%;min-width:0}
+.yuku-app-profile :is(section,form){min-width:0}
+.yuku-app-profile :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
+@media(max-width:480px){.yuku-app-profile{padding-left:10px!important;padding-right:10px!important}.yuku-app-profile>.mx-auto{max-width:100%}.yuku-app-profile :is(section,form){border-radius:18px}}

@@ -7,3 +7,12 @@ html.native-app .yuku-talent-dashboard :is(input,select,textarea){font-size:14px
 html.native-app .yuku-talent-dashboard .bg-gradient-to-r,html.native-app .yuku-talent-dashboard .bg-gradient-to-br{background-image:none!important;background-color:#6819c8}
 html.native-app .yuku-talent-dashboard-heading{padding-left:0;padding-right:0}
 @media(max-width:359px){html.native-app .yuku-talent-dashboard{padding-left:9px;padding-right:9px!important}html.native-app .yuku-talent-dashboard-heading{gap:8px}}
+/* Replace the ten-item horizontal tab strip with reachable, wrapped tap targets. */
+.yuku-talent-dashboard{min-width:0;overflow-x:clip}
+.yuku-talent-dashboard>.mx-auto{min-width:0}
+.yuku-talent-dashboard .yuku-talent-legacy-tabs{position:sticky;top:0;z-index:20}
+.yuku-talent-dashboard .yuku-talent-legacy-tabs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;padding-bottom:0}
+.yuku-talent-dashboard .yuku-talent-legacy-tabs button{min-width:0;min-height:44px;justify-content:center;white-space:normal;text-align:center;line-height:1.2;padding:8px 5px}
+.yuku-talent-dashboard :is(section,article){min-width:0}
+.yuku-talent-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
+@media(max-width:359px){.yuku-talent-dashboard .yuku-talent-legacy-tabs>div{grid-template-columns:repeat(2,minmax(0,1fr))}}

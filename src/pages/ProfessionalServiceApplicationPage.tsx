@@ -28,6 +28,12 @@ interface Application {
   delivery_modes: string[];
   rate_amount: number;
   pricing_unit: string;
+  session_duration_minutes: number | null;
+  daily_start_time: string | null;
+  daily_end_time: string | null;
+  project_deliverables: string[];
+  included_revisions: number;
+  project_acceptance_criteria: string | null;
   credential_document_path: string | null;
   supporting_document_path: string | null;
 }
@@ -78,6 +84,12 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
   const [modes, setModes] = useState<string[]>(['offline']);
   const [rate, setRate] = useState('');
   const [unit, setUnit] = useState('per_session');
+  const [sessionDuration, setSessionDuration] = useState('60');
+  const [dailyStart, setDailyStart] = useState('09:00');
+  const [dailyEnd, setDailyEnd] = useState('17:00');
+  const [projectDeliverables, setProjectDeliverables] = useState('');
+  const [includedRevisions, setIncludedRevisions] = useState('0');
+  const [acceptanceCriteria, setAcceptanceCriteria] = useState('');
   const [credentialFile, setCredentialFile] = useState<File | null>(null);
   const [supportingFile, setSupportingFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
@@ -145,7 +157,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         .eq('professional_service_subcategories.is_active', true)
         .order('sort_order', { ascending: true }),
       supabase.from('professional_service_applications')
-        .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,credential_document_path,supporting_document_path')
+        .select('id,status,admin_note,created_at,subcategory_id,service_description,experience_years,service_city,delivery_modes,rate_amount,pricing_unit,session_duration_minutes,daily_start_time,daily_end_time,project_deliverables,included_revisions,project_acceptance_criteria,credential_document_path,supporting_document_path')
         .eq('applicant_id', user.id)
         .order('created_at', { ascending: false }),
       supabase.from('professional_provider_profiles').select('user_id,display_name,city,headline,bio,review_status').eq('user_id', user.id).maybeSingle(),
@@ -259,6 +271,12 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     if (!/^\d+$/.test(rate) || !Number.isSafeInteger(rateAmount) || rateAmount < 10000) { rejectSubmission('Tarif minimal Rp10.000 dan harus berupa angka yang valid.'); return; }
     if (!city.trim()) { rejectSubmission('Isi kota atau area layanan.'); return; }
     if (!modes.length) { rejectSubmission('Pilih minimal satu metode layanan.'); return; }
+    const durationMinutes = Number(sessionDuration);
+    const revisions = Number(includedRevisions);
+    const deliverables = projectDeliverables.split(/\\r?\\n/).map((item) => item.trim()).filter(Boolean);
+    if (unit === 'per_session' && (!Number.isInteger(durationMinutes) || durationMinutes < 15 || durationMinutes > 1440)) { rejectSubmission('Durasi sesi harus 15–1.440 menit.'); return; }
+    if (unit === 'per_day' && (!dailyStart || !dailyEnd || dailyEnd <= dailyStart)) { rejectSubmission('Jam selesai layanan harian harus setelah jam mulai.'); return; }
+    if (unit === 'per_project' && (!deliverables.length || deliverables.length > 20 || !Number.isInteger(revisions) || revisions < 0 || revisions > 20 || acceptanceCriteria.trim().length < 20)) { rejectSubmission('Untuk tarif proyek, isi 1–20 hasil kerja, 0–20 revisi, dan kriteria penerimaan minimal 20 karakter.'); return; }
     if (requiresCredential && !credentialFile && !existingCredentialPath) { rejectSubmission('Jenis jasa ini wajib melampirkan sertifikat kompetensi atau izin profesi.'); return; }
     if (requiresSupportingEvidence && !supportingFile && !existingSupportingPath) { rejectSubmission('Jenis jasa ini wajib melampirkan bukti pengalaman atau referensi yang dapat diperiksa.'); return; }
     let fileErrors: string[];
@@ -322,6 +340,12 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
         delivery_modes: modes,
         rate_amount: rateAmount,
         pricing_unit: unit,
+        session_duration_minutes: unit === 'per_session' ? durationMinutes : null,
+        daily_start_time: unit === 'per_day' ? dailyStart : null,
+        daily_end_time: unit === 'per_day' ? dailyEnd : null,
+        project_deliverables: unit === 'per_project' ? deliverables : [],
+        included_revisions: unit === 'per_project' ? revisions : 0,
+        project_acceptance_criteria: unit === 'per_project' ? acceptanceCriteria.trim() : null,
         credential_document_path: credentialPath,
         supporting_document_path: supportingPath,
         status: 'pending',
@@ -400,6 +424,7 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
       setModes(['offline']);
       setRate('');
       setUnit('per_session');
+      setSessionDuration('60'); setDailyStart('09:00'); setDailyEnd('17:00'); setProjectDeliverables(''); setIncludedRevisions('0'); setAcceptanceCriteria('');
       setCredentialFile(null);
       setSupportingFile(null);
       setEditingApplicationId(null);
@@ -523,6 +548,9 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
             <label className="block text-xs font-bold text-slate-700">Satuan tarif<select value={unit} onChange={(e) => setUnit(e.target.value)} className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs">{professionalPricingUnits.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
           </div>
 
+          {unit === 'per_session' && <label className="block text-xs font-bold text-slate-700">Durasi sesi (menit)<input type="number" min="15" max="1440" value={sessionDuration} onChange={(e) => setSessionDuration(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs" /></label>}
+          {unit === 'per_day' && <div className="grid grid-cols-2 gap-3"><label className="block text-xs font-bold text-slate-700">Jam mulai<input type="time" value={dailyStart} onChange={(e) => setDailyStart(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs" /></label><label className="block text-xs font-bold text-slate-700">Jam selesai<input type="time" value={dailyEnd} onChange={(e) => setDailyEnd(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs" /></label></div>}
+          {unit === 'per_project' && <div className="space-y-3"><label className="block text-xs font-bold text-slate-700">Hasil kerja yang diserahkan (satu per baris)<textarea value={projectDeliverables} onChange={(e) => setProjectDeliverables(e.target.value)} rows={3} required placeholder="Contoh: 10 foto edit" className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-xs" /></label><label className="block text-xs font-bold text-slate-700">Jumlah revisi termasuk<input type="number" min="0" max="20" value={includedRevisions} onChange={(e) => setIncludedRevisions(e.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-xs" /></label><label className="block text-xs font-bold text-slate-700">Kriteria hasil diterima<textarea value={acceptanceCriteria} onChange={(e) => setAcceptanceCriteria(e.target.value)} rows={3} minLength={20} required placeholder="Jelaskan syarat hasil kerja dianggap selesai (minimal 20 karakter)." className="mt-2 w-full rounded-xl border border-slate-200 p-3 text-xs" /></label></div>}
           <section className="border-t border-slate-100 pt-4"><h2 className="text-sm font-extrabold text-slate-900">Dokumen verifikasi</h2><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Dokumen disimpan di penyimpanan privat dan hanya dapat diakses pemilik akun serta admin yang berwenang. Maksimal 10 MB per file (PDF/JPG/PNG/WebP).</p></section>
           <label className="block rounded-xl border border-dashed border-blue-300 bg-[#F4F4F6] p-3.5 sm:p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><Upload className="h-4 w-4 text-blue-700"/> Sertifikat, izin, SIM, atau bukti kompetensi {requiresCredential ? '(wajib)' : '(jika ada)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setCredentialFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{credentialFile ? <span className="mt-2 block text-[10px] text-emerald-700">{credentialFile.name}</span> : existingCredentialPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>
           <label className="block rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-700"><span className="flex items-center gap-2 font-bold"><FileCheck2 className="h-4 w-4 text-blue-700"/> Portofolio, bukti pengalaman, atau dokumen referensi {requiresSupportingEvidence ? '(wajib untuk verifikasi referensi)' : '(opsional)'}</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(e) => setSupportingFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-[11px]"/>{supportingFile ? <span className="mt-2 block text-[10px] text-emerald-700">{supportingFile.name}</span> : existingSupportingPath && <span className="mt-2 block text-[10px] text-emerald-700">Dokumen sebelumnya tersimpan — unggah file baru jika ingin menggantinya.</span>}</label>

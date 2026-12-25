@@ -92,6 +92,15 @@ BEGIN
     END IF;
   END LOOP;
 
+  IF position('public.indonesia_timezone_for_city(tp.city)' in
+       pg_get_functiondef('public.enforce_talent_booking_availability()'::regprocedure)) = 0
+     OR position('NEW.start_time AT TIME ZONE v_timezone' in
+       pg_get_functiondef('public.enforce_talent_booking_availability()'::regprocedure)) = 0
+     OR position('NEW.end_time AT TIME ZONE v_timezone' in
+       pg_get_functiondef('public.enforce_talent_booking_availability()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'Activity availability must retain Talent-local timezone handling.';
+  END IF;
+
   -- Fail-closed gates must remain enabled until the dedicated Professional
   -- booking and downstream lifecycle have passed end-to-end regression.
   FOR v_required IN

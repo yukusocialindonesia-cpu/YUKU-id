@@ -66,7 +66,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid='public.bookings'::regclass
-      AND conname='bookings_no_overlap'
+      AND conname='bookings_no_overlapping_active_talent'
   ) THEN
     RAISE EXCEPTION 'Existing Activity overlap constraint is missing.';
   END IF;

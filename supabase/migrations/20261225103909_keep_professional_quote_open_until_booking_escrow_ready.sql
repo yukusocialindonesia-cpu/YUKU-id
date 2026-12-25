@@ -58,6 +58,24 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- Revalidate and lock the provider and the exact project listing before
+  -- returning the still-pending offer. This prevents acceptance against a
+  -- suspended provider or a listing that was paused/rejected after quotation.
+  PERFORM 1
+  FROM public.professional_talent_services s
+  JOIN public.users provider ON provider.id = s.provider_id
+  WHERE s.id = v_quote.service_id
+    AND s.provider_id = v_quote.provider_id
+    AND s.approval_status = 'approved'
+    AND s.is_active IS TRUE
+    AND provider.account_status::text = 'active'
+  FOR SHARE OF s, provider;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Layanan proyek atau akun penyedia tidak lagi aktif dan disetujui.'
+      USING ERRCODE = '42501';
+  END IF;
+
   -- Keep the offer in the offered state until an atomic booking/payment/
   -- escrow lifecycle exists. Never record acceptance without a payable booking.
   RETURN jsonb_build_object(

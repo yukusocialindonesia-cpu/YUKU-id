@@ -147,7 +147,7 @@ interface AdminPayoutItem {
   talent_city?: string;
 }
 
-interface AdminRefundItem {
+interface AdminPengembalian danaItem {
   id: string;
   payment_id: string;
   booking_id: string;
@@ -245,7 +245,7 @@ const getBookingStatusMeta = (status: string): { label: string; className: strin
     case 'cancelled_by_talent':
       return { label: 'Dibatalkan Talent', className: 'bg-slate-100 text-slate-600' };
     case 'refunded':
-      return { label: 'Refund selesai', className: 'bg-amber-100 text-amber-800' };
+      return { label: 'Pengembalian dana selesai', className: 'bg-amber-100 text-amber-800' };
     case 'expired':
       return { label: 'Kedaluwarsa', className: 'bg-slate-100 text-slate-600' };
     case 'pending_payment':
@@ -307,7 +307,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [loadingCustomerKtpId, setLoadingCustomerKtpId] = useState<string | null>(null);
   const [payouts, setPayouts] = useState<AdminPayoutItem[]>([]);
   const [revealedPayoutBankNumbers, setRevealedPayoutBankNumbers] = useState<Record<string, string>>({});
-  const [refunds, setRefunds] = useState<AdminRefundItem[]>([]);
+  const [refunds, setPengembalian danas] = useState<AdminPengembalian danaItem[]>([]);
   const [customerCancellationCases, setCustomerCancellationCases] = useState<CustomerCancellationCaseItem[]>([]);
   const [bookings, setBookings] = useState<AdminBookingItem[]>([]);
   const [reports, setReports] = useState<AdminReportItem[]>([]);
@@ -582,12 +582,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           ? await supabase.rpc('get_admin_finance_booking_labels', { p_booking_ids: refundBookingIds })
           : { data: [] as any[] };
         const bookingCodeMap = new Map((refundBookingLabels || []).map((b: any) => [b.id, b.booking_code]));
-        setRefunds((refundRows || []).map((r) => ({
+        setPengembalian danas((refundRows || []).map((r) => ({
           ...r,
           customer_name: refundCustomerMap.get(r.customer_id) || 'Member YUKU',
           booking_code: bookingCodeMap.get(r.booking_id) || r.booking_id,
           destination: refundDestinationMap.get(r.id) || null,
-        })) as AdminRefundItem[]);
+        })) as AdminPengembalian danaItem[]);
 
         const { data: cancellationCaseRows, error: cancellationCaseErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('customer_cancellation_cases')
@@ -613,12 +613,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       } catch (sectionError: any) {
         loadWarnings.push(`Keuangan: ${sectionError?.message || 'gagal dimuat'}`);
         setPayouts([]);
-        setRefunds([]);
+        setPengembalian danas([]);
         setCustomerCancellationCases([]);
         }
       } else {
         setPayouts([]);
-        setRefunds([]);
+        setPengembalian danas([]);
         setCustomerCancellationCases([]);
       }
 
@@ -863,7 +863,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const handleResolveCancellationCase = async (caseItem: CustomerCancellationCaseItem, decision: 'refund_customer' | 'compensate_talent' | 'extend_hold') => {
     const amountLabel = formatRupiah(Number(caseItem.retained_pending_admin_amount));
     let adminNotes = '';
-    let providerRefundId: string | null = null;
+    let providerPengembalian danaId: string | null = null;
     let holdUntil: string | null = null;
     let refundMethod: 'bank_transfer' | 'payment_provider' | null = null;
 
@@ -873,8 +873,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       const methodChoice = window.prompt('Pilih metode pengembalian dana:\\n1 = Transfer bank\\n2 = Provider pembayaran', '1');
       if (methodChoice !== '1' && methodChoice !== '2') return;
       refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
-      providerRefundId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';
-      if (!providerRefundId.trim()) return;
+      providerPengembalian danaId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';
+      if (!providerPengembalian danaId.trim()) return;
       if (!window.confirm(`Konfirmasi: ${amountLabel} sudah benar-benar dikembalikan kepada Member melalui ${refundMethod === 'bank_transfer' ? 'transfer bank' : 'provider pembayaran'}. Catat keputusan ini?`)) return;
     } else if (decision === 'compensate_talent') {
       adminNotes = window.prompt(`Catatan kompensasi Talent sebesar ${amountLabel}. Seluruh nominal kotor dialokasikan kepada Talent tanpa komisi YUKU. Catatan wajib:`, '') || '';
@@ -899,13 +899,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         p_case_id: caseItem.id,
         p_decision: decision,
         p_admin_notes: adminNotes.trim(),
-        p_provider_refund_id: providerRefundId,
+        p_provider_refund_id: providerPengembalian danaId,
         p_hold_until: holdUntil,
         p_refund_method: refundMethod,
       });
       if (error) throw new Error(error.message);
       const labels = {
-        refund_customer: 'Refund Member berhasil dicatat. Pastikan referensi provider tersimpan.',
+        refund_customer: 'Pengembalian dana Member berhasil dicatat. Pastikan referensi provider tersimpan.',
         compensate_talent: 'Kompensasi 100% dana tertahan telah dialokasikan ke saldo Talent tanpa komisi YUKU.',
         extend_hold: 'Masa penahanan dana berhasil diperpanjang; kasus tetap menunggu keputusan Admin.',
       };
@@ -918,13 +918,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     }
   };
 
-  const handleProcessRefund = async (refundId: string) => {
+  const handleProcessPengembalian dana = async (refundId: string) => {
     const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
     if (methodChoice !== '1' && methodChoice !== '2') return;
     const refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
     const reference = window.prompt('Masukkan nomor referensi refund dari bank/provider setelah dana benar-benar dikembalikan:', '');
     if (!reference || !reference.trim()) return;
-    const providerRefundId = reference.trim();
+    const providerPengembalian danaId = reference.trim();
 
     const confirmed = window.confirm('Pastikan refund sudah benar-benar dikirim ke Member di luar aplikasi. Lanjutkan pencatatan?');
     if (!confirmed) return;
@@ -936,12 +936,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
       const { error } = await supabase.rpc('admin_process_refund_with_method', {
         p_refund_id: refundId,
         p_new_status: 'processed',
-        p_provider_refund_id: providerRefundId,
+        p_provider_refund_id: providerPengembalian danaId,
         p_admin_notes: null,
         p_refund_method: refundMethod,
       });
       if (error) throw new Error(error.message);
-      setSuccessMessage('Refund dicatat selesai dengan referensi provider/bank.');
+      setSuccessMessage('Pengembalian dana dicatat selesai dengan referensi provider/bank.');
       await loadAdminData();
     } catch (err: any) {
       setErrorMessage(`Gagal memproses refund: ${err?.message}`);
@@ -1667,7 +1667,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${activeTab === 'refunds' ? 'text-white' : 'text-rose-600'}`} />
-            <span>Refund & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
+            <span>Pengembalian dana & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
           </button>
           )}
           <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>
@@ -1842,7 +1842,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     talents: 'Kelola Layanan',
                     customer_ktp: 'Verifikasi KTP Member',
                     payouts: 'Pencairan Dana',
-                    refunds: 'Refund',
+                    refunds: 'Pengembalian dana',
                     bookings: 'Audit Booking & Escrow',
                     reports: 'Laporan Insiden',
                     promos: 'Banner Promosi',
@@ -1926,12 +1926,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan keuangan</h3>
-                <span className="text-[11px] font-medium text-slate-500">Data ledger platform</span>
+                <span className="text-[11px] font-medium text-slate-500">Data keuangan yang tercatat</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                 <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">GMV selesai</span>
+                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Nilai pesanan selesai</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
@@ -1943,11 +1943,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih ledger setelah escrow dilepas.</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih YUKU dari pesanan yang dananya sudah dilepas.</p>
                 </article>
                 <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana di escrow</span>
+                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana pesanan yang masih ditahan</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-violet-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
@@ -1964,12 +1964,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                 <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa pembayaran QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Building className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review transfer</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa transfer bank</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
@@ -1979,7 +1979,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </button>
                 <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-700"><ArrowDown className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Refund</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Pengembalian dana</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
                 <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
@@ -2009,7 +2009,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <span className="mt-0.5 block text-[11px] text-slate-600">Program referral</span>
                 </button>
                 <div className={`rounded-xl border p-3 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
-                  <span className="block text-[11px] font-semibold text-slate-600">Pembayaran tanpa ledger komisi</span>
+                  <span className="block text-[11px] font-semibold text-slate-600">Pembayaran tanpa catatan komisi</span>
                   <span className={`mt-1 block text-lg font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-600">Perlu pemeriksaan jika lebih dari 0</span>
                 </div>
@@ -2235,7 +2235,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'refunds' && (
           <div className="space-y-4">
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
-              Refund saat ini diproses manual di dashboard provider/bank. Tandai selesai hanya setelah dana benar-benar dikembalikan dan referensinya tersedia.
+              Pengembalian dana saat ini diproses manual di dashboard provider/bank. Tandai selesai hanya setelah dana benar-benar dikembalikan dan referensinya tersedia.
             </div>
             <div className="bg-white rounded-2xl border border-amber-200 overflow-hidden">
               <div className="p-4 border-b border-amber-100">
@@ -2251,12 +2251,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <article key={c.id} className="rounded-xl border border-amber-200 p-3 space-y-3">
                       <div><p className="font-mono text-xs font-bold text-purple-900">{c.booking_code}</p><p className="text-sm font-semibold text-slate-900">{c.customer_name}</p><p className="text-[11px] text-slate-500">{c.policy_code === '6_to_24h' ? 'Pembatalan 6–24 jam' : 'Pembatalan kurang dari 6 jam'}</p></div>
                       <div className="bg-amber-50 rounded-lg p-2.5 space-y-2 text-xs">
-                        <div className="flex justify-between gap-2"><span>Refund Member</span><strong>{formatRupiah(Number(c.automatic_refund_amount))}</strong></div>
+                        <div className="flex justify-between gap-2"><span>Pengembalian dana Member</span><strong>{formatRupiah(Number(c.automatic_refund_amount))}</strong></div>
                         <div className="flex justify-between gap-2"><span>Ditahan untuk Admin</span><strong className="text-amber-800">{formatRupiah(Number(c.retained_pending_admin_amount))}</strong></div>
                         <div className="text-[10px] text-slate-600">Batas penahanan: {c.admin_hold_until ? new Date(c.admin_hold_until).toLocaleString('id-ID') : 'Belum diperpanjang'}</div>
                       </div>
                       <div className="grid grid-cols-1 gap-2">
-                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="min-h-11 py-2.5 rounded-lg bg-purple-700 text-white text-xs font-bold disabled:opacity-50">Refund Member</button>
+                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="min-h-11 py-2.5 rounded-lg bg-purple-700 text-white text-xs font-bold disabled:opacity-50">Pengembalian dana Member</button>
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'compensate_talent')} className="min-h-11 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Kompensasi Talent</button>
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="min-h-11 py-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold disabled:opacity-50">Perpanjang Tahan</button>
                       </div>
@@ -2265,7 +2265,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 </div>
                 <div className="hidden sm:block overflow-x-auto">
                   <table className="w-full text-left text-xs min-w-[700px]">
-                    <thead className="bg-amber-50 text-slate-500"><tr><th className="p-3">Booking</th><th className="p-3">Member</th><th className="p-3">Aturan</th><th className="p-3">Refund Member</th><th className="p-3">Ditahan untuk Admin</th><th className="p-3">Batas Penahanan</th><th className="p-3">Keputusan Admin</th></tr></thead>
+                    <thead className="bg-amber-50 text-slate-500"><tr><th className="p-3">Booking</th><th className="p-3">Member</th><th className="p-3">Aturan</th><th className="p-3">Pengembalian dana Member</th><th className="p-3">Ditahan untuk Admin</th><th className="p-3">Batas Penahanan</th><th className="p-3">Keputusan Admin</th></tr></thead>
                     <tbody className="divide-y divide-slate-100">
                       {customerCancellationCases.filter((c) => c.status === 'pending_admin_review').map((c) => (
                         <tr key={c.id}>
@@ -2277,7 +2277,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                           <td className="p-3 text-slate-600">{c.admin_hold_until ? new Date(c.admin_hold_until).toLocaleString('id-ID') : 'Belum diperpanjang'}</td>
                           <td className="p-3">
                             <div className="flex flex-wrap gap-2">
-                              <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white font-semibold disabled:opacity-50">Refund Member</button>
+                              <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="px-2.5 py-1.5 rounded-lg bg-purple-700 text-white font-semibold disabled:opacity-50">Pengembalian dana Member</button>
                               <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'compensate_talent')} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold disabled:opacity-50">Kompensasi Talent</button>
                               <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-semibold disabled:opacity-50">Perpanjang Tahan</button>
                             </div>
@@ -2315,7 +2315,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     )}
                     {refund.refund_method && <p className="text-[10px] text-slate-600">Metode: {refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran'}</p>}
                     {refund.provider_refund_id && <p className="text-[10px] text-slate-500 break-all">Referensi: {refund.provider_refund_id}</p>}
-                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
+                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessPengembalian dana(refund.id)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Pengembalian dana</button>}
                   </article>
                 ))}
               </div>
@@ -2325,7 +2325,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     <tr>
                       <th className="p-3">Booking</th>
                       <th className="p-3">Member</th>
-                      <th className="p-3">Nominal Refund</th>
+                      <th className="p-3">Nominal Pengembalian dana</th>
                       <th className="p-3">Alasan</th>
                       <th className="p-3">Status</th>
                       <th className="p-3 text-right">Tindakan</th>
@@ -2349,7 +2349,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                         <td className="p-3 text-right">
                           {(refund.status === 'requested' || refund.status === 'approved') && (
                             <div className="flex justify-end gap-1.5">
-                              <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Refund</button>
+                              <button onClick={() => handleProcessPengembalian dana(refund.id)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Pengembalian dana</button>
                             </div>
                           )}
                         </td>

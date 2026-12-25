@@ -83,12 +83,75 @@ Deno.serve(async (req: Request) => {
     }
 
     if (body?.action === 'delete_one') {
-      // Permanent deletion remains unavailable until the full server-side
-      // preflight, retention approval, and recoverable workflow are implemented.
-      // Reject every direct request here; do not expose an environment bypass.
+      const targetUserId = typeof body.userId === 'string' ? body.userId : '';
+      const confirmation = typeof body.confirmation === 'string' ? body.confirmation.trim() : '';
+      if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(targetUserId)) {
+        return json({ error: 'ID akun tidak valid.' }, 400);
+      }
+      if (targetUserId === authData.user.id) {
+        return json({ error: 'Super Admin tidak dapat menghapus akunnya sendiri.' }, 400);
+      }
+
+      const { data: target, error: targetError } = await serviceClient
+        .from('users')
+        .select('id,email,role')
+        .eq('id', targetUserId)
+        .maybeSingle();
+      if (targetError) return json({ error: 'Data akun target gagal diverifikasi.' }, 500);
+      if (!target || !['customer', 'talent'].includes(target.role)) {
+        return json({ error: 'Akun Customer/Talent tidak ditemukan.' }, 404);
+      }
+      if (confirmation !== `HAPUS ${target.email}`) {
+        return json({ error: 'Konfirmasi penghapusan tidak cocok.' }, 400);
+      }
+
+      // The database function repeats the critical financial, booking,
+      // dispute, referral, payout and Super Admin checks under row locks.
+      const { data: purgeResult, error: purgeError } = await serviceClient.rpc(
+        'purge_customer_talent_account',
+        { p_actor_id: authData.user.id, p_user_id: targetUserId },
+      );
+      if (purgeError || purgeResult?.success !== true || purgeResult?.deleted_accounts !== 1) {
+        return json({
+          error: purgeError?.message || 'Penghapusan database tidak selesai. Akun tidak boleh dianggap terhapus.',
+        }, 409);
+      }
+
+      // Public account data is purged transactionally before removing the Auth
+      // identity. Keep the audit row if Auth finalization needs manual recovery.
+      const { error: authDeleteError } = await serviceClient.auth.admin.deleteUser(targetUserId);
+      if (authDeleteError) {
+        return json({
+          success: false,
+          partial: true,
+          cleanupLogId: purgeResult.cleanup_log_id,
+          error: 'Data akun YUKU sudah dihapus, tetapi penghapusan login Auth gagal. Perlu penyelesaian Auth oleh Admin teknis.',
+        }, 500);
+      }
+
+      const { error: auditUpdateError } = await serviceClient
+        .from('admin_audit_logs')
+        .update({
+          new_data: {
+            deleted_accounts: 1,
+            deleted_dependent_rows: purgeResult.deleted_dependent_rows ?? 0,
+            auth_cleanup_complete: true,
+          },
+        })
+        .eq('id', purgeResult.cleanup_log_id)
+        .eq('admin_user_id', authData.user.id);
+      if (auditUpdateError) {
+        return json({
+          success: true,
+          partial: true,
+          message: 'Akun dan login berhasil dihapus. Pembaruan status audit perlu diperiksa Admin teknis.',
+        }, 200);
+      }
+
       return json({
-        error: 'Penghapusan akun permanen belum tersedia. Gunakan penonaktifan akun; penghapusan baru boleh dibuka setelah audit kewajiban, retensi data, dan alur pemulihan selesai.',
-      }, 409);
+        success: true,
+        message: `Akun ${target.email} berhasil dihapus dari YUKU.`,
+      });
     }
 
     if (body?.action === 'preflight') {
@@ -178,8 +241,10 @@ Deno.serve(async (req: Request) => {
             blockers,
             manualReviews,
             checks,
-            permanentDeletionEnabled: false,
-            note: 'Pemeriksaan ini hanya membaca data. Hasil tanpa blocker bukan persetujuan penghapusan; retensi data, file Storage, audit, dan kewajiban hukum tetap perlu ditinjau manual.',
+            permanentDeletionEnabled: blockers === 0 && manualReviews === 0,
+            note: blockers === 0 && manualReviews === 0
+              ? 'Tidak ditemukan booking, kewajiban keuangan, sengketa, riwayat transaksi, atau catatan retensi yang menghalangi penghapusan satu akun.'
+              : 'Penghapusan ditahan sampai seluruh kewajiban dan catatan yang harus dipertahankan selesai ditangani.',
           },
         });
       } catch (_error) {

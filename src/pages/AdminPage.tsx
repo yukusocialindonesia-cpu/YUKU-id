@@ -1992,18 +1992,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
 
             <section className="space-y-2.5">
               <h3 className="text-sm font-extrabold text-slate-900">Operasional platform</h3>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+                <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="block text-[11px] font-semibold text-slate-600">Booking aktif</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-600">Menunggu pembayaran: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
                 </button>
-                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                  <span className="block text-[11px] font-semibold text-slate-600">Total member</span>
+                <button type="button" onClick={() => setActiveTab('account_management')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="block text-[11px] font-semibold text-slate-600">Kelola akun</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics ? dashboardMetrics.total_customers + dashboardMetrics.total_talents : undefined)}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-600">Customer {dashboardNumber(dashboardMetrics?.total_customers)} · Talent {dashboardNumber(dashboardMetrics?.total_talents)}</span>
-                </div>
-                <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40">
+                </button>
+                <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="block text-[11px] font-semibold text-slate-600">Reward referral tertunda</span>
                   <span className="mt-1 block text-lg font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-600">Program referral</span>
@@ -2013,6 +2013,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <span className={`mt-1 block text-lg font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-600">Perlu pemeriksaan jika lebih dari 0</span>
                 </div>
+                <button type="button" onClick={() => setActiveTab('activity_logs')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="block text-[11px] font-semibold text-slate-600">Aktivitas Admin</span>
+                  <span className="mt-1 block text-sm font-black text-slate-900">Buka log</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Jejak tindakan pengelola</span>
+                </button>
+                <button type="button" onClick={() => setActiveTab('admin_management')} className="rounded-xl border border-slate-200 bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="block text-[11px] font-semibold text-slate-600">Manajemen Admin</span>
+                  <span className="mt-1 block text-sm font-black text-slate-900">Atur akses</span>
+                  <span className="mt-0.5 block text-[11px] text-slate-600">Hak akses dan petugas</span>
+                </button>
               </div>
             </section>
           </section>

@@ -2,40 +2,50 @@
 
 ## Status
 
-This is a review record only. No production database, payment configuration, booking guard, or payout state was changed.
+Production has received additive Professional foundation changes since the earlier review. This document supersedes the earlier statement that no Production database changes were made. It is a reconciliation record, not a release approval.
 
-A clean reconciliation branch was created from current `main`:
-`reconcile/professional-integration-main-20261225`.
+Repository baseline: current `main`. This branch contains only this audit correction; it does not merge the divergent feature branch or change application behavior.
 
-PR #1602 (`feat/professional-provider-earnings-ledger`) is not safe to merge as a unit. The branch is diverged from current `main` (284 commits ahead, 59 behind at the time of inspection), so its passing checks do not validate integration with current production code.
+## Production changes confirmed in this reconciliation
 
-## Verified blockers in the inspected PR changes
+The following changes were applied to Supabase Production project `sbqvltqzzcsqzijgumld` in the current work session:
 
-1. **Separate project transaction aggregate.** The proposed migrations create `professional_project_orders` and `professional_project_order_payments` outside `public.bookings` / `public.payments`. This conflicts with the approved product architecture: one shared booking aggregate, with project orders remaining quote-only until the shared lifecycle is fully compatible.
-2. **Separate Professional earnings ledger.** The PR migrations introduce `professional_provider_earnings` and project-order-specific earnings. The approved payout contract requires one shared payout aggregate and `payout_earnings_allocations`, with an explicit Professional source discriminator. Do not introduce a second wallet, ledger, or payout state machine.
-3. **Project payment/escrow activation.** The proposed manual-QRIS, delivery, dispute, refund, and project payout migrations form an isolated transaction path. They have not been proven compatible with the current shared booking, payment, escrow, refund, and payout invariants. Keep project payment disabled.
-4. **Admin project payment queue depends on new RPCs/tables.** `AdminProfessionalProjectPaymentQueue.tsx` calls project payment, completion, and dispute RPCs. It must not be wired into Production Admin until the shared lifecycle and Finance permissions are independently verified.
-5. **Provider payout queue is a distinct payout path.** `AdminProfessionalPayoutQueue.tsx` calls `admin_list_professional_provider_payouts` and `admin_process_professional_provider_payout`. This is not a substitute for integrating Professional earnings into the existing shared payout engine.
-6. **Booking history component is only a reader.** `ProfessionalBookingHistory.tsx` queries `public.bookings` by `booking_kind`; it does not implement safe Professional booking creation or prove payment/refund/chat/review/payout lifecycle compatibility.
+1. `keep_professional_quote_open_until_booking_escrow_ready`: replaces `accept_professional_quote_offer(uuid)` so an offered quote remains offered and returns a fail-closed `booking_lifecycle_pending` result instead of recording acceptance prematurely.
+2. `separate_activity_validations_from_professional_bookings`: adds Professional early-return handling to eight Activity-specific booking validation trigger functions.
+3. `separate_activity_required_booking_fields_and_professional_pricing`: makes legacy Activity-only fields nullable for the Professional discriminator, adds discriminator-specific checks, and branches financial snapshot calculation. Project-priced bookings are explicitly rejected; non-project Professional totals use server-side quantity × unit rate and 20% platform fee.
+4. `route_professional_settlements_to_professional_earnings_ledger`: adds a Professional settlement branch that records held earnings in `professional_provider_earnings` and does not create Activity referral rewards.
 
-## Safe work retained on current main
+These are partial foundations, not proof of a complete transaction lifecycle. The separate Professional earnings table exists in Production and must be reconciled into the shared payout allocation contract before payout is enabled.
 
-- Existing Professional quote workflow and provider profile/dashboard work remain separate from Activity booking.
-- Existing Professional booking-kind and immutable snapshot foundation remains fail-closed.
-- Production contract checks previously recorded for booking discriminator, completion guards, and payout destination verification remain the relevant baseline; this review does not rerun or extend those tests.
-- Activity booking and Talent/Affiliate payout paths must remain unchanged.
+## Live Production checks performed
 
-## Required integration sequence
+- `public.create_professional_service_booking(uuid,...)` does not exist.
+- No Professional booking, payment, or earnings rows existed at the time of the check.
+- Three fail-closed Professional guards remain active:
+  - `guard_professional_booking_creation_disabled()`
+  - `guard_professional_booking_payment_lifecycle_disabled()`
+  - `guard_professional_booking_completion_disabled()`
+- The booking table has Professional immutable snapshot columns and discriminator constraints.
+- `calculate_booking_financials()` rejects `per_project` and calculates 20% fee / 80% provider share for supported non-project units.
+- `guard_activity_only_booking_payment_path()` continues to block ordinary Professional payment/status transitions, with a narrow Finance-approved escrow-release exception.
+- Existing Activity checkout feature flag is enabled. It is not a Professional readiness flag and must not be treated as one.
 
-1. Reconcile source files against current `main`; do not merge the 284-commit divergent branch.
-2. Complete the repository-wide consumer/trigger/RPC/RLS inventory for the existing shared booking and payout aggregates.
-3. Design one reviewed forward-only migration that extends the shared booking/payout contracts without weakening legacy Activity constraints.
-4. Integrate Professional earnings as a mutually exclusive source in the existing `payout_earnings_allocations` flow; preserve Talent and Affiliate behavior and Finance-only processing.
-5. Keep project orders quote-only until project delivery, Customer acceptance, 24-hour Admin review, disputes, cancellation/refunds, escrow release, and shared payout allocation are implemented and tested together.
-6. Run disposable-database migration replay, SQL security/authorization contracts, Activity and Talent/Affiliate regression tests, frontend typecheck/build, and Admin Finance persona tests before proposing any Production rollout.
+## Remaining release blockers
+
+1. **Booking creation:** no dedicated authenticated, idempotent Professional booking RPC exists. A new RPC must validate customer eligibility, approved provider profile, active listing/taxonomy, delivery mode, supported unit, quantity, schedule/capacity, duplicate pending reservations, and immutable price snapshots.
+2. **Payment and settlement:** payment route claim, QRIS/bank proof, Admin verification, gateway settlement, webhook idempotency, expiry, and escrow must all consume the same `public.bookings` / `public.payments` aggregate. No Professional payment path is enabled.
+3. **Refund and cancellation:** current Activity rules cannot be assumed to cover per-hour, per-session, per-day, or project scope. Refund reversals must reconcile fee, provider share, ledger, reserved payout, and already-paid allocations.
+4. **Completion and disputes:** provider submission, customer confirmation, the 24-hour no-response hold, Admin review, dispute, and Finance approval need a single tested state machine. No automatic release is permitted.
+5. **Payout:** `professional_provider_earnings` is currently a separate ledger. The approved destination is the existing `payout_requests` and `payout_earnings_allocations` flow with an explicit Professional source discriminator and verified beneficiary destination. Do not enable the separate provider payout queue as a substitute.
+6. **Consumers:** Customer booking history, Talent dashboard, chat, notifications, Admin booking/payment queues, Finance, refunds, reviews, reports, and exports must be booking-kind aware. Existing TypeScript booking models still require Activity fields.
+7. **Project offers:** project-priced services stay quote-only. Quote acceptance must not imply payment or escrow until scope contract, deliverables, revisions, customer acceptance, partial refund, dispute, and payout are all implemented in the shared lifecycle.
+
+## PR #1602 decision
+
+PR #1602 (`feat/professional-provider-earnings-ledger`) must not be merged as a unit. Its branch was substantially diverged from current `main` at the prior inspection and contains parallel project-order/payment and provider-payout flows. Passing checks on that branch do not establish compatibility with the current Production schema or Activity regression behavior. Selective commits require fresh review against current main.
 
 ## Release decision
 
-**NO-GO for merging PR #1602 or enabling Professional checkout, project payment, refund, escrow release, or payout from this PR.**
+**NO-GO: Professional checkout, payment, completion, refund, escrow release, and payout remain disabled.** Do not remove the three fail-closed guards or expose a checkout CTA until every blocker above is resolved and proven by disposable-database migration replay, authorization/idempotency/concurrency tests, Activity regression tests, frontend typecheck/build, and role-based end-to-end tests.
 
-This is not a claim that all Professional work is complete. The branch is an auditable staging point for selective, reviewed integration only.
+Teman Aktivitas remains the protected baseline. No Activity booking/payment behavior is intentionally changed by this audit correction.

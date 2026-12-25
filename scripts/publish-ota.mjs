@@ -137,8 +137,8 @@ if (!releasesResponse.ok) {
 
   for (let index = 0; index < prunePaths.length; index += 100) {
     const batch = prunePaths.slice(index, index + 100);
-    const removal = await fetch(`${projectUrl}/storage/v1/object/yuku-ota/remove`, {
-      method: "POST",
+    const removal = await fetch(`${projectUrl}/storage/v1/object/yuku-ota`, {
+      method: "DELETE",
       headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify({ prefixes: batch }),
     });

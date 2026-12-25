@@ -7,10 +7,22 @@ DECLARE
   v_function text;
   v_completion_function text;
   v_required_trigger record;
-  v_required_activity_column text;
+  v_activity_constraint text;
 BEGIN
-  -- Do not relax legacy Activity requirements before every consumer is kind-aware.
-  -- This protects the live Activity booking path while Professional checkout is blocked.
+  -- Professional rows intentionally leave Activity-only columns NULL.
+  -- Preserve Activity requirements with a booking_kind-aware CHECK constraint,
+  -- rather than global NOT NULL constraints that would reject Professional rows.
+  SELECT pg_get_constraintdef(oid)
+    INTO v_activity_constraint
+  FROM pg_constraint
+  WHERE conrelid = 'public.bookings'::regclass
+    AND conname = 'bookings_activity_fields_required_check'
+    AND convalidated IS TRUE;
+
+  IF v_activity_constraint IS NULL THEN
+    RAISE EXCEPTION 'Kind-aware Activity required-fields constraint is missing or not validated.';
+  END IF;
+
   FOREACH v_required_activity_column IN ARRAY ARRAY[
     'activity_category_id',
     'booking_mode',
@@ -21,19 +33,22 @@ BEGIN
     'hourly_rate_snapshot'
   ]
   LOOP
-    IF NOT EXISTS (
-      SELECT 1
-      FROM information_schema.columns
-      WHERE table_schema = 'public'
-        AND table_name = 'bookings'
-        AND column_name = v_required_activity_column
-        AND is_nullable = 'NO'
-    ) THEN
+    IF v_activity_constraint NOT ILIKE '%' || v_required_activity_column || '%' THEN
       RAISE EXCEPTION
-        'Legacy Activity column public.bookings.% must remain NOT NULL until the coordinated lifecycle migration.',
+        'Kind-aware Activity constraint does not protect required column %.',
         v_required_activity_column;
     END IF;
   END LOOP;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'public.bookings'::regclass
+      AND conname = 'bookings_professional_fields_exclude_activity_check'
+      AND convalidated IS TRUE
+  ) THEN
+    RAISE EXCEPTION 'Professional rows must be constrained from setting Activity-only fields.';
+  END IF;
 
   SELECT column_default, is_nullable = 'NO'
     INTO v_default, v_not_null

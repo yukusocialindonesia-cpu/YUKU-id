@@ -8,36 +8,61 @@ ALTER TABLE public.payout_requests
   ADD COLUMN IF NOT EXISTS professional_provider_user_id uuid,
   ADD COLUMN IF NOT EXISTS payout_destination_id uuid;
 
-ALTER TABLE public.payout_requests
-  ADD CONSTRAINT payout_requests_professional_provider_user_id_fkey
-    FOREIGN KEY (professional_provider_user_id)
-    REFERENCES public.professional_provider_profiles(user_id),
-  ADD CONSTRAINT payout_requests_payout_destination_id_fkey
-    FOREIGN KEY (payout_destination_id)
-    REFERENCES public.professional_provider_payout_destinations(id),
-  ADD CONSTRAINT payout_requests_exactly_one_beneficiary
-    CHECK (
-      (beneficiary_kind = 'talent' AND talent_id IS NOT NULL AND professional_provider_user_id IS NULL)
-      OR
-      (beneficiary_kind = 'professional' AND talent_id IS NULL AND professional_provider_user_id IS NOT NULL)
-    );
+DO $migration$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'public.payout_requests'::regclass AND conname = 'payout_requests_professional_provider_user_id_fkey') THEN
+    ALTER TABLE public.payout_requests
+      ADD CONSTRAINT payout_requests_professional_provider_user_id_fkey
+      FOREIGN KEY (professional_provider_user_id)
+      REFERENCES public.professional_provider_profiles(user_id);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'public.payout_requests'::regclass AND conname = 'payout_requests_payout_destination_id_fkey') THEN
+    ALTER TABLE public.payout_requests
+      ADD CONSTRAINT payout_requests_payout_destination_id_fkey
+      FOREIGN KEY (payout_destination_id)
+      REFERENCES public.professional_provider_payout_destinations(id);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'public.payout_requests'::regclass AND conname = 'payout_requests_exactly_one_beneficiary') THEN
+    ALTER TABLE public.payout_requests
+      ADD CONSTRAINT payout_requests_exactly_one_beneficiary
+      CHECK (
+        (beneficiary_kind = 'talent' AND talent_id IS NOT NULL AND professional_provider_user_id IS NULL)
+        OR
+        (beneficiary_kind = 'professional' AND talent_id IS NULL AND professional_provider_user_id IS NOT NULL)
+      );
+  END IF;
+END;
+$migration$;
 
 ALTER TABLE public.payout_earnings_allocations
   ADD COLUMN IF NOT EXISTS professional_earning_id uuid,
-  DROP CONSTRAINT payout_earnings_allocations_exactly_one_source;
+  DROP CONSTRAINT IF EXISTS payout_earnings_allocations_exactly_one_source;
 
 ALTER TABLE public.payout_earnings_allocations
   ADD CONSTRAINT payout_earnings_allocations_exactly_one_source
-    CHECK (num_nonnulls(talent_earning_id, affiliate_earning_id, professional_earning_id) = 1),
-  ADD CONSTRAINT payout_earnings_allocations_professional_earning_id_fkey
-    FOREIGN KEY (professional_earning_id)
-    REFERENCES public.professional_provider_earnings(id);
+    CHECK (num_nonnulls(talent_earning_id, affiliate_earning_id, professional_earning_id) = 1);
+
+DO $migration$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.payout_earnings_allocations'::regclass
+      AND conname = 'payout_earnings_allocations_professional_earning_id_fkey'
+  ) THEN
+    ALTER TABLE public.payout_earnings_allocations
+      ADD CONSTRAINT payout_earnings_allocations_professional_earning_id_fkey
+      FOREIGN KEY (professional_earning_id)
+      REFERENCES public.professional_provider_earnings(id);
+  END IF;
+END;
+$migration$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_professional_earning_alloc
   ON public.payout_earnings_allocations(payout_request_id, professional_earning_id)
   WHERE professional_earning_id IS NOT NULL;
 
 DROP POLICY IF EXISTS payout_requests_select_talent_or_admin ON public.payout_requests;
+DROP POLICY IF EXISTS payout_requests_select_beneficiary_or_admin ON public.payout_requests;
 CREATE POLICY payout_requests_select_beneficiary_or_admin
 ON public.payout_requests FOR SELECT TO authenticated
 USING (
@@ -47,6 +72,7 @@ USING (
 );
 
 DROP POLICY IF EXISTS payout_earnings_alloc_talent_or_admin ON public.payout_earnings_allocations;
+DROP POLICY IF EXISTS payout_earnings_alloc_beneficiary_or_admin ON public.payout_earnings_allocations;
 CREATE POLICY payout_earnings_alloc_beneficiary_or_admin
 ON public.payout_earnings_allocations FOR SELECT TO authenticated
 USING (

@@ -220,6 +220,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                   {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : mode === 'offline' ? 'Offline' : mode === 'hybrid' ? 'Online & Offline' : mode}</span>)}
                   {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
+                {/* Fixed-price checkout stays gated until shared booking/payment consumers are production-ready. */}
                 {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" disabled aria-disabled="true" className="inline-flex min-h-10 cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 px-4 text-xs font-extrabold text-slate-500">Pesan Sekarang</button><p className="mt-1 text-[10px] leading-4 text-slate-500">Segera tersedia setelah pembayaran, perlindungan booking, dan riwayat pesanan terintegrasi.</p></div>}
               </div>
               <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400"/>

@@ -82,7 +82,20 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
       await load(page);
       await onAccountsChanged?.();
     } catch (err: any) {
-      setError(err?.message || 'Penghapusan akun gagal.');
+      let actionError = err?.message || 'Penghapusan akun gagal.';
+      // Supabase FunctionsHttpError carries the Edge Function response body.
+      // Show the database's real safety reason instead of the generic non-2xx text.
+      if (err?.context && typeof err.context.clone === 'function') {
+        try {
+          const responseBody = await err.context.clone().json();
+          if (typeof responseBody?.error === 'string' && responseBody.error.trim()) {
+            actionError = responseBody.error;
+          }
+        } catch {
+          // Keep the original error when the response is not JSON.
+        }
+      }
+      setError(actionError);
     } finally {
       setSingleDeleteId(null);
     }

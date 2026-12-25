@@ -12,12 +12,6 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
-const countRows = async (query: any) => {
-  const { count, error } = await query;
-  if (error) throw error;
-  return count ?? 0;
-};
-
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method tidak diizinkan.' }, 405);

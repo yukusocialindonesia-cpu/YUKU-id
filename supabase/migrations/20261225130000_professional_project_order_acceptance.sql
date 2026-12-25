@@ -113,12 +113,12 @@ begin
 
   insert into public.professional_project_orders
     (quote_request_id, service_id, customer_id, provider_id, customer_brief, agreed_amount, offer_message,
-     project_deliverables, included_revisions, acceptance_criteria)
+     project_deliverables, included_revisions, acceptance_criteria, status)
   values
     (v_quote.id, v_quote.service_id, v_quote.customer_id, v_quote.provider_id,
      v_quote.customer_brief, v_quote.offer_amount, v_quote.offer_message,
      coalesce(v_project_deliverables, ARRAY[]::text[]), coalesce(v_included_revisions,0),
-     v_acceptance_criteria)
+     v_acceptance_criteria, 'awaiting_payment_activation')
   on conflict (quote_request_id) do update
     set quote_request_id = excluded.quote_request_id
   returning id into v_order_id;

@@ -64,6 +64,7 @@ Deno.serve(async (req: Request) => {
         .from('users')
         .select('id,email,full_name,phone_number,role,account_status,created_at', { count: 'exact' })
         .in('role', ['customer', 'talent'])
+        .is('deleted_at', null)
         .not('email', 'like', 'deleted+%@accounts.yuku.invalid')
         .order('created_at', { ascending: false })
         .order('id', { ascending: true })
@@ -88,67 +89,45 @@ Deno.serve(async (req: Request) => {
 
       const { data: target, error: targetError } = await serviceClient
         .from('users')
-        .select('id,email,role')
+        .select('id,email,role,deleted_at')
         .eq('id', targetUserId)
         .maybeSingle();
       if (targetError) return json({ error: 'Data akun target gagal diverifikasi.' }, 500);
-      if (!target || !['customer', 'talent'].includes(target.role)) {
+      if (!target || target.deleted_at || !['customer', 'talent'].includes(target.role)) {
         return json({ error: 'Akun Customer/Talent tidak ditemukan.' }, 404);
       }
       if (confirmation !== `HAPUS ${target.email}`) {
         return json({ error: 'Konfirmasi penghapusan tidak cocok.' }, 400);
       }
 
-      // The database RPC is the authoritative gate: it checks active bookings,
-      // unsettled payments/refunds, open disputes, payout liabilities, and
-      // retained cancellation cases while holding database row locks. Do not
-      // block deletion merely because a user has ordinary completed history.
-      // The database function repeats the critical financial, booking,
-      // dispute, referral, payout and Super Admin checks under row locks.
+      // The database RPC atomically disables login and anonymizes the account.
+      // It intentionally preserves all booking, payment, refund, cancellation,
+      // payout, referral and audit history instead of deleting FK-dependent rows.
       const { data: purgeResult, error: purgeError } = await serviceClient.rpc(
         'purge_customer_talent_account',
         { p_actor_id: authData.user.id, p_user_id: targetUserId },
       );
       if (purgeError || purgeResult?.success !== true || purgeResult?.deleted_accounts !== 1) {
-        return json({
-          error: purgeError?.message || 'Penghapusan database tidak selesai. Akun tidak boleh dianggap terhapus.',
-        }, 409);
+        const message = purgeError?.message || 'Penghapusan akun tidak selesai.';
+        const isSafetyBlock = purgeError?.code === 'P0001';
+        return json({ success: false, blocked: isSafetyBlock, error: message }, isSafetyBlock ? 200 : 409);
       }
 
-      // Public account data is purged transactionally before removing the Auth
-      // identity. Keep the audit row if Auth finalization needs manual recovery.
-      const { error: authDeleteError } = await serviceClient.auth.admin.deleteUser(targetUserId);
-      if (authDeleteError) {
-        return json({
-          success: false,
-          partial: true,
-          cleanupLogId: purgeResult.cleanup_log_id,
-          error: 'Data akun YUKU sudah dihapus, tetapi penghapusan login Auth gagal. Perlu penyelesaian Auth oleh Admin teknis.',
-        }, 500);
-      }
-
-      const { error: auditUpdateError } = await serviceClient
-        .from('admin_audit_logs')
-        .update({
-          new_data: {
-            deleted_accounts: 1,
-            deleted_dependent_rows: purgeResult.deleted_dependent_rows ?? 0,
-            auth_cleanup_complete: true,
-          },
-        })
-        .eq('id', purgeResult.cleanup_log_id)
-        .eq('admin_user_id', authData.user.id);
-      if (auditUpdateError) {
-        return json({
-          success: true,
-          partial: true,
-          message: 'Akun dan login berhasil dihapus. Pembaruan status audit perlu diperiksa Admin teknis.',
-        }, 200);
+      let storageCleanupWarning: string | null = null;
+      const storageCleanup = purgeResult.storage_cleanup;
+      if (storageCleanup?.bucket && Array.isArray(storageCleanup.paths) && storageCleanup.paths.length > 0) {
+        const { error: storageError } = await serviceClient.storage
+          .from(storageCleanup.bucket)
+          .remove(storageCleanup.paths.filter((path: unknown): path is string => typeof path === 'string' && path.length > 0));
+        if (storageError) storageCleanupWarning = ' Dokumen identitas di penyimpanan perlu dibersihkan manual.';
       }
 
       return json({
         success: true,
-        message: `Akun ${target.email} berhasil dihapus dari YUKU.`,
+        message: storageCleanupWarning
+          ? `Akun ${target.email} berhasil dihapus dan riwayat tetap tersimpan.${storageCleanupWarning}`
+          : `Akun ${target.email} berhasil dihapus. Login dinonaktifkan dan riwayat transaksi tetap tersimpan.`,
+        partial: Boolean(storageCleanupWarning),
       });
     }
 

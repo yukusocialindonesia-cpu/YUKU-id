@@ -67,6 +67,31 @@ BEGIN
     RAISE EXCEPTION 'Required Activity lifecycle triggers are disabled: %', array_to_string(v_disabled, ', ');
   END IF;
 
+
+  -- Activity-only trigger functions must branch on booking kind before
+  -- reading nullable Activity fields or legacy Talent tables.
+  FOR v_required IN
+    SELECT * FROM (VALUES
+      ('public.enforce_activity_category_booking_mode()', 'booking_kind'),
+      ('public.enforce_talent_booking_availability()', 'booking_kind'),
+      ('public.enforce_talent_minimum_booking_hours()', 'booking_kind'),
+      ('private.guard_booking_talent_availability()', 'booking_kind'),
+      ('public.enforce_booking_talent_service_mode()', 'booking_kind'),
+      ('public.enforce_booking_session_start_window()', 'professional_schedule_start_at'),
+      ('public.enforce_talent_booking_acceptance_window()', 'professional_schedule_start_at')
+    ) AS required(function_signature, required_fragment)
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM pg_proc p
+      JOIN pg_namespace n ON n.oid = p.pronamespace
+      WHERE (n.nspname || '.' || p.proname || '()') = v_required.function_signature
+        AND pg_get_functiondef(p.oid) ILIKE '%' || v_required.required_fragment || '%'
+        AND pg_get_functiondef(p.oid) ILIKE '%professional_service%'
+    ) THEN
+      RAISE EXCEPTION 'Professional kind-aware trigger branch missing in %', v_required.function_signature;
+    END IF;
+  END LOOP;
+
   -- Fail-closed gates must remain enabled until the dedicated Professional
   -- booking and downstream lifecycle have passed end-to-end regression.
   FOR v_required IN

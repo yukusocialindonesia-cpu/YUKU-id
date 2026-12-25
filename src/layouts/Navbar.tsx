@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     ? accessSnapshot.capabilities.talent?.status === 'approved'
     : userRole === 'talent';
   const adminWorkspaceAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0));
+  const adminBookingAvailable = Boolean(adminAccess && (adminAccess.isSuperAdmin || adminAccess.permissions.includes('booking')));
 
 
 
@@ -43,7 +44,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         { label: 'Beranda', href: '/' },
         { label: 'Teman', href: '/talent' },
         { label: 'Komunitas', href: '/komunitas' },
-        { label: 'Pesanan', href: '/riwayat-booking' },
+        ...(adminWorkspaceAvailable
+          ? [{ label: adminBookingAvailable ? 'Kelola Pesanan' : 'Panel Admin', href: (adminBookingAvailable ? '/admin/pesanan' : '/admin') as AppRoute }]
+          : [{ label: 'Pesanan', href: '/riwayat-booking' as AppRoute }]),
         { label: 'Profil', href: '/profil-saya' },
       ]
     : [

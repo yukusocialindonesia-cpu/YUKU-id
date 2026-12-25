@@ -44,6 +44,7 @@ import { getReportCategoryLabel, getReportStatusMeta } from '../utils/reportHelp
 import { QrisAdminPanel } from '../components/booking/QrisAdminPanel';
 import { BankTransferAdminPanel } from '../components/booking/BankTransferAdminPanel';
 import { ProfessionalPayoutDestinationPanel } from '../components/professional/ProfessionalPayoutDestinationPanel';
+import { AdminProfessionalProjectPaymentQueue } from '../components/admin/AdminProfessionalProjectPaymentQueue';
 import { BrandingAdminPanel } from '../components/admin/BrandingAdminPanel';
 import { HomeAppearanceAdminPanel } from '../components/admin/HomeAppearanceAdminPanel';
 import { WelcomePopupAdminPanel } from '../components/admin/WelcomePopupAdminPanel';
@@ -2021,6 +2022,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {activeTab === 'payouts' && (
           <div className="space-y-4">
             <ProfessionalPayoutDestinationPanel mode="finance" />
+            <AdminProfessionalProjectPaymentQueue />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 {[

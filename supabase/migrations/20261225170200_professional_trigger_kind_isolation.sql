@@ -51,6 +51,18 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  SELECT EXISTS (
+    SELECT 1 FROM public.talent_availability ta
+    WHERE ta.talent_id = NEW.talent_id
+  ) INTO v_has_any_schedule;
+
+  -- Preserve the established Activity behavior: no configured availability
+  -- rows means open booking, not an implicit block. Professional bookings use
+  -- their separate private schedule ledger.
+  IF NOT v_has_any_schedule THEN
+    RETURN NEW;
+  END IF;
+
   SELECT public.indonesia_timezone_for_city(tp.city)
     INTO v_timezone
   FROM public.talent_profiles tp
@@ -63,14 +75,6 @@ BEGIN
 
   IF v_start_local::date <> v_end_local::date THEN
     RAISE EXCEPTION 'Booking tidak dapat melewati tengah malam karena jadwal Talent menggunakan slot harian.';
-  END IF;
-
-  SELECT EXISTS (
-    SELECT 1 FROM public.talent_availability ta
-    WHERE ta.talent_id = NEW.talent_id
-  ) INTO v_has_any_schedule;
-  IF NOT v_has_any_schedule THEN
-    RAISE EXCEPTION 'Talent belum mengatur jadwal ketersediaan.';
   END IF;
 
   SELECT EXISTS (

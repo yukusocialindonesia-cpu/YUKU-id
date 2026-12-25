@@ -404,10 +404,18 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         throw new Error(data?.message || 'Penawaran belum dapat disetujui. Muat ulang data dan coba lagi.');
       }
 
+      if (!data.project_order_id) {
+        throw new Error('Penawaran disetujui, tetapi nomor pesanan proyek tidak diterima. Muat ulang halaman atau hubungi Admin YUKU.');
+      }
+
       setProfessionalQuotes((items) =>
         items.map((item) => item.id === quote.id ? { ...item, status: 'accepted' } : item)
       );
-      setSuccessMsg('Harga penawaran disetujui. Booking dan pembayaran belum dibuat; YUKU masih menyelesaikan integrasi transaksi jasa profesional.');
+
+      // Refresh the already-mounted project-order panel so the newly created
+      // order and its QRIS checkout action appear immediately after acceptance.
+      window.dispatchEvent(new Event('yuku-professional-project-orders-refresh'));
+      setSuccessMsg('Penawaran disetujui. Pesanan proyek sudah dibuat; lanjutkan pembayaran QRIS pada bagian Pesanan Proyek Profesional di halaman ini.');
     } catch (error: unknown) {
       setErrorMsg(error instanceof Error ? error.message : 'Penawaran belum berhasil disetujui. Silakan coba lagi.');
     } finally {

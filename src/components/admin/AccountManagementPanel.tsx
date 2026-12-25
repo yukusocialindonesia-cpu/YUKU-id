@@ -30,7 +30,6 @@ export const AccountManagementPanel: React.FC = () => {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [singleDeleteId, setSingleDeleteId] = useState<string | null>(null);
-  const [singleDeleteConfirmId, setSingleDeleteConfirmId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 

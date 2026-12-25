@@ -913,7 +913,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
             {quote.offer_amount !== null && <div className="mt-3 rounded-lg bg-violet-50 p-3"><p className="text-sm font-extrabold text-violet-900">Rp {Number(quote.offer_amount).toLocaleString('id-ID')}</p><p className="mt-1 whitespace-pre-wrap text-xs text-violet-800">{quote.offer_message}</p></div>}
             {quote.status === 'offered' && <button type="button" disabled={quoteActionId !== null} onClick={() => void handleAcceptProfessionalQuote(quote)} className="mt-3 min-h-10 w-full rounded-lg bg-[#6819C8] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{quoteActionId === quote.id ? 'Memproses...' : 'Setujui Harga Penawaran'}</button>}
             {['requested','offered'].includes(quote.status) && <button type="button" disabled={quoteActionId !== null} onClick={() => void handleWithdrawProfessionalQuote(quote)} className="mt-2 min-h-9 w-full rounded-lg border border-slate-200 px-3 py-2 text-[10px] font-bold text-slate-600 disabled:opacity-50">Batalkan permintaan</button>}
-            {quote.status === 'accepted' && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-900">Harga sudah disetujui, tetapi ini belum menjadi booking dan belum ada pembayaran. Jangan mulai pekerjaan atau mengirim pembayaran di luar alur resmi YUKU.</p>}
+            {quote.status === 'accepted' && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] leading-relaxed text-amber-900">Pesanan proyek sudah dibuat. Lanjutkan pembayaran QRIS pada bagian Pesanan Proyek Profesional di halaman ini. Penyedia baru dapat mulai bekerja setelah Finance memverifikasi pembayaran.</p>}
           </article>)}</div>
         </section>}
 

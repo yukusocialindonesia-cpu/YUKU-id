@@ -766,9 +766,9 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     <main className="yuku-merchant-center w-full min-w-0 min-h-[70vh] bg-[var(--yuku-canvas)] px-4 py-7 sm:py-10">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button onClick={() => onNavigate('/')} className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 hover:text-purple-950"><ArrowLeft className="h-4 w-4" /> Kembali ke Beranda</button>{businesses.length > 0 && !showCreateBusinessForm && <button type="button" onClick={() => { setBusinessName(''); setDescription(''); setCategory(''); setPhone(''); setWebsite(''); setShowCreateBusinessForm(true); }} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4" /> Tambah Bisnis</button>}</div>
-        <div className="mb-7 rounded-3xl bg-gradient-to-br from-[#261044] via-[#45206f] to-[#741c70] p-5 text-white shadow-xl sm:p-8">
+        <div className="mb-7 rounded-3xl bg-[#6819C8] p-5 text-white shadow-sm sm:p-8">
           <div className="flex items-start gap-4">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-fuchsia-200" /></div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-purple-100" /></div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-200">YUKU Business Ecosystem</p>
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">Merchant Center</h1>

@@ -337,6 +337,13 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                     {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Daftar Talent</button>}
                   </div>
                 </div>}
+                {(merchantAvailable || professionalStatus === 'approved') && <div className="rounded-xl border border-[#EAE6EF] p-3">
+                  <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha dan Jasa</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Merchant Center</button>}
+                    {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
+                  </div>
+                </div>}
             </section>
 
             <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Ganti Kata Sandi</button>

@@ -21,7 +21,7 @@ interface PreflightCheck {
   manualReview?: boolean;
 }
 interface AccountPreflight {
-  status: 'blocked' | 'manual_review_required';
+  status: 'blocked' | 'manual_review_required' | 'eligible';
   blockers: number;
   manualReviews: number;
   checks: PreflightCheck[];
@@ -109,8 +109,8 @@ export const AccountManagementPanel: React.FC = () => {
 
   const beginSingleDelete = (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0) {
-      setError('Penghapusan permanen saat ini dinonaktifkan. Selesaikan seluruh kewajiban dan tinjauan manual terlebih dahulu.');
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0) {
+      setError('Akun belum dapat dihapus karena masih memiliki kewajiban aktif. Selesaikan kewajiban yang ditampilkan terlebih dahulu.');
       return;
     }
     setError(null);
@@ -119,8 +119,8 @@ export const AccountManagementPanel: React.FC = () => {
 
   const deleteOneAccount = async (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 || singleDeleteConfirmId !== account.id) {
-      setError('Penghapusan permanen belum diizinkan. Periksa kembali kelayakan akun dan status pengaman penghapusan.');
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || singleDeleteConfirmId !== account.id) {
+      setError('Akun belum dapat dihapus. Muat ulang pemeriksaan dan selesaikan kewajiban aktif jika ada.');
       return;
     }
     const confirmation = `HAPUS ${account.email}`;
@@ -257,7 +257,7 @@ export const AccountManagementPanel: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h5 className="text-xs font-black text-slate-900">Hasil pemeriksaan kelayakan</h5>
                       <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${preflight.blockers > 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}`}>
-                        {preflight.blockers > 0 ? `${preflight.blockers} penghalang` : 'Perlu tinjauan manual'}
+                        {preflight.blockers > 0 ? `${preflight.blockers} kewajiban aktif` : preflight.permanentDeletionEnabled ? 'Siap dihapus' : 'Belum siap dihapus'}
                       </span>
                     </div>
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -269,19 +269,18 @@ export const AccountManagementPanel: React.FC = () => {
                       ))}
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
-                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 ? (
-                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan permanen dinonaktifkan. {preflight.blockers > 0 ? `${preflight.blockers} kewajiban/penghalang masih ditemukan. ` : ''}{preflight.manualReviews > 0 ? `${preflight.manualReviews} catatan memerlukan tinjauan manual. ` : ''}Jangan hapus akun sampai proses retensi, kewajiban, dan audit dinyatakan aman.</p>
+                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 ? (
+                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan belum dapat dilakukan karena masih ada kewajiban aktif. Selesaikan booking, pembayaran, refund, payout, atau sengketa yang ditampilkan terlebih dahulu.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
-                        <p className="text-[11px] leading-relaxed text-slate-700">Akun akan dihapus dari YUKU. Data pribadi, dokumen KTP/selfie, dan media profil akan dihapus atau dianonimkan. Riwayat booking, transaksi, saldo, refund, dan audit tetap dipertahankan.</p>
+                        <p className="text-[11px] leading-relaxed text-slate-700">Akun ini siap dihapus. Penghapusan dilakukan satu akun per tindakan; kewajiban keuangan aktif tetap dilindungi.</p>
                         {singleDeleteConfirmId !== account.id ? (
                           <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
                             <Trash2 className="h-4 w-4" /> Hapus akun & data pribadi
                           </button>
                         ) : (
                           <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
-                            <p className="text-[11px] font-bold text-rose-900">Hapus akun {account.email} secara permanen dari aplikasi? Data pribadi akan dihapus/dianonimkan; riwayat transaksi tetap disimpan.</p>
-                            {preflight.manualReviews > 0 && <p className="text-[11px] text-amber-800">Ada {preflight.manualReviews} catatan yang perlu ditinjau. Pastikan akun ini memang data percobaan sebelum melanjutkan.</p>}
+                            <p className="text-[11px] font-bold text-rose-900">Hapus akun {account.email} secara permanen dari aplikasi? Pemeriksaan server akan dijalankan ulang sebelum penghapusan.</p>
                             <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null } className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
                               {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                               {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun'}

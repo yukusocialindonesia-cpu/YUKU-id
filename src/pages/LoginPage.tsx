@@ -81,10 +81,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
           }
         }
 
-        // Metadata hanya menjadi penanda niat onboarding, bukan sumber otorisasi.
-        // Role/akses tetap diverifikasi dari public.users dan RPC become_talent().
-        // registration_type adalah sumber utama. Metadata hanya dipakai untuk akun legacy
-        // yang dibuat sebelum identitas pendaftaran tersimpan di database.
+        // Metadata dan localStorage hanya menjadi penanda tujuan navigasi onboarding,
+        // bukan sumber otorisasi. Hak akses tetap diperiksa oleh database/RLS.
+        // Baca metadata untuk semua akun agar alur tetap pulih ketika konfirmasi email
+        // tidak membuat sesi otomatis atau penyimpanan lokal tidak tersedia.
         const isLegacyRegistration = userRow.registration_type === 'legacy';
         const requestedTalentOnboarding =
           userRow.registration_type === 'talent' ||
@@ -100,11 +100,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
 
         const requestedMerchantOnboarding =
           userRow.registration_type === 'merchant_partner' ||
-          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'merchant_partner') ||
+          data.user.user_metadata?.onboarding_intent === 'merchant_partner' ||
           transientOnboardingIntent === 'merchant_partner';
         const requestedProfessionalOnboarding =
           userRow.registration_type === 'professional_provider' ||
-          (isLegacyRegistration && data.user.user_metadata?.onboarding_intent === 'professional_provider') ||
+          data.user.user_metadata?.onboarding_intent === 'professional_provider' ||
           transientOnboardingIntent === 'professional_provider';
 
         const targetRoute: AppRoute =
@@ -169,7 +169,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
             Masuk ke Akun YUKU
           </h1>
           <p className="text-xs text-slate-500">
-            Masuk untuk mengelola jadwal teman aktivitas atau profil Talent-mu.
+            Masuk untuk memesan layanan atau melanjutkan pendaftaran sebagai penyedia YUKU.
           </p>
         </div>
 

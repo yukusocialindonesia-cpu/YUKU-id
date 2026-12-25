@@ -64,18 +64,16 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
       if (error) {
         setErrorMsg(translateAuthError(error));
       } else {
-        // Penanda onboarding mengarahkan pengguna ke proses pendaftaran yang dipilih.
-        // Hapus setelah akun berhasil dibuat agar kunjungan berikutnya ke /register
-        // tetap menjadi halaman pendaftaran Pelanggan.
+        // Simpan pilihan onboarding sampai benar-benar dikonsumsi setelah login
+        // atau konfirmasi email. Ini penting bila konfirmasi email tidak membuat sesi
+        // otomatis; pengguna tetap kembali ke formulir yang dipilih, bukan dashboard umum.
+        // Pendaftaran biasa tidak membawa intent khusus.
         try {
-          // Keep the Merchant intent until sign-in or the post-confirmation
-          // onboarding redirect consumes it. This also supports existing accounts
-          // when Supabase deliberately returns a non-enumerating sign-up response.
-          if (onboardingIntent && onboardingIntent !== 'merchant_partner') {
+          if (onboardingIntent === 'customer') {
             localStorage.removeItem('yuku_onboarding_intent');
           }
         } catch {
-          // Penyimpanan lokal mungkin tidak tersedia; metadata akun tetap membawa niat onboarding.
+          // Metadata akun tetap menjadi penanda navigasi cadangan.
         }
         setIsRegistered(true);
       }

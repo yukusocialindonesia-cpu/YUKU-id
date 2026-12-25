@@ -39,5 +39,11 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public.get_my_professional_project_orders() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_my_professional_project_orders() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.create_professional_fixed_price_order(uuid, timestamptz, integer, text, text) TO authenticated;
-REVOKE EXECUTE ON FUNCTION public.create_professional_fixed_price_order(uuid, timestamptz, integer, text, text) FROM PUBLIC, anon;
+DO $migration$
+BEGIN
+  IF to_regprocedure('public.create_professional_fixed_price_order(uuid,timestamp with time zone,integer,text,text)') IS NOT NULL THEN
+    GRANT EXECUTE ON FUNCTION public.create_professional_fixed_price_order(uuid, timestamptz, integer, text, text) TO authenticated;
+    REVOKE EXECUTE ON FUNCTION public.create_professional_fixed_price_order(uuid, timestamptz, integer, text, text) FROM PUBLIC, anon;
+  END IF;
+END
+$migration$;

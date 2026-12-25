@@ -1,7 +1,7 @@
 /* Android-native customer profile presentation; forms and save behavior untouched. */
 html.native-app .yuku-app-profile{min-height:100%;padding:12px 12px calc(92px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;color:#292333}
 html.native-app .yuku-app-profile>.mx-auto{max-width:680px}
-html.native-app .yuku-app-profile :is(section,form) :is(.rounded-2xl,.rounded-\\[24px\\]){box-shadow:0 2px 10px rgba(38,18,58,.045)}
+html.native-app .yuku-app-profile :is(section,form) :is(.rounded-2xl,.rounded-\[24px\]){box-shadow:0 2px 10px rgba(38,18,58,.045)}
 html.native-app .yuku-app-profile :is(button,input,select,textarea){touch-action:manipulation}
 html.native-app .yuku-app-profile :is(input,select,textarea){min-height:42px;font-size:14px}
 html.native-app .yuku-app-profile button{min-height:40px}

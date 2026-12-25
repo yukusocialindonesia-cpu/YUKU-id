@@ -110,7 +110,7 @@ export const AccountManagementPanel: React.FC = () => {
   const beginSingleDelete = (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
     if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0) {
-      setError('Penghapusan permanen saat ini dinonaktifkan. Selesaikan seluruh kewajiban dan tinjauan manual terlebih dahulu.');
+      setError('Akun belum dapat dihapus karena masih memiliki kewajiban aktif. Selesaikan kewajiban yang ditampilkan terlebih dahulu.');
       return;
     }
     setError(null);
@@ -120,7 +120,7 @@ export const AccountManagementPanel: React.FC = () => {
   const deleteOneAccount = async (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
     if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || singleDeleteConfirmId !== account.id) {
-      setError('Penghapusan permanen belum diizinkan. Periksa kembali kelayakan akun dan status pengaman penghapusan.');
+      setError('Akun belum dapat dihapus. Muat ulang pemeriksaan dan selesaikan kewajiban aktif jika ada.');
       return;
     }
     const confirmation = `HAPUS ${account.email}`;
@@ -273,7 +273,7 @@ export const AccountManagementPanel: React.FC = () => {
                       <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan belum dapat dilakukan karena masih ada kewajiban aktif. Selesaikan booking, pembayaran, refund, payout, atau sengketa yang ditampilkan terlebih dahulu.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
-                        <p className="text-[11px] leading-relaxed text-slate-700">Akun dan data terkait hanya dapat dihapus jika pemeriksaan memastikan tidak ada booking, transaksi, saldo, refund, sengketa, dokumen identitas, atau catatan audit yang wajib dipertahankan. Penghapusan dilakukan satu akun per tindakan.</p>
+                        <p className="text-[11px] leading-relaxed text-slate-700">Akun ini siap dihapus. Penghapusan dilakukan satu akun per tindakan; kewajiban keuangan aktif tetap dilindungi.</p>
                         {singleDeleteConfirmId !== account.id ? (
                           <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
                             <Trash2 className="h-4 w-4" /> Hapus akun & data pribadi

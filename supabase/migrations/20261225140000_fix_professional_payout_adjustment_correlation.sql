@@ -3,6 +3,7 @@
 -- bind to the inner adjustment row instead of the outer earning row.
 BEGIN;
 
+CREATE OR REPLACE FUNCTION public.allocate_payout_earnings_after_insert()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER

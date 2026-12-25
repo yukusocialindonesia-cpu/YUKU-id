@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Timezone } from '../../lib/professionalOrders';
 import { professionalOrders } from '../../lib/professionalOrders';
+import { supabase } from '../../lib/supabase';
 
 type Props = {
   serviceId: string;
@@ -8,6 +9,7 @@ type Props = {
   rateAmount: number;
   dailyStartTime?: string;
   onCreated: (orderId: string) => void;
+  onRequireLogin: () => void;
   onCancel: () => void;
 };
 
@@ -20,7 +22,7 @@ const LABEL = { per_session: 'sesi', per_hour: 'jam', per_day: 'hari' } as const
 const api = professionalOrders();
 
 export const BookNowForm: React.FC<Props> = ({
-  serviceId, pricingUnit, rateAmount, dailyStartTime, onCreated, onCancel,
+  serviceId, pricingUnit, rateAmount, dailyStartTime, onCreated, onRequireLogin, onCancel,
 }) => {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
@@ -43,6 +45,15 @@ export const BookNowForm: React.FC<Props> = ({
     const start = new Date(`${date}T${clock}:00${OFFSET[timezone]}`);
     if (!Number.isFinite(start.getTime()) || start.getTime() < Date.now() + 30 * 60 * 1000) {
       setError('Pilih jadwal minimal 30 menit dari sekarang.');
+      return;
+    }
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError) {
+      setError('Sesi login belum dapat diverifikasi. Silakan coba lagi.');
+      return;
+    }
+    if (!authData.user) {
+      onRequireLogin();
       return;
     }
     setBusy(true);

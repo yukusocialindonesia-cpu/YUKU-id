@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, Search, ShieldAlert, Trash2, UserCheck, UserX } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, RefreshCw, Search, ShieldAlert, Trash2, UserCheck, UserX } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 type ManagedRole = 'customer' | 'talent';
@@ -13,22 +13,6 @@ interface ManagedAccount {
   account_status: AccountStatus;
   created_at: string;
 }
-interface PreflightCheck {
-  key: string;
-  label: string;
-  count: number;
-  blocker: boolean;
-  manualReview?: boolean;
-}
-interface AccountPreflight {
-  status: 'blocked' | 'manual_review_required' | 'eligible';
-  blockers: number;
-  manualReviews: number;
-  checks: PreflightCheck[];
-  permanentDeletionEnabled: boolean;
-  note: string;
-}
-
 const statusLabels: Record<AccountStatus, string> = {
   pending_verification: 'Menunggu verifikasi',
   active: 'Aktif',
@@ -44,11 +28,8 @@ export const AccountManagementPanel: React.FC = () => {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [preflightId, setPreflightId] = useState<string | null>(null);
-  const [preflightResults, setPreflightResults] = useState<Record<string, AccountPreflight>>({});
   const [error, setError] = useState<string | null>(null);
   const [singleDeleteId, setSingleDeleteId] = useState<string | null>(null);
-  const [singleDeleteConfirmId, setSingleDeleteConfirmId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const loadRequestIdRef = useRef(0);
 
@@ -85,65 +66,22 @@ export const AccountManagementPanel: React.FC = () => {
     );
   }, [accounts, search]);
 
-  const runPreflight = async (account: ManagedAccount) => {
-    setPreflightId(account.id);
-    setError(null);
-    try {
-      const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
-        body: { action: 'preflight', userId: account.id },
-      });
-      if (invokeError) throw invokeError;
-      if (!data?.success || !data.preflight) throw new Error(data?.error || 'Pemeriksaan kelayakan gagal.');
-      setPreflightResults((current) => ({ ...current, [account.id]: data.preflight as AccountPreflight }));
-    } catch (err: any) {
-      setError(err?.message || 'Pemeriksaan tidak lengkap. Jangan proses penghapusan akun.');
-      setPreflightResults((current) => {
-        const next = { ...current };
-        delete next[account.id];
-        return next;
-      });
-    } finally {
-      setPreflightId(null);
-    }
-  };
-
-  const beginSingleDelete = (account: ManagedAccount) => {
-    const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0) {
-      setError('Akun belum dapat dihapus karena masih memiliki kewajiban aktif. Selesaikan kewajiban yang ditampilkan terlebih dahulu.');
-      return;
-    }
-    setError(null);
-    setSingleDeleteConfirmId(account.id);
-  };
-
   const deleteOneAccount = async (account: ManagedAccount) => {
-    const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || singleDeleteConfirmId !== account.id) {
-      setError('Akun belum dapat dihapus. Muat ulang pemeriksaan dan selesaikan kewajiban aktif jika ada.');
-      return;
-    }
-    const confirmation = `HAPUS ${account.email}`;
-
+    const confirmed = window.confirm(`Hapus akun ${account.email} secara permanen dari YUKU? Tindakan ini tidak dapat dibatalkan.`);
+    if (!confirmed) return;
     setSingleDeleteId(account.id);
     setError(null);
     setMessage(null);
     try {
       const { data, error: invokeError } = await supabase.functions.invoke('account-management', {
-        body: { action: 'delete_one', userId: account.id, confirmation },
+        body: { action: 'delete_one', userId: account.id, confirmation: `HAPUS ${account.email}` },
       });
       if (invokeError) throw invokeError;
       if (!data?.success) throw new Error(data?.error || 'Penghapusan akun gagal.');
       setMessage(data.message || `Akun ${account.email} berhasil dihapus.`);
-      setSingleDeleteConfirmId(null);
-      setPreflightResults((current) => {
-        const next = { ...current };
-        delete next[account.id];
-        return next;
-      });
       await load(page);
     } catch (err: any) {
-      setError(err?.message || 'Penghapusan akun gagal. Periksa status proses sebelum mencoba kembali.');
+      setError(err?.message || 'Penghapusan akun gagal.');
     } finally {
       setSingleDeleteId(null);
     }
@@ -168,11 +106,6 @@ export const AccountManagementPanel: React.FC = () => {
       if (invokeError) throw invokeError;
       if (!data?.success) throw new Error(data?.error || 'Status akun gagal diperbarui.');
       setMessage(data.message || 'Status akun berhasil diperbarui.');
-      setPreflightResults((current) => {
-        const next = { ...current };
-        delete next[account.id];
-        return next;
-      });
       await load();
     } catch (err: any) {
       const actionError = err?.message || 'Gagal memperbarui status akun.';
@@ -191,7 +124,7 @@ export const AccountManagementPanel: React.FC = () => {
           <div>
             <h3 className="text-sm font-black text-slate-900">Manajemen Akun Member & Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Menu ini hanya tersedia untuk Super Admin. Hapus akun akan menonaktifkan login, menghapus data identitas pribadi dan dokumen, serta menyembunyikan profil. Riwayat transaksi dan audit tetap dipertahankan.
+              Menu ini hanya tersedia untuk Super Admin. Hapus akun menghapus akses akun Customer/Talent. Catatan transaksi dan audit keuangan tetap mengikuti aturan penyimpanan YUKU.
             </p>
           </div>
         </div>
@@ -237,8 +170,8 @@ export const AccountManagementPanel: React.FC = () => {
                     <p className="mt-0.5 text-[11px] text-slate-400">Bergabung {new Date(account.created_at).toLocaleDateString('id-ID')}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
-                    <button onClick={() => void runPreflight(account)} disabled={preflightId !== null || busyId !== null} className="inline-flex items-center gap-1.5 min-h-11 rounded-xl bg-purple-50 px-3 py-2 text-[11px] font-bold text-purple-700 disabled:opacity-50">
-                      {preflightId === account.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ClipboardCheck className="h-3.5 w-3.5" />} Periksa kelayakan
+                    <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null} className="inline-flex items-center gap-1.5 min-h-11 rounded-xl bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 disabled:opacity-50">
+                      {singleDeleteId === account.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />} Hapus akun
                     </button>
                     {account.account_status === 'active' || account.account_status === 'pending_verification' ? (
                       <button onClick={() => void changeStatus(account, 'suspended')} disabled={busyId !== null} className="inline-flex items-center gap-1.5 min-h-11 rounded-xl bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 disabled:opacity-50">
@@ -252,46 +185,6 @@ export const AccountManagementPanel: React.FC = () => {
                   </div>
                 </div>
 
-                {preflight && (
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h5 className="text-xs font-black text-slate-900">Hasil pemeriksaan kelayakan</h5>
-                      <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${preflight.blockers > 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}`}>
-                        {preflight.blockers > 0 ? `${preflight.blockers} kewajiban aktif` : preflight.permanentDeletionEnabled ? 'Siap dihapus' : 'Belum siap dihapus'}
-                      </span>
-                    </div>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {preflight.checks.map((check) => (
-                        <div key={check.key} className="flex items-start justify-between gap-3 rounded-lg bg-white px-3 py-2">
-                          <span className="text-[11px] text-slate-600">{check.label}</span>
-                          <strong className={`shrink-0 text-xs tabular-nums ${check.blocker ? 'text-rose-700' : check.manualReview && check.count > 0 ? 'text-amber-700' : 'text-slate-700'}`}>{check.count}</strong>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
-                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 ? (
-                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan belum dapat dilakukan karena masih ada kewajiban aktif. Selesaikan booking, pembayaran, refund, payout, atau sengketa yang ditampilkan terlebih dahulu.</p>
-                    ) : (
-                      <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
-                        <p className="text-[11px] leading-relaxed text-slate-700">Akun ini siap dihapus. Penghapusan dilakukan satu akun per tindakan; kewajiban keuangan aktif tetap dilindungi.</p>
-                        {singleDeleteConfirmId !== account.id ? (
-                          <button onClick={() => beginSingleDelete(account)} disabled={singleDeleteId !== null || busyId !== null} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50">
-                            <Trash2 className="h-4 w-4" /> Hapus akun & data pribadi
-                          </button>
-                        ) : (
-                          <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
-                            <p className="text-[11px] font-bold text-rose-900">Hapus akun {account.email} secara permanen dari aplikasi? Pemeriksaan server akan dijalankan ulang sebelum penghapusan.</p>
-                            <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null } className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
-                              {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-                              {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun'}
-                            </button>
-                            <button onClick={() => setSingleDeleteConfirmId(null)} disabled={singleDeleteId !== null} className="min-h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">Batal</button>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
               </article>
             );
           })}

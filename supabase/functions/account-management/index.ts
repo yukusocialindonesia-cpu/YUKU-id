@@ -12,12 +12,6 @@ const json = (body: unknown, status = 200) =>
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 
-const countRows = async (query: any) => {
-  const { count, error } = await query;
-  if (error) throw error;
-  return count ?? 0;
-};
-
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method tidak diizinkan.' }, 405);
@@ -156,74 +150,6 @@ Deno.serve(async (req: Request) => {
         success: true,
         message: `Akun ${target.email} berhasil dihapus dari YUKU.`,
       });
-    }
-
-    if (body?.action === 'preflight') {
-      const targetUserId = typeof body.userId === 'string' ? body.userId : '';
-      if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(targetUserId)) return json({ error: 'ID akun tidak valid.' }, 400);
-      const { data: target, error: targetError } = await serviceClient
-        .from('users')
-        .select('id,role,account_status')
-        .eq('id', targetUserId)
-        .maybeSingle();
-      if (targetError) return json({ error: 'Data akun target gagal diverifikasi.' }, 500);
-      if (!target || !['customer', 'talent'].includes(target.role)) return json({ error: 'Akun Customer/Talent tidak ditemukan.' }, 404);
-
-      try {
-        const isTalent = target.role === 'talent';
-        const activeBookingStatuses = ['pending_payment', 'paid_held_in_escrow', 'confirmed_by_talent', 'in_progress', 'disputed_hold'];
-        const pendingPaymentStatuses = ['pending', 'settled_held', 'disputed_hold'];
-        const pendingPayoutStatuses = ['requested', 'processing'];
-        const pendingRefundStatuses = ['requested', 'approved'];
-        const activeReportStatuses = ['open', 'investigating'];
-        const activeEarningStatuses = ['held_in_escrow', 'disputed_hold', 'available_for_payout', 'partially_paid_out'];
-        const [
-          activeBookings, pendingPayments, pendingPayouts, pendingRefunds,
-          activeReports, cancellationCases, pendingRewards, talentEarnings,
-          affiliateEarnings, reservedAllocations,
-        ] = await Promise.all([
-          countRows(serviceClient.from('bookings').select('id', { count: 'exact', head: true }).or(`customer_id.eq.${targetUserId},talent_id.eq.${targetUserId}`).in('status', activeBookingStatuses)),
-          countRows(serviceClient.from('payments').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('payment_status', pendingPaymentStatuses)),
-          isTalent ? countRows(serviceClient.from('payout_requests').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('payout_status', pendingPayoutStatuses)) : Promise.resolve(0),
-          countRows(serviceClient.from('refunds').select('id,bookings!inner(customer_id,talent_id)', { count: 'exact', head: true }).or(isTalent ? `talent_id.eq.${targetUserId}` : `customer_id.eq.${targetUserId}`, { foreignTable: 'bookings' }).in('status', pendingRefundStatuses)),
-          countRows(serviceClient.from('reports_complaints').select('id', { count: 'exact', head: true }).or(`reporter_id.eq.${targetUserId},reported_user_id.eq.${targetUserId}`).in('status', activeReportStatuses)),
-          isTalent
-            ? countRows(serviceClient.from('customer_cancellation_cases').select('id,bookings!inner(talent_id)', { count: 'exact', head: true }).eq('bookings.talent_id', targetUserId))
-            : countRows(serviceClient.from('customer_cancellation_cases').select('id', { count: 'exact', head: true }).eq('customer_id', targetUserId)),
-          countRows(serviceClient.from('referral_rewards').select('id', { count: 'exact', head: true }).eq('referrer_id', targetUserId).eq('status', 'pending_completion')),
-          isTalent ? countRows(serviceClient.from('talent_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('talent_affiliate_earnings').select('id', { count: 'exact', head: true }).eq('talent_id', targetUserId).in('status', activeEarningStatuses)) : Promise.resolve(0),
-          isTalent ? countRows(serviceClient.from('payout_earnings_allocations').select('id,talent_earnings!inner(talent_id)', { count: 'exact', head: true }).eq('talent_earnings.talent_id', targetUserId).eq('status', 'reserved')) : Promise.resolve(0),
-        ]);
-        const checks = [
-          { key: 'active_bookings', label: 'Booking aktif', count: activeBookings, blocker: activeBookings > 0 },
-          { key: 'pending_payments', label: 'Pembayaran belum diselesaikan', count: pendingPayments, blocker: pendingPayments > 0 },
-          { key: 'pending_payouts', label: 'Pencairan Talent belum selesai', count: pendingPayouts, blocker: pendingPayouts > 0 },
-          { key: 'pending_refunds', label: 'Refund belum selesai', count: pendingRefunds, blocker: pendingRefunds > 0 },
-          { key: 'active_reports', label: 'Laporan/sengketa aktif', count: activeReports, blocker: activeReports > 0 },
-          { key: 'cancellation_cases', label: 'Kasus pembatalan yang perlu dipertahankan', count: cancellationCases, blocker: cancellationCases > 0 },
-          { key: 'pending_rewards', label: 'Reward referral belum selesai', count: pendingRewards, blocker: pendingRewards > 0 },
-          { key: 'talent_earnings', label: 'Saldo/earning Talent belum selesai', count: talentEarnings, blocker: talentEarnings > 0 },
-          { key: 'affiliate_earnings', label: 'Saldo affiliate belum selesai', count: affiliateEarnings, blocker: affiliateEarnings > 0 },
-          { key: 'reserved_allocations', label: 'Alokasi payout aktif', count: reservedAllocations, blocker: reservedAllocations > 0 },
-        ];
-        const blockers = checks.filter((item) => item.blocker).length;
-        return json({
-          success: true,
-          preflight: {
-            status: blockers > 0 ? 'blocked' : 'eligible',
-            blockers,
-            manualReviews: 0,
-            checks,
-            permanentDeletionEnabled: blockers === 0,
-            note: blockers === 0
-              ? 'Akun dapat dihapus. Riwayat transaksi yang terikat akan dibersihkan sesuai aturan database; kewajiban keuangan aktif tetap dilindungi.'
-              : 'Penghapusan ditahan hanya karena kewajiban aktif yang tercantum belum diselesaikan.',
-          },
-        });
-      } catch (_error) {
-        return json({ error: 'Pemeriksaan kelayakan tidak lengkap. Demi keamanan, akun tidak boleh diproses untuk penghapusan.' }, 500);
-      }
     }
 
     if (body?.action !== 'set_status') return json({ error: 'Aksi tidak dikenal.' }, 400);

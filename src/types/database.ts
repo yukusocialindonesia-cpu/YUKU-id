@@ -369,6 +369,7 @@ export interface PayoutEarningsAllocationRow {
   payout_request_id: string; // UUID
   talent_earning_id: string | null; // UUID for booking earnings
   affiliate_earning_id: string | null; // UUID for affiliate earnings
+  professional_earning_id: string | null; // UUID for Professional provider earnings
   allocated_amount: number; // BIGINT
   status: PayoutAllocationStatus;
   created_at: string;
@@ -478,4 +479,43 @@ export interface BookingMessageRow {
   message: string;
   is_read: boolean;
   created_at: string;
+}
+
+/** Jasa Profesional: discriminator and immutable checkout snapshots. */
+export type BookingKind = 'activity' | 'professional_service';
+export type ProfessionalPricingUnit = 'per_hour' | 'per_session' | 'per_day' | 'per_project';
+export type ProfessionalDeliveryMode = 'online' | 'offline' | 'hybrid';
+
+export interface ProfessionalBookingSnapshot {
+  booking_kind: 'professional_service';
+  professional_talent_service_id: string;
+  professional_service_title_snapshot: string;
+  professional_pricing_unit_snapshot: ProfessionalPricingUnit;
+  professional_quantity_snapshot: number;
+  professional_unit_rate_snapshot: number;
+  professional_delivery_mode_snapshot: ProfessionalDeliveryMode;
+  professional_provider_user_id_snapshot: string;
+  professional_category_id_snapshot: string;
+  professional_subcategory_id_snapshot: string;
+}
+
+export interface ProfessionalProviderEarningRow {
+  id: string;
+  booking_id: string;
+  provider_user_id: string;
+  gross_earning: number;
+  platform_fee_amount: number;
+  net_earning: number;
+  allocated_payout_amount: number;
+  paid_out_amount: number;
+  status: string;
+  available_at: string | null;
+  status_before_dispute: string | null;
+  created_at: string;
+}
+
+export interface ProfessionalPayoutBeneficiary {
+  beneficiary_kind: 'professional_provider';
+  professional_provider_user_id: string;
+  payout_destination_id: string | null;
 }

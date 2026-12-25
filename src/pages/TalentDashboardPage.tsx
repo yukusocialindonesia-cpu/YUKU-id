@@ -2393,29 +2393,50 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </section>
         )}
 
-        {/* Navigasi Talent: seluruh fitur inti dapat dibuka langsung tanpa ditumpuk di Profil */}
-        <nav aria-label="Menu Dashboard Talent" className="yuku-talent-legacy-tabs sticky top-2 lg:top-[88px] z-20 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
-          <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {[
+        {/* Navigasi dikelompokkan agar sepuluh fitur Talent mudah ditemukan di layar HP. */}
+        {(() => {
+          const groups = [
+            { id: 'operasional', label: 'Operasional', items: [
               { id: 'overview', label: 'Ringkasan', icon: <LayoutDashboard className="h-4 w-4" /> },
               { id: 'bookings', label: 'Pesanan', icon: <Calendar className="h-4 w-4" /> },
               { id: 'availability', label: 'Jadwal', icon: <Clock className="h-4 w-4" /> },
               { id: 'services', label: 'Layanan', icon: <Settings className="h-4 w-4" /> },
+            ] },
+            { id: 'profil', label: 'Profil & Area', items: [
+              { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
               { id: 'media', label: 'Galeri', icon: <ImageIcon className="h-4 w-4" /> },
-              { id: 'payouts', label: 'Pendapatan', icon: <DollarSign className="h-4 w-4" /> },
               { id: 'location', label: 'Area Layanan', icon: <MapPin className="h-4 w-4" /> },
+            ] },
+            { id: 'pengelolaan', label: 'Pendapatan & Akun', items: [
+              { id: 'payouts', label: 'Pendapatan', icon: <DollarSign className="h-4 w-4" /> },
               { id: 'referral', label: 'Referral', icon: <Gift className="h-4 w-4" /> },
               { id: 'safety', label: 'Keamanan', icon: <ShieldCheck className="h-4 w-4" /> },
-              { id: 'profile', label: 'Profil', icon: <User className="h-4 w-4" /> },
-            ].map((item) => (
-              <button key={item.id} type="button" onClick={() => openDashboardTab(item.id as typeof activeTab)}
-                aria-current={activeTab === item.id ? 'page' : undefined}
-                className={`flex min-h-11 min-w-[70px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
-                {item.icon}<span className="whitespace-nowrap">{item.label}</span>
-              </button>
-            ))}
-          </div>
-        </nav>
+            ] },
+          ];
+          const activeGroup = groups.find((group) => group.items.some((item) => item.id === activeTab)) || groups[0];
+          return (
+            <nav aria-label="Menu Dashboard Talent" className="yuku-talent-legacy-tabs sticky top-2 z-20 rounded-xl border border-slate-200 bg-white p-2 shadow-sm lg:top-[88px]">
+              <div className="grid grid-cols-3 gap-1" role="group" aria-label="Kelompok menu Talent">
+                {groups.map((group) => (
+                  <button key={group.id} type="button" onClick={() => openDashboardTab(group.items[0].id as typeof activeTab)}
+                    aria-pressed={activeGroup.id === group.id}
+                    className={`min-h-10 rounded-lg px-2 py-2 text-[10px] font-bold leading-tight transition-colors sm:text-xs ${activeGroup.id === group.id ? 'bg-[#F1E9FA] text-[#53169D]' : 'text-slate-600 hover:bg-slate-50'}`}>
+                    {group.label}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-2 flex gap-1 overflow-x-auto overscroll-x-contain border-t border-slate-100 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {activeGroup.items.map((item) => (
+                  <button key={item.id} type="button" onClick={() => openDashboardTab(item.id as typeof activeTab)}
+                    aria-current={activeTab === item.id ? 'page' : undefined}
+                    className={`flex min-h-11 min-w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold transition-colors sm:min-w-[92px] sm:flex-row sm:text-xs ${activeTab === item.id ? 'bg-[#6819C8] text-white shadow-sm' : 'text-slate-600 hover:bg-purple-50'}`}>
+                    {item.icon}<span className="whitespace-nowrap">{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </nav>
+          );
+        })()}
 
         {activeTab === 'profile' && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

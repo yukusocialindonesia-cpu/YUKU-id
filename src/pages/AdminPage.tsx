@@ -350,7 +350,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {
     const tabs: AdminTab[] = [];
-    if (canAccess('talent')) tabs.push('talents', 'media_moderation');
+    if (canAccess('talent')) tabs.push('media_moderation');
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');
@@ -1985,11 +1985,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700"><AlertCircle className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Laporan</span><span className="mt-1 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
-                </button>
-                <button type="button" onClick={() => setActiveTab('talents')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><Users className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Review Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
               </div>

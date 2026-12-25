@@ -5,3 +5,8 @@ html.native-app .yuku-merchant-center :is(button,input,select,textarea){min-heig
 html.native-app .yuku-merchant-center :is(input,select,textarea){font-size:14px}
 html.native-app .yuku-merchant-center .bg-gradient-to-br,html.native-app .yuku-merchant-center .bg-gradient-to-r{background-image:none!important;background-color:#6819c8}
 html.native-app .yuku-merchant-center :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}
+.yuku-merchant-center{min-width:0;overflow-x:clip}
+.yuku-merchant-center>div{width:100%;min-width:0}
+.yuku-merchant-center :is(section,form,article){min-width:0}
+.yuku-merchant-center :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
+@media(max-width:480px){.yuku-merchant-center{padding-left:10px!important;padding-right:10px!important;padding-top:14px!important}.yuku-merchant-center>div{max-width:100%}.yuku-merchant-center :is(section,form,article){border-radius:18px}}

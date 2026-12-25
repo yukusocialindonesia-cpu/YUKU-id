@@ -109,7 +109,7 @@ export const AccountManagementPanel: React.FC = () => {
 
   const beginSingleDelete = (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0) {
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0) {
       setError('Penghapusan permanen saat ini dinonaktifkan. Selesaikan seluruh kewajiban dan tinjauan manual terlebih dahulu.');
       return;
     }
@@ -119,7 +119,7 @@ export const AccountManagementPanel: React.FC = () => {
 
   const deleteOneAccount = async (account: ManagedAccount) => {
     const preflight = preflightResults[account.id];
-    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 || singleDeleteConfirmId !== account.id) {
+    if (!preflight || preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || singleDeleteConfirmId !== account.id) {
       setError('Penghapusan permanen belum diizinkan. Periksa kembali kelayakan akun dan status pengaman penghapusan.');
       return;
     }
@@ -257,7 +257,7 @@ export const AccountManagementPanel: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h5 className="text-xs font-black text-slate-900">Hasil pemeriksaan kelayakan</h5>
                       <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${preflight.blockers > 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}`}>
-                        {preflight.blockers > 0 ? `${preflight.blockers} penghalang` : preflight.permanentDeletionEnabled ? 'Siap dihapus' : 'Perlu tinjauan manual'}
+                        {preflight.blockers > 0 ? `${preflight.blockers} kewajiban aktif` : preflight.permanentDeletionEnabled ? 'Siap dihapus' : 'Belum siap dihapus'}
                       </span>
                     </div>
                     <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -269,8 +269,8 @@ export const AccountManagementPanel: React.FC = () => {
                       ))}
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-slate-600">{preflight.note}</p>
-                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 || preflight.manualReviews > 0 ? (
-                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan permanen dinonaktifkan. {preflight.blockers > 0 ? `${preflight.blockers} kewajiban/penghalang masih ditemukan. ` : ''}{preflight.manualReviews > 0 ? `${preflight.manualReviews} catatan memerlukan tinjauan manual. ` : ''}Jangan hapus akun sampai proses retensi, kewajiban, dan audit dinyatakan aman.</p>
+                    {preflight.permanentDeletionEnabled !== true || preflight.blockers > 0 ? (
+                      <p className="mt-2 text-[11px] font-bold text-rose-700">Penghapusan belum dapat dilakukan karena masih ada kewajiban aktif. Selesaikan booking, pembayaran, refund, payout, atau sengketa yang ditampilkan terlebih dahulu.</p>
                     ) : (
                       <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
                         <p className="text-[11px] leading-relaxed text-slate-700">Akun dan data terkait hanya dapat dihapus jika pemeriksaan memastikan tidak ada booking, transaksi, saldo, refund, sengketa, dokumen identitas, atau catatan audit yang wajib dipertahankan. Penghapusan dilakukan satu akun per tindakan.</p>
@@ -281,7 +281,6 @@ export const AccountManagementPanel: React.FC = () => {
                         ) : (
                           <div className="mt-3 space-y-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
                             <p className="text-[11px] font-bold text-rose-900">Hapus akun {account.email} secara permanen dari aplikasi? Pemeriksaan server akan dijalankan ulang sebelum penghapusan.</p>
-                            {preflight.manualReviews > 0 && <p className="text-[11px] text-amber-800">Ada {preflight.manualReviews} catatan yang perlu ditinjau. Pastikan akun ini memang data percobaan sebelum melanjutkan.</p>}
                             <button onClick={() => void deleteOneAccount(account)} disabled={singleDeleteId !== null || busyId !== null } className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-xs font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
                               {singleDeleteId === account.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                               {singleDeleteId === account.id ? 'Menghapus akun…' : 'Konfirmasi hapus akun'}

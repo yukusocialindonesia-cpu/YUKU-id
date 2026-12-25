@@ -92,6 +92,19 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Schedule and provider identity are booking-time snapshots. Rescheduling
+  -- must be implemented as an explicit, audited workflow, never a direct edit.
+  IF TG_OP = 'UPDATE' AND (
+    NEW.professional_provider_user_id_snapshot IS DISTINCT FROM OLD.professional_provider_user_id_snapshot
+    OR NEW.professional_pricing_unit_snapshot IS DISTINCT FROM OLD.professional_pricing_unit_snapshot
+    OR NEW.professional_schedule_start_at IS DISTINCT FROM OLD.professional_schedule_start_at
+    OR NEW.professional_schedule_end_at IS DISTINCT FROM OLD.professional_schedule_end_at
+    OR NEW.professional_schedule_timezone IS DISTINCT FROM OLD.professional_schedule_timezone
+  ) THEN
+    RAISE EXCEPTION 'Snapshot penyedia dan jadwal booking Profesional tidak dapat diubah langsung.'
+      USING ERRCODE = '55000';
+  END IF;
+
   IF NEW.professional_pricing_unit_snapshot = 'per_project' THEN
     IF NEW.professional_schedule_start_at IS NOT NULL
        OR NEW.professional_schedule_end_at IS NOT NULL
@@ -168,6 +181,6 @@ COMMENT ON CONSTRAINT professional_booking_schedules_no_overlap
   ON public.professional_booking_schedules IS
   'Prevents overlapping active or disputed bookings for the same Professional provider.';
 COMMENT ON FUNCTION public.sync_professional_booking_schedule() IS
-  'Maintains the private Professional schedule ledger from immutable booking snapshots; does not enable checkout.';
+  'Maintains the private Professional schedule ledger from immutable booking snapshots and rejects direct snapshot edits; does not enable checkout.';
 
 COMMIT;

@@ -265,7 +265,16 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       </section>
 
       <nav aria-label="Navigasi dashboard profesional" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {[{label:'Proyek & pesanan',target:'project-orders'},{label:'Permintaan penawaran',target:'quote-requests'},{label:'Layanan saya',target:'my-listings'},{label:'Riwayat pengajuan',target:'application-history'}].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-10 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6]">{item.label}</button>)}
+        {[
+          {label:'Proyek & pesanan',target:'project-orders'},
+          {label:'Booking layanan',target:'provider-booking-history'},
+          {label:'Permintaan penawaran',target:'quote-requests'},
+          {label:'Layanan saya',target:'my-listings'},
+          {label:'Foto profil',target:'profile-photo'},
+          {label:'Status profil',target:'profile-status'},
+          ...(profile?.review_status === 'approved' ? [{label:'Rekening pencairan',target:'provider-payout'}] : []),
+          {label:'Riwayat pengajuan',target:'application-history'},
+        ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-11 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
       </nav>
 
       <div id="project-orders" className="scroll-mt-24"><ProfessionalProjectProviderOrders /></div>
@@ -296,7 +305,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
       </section>
 
-      {profile?.review_status === 'approved' && <ProfessionalPayoutDestinationPanel mode="provider" />}
+      {profile?.review_status === 'approved' && <section id="provider-payout" className="scroll-mt-24"><ProfessionalPayoutDestinationPanel mode="provider" /></section>}
 
       {profile?.review_status === 'approved' && <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-start justify-between gap-3"><div><h2 className="text-sm font-extrabold text-slate-900">Edit profil profesional</h2><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Perubahan akan diperiksa Admin. Profil publik tetap memakai data lama sampai disetujui.</p></div><span className="shrink-0 rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700">Review Admin</span></div>
@@ -345,7 +354,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
 
-      <ProfessionalBookingHistory roleFilter="talent" />
+      <section id="provider-booking-history" className="scroll-mt-24"><ProfessionalBookingHistory roleFilter="talent" /></section>
       <div className="flex flex-wrap gap-2"><button onClick={() => setRefreshKey((n) => n+1)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/> Perbarui data</button><button onClick={() => onNavigate('/jasa-profesional')} className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Lihat katalog jasa</button></div>
     </div>
   </main>;

@@ -65,6 +65,25 @@ CREATE POLICY professional_talent_services_authenticated_read
     )
   );
 
+-- Restore the boolean-only authenticated Talent visibility helper that
+-- exists in Production but was missing from the replayable migration history.
+CREATE OR REPLACE FUNCTION private.can_authenticated_read_talent_profile(p_talent_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+SET row_security = 'off'
+AS $function$
+  SELECT private.is_talent_profile_publicly_visible(p_talent_id);
+$function$;
+
+REVOKE ALL ON FUNCTION private.can_authenticated_read_talent_profile(uuid)
+  FROM PUBLIC, anon, authenticated;
+GRANT USAGE ON SCHEMA private TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_authenticated_read_talent_profile(uuid)
+  TO authenticated;
+
 -- Talent profiles: preserve anonymous public Talent visibility and the
 -- additional public Professional-provider visibility. Authenticated users
 -- retain own-profile, Talent-admin, profile-read, Professional-public, and

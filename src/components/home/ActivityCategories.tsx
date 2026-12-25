@@ -52,7 +52,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Sembilan kategori resmi Beranda: urutan dan label tidak bergantung pada urutan baris Supabase.
   // Pencocokan memakai ID lama atau judul agar cache perangkat lama tetap kompatibel.
   const officialHomepageCategories = [
-    { key: 'belajar-produktivitas', title: 'Belajar & Kerja', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belajar-produktivitas' || /belajar.*produktivitas|produktivitas.*belajar/i.test(c.title) },
+    { key: 'belajar-produktivitas', title: 'Belajar & Produktivitas', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belajar-produktivitas' || /belajar.*produktivitas|produktivitas.*belajar/i.test(c.title) },
     { key: 'belanja-lifestyle', title: 'Belanja', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belanja-lifestyle' || /belanja.*lifestyle|lifestyle.*belanja/i.test(c.title) },
     { key: 'game-online-mabar', title: 'Game & Mabar', isOnlineAvailable: true, isOfflineAvailable: false, match: (c: ActivityCategory) => ['game-online-mabar', 'game-mabar'].includes(c.id) || /game.*mabar|mabar.*game/i.test(c.title) },
     { key: 'jalan-wisata', title: 'Jalan & Wisata', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'jalan-wisata' || /jalan.*wisata|wisata.*jalan/i.test(c.title) },

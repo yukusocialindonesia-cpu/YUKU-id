@@ -1514,9 +1514,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         )}
 
         {/* Admin Header — mobile-first admin command center */}
-        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-gradient-to-br from-[#200650] via-[#351078] to-[#6d28d9] p-3 text-white shadow-sm shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-fuchsia-400/20 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-orange-400/10 blur-3xl" />
+        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-[#6819C8] p-3 text-white shadow-sm shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
+          
+          
           <div className="relative flex flex-col gap-3 sm:gap-4">
             <div className="flex items-center gap-2 sm:items-start sm:gap-3">
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
@@ -1929,7 +1929,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                 <span className="text-[11px] font-medium text-slate-500">Data ledger platform</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-                <article className="min-w-0 rounded-2xl border border-purple-100 bg-gradient-to-br from-white to-purple-50/80 p-3.5 shadow-sm sm:p-4">
+                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">GMV selesai</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
@@ -1937,7 +1937,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
                 </article>
-                <article className="min-w-0 rounded-2xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-3.5 shadow-sm sm:p-4">
+                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Komisi terealisasi</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
@@ -1945,7 +1945,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih ledger setelah escrow dilepas.</p>
                 </article>
-                <article className="min-w-0 rounded-2xl border border-violet-100 bg-gradient-to-br from-white to-violet-50/70 p-4 shadow-sm sm:p-4">
+                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana di escrow</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>

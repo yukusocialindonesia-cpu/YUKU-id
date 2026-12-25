@@ -54,7 +54,7 @@ BEGIN
      OR position('professional_provider_user_id_snapshot' IN v_function) = 0
      OR position('round(NEW.gross_earning * 0.20)' IN v_function) = 0
      OR position('NEW.gross_earning - round(NEW.gross_earning * 0.20)' IN v_function) = 0
-     OR position('Identitas booking dan penyedia' IN v_function) = 0 THEN
+     OR position('snapshot booking' IN v_function) = 0 THEN
     RAISE EXCEPTION 'Professional earnings must match the immutable booking provider snapshot and server-side 20/80 split.';
   END IF;
 

@@ -32,6 +32,10 @@ BEGIN
   IF position('professional_provider_earning_adjustments' in v_def)=0 OR position('ownership_proof_path' in v_def)=0 OR position('full_legal_name' in v_def)=0 THEN
     RAISE EXCEPTION 'Shared payout request lost adjustment or verified-account safeguards';
   END IF;
+  v_def := pg_get_functiondef('public.get_my_professional_provider_finance_summary()'::regprocedure);
+  IF position('professional_provider_earning_adjustments' in v_def)=0 THEN
+    RAISE EXCEPTION 'Professional finance summary does not subtract refund adjustments';
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgrelid='public.bookings'::regclass AND tgname='trg_guard_professional_booking_creation_disabled' AND NOT tgisinternal) THEN
     RAISE EXCEPTION 'Professional fixed/day/hour booking guard must remain active until that separate lifecycle is complete';
   END IF;

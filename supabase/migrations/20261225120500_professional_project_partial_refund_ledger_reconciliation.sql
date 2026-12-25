@@ -332,6 +332,66 @@ BEGIN
 END;
 $function$
 
+CREATE OR REPLACE FUNCTION public.get_my_professional_provider_finance_summary()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  actor uuid:=auth.uid();
+  v_available bigint:=0; v_held bigint:=0; v_disputed bigint:=0; v_paid bigint:=0;
+  v_pending bigint:=0; v_payouts jsonb:='[]'::jsonb;
+  v_completions jsonb:='[]'::jsonb; v_deliverables jsonb:='[]'::jsonb;
+BEGIN
+  IF actor IS NULL THEN RAISE EXCEPTION 'Login diperlukan.' USING ERRCODE='28000'; END IF;
+  IF NOT EXISTS(SELECT 1 FROM public.professional_provider_profiles p JOIN public.users u ON u.id=p.user_id
+    WHERE p.user_id=actor AND u.account_status::text='active') THEN
+    RAISE EXCEPTION 'Akun penyedia Profesional aktif tidak ditemukan.' USING ERRCODE='42501';
+  END IF;
+  SELECT
+    coalesce(sum(CASE WHEN status IN ('available_for_payout','partially_paid_out')
+      THEN net_earning-allocated_payout_amount-paid_out_amount-coalesce((SELECT sum(adj.amount) FROM public.professional_provider_earning_adjustments adj WHERE adj.earning_id=professional_provider_earnings.id AND adj.status='applied'),0) ELSE 0 END),0)::bigint,
+    coalesce(sum(CASE WHEN status='held_in_escrow' THEN net_earning-allocated_payout_amount-paid_out_amount-coalesce((SELECT sum(adj.amount) FROM public.professional_provider_earning_adjustments adj WHERE adj.earning_id=professional_provider_earnings.id AND adj.status='applied'),0) ELSE 0 END),0)::bigint,
+    coalesce(sum(CASE WHEN status IN ('disputed','disputed_hold') THEN net_earning-allocated_payout_amount-paid_out_amount-coalesce((SELECT sum(adj.amount) FROM public.professional_provider_earning_adjustments adj WHERE adj.earning_id=professional_provider_earnings.id AND adj.status='applied'),0) ELSE 0 END),0)::bigint,
+    coalesce(sum(paid_out_amount),0)::bigint
+  INTO v_available,v_held,v_disputed,v_paid
+  FROM public.professional_provider_earnings WHERE provider_user_id=actor;
+
+  SELECT coalesce(sum(amount),0)::bigint INTO v_pending
+  FROM public.payout_requests WHERE professional_provider_user_id=actor
+    AND payout_status IN ('requested'::public.payout_status_type,'processing'::public.payout_status_type);
+
+  SELECT coalesce(jsonb_agg(jsonb_build_object(
+    'id',x.id,'payout_number',x.payout_number,'amount',x.amount,
+    'status',CASE WHEN x.payout_status='completed_provider_confirmed'::public.payout_status_type THEN 'paid' ELSE x.payout_status::text END,
+    'rejection_reason',x.rejection_reason,'created_at',x.created_at,'paid_at',x.provider_confirmed_at
+  ) ORDER BY x.created_at DESC),'[]'::jsonb) INTO v_payouts
+  FROM (SELECT id,payout_number,amount,payout_status,rejection_reason,created_at,provider_confirmed_at
+    FROM public.payout_requests WHERE professional_provider_user_id=actor
+    ORDER BY created_at DESC LIMIT 20) x;
+
+  SELECT coalesce(jsonb_agg(jsonb_build_object('id',x.id,'booking_id',x.booking_id,'status',x.status,
+    'submitted_at',x.submitted_at,'customer_response_deadline',x.customer_response_deadline,
+    'customer_confirmed_at',x.customer_confirmed_at) ORDER BY x.submitted_at DESC),'[]'::jsonb)
+  INTO v_completions
+  FROM (SELECT id,booking_id,status,submitted_at,customer_response_deadline,customer_confirmed_at
+    FROM public.professional_completion_requests WHERE provider_user_id=actor ORDER BY submitted_at DESC LIMIT 20) x;
+
+  SELECT coalesce(jsonb_agg(jsonb_build_object('id',x.id,'booking_id',x.booking_id,'version',x.version,
+    'status',x.status,'submitted_at',x.submitted_at,'customer_decision_at',x.customer_decision_at,
+    'customer_feedback',x.customer_feedback,'updated_at',x.updated_at) ORDER BY x.updated_at DESC),'[]'::jsonb)
+  INTO v_deliverables
+  FROM (SELECT id,booking_id,version,status,submitted_at,customer_decision_at,customer_feedback,updated_at
+    FROM public.professional_project_deliverables WHERE provider_user_id=actor ORDER BY updated_at DESC LIMIT 20) x;
+
+  RETURN jsonb_build_object('available_balance',v_available,'held_balance',v_held,
+    'disputed_balance',v_disputed,'paid_out_total',v_paid,'pending_payout_total',v_pending,
+    'payout_requests',v_payouts,'completion_requests',v_completions,'project_deliverables',v_deliverables);
+END;
+$function$
+
+
 CREATE OR REPLACE FUNCTION public.admin_confirm_professional_project_order_refund_transfer(
   p_resolution_id uuid,
   p_transfer_reference text

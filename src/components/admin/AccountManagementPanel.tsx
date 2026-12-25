@@ -211,7 +211,7 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
-        <strong>Penghapusan akun Customer dan Talent.</strong> Data pribadi dihapus/dianonimkan, sementara riwayat booking, pembayaran, refund, payout, dan audit tetap dipertahankan.
+        <strong>Penghapusan akun Customer dan Talent.</strong> Login dinonaktifkan dan data profil pribadi dianonimkan. Riwayat booking, pembayaran, refund, payout, pembatalan, dan audit tetap dipertahankan.
       </div>
     </section>
   );

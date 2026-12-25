@@ -53,7 +53,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
   // Pencocokan memakai ID lama atau judul agar cache perangkat lama tetap kompatibel.
   const officialHomepageCategories = [
     { key: 'belajar-produktivitas', title: 'Belajar & Produktivitas', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belajar-produktivitas' || /belajar.*produktivitas|produktivitas.*belajar/i.test(c.title) },
-    { key: 'belanja-lifestyle', title: 'Belanja', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belanja-lifestyle' || /belanja.*lifestyle|lifestyle.*belanja/i.test(c.title) },
+    { key: 'belanja-lifestyle', title: 'Belanja & Lifestyle', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'belanja-lifestyle' || /belanja.*lifestyle|lifestyle.*belanja/i.test(c.title) },
     { key: 'game-online-mabar', title: 'Game & Mabar', isOnlineAvailable: true, isOfflineAvailable: false, match: (c: ActivityCategory) => ['game-online-mabar', 'game-mabar'].includes(c.id) || /game.*mabar|mabar.*game/i.test(c.title) },
     { key: 'jalan-wisata', title: 'Jalan & Wisata', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'jalan-wisata' || /jalan.*wisata|wisata.*jalan/i.test(c.title) },
     { key: 'kreatif-konten', title: 'Kreatif & Konten', isOnlineAvailable: false, isOfflineAvailable: true, match: (c: ActivityCategory) => c.id === 'kreatif-konten' || /kreatif.*konten|konten.*kreatif/i.test(c.title) },
@@ -151,7 +151,7 @@ export const ActivityCategories: React.FC<ActivityCategoriesProps> = ({ onSelect
                       isAndroidNative={isAndroidNative}
                       variant={isCompactHomepage ? 'compact' : 'home'}
                     />
-                    <span className={`line-clamp-2 flex ${isCompactHomepage ? "min-h-7 min-w-0 flex-1 justify-start text-left" : "min-h-8 w-full justify-center"} items-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs` }>
+                    <span className={`line-clamp-2 flex ${isCompactHomepage ? "min-h-7 min-w-0 flex-1 justify-start text-left translate-y-[2px]" : "min-h-8 w-full justify-center"} items-center break-words text-[11px] font-bold leading-[1.25] text-[#30243D] transition-colors duration-200 group-hover:text-[#5B1AA8] sm:text-xs` }>
                       {getHomepageCategoryTitle(cat)}
                     </span>
                   </m.button>

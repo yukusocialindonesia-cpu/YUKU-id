@@ -19,6 +19,7 @@ interface ProviderService {
   delivery_modes: string[];
   rate_amount: number;
   pricing_unit: string;
+  daily_start_time: string | null;
   subcategory: { id: string; title: string; description: string; verification_level: string; category: { title: string } };
 }
 interface ProviderProfile {
@@ -55,7 +56,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
       setError('');
       const { data, error: queryError } = await supabase
         .from('professional_talent_services')
-        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, is_active, category:professional_service_categories!inner(title, is_active)), provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, bio, is_profile_complete, review_status)')
+        .select('id, service_description, experience_years, service_city, delivery_modes, rate_amount, pricing_unit, daily_start_time, subcategory:professional_service_subcategories!inner(id, title, description, verification_level, is_active, category:professional_service_categories!inner(title, is_active)), provider:professional_provider_profiles!inner(user_id, display_name, avatar_url, city, headline, bio, is_profile_complete, review_status)')
         .eq('provider_id', providerId)
         .eq('provider.is_profile_complete', true)
         .eq('provider.review_status', 'approved')
@@ -93,6 +94,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
           delivery_modes: row.delivery_modes || [],
           rate_amount: Number(row.rate_amount),
           pricing_unit: row.pricing_unit,
+          daily_start_time: row.daily_start_time || null,
           subcategory: Array.isArray(row.subcategory) ? row.subcategory[0] : row.subcategory,
         })));
       }
@@ -221,7 +223,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
                   {service.delivery_modes.map(mode => <span key={mode} className="inline-flex items-center gap-1"><Monitor className="h-3 w-3"/>{mode === 'online' ? 'Online' : mode === 'offline' ? 'Offline' : mode === 'hybrid' ? 'Online & Offline' : mode}</span>)}
                   {service.experience_years > 0 && <span>{service.experience_years} tahun pengalaman</span>}
                 </div>
-                {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" onClick={() => { setBookingService(service); setBookingFeedback(''); }} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Pesan Sekarang</button>{bookingService?.id === service.id && <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/40 p-3"><BookNowForm serviceId={service.id} pricingUnit={service.pricing_unit as 'per_session' | 'per_hour' | 'per_day'} rateAmount={service.rate_amount} dailyStartTime={(service as any).daily_start_time} onCancel={() => setBookingService(null)} onCreated={(orderId) => { setBookingService(null); setBookingFeedback('Pesanan berhasil dibuat. Nomor pesanan: ' + orderId + '. Lanjutkan pembayaran QRIS dari detail pesanan.'); }} /></div>}</div>}
+                {service.pricing_unit === 'per_project' ? <button type="button" onClick={() => { setQuoteService(service); setQuoteBrief(''); setQuoteError(''); }} className="mt-3 inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Minta Penawaran</button> : <div className="mt-3"><button type="button" onClick={() => { setBookingService(service); setBookingFeedback(''); }} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-sm">Pesan Sekarang</button>{bookingService?.id === service.id && <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/40 p-3"><BookNowForm serviceId={service.id} pricingUnit={service.pricing_unit as 'per_session' | 'per_hour' | 'per_day'} rateAmount={service.rate_amount} dailyStartTime={service.daily_start_time || undefined} onCancel={() => setBookingService(null)} onCreated={(orderId) => { setBookingService(null); setBookingFeedback('Pesanan berhasil dibuat. Nomor pesanan: ' + orderId + '. Lanjutkan pembayaran QRIS dari detail pesanan.'); }} /></div>}</div>}
               </div>
               <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400"/>
             </article>)}

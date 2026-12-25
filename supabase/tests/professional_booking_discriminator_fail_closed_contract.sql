@@ -127,8 +127,9 @@ BEGIN
      OR v_completion_function NOT ILIKE '%professional_service%'
      OR v_completion_function NOT ILIKE '%completed%'
      OR v_completion_function NOT ILIKE '%55000%'
-     OR v_completion_function NOT ILIKE '%konfirmasi customer%' THEN
-    RAISE EXCEPTION 'Professional completion guard does not enforce customer confirmation.';
+     OR v_completion_function NOT ILIKE '%admin_approved_pending_finance%'
+     OR v_completion_function NOT ILIKE '%OLD.status%' THEN
+    RAISE EXCEPTION 'Professional completion guard does not enforce the Finance approval gate.';
   END IF;
 
   IF has_function_privilege('anon',

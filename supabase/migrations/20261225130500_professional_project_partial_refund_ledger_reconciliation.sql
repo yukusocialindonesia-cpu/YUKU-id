@@ -389,8 +389,7 @@ BEGIN
     'disputed_balance',v_disputed,'paid_out_total',v_paid,'pending_payout_total',v_pending,
     'payout_requests',v_payouts,'completion_requests',v_completions,'project_deliverables',v_deliverables);
 END;
-$function$
-
+$function$;
 
 CREATE OR REPLACE FUNCTION public.admin_confirm_professional_project_order_refund_transfer(
   p_resolution_id uuid,

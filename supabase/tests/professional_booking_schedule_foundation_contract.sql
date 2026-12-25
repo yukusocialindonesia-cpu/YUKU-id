@@ -66,8 +66,12 @@ BEGIN
   SELECT pg_get_functiondef('public.enforce_talent_booking_availability()'::regprocedure)
     INTO v_def;
   IF position('IF NOT v_has_any_schedule THEN' IN v_def) = 0
-     OR position('IF NOT v_has_any_schedule THEN' IN v_def) > position('RETURN NEW;' IN v_def) THEN
-    RAISE EXCEPTION 'Activity bookings without configured availability must retain the open-booking fallback.';
+     OR position('RETURN NEW;' IN substring(
+          v_def FROM position('IF NOT v_has_any_schedule THEN' IN v_def)
+        )) = 0
+     OR position('IF NOT v_has_any_schedule THEN' IN v_def)
+        > position('v_start_local := NEW.start_time' IN v_def) THEN
+    RAISE EXCEPTION 'Activity bookings without configured availability must retain the open-booking fallback before schedule-window validation.';
   END IF;
 
   -- The schedule foundation must never change the existing Activity overlap model.

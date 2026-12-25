@@ -209,6 +209,9 @@ DECLARE
   v_end_at timestamptz;
 BEGIN
   IF NEW.booking_kind = 'professional_service' THEN
+    IF NEW.professional_pricing_unit_snapshot = 'per_project' THEN
+      RETURN NEW;
+    END IF;
     v_start_at := NEW.professional_schedule_start_at;
     v_end_at := NEW.professional_schedule_end_at;
   ELSE

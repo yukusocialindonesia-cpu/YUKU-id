@@ -1,1 +1,1 @@
-Authorized one-time cleanup run. Script protects every active OTA release and the five newest distinct shared bundles per app; it removes only older inactive registered objects verified to exist in Storage.
+Authorized retry after fixing support for historical releases/{version}/{bundle}.zip paths. Protect all active and latest five distinct shared bundles per app.

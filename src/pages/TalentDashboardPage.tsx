@@ -445,6 +445,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         setUserAccount(userData as UserAccountData);
       }
 
+      const { data: payoutDestinationData, error: payoutDestinationError } = await supabase.rpc('get_my_talent_payout_destination');
+      setTalentPayoutDestinationStatus(
+        payoutDestinationError ? 'unavailable' : (payoutDestinationData?.status || 'not_submitted')
+      );
+
       // 3. Fetch Bookings for this Talent
       const legacyBookingSelect = `
         id,

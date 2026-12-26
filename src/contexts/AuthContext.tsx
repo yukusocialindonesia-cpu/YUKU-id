@@ -343,14 +343,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [applySession]);
 
   const signOut = useCallback(async () => {
-    // Remove the device-to-account FCM association while the current session is still valid.
+    // Remove this account's push association before the Supabase session is revoked.
+    // A push cleanup failure must never trap the user in a signed-in session.
     try {
       const nativePush = await import('../lib/nativePush');
-      if (nativePush.isNativePushPlatform()) await nativePush.disableNativeYukuPush();
+      if (nativePush.isNativePushPlatform()) {
+        const result = await nativePush.disableNativeYukuPush();
+        if (!result.ok) console.warn('YUKU: native push server cleanup was incomplete:', result.message);
+      } else {
+        const webPush = await import('../lib/webPush');
+        const result = await webPush.disableYukuPush();
+        if (!result.ok) console.warn('YUKU: web push server cleanup was incomplete:', result.message);
+      }
     } catch (error) {
-      console.warn('YUKU: could not unregister native push before sign-out.', error);
+      console.warn('YUKU: push cleanup failed before sign-out; continuing with account logout.', error);
     }
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
     await applySession(null);
   }, [applySession]);
 

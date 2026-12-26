@@ -315,6 +315,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
         <HomeMerchantCarousel onNavigate={onNavigate} />
       </m.div>
 
+      <m.div {...reveal(0.115)} className="yuku-home-section px-4 py-3 sm:px-6">
+        <section aria-label="Pendaftaran Mitra YUKU" className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8DDF8] bg-white px-4 py-3 shadow-sm">
+          <div className="min-w-0">
+            <h2 className="text-sm font-extrabold text-[#53169D]">Punya usaha?</h2>
+            <p className="mt-0.5 text-[11px] leading-snug text-[#77747F]">Gabung sebagai Mitra YUKU dan kenalkan bisnismu.</p>
+          </div>
+          <button type="button" onClick={() => onNavigate('/merchant-center')} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
+            Daftar Mitra
+          </button>
+        </section>
+      </m.div>
+
       <m.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section yuku-home-promo-section">
         <PromoCarousel
           promotions={promotions}

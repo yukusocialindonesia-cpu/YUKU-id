@@ -999,8 +999,9 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
           </div>
         ) : filteredTalents.length > 0 ? (
           <section aria-label="Daftar Talent" className={`${useAndroidMobileLayout ? "space-y-1.5 pb-2" : "space-y-2 pb-3"} sm:pb-0`}>
-            <div className={`grid grid-cols-2 ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
+            <div className={`grid ${filteredTalents.length === 1 ? "grid-cols-1 justify-items-center" : "grid-cols-2"} ${useAndroidMobileLayout ? "gap-2" : "gap-3"} sm:gap-5 lg:grid-cols-3 ${useAndroidMobileLayout ? "" : "2xl:grid-cols-4 2xl:gap-6"}`}>
               {displayTalents.slice(0, visibleTalentCount).map((talent) => (
+                <div key={talent.id} className={filteredTalents.length === 1 ? "w-full max-w-[320px]" : "w-full"}>
                 <TalentCard
                   key={talent.id}
                   talent={talent}
@@ -1020,6 +1021,7 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
                   priceMode={selectedMode === 'online' || selectedMode === 'offline' ? selectedMode : 'all'}
                   onSelect={(id) => onNavigate('/talent/:id', { id })}
                 />
+                </div>
               ))}
             </div>
             <div ref={loadMoreSentinelRef} aria-hidden="true" className="h-2 w-full" />

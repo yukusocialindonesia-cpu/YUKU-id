@@ -417,16 +417,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         if (talentErr) throw talentErr;
 
         const talentIds = (talentRows || []).map((t) => t.id);
-        const [{ data: identityRows }, { data: userRows }] = talentIds.length
+        const [identityResult, userResult] = talentIds.length
           ? await Promise.all([
               supabase.from('user_identities')
                 .select('id,full_legal_name,date_of_birth,ktp_number,ktp_storage_path,selfie_storage_path,ktp_verification_status,ktp_rejection_reason,emergency_contact_phone')
                 .in('id', talentIds),
               supabase.rpc('get_admin_user_summaries', { p_user_ids: talentIds }),
             ])
-          : [{ data: [] as any[] }, { data: [] as any[] }];
+          : [{ data: [] as any[], error: null }, { data: [] as any[], error: null }];
 
-        const idMap = new Map((identityRows || []).map((id) => [id.id, id]));
+        if (identityResult.error) {
+          throw new Error(`Data identitas Talent gagal dimuat: ${identityResult.error.message}`);
+        }
+        if (userResult.error) {
+          throw new Error(`Data akun Talent gagal dimuat: ${userResult.error.message}`);
+        }
+        const identityRows = identityResult.data || [];
+        const userRows = userResult.data || [];
+        const idMap = new Map(identityRows.map((id) => [id.id, id]));
         const userMap = new Map<string, any>((userRows || []).map((u: any) => [u.id, u] as [string, any]));
         const combinedTalents: TalentCurationItem[] = (talentRows || [])
           .filter((t) => !isDeletedAccountEmail(userMap.get(t.id)?.email))
@@ -1916,7 +1924,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     <h4 className="font-bold text-slate-900">{t.full_legal_name || t.display_name || 'Nama belum diisi'}</h4>
                     <p className="mt-1 text-xs text-slate-500">{t.email || '-'} · {t.city || '-'}</p>
                     <p className="mt-1 text-xs text-slate-600">Status KTP: <strong>{t.ktp_verification_status}</strong> · Status akun: <strong>{t.account_status || '-'}</strong></p>
-                    <p className="mt-1 text-xs text-slate-600">NIK: <span className="font-mono">{t.ktp_number || 'Belum diisi'}</span></p>
+                    <p className="mt-1 text-xs text-slate-600">NIK: <span className="font-mono">{t.ktp_number ? `••••••••••••${t.ktp_number.slice(-4)}` : 'Belum diisi'}</span></p>
                     <p className="mt-1 text-xs text-slate-500">KTP: {t.ktp_storage_path ? 'Tersimpan' : 'Belum ada'} · Selfie: {t.selfie_storage_path ? 'Tersimpan' : 'Belum ada'}</p>
                   </div>
                   <button type="button" onClick={() => setSelectedKtpItem(t)} className="min-h-10 rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white hover:bg-purple-800">Periksa dokumen</button>

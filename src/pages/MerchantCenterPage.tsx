@@ -211,7 +211,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       .in('membership_status', ['active','pending_invitation']);
     if (!isCurrentRequest()) return;
     if (membershipError) {
-      setError('Layanan Merchant Partner sedang mengalami kendala. Silakan coba lagi nanti atau hubungi Bantuan YUKU.');
+      setError('Layanan Mitra YUKU sedang mengalami kendala. Silakan coba lagi nanti atau hubungi Bantuan YUKU.');
       setBusinesses([]);
       setLocations([]);
       setOffers([]);
@@ -278,8 +278,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     } catch (cause) {
       if (isCurrentRequest()) {
         setError(cause instanceof Error
-          ? `Data Merchant gagal dimuat: ${cause.message}`
-          : 'Data Merchant gagal dimuat. Silakan coba lagi.');
+          ? `Data Data mitra gagal dimuat: ${cause.message}`
+          : 'Data Data mitra gagal dimuat. Silakan coba lagi.');
       }
     } finally {
       if (isCurrentRequest()) setLoading(false);
@@ -470,7 +470,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
       // Refreshing capabilities is secondary; it must not turn a successful
       // database insert into a UUID-looking error banner or invite resubmission.
       try { await refreshRole(); } catch (refreshError) {
-        console.warn('YUKU: capability Merchant belum berhasil diperbarui.', refreshError);
+        console.warn('YUKU: akses mitra belum berhasil diperbarui.', refreshError);
       }
       if (creatingUserId === (user?.id ?? null)) await load(createdBusinessId);
       if (user?.user_metadata?.merchant_business_name) {
@@ -548,7 +548,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -626,7 +626,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -666,7 +666,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -691,7 +691,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -718,7 +718,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -747,7 +747,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -773,7 +773,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     }
     } catch (cause) {
       if (isWorkspaceCurrent(workspace)) {
-        setError(cause instanceof Error ? cause.message : 'Aksi Merchant gagal diproses. Silakan coba lagi.');
+        setError(cause instanceof Error ? cause.message : 'Aksi mitra gagal diproses. Silakan coba lagi.');
       }
     } finally {
       if (isWorkspaceCurrent(workspace)) setSaving(false);
@@ -794,13 +794,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     return (
       <section className="mx-auto max-w-xl px-4 py-16 text-center">
         <Building2 className="mx-auto mb-4 h-10 w-10 text-[#53169D]" />
-        <h1 className="text-2xl font-black text-slate-900">Pusat Bisnis Merchant</h1>
+        <h1 className="text-2xl font-black text-slate-900">Pusat Mitra YUKU</h1>
         <p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk mendaftarkan dan mengelola bisnis.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar sebagai Merchant</button>
+          <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white">Daftar sebagai Mitra</button>
           <button onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/login'); }} className="rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-bold text-purple-800">Sudah punya akun? Masuk</button>
         </div>
-        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Pusat Bisnis Merchant untuk mendaftarkan bisnis sebagai Owner.</p>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi, masuk kembali dan Anda akan diarahkan ke Pusat Mitra YUKU untuk mendaftarkan bisnis sebagai Owner.</p>
       </section>
     );
   }
@@ -814,14 +814,14 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
             <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-purple-100" /></div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-200">YUKU Business Ecosystem</p>
-              <h1 className="mt-1 text-2xl font-black sm:text-3xl">Pusat Bisnis Merchant</h1>
+              <h1 className="mt-1 text-2xl font-black sm:text-3xl">Pusat Mitra YUKU</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-purple-100">Kelola profil, lokasi, tim, dan promo bisnis. Setelah disetujui YUKU, bisnis dapat ditemukan pelanggan di Jelajah.</p>
             </div>
           </div>
           <div className="mt-5 grid gap-2 text-xs text-purple-100 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Profil bisnis terpisah dari profil Talent</div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Profil mitra terpisah dari profil Talent</div>
             <div className="rounded-xl border border-white/10 bg-white/5 p-3">Satu bisnis dapat memiliki beberapa lokasi</div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Pembayaran dilakukan langsung ke merchant</div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Pembayaran dilakukan langsung ke penyedia</div>
           </div>
         </div>
 
@@ -829,7 +829,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         {success && <div role="status" className="mb-4 flex gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 className="h-4 w-4 shrink-0" />{success}</div>}
 
         {loading ? (
-          <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Pusat Bisnis Merchant...</div>
+          <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-slate-500"><Loader2 className="h-4 w-4 animate-spin" /> Memuat Pusat Mitra YUKU...</div>
         ) : (businesses.length === 0 || showCreateBusinessForm) && accountStatus !== 'active' ? (
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm sm:p-7">
             <div className="flex items-start gap-3">
@@ -840,7 +840,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-amber-900">
                   {accountStatus === 'pending_verification'
-                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil bisnis Merchant Partner.'
+                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil bisnis Mitra YUKU.'
                     : 'YUKU belum dapat memastikan status akun Anda. Muat ulang halaman atau hubungi Bantuan YUKU sebelum membuat profil bisnis.'}
                 </p>
                 {accountStatus === 'pending_verification' && (
@@ -853,11 +853,11 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
           </section>
         ) : businesses.length === 0 || showCreateBusinessForm ? (
           <form onSubmit={createBusiness} className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm sm:p-7">
-            <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-slate-900">{businesses.length === 0 ? 'Daftarkan bisnis pertama' : 'Tambah bisnis Merchant Partner'}</h2>{businesses.length > 0 && <button type="button" onClick={() => { setShowCreateBusinessForm(false); setBusinessName(activeBusiness?.business_name || ''); setDescription(activeBusiness?.description || ''); setCategory(activeBusiness?.business_category || ''); setPhone(activeBusiness?.public_phone || ''); setWebsite(activeBusiness?.website_url || ''); }} className="text-xs font-bold text-slate-500">Batal</button>}</div>
+            <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-slate-900">{businesses.length === 0 ? 'Daftarkan mitra pertama' : 'Tambah bisnis Mitra YUKU'}</h2>{businesses.length > 0 && <button type="button" onClick={() => { setShowCreateBusinessForm(false); setBusinessName(activeBusiness?.business_name || ''); setDescription(activeBusiness?.description || ''); setCategory(activeBusiness?.business_category || ''); setPhone(activeBusiness?.public_phone || ''); setWebsite(activeBusiness?.website_url || ''); }} className="text-xs font-bold text-slate-500">Batal</button>}</div>
             <p className="mb-5 mt-1 text-xs leading-5 text-slate-500">Gunakan nama dan informasi bisnis yang benar. Pengajuan akan berstatus draft sampai lokasi ditambahkan dan dikirim untuk verifikasi.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label><span className={labelClass}>Nama bisnis *</span><input className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} maxLength={120} required placeholder="Contoh: Kopi Senja" /></label>
-              <label><span className={labelClass}>Kategori bisnis</span><input className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} placeholder="Kuliner, olahraga, retail..." /></label>
+              <label><span className={labelClass}>Jenis mitra / kategori</span><input list="yuku-partner-categories" className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} placeholder="Pilih atau ketik kategori..." /><datalist id="yuku-partner-categories"><option value="Kuliner"/><option value="Wisata"/><option value="Hiburan & Rekreasi"/><option value="Akomodasi"/><option value="Belanja"/><option value="Event"/><option value="Aktivitas"/><option value="Lainnya"/></datalist></label>
               <label><span className={labelClass}>Nomor kontak publik</span><input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={40} placeholder="Nomor WhatsApp bisnis" /></label>
               <label><span className={labelClass}>Website / tautan bisnis</span><input type="text" inputMode="url" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
             </div>
@@ -873,13 +873,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 {['invited','pending_invitation'].includes(activeMembership?.status || '') && <section className="rounded-2xl border border-[#E7E7EB] bg-[#F4F4F6] p-4"><p className="text-xs font-extrabold text-purple-950">Undangan bergabung ke bisnis</p><p className="mt-1 text-[11px] leading-5 text-purple-800">Anda diundang sebagai {activeMembership?.role === 'manager' ? 'Manager' : 'Staff'} di bisnis {activeBusiness.business_name}. Terima undangan untuk mengaktifkan akses.</p><button type="button" onClick={() => void acceptInvitation()} disabled={saving || !pendingInvitationIds[activeBusiness.id]} className="mt-3 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">Terima undangan</button></section>}
                 <form onSubmit={saveBusiness} className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between gap-3">
-                    <div><h2 className="text-base font-extrabold text-slate-900">Profil bisnis</h2><p className="mt-1 text-[11px] text-slate-500">Informasi publik Merchant Partner</p></div>
+                    <div><h2 className="text-base font-extrabold text-slate-900">Profil bisnis</h2><p className="mt-1 text-[11px] text-slate-500">Informasi publik Mitra YUKU</p></div>
                     <span className="rounded-full bg-purple-50 px-3 py-1.5 text-[10px] font-bold text-purple-800">{activeBusiness.review_status.replace('_',' ')}</span>
                   </div>
                   <div className="mb-4 flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600"><Clock3 className="h-4 w-4 shrink-0 text-[#53169D]" />{statusCopy[activeBusiness.review_status]}</div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label><span className={labelClass}>Nama bisnis *</span><input className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} maxLength={120} required disabled={!canEdit} /></label>
-                    <label><span className={labelClass}>Kategori</span><input className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} disabled={!canEdit} /></label>
+                    <label><span className={labelClass}>Kategori</span><input list="yuku-partner-categories" className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} disabled={!canEdit} /><datalist id="yuku-partner-categories"><option value="Kuliner"/><option value="Wisata"/><option value="Hiburan & Rekreasi"/><option value="Akomodasi"/><option value="Belanja"/><option value="Event"/><option value="Aktivitas"/><option value="Lainnya"/></datalist></label>
                     <label><span className={labelClass}>Kontak publik</span><input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={40} disabled={!canEdit} /></label>
                     <label><span className={labelClass}>Website</span><input type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="www.namabisnis.com" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} onBlur={() => { const normalized = normalizeMerchantWebsite(website); if (normalized) setWebsite(normalized); }} maxLength={500} disabled={!canEdit} /></label>
                   </div>
@@ -889,8 +889,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 </form>
                 {activeBusiness.review_status === 'approved' && <section className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-base font-extrabold text-slate-900">Promo & penawaran</h2><p className="mt-1 text-[11px] text-slate-500">Informasi promo merchant yang dapat ditukarkan langsung di lokasi.</p></div><Store className="h-5 w-5 text-[#53169D]" /></div>
-                  <div className="space-y-2">{offers.map((offer) => <div key={offer.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-800">{offer.title}</p><span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold text-purple-800">{offer.status === 'pending_review' ? 'Menunggu pemeriksaan' : offer.status === 'approved' ? 'Tayang' : offer.status === 'needs_revision' ? 'Perlu perbaikan' : offer.status === 'rejected' ? 'Ditolak' : offer.status === 'suspended' ? 'Dinonaktifkan' : 'Draft'}</span></div><p className="mt-1 text-[11px] leading-5 text-slate-600">{offer.description}</p>{isOwner && offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note) && <p className="mt-2 rounded-lg bg-amber-50 p-2.5 text-[10px] leading-5 text-amber-900">Catatan YUKU: {offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note)?.decision_note}</p>}{offer.eligibility && <p className="mt-1 text-[10px] text-slate-500">Syarat peserta: {offer.eligibility}</p>}<p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung merchant</p>{offer.ends_at && <p className="mt-1 text-[10px] text-slate-500">Berakhir {new Date(offer.ends_at).toLocaleDateString('id-ID')}</p>}{['owner','manager'].includes(activeMembership?.role || '') && ['draft','needs_revision','approved'].includes(offer.status) && <button type="button" onClick={() => editOffer(offer)} disabled={saving} className="mt-2 mr-2 rounded-lg border border-[#E7E7EB] bg-white px-3 py-2 text-[10px] font-bold text-purple-800 disabled:opacity-50">Edit promo</button>}{isOwner && ['draft','needs_revision'].includes(offer.status) && <button type="button" onClick={() => void submitOfferForReview(offer.id)} disabled={saving} className="mt-2 rounded-lg bg-purple-800 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Ajukan pemeriksaan</button>}</div>)}{offers.length === 0 && <p className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-500">Belum ada promo untuk bisnis ini.</p>}</div>
-                  {['owner','manager'].includes(activeMembership?.role || '') && activeMembership?.status === 'active' && <form onSubmit={createOffer} className="mt-4 border-t border-slate-100 pt-4"><div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-xs font-extrabold text-slate-800">{editingOfferId ? 'Edit promo' : 'Buat promo baru'}</h3>{editingOfferId && <button type="button" onClick={() => {setEditingOfferId(null);setOfferTitle('');setOfferDescription('');setOfferStart(toLocalDateTimeInput(new Date().toISOString()));setOfferEnd('');setOfferEligibility('');setOfferQuota('');setOfferTerms('');setOfferInstructions('');}} className="text-[10px] font-bold text-slate-500">Batal edit</button>}</div><div className="grid gap-3 sm:grid-cols-2"><label><span className={labelClass}>Judul promo *</span><input className={inputClass} value={offerTitle} onChange={(e) => setOfferTitle(e.target.value)} maxLength={100} required placeholder="Contoh: Diskon 20% weekday" /></label><label><span className={labelClass}>Jenis penawaran</span><select className={inputClass} value={offerType} onChange={(e) => setOfferType(e.target.value as MerchantOffer['offer_type'])}><option value="discount">Diskon</option><option value="bundle">Paket / bundling</option><option value="event">Event</option><option value="benefit">Benefit khusus</option><option value="other">Lainnya</option></select></label></div><label className="mt-3 block"><span className={labelClass}>Deskripsi *</span><textarea className={inputClass} rows={3} value={offerDescription} onChange={(e) => setOfferDescription(e.target.value)} maxLength={1200} minLength={10} required placeholder="Jelaskan promo, manfaat, dan siapa yang bisa menggunakannya." /></label><div className="mt-3 grid gap-3 sm:grid-cols-2"><label><span className={labelClass}>Mulai berlaku</span><input type="datetime-local" required className={inputClass} value={offerStart} onChange={(e) => setOfferStart(e.target.value)} min={editingOfferId ? undefined : toLocalDateTimeInput(new Date().toISOString())} /></label><label><span className={labelClass}>Berlaku sampai (opsional)</span><input type="datetime-local" className={inputClass} value={offerEnd} onChange={(e) => setOfferEnd(e.target.value)} min={offerStart || toLocalDateTimeInput(new Date().toISOString())} /></label><label><span className={labelClass}>Kuota (opsional)</span><input type="number" min={1} step={1} className={inputClass} value={offerQuota} onChange={(e) => setOfferQuota(e.target.value)} placeholder="Kosongkan jika tanpa batas" /></label><label className="sm:col-span-2"><span className={labelClass}>Syarat peserta / eligibility</span><input className={inputClass} value={offerEligibility} onChange={(e) => setOfferEligibility(e.target.value)} maxLength={500} placeholder="Contoh: Pengguna baru, Senin–Jumat, minimal pembelian..." /></label><label><span className={labelClass}>Cara penukaran</span><input className={inputClass} value={offerInstructions} onChange={(e) => setOfferInstructions(e.target.value)} maxLength={500} placeholder="Tunjukkan halaman promo ini di kasir" /></label></div><label className="mt-3 block"><span className={labelClass}>Syarat & ketentuan</span><textarea className={inputClass} rows={2} value={offerTerms} onChange={(e) => setOfferTerms(e.target.value)} maxLength={1000} placeholder="Ketentuan penggunaan promo..." /></label><button disabled={saving || !offerTitle.trim() || offerDescription.trim().length < 10} className="mt-3 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{editingOfferId ? 'Simpan perubahan' : 'Simpan draft promo'}</button><p className="mt-2 text-[10px] leading-5 text-slate-500">Promo harus disetujui YUKU sebelum tampil. Kuota hanya informasi dan tidak dikurangi otomatis. Penukaran dan pembayaran dilakukan langsung dengan merchant; tidak ada checkout atau voucher saldo YUKU.</p></form>}
+                  <div className="space-y-2">{offers.map((offer) => <div key={offer.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-800">{offer.title}</p><span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold text-purple-800">{offer.status === 'pending_review' ? 'Menunggu pemeriksaan' : offer.status === 'approved' ? 'Tayang' : offer.status === 'needs_revision' ? 'Perlu perbaikan' : offer.status === 'rejected' ? 'Ditolak' : offer.status === 'suspended' ? 'Dinonaktifkan' : 'Draft'}</span></div><p className="mt-1 text-[11px] leading-5 text-slate-600">{offer.description}</p>{isOwner && offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note) && <p className="mt-2 rounded-lg bg-amber-50 p-2.5 text-[10px] leading-5 text-amber-900">Catatan YUKU: {offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note)?.decision_note}</p>}{offer.eligibility && <p className="mt-1 text-[10px] text-slate-500">Syarat peserta: {offer.eligibility}</p>}<p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung penyedia</p>{offer.ends_at && <p className="mt-1 text-[10px] text-slate-500">Berakhir {new Date(offer.ends_at).toLocaleDateString('id-ID')}</p>}{['owner','manager'].includes(activeMembership?.role || '') && ['draft','needs_revision','approved'].includes(offer.status) && <button type="button" onClick={() => editOffer(offer)} disabled={saving} className="mt-2 mr-2 rounded-lg border border-[#E7E7EB] bg-white px-3 py-2 text-[10px] font-bold text-purple-800 disabled:opacity-50">Edit promo</button>}{isOwner && ['draft','needs_revision'].includes(offer.status) && <button type="button" onClick={() => void submitOfferForReview(offer.id)} disabled={saving} className="mt-2 rounded-lg bg-purple-800 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Ajukan pemeriksaan</button>}</div>)}{offers.length === 0 && <p className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-500">Belum ada promo untuk bisnis ini.</p>}</div>
+                  {['owner','manager'].includes(activeMembership?.role || '') && activeMembership?.status === 'active' && <form onSubmit={createOffer} className="mt-4 border-t border-slate-100 pt-4"><div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-xs font-extrabold text-slate-800">{editingOfferId ? 'Edit promo' : 'Buat promo baru'}</h3>{editingOfferId && <button type="button" onClick={() => {setEditingOfferId(null);setOfferTitle('');setOfferDescription('');setOfferStart(toLocalDateTimeInput(new Date().toISOString()));setOfferEnd('');setOfferEligibility('');setOfferQuota('');setOfferTerms('');setOfferInstructions('');}} className="text-[10px] font-bold text-slate-500">Batal edit</button>}</div><div className="grid gap-3 sm:grid-cols-2"><label><span className={labelClass}>Judul promo *</span><input className={inputClass} value={offerTitle} onChange={(e) => setOfferTitle(e.target.value)} maxLength={100} required placeholder="Contoh: Diskon 20% weekday" /></label><label><span className={labelClass}>Jenis penawaran</span><select className={inputClass} value={offerType} onChange={(e) => setOfferType(e.target.value as MerchantOffer['offer_type'])}><option value="discount">Diskon</option><option value="bundle">Paket / bundling</option><option value="event">Event</option><option value="benefit">Benefit khusus</option><option value="other">Lainnya</option></select></label></div><label className="mt-3 block"><span className={labelClass}>Deskripsi *</span><textarea className={inputClass} rows={3} value={offerDescription} onChange={(e) => setOfferDescription(e.target.value)} maxLength={1200} minLength={10} required placeholder="Jelaskan promo, manfaat, dan siapa yang bisa menggunakannya." /></label><div className="mt-3 grid gap-3 sm:grid-cols-2"><label><span className={labelClass}>Mulai berlaku</span><input type="datetime-local" required className={inputClass} value={offerStart} onChange={(e) => setOfferStart(e.target.value)} min={editingOfferId ? undefined : toLocalDateTimeInput(new Date().toISOString())} /></label><label><span className={labelClass}>Berlaku sampai (opsional)</span><input type="datetime-local" className={inputClass} value={offerEnd} onChange={(e) => setOfferEnd(e.target.value)} min={offerStart || toLocalDateTimeInput(new Date().toISOString())} /></label><label><span className={labelClass}>Kuota (opsional)</span><input type="number" min={1} step={1} className={inputClass} value={offerQuota} onChange={(e) => setOfferQuota(e.target.value)} placeholder="Kosongkan jika tanpa batas" /></label><label className="sm:col-span-2"><span className={labelClass}>Syarat peserta / eligibility</span><input className={inputClass} value={offerEligibility} onChange={(e) => setOfferEligibility(e.target.value)} maxLength={500} placeholder="Contoh: Pengguna baru, Senin–Jumat, minimal pembelian..." /></label><label><span className={labelClass}>Cara penukaran</span><input className={inputClass} value={offerInstructions} onChange={(e) => setOfferInstructions(e.target.value)} maxLength={500} placeholder="Tunjukkan halaman promo ini di kasir" /></label></div><label className="mt-3 block"><span className={labelClass}>Syarat & ketentuan</span><textarea className={inputClass} rows={2} value={offerTerms} onChange={(e) => setOfferTerms(e.target.value)} maxLength={1000} placeholder="Ketentuan penggunaan promo..." /></label><button disabled={saving || !offerTitle.trim() || offerDescription.trim().length < 10} className="mt-3 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50">{editingOfferId ? 'Simpan perubahan' : 'Simpan draft promo'}</button><p className="mt-2 text-[10px] leading-5 text-slate-500">Promo harus disetujui YUKU sebelum tampil. Kuota hanya informasi dan tidak dikurangi otomatis. Penukaran dan pembayaran dilakukan langsung dengan penyedia; tidak ada checkout atau voucher saldo YUKU.</p></form>}
                 </section>}
                 {isOwner && <section className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-base font-extrabold text-slate-900">Riwayat verifikasi</h2><p className="mt-1 text-[11px] text-slate-500">Catatan pemeriksaan dan perubahan status bisnis.</p></div><Clock3 className="h-5 w-5 text-[#53169D]" /></div>

@@ -96,6 +96,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   const [categories, setCategories] = useState<ActivityCategory[]>([]);
   const [reviews, setReviews] = useState<PublicReviewItem[]>([]);
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
+  const [availabilityStatus, setAvailabilityStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [mediaItems, setMediaItems] = useState<TalentMediaRow[]>([]);
   const [selectedServiceId, setSelectedServiceId] = useState('');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -237,6 +238,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     setAvatarFailed(false);
     setReviews([]);
     setAvailabilitySlots([]);
+    setAvailabilityStatus('loading');
     setMediaItems([]);
     setSelectedServiceId('');
     try {
@@ -273,6 +275,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       setDurationHours(Math.max(1, Math.min(23, talentData?.minimumBookingHours ?? 1)));
       setCategories(categoriesData);
       setAvailabilitySlots((availabilityRes.error ? [] : availabilityRes.data || []) as TalentAvailabilityRow[]);
+      setAvailabilityStatus(availabilityRes.error ? 'error' : 'ready');
       if (talentData?.serviceOffers?.length) setSelectedServiceId(talentData.serviceOffers[0].id);
       const approvedMedia = mediaRows as TalentMediaRow[];
       // Batch signed-URL creation to avoid one Storage API round-trip per gallery item.
@@ -331,6 +334,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       }
     } catch (err: any) {
       if (requestId === detailRequestRef.current) {
+        setAvailabilityStatus('error');
         setErrorMsg('Detail Talent belum dapat dimuat. Silakan coba lagi.');
       }
     } finally {
@@ -430,6 +434,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     if (isSubmittingBooking) return;
 
     if (!talent) return;
+    if (availabilityStatus !== 'ready' || availabilitySlots.length === 0) {
+      setBookingError(availabilityStatus === 'error'
+        ? 'Jadwal Talent belum dapat dimuat. Silakan coba lagi beberapa saat.'
+        : 'Talent belum membuka jadwal ketersediaan. Booking belum dapat diajukan.');
+      return;
+    }
 
     // 1. Auth Guard
     if (isAuthLoading) return;
@@ -599,6 +609,18 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
   };
 
   const selectedHourlyRate = talent?.hourlyRate;
+  const canOpenBooking = availabilityStatus === 'ready'
+    && availabilitySlots.length > 0
+    && talent?.isAcceptingBookings !== false;
+  const bookingCtaLabel = talent?.isAcceptingBookings === false
+    ? 'Tidak Menerima Booking'
+    : availabilityStatus === 'loading'
+      ? 'Memuat Jadwal'
+      : availabilityStatus === 'error'
+        ? 'Jadwal Belum Dapat Dimuat'
+        : availabilitySlots.length === 0
+          ? 'Jadwal Belum Tersedia'
+          : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking';
 
   if (loading) {
     return (
@@ -1238,9 +1260,15 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </h2>
               </div>
 
-              {availabilitySlots.length === 0 ? (
+              {availabilityStatus === 'error' ? (
+                <p className="text-xs text-rose-700 leading-relaxed">
+                  Jadwal Talent belum dapat dimuat. Silakan muat ulang halaman untuk mencoba kembali.
+                </p>
+              ) : availabilityStatus === 'loading' ? (
+                <p className="text-xs text-slate-500 leading-relaxed">Memuat jadwal ketersediaan Talent...</p>
+              ) : availabilitySlots.length === 0 ? (
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Talent belum mengatur jadwal ketersediaan. Pemesanan belum dapat dilakukan sampai Talent membuka jadwal.
+                  Talent belum mengatur jadwal ketersediaan. Booking dapat diajukan setelah Talent membuka jadwal.
                 </p>
               ) : (
                 <div className="space-y-4 text-xs">
@@ -1462,11 +1490,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                disabled={talent.isAcceptingBookings === false}
+                disabled={!canOpenBooking}
+                aria-label={bookingCtaLabel}
                 className="w-full min-h-12 py-3.5 px-4 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{talent.isAcceptingBookings === false ? 'Sedang Tidak Menerima Booking' : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Cek Layanan & Harga'}</span>
+                <span>{bookingCtaLabel}</span>
               </button>
 
               <p className="text-[11px] text-slate-400 text-center leading-tight">
@@ -1489,11 +1518,12 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
           <button
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
-            disabled={talent.isAcceptingBookings === false}
+            disabled={!canOpenBooking}
+            aria-label={bookingCtaLabel}
             className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Calendar className="w-4 h-4" />
-            <span>{talent.isAcceptingBookings === false ? 'Tidak Menerima Booking' : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking'}</span>
+            <span>{bookingCtaLabel}</span>
           </button>
         </div>
       </div>

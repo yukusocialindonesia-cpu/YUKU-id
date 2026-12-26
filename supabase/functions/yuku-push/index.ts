@@ -25,6 +25,21 @@ function responseHeaders(origin: string | null): Headers {
 const json = (body: Record<string, unknown>, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), { status, headers: responseHeaders(origin) });
 
+async function constantTimeSecretEquals(expected: string, supplied: string): Promise<boolean> {
+  const encoder = new TextEncoder();
+  const [expectedDigest, suppliedDigest] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(expected)),
+    crypto.subtle.digest("SHA-256", encoder.encode(supplied)),
+  ]);
+  const expectedBytes = new Uint8Array(expectedDigest);
+  const suppliedBytes = new Uint8Array(suppliedDigest);
+  let difference = 0;
+  for (let index = 0; index < expectedBytes.length; index += 1) {
+    difference |= expectedBytes[index] ^ suppliedBytes[index];
+  }
+  return difference === 0;
+}
+
 async function sendFcmMessage(token: string, title: string, body: string, url: string): Promise<void> {
   const raw = Deno.env.get("FCM_SERVICE_ACCOUNT_JSON");
   if (!raw) throw new Error("FCM service account is not configured.");
@@ -226,7 +241,11 @@ Deno.serve(async (request) => {
   if (action === "send") {
     const expectedSecret = Deno.env.get("YUKU_PUSH_WEBHOOK_SECRET");
     const suppliedSecret = request.headers.get("x-yuku-push-secret");
-    if (!expectedSecret || !suppliedSecret || suppliedSecret !== expectedSecret) {
+    if (
+      !expectedSecret ||
+      !suppliedSecret ||
+      !(await constantTimeSecretEquals(expectedSecret, suppliedSecret))
+    ) {
       return json({ ok: false, message: "Unauthorized webhook." }, 401, origin);
     }
 

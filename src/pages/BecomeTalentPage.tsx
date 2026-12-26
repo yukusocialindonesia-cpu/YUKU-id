@@ -938,7 +938,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 </div>
               )}
 
-              {!showSuccessState ? (
+              {!showSuccessState || !successInfo ? (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                   {/* Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

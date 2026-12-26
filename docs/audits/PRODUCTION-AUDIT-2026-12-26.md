@@ -91,3 +91,18 @@ Required project-order, payment-proof, deliverable, customer acceptance, admin d
 ## Explicitly not changed
 
 No Production schema/migration, role, customer/Talent account, booking, payment, refund, payout, commission, referral, escrow balance, QRIS settings, feature flag, or Storage object was changed by this audit.
+
+
+## Migration-history reconciliation finding
+
+A follow-up exact-version comparison found a discrepancy that must not be described as fully aligned:
+
+- Repository: 567 SQL migration files, of which 530 use 14-digit timestamp versions.
+- Production `supabase_migrations.schema_migrations`: 488 recorded versions.
+- 48 timestamped repository files do not have an exact version entry in Production history.
+- This does **not** mean all 48 changes are missing from the live schema. Several files are documented compatibility/no-op duplicates, and read-only checks confirmed that many corresponding schema effects are already present in Production (including Professional profile review history, quote workflow RPCs, public catalog policies, activity-note/refund fields, booking-chat storage, and the newer foreign-key indexes).
+- The canonical three CHECK constraints from `20261224170000_validate_existing_professional_and_talent_constraints.sql` are already validated in Production even though that exact migration version is absent.
+- Production has four additional `professional_talent_services` CHECK constraints marked `NOT VALID`. These are explicitly described in the canonical migration as manually created Production-only constraints requiring separate migration-history reconciliation. The single existing service row passed all four predicates in the read-only check. They were deliberately **not** validated or altered in this audit.
+- No automatic replay, migration-history table edit, or bulk migration repair was performed. Replaying 48 files without mapping each to its actual live effect could recreate/drop policies or replace security/finance functions.
+
+Required follow-up: build a per-file reconciliation map (applied effect / superseded duplicate / intentionally deferred / genuinely missing), then add a reviewed canonical migration for any remaining schema differences. Do not insert rows directly into Supabase's internal migration history table. A separate disposable database is needed for clean-chain replay; GitHub Supabase Preview is currently disabled and no separate staging project exists.

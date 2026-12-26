@@ -135,12 +135,12 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
                 </span>
               </div>
             )}
-            <div className="flex min-w-0 items-center justify-between gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-1">
-                <h3 className="min-w-0 truncate text-[13px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
+            <div className="flex min-w-0 items-start justify-between gap-1.5">
+              <div className="flex min-w-0 flex-1 items-start gap-1">
+                <h3 className="min-w-0 line-clamp-2 break-words text-[12px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
                   {talent.name}{talent.age ? `, ${talent.age}` : ''}
                 </h3>
-                {talent.isVerified === true && <VerifiedBadge />}
+                {talent.isVerified === true && <span className="mt-0.5 shrink-0"><VerifiedBadge /></span>}
               </div>
               <span aria-hidden="true" title="Lihat profil" className={`inline-flex shrink-0 items-center justify-center rounded-full border border-white/95 bg-white font-extrabold text-[#53169D] shadow-[0_3px_9px_rgba(20,5,35,0.18)] ${compactCta ? "h-7 w-7" : "min-h-9 gap-1 px-3 text-[11px]"}`}>
                 {compactCta ? <ArrowUpRight className="h-4 w-4" /> : <>Lihat Profil <ArrowRight className="h-3 w-3" /></>}

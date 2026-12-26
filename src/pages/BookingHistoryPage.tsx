@@ -88,6 +88,18 @@ interface BookingItem {
     refund_method: 'bank_transfer' | 'payment_provider' | null;
     destination?: { destination_type: 'bank_transfer' | 'original_payment_method'; bank_name: string | null; account_holder_name: string | null; account_number: string | null; provider_name: string | null } | null;
   } | null;
+  cancellationCase?: {
+    case_id: string;
+    gross_amount: number;
+    automatic_refund_amount: number;
+    retained_pending_admin_amount: number;
+    policy_code: string;
+    case_status: string;
+    admin_decision: string | null;
+    admin_hold_until: string | null;
+    created_at: string;
+    resolved_at: string | null;
+  } | null;
   review?: {
     id: string;
     rating: number;
@@ -227,7 +239,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       const customerIds = Array.from(new Set(rawBookings.map((b) => b.customer_id)));
       const categoryIds = Array.from(new Set(rawBookings.map((b) => b.activity_category_id)));
 
-      const [talentsRes, customersRes, categoriesRes, reviewsRes, reportsRes, refundsRes] = await Promise.all([
+      const [talentsRes, customersRes, categoriesRes, reviewsRes, reportsRes, refundsRes, cancellationCasesRes] = await Promise.all([
         talentIds.length > 0
           ? supabase.from('talent_profiles').select('id, display_name, avatar_url, city').in('id', talentIds)
           : { data: [] },
@@ -258,6 +270,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
               .in('booking_id', bookingIds)
               .order('created_at', { ascending: false })
           : { data: [] },
+        supabase.rpc('get_my_customer_cancellation_cases'),
       ]);
 
       const relatedQueryErrors = [
@@ -267,6 +280,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
         { label: 'ulasan', error: 'error' in reviewsRes ? reviewsRes.error : null },
         { label: 'laporan', error: 'error' in reportsRes ? reportsRes.error : null },
         { label: 'refund', error: 'error' in refundsRes ? refundsRes.error : null },
+        { label: 'riwayat keputusan pembatalan', error: cancellationCasesRes.error },
       ].filter((item) => item.error);
 
       // The booking rows are the source of truth for this screen. Enrichment
@@ -294,6 +308,12 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       const refundMap = new Map<string, any>();
       (refundsRes.data ?? []).forEach((refund) => {
         if (!refundMap.has(refund.booking_id)) refundMap.set(refund.booking_id, refund);
+      });
+      const cancellationCaseMap = new Map<string, any>();
+      (cancellationCasesRes.data ?? []).forEach((item: any) => {
+        if (item.booking_id && !cancellationCaseMap.has(item.booking_id)) {
+          cancellationCaseMap.set(item.booking_id, item);
+        }
       });
       const refundIds = Array.from(new Set((refundsRes.data ?? []).map((refund: any) => refund.id).filter(Boolean)));
       const { data: refundDestinationRows, error: refundDestinationError } = refundIds.length
@@ -331,6 +351,14 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                 provider_refund_id: refundMap.get(b.id).provider_refund_id ?? null,
                 refund_method: refundMap.get(b.id).refund_method ?? null,
                 destination: refundDestinationMap.get(refundMap.get(b.id).id) ?? null,
+              }
+            : null,
+          cancellationCase: cancellationCaseMap.has(b.id)
+            ? {
+                ...cancellationCaseMap.get(b.id),
+                gross_amount: Number(cancellationCaseMap.get(b.id).gross_amount),
+                automatic_refund_amount: Number(cancellationCaseMap.get(b.id).automatic_refund_amount),
+                retained_pending_admin_amount: Number(cancellationCaseMap.get(b.id).retained_pending_admin_amount),
               }
             : null,
           review: existingReview
@@ -1232,6 +1260,34 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         </button>
                       </div>
                     ) : null}
+                  </div>
+                )}
+
+                {roleFilter === 'customer' && item.cancellationCase && (
+                  <div className="pt-3 border-t border-slate-100">
+                    <div className="rounded-xl border border-violet-200 bg-violet-50 p-3 text-xs text-violet-950 space-y-1">
+                      <div className="font-bold">Rincian pembatalan dan keputusan Admin</div>
+                      <div>Nilai booking: {formatRupiah(item.cancellationCase.gross_amount)}</div>
+                      <div>Refund otomatis: {formatRupiah(item.cancellationCase.automatic_refund_amount)}</div>
+                      <div>Dana ditahan untuk keputusan Admin: {formatRupiah(item.cancellationCase.retained_pending_admin_amount)}</div>
+                      <div>Status: {{
+                        no_admin_review_required: 'Tidak memerlukan pemeriksaan Admin',
+                        pending_admin_review: 'Menunggu pemeriksaan Admin',
+                        pending_review: 'Menunggu pemeriksaan Admin',
+                        resolved: 'Keputusan Admin sudah diberikan',
+                      }[item.cancellationCase.case_status] || 'Sedang diproses YUKU'}</div>
+                      {item.cancellationCase.admin_decision && <div>Keputusan: {{
+                        refund_customer: 'Refund kepada pelanggan',
+                        release_to_talent: 'Dana diberikan kepada Talent sesuai hasil pemeriksaan',
+                        split_refund: 'Pengembalian dana sebagian sesuai keputusan Admin',
+                        no_refund: 'Tidak ada refund sesuai keputusan Admin',
+                      }[item.cancellationCase.admin_decision] || 'Keputusan Admin tercatat'}</div>}
+                      {item.cancellationCase.admin_hold_until && item.cancellationCase.case_status !== 'resolved' && (
+                        <div>Batas penahanan dana: {formatDateTime(item.cancellationCase.admin_hold_until)}</div>
+                      )}
+                      {item.cancellationCase.resolved_at && <div>Diputuskan pada: {formatDateTime(item.cancellationCase.resolved_at)}</div>}
+                      <div className="pt-1 text-violet-800">Rincian ini mengikuti catatan pembatalan resmi YUKU. Dana belum dianggap diterima sampai proses refund selesai.</div>
+                    </div>
                   </div>
                 )}
 

@@ -57,24 +57,39 @@ export async function disableYukuPush(): Promise<PushSetupResult> {
     return { ok: false, message: 'Browser ini belum mendukung service worker.' };
   }
 
+  let serverError: string | null = null;
+  let subscription: PushSubscription | null = null;
   try {
     const registration = await navigator.serviceWorker.ready;
-    const subscription = await registration.pushManager.getSubscription();
+    subscription = await registration.pushManager.getSubscription();
     if (!subscription) return { ok: true, message: 'Notifikasi push sudah tidak aktif.' };
 
     const { data, error } = await (await import('./supabase')).supabase.functions.invoke('yuku-push', {
       body: { action: 'unsubscribe', endpoint: subscription.endpoint },
     });
-    if (error || !data?.ok) {
-      return { ok: false, message: data?.message || error?.message || 'Gagal menonaktifkan notifikasi.' };
+    if (error || data?.ok !== true) {
+      serverError = data?.message || error?.message || 'Server YUKU belum mengonfirmasi pelepasan langganan.';
     }
-
-    await subscription.unsubscribe();
-    return { ok: true, message: 'Notifikasi YUKU dinonaktifkan di perangkat ini.' };
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Terjadi kesalahan saat menonaktifkan notifikasi.';
-    return { ok: false, message };
+    serverError = error instanceof Error ? error.message : 'Server YUKU gagal melepas langganan push.';
   }
+
+  // Disable the browser subscription even when the server cannot be reached.
+  // This prevents this browser from continuing to receive pushes after logout.
+  try {
+    if (subscription) {
+      const removed = await subscription.unsubscribe();
+      if (!removed) {
+        return { ok: false, message: [serverError, 'Browser tidak mengonfirmasi pelepasan langganan lokal.'].filter(Boolean).join(' ') };
+      }
+    }
+  } catch (error) {
+    const localError = error instanceof Error ? error.message : 'Browser gagal melepas langganan lokal.';
+    return { ok: false, message: [serverError, localError].filter(Boolean).join(' ') };
+  }
+
+  if (serverError) return { ok: false, message: serverError };
+  return { ok: true, message: 'Notifikasi YUKU dinonaktifkan di perangkat ini.' };
 }
 
 export async function getYukuPushStatus(): Promise<'unsupported' | 'enabled' | 'disabled' | 'permission-denied'> {

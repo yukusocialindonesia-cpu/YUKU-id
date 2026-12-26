@@ -412,39 +412,62 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     const creatingUserId = user.id;
     setSaving(true); setError(''); setSuccess('');
     try {
-      const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
-        p_business_name: businessName.trim(),
-        p_description: description || null,
-        p_business_category: category || null,
-        p_public_phone: phone || null,
-        p_website_url: website || null,
-      });
+      // Cegah pembuatan bisnis duplikat jika pengiriman sebelumnya sebenarnya
+      // berhasil tetapi pembaruan tampilan setelah RPC gagal.
+      const { data: existingMemberships, error: existingMembershipError } = await supabase
+        .from('merchant_memberships')
+        .select('business_id')
+        .eq('user_id', creatingUserId)
+        .eq('membership_status', 'active')
+        .limit(1);
       if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
-      if (rpcError) {
-        setError(rpcError.message);
-      } else {
-        const createdBusinessId = String(data);
-        // The signup-provided name is a one-time prefill; clear it after the
-        // business record has been created successfully.
-        if (user?.user_metadata?.merchant_business_name) {
-          try {
-            const { error: metadataError } = await supabase.auth.updateUser({ data: { merchant_business_name: null } });
-            if (metadataError) console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
-          } catch (metadataError) {
-            console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
-          }
+      if (existingMembershipError) {
+        setError('Belum dapat memeriksa pendaftaran bisnis sebelumnya. Muat ulang halaman sebelum mencoba lagi.');
+        return;
+      }
+      let createdBusinessId = existingMemberships?.[0]?.business_id || '';
+      if (!createdBusinessId) {
+        const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
+          p_business_name: businessName.trim(),
+          p_description: description || null,
+          p_business_category: category || null,
+          p_public_phone: phone || null,
+          p_website_url: website || null,
+        });
+        if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
+        if (rpcError) {
+          setError('Profil bisnis belum berhasil dibuat. Silakan periksa data dan coba lagi.');
+          return;
         }
-        setActiveBusinessId(createdBusinessId);
-        setShowCreateBusinessForm(false);
-        setSuccess('Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
-        await refreshRole();
-        if (creatingUserId === (user?.id ?? null)) {
-          await load(createdBusinessId);
+        createdBusinessId = String(data || '');
+      }
+      if (!createdBusinessId) {
+        setError('Profil bisnis belum dapat dipastikan. Muat ulang halaman sebelum mencoba lagi.');
+        return;
+      }
+      setActiveBusinessId(createdBusinessId);
+      setShowCreateBusinessForm(false);
+      setSuccess(existingMemberships?.length
+        ? 'Profil bisnis Anda sudah terdaftar. Data bisnis berhasil dimuat.'
+        : 'Profil bisnis berhasil dibuat sebagai draft. Tambahkan lokasi usaha sebelum mengajukan verifikasi.');
+      // Refreshing capabilities is secondary; it must not turn a successful
+      // database insert into a UUID-looking error banner or invite resubmission.
+      try { await refreshRole(); } catch (refreshError) {
+        console.warn('YUKU: capability Merchant belum berhasil diperbarui.', refreshError);
+      }
+      if (creatingUserId === (user?.id ?? null)) await load(createdBusinessId);
+      if (user?.user_metadata?.merchant_business_name) {
+        try {
+          const { error: metadataError } = await supabase.auth.updateUser({ data: { merchant_business_name: null } });
+          if (metadataError) console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
+        } catch (metadataError) {
+          console.warn('YUKU: nama bisnis awal belum dapat dibersihkan dari metadata.', metadataError);
         }
       }
     } catch (cause) {
       if (creatingUserId === (user?.id ?? null)) {
-        setError(cause instanceof Error ? cause.message : 'Pendaftaran bisnis gagal diproses. Silakan coba lagi.');
+        console.error('YUKU: proses pasca-pendaftaran Merchant gagal.', cause);
+        setError('Profil bisnis sudah mungkin tersimpan. Muat ulang halaman untuk memeriksa status sebelum mengirim ulang.');
       }
     } finally {
       // The active business ID changes after creation, so only account identity
@@ -816,7 +839,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
               <label><span className={labelClass}>Nama bisnis *</span><input className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} maxLength={120} required placeholder="Contoh: Kopi Senja" /></label>
               <label><span className={labelClass}>Kategori bisnis</span><input className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} placeholder="Kuliner, olahraga, retail..." /></label>
               <label><span className={labelClass}>Nomor kontak publik</span><input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={40} placeholder="Nomor WhatsApp bisnis" /></label>
-              <label><span className={labelClass}>Website / tautan bisnis</span><input type="url" inputMode="url" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
+              <label><span className={labelClass}>Website / tautan bisnis</span><input type="text" inputMode="url" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
             </div>
             <label className="mt-4 block"><span className={labelClass}>Deskripsi bisnis</span><textarea className={inputClass} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} placeholder="Ceritakan bisnis dan layanan utama..." /></label>
             <button disabled={saving} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-purple-800 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-purple-900/15 disabled:opacity-60"><Plus className="h-4 w-4" />{saving ? 'Menyimpan...' : 'Buat Profil Bisnis'}</button>

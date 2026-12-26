@@ -357,7 +357,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {
     const tabs: AdminTab[] = [];
-    if (canAccess('talent')) tabs.push('talents', 'media_moderation');
+    if (canAccess('talent')) tabs.push('talent_verification', 'talents', 'media_moderation');
     if (canAccess('booking')) tabs.push('bookings');
     if (canAccess('finance')) tabs.push('payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate');
     if (canAccess('support')) tabs.push('customer_ktp', 'reports', 'community_moderation');

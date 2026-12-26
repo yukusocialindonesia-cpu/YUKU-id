@@ -806,22 +806,22 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   }
 
   return (
-    <main className="yuku-merchant-center w-full min-w-0 min-h-[70vh] bg-[var(--yuku-canvas)] px-4 py-7 sm:py-10">
+    <main className="yuku-merchant-center w-full min-w-0 min-h-[70vh] bg-white px-3 py-4 sm:px-5 sm:py-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button onClick={() => onNavigate('/')} className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 hover:text-purple-950"><ArrowLeft className="h-4 w-4" /> Kembali ke Beranda</button>{businesses.length > 0 && !showCreateBusinessForm && <button type="button" onClick={() => { setBusinessName(''); setDescription(''); setCategory(''); setPhone(''); setWebsite(''); setShowCreateBusinessForm(true); }} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4" /> Tambah Mitra</button>}</div>
-        <div className="mb-7 rounded-3xl bg-[#6819C8] p-5 text-white shadow-sm sm:p-8">
+        <div className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 sm:p-5">
           <div className="flex items-start gap-4">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-purple-100" /></div>
+            <div className="rounded-2xl bg-[#F3EDFA] p-3"><Store className="h-7 w-7 text-slate-600" /></div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-fuchsia-200">YUKU Business Ecosystem</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6819C8]">PENGELOLAAN MITRA</p>
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">Pusat Mitra YUKU</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-purple-100">Kelola profil, lokasi, tim, dan promo bisnis. Setelah disetujui YUKU, bisnis dapat ditemukan pelanggan di Jelajah.</p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Kelola profil, lokasi, tim, dan promo usaha atau tempat Anda. Setelah disetujui YUKU, mitra dapat ditemukan pelanggan.</p>
             </div>
           </div>
-          <div className="mt-5 grid gap-2 text-xs text-purple-100 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Profil mitra terpisah dari profil Talent</div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Satu bisnis dapat memiliki beberapa lokasi</div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-3">Pembayaran dilakukan langsung ke penyedia</div>
+          <div className="mt-4 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Profil mitra terpisah dari profil Talent</div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Satu bisnis dapat memiliki beberapa lokasi</div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Pembayaran dilakukan langsung ke penyedia</div>
           </div>
         </div>
 
@@ -914,7 +914,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                     <button disabled={saving} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E7E7EB] bg-[#F4F4F6] px-4 py-2.5 text-xs font-bold text-purple-900"><Plus className="h-4 w-4" /> {editingLocationId ? 'Simpan Perubahan' : 'Tambah Lokasi'}</button>
                   </form>}
                 </section>
-                {canSubmitForReview && <button onClick={submitForReview} disabled={saving || locations.length === 0} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6819C8] to-[#8B5CF6] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-900/15 disabled:cursor-not-allowed disabled:opacity-50"><Send className="h-4 w-4" /> Ajukan Verifikasi Bisnis</button>}
+                {canSubmitForReview && <button onClick={submitForReview} disabled={saving || locations.length === 0} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6819C8] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-900/15 disabled:cursor-not-allowed disabled:opacity-50"><Send className="h-4 w-4" /> Ajukan Verifikasi Bisnis</button>}
                 {['owner','manager'].includes(activeMembership?.role || '') && activeMembership?.status === 'active' && <section className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-base font-extrabold text-slate-900">Tim bisnis</h2><p className="mt-1 text-[11px] text-slate-500">Kelola akses orang yang membantu operasional bisnis.</p></div><Users className="h-5 w-5 text-[#53169D]" /></div>
                   {teamLoading ? <p className="text-xs text-slate-500">Memuat anggota...</p> : <div className="space-y-2">

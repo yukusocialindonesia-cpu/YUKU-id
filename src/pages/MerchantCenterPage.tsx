@@ -436,14 +436,31 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         .from('merchant_memberships')
         .select('business_id')
         .eq('user_id', creatingUserId)
-        .eq('membership_status', 'active')
-        .limit(1);
+        .eq('membership_status', 'active');
       if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
       if (existingMembershipError) {
         setError('Belum dapat memeriksa pendaftaran bisnis sebelumnya. Muat ulang halaman sebelum mencoba lagi.');
         return;
       }
-      let createdBusinessId = existingMemberships?.[0]?.business_id || '';
+      // Hanya pulihkan bisnis dengan nama yang sama sebagai pengaman retry.
+      // Membership bisnis lain tidak boleh menghalangi Owner membuat bisnis tambahan.
+      const existingBusinessIds = [...new Set((existingMemberships || []).map((row: { business_id: string }) => row.business_id))];
+      let createdBusinessId = '';
+      if (existingBusinessIds.length > 0) {
+        const { data: existingBusinesses, error: existingBusinessesError } = await supabase
+          .from('merchant_businesses')
+          .select('id,business_name')
+          .in('id', existingBusinessIds);
+        if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
+        if (existingBusinessesError) {
+          setError('Belum dapat memastikan pendaftaran bisnis sebelumnya. Muat ulang halaman sebelum mencoba lagi.');
+          return;
+        }
+        const requestedName = businessName.trim().toLocaleLowerCase('id-ID');
+        createdBusinessId = (existingBusinesses || []).find((business: { id: string; business_name: string }) =>
+          business.business_name.trim().toLocaleLowerCase('id-ID') === requestedName
+        )?.id || '';
+      }
       if (!createdBusinessId) {
         const { data, error: rpcError } = await supabase.rpc('create_merchant_business', {
           p_business_name: businessName.trim(),

@@ -106,17 +106,17 @@ export const HomeMerchantCarousel: React.FC<Props> = ({ onNavigate }) => {
         <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2" style={{ scrollbarWidth: 'none' }}>
           {cards.map((card) => (
             <button key={card.id} type="button" onClick={() => onNavigate('/merchant-partner', { businessId: card.id })}
-              className="w-[76vw] max-w-[290px] min-w-[230px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm">
-              <div className="relative h-36 w-full bg-[#F3EDFA]">
+              className="w-[62vw] max-w-[250px] min-w-[210px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm">
+              <div className="relative h-28 w-full bg-[#F3EDFA]">
                 {card.image ? <img src={card.image} alt={card.business_name} loading="lazy" className="h-full w-full object-cover" /> : (
                   <div className="flex h-full items-center justify-center"><Store className="h-10 w-10 text-[#6819C8]" /></div>
                 )}
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#53169D]">✓ Mitra Resmi</span>
+                <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-1 text-[9px] font-bold text-[#53169D]">✓ Mitra Resmi</span>
               </div>
-              <div className="p-3">
-                <h3 className="truncate text-sm font-extrabold text-slate-900">{card.business_name}</h3>
-                <p className="mt-1 flex items-center gap-1 truncate text-[11px] text-slate-500"><MapPin className="h-3 w-3 shrink-0 text-[#6819C8]" />{card.business_category || 'Mitra YUKU'} · {card.city}</p>
-                {card.offer ? <p className="mt-2 flex items-center gap-1 rounded-full bg-[#F3EDFA] px-2.5 py-1.5 text-[10px] font-bold text-[#6819C8]"><Tag className="h-3 w-3 shrink-0" />{card.offer}</p> : <p className="mt-2 text-[10px] text-slate-400">Lihat informasi mitra</p>}
+              <div className="p-2.5">
+                <h3 className="truncate text-[13px] font-extrabold text-slate-900">{card.business_name}</h3>
+                <p className="mt-1 flex items-center gap-1 truncate text-[10px] text-slate-500"><MapPin className="h-3 w-3 shrink-0 text-[#6819C8]" />{card.business_category || 'Mitra YUKU'} · {card.city}</p>
+                {card.offer ? <p className="mt-2 flex items-center gap-1 rounded-full bg-[#F3EDFA] px-2 py-1.5 text-[9px] font-bold text-[#6819C8]"><Tag className="h-3 w-3 shrink-0" />{card.offer}</p> : <p className="mt-2 text-[9px] text-slate-400">Lihat informasi mitra</p>}
               </div>
             </button>
           ))}

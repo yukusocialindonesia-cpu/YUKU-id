@@ -61,7 +61,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             ...(onboardingIntent ? { onboarding_intent: onboardingIntent } : {}),
             ...(isMerchantOnboarding ? { merchant_business_name: merchantBusinessName.trim() } : {}),
           },
-          emailRedirectTo: getEmailConfirmationRedirect(isMerchantOnboarding ? '/merchant-center' : '/'),
+          emailRedirectTo: getEmailConfirmationRedirect(isMerchantOnboarding ? '/merchant-center' : isProfessionalOnboarding ? '/daftar-jasa-profesional' : '/'),
         },
       });
 
@@ -95,7 +95,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#172554] tracking-tight">
-            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Buat Akun YUKU'}
+            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : isProfessionalOnboarding ? 'Daftar Penyedia Jasa' : 'Buat Akun YUKU'}
           </h1>
           <p className="text-xs text-slate-500">
             {isProfessionalOnboarding
@@ -248,11 +248,11 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">
-              {isMerchantOnboarding ? 'Satu langkah lagi: verifikasi akun Merchant' : 'Satu langkah lagi: konfirmasi email'}
+              {isMerchantOnboarding ? 'Satu langkah lagi: verifikasi akun Mitra' : isProfessionalOnboarding ? 'Satu langkah lagi: konfirmasi email Penyedia Jasa' : 'Satu langkah lagi: konfirmasi email'}
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Kami mengirim link konfirmasi ke <strong className="text-slate-800">{email.trim()}</strong>.
-              {isMerchantOnboarding ? 'Klik link tersebut (cek juga folder Spam). Setelah verifikasi dan login, Anda akan melanjutkan pendaftaran bisnis di Merchant Center.' : 'Klik link tersebut (cek juga folder Spam) sebelum masuk ke YUKU.'}
+              {isMerchantOnboarding ? 'Klik link tersebut (cek juga folder Spam). Setelah verifikasi dan login, Anda akan melanjutkan pendaftaran bisnis di Merchant Center.' : isProfessionalOnboarding ? 'Klik link tersebut (cek juga folder Spam). Setelah email terverifikasi dan Anda masuk, YUKU akan membawa Anda kembali ke formulir pendaftaran Jasa Profesional.' : 'Klik link tersebut (cek juga folder Spam) sebelum masuk ke YUKU.'}
             </p>
             <ResendConfirmation email={email} startCooldown />
             <button

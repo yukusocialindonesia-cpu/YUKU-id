@@ -204,8 +204,10 @@ export const ProfessionalServiceApplicationPage: React.FC<Props> = ({ onNavigate
     } else {
       setProfileName((user.user_metadata?.full_name || user.user_metadata?.name || '').toString());
     }
-    const providerSchemaMissing = professionalProfileError?.code === 'PGRST205'
-      || (professionalProfileError?.message || '').includes('professional_provider_profiles');
+    // Only PostgREST's explicit missing-relation code means the table is absent
+    // from the API schema cache. Permission/network/other query errors must not
+    // incorrectly disable the entire registration flow as "coming soon".
+    const providerSchemaMissing = professionalProfileError?.code === 'PGRST205';
     setProviderSchemaReady(!providerSchemaMissing);
     if (categoryError) setError('Daftar jenis jasa belum dapat dimuat. Coba muat ulang halaman atau hubungi admin YUKU.');
     else if (providerSchemaMissing) setError('Pendaftaran Jasa Profesional sedang disiapkan. Pengajuan baru belum dapat dikirim untuk sementara.');

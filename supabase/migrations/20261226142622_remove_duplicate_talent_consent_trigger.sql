@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS trg_capture_yuku_signup_consent_on_metadata_update ON auth.users;

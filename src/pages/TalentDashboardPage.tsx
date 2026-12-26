@@ -853,8 +853,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const availableBalance = Math.max(0, availableBookingBalance + availableAffiliateBalance);
 
+  // Only active booking escrow is Talent income in process. Disputed cancellations
+  // remain under Admin review and must not be presented as the Talent's held balance:
+  // the retained customer funds can differ from the immutable original earning.
   const escrowBalance = earnings
-    .filter((e) => e.status === 'held_in_escrow' || e.status === 'disputed_hold')
+    .filter((e) => e.status === 'held_in_escrow')
     .reduce((sum, e) => sum + Number(e.net_earning || 0), 0);
 
   const totalEarnedShare =

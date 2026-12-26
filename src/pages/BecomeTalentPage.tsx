@@ -68,6 +68,29 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     };
   } | null>(null);
 
+  // Setelah tautan konfirmasi email membuka kembali sesi, tampilkan formulir
+  // Talent. Jangan biarkan layar sukses pendaftaran akun menutupi langkah profil.
+  const emailConfirmed = Boolean(
+    currentSessionUser?.email_confirmed_at || currentSessionUser?.confirmed_at,
+  );
+  const showSuccessState = Boolean(
+    successInfo &&
+    !(successInfo.emailNeedsConfirmation &&
+      currentSessionUser &&
+      emailConfirmed &&
+      (currentSessionUser.email || '').trim().toLowerCase() === successInfo.email.trim().toLowerCase()),
+  );
+
+  useEffect(() => {
+    if (!successInfo?.emailNeedsConfirmation || !currentSessionUser || !emailConfirmed) return;
+    const sameAccount =
+      (currentSessionUser.email || '').trim().toLowerCase() === successInfo.email.trim().toLowerCase();
+    if (sameAccount) {
+      setSuccessInfo(null);
+      setTalentStep(2);
+    }
+  }, [successInfo, currentSessionUser?.id, currentSessionUser?.email, emailConfirmed]);
+
   // Maximum date of birth for age 18+ (today minus 18 years)
   const maxDobDate = new Date();
   maxDobDate.setFullYear(maxDobDate.getFullYear() - 18);
@@ -915,7 +938,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 </div>
               )}
 
-              {!successInfo ? (
+              {!showSuccessState ? (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                   {/* Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

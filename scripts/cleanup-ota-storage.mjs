@@ -66,12 +66,15 @@ for (const appId of appIds) {
   for (const row of releaseRows) {
     if (row.app_id !== appId) continue;
     const path = row.bundle_path;
-    if (
-      typeof path !== "string" ||
-      path.includes("\\\\") ||
-      path.split("/").includes("..") ||
-      !/^releases\\/(?:yuku\\.app(?:\\.preview)?\\/)?[^/]+\\/[^/]+\\.zip$/.test(path)
-    ) {
+    const segments = typeof path === "string" ? path.split("/") : [];
+    const safePath =
+      !path.includes("\\") &&
+      !segments.includes("..") &&
+      (
+        (segments.length === 3 && segments[0] === "releases" && segments[2].endsWith(".zip")) ||
+        (segments.length === 4 && segments[0] === "releases" && segments[1] === appId && segments[3].endsWith(".zip"))
+      );
+    if (!safePath) {
       throw new Error(`Unexpected ${appId} registry path; refusing cleanup: ${String(path)}`);
     }
     const previous = byPath.get(path);

@@ -1270,13 +1270,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                       <div>Nilai booking: {formatRupiah(item.cancellationCase.gross_amount)}</div>
                       <div>Refund otomatis: {formatRupiah(item.cancellationCase.automatic_refund_amount)}</div>
                       <div>Dana ditahan untuk keputusan Admin: {formatRupiah(item.cancellationCase.retained_pending_admin_amount)}</div>
-                      <div>Status: {{
+                      <div>Status: {({ 
                         no_admin_review_required: 'Tidak memerlukan pemeriksaan Admin',
                         pending_admin_review: 'Menunggu pemeriksaan Admin',
                         pending_review: 'Menunggu pemeriksaan Admin',
                         resolved: 'Keputusan Admin sudah diberikan',
                       } as Record<string, string>)[item.cancellationCase.case_status] || 'Sedang diproses YUKU'}</div>
-                      {item.cancellationCase.admin_decision && <div>Keputusan: {{
+                      {item.cancellationCase.admin_decision && <div>Keputusan: {({
                         refund_customer: 'Refund kepada pelanggan',
                         release_to_talent: 'Dana diberikan kepada Talent sesuai hasil pemeriksaan',
                         split_refund: 'Pengembalian dana sebagian sesuai keputusan Admin',

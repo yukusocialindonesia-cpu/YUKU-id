@@ -1491,6 +1491,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
                 disabled={!canOpenBooking}
+                aria-disabled={!canOpenBooking}
                 aria-label={bookingCtaLabel}
                 className="w-full min-h-12 py-3.5 px-4 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl shadow-lg shadow-[#6819C8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2"
               >
@@ -1519,6 +1520,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             type="button"
             onClick={() => setIsBookingModalOpen(true)}
             disabled={!canOpenBooking}
+            aria-disabled={!canOpenBooking}
             aria-label={bookingCtaLabel}
             className="min-h-12 w-full min-[390px]:w-auto px-4 min-[390px]:px-5 py-3 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >

@@ -103,7 +103,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       supabase.from('merchant_locations').select('id,business_id,location_name,address_text,city,province,public_phone,is_active').in('business_id',ids).order('created_at',{ascending:true}),
       supabase.from('merchant_business_review_history').select('id,business_id,from_status,to_status,decision_note,actor_role,created_at').in('business_id',ids).order('created_at',{ascending:false}).limit(500),
     ]);
-    if(locationError) setError('Profil bisnis terbaca, tetapi daftar lokasi gagal dimuat.');
+    if(locationError) setError('Profil mitra terbaca, tetapi daftar lokasi gagal dimuat.');
     if(historyError) setError('Riwayat audit gagal dimuat. Keputusan review dikunci sampai riwayat dapat diperiksa.');
     setHistoryReady(!historyError && !locationError);
     setLocations((locationRows||[]) as LocationRow[]);
@@ -208,7 +208,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
   return <main className="yuku-admin-merchant-review w-full min-w-0 min-h-screen bg-[#F8F7FC] pb-12">
     <header className="bg-gradient-to-br from-[#24105F] to-[#741C70] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
       <button onClick={()=>onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
-      <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">YUKU Admin · Mitra YUKU</p><h1 className="mt-1 text-2xl font-black">Review Bisnis</h1><p className="mt-2 text-xs text-violet-100">Periksa profil dan lokasi sebelum bisnis dipublikasikan.</p></div><button onClick={()=>{void load();void loadOffers();}} disabled={loading||offerLoading} aria-label="Muat ulang antrean" className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading?'animate-spin':''}`}/></button></div>
+      <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">YUKU Admin · Mitra YUKU</p><h1 className="mt-1 text-2xl font-black">Review Mitra</h1><p className="mt-2 text-xs text-violet-100">Periksa profil dan lokasi sebelum mitra dipublikasikan.</p></div><button onClick={()=>{void load();void loadOffers();}} disabled={loading||offerLoading} aria-label="Muat ulang antrean" className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading?'animate-spin':''}`}/></button></div>
     </div></header>
     <div className="mx-auto max-w-5xl px-4">
       <div className="-mt-4 flex gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -216,7 +216,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       </div>
       {error&&<div role="alert" className="mt-4 flex gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0"/>{error}</div>}
       {success&&<div role="status" className="mt-4 flex gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800"><CheckCircle2 className="h-4 w-4 shrink-0"/>{success}</div>}
-      {loading?<div className="py-12 text-center text-xs text-slate-500">Memuat antrean bisnis...</div>:visibleRows.length===0?<div className="mt-5 rounded-2xl border border-slate-200 bg-white p-10 text-center"><Building2 className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada bisnis pada filter ini</p></div>:<div className="mt-5 space-y-4">
+      {loading?<div className="py-12 text-center text-xs text-slate-500">Memuat antrean bisnis...</div>:visibleRows.length===0?<div className="mt-5 rounded-2xl border border-slate-200 bg-white p-10 text-center"><Building2 className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada mitra pada filter ini</p></div>:<div className="mt-5 space-y-4">
         {visibleRows.map((business)=>{
           const branchRows=locations.filter((location)=>location.business_id===business.id);
           const events=history.filter((event)=>event.business_id===business.id);
@@ -224,7 +224,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
           const isApproved=business.review_status==='approved';
           return <article key={business.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-wider text-violet-700">{business.business_category||'Kategori belum diisi'}</p><h2 className="mt-1 text-lg font-extrabold text-slate-900">{business.business_name}</h2><p className="mt-1 text-[10px] text-slate-500">Dibuat {new Date(business.created_at).toLocaleString('id-ID')}</p></div><span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-800">{statusLabel[business.review_status]||business.review_status}</span></div>
-            <p className="mt-3 whitespace-pre-line text-xs leading-5 text-slate-600">{business.description||'Belum ada deskripsi bisnis.'}</p>
+            <p className="mt-3 whitespace-pre-line text-xs leading-5 text-slate-600">{business.description||'Belum ada deskripsi mitra.'}</p>
             <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-slate-600">{business.public_phone&&<span className="rounded-full bg-slate-100 px-2.5 py-1">Kontak: {business.public_phone}</span>}{business.website_url&&<span className="rounded-full bg-slate-100 px-2.5 py-1">{business.website_url}</span>}</div>
             <div className="mt-4 rounded-xl bg-slate-50 p-3"><div className="mb-2 flex items-center gap-2 text-xs font-extrabold text-slate-800"><MapPin className="h-4 w-4 text-violet-700"/> Lokasi usaha ({branchRows.length})</div>{branchRows.map((location)=><div key={location.id} className="border-t border-slate-200 py-2 text-[11px]"><p className="font-bold text-slate-800">{location.location_name} {location.is_active?'':'· nonaktif'}</p><p className="mt-0.5 text-slate-600">{location.address_text}{location.city?`, ${location.city}`:''}{location.province?`, ${location.province}`:''}</p>{location.public_phone&&<p className="text-slate-500">{location.public_phone}</p>}</div>)}</div>
             {events.length>0&&<div className="mt-3 rounded-xl border border-slate-100 p-3"><p className="mb-2 text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Riwayat keputusan</p><ol className="space-y-2">{events.map((event)=><li key={event.id} className="text-[10px]"><p className="font-bold text-slate-800">{statusLabel[event.from_status||'draft']||event.from_status||'Dibuat'} → {statusLabel[event.to_status]||event.to_status} · {new Date(event.created_at).toLocaleString('id-ID')}</p>{event.decision_note&&<p className="mt-0.5 text-slate-600">{event.decision_note}</p>}</li>)}</ol></div>}

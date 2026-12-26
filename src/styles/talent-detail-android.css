@@ -115,3 +115,39 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
  html.native-app .yuku-talent-detail .yuku-talent-about-activities{display:none!important}
  html.native-app .yuku-talent-detail .yuku-talent-safety-details{display:none!important}
 }
+
+/* Native mobile should behave like an app profile, not a second desktop
+   booking column stacked below the content. Price and booking action already
+   live in the fixed bottom bar, so remove the duplicate mobile booking card. */
+@media (max-width:767px){
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:last-child{
+   display:none!important;
+ }
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:first-child{
+   gap:10px!important;
+ }
+ html.native-app .yuku-talent-detail>.mx-auto>.grid.grid-cols-1>div:first-child>div{
+   border-radius:16px!important;
+   box-shadow:none!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta{
+   min-height:68px!important;
+   padding-top:8px!important;
+   padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta>div{
+   flex-direction:row!important;
+   align-items:center!important;
+   justify-content:space-between!important;
+   gap:10px!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta>div>div{
+   width:auto!important;
+   min-width:0!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button{
+   width:auto!important;
+   min-width:148px!important;
+   min-height:44px!important;
+ }
+}

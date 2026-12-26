@@ -1275,13 +1275,13 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
                         pending_admin_review: 'Menunggu pemeriksaan Admin',
                         pending_review: 'Menunggu pemeriksaan Admin',
                         resolved: 'Keputusan Admin sudah diberikan',
-                      }[item.cancellationCase.case_status] || 'Sedang diproses YUKU'}</div>
+                      } as Record<string, string>)[item.cancellationCase.case_status] || 'Sedang diproses YUKU'}</div>
                       {item.cancellationCase.admin_decision && <div>Keputusan: {{
                         refund_customer: 'Refund kepada pelanggan',
                         release_to_talent: 'Dana diberikan kepada Talent sesuai hasil pemeriksaan',
                         split_refund: 'Pengembalian dana sebagian sesuai keputusan Admin',
                         no_refund: 'Tidak ada refund sesuai keputusan Admin',
-                      }[item.cancellationCase.admin_decision] || 'Keputusan Admin tercatat'}</div>}
+                      } as Record<string, string>)[item.cancellationCase.admin_decision] || 'Keputusan Admin tercatat'}</div>}
                       {item.cancellationCase.admin_hold_until && item.cancellationCase.case_status !== 'resolved' && (
                         <div>Batas penahanan dana: {formatDateTime(item.cancellationCase.admin_hold_until)}</div>
                       )}

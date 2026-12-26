@@ -76,3 +76,34 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
    min-height:44px!important;border-radius:12px!important;box-shadow:none!important;
  }
 }
+
+
+/* Final native Android profile polish: tighter hierarchy, clean white surfaces,
+   readable gallery and no invented availability. Browser/PWA is untouched. */
+@media (max-width:767px){
+ html.native-app .yuku-talent-detail>.mx-auto{padding-left:12px!important;padding-right:12px!important}
+ html.native-app .yuku-talent-detail .grid.grid-cols-1{gap:12px!important}
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child{gap:11px!important}
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>[class~="lg:hidden"]>div:first-child{
+   aspect-ratio:1.35/1!important;max-height:38vh!important;border-radius:18px!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>[class~="lg:hidden"]>div:nth-child(3){
+   margin:8px 0 0!important;border-radius:16px!important;padding:13px!important;
+   box-shadow:0 2px 9px rgba(38,18,58,.045)!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>[class~="lg:hidden"]>div:nth-child(3) h1{font-size:19px!important}
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child>div:not([class~="lg:hidden"]){
+   border-radius:16px!important;box-shadow:0 2px 9px rgba(38,18,58,.04)!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.border.border-\[\#E7E7EB\].bg-white,
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.bg-white.border{
+   border-color:#eee9f2!important;box-shadow:0 2px 9px rgba(38,18,58,.04)!important;
+ }
+ html.native-app .yuku-talent-detail .grid.grid-cols-1>div:first-child .rounded-2xl.bg-white.border.p-4{
+   padding:14px!important;border-radius:16px!important;
+ }
+ html.native-app .yuku-talent-detail .yuku-talent-detail-safety-pledge{margin-top:0!important}
+ html.native-app .yuku-talent-detail .yuku-talent-detail-safety-pledge>*{border-radius:15px!important;box-shadow:none!important}
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta{padding-left:12px!important;padding-right:12px!important}
+ html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button:disabled{background:#b9a5d0!important;color:#fff!important;box-shadow:none!important}
+}

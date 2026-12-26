@@ -68,8 +68,9 @@ for (const appId of appIds) {
     const path = row.bundle_path;
     if (
       typeof path !== "string" ||
-      !path.startsWith(`releases/${appId}/`) ||
-      !path.endsWith(".zip")
+      path.includes("\\\\") ||
+      path.split("/").includes("..") ||
+      !/^releases\\/(?:yuku\\.app(?:\\.preview)?\\/)?[^/]+\\/[^/]+\\.zip$/.test(path)
     ) {
       throw new Error(`Unexpected ${appId} registry path; refusing cleanup: ${String(path)}`);
     }

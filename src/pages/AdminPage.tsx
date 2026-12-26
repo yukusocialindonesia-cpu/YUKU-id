@@ -1633,6 +1633,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           
           {canAccess('talent') && (
           <button
+            onClick={() => setActiveTab('talent_verification')}
+            className={`min-h-[66px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 flex flex-col items-center justify-center gap-1.5 text-center hover:bg-violet-50 ${activeTab === 'talent_verification' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+          >
+            <FileCheck className="w-3.5 h-3.5" />
+            <span>Verifikasi Talent ({talents.filter((t) => t.ktp_verification_status === 'pending_review').length})</span>
+          </button>
+          )}
+          {canAccess('talent') && (
+          <button
             onClick={() => setActiveTab('media_moderation')}
             className={'min-h-[66px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-[10px] [&>span]:font-semibold sm:[&>span]:text-[11px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
           >
@@ -1880,6 +1889,36 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         {activeTab === 'activity_logs' && isSuperAdmin && <AdminAuditLogPanel />}
         {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
 
+        {activeTab === 'talent_verification' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-black text-slate-900">Antrean Verifikasi Talent</h3>
+                <p className="text-xs text-slate-500">Periksa data legal, foto KTP, dan selfie sebelum mengambil keputusan.</p>
+              </div>
+              <button type="button" onClick={() => loadAdminData()} disabled={isLoading} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 disabled:opacity-50">
+                <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} /> Muat ulang
+              </button>
+            </div>
+            {talents.filter((t) => t.ktp_verification_status === 'pending_review').length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Tidak ada pengajuan Talent yang menunggu verifikasi.</div>
+            ) : talents.filter((t) => t.ktp_verification_status === 'pending_review').map((t) => (
+              <article key={t.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-slate-900">{t.full_legal_name || t.display_name || 'Nama belum diisi'}</h4>
+                    <p className="mt-1 text-xs text-slate-500">{t.email || '-'} · {t.city || '-'}</p>
+                    <p className="mt-1 text-xs text-slate-600">Status KTP: <strong>{t.ktp_verification_status}</strong> · Status akun: <strong>{t.account_status || '-'}</strong></p>
+                    <p className="mt-1 text-xs text-slate-600">NIK: <span className="font-mono">{t.ktp_number || 'Belum diisi'}</span></p>
+                    <p className="mt-1 text-xs text-slate-500">KTP: {t.ktp_storage_path ? 'Tersimpan' : 'Belum ada'} · Selfie: {t.selfie_storage_path ? 'Tersimpan' : 'Belum ada'}</p>
+                  </div>
+                  <button type="button" onClick={() => setSelectedKtpItem(t)} className="min-h-10 rounded-lg bg-purple-700 px-4 py-2 text-xs font-bold text-white hover:bg-purple-800">Periksa dokumen</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
         {activeTab === 'talents' && (
           <div className="space-y-6">
             <section className="space-y-3">
@@ -1968,7 +2007,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                <button type="button" onClick={() => setActiveTab('talents')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Verifikasi Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />

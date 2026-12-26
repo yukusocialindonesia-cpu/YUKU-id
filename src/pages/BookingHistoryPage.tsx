@@ -30,7 +30,6 @@ import { BookingConfirmationCountdown } from '../components/booking/BookingConfi
 import { QrisCustomerPaymentPanel } from '../components/booking/QrisCustomerPaymentPanel';
 import { BankTransferCustomerPaymentPanel } from '../components/booking/BankTransferCustomerPaymentPanel';
 import { ProfessionalProjectCustomerOrders } from '../components/professional/ProfessionalProjectCustomerOrders';
-import { ProfessionalBookingHistory } from '../components/professional/ProfessionalBookingHistory';
 import { ReportCategory } from '../types/database';
 import {
   REPORT_CATEGORY_OPTIONS,
@@ -902,7 +901,6 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
           </button>
         </div>
 
-        <ProfessionalBookingHistory roleFilter={roleFilter} />
         {roleFilter === 'customer' && <ProfessionalProjectCustomerOrders />}
 
         {professionalQuotes.length > 0 && <section className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm">

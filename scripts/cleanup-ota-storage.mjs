@@ -3,132 +3,90 @@ import { writeFile } from "node:fs/promises";
 
 const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const dryRun = process.env.YUKU_OTA_DRY_RUN !== "false";
 const confirmation = process.env.YUKU_OTA_CONFIRM ?? "";
-const keepInactive = Number.parseInt(process.env.YUKU_OTA_KEEP_INACTIVE ?? "5", 10);
-const appId = "yuku.app";
 const bucket = "yuku-ota";
+const cutoff = Date.parse("2026-12-19T00:00:00Z");
+const legacyPath = /^releases\/\d+\.\d+\.\d+\/yuku-ota-\d+\.\d+\.\d+\.zip$/;
 const pageSize = 1000;
 
-if (!projectUrl || !serviceKey) {
-  throw new Error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY GitHub Actions secret.");
-}
-if (!Number.isInteger(keepInactive) || keepInactive < 5 || keepInactive > 20) {
-  throw new Error("YUKU_OTA_KEEP_INACTIVE must be between 5 and 20.");
-}
-if (!dryRun && confirmation !== "DELETE_OLD_OTA_OBJECTS") {
-  throw new Error("Deletion blocked. Set confirmation to DELETE_OLD_OTA_OBJECTS after reviewing a dry run.");
-}
+if (!projectUrl || !serviceKey) throw new Error("Missing Supabase URL or service role key.");
+if (confirmation !== "DELETE_OLD_OTA_OBJECTS") throw new Error("Deletion blocked: missing exact confirmation.");
 
 const supabase = createClient(projectUrl, serviceKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-async function loadReleases() {
-  const rows = [];
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await supabase
-      .from("yuku_ota_releases")
-      .select("id,app_id,platform,version,bundle_path,active,created_at")
-      .eq("app_id", appId)
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: false })
-      .range(offset, offset + pageSize - 1);
-    if (error) throw new Error(`Unable to read OTA release registry: ${error.message}`);
-    rows.push(...(data ?? []));
-    if (!data || data.length < pageSize) break;
-    if (offset >= 100000) throw new Error("Release registry exceeded the safety pagination limit.");
-  }
-  return rows;
-}
-
-function buildPlan(rows) {
-  if (rows.length === 0) throw new Error("OTA release registry is empty; refusing to guess Storage paths.");
-  for (const row of rows) {
-    if (!row.bundle_path || !row.bundle_path.startsWith("releases/") ||
-        row.bundle_path.startsWith("/") || row.bundle_path.split("/").includes("..")) {
-      throw new Error(`Unsafe or unexpected bundle_path in release ${row.id}; refusing cleanup.`);
+async function loadRegisteredPaths() {
+  const paths = new Set();
+  for (const appId of ["yuku.app", "yuku.app.preview"]) {
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase
+        .from("yuku_ota_releases")
+        .select("bundle_path")
+        .eq("app_id", appId)
+        .range(offset, offset + pageSize - 1);
+      if (error) throw new Error(`Unable to read ${appId} OTA registry: ${error.message}`);
+      for (const row of data ?? []) {
+        if (row.bundle_path) paths.add(row.bundle_path);
+      }
+      if (!data || data.length < pageSize) break;
+      if (offset >= 100000) throw new Error("Registry pagination safety limit reached.");
     }
   }
-
-  const activeShared = rows.filter((row) => row.platform === "shared" && row.active);
-  if (activeShared.length !== 1) {
-    throw new Error(`Expected exactly one active shared OTA release, found ${activeShared.length}; refusing cleanup.`);
-  }
-
-  const newestInactiveShared = rows
-    .filter((row) => row.platform === "shared" && !row.active)
-    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
-    .slice(0, keepInactive);
-
-  const protectedPaths = new Set(
-    rows.filter((row) => row.active).map((row) => row.bundle_path),
-  );
-  for (const row of newestInactiveShared) protectedPaths.add(row.bundle_path);
-
-  const allPaths = [...new Set(rows.map((row) => row.bundle_path))];
-  const deletePaths = allPaths.filter((path) => !protectedPaths.has(path));
-
-  return {
-    generatedAt: new Date().toISOString(),
-    project: new URL(projectUrl).hostname,
-    bucket,
-    appId,
-    dryRun,
-    registryRows: rows.length,
-    distinctObjectPaths: allPaths.length,
-    activeSharedRelease: activeShared[0].version,
-    retainedInactiveShared: newestInactiveShared.map((row) => ({
-      version: row.version,
-      created_at: row.created_at,
-      bundle_path: row.bundle_path,
-    })),
-    protectedPathCount: protectedPaths.size,
-    deleteCount: deletePaths.length,
-    deletePaths,
-  };
+  if (paths.size === 0) throw new Error("Both OTA registries are empty; refusing deletion.");
+  return paths;
 }
 
-const initialRows = await loadReleases();
-const plan = buildPlan(initialRows);
+async function listFiles(path = "releases", depth = 0) {
+  if (depth > 4) throw new Error("Unexpectedly deep OTA Storage folder; refusing cleanup.");
+  const files = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await supabase.storage.from(bucket).list(path, {
+      limit: pageSize, offset, sortBy: { column: "name", order: "asc" },
+    });
+    if (error) throw new Error(`Unable to list Storage folder ${path}: ${error.message}`);
+    for (const item of data ?? []) {
+      const fullPath = path ? `${path}/${item.name}` : item.name;
+      if (item.id === null) files.push(...await listFiles(fullPath, depth + 1));
+      else files.push({ name: fullPath, created_at: item.created_at ?? null, metadata: item.metadata ?? null });
+    }
+    if (!data || data.length < pageSize) break;
+  }
+  return files;
+}
+
+const [registered, objects] = await Promise.all([loadRegisteredPaths(), listFiles()]);
+const candidates = objects.filter((item) =>
+  legacyPath.test(item.name) &&
+  !registered.has(item.name) &&
+  item.created_at &&
+  Date.parse(item.created_at) < cutoff
+);
+if (candidates.length === 0) throw new Error("No verified legacy objects matched the strict cleanup rule; nothing deleted.");
+
+const totalBytes = candidates.reduce((sum, item) => sum + Number(item.metadata?.size ?? 0), 0);
+const plan = {
+  generated_at: new Date().toISOString(),
+  bucket,
+  rule: "Only unregistered releases/<semver>/yuku-ota-<semver>.zip objects created before 2026-12-19 UTC",
+  registry_paths_protected: registered.size,
+  storage_objects_scanned: objects.length,
+  candidate_count: candidates.length,
+  candidate_mb: Number((totalBytes / 1024 / 1024).toFixed(2)),
+  candidates: candidates.map(({ name, created_at, metadata }) => ({ name, created_at, size: metadata?.size ?? null })),
+};
 await writeFile("ota-cleanup-plan.json", JSON.stringify(plan, null, 2));
-console.log(JSON.stringify({
-  mode: dryRun ? "DRY RUN — NO OBJECTS DELETED" : "DELETE",
-  registryRows: plan.registryRows,
-  distinctObjectPaths: plan.distinctObjectPaths,
-  activeSharedRelease: plan.activeSharedRelease,
-  retainedInactiveShared: plan.retainedInactiveShared.map((item) => item.version),
-  protectedPathCount: plan.protectedPathCount,
-  candidateDeleteCount: plan.deleteCount,
-  sampleDeletePaths: plan.deletePaths.slice(0, 10),
-}, null, 2));
+console.log(JSON.stringify({ ...plan, candidates: plan.candidates.slice(0, 10) }, null, 2));
 
-if (dryRun) {
-  console.log("Dry run complete. Download ota-cleanup-plan artifact and review the exact paths before a deletion run.");
-  process.exit(0);
-}
-if (plan.deleteCount === 0) {
-  console.log("No old OTA objects need deletion.");
-  process.exit(0);
-}
-
-// Re-read immediately before destructive work to avoid acting on a stale release registry.
-const freshRows = await loadReleases();
-const freshPlan = buildPlan(freshRows);
-if (JSON.stringify([...plan.deletePaths].sort()) !== JSON.stringify([...freshPlan.deletePaths].sort())) {
-  throw new Error("OTA release registry changed after planning; refusing deletion. Run a fresh dry run.");
-}
-
-let deleted = 0;
-for (let offset = 0; offset < plan.deletePaths.length; offset += 1000) {
-  const batch = plan.deletePaths.slice(offset, offset + 1000);
+let removed = 0;
+for (let offset = 0; offset < candidates.length; offset += 100) {
+  const batch = candidates.slice(offset, offset + 100).map((item) => item.name);
   const { data, error } = await supabase.storage.from(bucket).remove(batch);
-  if (error) throw new Error(`Storage deletion failed after ${deleted} objects: ${error.message}`);
+  if (error) throw new Error(`Storage removal failed after ${removed} objects: ${error.message}`);
   if (!data || data.length !== batch.length) {
-    throw new Error(`Storage API returned ${data?.length ?? 0} removals for a batch of ${batch.length}; stop and inspect Storage.`);
+    throw new Error(`Storage API confirmed ${data?.length ?? 0} removals for ${batch.length} requested; stop and inspect.`);
   }
-  deleted += data.length;
-  console.log(`Deleted ${deleted}/${plan.deleteCount} old OTA objects.`);
+  removed += data.length;
+  console.log(`Removed ${removed}/${candidates.length} verified legacy OTA objects.`);
 }
-
-console.log(`Cleanup complete: ${deleted} old OTA objects removed. Registry rows and release metadata were not modified.`);
+console.log(`Cleanup complete: removed ${removed} objects (${(totalBytes / 1024 / 1024).toFixed(2)} MB estimated). All registered production and preview paths were protected.`);

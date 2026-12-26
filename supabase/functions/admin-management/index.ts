@@ -5,6 +5,9 @@ const allowedOrigins = new Set([
   'https://www.yukupriends.my.id',
   'https://yuku-friends.yukusocial-indonesia.workers.dev',
   'http://localhost:5173',
+  'capacitor://localhost',
+  'http://localhost',
+  'https://localhost',
 ]);
 
 const corsHeadersFor = (origin: string | null): HeadersInit => ({

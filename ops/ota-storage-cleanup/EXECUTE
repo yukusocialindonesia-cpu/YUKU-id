@@ -1,1 +1,1 @@
-Authorized one-time cleanup run. Script deletes only old unregistered legacy OTA ZIP objects matching the strict path and date rule. Registered production and preview bundle paths are protected.
+Authorized one-time cleanup run. Script protects every active OTA release and the five newest distinct shared bundles per app; it removes only older inactive registered objects verified to exist in Storage.

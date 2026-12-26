@@ -4,6 +4,7 @@ import { ArrowLeft, Building2, MapPin, Plus, Send, Store, CheckCircle2, Clock3, 
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
+import { MerchantMediaManager } from '../components/MerchantMediaManager';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface MerchantBusiness {
@@ -893,6 +894,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                   {canEdit && <button disabled={saving} className="mt-4 rounded-xl border border-[#E7E7EB] bg-[#F4F4F6] px-4 py-2.5 text-xs font-bold text-purple-900 disabled:opacity-60">Simpan Profil</button>}
                   {!isOwner && activeMembership?.role === 'manager' && <p className="mt-3 text-[11px] text-slate-500">Akses Manager: dapat mengelola lokasi, tetapi perubahan identitas bisnis dan pengajuan verifikasi hanya dapat dilakukan Owner.</p>}
                 </form>
+                <MerchantMediaManager
+                  businessId={activeBusiness.id}
+                  userId={user.id}
+                  role={activeMembership?.role || ''}
+                  membershipStatus={activeMembership?.status || ''}
+                  locations={locations.map((location) => ({ id: location.id, location_name: location.location_name }))}
+                />
                 {activeBusiness.review_status === 'approved' && <section className="rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-sm">
                   <div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-base font-extrabold text-slate-900">Promo & penawaran</h2><p className="mt-1 text-[11px] text-slate-500">Informasi promo mitra yang dapat digunakan langsung di lokasi.</p></div><Store className="h-5 w-5 text-[#53169D]" /></div>
                   <div className="space-y-2">{offers.map((offer) => <div key={offer.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-extrabold text-slate-800">{offer.title}</p><span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold text-purple-800">{offer.status === 'pending_review' ? 'Menunggu pemeriksaan' : offer.status === 'approved' ? 'Tayang' : offer.status === 'needs_revision' ? 'Perlu perbaikan' : offer.status === 'rejected' ? 'Ditolak' : offer.status === 'suspended' ? 'Dinonaktifkan' : 'Draft'}</span></div><p className="mt-1 text-[11px] leading-5 text-slate-600">{offer.description}</p>{isOwner && offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note) && <p className="mt-2 rounded-lg bg-amber-50 p-2.5 text-[10px] leading-5 text-amber-900">Catatan YUKU: {offerHistoryRows.find((event) => event.offer_id === offer.id && event.decision_note)?.decision_note}</p>}{offer.eligibility && <p className="mt-1 text-[10px] text-slate-500">Syarat peserta: {offer.eligibility}</p>}<p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung penyedia</p>{offer.ends_at && <p className="mt-1 text-[10px] text-slate-500">Berakhir {new Date(offer.ends_at).toLocaleDateString('id-ID')}</p>}{['owner','manager'].includes(activeMembership?.role || '') && ['draft','needs_revision','approved'].includes(offer.status) && <button type="button" onClick={() => editOffer(offer)} disabled={saving} className="mt-2 mr-2 rounded-lg border border-[#E7E7EB] bg-white px-3 py-2 text-[10px] font-bold text-purple-800 disabled:opacity-50">Edit promo</button>}{isOwner && ['draft','needs_revision'].includes(offer.status) && <button type="button" onClick={() => void submitOfferForReview(offer.id)} disabled={saving} className="mt-2 rounded-lg bg-purple-800 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Ajukan pemeriksaan</button>}</div>)}{offers.length === 0 && <p className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-500">Belum ada promo untuk bisnis ini.</p>}</div>

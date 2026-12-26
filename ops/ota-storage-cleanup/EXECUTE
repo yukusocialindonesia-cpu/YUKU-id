@@ -1,1 +1,1 @@
-Authorized retry after fixing support for historical releases/{version}/{bundle}.zip paths. Protect all active and latest five distinct shared bundles per app.
+Retry after correcting JavaScript path validation. Preserve all active and five newest bundles per app.

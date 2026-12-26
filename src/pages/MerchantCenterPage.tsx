@@ -436,6 +436,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         .from('merchant_memberships')
         .select('business_id')
         .eq('user_id', creatingUserId)
+        .eq('member_role', 'owner')
         .eq('membership_status', 'active');
       if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
       if (existingMembershipError) {

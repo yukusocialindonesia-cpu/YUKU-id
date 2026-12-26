@@ -40,7 +40,7 @@ const statusLabel: Record<string, string> = {
 const errorText = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
-export const TalentPayoutDestinationPanel: React.FC<{ mode: PanelMode }> = ({ mode }) => {
+export const TalentPayoutDestinationPanel: React.FC<{ mode: PanelMode; onStatusChange?: (status: string) => void }> = ({ mode, onStatusChange }) => {
   const { user } = useAuth();
   const [talentDestination, setTalentDestination] = useState<TalentDestination | null>(null);
   const [financeItems, setFinanceItems] = useState<FinanceTalentDestination[]>([]);
@@ -70,6 +70,7 @@ export const TalentPayoutDestinationPanel: React.FC<{ mode: PanelMode }> = ({ mo
         if (rpcError) throw rpcError;
         const result = data as TalentDestination | null;
         setTalentDestination(result && result.id ? result : null);
+        onStatusChange?.(result?.status || 'not_submitted');
       } else {
         const { data, error: rpcError } = await supabase.rpc('admin_list_talent_payout_destinations');
         if (rpcError) throw rpcError;
@@ -80,7 +81,7 @@ export const TalentPayoutDestinationPanel: React.FC<{ mode: PanelMode }> = ({ mo
     } finally {
       setLoading(false);
     }
-  }, [mode, user?.id]);
+  }, [mode, onStatusChange, user?.id]);
 
   useEffect(() => {
     void load();

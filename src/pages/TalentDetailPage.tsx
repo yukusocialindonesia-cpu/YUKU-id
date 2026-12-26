@@ -434,7 +434,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
     if (isSubmittingBooking) return;
 
     if (!talent) return;
-    if (availabilityStatus !== 'ready' || availabilitySlots.length === 0) {
+    if (availabilityStatus !== 'ready' || !availabilitySlots.some((slot) => slot.is_available)) {
       setBookingError(availabilityStatus === 'error'
         ? 'Jadwal Talent belum dapat dimuat. Silakan coba lagi beberapa saat.'
         : 'Talent belum membuka jadwal ketersediaan. Booking belum dapat diajukan.');
@@ -610,7 +610,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
   const selectedHourlyRate = talent?.hourlyRate;
   const canOpenBooking = availabilityStatus === 'ready'
-    && availabilitySlots.length > 0
+    && availabilitySlots.some((slot) => slot.is_available)
     && talent?.isAcceptingBookings !== false;
   const bookingCtaLabel = talent?.isAcceptingBookings === false
     ? 'Tidak Menerima Booking'
@@ -618,7 +618,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
       ? 'Memuat Jadwal'
       : availabilityStatus === 'error'
         ? 'Jadwal Belum Dapat Dimuat'
-        : availabilitySlots.length === 0
+        : !availabilitySlots.some((slot) => slot.is_available)
           ? 'Jadwal Belum Tersedia'
           : isPaymentCheckoutEnabled ? 'Ajukan Booking' : 'Lihat Detail Booking';
 
@@ -1266,7 +1266,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 </p>
               ) : availabilityStatus === 'loading' ? (
                 <p className="text-xs text-slate-500 leading-relaxed">Memuat jadwal ketersediaan Talent...</p>
-              ) : availabilitySlots.length === 0 ? (
+              ) : !availabilitySlots.some((slot) => slot.is_available) ? (
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Talent belum mengatur jadwal ketersediaan. Booking dapat diajukan setelah Talent membuka jadwal.
                 </p>

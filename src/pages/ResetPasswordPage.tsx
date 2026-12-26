@@ -130,6 +130,9 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
         return;
       }
 
+      // Hapus token recovery dan parameter callback dari address bar setelah
+      // kata sandi berhasil diganti. Jangan tinggalkan token sesi di URL/history.
+      window.history.replaceState({}, document.title, window.location.pathname);
       setSuccessMsg('Kata sandi berhasil diperbarui. Anda sekarang dapat masuk menggunakan kata sandi baru.');
       setNewPassword('');
       setConfirmPassword('');

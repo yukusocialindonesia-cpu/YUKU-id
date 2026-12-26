@@ -130,6 +130,10 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
         return;
       }
 
+      // Akhiri sesi recovery lokal agar pengguna benar-benar masuk ulang
+      // menggunakan kata sandi baru, bukan tetap berada pada sesi reset.
+      await supabase.auth.signOut({ scope: 'local' });
+
       // Hapus token recovery dan parameter callback dari address bar setelah
       // kata sandi berhasil diganti. Jangan tinggalkan token sesi di URL/history.
       window.history.replaceState({}, document.title, window.location.pathname);

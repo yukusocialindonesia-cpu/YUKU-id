@@ -91,21 +91,21 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#172554] tracking-tight">
-            {isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Buat Akun YUKU'}
+            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Buat Akun YUKU'}
           </h1>
           <p className="text-xs text-slate-500">
             {isProfessionalOnboarding
               ? 'Buat satu akun YUKU untuk melanjutkan pendaftaran sebagai Penyedia Jasa Profesional.'
               : isMerchantOnboarding
-              ? 'Buat satu akun YUKU untuk mendaftarkan bisnis sebagai Merchant Partner.'
+              ? 'Buat satu akun YUKU untuk mendaftarkan tempat atau usaha sebagai Mitra YUKU.'
               : 'Daftar sebagai Pelanggan untuk menjelajahi dan memesan layanan YUKU.'}
           </p>
         </div>
 
         {/* Halaman /register khusus untuk pendaftaran Pelanggan. Jalur Talent dan Jasa Profesional memiliki halaman masing-masing. */}
         {(isProfessionalOnboarding || isMerchantOnboarding) && (
-          <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-xs leading-relaxed text-blue-900">
-            <p className="font-extrabold">{isMerchantOnboarding ? 'Pendaftaran Merchant Partner' : 'Pendaftaran Jasa Profesional'}</p>
+          <div className="rounded-2xl border border-purple-100 bg-[#F8F5FC] p-4 text-xs leading-relaxed text-slate-700">
+            <p className="font-extrabold">{isMerchantOnboarding ? 'Pendaftaran Mitra YUKU' : 'Pendaftaran Jasa Profesional'}</p>
             <p className="mt-1">{isMerchantOnboarding ? 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda ke Merchant Center untuk membuat profil bisnis sebagai Owner.' : 'Buat satu akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda masuk, kami akan mengarahkan Anda kembali ke formulir Jasa Profesional. Akun YUKU yang sama digunakan; setelah masuk, Anda akan diarahkan ke formulir Jasa Profesional.'}</p>
           </div>
         )}
@@ -119,12 +119,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
         {!isRegistered ? (
           <>
-          {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-xs leading-relaxed text-blue-900"><strong>Pendaftaran Pelanggan</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Pelanggan YUKU.</p></div>}
+          {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-purple-100 bg-[#F8F5FC] px-3 py-2.5 text-xs leading-relaxed text-slate-700"><strong>Pendaftaran Pelanggan</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Pelanggan YUKU.</p></div>}
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             {isMerchantOnboarding && (
               <div>
                 <label className="mb-1 block font-bold text-slate-700">Nama Bisnis / Usaha *</label>
-                <input type="text" required value={merchantBusinessName} onChange={(e) => setMerchantBusinessName(e.target.value)} placeholder="Contoh: Kopi Senja" className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs focus:border-[#2563EB] focus:outline-none" />
+                <input type="text" required value={merchantBusinessName} onChange={(e) => setMerchantBusinessName(e.target.value)} placeholder="Contoh: Kopi Senja" className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs focus:border-[#6819C8] focus:outline-none" />
                 <p className="mt-1 text-[11px] text-slate-500">Nama ini akan dibawa ke formulir pembuatan profil bisnis setelah email diverifikasi.</p>
               </div>
             )}
@@ -205,7 +205,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   required
                   checked={agreeAge}
                   onChange={(e) => setAgreeAge(e.target.checked)}
-                  className="accent-[#2563EB] rounded mt-0.5"
+                  className="accent-[#6819C8] rounded mt-0.5"
                 />
                 <span>
                   Saya menyatakan telah <strong>berusia minimal 18 tahun</strong> dan bersedia
@@ -231,9 +231,9 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs rounded-2xl shadow-md shadow-blue-900/15 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
+              className="w-full py-3.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-2xl shadow-md shadow-purple-900/10 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Daftar Akun'}</span>
+              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

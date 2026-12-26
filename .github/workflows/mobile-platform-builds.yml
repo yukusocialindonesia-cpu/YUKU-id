@@ -121,6 +121,30 @@ jobs:
           PY
           test -s android/app/src/main/res/drawable-nodpi/yuku_launcher_foreground.png
 
+      - name: Configure Firebase Cloud Messaging for Android
+        env:
+          FIREBASE_GOOGLE_SERVICES_JSON: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${FIREBASE_GOOGLE_SERVICES_JSON:-}" ]]; then
+            echo "::warning::FIREBASE_GOOGLE_SERVICES_JSON is not configured. Android push notifications will remain unavailable in this APK."
+            exit 0
+          fi
+          mkdir -p android/app
+          printf '%s' "$FIREBASE_GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config = json.loads(Path("android/app/google-services.json").read_text())
+          project_id = config.get("project_info", {}).get("project_id")
+          packages = {
+              client.get("client_info", {}).get("android_client_info", {}).get("package_name")
+              for client in config.get("client", [])
+          }
+          if not project_id or "yuku.app" not in packages:
+              raise SystemExit("Firebase config must contain project_id and Android package yuku.app")
+          print("Firebase Android configuration validated.")
+          PY
       - name: Sync Capacitor Android
         run: npx cap sync android
 

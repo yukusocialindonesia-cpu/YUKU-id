@@ -12,6 +12,7 @@ This section supersedes conflicting older snapshots below. Treat dated sections 
 - Main build, TypeScript, OTA publish, Android signed release, and local Supabase migration replay passed in the latest recorded release checks.
 - No Production end-to-end Professional order/payment/deliverable/refund/payout transaction has yet been performed. Do not claim the complete Professional lifecycle has passed live E2E.
 - Supabase preview branches are disabled in GitHub integration. A disposable staging environment has not been provisioned; do not run test transactions in Production.
+- Migration history is **not fully aligned by exact version**: repository has 530 timestamped migration files and Production records 488 versions; 48 timestamped files have no exact version entry. Several effects are present and some files are compatibility duplicates, so do not bulk-replay them. See `docs/audits/PRODUCTION-AUDIT-2026-12-26.md` for the read-only reconciliation findings.
 - Leaked Password Protection remains deferred by explicit product decision.
 
 For detailed evidence and limitations, see `docs/audits/PRODUCTION-AUDIT-2026-12-26.md` when present, and the current GitHub Actions / Supabase project state.

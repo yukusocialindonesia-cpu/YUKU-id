@@ -101,6 +101,24 @@ BEGIN
     AND tgname='trg_guard_shared_talent_payout_destination' AND NOT tgisinternal) THEN
     RAISE EXCEPTION 'Shared payout destination guard trigger is missing';
   END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.admin_audit_logs
+    WHERE action_type='admin_process_payout'
+      AND target_table='payout_requests'
+      AND (
+        COALESCE(old_data,'{}'::jsonb) ?| ARRAY['bank_name','bank_account_number','bank_account_holder_name']
+        OR COALESCE(new_data,'{}'::jsonb) ?| ARRAY['bank_name','bank_account_number','bank_account_holder_name']
+      )
+  ) THEN
+    RAISE EXCEPTION 'Payout audit snapshots must not retain bank-account PII';
+  END IF;
+
+  SELECT pg_get_functiondef('public.admin_process_payout(uuid,public.payout_status_type,text,text)'::regprocedure) INTO v_def;
+  IF v_def NOT LIKE '%v_old-ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']%'
+     OR v_def NOT LIKE '%v_new-ARRAY[''bank_name'',''bank_account_number'',''bank_account_holder_name'']%' THEN
+    RAISE EXCEPTION 'Payout audit writer must redact bank-account PII';
+  END IF;
 END;
 $contract$;
 

@@ -94,7 +94,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
     if(filter === 'pending_review') query = query.eq('review_status','pending_review');
     if(filter === 'approved') query = query.eq('review_status','approved');
     const {data,error:queryError}=await query;
-    if(queryError){setError('Antrean Merchant belum tersedia. Pastikan fitur Merchant Partner sudah aktif di Production.');setRows([]);setLocations([]);setHistory([]);setLoading(false);return;}
+    if(queryError){setError('Antrean mitra belum tersedia. Pastikan fitur Mitra YUKU sudah aktif di Production.');setRows([]);setLocations([]);setHistory([]);setLoading(false);return;}
     const businesses=(data||[]) as MerchantRow[];
     setRows(businesses);
     const ids=businesses.map((item)=>item.id);
@@ -110,7 +110,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
     setHistory((historyRows||[]) as HistoryRow[]);
     setLoading(false);
     } catch (cause) {
-      setError(cause instanceof Error ? `Antrean Merchant gagal dimuat: ${cause.message}` : 'Antrean Merchant gagal dimuat. Silakan coba lagi.');
+      setError(cause instanceof Error ? `Antrean mitra gagal dimuat: ${cause.message}` : 'Antrean mitra gagal dimuat. Silakan coba lagi.');
       setRows([]); setLocations([]); setHistory([]); setHistoryReady(false);
     } finally {
       setLoading(false);
@@ -128,7 +128,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       .limit(200);
     if (offerError) {
       setOfferRows([]); setOfferHistory([]);
-      setError('Antrean promo belum tersedia. Pastikan fitur Merchant Offers sudah aktif di Production.');
+      setError('Antrean promo belum tersedia. Pastikan fitur fitur Promo Mitra sudah aktif di Production.');
       setOfferLoading(false); return;
     }
     const offers=(data||[]) as Omit<OfferRow,'business_name'>[];
@@ -141,7 +141,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       supabase.from('merchant_offer_history').select('id,offer_id,from_status,to_status,decision_note,actor_role,created_at').in('offer_id',offers.map((offer)=>offer.id)).order('created_at',{ascending:false}).limit(500),
     ]);
     const names=new Map((businessRows||[]).map((business:{id:string;business_name:string})=>[business.id,business.business_name]));
-    setOfferRows(offers.map((offer)=>({...offer,business_name:names.get(offer.business_id)||'Merchant Partner'})));
+    setOfferRows(offers.map((offer)=>({...offer,business_name:names.get(offer.business_id)||'Mitra YUKU'})));
     setOfferHistory((historyRows||[]) as OfferHistoryRow[]);
     setOfferHistoryReady(!historyError && !businessError);
     if (historyError || businessError) setError('Detail bisnis atau riwayat promo gagal dimuat. Keputusan promo dikunci sampai data dapat diperiksa.');
@@ -191,16 +191,16 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
         p_business_id:id,p_decision:decision,p_decision_note:note||null,
       });
       if(rpcError)setError(rpcError.message);
-      else{setSuccess('Keputusan Merchant berhasil disimpan dan masuk ke riwayat audit.');setNotes((old)=>({...old,[id]:''}));await load();}
+      else{setSuccess('Keputusan mitra berhasil disimpan dan masuk ke riwayat audit.');setNotes((old)=>({...old,[id]:''}));await load();}
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Keputusan Merchant gagal diproses. Silakan coba lagi.');
+      setError(cause instanceof Error ? cause.message : 'Keputusan mitra gagal diproses. Silakan coba lagi.');
     } finally {
       setActingId(null);
     }
   };
 
   if(isAuthLoading||authorized===null)return <div className="min-h-[50vh] p-8 text-center text-sm text-slate-500">Memeriksa akses Super Admin...</div>;
-  if(!authorized)return <div className="min-h-[60vh] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Review Merchant saat ini hanya tersedia untuk Super Admin.</p><button onClick={()=>onNavigate('/admin')} className="mt-5 rounded-xl bg-[#24105F] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
+  if(!authorized)return <div className="min-h-[60vh] px-4 py-12 text-center"><ShieldCheck className="mx-auto h-9 w-9 text-rose-500"/><h1 className="mt-3 text-lg font-extrabold text-slate-900">Akses dibatasi</h1><p className="mt-2 text-xs text-slate-500">Review Mitra YUKU saat ini hanya tersedia untuk Super Admin.</p><button onClick={()=>onNavigate('/admin')} className="mt-5 rounded-xl bg-[#24105F] px-4 py-2.5 text-xs font-bold text-white">Kembali ke Admin</button></div>;
 
   // Filter "all" intentionally includes every review status, including draft,
   // revision, rejected and suspended records for complete Admin visibility.
@@ -208,7 +208,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
   return <main className="yuku-admin-merchant-review w-full min-w-0 min-h-screen bg-[#F8F7FC] pb-12">
     <header className="bg-gradient-to-br from-[#24105F] to-[#741C70] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
       <button onClick={()=>onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
-      <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">YUKU Admin · Merchant Partner</p><h1 className="mt-1 text-2xl font-black">Review Bisnis</h1><p className="mt-2 text-xs text-violet-100">Periksa profil dan lokasi sebelum bisnis dipublikasikan.</p></div><button onClick={()=>{void load();void loadOffers();}} disabled={loading||offerLoading} aria-label="Muat ulang antrean" className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading?'animate-spin':''}`}/></button></div>
+      <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">YUKU Admin · Mitra YUKU</p><h1 className="mt-1 text-2xl font-black">Review Bisnis</h1><p className="mt-2 text-xs text-violet-100">Periksa profil dan lokasi sebelum bisnis dipublikasikan.</p></div><button onClick={()=>{void load();void loadOffers();}} disabled={loading||offerLoading} aria-label="Muat ulang antrean" className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading?'animate-spin':''}`}/></button></div>
     </div></header>
     <div className="mx-auto max-w-5xl px-4">
       <div className="-mt-4 flex gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -237,7 +237,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
         })}
       </div>}
       <section className="mt-8">
-        <div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-lg font-black text-slate-900">Review Promo Merchant</h2><p className="mt-1 text-[11px] text-slate-500">Promo ditinjau terpisah dari profil bisnis dan hanya tampil jika keduanya disetujui.</p></div><span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-800">{offerRows.filter((offer)=>offer.status==='pending_review').length} menunggu</span></div>
+        <div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-lg font-black text-slate-900">Review Promo Mitra YUKU</h2><p className="mt-1 text-[11px] text-slate-500">Promo ditinjau terpisah dari profil bisnis dan hanya tampil jika keduanya disetujui.</p></div><span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-800">{offerRows.filter((offer)=>offer.status==='pending_review').length} menunggu</span></div>
         {offerLoading?<div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Memuat antrean promo...</div>:offerRows.length===0?<div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Belum ada promo yang menunggu review atau sedang tayang.</div>:<div className="space-y-3">{offerRows.map((offer)=>{
           const events=offerHistory.filter((event)=>event.offer_id===offer.id);
           const pending=offer.status==='pending_review';
@@ -246,7 +246,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
             <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-wide text-violet-700">{offer.business_name} · {offer.offer_type}</p><h3 className="mt-1 text-sm font-extrabold text-slate-900">{offer.title}</h3></div><span className="rounded-full bg-violet-50 px-3 py-1 text-[10px] font-bold text-violet-800">{statusLabel[offer.status]||offer.status}</span></div>
             <p className="mt-2 text-xs leading-5 text-slate-600">{offer.description}</p>
             {offer.eligibility&&<p className="mt-1 text-[10px] text-slate-500">Syarat peserta: {offer.eligibility}</p>}
-            <p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung merchant</p>
+            <p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung penyedia</p>
             <p className="mt-1 text-[10px] text-slate-500">Mulai {new Date(offer.starts_at).toLocaleString('id-ID')}{offer.ends_at?' · berakhir '+new Date(offer.ends_at).toLocaleString('id-ID'):' · tanpa tanggal akhir'}</p>
             {offer.terms&&<p className="mt-2 rounded-lg bg-slate-50 p-2 text-[10px] leading-5 text-slate-600">Syarat: {offer.terms}</p>}
             {offer.redemption_instructions&&<p className="mt-2 rounded-lg bg-slate-50 p-2 text-[10px] leading-5 text-slate-600">Penukaran: {offer.redemption_instructions}</p>}

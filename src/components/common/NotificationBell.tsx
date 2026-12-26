@@ -267,11 +267,12 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     setLoadError(null);
     setIsLoading(false);
 
-    if (!userId) return;
-    // Load the badge once on mount. Opening the panel also refreshes it.
-    if (!isOpen) loadNotifications();
+    if (userId) loadNotifications();
+  }, [userId, loadNotifications]);
 
-    // Avoid keeping a database-change subscription alive while the panel is closed.
+  useEffect(() => {
+    if (!userId) return;
+
     // Refresh the badge when the app becomes visible/focused again.
     const refreshWhenVisible = () => {
       if (document.visibilityState === 'visible') {
@@ -283,7 +284,6 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
 
     if (!isOpen) {
       return () => {
-        notificationLoadIdRef.current += 1;
         window.removeEventListener('focus', refreshWhenVisible);
         document.removeEventListener('visibilitychange', refreshWhenVisible);
       };
@@ -308,11 +308,9 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       .subscribe();
 
     return () => {
-      // Any pending fetch from this account must not update a later account's UI.
-      notificationLoadIdRef.current += 1;
+      supabase.removeChannel(channel);
       window.removeEventListener('focus', refreshWhenVisible);
       document.removeEventListener('visibilitychange', refreshWhenVisible);
-      supabase.removeChannel(channel);
     };
   }, [userId, isOpen, loadNotifications]);
 

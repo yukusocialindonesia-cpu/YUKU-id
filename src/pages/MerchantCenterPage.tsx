@@ -808,7 +808,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   return (
     <main className="yuku-merchant-center w-full min-w-0 min-h-[70vh] bg-[var(--yuku-canvas)] px-4 py-7 sm:py-10">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button onClick={() => onNavigate('/')} className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 hover:text-purple-950"><ArrowLeft className="h-4 w-4" /> Kembali ke Beranda</button>{businesses.length > 0 && !showCreateBusinessForm && <button type="button" onClick={() => { setBusinessName(''); setDescription(''); setCategory(''); setPhone(''); setWebsite(''); setShowCreateBusinessForm(true); }} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4" /> Tambah Bisnis</button>}</div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button onClick={() => onNavigate('/')} className="inline-flex items-center gap-2 text-xs font-bold text-purple-800 hover:text-purple-950"><ArrowLeft className="h-4 w-4" /> Kembali ke Beranda</button>{businesses.length > 0 && !showCreateBusinessForm && <button type="button" onClick={() => { setBusinessName(''); setDescription(''); setCategory(''); setPhone(''); setWebsite(''); setShowCreateBusinessForm(true); }} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Plus className="h-4 w-4" /> Tambah Mitra</button>}</div>
         <div className="mb-7 rounded-3xl bg-[#6819C8] p-5 text-white shadow-sm sm:p-8">
           <div className="flex items-start gap-4">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-3"><Store className="h-7 w-7 text-purple-100" /></div>
@@ -840,8 +840,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-amber-900">
                   {accountStatus === 'pending_verification'
-                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil bisnis Mitra YUKU.'
-                    : 'YUKU belum dapat memastikan status akun Anda. Muat ulang halaman atau hubungi Bantuan YUKU sebelum membuat profil bisnis.'}
+                    ? 'Selesaikan verifikasi identitas (KTP) sampai akun YUKU aktif. Setelah disetujui, kembali ke sini untuk membuat profil mitra Mitra YUKU.'
+                    : 'YUKU belum dapat memastikan status akun Anda. Muat ulang halaman atau hubungi Bantuan YUKU sebelum membuat profil mitra.'}
                 </p>
                 {accountStatus === 'pending_verification' && (
                   <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="mt-4 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white">

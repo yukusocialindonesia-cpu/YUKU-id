@@ -91,13 +91,13 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#172554] tracking-tight">
-            {isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Buat Akun YUKU'}
+            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Buat Akun YUKU'}
           </h1>
           <p className="text-xs text-slate-500">
             {isProfessionalOnboarding
               ? 'Buat satu akun YUKU untuk melanjutkan pendaftaran sebagai Penyedia Jasa Profesional.'
               : isMerchantOnboarding
-              ? 'Buat satu akun YUKU untuk mendaftarkan bisnis sebagai Merchant Partner.'
+              ? 'Buat satu akun YUKU untuk mendaftarkan tempat atau usaha sebagai Mitra YUKU.'
               : 'Daftar sebagai Pelanggan untuk menjelajahi dan memesan layanan YUKU.'}
           </p>
         </div>
@@ -233,7 +233,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               disabled={loading}
               className="w-full py-3.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs rounded-2xl shadow-md shadow-blue-900/15 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Merchant Partner' : 'Daftar Akun'}</span>
+              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

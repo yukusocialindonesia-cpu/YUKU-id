@@ -128,7 +128,7 @@ export const AdminMerchantReviewPage: React.FC<Props> = ({ onNavigate }) => {
       .limit(200);
     if (offerError) {
       setOfferRows([]); setOfferHistory([]);
-      setError('Antrean promo belum tersedia. Pastikan fitur fitur Promo Mitra sudah aktif di Production.');
+      setError('Antrean promo belum tersedia. Pastikan fitur Promo Mitra sudah aktif di Production.');
       setOfferLoading(false); return;
     }
     const offers=(data||[]) as Omit<OfferRow,'business_name'>[];

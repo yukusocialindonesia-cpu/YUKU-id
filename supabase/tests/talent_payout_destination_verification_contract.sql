@@ -82,6 +82,21 @@ BEGIN
     RAISE EXCEPTION 'Finance payout completion must verify Talent and affiliate earning ownership';
   END IF;
 
+  SELECT pg_get_functiondef('public.notify_talent_payout_requested()'::regprocedure) INTO v_def;
+  IF v_def NOT LIKE '%Permintaan Pencairan Diterima%'
+     OR v_def NOT LIKE '%waiting%' AND v_def NOT LIKE '%menunggu pemeriksaan Finance%'
+     OR v_def NOT LIKE '%payout_id%' THEN
+    RAISE EXCEPTION 'Beneficiary payout-request notification content/metadata is missing';
+  END IF;
+  IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.payout_requests'::regclass
+    AND tgname='trg_notify_talent_payout_requested' AND NOT tgisinternal) THEN
+    RAISE EXCEPTION 'Beneficiary payout-request notification trigger is missing';
+  END IF;
+  IF has_function_privilege('authenticated','public.notify_talent_payout_requested()','EXECUTE')
+     OR has_function_privilege('anon','public.notify_talent_payout_requested()','EXECUTE') THEN
+    RAISE EXCEPTION 'Payout notification trigger function must not be directly executable by clients';
+  END IF;
+
   IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.payout_requests'::regclass
     AND tgname='trg_guard_shared_talent_payout_destination' AND NOT tgisinternal) THEN
     RAISE EXCEPTION 'Shared payout destination guard trigger is missing';

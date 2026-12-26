@@ -321,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             <h2 className="text-sm font-extrabold text-[#53169D]">Punya usaha?</h2>
             <p className="mt-0.5 text-[11px] leading-snug text-[#77747F]">Gabung sebagai Mitra YUKU dan kenalkan bisnismu.</p>
           </div>
-          <button type="button" onClick={() => onNavigate('/merchant-center')} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
+          <button type="button" onClick={() => { try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
             Daftar Mitra
           </button>
         </section>

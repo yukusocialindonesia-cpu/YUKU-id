@@ -1167,7 +1167,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                 )}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#E7E7EB] bg-[#F7F7F8] px-4 py-5 text-center sm:rounded-[24px]">
+              <div className="yuku-talent-gallery-empty rounded-2xl border border-dashed border-[#E7E7EB] bg-[#F7F7F8] px-4 py-5 text-center sm:rounded-[24px]">
                 <ImageIcon className="mx-auto mb-2 h-6 w-6 text-purple-500" />
                 <p className="text-sm font-semibold text-slate-700">Galeri belum tersedia</p>
                 <p className="mt-1 text-xs text-slate-500">Talent ini belum mengunggah foto atau video tambahan.</p>
@@ -1210,7 +1210,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
 
               {/* Supported Activities */}
               {talent.activities && talent.activities.length > 0 && (
-                <div className="mt-4">
+                <div className="yuku-talent-about-activities mt-4">
                   <h3 className="text-sm font-semibold text-slate-800 mb-2">
                     Aktivitas yang Ditawarkan
                   </h3>
@@ -1240,7 +1240,9 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
                       return (
                         <div key={offer.id} className="rounded-xl border border-[#E7E7EB] bg-white p-3">
                           <div className="text-xs font-bold text-slate-900">{offer.title}</div>
-                          <div className="mt-0.5 text-[10px] font-semibold text-[#6819C8]">{category?.title || 'Social Experience'}</div>
+                          {category?.title && category.title !== offer.title && (
+                            <div className="mt-0.5 text-[10px] font-semibold text-[#6819C8]">{category.title}</div>
+                          )}
                           {offer.description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{offer.description}</p>}
                         </div>
                       );
@@ -1426,7 +1428,7 @@ export const TalentDetailPage: React.FC<TalentDetailPageProps> = ({ talentId, on
             )}
 
             {/* Safety Notice */}
-            <div className="bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white rounded-[26px] p-5 lg:p-6 border border-purple-800/80 shadow-[0_18px_42px_rgba(46,16,82,0.18)] ring-1 ring-white/10 space-y-3">
+            <div className="yuku-talent-safety-details bg-gradient-to-br from-purple-950 via-purple-900 to-[#2D1052] text-white rounded-[26px] p-5 lg:p-6 border border-purple-800/80 shadow-[0_18px_42px_rgba(46,16,82,0.18)] ring-1 ring-white/10 space-y-3">
               <div className="flex items-center gap-2 text-pink-400 text-xs font-bold">
                 <Ban className="w-4 h-4 shrink-0" />
                 <span>KEBIJAKAN KESELAMATAN & KEPATUHAN ETIKA</span>

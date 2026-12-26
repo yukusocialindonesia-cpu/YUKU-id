@@ -268,9 +268,28 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     setIsLoading(false);
 
     if (!userId) return;
-    loadNotifications();
-    // Nama channel harus unik per komponen; dua lonceng dengan userId sama
-    // sebelumnya memakai channel yang sama dan membuat aplikasi crash.
+    // Load the badge once on mount. Opening the panel also refreshes it.
+    if (!isOpen) loadNotifications();
+
+    // Avoid keeping a database-change subscription alive while the panel is closed.
+    // Refresh the badge when the app becomes visible/focused again.
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void loadNotifications(true);
+      }
+    };
+    window.addEventListener('focus', refreshWhenVisible);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+
+    if (!isOpen) {
+      return () => {
+        notificationLoadIdRef.current += 1;
+        window.removeEventListener('focus', refreshWhenVisible);
+        document.removeEventListener('visibilitychange', refreshWhenVisible);
+      };
+    }
+
+    // Subscribe only while the user is viewing the notification panel.
     const channelName = `user-notifications-${userId}-${Math.random().toString(36).slice(2)}`;
     const channel = supabase
       .channel(channelName)
@@ -291,9 +310,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     return () => {
       // Any pending fetch from this account must not update a later account's UI.
       notificationLoadIdRef.current += 1;
+      window.removeEventListener('focus', refreshWhenVisible);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
       supabase.removeChannel(channel);
     };
-  }, [userId, loadNotifications]);
+  }, [userId, isOpen, loadNotifications]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

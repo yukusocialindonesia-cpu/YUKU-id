@@ -349,9 +349,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   // Payout Form State
   const [payoutForm, setPayoutForm] = useState({
     amount: '150000',
-    bankName: 'BCA',
-    accountNumber: '',
-    holderName: '',
   });
   // Keep the same key when retrying after a network error to prevent duplicate requests.
   const [payoutIdempotencyKey, setPayoutIdempotencyKey] = useState(() => crypto.randomUUID());
@@ -1038,20 +1035,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       return;
     }
 
-    if (!payoutForm.accountNumber.trim() || !payoutForm.holderName.trim()) {
-      setErrorMessage('Harap lengkapi nomor rekening dan nama pemilik rekening secara valid.');
-      return;
-    }
-
     setIsSubmittingAction(true);
     setErrorMessage(null);
 
     try {
-      const { error } = await supabase.rpc('request_talent_payout', {
+      const { error } = await supabase.rpc('request_talent_payout_from_verified_destination', {
         p_amount: amountNum,
-        p_bank_name: payoutForm.bankName.trim(),
-        p_bank_account_number: payoutForm.accountNumber.trim(),
-        p_bank_account_holder_name: payoutForm.holderName.trim(),
         p_idempotency_key: payoutIdempotencyKey,
       });
 
@@ -1061,12 +1050,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       setSuccessMessage(
         `Permintaan pencairan dana sebesar ${formatRupiah(amountNum)} berhasil diajukan! Tim Finance YUKU akan memverifikasi dan memproses transfer secara manual.`
       );
-      setPayoutForm({
-        amount: '150000',
-        bankName: 'BCA',
-        accountNumber: '',
-        holderName: '',
-      });
+      setPayoutForm({ amount: '150000' });
       setPayoutIdempotencyKey(crypto.randomUUID());
       await loadDashboardData(currentUser.id);
     } catch (err: any) {
@@ -4182,54 +4166,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </span>
           </div>
 
-          <div>
-            <label className="block font-bold text-slate-700 mb-1">
-              Pilih Bank Tujuan / E-Wallet *
-            </label>
-            <select
-              value={payoutForm.bankName}
-              onChange={(e) => setPayoutForm({ ...payoutForm, bankName: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs font-semibold"
-            >
-              <option value="BCA">Bank Central Asia (BCA)</option>
-              <option value="Mandiri">Bank Mandiri</option>
-              <option value="BRI">Bank Rakyat Indonesia (BRI)</option>
-              <option value="BNI">Bank Negara Indonesia (BNI)</option>
-              <option value="BSI">Bank Syariah Indonesia (BSI)</option>
-              <option value="Bank Jago">Bank Jago</option>
-              <option value="SeaBank">SeaBank</option>
-              <option value="GoPay">GoPay (Nomor HP Terdaftar)</option>
-              <option value="OVO">OVO (Nomor HP Terdaftar)</option>
-              <option value="DANA">DANA (Nomor HP Terdaftar)</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block font-bold text-slate-700 mb-1">
-              Nomor Rekening / Nomor Akun E-Wallet *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="Contoh: 1234567890 / 08123456789"
-              value={payoutForm.accountNumber}
-              onChange={(e) => setPayoutForm({ ...payoutForm, accountNumber: e.target.value })}
-              className="min-h-10 w-full min-w-0 p-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
-            />
-          </div>
-
-          <div>
-            <label className="block font-bold text-slate-700 mb-1">
-              Nama Lengkap Pemilik Rekening (Sesuai Buku Tabungan/KTP) *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="Contoh: Sarah Dian Pratami"
-              value={payoutForm.holderName}
-              onChange={(e) => setPayoutForm({ ...payoutForm, holderName: e.target.value })}
-              className="min-h-11 w-full min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-purple-600 text-base sm:text-xs"
-            />
+          <div className="rounded-xl border border-violet-100 bg-violet-50 p-3 text-xs text-violet-950">
+            <p className="font-bold">Rekening tujuan sudah diverifikasi Finance</p>
+            <p className="mt-1 leading-relaxed text-violet-800">Pencairan akan dikirim ke rekening yang disetujui pada bagian Rekening Pencairan. Untuk keamanan, Anda tidak perlu memasukkan ulang nomor rekening di sini.</p>
           </div>
 
           <div>

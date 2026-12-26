@@ -1,20 +1,17 @@
-name: YUKU OTA Storage Retention Cleanup
+name: YUKU One-Time Legacy OTA Storage Cleanup
 
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Start with dry-run. Choose delete only after reviewing the dry-run artifact."
+      confirm:
+        description: "Type DELETE_OLD_OTA_OBJECTS to run the strict legacy-only cleanup"
         required: true
-        type: choice
-        options:
-          - dry-run
-          - delete
-        default: dry-run
-      confirmation:
-        description: "Required only for delete: DELETE_OLD_OTA_OBJECTS"
-        required: false
         type: string
+  push:
+    branches:
+      - ops/ota-storage-cleanup
+    paths:
+      - ops/ota-storage-cleanup/EXECUTE
 
 permissions:
   contents: read
@@ -25,15 +22,13 @@ concurrency:
 
 jobs:
   cleanup:
-    name: Inspect and clean old OTA objects
+    name: Remove verified unregistered legacy OTA objects
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      YUKU_OTA_DRY_RUN: ${{ inputs.mode != 'delete' }}
-      YUKU_OTA_CONFIRM: ${{ inputs.confirmation }}
-      YUKU_OTA_KEEP_INACTIVE: "5"
+      YUKU_OTA_CONFIRM: ${{ github.event_name == 'push' && 'DELETE_OLD_OTA_OBJECTS' || inputs.confirm }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,13 +41,13 @@ jobs:
         run: npm ci
       - name: Validate cleanup script
         run: node --check scripts/cleanup-ota-storage.mjs
-      - name: Inspect and optionally delete old OTA objects
+      - name: Remove only verified legacy OTA objects
         run: node scripts/cleanup-ota-storage.mjs
-      - name: Upload cleanup plan
+      - name: Upload cleanup report
         if: always() && hashFiles('ota-cleanup-plan.json') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: yuku-ota-storage-cleanup-plan
+          name: yuku-legacy-ota-cleanup-report
           path: ota-cleanup-plan.json
           if-no-files-found: error
           retention-days: 14

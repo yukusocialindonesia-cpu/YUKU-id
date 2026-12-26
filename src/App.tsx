@@ -94,6 +94,7 @@ export default function App() {
   const talentMainScrollTopRef = useRef(0);
   const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
+  const [activeMerchantBusinessId, setActiveMerchantBusinessId] = useState<string>(() => new URLSearchParams(window.location.search).get('businessId') || '');
   const [initialActivityFilter, setInitialActivityFilter] = useState<string>('all');
   const [initialCityFilter, setInitialCityFilter] = useState<string>('Semua Kota');
   const [initialModeFilter, setInitialModeFilter] = useState<string>('all');
@@ -110,6 +111,7 @@ export default function App() {
     const city = searchParams.get('city') || 'Semua Kota';
     const mode = searchParams.get('mode') || 'all';
     setInitialSearchFilter(searchParams.get('search') || '');
+    setActiveMerchantBusinessId(searchParams.get('businessId') || '');
     setInitialActivityFilter(act);
     setInitialCityFilter(city);
     setInitialModeFilter(mode === 'online' || mode === 'offline' ? mode : 'all');
@@ -237,6 +239,10 @@ export default function App() {
       const id = params?.id || activeTalentId;
       setActiveTalentId(id);
       targetUrl = `/talent/${id}`;
+    } else if (path === '/merchant-partner') {
+      const businessId = params?.businessId || '';
+      setActiveMerchantBusinessId(businessId);
+      targetUrl = businessId ? `/merchant-partner?businessId=${encodeURIComponent(businessId)}` : '/merchant-partner';
     } else if (path === '/talent') {
       // Every new Jelajah entry starts from the requested filters, or clean defaults.
       // This prevents a previous search from leaking into unrelated "Cari Companion" actions.
@@ -307,7 +313,7 @@ export default function App() {
       case '/merchant-center':
         return <MerchantCenterPage onNavigate={handleNavigate} />;
       case '/merchant-partner':
-        return <MerchantPartnerPage onNavigate={handleNavigate} />;
+        return <MerchantPartnerPage onNavigate={handleNavigate} initialBusinessId={activeMerchantBusinessId} />;
       case '/admin/merchant-partners':
         return <AdminMerchantReviewPage onNavigate={handleNavigate} />;
       case '/dashboard-talent':

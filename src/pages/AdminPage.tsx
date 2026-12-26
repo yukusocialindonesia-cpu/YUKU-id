@@ -3173,17 +3173,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             </div>
 
             {selectedReportItem.booking_id && (
-              <label className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={holdBookingOnDispute}
-                  onChange={(e) => setHoldBookingOnDispute(e.target.checked)}
-                  className="mt-0.5 rounded border-amber-400 text-purple-700"
-                />
+              <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                 <span className="text-[11px] text-amber-900">
-                  <strong>Tahan Escrow Booking (Disputed Hold):</strong> Ubah status booking aktif menjadi <code>disputed_hold</code> selama investigasi berlangsung.
+                  <strong>Perlindungan escrow otomatis:</strong> Selama status laporan Open atau Investigating, booking dan saldo terkait ditahan. Setelah laporan terakhir ditutup, status sebelumnya dipulihkan otomatis.
                 </span>
-              </label>
+              </div>
             )}
 
             <div className="space-y-1.5">

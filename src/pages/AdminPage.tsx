@@ -3188,7 +3188,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
             <div className="space-y-1.5">
               <label htmlFor="admin-report-notes" className="block font-bold text-slate-800">
-                Catatan Keputusan Admin (Terlihat oleh Pelapor)
+                Catatan Internal Admin (Tidak Ditampilkan ke Pelapor)
               </label>
               <textarea
                 id="admin-report-notes"

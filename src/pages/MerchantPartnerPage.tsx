@@ -44,6 +44,8 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
   const [businesses,setBusinesses]=useState<MerchantCard[]>([]);
   const [selectedId,setSelectedId]=useState('');
   const [query,setQuery]=useState('');
+  const [categoryFilter,setCategoryFilter]=useState('');
+  const [cityFilter,setCityFilter]=useState('');
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
   const [reloadKey,setReloadKey]=useState(0);
@@ -94,14 +96,20 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
     return()=>{mounted=false;};
   },[reloadKey]);
 
+  const categories=useMemo(()=>Array.from(new Set(businesses.map((item)=>item.business_category?.trim()).filter((value):value is string=>Boolean(value)))).sort((a,b)=>a.localeCompare(b,'id')),[businesses]);
+  const cities=useMemo(()=>Array.from(new Set(businesses.flatMap((item)=>item.locations.map((location)=>location.city?.trim()).filter((value):value is string=>Boolean(value))))).sort((a,b)=>a.localeCompare(b,'id')),[businesses]);
   const visible=useMemo(()=>{
     const normalized=query.trim().toLocaleLowerCase('id');
-    if(!normalized)return businesses;
-    return businesses.filter((business)=>[
-      business.business_name,business.business_category||'',business.description||'',
-      ...business.locations.flatMap((location)=>[location.location_name,location.city||'',location.province||'',location.address_text]),
-    ].join(' ').toLocaleLowerCase('id').includes(normalized));
-  },[businesses,query]);
+    return businesses.filter((business)=>{
+      const matchesCategory=!categoryFilter||business.business_category===categoryFilter;
+      const matchesCity=!cityFilter||business.locations.some((location)=>location.city===cityFilter);
+      const matchesQuery=!normalized||[
+        business.business_name,business.business_category||'',business.description||'',
+        ...business.locations.flatMap((location)=>[location.location_name,location.city||'',location.province||'',location.address_text]),
+      ].join(' ').toLocaleLowerCase('id').includes(normalized);
+      return matchesCategory&&matchesCity&&matchesQuery;
+    });
+  },[businesses,query,categoryFilter,cityFilter]);
 
   const selected=visible.find((item)=>item.id===selectedId)||visible[0]||null;
 
@@ -128,6 +136,15 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
         <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-semibold text-slate-600"><span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">Mitra terverifikasi</span><span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">Multi-lokasi</span><span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">Bayar langsung ke penyedia</span></div>
       </header>
       <label className="mb-4 flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3"><Search className="h-4 w-4 shrink-0 text-[#53169D]"/><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Cari nama mitra, kategori, atau kota..." className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/></label>
+      <div className="mb-4 grid grid-cols-2 gap-2">
+        <label className="text-[10px] font-semibold text-slate-600">Kategori
+          <select value={categoryFilter} onChange={(event)=>setCategoryFilter(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800"><option value="">Semua kategori</option>{categories.map((item)=><option key={item} value={item}>{item}</option>)}</select>
+        </label>
+        <label className="text-[10px] font-semibold text-slate-600">Kota
+          <select value={cityFilter} onChange={(event)=>setCityFilter(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800"><option value="">Semua kota</option>{cities.map((item)=><option key={item} value={item}>{item}</option>)}</select>
+        </label>
+      </div>
+      {(categoryFilter||cityFilter||query)&&<button type="button" onClick={()=>{setQuery('');setCategoryFilter('');setCityFilter('');}} className="mb-4 text-[11px] font-bold text-purple-800">Hapus semua filter</button>}
       {error&&<div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span className="flex min-w-0 items-start gap-2"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0"/>{error}</span><button type="button" onClick={()=>setReloadKey((value)=>value+1)} disabled={loading} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[10px] font-bold text-amber-900 disabled:opacity-50"><RefreshCw className="h-3 w-3"/> Coba lagi</button></div>}
       {loading?<div className="py-14 text-center text-sm text-slate-500"><RefreshCw className="mx-auto mb-2 h-5 w-5 animate-spin"/>Memuat Mitra YUKU...</div>:visible.length===0?<div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center"><Building2 className="mx-auto h-9 w-9 text-slate-300"/><h2 className="mt-3 text-base font-extrabold text-slate-800">{businesses.length===0?'Mitra YUKU segera hadir':'Mitra tidak ditemukan'}</h2><p className="mx-auto mt-2 max-w-md text-xs leading-5 text-slate-500">{businesses.length===0?'Saat ini belum ada bisnis yang disetujui untuk ditampilkan. Kembali lagi setelah partner pertama aktif.':'Coba kata kunci lain atau nama kota yang berbeda.'}</p><button onClick={()=>onNavigate('/merchant-center')} className="mt-5 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white">Daftarkan mitra Anda</button></div>:<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)]">
         <section className="space-y-3">
@@ -139,7 +156,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
         </section>
         <aside className="h-fit rounded-2xl border border-purple-100 bg-white p-5 shadow-sm lg:sticky lg:top-24">
           {selected?<><p className="text-[10px] font-bold uppercase tracking-wider text-[#53169D]">Mitra YUKU terverifikasi</p><h2 className="mt-1 text-xl font-black text-slate-900">{selected.business_name}</h2><p className="mt-2 text-xs leading-6 text-slate-600">{selected.description||'Informasi mitra belum ditambahkan.'}</p>
-            <div className="mt-4 space-y-3">{selected.locations.map((location)=><div key={location.id} className="rounded-xl bg-slate-50 p-3"><p className="text-xs font-extrabold text-slate-800">{location.location_name}</p><p className="mt-1 text-[11px] leading-5 text-slate-600">{location.address_text}{location.city?`, ${location.city}`:''}{location.province?`, ${location.province}`:''}</p>{typeof location.opening_hours?.display === 'string' && <p className="mt-1 text-[10px] text-slate-500">Jam operasional: {location.opening_hours.display}</p>}{location.public_phone&&<a href={`tel:${location.public_phone}`} className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-800"><Phone className="h-3 w-3"/> {location.public_phone}</a>}</div>)}</div>
+            <div className="mt-4 space-y-3">{selected.locations.map((location)=><div key={location.id} className="rounded-xl bg-slate-50 p-3"><p className="text-xs font-extrabold text-slate-800">{location.location_name}</p><p className="mt-1 text-[11px] leading-5 text-slate-600">{location.address_text}{location.city?`, ${location.city}`:''}{location.province?`, ${location.province}`:''}</p>{typeof location.opening_hours?.display === 'string' && <p className="mt-1 text-[10px] text-slate-500">Jam operasional: {location.opening_hours.display}</p>}<a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([location.address_text,location.city,location.province].filter(Boolean).join(', '))}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-800"><MapPin className="h-3 w-3"/> Lihat rute</a>{location.public_phone&&<a href={`tel:${location.public_phone}`} className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-800"><Phone className="h-3 w-3"/> {location.public_phone}</a>}</div>)}</div>
             {selected.offers.length > 0 && <section className="mt-5 border-t border-slate-100 pt-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-sm font-extrabold text-slate-900">Promo & penawaran</h3><span className="text-[10px] text-slate-500">{selected.offers.length} promo aktif</span></div><div className="space-y-3">{selected.offers.map((offer)=><article key={offer.id} className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[9px] font-bold uppercase tracking-wide text-fuchsia-700">{offer.offer_type === 'discount' ? 'Diskon' : offer.offer_type === 'bundle' ? 'Paket spesial' : offer.offer_type === 'event' ? 'Event' : offer.offer_type === 'benefit' ? 'Benefit' : 'Penawaran'}</p><h4 className="mt-1 text-xs font-extrabold text-slate-900">{offer.title}</h4><p className="mt-1 text-[11px] leading-5 text-slate-600">{offer.description}</p>{offer.eligibility && <p className="mt-2 text-[10px] text-slate-500">Syarat peserta: {offer.eligibility}</p>}<p className="mt-1 text-[10px] text-slate-500">{offer.quota ? 'Kuota: '+offer.quota : 'Kuota: tidak dibatasi'} · Ditanggung penyedia</p><p className="mt-2 text-[10px] text-slate-500">Mulai {new Date(offer.starts_at).toLocaleDateString('id-ID')}{offer.ends_at ? ' · sampai '+new Date(offer.ends_at).toLocaleDateString('id-ID') : ' · tanpa tanggal akhir'}</p>{offer.terms && <p className="mt-2 text-[10px] leading-5 text-slate-500">Syarat: {offer.terms}</p>}{offer.redemption_instructions && <p className="mt-2 rounded-lg bg-slate-50 p-2 text-[10px] leading-5 text-slate-700">Cara menggunakan: {offer.redemption_instructions}</p>}<button type="button" onClick={()=>setUsingOffer(offer)} className="mt-3 w-full rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white">Gunakan Promo</button></article>)}</div></section>}
             <div className="mt-4 flex flex-wrap gap-2">{selected.public_phone&&<a href={`tel:${selected.public_phone}`} className="inline-flex items-center gap-2 rounded-xl bg-purple-800 px-4 py-2.5 text-xs font-bold text-white"><Phone className="h-3.5 w-3.5"/> Hubungi mitra</a>}{safeWebsite(selected.website_url)&&<a href={safeWebsite(selected.website_url)!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-violet-200 px-4 py-2.5 text-xs font-bold text-purple-800"><Globe2 className="h-3.5 w-3.5"/> Website</a>}</div>
             <p className="mt-4 rounded-xl bg-amber-50 p-3 text-[10px] leading-5 text-amber-900">Pembayaran dan penukaran dilakukan langsung dengan penyedia. Kuota promo adalah informasi dari mitra dan tidak dikurangi otomatis oleh YUKU; konfirmasi ketersediaan sebelum datang. YUKU tidak memproses checkout promo di YUKU.</p>

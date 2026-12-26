@@ -1,20 +1,40 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
+const allowedOrigins = new Set([
+  'https://yukupriends.my.id',
+  'https://www.yukupriends.my.id',
+  'https://yuku-friends.yukusocial-indonesia.workers.dev',
+  'http://localhost:5173',
+  'capacitor://localhost',
+  'http://localhost',
+  'https://localhost',
+]);
+
+const corsHeadersFor = (origin: string | null): HeadersInit => ({
+  ...(origin && allowedOrigins.has(origin)
+    ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
+    : {}),
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
+});
 
 const allowedPermissions = new Set(['talent', 'booking', 'finance', 'support']);
 
 Deno.serve(async (req: Request) => {
+  const origin = req.headers.get('Origin');
+  if (origin && !allowedOrigins.has(origin)) {
+    return new Response('Origin tidak diizinkan.', {
+      status: 403,
+      headers: { Vary: 'Origin' },
+    });
+  }
+  const corsHeaders = corsHeadersFor(origin);
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method tidak diizinkan.' }, 405);
 

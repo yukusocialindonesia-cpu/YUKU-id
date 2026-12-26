@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { LazyMotion, m, useReducedMotion } from 'motion/react';
-import { RefreshCw, Store } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { NativeHomeHero } from '../components/home/NativeHomeHero';
 import { ServiceModeSection } from '../components/home/ServiceModeSection';
 import { PromoCarousel } from '../components/home/PromoCarousel';
@@ -13,6 +13,7 @@ import { ActivityCategoryId } from '../types/talent';
 import { PromotionRow } from '../types/database';
 import { fetchPromotionsFromSupabase } from '../utils/supabaseMarketplace';
 import { HomeHeader } from '../components/home/HomeHeader';
+import { HomeMerchantCarousel } from '../components/home/HomeMerchantCarousel';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 
@@ -310,26 +311,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       <m.div {...reveal(0.1)} className="yuku-home-section yuku-home-professional-section"><ProfessionalServicesSection refreshKey={refreshKey} onViewAll={() => onNavigate('/jasa-profesional')} /></m.div>
 
-      <m.section {...reveal(0.11)} aria-labelledby="home-merchant-partner-title" className="yuku-home-section px-4 py-3 sm:px-6">
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8DDF8] bg-white p-4 shadow-sm sm:p-5">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
-              <Store className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h2 id="home-merchant-partner-title" className="text-sm font-extrabold text-[#24212A] sm:text-base">Mitra YUKU</h2>
-              <p className="mt-1 text-[11px] leading-5 text-[#716879] sm:text-xs">Temukan tempat kuliner, wisata, hiburan, dan penawaran menarik dari mitra YUKU.</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/merchant-partner')}
-            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3 py-2.5 text-[11px] font-bold text-white transition hover:bg-[#53169D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6819C8] sm:px-4"
-          >
-            Jelajahi
-          </button>
-        </div>
-      </m.section>
+      <m.div {...reveal(0.11)} className="yuku-home-section yuku-home-merchants">
+        <HomeMerchantCarousel onNavigate={onNavigate} />
+      </m.div>
 
       <m.div {...reveal(0.12)} ref={promoSectionRef} className="yuku-home-section yuku-home-promo-section">
         <PromoCarousel

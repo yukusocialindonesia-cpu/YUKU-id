@@ -94,7 +94,7 @@ export const HomeMerchantCarousel: React.FC<Props> = ({ onNavigate }) => {
           <h2 id="home-merchant-title" className="text-lg font-extrabold text-[#53169D] sm:text-xl">Mitra YUKU</h2>
           <p className="mt-0.5 text-[11px] text-slate-500">Temukan tempat dan penawaran menarik.</p>
         </div>
-        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#6819C8]">
+        <button type="button" onClick={() => onNavigate('/merchant-partner', { businessId: card.id })} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#6819C8]">
           Lihat Semua <ChevronRight className="h-4 w-4" />
         </button>
       </div>

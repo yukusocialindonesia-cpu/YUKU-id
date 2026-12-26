@@ -107,3 +107,11 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
  html.native-app .yuku-talent-detail .yuku-talent-mobile-cta{padding-left:12px!important;padding-right:12px!important}
  html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button:disabled{background:#b9a5d0!important;color:#fff!important;box-shadow:none!important}
 }
+
+/* Reduce unnecessary vertical scrolling on the native Android Talent profile.
+   Keep the safety pledge below identity; hide only empty/repeated presentation. */
+@media (max-width:767px){
+ html.native-app .yuku-talent-detail .yuku-talent-gallery-empty{display:none!important}
+ html.native-app .yuku-talent-detail .yuku-talent-about-activities{display:none!important}
+ html.native-app .yuku-talent-detail .yuku-talent-safety-details{display:none!important}
+}

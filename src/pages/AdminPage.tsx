@@ -473,7 +473,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         setApprovedTalentServices(approvedServices || []);
         setTalentServiceHistory(serviceHistory || []);
 
-        const serviceTalentIds = Array.from(new Set((serviceRequests || []).map((r: AdminServiceRef) => r.talent_id)));
+        // Keep deleted/banned Talent services out of operational queues; retain their database history.
+        const isVisibleServiceOwner = (talentId: string) => {
+          const owner = userMap.get(talentId);
+          return !!owner && owner.account_status !== 'banned' && owner.account_status !== 'deleted' && !isDeletedAccountEmail(owner.email);
+        };
+        const visibleServiceRequests = (serviceRequests || []).filter((r: AdminServiceRef) => isVisibleServiceOwner(r.talent_id));
+        const visibleApprovedServices = (approvedServices || []).filter((r: AdminServiceRef) => isVisibleServiceOwner(r.talent_id));
+        const serviceTalentIds = Array.from(new Set(visibleServiceRequests.map((r: AdminServiceRef) => r.talent_id)));
         const serviceCategoryIds = Array.from(new Set((serviceRequests || []).map((r: AdminServiceRef) => r.activity_category_id)));
         const [{ data: serviceTalentProfiles }, { data: serviceCategoryRows }] = await Promise.all([
           serviceTalentIds.length ? supabase.from('talent_profiles').select('id,display_name,city').in('id', serviceTalentIds) : Promise.resolve({ data: [] as any[] }),
@@ -481,7 +488,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         ]);
         const serviceTalentMap = new Map((serviceTalentProfiles || []).map((t) => [t.id, t]));
         const serviceCategoryMap = new Map((serviceCategoryRows || []).map((c) => [c.id, c.title]));
-        setPendingTalentServices((serviceRequests || []).map((r: AdminServiceRef) => ({
+        setPendingTalentServices(visibleServiceRequests.map((r: AdminServiceRef) => ({
           ...r,
           talent_name: serviceTalentMap.get(r.talent_id)?.display_name || 'Talent',
           talent_city: serviceTalentMap.get(r.talent_id)?.city || '-',
@@ -489,17 +496,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         })));
 
         const allServiceTalentIds = Array.from(new Set([
-          ...(approvedServices || []).map((r: AdminServiceRef) => r.talent_id),
+          ...visibleApprovedServices.map((r: AdminServiceRef) => r.talent_id),
           ...(serviceHistory || []).map((r: AdminTalentRef) => r.talent_id),
         ]));
-        const allServiceCategoryIds = Array.from(new Set((approvedServices || []).map((r: AdminServiceRef) => r.activity_category_id)));
+        const allServiceCategoryIds = Array.from(new Set(visibleApprovedServices.map((r: AdminServiceRef) => r.activity_category_id)));
         const [{ data: allTalentProfiles }, { data: allCategories }] = await Promise.all([
           allServiceTalentIds.length ? supabase.from('talent_profiles').select('id,display_name').in('id', allServiceTalentIds) : Promise.resolve({ data: [] as any[] }),
           allServiceCategoryIds.length ? supabase.from('activity_categories').select('id,title').in('id', allServiceCategoryIds) : Promise.resolve({ data: [] as any[] }),
         ]);
         const allTalentMap = new Map((allTalentProfiles || []).map((t) => [t.id, t.display_name]));
         const allCategoryMap = new Map((allCategories || []).map((c) => [c.id, c.title]));
-        setApprovedTalentServices((approvedServices || []).map((r: AdminServiceRef) => ({
+        setApprovedTalentServices(visibleApprovedServices.map((r: AdminServiceRef) => ({
           ...r,
           talent_name: allTalentMap.get(r.talent_id) || 'Talent',
           category_title: allCategoryMap.get(r.activity_category_id) || r.activity_category_id,

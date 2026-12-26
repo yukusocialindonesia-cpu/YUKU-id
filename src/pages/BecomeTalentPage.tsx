@@ -372,6 +372,20 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
     try {
       let activeUserId = currentSessionUser?.id;
 
+      // Persetujuan tahap akhir dicatat server-side untuk akun yang dibuat
+      // lebih awal pada alur bertahap (termasuk Android).
+      if (currentSessionUser && isIdentityStep) {
+        const { error: consentError } = await supabase.auth.updateUser({
+          data: {
+            yuku_terms_accepted: formData.agreeTerms,
+            yuku_age18_declared: formData.agreeAge18,
+            yuku_terms_version: '2026-11',
+            yuku_privacy_version: '2026-11',
+          },
+        });
+        if (consentError) throw new Error('Persetujuan akun gagal dicatat. Silakan coba kembali.');
+      }
+
       // Akun pengunjung belum memiliki user ID. Jangan menjalankan query
       // identitas sampai akun Auth benar-benar dibuat.
       let existingIdentityForValidation: {
@@ -451,6 +465,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               phone_number: formData.phone.trim(),
               user_role: 'talent', // Niat onboarding saja; role database tetap Customer sampai RPC.
               onboarding_intent: 'talent',
+              yuku_terms_accepted: formData.agreeTerms,
+              yuku_age18_declared: formData.agreeAge18,
+              yuku_terms_version: '2026-11',
+              yuku_privacy_version: '2026-11',
               talent_registration_draft: safeTalentDraft,
             },
           },

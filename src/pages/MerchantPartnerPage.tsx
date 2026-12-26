@@ -137,11 +137,12 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate, initialBusine
   const selected=visible.find((item)=>item.id===selectedId)||null;
 
   useEffect(()=>{
+    if(loading)return;
     if(selectedId && !visible.some((item)=>item.id===selectedId)){
       setSelectedId('');
       setMobileDetailOpen(false);
     }
-  },[visible,selectedId]);
+  },[visible,selectedId,loading]);
 
   const redemptionInstructions=(value:string|null)=>{
     const instruction=value?.trim()||'';

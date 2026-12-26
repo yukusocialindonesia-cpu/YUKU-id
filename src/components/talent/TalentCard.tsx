@@ -136,7 +136,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({ talent, onSelect, availa
               </div>
             )}
             <div className="flex min-w-0 items-start justify-between gap-1.5">
-              <div className="flex min-w-0 flex-1 items-start gap-1">
+              <div className="flex min-w-0 flex-1 items-start gap-2">
                 <h3 className="min-w-0 line-clamp-2 break-words text-[12px] font-extrabold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
                   {talent.name}{talent.age ? `, ${talent.age}` : ''}
                 </h3>

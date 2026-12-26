@@ -55,6 +55,13 @@ async function listFiles(path = "releases", depth = 0) {
   return files;
 }
 
+function isSupportedBundlePath(path) {
+  if (typeof path !== "string" || path.includes("\\") || path.split("/").includes("..")) return false;
+  // Historical layout: releases/{version}/{bundle}.zip
+  // Current layout: releases/{app_id}/{version}/{bundle}.zip
+  return /^releases\/(?:yuku\.app(?:\.preview)?\/)?[^/]+\/[^/]+\.zip$/.test(path);
+}
+
 const [releaseRows, objects] = await Promise.all([loadReleases(), listFiles()]);
 const objectByPath = new Map(objects.map((item) => [item.name, item]));
 const candidates = [];
@@ -66,11 +73,7 @@ for (const appId of appIds) {
   for (const row of releaseRows) {
     if (row.app_id !== appId) continue;
     const path = row.bundle_path;
-    if (
-      typeof path !== "string" ||
-      !path.startsWith(`releases/${appId}/`) ||
-      !path.endsWith(".zip")
-    ) {
+    if (!isSupportedBundlePath(path)) {
       throw new Error(`Unexpected ${appId} registry path; refusing cleanup: ${String(path)}`);
     }
     const previous = byPath.get(path);

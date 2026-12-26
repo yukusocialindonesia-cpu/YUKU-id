@@ -120,18 +120,37 @@ export async function enableNativeYukuPush(): Promise<{ ok: boolean; message: st
 }
 
 export async function disableNativeYukuPush(): Promise<{ ok: boolean; message: string }> {
+  let serverError: string | null = null;
   try {
     const token = localStorage.getItem(TOKEN_STORAGE_KEY);
     if (token) {
-      const { error } = await supabase.functions.invoke('yuku-push', {
+      const { data, error } = await supabase.functions.invoke('yuku-push', {
         body: { action: 'native_unregister', token },
       });
-      if (error) return { ok: false, message: error.message };
+      if (error || data?.ok !== true) {
+        serverError = error?.message || data?.message || 'Server YUKU belum mengonfirmasi pelepasan token.';
+      }
     }
-    await PushNotifications.unregister();
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
-    return { ok: true, message: 'Notifikasi Android dinonaktifkan pada akun ini.' };
   } catch (error) {
-    return { ok: false, message: error instanceof Error ? error.message : 'Gagal menonaktifkan notifikasi Android.' };
+    serverError = error instanceof Error ? error.message : 'Server YUKU gagal melepas token perangkat.';
   }
+
+  // Always stop local delivery on this device, even if the server is temporarily
+  // unavailable. Keep the result visible in logs so stale server rows can be investigated.
+  let localError: string | null = null;
+  try {
+    await PushNotifications.unregister();
+  } catch (error) {
+    localError = error instanceof Error ? error.message : 'Firebase gagal melepas registrasi lokal.';
+  } finally {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+  }
+
+  if (serverError || localError) {
+    return {
+      ok: false,
+      message: [serverError, localError].filter(Boolean).join(' '),
+    };
+  }
+  return { ok: true, message: 'Notifikasi Android dinonaktifkan pada akun ini.' };
 }

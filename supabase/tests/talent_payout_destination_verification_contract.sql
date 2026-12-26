@@ -75,6 +75,13 @@ BEGIN
     RAISE EXCEPTION 'Verified-destination payout adapter must be authenticated-only';
   END IF;
 
+  SELECT pg_get_functiondef('public.admin_process_payout(uuid,public.payout_status_type,text,text)'::regprocedure) INTO v_def;
+  IF v_def NOT LIKE '%Alokasi payout Talent tidak sesuai%'
+     OR v_def NOT LIKE '%te.talent_id IS DISTINCT FROM%'
+     OR v_def NOT LIKE '%ae.talent_id IS DISTINCT FROM%' THEN
+    RAISE EXCEPTION 'Finance payout completion must verify Talent and affiliate earning ownership';
+  END IF;
+
   IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.payout_requests'::regclass
     AND tgname='trg_guard_shared_talent_payout_destination' AND NOT tgisinternal) THEN
     RAISE EXCEPTION 'Shared payout destination guard trigger is missing';

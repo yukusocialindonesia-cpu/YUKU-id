@@ -1968,6 +1968,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                <button type="button" onClick={() => setActiveTab('talents')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Verifikasi Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                </button>
                 <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa pembayaran QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>

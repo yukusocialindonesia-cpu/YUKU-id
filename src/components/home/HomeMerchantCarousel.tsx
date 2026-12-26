@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight, MapPin, Store, Tag } from 'lucide-react';
+import { BadgeCheck, ChevronRight, MapPin, Store, Tag } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { AppRoute } from '../../types/navigation';
 
@@ -113,7 +113,7 @@ export const HomeMerchantCarousel: React.FC<Props> = ({ onNavigate }) => {
                 )}
               </div>
               <div className="p-2.5">
-                <div className="flex min-w-0 items-center gap-1.5"><h3 className="min-w-0 truncate text-[13px] font-extrabold text-slate-900">{card.business_name}</h3><span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#F3EDFA] px-1.5 py-0.5 text-[8px] font-bold text-[#53169D]" aria-label="Mitra Terverifikasi YUKU"><span aria-hidden="true">✓</span> Terverifikasi YUKU</span></div>
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5"><h3 className="min-w-0 truncate text-[13px] font-extrabold text-slate-900">{card.business_name}</h3><span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#F3EDFA] px-1.5 py-0.5 text-[8px] font-bold text-[#53169D]" aria-label="Mitra Terverifikasi YUKU"><BadgeCheck className="h-3 w-3" />Terverifikasi</span></div>
                 <p className="mt-1 flex items-center gap-1 truncate text-[10px] text-slate-500"><MapPin className="h-3 w-3 shrink-0 text-[#6819C8]" />{card.business_category || 'Mitra YUKU'} · {card.city}</p>
                 {card.offer ? <p className="mt-2 flex items-center gap-1 rounded-full bg-[#F3EDFA] px-2 py-1.5 text-[9px] font-bold text-[#6819C8]"><Tag className="h-3 w-3 shrink-0" />{card.offer}</p> : <p className="mt-2 text-[9px] text-slate-400">Lihat informasi mitra</p>}
               </div>

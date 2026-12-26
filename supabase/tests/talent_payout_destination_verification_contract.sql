@@ -65,6 +65,16 @@ BEGIN
     RAISE EXCEPTION 'Talent payout request must snapshot only a Finance-verified destination';
   END IF;
 
+  SELECT pg_get_functiondef('public.request_talent_payout_from_verified_destination(bigint,uuid)'::regprocedure) INTO v_def;
+  IF v_def NOT LIKE '%auth.uid()%' OR v_def NOT LIKE '%status=''verified''%'
+     OR v_def NOT LIKE '%request_talent_payout(%' THEN
+    RAISE EXCEPTION 'Talent payout client adapter must derive the Finance-approved destination server-side';
+  END IF;
+  IF NOT has_function_privilege('authenticated','public.request_talent_payout_from_verified_destination(bigint,uuid)','EXECUTE')
+     OR has_function_privilege('anon','public.request_talent_payout_from_verified_destination(bigint,uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'Verified-destination payout adapter must be authenticated-only';
+  END IF;
+
   IF NOT EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='public.payout_requests'::regclass
     AND tgname='trg_guard_shared_talent_payout_destination' AND NOT tgisinternal) THEN
     RAISE EXCEPTION 'Shared payout destination guard trigger is missing';

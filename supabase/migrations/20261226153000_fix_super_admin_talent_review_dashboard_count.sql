@@ -24,7 +24,8 @@ BEGIN
         AND ui.ktp_verification_status = 'pending_review'
         AND ui.ktp_storage_path IS NOT NULL
         AND ui.selfie_storage_path IS NOT NULL
-        AND ui.ktp_number ~ '^\d{16}$'
+        AND length(ui.ktp_number) = 16
+        AND ui.ktp_number !~ '[^0-9]'
     ),
     'pending_payment_bookings', (SELECT count(*) FROM public.bookings b WHERE b.status='pending_payment'::public.booking_status_type),
     'active_bookings', (SELECT count(*) FROM public.bookings b WHERE b.status IN ('paid_held_in_escrow'::public.booking_status_type,'confirmed_by_talent'::public.booking_status_type,'in_progress'::public.booking_status_type,'disputed_hold'::public.booking_status_type)),

@@ -76,6 +76,19 @@ const statusCopy: Record<MerchantBusiness['review_status'], string> = {
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-purple-400 focus:ring-4 focus:ring-purple-100';
 const labelClass = 'mb-1.5 block text-xs font-semibold text-slate-600';
+const normalizeMerchantWebsite = (value: string): string | null => {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname.includes('.')) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+};
+
 const toLocalDateTimeInput = (value: string | null) => {
   if (!value) return '';
   const date = new Date(value);
@@ -410,6 +423,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const createBusiness = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!businessName.trim() || !user) { setError('Nama bisnis wajib diisi.'); return; }
+    const normalizedWebsite = normalizeMerchantWebsite(website);
+    if (website.trim() && !normalizedWebsite) { setError('Alamat website tidak valid. Masukkan contoh: www.namabisnis.com'); return; }
     const workspace = captureWorkspace();
     const creatingUserId = user.id;
     setSaving(true); setError(''); setSuccess('');
@@ -434,7 +449,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
           p_description: description || null,
           p_business_category: category || null,
           p_public_phone: phone || null,
-          p_website_url: website || null,
+          p_website_url: normalizedWebsite,
         });
         if (workspace.userId !== creatingUserId || creatingUserId !== (user?.id ?? null)) return;
         if (rpcError) {
@@ -481,6 +496,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const saveBusiness = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!activeBusiness) return;
+    const normalizedWebsite = normalizeMerchantWebsite(website);
+    if (website.trim() && !normalizedWebsite) { setError('Alamat website tidak valid. Masukkan contoh: www.namabisnis.com'); return; }
     await runAction(async () => {
       const { error: rpcError } = await supabase.rpc('update_merchant_business_profile', {
         p_business_id: activeBusiness.id,
@@ -488,7 +505,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         p_description: description || null,
         p_business_category: category || null,
         p_public_phone: phone || null,
-        p_website_url: website || null,
+        p_website_url: normalizedWebsite,
       });
       return { error: rpcError };
     }, 'Profil bisnis disimpan.');
@@ -864,7 +881,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                     <label><span className={labelClass}>Nama bisnis *</span><input className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} maxLength={120} required disabled={!canEdit} /></label>
                     <label><span className={labelClass}>Kategori</span><input className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} disabled={!canEdit} /></label>
                     <label><span className={labelClass}>Kontak publik</span><input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={40} disabled={!canEdit} /></label>
-                    <label><span className={labelClass}>Website</span><input type="url" inputMode="url" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={500} disabled={!canEdit} /></label>
+                    <label><span className={labelClass}>Website</span><input type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="www.namabisnis.com" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} onBlur={() => { const normalized = normalizeMerchantWebsite(website); if (normalized) setWebsite(normalized); }} maxLength={500} disabled={!canEdit} /></label>
                   </div>
                   <label className="mt-4 block"><span className={labelClass}>Deskripsi</span><textarea className={inputClass} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} disabled={!canEdit} /></label>
                   {canEdit && <button disabled={saving} className="mt-4 rounded-xl border border-[#E7E7EB] bg-[#F4F4F6] px-4 py-2.5 text-xs font-bold text-purple-900 disabled:opacity-60">Simpan Profil</button>}

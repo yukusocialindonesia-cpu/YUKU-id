@@ -2055,6 +2055,26 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               </div>
             </section>
 
+            <section className="space-y-2">
+              <h3 className="text-xs font-extrabold text-slate-800">Pantauan tambahan</h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold text-slate-500">Booking aktif</span>
+                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
+                  <span className="block text-[10px] text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
+                </button>
+                <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold text-slate-500">Reward referral tertunda</span>
+                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
+                  <span className="block text-[10px] text-slate-500">Program referral</span>
+                </button>
+                <div className={`rounded-xl border p-3 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
+                  <span className="block text-[10px] font-semibold text-slate-500">Pembayaran tanpa catatan komisi</span>
+                  <span className={`mt-1 block text-base font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
+                  <span className="block text-[10px] text-slate-500">Harus 0; periksa bila lebih.</span>
+                </div>
+              </div>
+            </section>
 
           </section>
         )}

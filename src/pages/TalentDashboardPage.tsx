@@ -2191,7 +2191,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                   <p className="text-[11px] text-slate-500">Ringkasan saldo dan pendapatan</p>
                 </div>
               </div>
-              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl bg-[#7024C9] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">
+              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl bg-[#7024C9] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">
                 Tarik Saldo <ChevronRight className="h-4 w-4" />
               </button>
             </div>

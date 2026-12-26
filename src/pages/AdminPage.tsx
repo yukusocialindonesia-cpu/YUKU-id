@@ -1642,7 +1642,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Kelola Layanan</span>
+            <span>Kelola Layanan</span>{pendingTalentServices.length > 0 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold leading-none text-amber-800">{pendingTalentServices.length} BARU</span>}
           </button>
           )}
           

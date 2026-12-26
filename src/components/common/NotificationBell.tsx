@@ -104,9 +104,6 @@ export const groupNotifications = (rows: NotificationRow[]): NotificationGroup[]
     const eventKey = typeof row.metadata?.event_key === 'string'
       ? row.metadata.event_key
       : null;
-    const talentId = typeof row.metadata?.talent_id === 'string'
-      ? row.metadata.talent_id
-      : null;
     const bookingId = typeof row.metadata?.booking_id === 'string'
       ? row.metadata.booking_id
       : null;
@@ -114,12 +111,12 @@ export const groupNotifications = (rows: NotificationRow[]): NotificationGroup[]
     let key: string;
     if (eventKey) {
       key = `event:${eventKey}`;
-    } else if (talentId) {
-      key = `talent:${talentId}:${row.title}`;
     } else if (bookingId) {
       key = `booking:${bookingId}:${row.title}`;
     } else {
-      key = `exact:${row.type}:${row.title}:${row.message}`;
+      // Keep distinct submissions/events separate unless the server supplies
+      // a stable event_key that explicitly identifies the same logical event.
+      key = `notification:${row.id}`;
     }
 
     const existing = groups.get(key);

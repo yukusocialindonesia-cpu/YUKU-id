@@ -53,6 +53,7 @@ import { sortActivityCategories } from '../utils/supabaseMarketplace';
 import { INDONESIA_CITIES } from '../utils/cities';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { TalentAvailabilityDatePicker } from '../components/talent/TalentAvailabilityDatePicker';
+import { TalentPayoutDestinationPanel } from '../components/talent/TalentPayoutDestinationPanel';
 import { Modal } from '../components/common/Modal';
 import { PhotoCropEditor } from '../components/common/PhotoCropEditor';
 import { BookingChatModal } from '../components/chat/BookingChatModal';
@@ -324,6 +325,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Modals
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
+  const [talentPayoutDestinationStatus, setTalentPayoutDestinationStatus] = useState('not_submitted');
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
   const [profileCitySuggestionsOpen, setProfileCitySuggestionsOpen] = useState(false);
   const [profileAvatarFile, setProfileAvatarFile] = useState<File | null>(null);
@@ -2116,7 +2118,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <button
             type="button"
             onClick={() => setIsPayoutModalOpen(true)}
-            disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+            disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'}
             className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             Tarik Saldo
@@ -3979,6 +3981,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* TAB 3: PAYOUT HISTORY */}
         {activeTab === 'payouts' && (
           <div className="space-y-4">
+            <TalentPayoutDestinationPanel mode="talent" onStatusChange={setTalentPayoutDestinationStatus} />
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">

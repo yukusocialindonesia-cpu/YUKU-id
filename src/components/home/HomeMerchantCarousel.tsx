@@ -3,7 +3,7 @@ import { ChevronRight, MapPin, Store, Tag } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { AppRoute } from '../../types/navigation';
 
-interface Props { onNavigate: (path: AppRoute) => void; }
+interface Props { onNavigate: (path: AppRoute, params?: Record<string, string>) => void; }
 interface Business { id: string; business_name: string; business_category: string | null; }
 interface Location { id: string; business_id: string; city: string | null; }
 interface Offer { id: string; business_id: string; title: string; }

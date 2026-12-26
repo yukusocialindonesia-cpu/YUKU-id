@@ -1,3 +1,23 @@
+# Current Production snapshot — 26 December 2026
+
+This section supersedes conflicting older snapshots below. Treat dated sections later in this file as historical evidence, not current configuration.
+
+- Supabase Production project `yukuproduction`: `ACTIVE_HEALTHY`, PostgreSQL 17.12.
+- Public schema: 90/90 base tables have RLS enabled; Supabase critical Security/Performance/Health findings: 0.
+- Current configured checkout feature flag: enabled. Manual QRIS: active. Xendit is retired from new checkout.
+- Affiliate program: enabled; current configured reward rate is 10% of YUKU platform commission (not a percentage of gross booking).
+- Cron jobs for stale booking expiry, overdue Professional review routing, and eligible escrow release all succeeded in the last 24-hour inspection window.
+- Current deployed Edge Functions: `account-management` v17, `admin-management` v6, `yuku-push` v13.
+- The privileged account-management and admin-management functions now restrict browser CORS to approved YUKU/native/local origins. The push webhook secret comparison uses fixed-length digest comparison.
+- Main build, TypeScript, OTA publish, Android signed release, and local Supabase migration replay passed in the latest recorded release checks.
+- No Production end-to-end Professional order/payment/deliverable/refund/payout transaction has yet been performed. Do not claim the complete Professional lifecycle has passed live E2E.
+- Supabase preview branches are disabled in GitHub integration. A disposable staging environment has not been provisioned; do not run test transactions in Production.
+- Leaked Password Protection remains deferred by explicit product decision.
+
+For detailed evidence and limitations, see `docs/audits/PRODUCTION-AUDIT-2026-12-26.md` when present, and the current GitHub Actions / Supabase project state.
+
+---
+
 # Status Fitur YUKU
 
 **Tanggal baseline dokumentasi: 21 November 2026.** Ini adalah snapshot dari kode repository dan hasil pemeriksaan Production yang tersedia pada tanggal tersebut. Bukan jaminan semua alur telah diuji end-to-end.

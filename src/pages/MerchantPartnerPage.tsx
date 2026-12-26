@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase';
 import { AppRoute } from '../types/navigation';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
-interface MitraBusiness {
+interface MerchantBusiness {
   id: string;
   business_name: string;
   description: string | null;
@@ -14,7 +14,7 @@ interface MitraBusiness {
   website_url: string | null;
   review_status: string;
 }
-interface MitraLocation {
+interface MerchantLocation {
   id: string;
   business_id: string;
   location_name: string;
@@ -24,7 +24,7 @@ interface MitraLocation {
   public_phone: string | null;
   opening_hours: Record<string,unknown>;
 }
-interface MitraOffer {
+interface MerchantOffer {
   id: string;
   business_id: string;
   title: string;
@@ -38,16 +38,16 @@ interface MitraOffer {
   terms: string | null;
   redemption_instructions: string | null;
 }
-interface MitraCard extends MitraBusiness { locations: MitraLocation[]; offers: MitraOffer[]; }
+interface MerchantCard extends MerchantBusiness { locations: MerchantLocation[]; offers: MerchantOffer[]; }
 
-export const MitraPartnerPage: React.FC<Props> = ({ onNavigate }) => {
-  const [businesses,setBusinesses]=useState<MitraCard[]>([]);
+export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate }) => {
+  const [businesses,setBusinesses]=useState<MerchantCard[]>([]);
   const [selectedId,setSelectedId]=useState('');
   const [query,setQuery]=useState('');
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
   const [reloadKey,setReloadKey]=useState(0);
-  const [usingOffer,setUsingOffer]=useState<MitraOffer|null>(null);
+  const [usingOffer,setUsingOffer]=useState<MerchantOffer|null>(null);
   useEffect(()=>{
     let mounted=true;
     const load=async()=>{
@@ -57,7 +57,7 @@ export const MitraPartnerPage: React.FC<Props> = ({ onNavigate }) => {
         .select('id,business_name,description,business_category,public_phone,website_url,review_status')
         .eq('review_status','approved').order('business_name',{ascending:true}).limit(100);
       if(businessError){if(mounted){setError('Direktori Mitra YUKU belum aktif. Data bisnis akan tampil setelah fondasi Mitra YUKU diterapkan dan bisnis pertama disetujui.');setBusinesses([]);setLoading(false);}return;}
-      const rows=(data||[]) as MitraBusiness[];
+      const rows=(data||[]) as MerchantBusiness[];
       const ids=rows.map((item)=>item.id);
       const {data:locationRows,error:locationError}=ids.length
         ? await supabase.from('merchant_locations').select('id,business_id,location_name,address_text,city,province,public_phone,opening_hours').in('business_id',ids).eq('is_active',true).order('location_name',{ascending:true})
@@ -73,10 +73,10 @@ export const MitraPartnerPage: React.FC<Props> = ({ onNavigate }) => {
         : {data:[] as any[],error:null};
       if(!mounted)return;
       if(offerError)setError('Bisnis berhasil dimuat, tetapi promo mitra belum dapat ditampilkan. Coba muat ulang.');
-      const grouped=new Map<string,MitraLocation[]>();
-      (locationRows||[]).forEach((location:MitraLocation)=>grouped.set(location.business_id,[...(grouped.get(location.business_id)||[]),location]));
-      const groupedOffers=new Map<string,MitraOffer[]>();
-      (offerRows||[]).forEach((offer:MitraOffer)=>groupedOffers.set(offer.business_id,[...(groupedOffers.get(offer.business_id)||[]),offer]));
+      const grouped=new Map<string,MerchantLocation[]>();
+      (locationRows||[]).forEach((location:MerchantLocation)=>grouped.set(location.business_id,[...(grouped.get(location.business_id)||[]),location]));
+      const groupedOffers=new Map<string,MerchantOffer[]>();
+      (offerRows||[]).forEach((offer:MerchantOffer)=>groupedOffers.set(offer.business_id,[...(groupedOffers.get(offer.business_id)||[]),offer]));
       const cards=rows.map((business)=>({...business,locations:grouped.get(business.id)||[],offers:groupedOffers.get(business.id)||[]})).filter((business)=>business.locations.length>0);
       setBusinesses(cards);
       setSelectedId((current)=>cards.some((item)=>item.id===current)?current:(cards[0]?.id||''));

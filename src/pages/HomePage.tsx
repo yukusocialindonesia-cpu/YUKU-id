@@ -317,8 +317,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
               <Store className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h2 id="home-merchant-partner-title" className="text-sm font-extrabold text-[#24212A] sm:text-base">Merchant Partner</h2>
-              <p className="mt-1 text-[11px] leading-5 text-[#716879] sm:text-xs">Temukan bisnis, tempat aktivitas, dan penawaran dari partner YUKU.</p>
+              <h2 id="home-merchant-partner-title" className="text-sm font-extrabold text-[#24212A] sm:text-base">Mitra YUKU</h2>
+              <p className="mt-1 text-[11px] leading-5 text-[#716879] sm:text-xs">Temukan tempat kuliner, wisata, hiburan, dan penawaran menarik dari mitra YUKU.</p>
             </div>
           </div>
           <button
@@ -341,7 +341,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       <m.nav aria-label="Informasi dan bantuan YUKU" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
         <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="transition hover:text-[#6819C8]">Jasa Profesional</button>
-        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Merchant Partner</button>
+        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Mitra YUKU</button>
         <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6819C8]">Cara Kerja</button>
         <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6819C8]">Jadi Talent</button>
         <button type="button" onClick={() => onNavigate('/download')} className="transition hover:text-[#6819C8]">Download Aplikasi</button>

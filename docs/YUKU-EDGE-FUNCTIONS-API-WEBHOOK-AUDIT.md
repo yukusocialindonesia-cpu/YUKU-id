@@ -86,3 +86,14 @@ No Production Edge Function was deployed or changed. No secrets were read or cha
 
 ## Xendit retirement update — 27 Nov 2026
 Xendit is retired from new YUKU checkout. New payment-route claims and server settlement are limited to manual QRIS and bank transfer. Historical provider enum values and booking/payment records remain readable for compatibility. Legacy pending bookings must be handled through YUKU Support; old payment links must not be reused. The guarded migration `20261127190000_retire_xendit_booking_checkout.sql` is prepared in the canonical branch but has not been applied. Staging replay, payment regression tests, operational secret/callback retirement, and explicit release approval remain required. No Production state was changed.
+
+## Production verification addendum — 26 December 2026
+
+This addendum supersedes the 26 November function-version and CORS findings above where they conflict.
+
+- Production `account-management` is ACTIVE version 17. CORS no longer uses wildcard origin; browser origins are checked against the YUKU domain allowlist plus Capacitor/local development origins. Function-level JWT validation with `auth.getUser(token)`, active-account checks and Super Admin permission checks remain in place. Gateway `verify_jwt=false` is intentional because the handler performs its own token validation.
+- Production `admin-management` is ACTIVE version 6. CORS no longer uses wildcard origin; browser origins are checked against the same approved allowlist. Gateway JWT verification remains enabled, and handler-level active-account/Super Admin checks remain.
+- Production `yuku-push` is ACTIVE version 13. Webhook secret comparison now hashes both values with SHA-256 and compares the fixed-length digests without an early-exit byte comparison.
+- All three functions were deployed from the merged GitHub main branch and re-fetched from Production after deployment. Their deployed source checks confirm the CORS restrictions and constant-time digest comparison.
+- The prior P2 wildcard-CORS finding and ordinary string-comparison finding are closed.
+- Remaining limitation: this deployment was not followed by a real Admin invitation/account operation or a real push-webhook delivery. Those should be exercised with safe test accounts and a controlled test notification, never by changing customer or finance data.

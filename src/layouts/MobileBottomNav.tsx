@@ -27,7 +27,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentPath, o
       ? [role === 'admin'
           ? { label: adminBookingAvailable ? 'Kelola' : 'Panel', route: (adminBookingAvailable ? '/admin/pesanan' : '/admin') as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }
           : { label: 'Pesanan', route: '/riwayat-booking' as AppRoute, icon: <YukuIcon name="booking" className="block h-5 w-5 shrink-0" variant="plain" /> }]
-      : [{ label: 'Cara Kerja', route: '/cara-kerja' as AppRoute, icon: <YukuIcon name="info" className="block h-5 w-5 shrink-0" variant="plain" /> }]),
+      : [{ label: 'Mitra', route: '/merchant-center' as AppRoute, icon: <YukuIcon name="explore" className="block h-5 w-5 shrink-0" variant="plain" /> }]),
     { label: loggedIn ? 'Profil' : 'Masuk', route: loggedIn ? '/profil-saya' as AppRoute : '/login' as AppRoute, icon: <YukuIcon name="profile" className="block h-5 w-5 shrink-0" variant="plain" /> },
   ];
 

@@ -133,6 +133,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
   const [offerInstructions, setOfferInstructions] = useState('');
   const [editingOfferId, setEditingOfferId] = useState<string | null>(null);
   // Prevent slower requests from a previous account/business from overwriting the current workspace.
+  const locationSaveRef = useRef(false);
   const loadRequestRef = useRef(0);
   const teamRequestRef = useRef(0);
   const reviewHistoryRequestRef = useRef(0);
@@ -401,6 +402,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
         setError(cause instanceof Error ? cause.message : 'Aksi gagal diproses. Silakan coba lagi.');
       }
     } finally {
+      locationSaveRef.current = false;
       if (isWorkspaceCurrent(workspace)) setSaving(false);
     }
   };
@@ -494,8 +496,9 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
 
   const addLocation = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!activeBusiness) return;
+    if (!activeBusiness || locationSaveRef.current) return;
     if (!locationName.trim() || !address.trim()) { setError('Nama lokasi dan alamat wajib diisi.'); return; }
+    locationSaveRef.current = true;
     const workspace = captureWorkspace();
     const businessId = activeBusiness.id;
     setSaving(true); setError(''); setSuccess('');

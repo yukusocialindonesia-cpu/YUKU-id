@@ -124,7 +124,7 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     {message && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-[10px] text-emerald-800">{message}</p>}
     <div className="mt-3 space-y-3">{orders.map((order)=> {
       const paymentStatus=order.payment?.status || 'unpaid';
-      const canStart=['awaiting_payment_activation','payment_pending'].includes(order.status) && ['unpaid','awaiting_proof','rejected'].includes(paymentStatus);
+      const canStart=['awaiting_payment_activation','payment_pending'].includes(order.status) && !order.payment;
       const showQris=Boolean(order.payment && ['awaiting_proof','rejected'].includes(paymentStatus));
       const imageUrl=qris?.image_path ? supabase.storage.from('qris-payment-display').getPublicUrl(qris.image_path).data.publicUrl : '';
       const latest=order.latest_deliverable;

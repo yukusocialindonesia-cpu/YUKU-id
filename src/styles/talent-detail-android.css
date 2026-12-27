@@ -395,3 +395,17 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
     font-size: 11px !important;
   }
 }
+
+/* Android shell already applies the status-bar inset globally.
+   Avoid adding the same inset again on the Talent detail route. */
+@media (max-width: 767px) {
+  html.native-app .yuku-talent-detail {
+    padding-top: 0 !important;
+  }
+
+  html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button:disabled {
+    background: #79618f !important;
+    color: #fff !important;
+    opacity: 1 !important;
+  }
+}

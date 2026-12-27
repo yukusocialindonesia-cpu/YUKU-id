@@ -26,13 +26,18 @@ export const ProfessionalProjectProviderOrders: React.FC = () => {
   const load=useCallback(async()=>{
     if(!user){setOrders([]);setLoading(false);return;}
     setLoading(true);setError('');
-    const {data,error}=await (supabase as any).rpc('get_my_professional_project_orders');
-    if(error){setError(error.message||'Pesanan proyek belum dapat dimuat.');setOrders([]);}
-    else {
+    try {
+      const {data,error:loadError}=await (supabase as any).rpc('get_my_professional_project_orders');
+      if(loadError)throw loadError;
       const rows=Array.isArray(data)?data:[];
       setOrders(rows.filter((row:ProjectOrder)=>row.provider_id===user.id));
+    } catch(loadError) {
+      console.error('Failed to load professional project orders:',loadError);
+      setOrders([]);
+      setError(loadError instanceof Error ? loadError.message : 'Pesanan proyek belum dapat dimuat. Periksa koneksi lalu coba lagi.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   },[user?.id]);
 
   useEffect(()=>{void load();},[load]);

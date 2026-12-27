@@ -120,6 +120,7 @@ export const ProfessionalPayoutDestinationPanel: React.FC<{ mode: PanelMode }> =
     setSaving(true);
     setError('');
     setMessage('');
+    let uploadedProofPath: string | null = null;
     try {
       const { error: uploadError } = await supabase.storage.from(BUCKET).upload(objectPath, proofFile, {
         upsert: false,
@@ -127,6 +128,7 @@ export const ProfessionalPayoutDestinationPanel: React.FC<{ mode: PanelMode }> =
         cacheControl: '3600',
       });
       if (uploadError) throw uploadError;
+      uploadedProofPath = objectPath;
 
       const { error: submitError } = await supabase.rpc('submit_professional_payout_destination', {
         p_bank_name: bankName.trim(),
@@ -135,6 +137,7 @@ export const ProfessionalPayoutDestinationPanel: React.FC<{ mode: PanelMode }> =
         p_ownership_proof_path: objectPath,
       });
       if (submitError) throw submitError;
+      uploadedProofPath = null;
 
       setBankName('');
       setAccountNumber('');
@@ -143,6 +146,10 @@ export const ProfessionalPayoutDestinationPanel: React.FC<{ mode: PanelMode }> =
       setMessage('Pengajuan rekening berhasil dikirim. Rekening baru dapat dipakai setelah Finance memeriksa bukti kepemilikan.');
       await load();
     } catch (submitError) {
+      if (uploadedProofPath) {
+        const { error: cleanupError } = await supabase.storage.from(BUCKET).remove([uploadedProofPath]);
+        if (cleanupError) console.error('Failed to clean up unsubmitted professional payout proof:', cleanupError);
+      }
       setError(errorText(submitError, 'Pengajuan rekening belum berhasil dikirim.'));
     } finally {
       setSaving(false);

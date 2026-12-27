@@ -426,3 +426,28 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
     box-shadow: none !important;
   }
 }
+
+/* Final Android-only visual rhythm polish for Detail Talent.
+   Keep the established layout and booking behavior; normalize section spacing
+   and card typography without changing the mobile web presentation. */
+@media (max-width: 767px) {
+  html.native-app .yuku-talent-detail > .mx-auto > .grid.grid-cols-1 {
+    row-gap: 16px !important;
+  }
+
+  html.native-app .yuku-talent-detail > .mx-auto > .grid.grid-cols-1 > div:first-child {
+    gap: 14px !important;
+  }
+
+  html.native-app .yuku-talent-detail > .mx-auto > .grid.grid-cols-1 > div:first-child > div:not([class~="lg:hidden"]) {
+    margin-top: 0 !important;
+  }
+
+  html.native-app .yuku-talent-detail .yuku-talent-detail-safety-pledge {
+    margin-bottom: 0 !important;
+  }
+
+  html.native-app .yuku-talent-detail .yuku-talent-mobile-cta {
+    border-top: 1px solid #eee8f4 !important;
+  }
+}

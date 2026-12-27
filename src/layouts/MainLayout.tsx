@@ -79,7 +79,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   return (
     <div
       className={`yuku-app-shell ${currentPath === '/' ? 'yuku-route-home' : currentPath === '/talent' ? 'yuku-route-explore' : ''} min-h-screen flex w-full min-w-0 flex-col bg-transparent text-[#24212A] ${
-        showBottomNav ? 'pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0' : ''
+        showBottomNav ? 'pb-[calc(60px+env(safe-area-inset-bottom))] lg:pb-0' : ''
       }`}
     >
       {/* Render only the header that is visible. A CSS-hidden Navbar still mounts

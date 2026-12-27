@@ -409,3 +409,20 @@ html.native-app .yuku-talent-detail .bg-gradient-to-br{background-image:none!imp
     opacity: 1 !important;
   }
 }
+
+/* Screenshot follow-up: disabled CTA should read as unavailable, not active.
+   Add enough scroll clearance so the last profile section can clear the fixed
+   booking bar instead of appearing trapped behind it. Native Android only. */
+@media (max-width: 767px) {
+  html.native-app .yuku-talent-detail {
+    padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html.native-app .yuku-talent-detail .yuku-talent-mobile-cta button:disabled {
+    background: #eee8f4 !important;
+    color: #655477 !important;
+    border: 1px solid #ded3e9 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+}

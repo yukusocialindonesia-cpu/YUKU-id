@@ -28,9 +28,9 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="yuku-page-canvas relative isolate w-full min-w-0 overflow-hidden py-12 sm:py-16">
+    <div className="yuku-page-canvas relative isolate w-full min-w-0 overflow-hidden py-5 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-5 py-8 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9">
+        <div className="text-center mb-6 sm:mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-5 py-8 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9">
           <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
             Pusat Informasi & Tanya Jawab
           </span>
@@ -55,7 +55,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-5 sm:mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -72,7 +72,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* FAQ Accordion List */}
-        <div className="space-y-3 mb-12">
+        <div className="space-y-3 mb-6 sm:mb-12">
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((item, idx) => (
               <div

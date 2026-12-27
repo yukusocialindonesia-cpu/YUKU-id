@@ -13,7 +13,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="yuku-page-canvas relative isolate w-full min-w-0 overflow-hidden py-7 sm:py-12">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
-        <div className="text-center mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
+        <div className="text-center mx-auto mb-5 sm:mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#6819C8] text-xs font-bold rounded-full mb-5 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-purple-700" />
             <span>Kisah & Visi Kami</span>
@@ -30,7 +30,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Brand Story & Philosophy */}
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-6 items-stretch mb-8 sm:mb-12">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-6 items-stretch mb-5 sm:mb-12">
           <div className="lg:col-span-6 space-y-4 rounded-2xl border border-violet-100/80 bg-white p-4 shadow-sm shadow-[0_20px_55px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:p-7 text-sm sm:text-base text-slate-700 leading-relaxed">
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
               Menghadirkan Solusi Kesepian Modern di Tengah Hiruk-Pikuk Kota
@@ -68,7 +68,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* 4 Pillars of Values */}
-        <div className="mb-16">
+        <div className="mb-8 sm:mb-16">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E0938]">
               Pilar Nilai Utama Kami

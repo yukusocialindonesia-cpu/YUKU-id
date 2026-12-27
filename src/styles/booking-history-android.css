@@ -7,3 +7,20 @@ html.native-app .yuku-booking-history :is(.rounded-\[20px\],.rounded-\[22px\],.r
 html.native-app .yuku-booking-history .bg-gradient-to-r,html.native-app .yuku-booking-history .bg-gradient-to-br{background-image:none!important}
 html.native-app .yuku-booking-history :is(input,select,textarea){font-size:14px}
 @media(max-width:359px){html.native-app .yuku-booking-history{padding-left:9px;padding-right:9px}html.native-app .yuku-booking-history .sm\\:p-6{padding:12px}}
+ 
+/* Mobile web parity for booking history; transaction behavior is untouched. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-booking-history {
+    min-width: 0; overflow-x: clip; background: #fff;
+    padding: 10px 10px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  html:not(.native-app) .yuku-booking-history > div { width: 100%; max-width: 100%; min-width: 0; }
+  html:not(.native-app) .yuku-booking-history :is(button, [role="tab"], select, input, textarea) {
+    min-height: 44px; touch-action: manipulation;
+  }
+  html:not(.native-app) .yuku-booking-history :is(article, section) { min-width: 0; }
+  html:not(.native-app) .yuku-booking-history :is(h1, h2, h3, p, span) { overflow-wrap: anywhere; }
+  html:not(.native-app) .yuku-booking-history .overflow-x-auto {
+    max-width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+}

@@ -1988,7 +1988,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
                 <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                 <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Verifikasi Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
@@ -2027,7 +2027,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan bisnis</h3>
                 <span className="text-[11px] font-medium text-slate-500">Data keuangan yang tercatat</span>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                 <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Nilai pesanan selesai</span>

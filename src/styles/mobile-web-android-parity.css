@@ -1105,3 +1105,97 @@
     line-height: 1.4 !important;
   }
 }
+
+/* CUSTOMER REGISTRATION — compact, readable mobile-web form.
+   Keep native Android app, desktop, and registration behavior unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) body:has(.yuku-register-page) .yuku-app-shell > main {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-register-page {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: clamp(20px, 4vh, 30px) 14px 24px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page > div {
+    max-width: 30rem !important;
+    padding: 22px 20px !important;
+    gap: 18px !important;
+    border-radius: 24px !important;
+    box-shadow: 0 4px 16px rgba(27, 20, 37, .055) !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not(.native-app) .yuku-register-page h1 {
+    color: #292333 !important;
+    font-size: clamp(23px, 6vw, 26px) !important;
+    line-height: 1.2 !important;
+  }
+
+  html:not(.native-app) .yuku-register-page > div > div[class*="bg-[#F8F5FC]"] {
+    background: #F8FAFC !important;
+    border-color: #E5E7EB !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form {
+    gap: 14px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form > * + * {
+    margin-top: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form label {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  html:not(.native-app) .yuku-register-page input:not([type="checkbox"]) {
+    min-height: 52px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    border-radius: 14px !important;
+    border-color: #E5E7EB !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    font-size: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    margin-top: 2px !important;
+    flex: 0 0 18px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form > div:has(input[type="checkbox"]) {
+    gap: 12px !important;
+    padding-top: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form > div:has(input[type="checkbox"]) label {
+    align-items: flex-start !important;
+    gap: 10px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  html:not(.native-app) .yuku-register-page form button[type="submit"] {
+    min-height: 52px !important;
+    margin-top: 2px !important;
+    border-radius: 15px !important;
+    font-size: 14px !important;
+    transform: none !important;
+  }
+
+  html:not(.native-app) .yuku-register-page > div > div:last-child {
+    padding-top: 12px !important;
+    font-size: 13px !important;
+  }
+}

@@ -265,8 +265,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
       <nav aria-label="Navigasi dashboard profesional" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
-          {label:'Proyek & pesanan',target:'project-orders'},
-          {label:'Booking layanan',target:'project-orders'},
+          {label:'Pesanan & booking',target:'project-orders'},
           {label:'Permintaan penawaran',target:'quote-requests'},
           {label:'Layanan saya',target:'my-listings'},
           {label:'Foto profil',target:'profile-photo'},

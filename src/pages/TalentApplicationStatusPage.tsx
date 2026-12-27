@@ -1,4 +1,5 @@
 import React from 'react';
+import '../styles/professional-application-android.css';
 import { Clock, ShieldCheck, LogOut } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';

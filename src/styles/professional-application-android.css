@@ -1,6 +1,62 @@
-/* Native Android only: professional service application. */
-html.native-app .yuku-professional-application-page{background:#fff!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-html.native-app .yuku-professional-application-page>header{background:#6819c8!important;background-image:none!important;padding:16px 12px}
-html.native-app .yuku-professional-application-page :is(input,select,textarea){min-height:42px;font-size:14px}
-html.native-app .yuku-professional-application-page button{min-height:40px;touch-action:manipulation}
-html.native-app .yuku-professional-application-page :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}
+/* Mobile web parity for professional registration and Talent application status.
+   Native Android and desktop layouts intentionally remain unchanged. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-professional-application-page {
+    background: #fff !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  html:not(.native-app) .yuku-professional-application-page > header {
+    background: #6819c8 !important;
+    background-image: none !important;
+    padding: 16px 14px 20px;
+  }
+  html:not(.native-app) .yuku-professional-application-page > header > div,
+  html:not(.native-app) .yuku-professional-application-page > div {
+    width: 100%;
+    max-width: 720px;
+  }
+  html:not(.native-app) .yuku-professional-application-page > div {
+    margin-top: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  html:not(.native-app) .yuku-professional-application-page :is(input, select, textarea) {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  html:not(.native-app) .yuku-professional-application-page textarea {
+    min-height: 104px;
+  }
+  html:not(.native-app) .yuku-professional-application-page button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  html:not(.native-app) .yuku-professional-application-page :is(.rounded-2xl, .rounded-3xl) {
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(38, 18, 58, .05);
+  }
+  html:not(.native-app) .yuku-professional-application-page form {
+    min-width: 0;
+  }
+
+  html:not(.native-app) .yuku-talent-application-status {
+    min-height: 60vh;
+    padding: 28px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+  }
+  html:not(.native-app) .yuku-talent-application-status > section {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 22px 18px;
+    border-color: #eee7f7;
+    border-radius: 20px;
+    box-shadow: 0 3px 14px rgba(38, 18, 58, .06);
+  }
+  html:not(.native-app) .yuku-talent-application-status button {
+    min-height: 46px;
+    width: 100%;
+    touch-action: manipulation;
+  }
+}

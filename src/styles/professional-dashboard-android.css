@@ -12,3 +12,24 @@
  .yuku-professional-dashboard header{padding:16px!important}
  .yuku-professional-dashboard :is(section,article){border-radius:16px}
 }
+
+
+/* Mobile web parity: compact provider workspace with the same clean rhythm as Android. */
+@media(max-width:767px){
+ html:not(.native-app) .yuku-professional-dashboard{
+  min-height:100%;padding:12px 12px calc(100px + env(safe-area-inset-bottom,0px))!important;
+  background:#fff!important;color:#292333;
+ }
+ html:not(.native-app) .yuku-professional-dashboard>div{max-width:100%;gap:12px}
+ html:not(.native-app) .yuku-professional-dashboard header{padding:16px!important;border-radius:17px}
+ html:not(.native-app) .yuku-professional-dashboard :is(section,article){border-radius:16px}
+ html:not(.native-app) .yuku-professional-dashboard :is(button){min-height:44px}
+ html:not(.native-app) .yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
+ html:not(.native-app) .yuku-professional-dashboard nav{gap:7px}
+ html:not(.native-app) .yuku-professional-dashboard nav button{line-height:1.25}
+ html:not(.native-app) .yuku-professional-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ html:not(.native-app) .yuku-professional-dashboard{padding-left:9px;padding-right:9px!important}
+ html:not(.native-app) .yuku-professional-dashboard nav{grid-template-columns:minmax(0,1fr)}
+}

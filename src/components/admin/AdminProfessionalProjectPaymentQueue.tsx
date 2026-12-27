@@ -27,25 +27,47 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
   const [success,setSuccess]=useState('');
 
   const load=useCallback(async()=>{
-    if(!canFinance){setRows([]);setLoading(false);return;}
+    if(!canFinance){
+      setRows([]);setCompletionRows([]);setDisputeRows([]);setProofUrls([]);
+      setLoading(false);return;
+    }
     setLoading(true);setError('');
-    const [paymentResult,completionResult,disputeResult]=await Promise.all([
-      (supabase as any).rpc('admin_list_professional_project_order_payments'),
-      (supabase as any).rpc('admin_list_professional_project_order_completions'),
-      (supabase as any).rpc('admin_list_professional_project_order_disputes'),
-    ]);
-    if(paymentResult.error||completionResult.error||disputeResult.error){setRows([]);setCompletionRows([]);setDisputeRows([]);setError(paymentResult.error?.message||completionResult.error?.message||disputeResult.error?.message||'Antrean proyek gagal dimuat.');setLoading(false);return;}
-    const list=(Array.isArray(paymentResult.data)?paymentResult.data:[]) as PaymentRow[];
-    setCompletionRows((Array.isArray(completionResult.data)?completionResult.data:[]) as CompletionRow[]);
-    setDisputeRows((Array.isArray(disputeResult.data)?disputeResult.data:[]) as DisputeRow[]);
-    setRows(list);
-    const urls:Record<string,string>={};
-    await Promise.all(list.map(async row=>{
-      if(!row.proof_storage_path)return;
-      const result=await supabase.storage.from('professional-project-payment-proofs').createSignedUrl(row.proof_storage_path,300);
-      if(result.data?.signedUrl)urls[row.payment_id]=result.data.signedUrl;
-    }));
-    setProofUrls(urls);setLoading(false);
+    try {
+      const safeRpc=async(name:string)=>{
+        try { return await (supabase as any).rpc(name); }
+        catch(error) { return {data:null,error}; }
+      };
+      const [paymentResult,completionResult,disputeResult]=await Promise.all([
+        safeRpc('admin_list_professional_project_order_payments'),
+        safeRpc('admin_list_professional_project_order_completions'),
+        safeRpc('admin_list_professional_project_order_disputes'),
+      ]);
+      const failures=[paymentResult,completionResult,disputeResult].filter(result=>result.error);
+      const list=(Array.isArray(paymentResult.data)?paymentResult.data:[]) as PaymentRow[];
+      setRows(paymentResult.error?[]:list);
+      setCompletionRows(completionResult.error?[]:(Array.isArray(completionResult.data)?completionResult.data:[]) as CompletionRow[]);
+      setDisputeRows(disputeResult.error?[]:(Array.isArray(disputeResult.data)?disputeResult.data:[]) as DisputeRow[]);
+      if(failures.length){
+        const first=failures[0].error;
+        setError(first instanceof Error ? first.message : 'Sebagian antrean Finance belum dapat dimuat. Coba perbarui kembali.');
+      }
+      const urls:Record<string,string>={};
+      await Promise.all(list.map(async row=>{
+        if(!row.proof_storage_path)return;
+        try {
+          const result=await supabase.storage.from('professional-project-payment-proofs').createSignedUrl(row.proof_storage_path,300);
+          if(result.data?.signedUrl)urls[row.payment_id]=result.data.signedUrl;
+        } catch(error) {
+          console.warn('Failed to create Professional project payment proof URL:',error);
+        }
+      }));
+      setProofUrls(urls);
+    } catch(error) {
+      console.error('Failed to load Professional Finance queues:',error);
+      setError(error instanceof Error ? error.message : 'Antrean Finance belum dapat dimuat. Coba lagi.');
+    } finally {
+      setLoading(false);
+    }
   },[canFinance]);
 
   useEffect(()=>{if(!isAuthLoading)void load();},[isAuthLoading,load]);
@@ -54,24 +76,32 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     const note=(notes[row.payment_id]||'').trim();
     if(note.length<5){setError('Catatan Finance minimal 5 karakter.');return;}
     setBusyId(row.payment_id);setError('');setSuccess('');
-    const {error}=await (supabase as any).rpc('admin_review_professional_project_order_payment',{
-      p_payment_id:row.payment_id,p_decision:decision,p_admin_note:note,
-    });
-    if(error)setError(error.message||'Keputusan Finance gagal disimpan.');
-    else {setSuccess(decision==='approve'?'Pembayaran disetujui. Saldo penyedia tetap ditahan sampai proyek selesai dan Finance melepas escrow.':'Bukti ditolak. Customer dapat mengirim bukti yang benar.');await load();}
-    setBusyId(null);
+    try {
+      const {error}=await (supabase as any).rpc('admin_review_professional_project_order_payment',{
+        p_payment_id:row.payment_id,p_decision:decision,p_admin_note:note,
+      });
+      if(error)throw error;
+      setSuccess(decision==='approve'?'Pembayaran disetujui. Saldo penyedia tetap ditahan sampai proyek selesai dan Finance melepas escrow.':'Bukti ditolak. Customer dapat mengirim bukti yang benar.');
+      await load();
+    } catch(error) {
+      setError(error instanceof Error ? error.message : 'Keputusan Finance gagal disimpan.');
+    } finally { setBusyId(null); }
   };
 
   const reviewCompletion=async(row:CompletionRow,decision:'release'|'hold')=>{
     const note=(notes[row.project_order_id]||'').trim();
     if(note.length<5){setError('Catatan Finance minimal 5 karakter.');return;}
     setBusyId(row.project_order_id);setError('');setSuccess('');
-    const {error}=await (supabase as any).rpc('admin_review_professional_project_order_completion',{
-      p_project_order_id:row.project_order_id,p_decision:decision,p_admin_note:note,
-    });
-    if(error)setError(error.message||'Keputusan escrow gagal disimpan.');
-    else{setSuccess(decision==='release'?'Escrow dilepas dan saldo kini tersedia untuk proses pencairan.':'Dana proyek tetap ditahan untuk pemeriksaan lanjutan.');await load();}
-    setBusyId(null);
+    try {
+      const {error}=await (supabase as any).rpc('admin_review_professional_project_order_completion',{
+        p_project_order_id:row.project_order_id,p_decision:decision,p_admin_note:note,
+      });
+      if(error)throw error;
+      setSuccess(decision==='release'?'Escrow dilepas dan saldo kini tersedia untuk proses pencairan.':'Dana proyek tetap ditahan untuk pemeriksaan lanjutan.');
+      await load();
+    } catch(error) {
+      setError(error instanceof Error ? error.message : 'Keputusan escrow gagal disimpan.');
+    } finally { setBusyId(null); }
   };
 
   const recordDisputeResolution=async(row:CompletionRow)=>{
@@ -81,20 +111,28 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
     if(rawAmount.trim()===''||!Number.isSafeInteger(amount)||amount<0||amount>row.agreed_amount){setError('Nominal refund harus rupiah bulat antara Rp 0 dan nilai proyek.');return;}
     if(note.length<5){setError('Alasan keputusan sengketa minimal 5 karakter.');return;}
     setBusyId(row.project_order_id);setError('');setSuccess('');
-    const {error}=await (supabase as any).rpc('admin_record_professional_project_order_dispute_resolution',{p_project_order_id:row.project_order_id,p_customer_refund_amount:amount,p_resolution_note:note,p_refund_transfer_reference:null});
-    if(error)setError(error.message||'Keputusan sengketa gagal disimpan.');
-    else{setSuccess(amount===0?'Keputusan tanpa refund tercatat dan escrow dilepas oleh Finance.':'Keputusan refund tercatat; dana tetap ditahan sampai transfer dan rekonsiliasi selesai.');await load();}
-    setBusyId(null);
+    try {
+      const {error}=await (supabase as any).rpc('admin_record_professional_project_order_dispute_resolution',{p_project_order_id:row.project_order_id,p_customer_refund_amount:amount,p_resolution_note:note,p_refund_transfer_reference:null});
+      if(error)throw error;
+      setSuccess(amount===0?'Keputusan tanpa refund tercatat dan escrow dilepas oleh Finance.':'Keputusan refund tercatat; dana tetap ditahan sampai transfer dan rekonsiliasi selesai.');
+      await load();
+    } catch(error) {
+      setError(error instanceof Error ? error.message : 'Keputusan sengketa gagal disimpan.');
+    } finally { setBusyId(null); }
   };
 
   const confirmRefundTransfer=async(row:DisputeRow)=>{
     const reference=(refundReferences[row.resolution_id]||'').trim();
     if(reference.length<3){setError('Masukkan referensi transfer refund yang sudah dilakukan.');return;}
     setBusyId(row.resolution_id);setError('');setSuccess('');
-    const {error}=await (supabase as any).rpc('admin_confirm_professional_project_order_refund_transfer',{p_resolution_id:row.resolution_id,p_transfer_reference:reference});
-    if(error)setError(error.message||'Konfirmasi transfer refund gagal.');
-    else{setSuccess(Number(row.customer_refund_amount)===Number(row.agreed_amount)?'Transfer refund penuh tercatat.':'Transfer refund parsial tercatat; porsi refund sudah dikurangkan dari saldo penyedia sebelum sisa saldo tersedia untuk pencairan.');await load();}
-    setBusyId(null);
+    try {
+      const {error}=await (supabase as any).rpc('admin_confirm_professional_project_order_refund_transfer',{p_resolution_id:row.resolution_id,p_transfer_reference:reference});
+      if(error)throw error;
+      setSuccess(Number(row.customer_refund_amount)===Number(row.agreed_amount)?'Transfer refund penuh tercatat.':'Transfer refund parsial tercatat; porsi refund sudah dikurangkan dari saldo penyedia sebelum sisa saldo tersedia untuk pencairan.');
+      await load();
+    } catch(error) {
+      setError(error instanceof Error ? error.message : 'Konfirmasi transfer refund gagal.');
+    } finally { setBusyId(null); }
   };
 
   if(!canFinance)return null;

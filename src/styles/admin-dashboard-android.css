@@ -21,6 +21,6 @@
  .yuku-admin-workspace{background:#fff!important;color:#292333}
  .yuku-admin-workspace :is(button){min-height:44px}
  .yuku-admin-workspace :is(input,select,textarea){min-height:44px;font-size:14px}
- .yuku-admin-workspace :is(section,article,[role=tabpanel]){background-color:#fff}
+ /* Biarkan warna latar tiap komponen ditentukan oleh kelas komponennya. */
  .yuku-admin-workspace .overflow-x-auto{max-width:100%;overscroll-behavior-x:contain}
 }

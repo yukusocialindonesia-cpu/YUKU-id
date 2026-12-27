@@ -89,3 +89,16 @@ html.native-app .yuku-merchant-partner aside>p:last-child{
   font-size:10px!important;
   line-height:1.55!important;
 }
+
+
+/* Shared compact layout for Android and mobile web. */
+.yuku-merchant-partner>div>nav[aria-label="Pilih katalog YUKU"]{margin-bottom:12px}
+.yuku-merchant-partner>div>header{margin-bottom:14px;padding:14px;border-radius:18px}
+.yuku-merchant-partner>div>header h1{font-size:22px;line-height:1.2}
+.yuku-merchant-partner>div>header p{line-height:1.5}
+.yuku-merchant-partner>div>label:has(input){min-height:46px;padding:9px 12px;margin-bottom:12px}
+.yuku-merchant-partner>div>.grid.grid-cols-2{gap:10px;margin-bottom:10px}
+.yuku-merchant-partner>div>nav button{min-height:42px}
+.yuku-merchant-partner aside{padding:14px}
+.yuku-merchant-partner section.space-y-3>button{padding:12px}
+.yuku-merchant-partner aside article button{min-height:42px}

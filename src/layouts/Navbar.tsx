@@ -51,9 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       ]
     : [
         { label: 'Beranda', href: '/' },
-        { label: 'Teman Aktivitas', href: '/talent' },
+        { label: 'Cari Teman', href: '/talent' },
         { label: 'Komunitas', href: '/komunitas' },
-        { label: 'Mitra YUKU', href: '/merchant-partner' },
         { label: 'Cara Kerja', href: '/cara-kerja' },
       ];
 

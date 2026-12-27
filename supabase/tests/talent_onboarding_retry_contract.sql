@@ -33,7 +33,7 @@ BEGIN
 
   -- Assert executable branch behavior, not explanatory comments: later security
   -- hardening migrations compact this function while preserving the same logic.
-  v_services_fn_normalized := regexp_replace(lower(v_services_fn), '\\s+', '', 'g');
+  v_services_fn_normalized := regexp_replace(lower(v_services_fn), '\s+', '', 'g');
 
   IF position('ifv_existing.approval_status=''rejected''then' IN v_services_fn_normalized) = 0
      OR position('elsev_id:=v_existing.id;endif;' IN v_services_fn_normalized) = 0 THEN

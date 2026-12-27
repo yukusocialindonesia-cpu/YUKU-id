@@ -29,15 +29,24 @@ export const ProfessionalProjectCustomerOrders: React.FC = () => {
     if (!user) { setOrders([]); setLoading(false); return; }
     setLoading(true); setError('');
     try {
-      const [ordersResult, qrisResult] = await Promise.all([
-        (supabase as any).rpc('get_my_professional_project_orders'),
-        (supabase as any).from('qris_payment_settings').select('is_active,image_path,merchant_name,instructions').eq('id',true).maybeSingle(),
-      ]);
-      if (ordersResult.error) throw ordersResult.error;
-      if (qrisResult.error) throw qrisResult.error;
-      const rows = Array.isArray(ordersResult.data) ? ordersResult.data : [];
+      const { data, error: ordersError } = await (supabase as any).rpc('get_my_professional_project_orders');
+      if (ordersError) throw ordersError;
+      const rows = Array.isArray(data) ? data : [];
       setOrders(rows.filter((row: ProjectOrder) => row.customer_id === user.id));
-      setQris(qrisResult.data);
+
+      // QRIS is an optional payment capability: a settings read failure must not
+      // hide the customer's existing orders or project history.
+      const { data: qrisData, error: qrisError } = await (supabase as any)
+        .from('qris_payment_settings')
+        .select('is_active,image_path,merchant_name,instructions')
+        .eq('id', true)
+        .maybeSingle();
+      if (qrisError) {
+        console.warn('Professional project orders loaded without QRIS settings:', qrisError);
+        setQris(null);
+      } else {
+        setQris(qrisData);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Pesanan proyek belum dapat dimuat.');
     } finally { setLoading(false); }

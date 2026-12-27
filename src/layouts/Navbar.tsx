@@ -119,8 +119,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                   aria-current={isActive ? 'page' : undefined}
                   className={`whitespace-nowrap transition-colors relative py-1 cursor-pointer ${
                     isActive
-                      ? 'text-blue-700 font-bold'
-                      : 'hover:text-[#8B5CF6] text-slate-600'
+                      ? 'text-[#4F129B] font-bold'
+                      : 'hover:text-[#6819C8] text-slate-600'
                   }`}
                 >
                   {link.label}
@@ -150,14 +150,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                     aria-expanded={isAccountMenuOpen}
                     aria-haspopup="menu"
                   >
-                    <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+                    <div className="w-6 h-6 rounded-full bg-[#6819C8] text-white flex items-center justify-center text-xs font-bold">
                       {displayName.charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-xs font-bold text-blue-700 max-w-[120px] truncate">
+                    <span className="text-xs font-bold text-[#4F129B] max-w-[120px] truncate">
                       {displayName}
                     </span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-blue-600 transition-transform ${
+                      className={`w-3.5 h-3.5 text-[#6819C8] transition-transform ${
                         isAccountMenuOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -176,19 +176,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                       <div className="py-1">
                         {talentWorkspaceAvailable && (
                           <>
-                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/profil-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/profil-talent' ? 'bg-[#F4F4F6] text-[#4F129B] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <Sparkles className="w-3.5 h-3.5 text-[#6819C8]" />
                               <span>Profil Talent</span>
                             </button>
-                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/dashboard-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/dashboard-talent' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                            <button type="button" role="menuitem" onClick={() => handleLinkClick('/dashboard-talent')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/dashboard-talent' ? 'bg-[#F4F4F6] text-[#4F129B] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                              <Sparkles className="w-3.5 h-3.5 text-[#6819C8]" />
                               <span>Dashboard Talent</span>
                             </button>
                           </>
                         )}
                         {accessSnapshot?.capabilities.talent?.status === 'pending_review' && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/status-pendaftaran-talent')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
-                            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                            <Sparkles className="w-3.5 h-3.5 text-[#6819C8]" />
                             <span>Status Pendaftaran Talent</span>
                           </button>
                         )}
@@ -206,24 +206,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                         )}
                         {adminWorkspaceAvailable && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/admin')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50">
-                            <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#6819C8]" />
                             <span>Panel Admin</span>
                           </button>
                         )}
                         {adminAccess?.isSuperAdmin && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/admin/merchant-partners')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-50">
-                            <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#6819C8]" />
                             <span>Review Merchant</span>
                           </button>
                         )}
                         {customerAvailable && (
-                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/verifikasi-ktp' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/verifikasi-ktp' ? 'bg-[#F4F4F6] text-[#4F129B] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                             <span>Verifikasi KTP</span>
                           </button>
                         )}
-                        <button type="button" role="menuitem" onClick={() => handleLinkClick('/ganti-sandi')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/ganti-sandi' ? 'bg-[#F4F4F6] text-blue-700 font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
-                          <KeyRound className="w-3.5 h-3.5 text-blue-600" />
+                        <button type="button" role="menuitem" onClick={() => handleLinkClick('/ganti-sandi')} className={`w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${currentPath === '/ganti-sandi' ? 'bg-[#F4F4F6] text-[#4F129B] font-bold' : 'text-slate-700 hover:bg-slate-50'}`}>
+                          <KeyRound className="w-3.5 h-3.5 text-[#6819C8]" />
                           <span>Ganti Kata Sandi</span>
                         </button>
                         <button type="button" role="menuitem" onClick={handleLogout} className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer">
@@ -239,14 +239,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               <>
                 <button
                   onClick={() => handleLinkClick('/login')}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-[#4F129B] transition-colors cursor-pointer"
                 >
                   Masuk
                 </button>
 
                 <button
                   onClick={() => handleLinkClick('/register')}
-                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-[#6819C8] hover:bg-[#53169D] rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Gabung YUKU</span>

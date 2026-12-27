@@ -234,18 +234,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-600">
-            <label className="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" className="accent-[#6819C8] rounded" />
-              <span>Ingat saya</span>
-            </label>
-            <span className="text-slate-400">Verifikasi 18+</span>
+          <div className="flex items-center justify-end text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1.5" aria-label="YUKU hanya untuk pengguna berusia minimal 18 tahun">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#6819C8]" />
+              Khusus pengguna berusia 18+
+            </span>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-[#6819C8] via-[#7C35D6] to-[#8B5CF6] hover:from-[#3D1174] hover:to-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_12px_24px_-10px_rgba(126,34,206,0.7)] ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_30px_-12px_rgba(126,34,206,0.75)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
+            className="w-full min-h-12 py-3.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-2xl shadow-[0_8px_18px_-8px_rgba(104,25,200,0.45)] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <span>{loading ? 'Memproses...' : 'Masuk Akun'}</span>
             <ArrowRight className="w-4 h-4" />

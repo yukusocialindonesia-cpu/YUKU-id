@@ -31,6 +31,23 @@ jobs:
         with:
           version: 3.4.0
 
+      # Audited compatibility exclusions for clean replay:
+      # - duplicate QRIS ACL migration depends on the retired 999 baseline; the
+      #   immediately following 20261217115344 migration replaces its wrappers.
+      # - merchant_media FK indexes already exist in legacy migration 97; that
+      #   non-timestamped baseline is not replayed, so its timestamped no-op
+      #   representation cannot run against a clean schema without the table.
+      # - intermediate consent-trigger migrations are superseded in clean replay
+      #   by 20261226170000, which creates the final function and INSERT/UPDATE trigger.
+      - name: Exclude audited legacy-baseline compatibility migrations
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yuku-skipped-migrations
+          mv supabase/migrations/20261217115341_20261217090000_reassert_legacy_qris_review_rpc_acl.sql /tmp/yuku-skipped-migrations/
+          mv supabase/migrations/20261226100733_merchant_media_foreign_key_indexes.sql /tmp/yuku-skipped-migrations/
+          mv supabase/migrations/20261226142559_capture_talent_consent_after_auth_signup.sql /tmp/yuku-skipped-migrations/
+          mv supabase/migrations/20261226142622_remove_duplicate_talent_consent_trigger.sql /tmp/yuku-skipped-migrations/
+
       # Replay includes the complete timestamped history plus audited recovery baselines.
       - name: Start disposable local Supabase stack
         timeout-minutes: 20

@@ -490,17 +490,16 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               </div>
             )}
           </div>
+          {(!merchantAvailable || professionalStatus !== 'approved') && (
+            <div className="rounded-xl border border-dashed border-[#DCC9F0] bg-[#FCFAFE] p-3">
+              <p className="mb-2 text-xs font-bold text-slate-500">Bergabung sebagai penyedia</p>
+              <div className="grid grid-cols-2 gap-2">
+                {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Merchant</button>}
+                {professionalStatus !== 'approved' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Jadi Penyedia Jasa</button>}
+              </div>
+            </div>
+          )}
         </section>
-        {(!merchantAvailable || professionalStatus !== 'approved') && (
-          <section aria-label="Layanan tambahan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
-          <h2 className="mb-1 text-sm font-extrabold text-[#28133D]">Fitur Usaha dan Jasa</h2>
-          <p className="mb-3 text-xs leading-relaxed text-slate-500">Pilihan untuk mengembangkan usaha atau menawarkan keahlian profesional di YUKU.</p>
-          <div className="grid grid-cols-2 gap-2">
-            {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Mitra</button>}
-            {professionalStatus !== 'approved' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Jasa Profesional</button>}
-          </div>
-          </section>
-        )}
         <section aria-label="Informasi dan bantuan" className="mb-4 rounded-2xl border border-[#EAE6EF] bg-white p-4 shadow-[0_8px_24px_-20px_rgba(40,19,61,0.25)]">
           <h2 className="mb-3 text-sm font-extrabold text-[#28133D]">Informasi & Bantuan</h2>
           <div className="grid grid-cols-2 gap-2">
@@ -511,7 +510,6 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
             <button type="button" onClick={() => onNavigate('/syarat-ketentuan')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Syarat & Ketentuan</button>
             <button type="button" onClick={() => onNavigate('/kebijakan-privasi')} className="min-h-11 rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Kebijakan Privasi</button>
           </div>
-          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="mt-3 min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Keamanan & Ganti Kata Sandi</button>
         </section>
           <button type="button" onClick={handleLogout} className="mt-3 min-h-11 w-full rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-700">Keluar dari Akun</button>
 

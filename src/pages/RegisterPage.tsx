@@ -257,7 +257,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <ResendConfirmation email={email} startCooldown />
             <button
               onClick={() => onNavigate('/login')}
-              className="px-5 py-2.5 bg-gradient-to-r from-[#1D4ED8] to-[#6819C8] text-white text-xs font-semibold rounded-xl shadow-md shadow-purple-900/10 hover:-translate-y-0.5 hover:shadow-lg transition-all"
+              className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-semibold rounded-xl shadow-md shadow-purple-900/10 hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
               {isMerchantOnboarding ? 'Lanjutkan Pendaftaran Merchant' : 'Masuk ke Halaman Login'}
             </button>
@@ -269,7 +269,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           {isMerchantOnboarding ? 'Sudah punya akun YUKU?' : 'Sudah memiliki akun?'}{' '}
           <button
             onClick={() => onNavigate('/login')}
-            className="text-[#6819C8] font-bold hover:text-[#1D4ED8] hover:underline transition-colors"
+            className="text-[#6819C8] font-bold hover:text-[#53169D] hover:underline transition-colors"
           >
             Masuk di Sini
           </button>

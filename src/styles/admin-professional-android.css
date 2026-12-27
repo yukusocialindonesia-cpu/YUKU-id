@@ -4,3 +4,44 @@ html.native-app .yuku-admin-professional-services>header{background:#6819c8!impo
 html.native-app .yuku-admin-professional-services :is(button,input,select,textarea){min-height:40px;touch-action:manipulation}
 html.native-app .yuku-admin-professional-services :is(input,select,textarea){font-size:14px}
 html.native-app .yuku-admin-professional-services :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}
+
+/* Mobile web parity: keep the review workspace readable without touching native Android. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-admin-professional-services {
+    min-width: 0;
+    overflow-x: clip;
+    background: #fff;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  html:not(.native-app) .yuku-admin-professional-services > header {
+    background: #6819c8 !important;
+    background-image: none !important;
+    padding: 14px 12px 22px;
+  }
+  html:not(.native-app) .yuku-admin-professional-services > header > div,
+  html:not(.native-app) .yuku-admin-professional-services > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  html:not(.native-app) .yuku-admin-professional-services > div {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  html:not(.native-app) .yuku-admin-professional-services :is(button, input, select, textarea) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  html:not(.native-app) .yuku-admin-professional-services :is(section, article, [role="tabpanel"]) {
+    min-width: 0;
+    border-radius: 16px;
+  }
+  html:not(.native-app) .yuku-admin-professional-services :is(h1, h2, h3, p, span) {
+    overflow-wrap: anywhere;
+  }
+  html:not(.native-app) .yuku-admin-professional-services .overflow-x-auto {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+}

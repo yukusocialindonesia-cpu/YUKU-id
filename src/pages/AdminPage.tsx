@@ -1535,12 +1535,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* Admin Header — mobile-first admin command center */}
-        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-[#6819C8] p-3 text-white shadow-sm shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
+        <section className="relative overflow-hidden rounded-2xl border border-purple-900/10 bg-[#6819C8] p-4 text-white shadow-sm shadow-purple-950/10 sm:rounded-[1.75rem] sm:p-6">
           
           
           <div className="relative flex flex-col gap-3 sm:gap-4">
             <div className="flex items-center gap-2 sm:items-start sm:gap-3">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 shadow-inner backdrop-blur sm:h-12 sm:w-12 sm:rounded-2xl">
                 <ShieldCheck className="h-5 w-5 text-white sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0 flex-1">
@@ -1552,7 +1552,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Sesi aktif
                   </span>
                 </div>
-                <h1 className="text-sm font-black leading-tight tracking-tight sm:text-2xl">
+                <h1 className="text-base font-black leading-tight tracking-tight sm:text-2xl">
                   {isSuperAdmin ? 'Pusat Kendali YUKU' : 'Panel Operasional YUKU'}
                 </h1>
                 <p className="mt-0.5 hidden break-all text-[9px] leading-tight text-purple-100/85 sm:mt-1 sm:block sm:text-[11px] sm:leading-relaxed">
@@ -1567,21 +1567,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               <button
                 onClick={loadAdminData}
                 disabled={isLoading}
-                className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-white/20 bg-white/10 px-1 py-1 text-[9px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-2 py-2 text-[11px] font-bold text-white transition hover:bg-white/20 disabled:opacity-60 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
                 <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                 Refresh
               </button>
               <button
                 onClick={() => onNavigate('/talent')}
-                className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-white px-1 py-1 text-[9px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-2 text-[11px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
               >
                 Katalog <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
               </button>
               {canAccess('talent') && (
                 <button
                   onClick={() => onNavigate('/admin/jasa-profesional')}
-                  className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-white px-1 py-1 text-[8px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-2 py-2 text-[10px] font-bold text-purple-900 transition hover:bg-purple-50 sm:min-h-11 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2.5 sm:text-[11px]"
                 >
                   Review Jasa <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
                 </button>
@@ -1967,9 +1967,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           <section className="space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-purple-700">YUKU · DASHBOARD ADMIN</p>
-                <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Dashboard Admin</h2>
-                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">Utamakan pekerjaan yang perlu ditangani. Ringkasan bisnis tersedia di bawah.</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-700">RINGKASAN OPERASIONAL</p>
+                <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Prioritas hari ini</h2>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">Pilih antrean yang perlu ditangani. Pantau kondisi bisnis di bawah.</p>
               </div>
               <span className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-bold text-slate-600">
                 Diperbarui {dashboardUpdatedLabel}
@@ -1988,33 +1988,33 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
                 <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Verifikasi Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa pembayaran QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Building className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa transfer bank</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><ArrowUp className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Pencairan</span><span className="mt-1 block text-sm font-black tabular-nums text-amber-800">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-700"><ArrowDown className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Refund</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700"><AlertCircle className="h-4 w-4" /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Laporan</span><span className="mt-1 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />

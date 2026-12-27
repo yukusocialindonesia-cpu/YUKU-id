@@ -4,6 +4,7 @@
 DO $talent_onboarding_retry_contract$
 DECLARE
   v_services_fn text;
+  v_services_fn_normalized text;
   v_identity_guard text;
   v_trigger_exists boolean;
 BEGIN
@@ -30,9 +31,13 @@ BEGIN
       position('public.request_talent_service' IN lower(v_services_fn)) > 0;
   END IF;
 
-  IF position('rejected' IN lower(v_services_fn)) = 0
-     OR position('pending/approved/admin-disabled' IN lower(v_services_fn)) = 0 THEN
-    RAISE EXCEPTION 'FAIL: retry behavior must distinguish rejected services from existing pending/approved/disabled services';
+  -- Assert executable branch behavior, not explanatory comments: later security
+  -- hardening migrations compact this function while preserving the same logic.
+  v_services_fn_normalized := regexp_replace(lower(v_services_fn), '\\s+', '', 'g');
+
+  IF position('ifv_existing.approval_status=''rejected''then' IN v_services_fn_normalized) = 0
+     OR position('elsev_id:=v_existing.id;endif;' IN v_services_fn_normalized) = 0 THEN
+    RAISE EXCEPTION 'FAIL: retry behavior must re-submit rejected services and preserve existing pending/approved/Admin-disabled rows';
   END IF;
 
   IF NOT has_function_privilege(

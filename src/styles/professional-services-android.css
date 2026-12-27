@@ -4,7 +4,7 @@ html.native-app .yuku-professional-services-page{background:#fff!important;color
 html.native-app .yuku-professional-services-page>section.yuku-professional-hero{position:sticky;top:0;z-index:40;min-height:58px;padding:8px 16px;background:#fff!important;color:#4d128d!important;border-bottom:1px solid #f0eaf5;box-shadow:0 2px 10px rgba(35,10,60,.06)!important}
 html.native-app .yuku-professional-services-page>section.yuku-professional-hero>div>span:first-child{background:#f2eafb;color:#6819c8}
 html.native-app .yuku-professional-services-page>section.yuku-professional-hero button{min-height:38px;background:#6819c8;color:#fff}
-html.native-app .yuku-professional-services-page>div.relative{padding:0 14px 28px;margin-top:0!important}
+html.native-app .yuku-professional-services-page>div.relative{padding:0 14px calc(132px + env(safe-area-inset-bottom, 0px));margin-top:0!important;scroll-padding-top:calc(72px + env(safe-area-inset-top, 0px))}
 html.native-app .yuku-professional-services-page .yuku-professional-search{margin:12px 0 0;padding:12px!important;border:1px solid #eee7f4!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 16px rgba(42,20,65,.06)!important}
 html.native-app .yuku-professional-services-page .yuku-professional-search>div:first-child,html.native-app .yuku-professional-services-page .yuku-professional-search>div:nth-child(2){min-height:44px;border:1px solid #eae3f0;border-radius:12px;background:#faf9fc}
 html.native-app .yuku-professional-services-page .yuku-professional-search input{font-size:13px}
@@ -50,7 +50,7 @@ html:not(.native-app) .yuku-professional-services-page{background:#fff!important
 html:not(.native-app) .yuku-professional-services-page>section.yuku-professional-hero{position:sticky;top:0;z-index:40;min-height:58px;padding:8px 16px;background:#fff!important;color:#4d128d!important;border-bottom:1px solid #f0eaf5;box-shadow:0 2px 10px rgba(35,10,60,.06)!important}
 html:not(.native-app) .yuku-professional-services-page>section.yuku-professional-hero>div>span:first-child{background:#f2eafb;color:#6819c8}
 html:not(.native-app) .yuku-professional-services-page>section.yuku-professional-hero button{min-height:38px;background:#6819c8;color:#fff}
-html:not(.native-app) .yuku-professional-services-page>div.relative{padding:0 14px 28px;margin-top:0!important}
+html:not(.native-app) .yuku-professional-services-page>div.relative{padding:0 14px calc(132px + env(safe-area-inset-bottom, 0px));margin-top:0!important;scroll-padding-top:72px}
 html:not(.native-app) .yuku-professional-services-page .yuku-professional-search{margin:12px 0 0;padding:12px!important;border:1px solid #eee7f4!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 16px rgba(42,20,65,.06)!important}
 html:not(.native-app) .yuku-professional-services-page .yuku-professional-search>div:first-child,html:not(.native-app) .yuku-professional-services-page .yuku-professional-search>div:nth-child(2){min-height:44px;border:1px solid #eae3f0;border-radius:12px;background:#faf9fc}
 html:not(.native-app) .yuku-professional-services-page .yuku-professional-search input{font-size:13px}

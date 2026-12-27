@@ -310,7 +310,8 @@
   /* Professional services catalog: keep its purple identity header,
      standardize the mobile content and filter cards below it. */
   html:not(.native-app) .yuku-professional-services-page {
-    background-image: linear-gradient(135deg, #3D1174, #53169D 55%, #6819C8) !important;
+    background-color: #53169D !important;
+    background-image: none !important;
   }
 
   html:not(.native-app) body:has(.yuku-professional-services-page) main,

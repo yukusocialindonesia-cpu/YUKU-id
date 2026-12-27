@@ -88,3 +88,16 @@ html:not(.native-app) .yuku-professional-services-page .yuku-professional-trust{
 @media(max-width:359px){html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-avatar{width:80px;height:100px;flex-basis:80px}html:not(.native-app) .yuku-professional-services-page .yuku-professional-category-grid>button{width:86px;min-width:86px;flex-basis:86px}}
 
 }
+
+/* Android status-bar clearance for the native Professional Services directory.
+   The route owns this inset so it is applied exactly once even if the platform
+   class differs between Android WebView builds. */
+html.native-app .yuku-app-shell:has(.yuku-professional-services-page) {
+  padding-top: 0 !important;
+}
+html.native-app .yuku-professional-services-page {
+  padding-top: max(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)), 32px) !important;
+}
+html.native-app .yuku-professional-services-page > .yuku-professional-hero {
+  top: max(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)), 32px) !important;
+}

@@ -141,10 +141,10 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
     { id: 'reviews', label: 'Ulasan' },
   ];
 
-  if (loading) return <div className="min-h-[60vh] bg-[#FAF8FC] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-64 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
+  if (loading) return <div className="min-h-[60vh] bg-[#FFFFFF] p-3 sm:p-5"><div className="mx-auto max-w-4xl animate-pulse space-y-4"><div className="h-64 rounded-3xl bg-slate-200"/><div className="h-36 rounded-3xl bg-slate-200"/></div></div>;
 
   if (error || !profile) return (
-    <div className="min-h-[65vh] bg-[#FAF8FC] px-4 py-8">
+    <div className="min-h-[65vh] bg-[#FFFFFF] px-4 py-8">
       <div className="mx-auto max-w-xl rounded-[26px] border border-[#E7E7EB] bg-white p-6 text-center shadow-sm">
         <AlertCircle className="mx-auto h-8 w-8 text-amber-500"/>
         <h1 className="mt-3 text-lg font-extrabold text-slate-900">Profil belum tersedia</h1>
@@ -155,7 +155,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   );
 
   return (
-    <main className={`yuku-professional-provider-profile min-h-screen w-full min-w-0 pb-28 ${isAndroidNative ? 'bg-[#FAF8FC]' : 'bg-[#F8F6FB]'}`}>
+    <main className={`yuku-professional-provider-profile min-h-screen w-full min-w-0 pb-28 ${isAndroidNative ? 'bg-[#FFFFFF]' : 'bg-[#FFFFFF]'}`}>
       <section className="relative mx-auto max-w-5xl overflow-hidden bg-[#421078] text-white sm:mt-5 sm:rounded-[30px]">
         <div className="absolute inset-0">
           {profile.avatar_url && <img src={profile.avatar_url} alt="" aria-hidden="true" className="h-full w-full object-cover opacity-35"/>}
@@ -178,32 +178,32 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
       </section>
 
       <div className="mx-auto max-w-5xl px-3 sm:px-6">
-        <section className="-mt-3 rounded-[26px] border border-[#EEE7F5] bg-white p-4 shadow-[0_10px_28px_rgba(48,16,83,0.07)] sm:p-6">
+        <section className="-mt-3 rounded-[26px] border border-[#E7E7EB] bg-white p-4 shadow-[0_10px_28px_rgba(48,16,83,0.07)] sm:p-6">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#F6F0FC] p-3 text-center">
+            <div className="rounded-2xl bg-[#F7F2FC] p-3 text-center">
               <VerifiedBadge className="mx-auto" />
               <p className="mt-1 text-xs font-extrabold text-slate-900">Terverifikasi YUKU</p>
               <p className="mt-0.5 text-[10px] text-slate-500">Profil disetujui</p>
             </div>
-            <div className="rounded-2xl bg-[#F6F0FC] p-3 text-center">
+            <div className="rounded-2xl bg-[#F7F2FC] p-3 text-center">
               <BriefcaseBusiness className="mx-auto h-5 w-5 text-[#6819C8]"/>
               <p className="mt-1 text-xs font-extrabold text-slate-900">{services.length} layanan aktif</p>
               <p className="mt-0.5 text-[10px] text-slate-500">Tercatat di YUKU</p>
             </div>
-            <div className="col-span-2 rounded-2xl bg-[#F6F0FC] p-3 text-center sm:col-span-1">
+            <div className="col-span-2 rounded-2xl bg-[#F7F2FC] p-3 text-center sm:col-span-1">
               <CalendarDays className="mx-auto h-5 w-5 text-[#6819C8]"/>
               <p className="mt-1 text-xs font-extrabold text-slate-900">{experienceYears > 0 ? `${experienceYears}+ tahun pengalaman` : 'Pengalaman belum dicantumkan'}</p>
               <p className="mt-0.5 text-[10px] text-slate-500">Berdasarkan data penyedia</p>
             </div>
           </div>
-          <div className="mt-4 flex overflow-x-auto border-b border-[#EEE7F5] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-4 flex overflow-x-auto border-b border-[#E7E7EB] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {tabs.map((item) => <button key={item.id} onClick={() => setTab(item.id)} className={`min-w-0 flex-1 border-b-[3px] px-2 py-3 text-xs font-extrabold transition ${tab === item.id ? 'border-[#6819C8] text-[#6819C8]' : 'border-transparent text-slate-500'}`}>{item.label}</button>)}
           </div>
 
           {tab === 'about' && <section className="py-5">
             <h2 className="text-lg font-black text-slate-900">Tentang {profile.display_name}</h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">{profile.bio || 'Penyedia belum menambahkan deskripsi profil.'}</p>
-            <div className="mt-5 rounded-2xl border border-[#EEE7F5] bg-[#FBF9FE] p-4">
+            <div className="mt-5 rounded-2xl border border-[#E7E7EB] bg-[#F7F2FC] p-4">
               <p className="text-sm font-extrabold text-slate-900">Ringkasan layanan</p>
               <p className="mt-1 text-xs leading-5 text-slate-500">{services.map(service => service.subcategory?.title).filter(Boolean).join(' • ')}</p>
             </div>
@@ -211,8 +211,8 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
 
           {tab === 'services' && <section className="space-y-3 py-5">
             <div className="flex items-center justify-between"><h2 className="text-lg font-black text-slate-900">Layanan & Tarif</h2><span className="text-xs font-bold text-[#6819C8]">{services.length} layanan</span></div>
-            {services.map(service => <article key={service.id} className="flex gap-3 rounded-2xl border border-[#EEE7F5] p-3.5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F4ECFB] text-[#6819C8]"><BriefcaseBusiness className="h-7 w-7"/></div>
+            {services.map(service => <article key={service.id} className="flex gap-3 rounded-2xl border border-[#E7E7EB] p-3.5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F7F2FC] text-[#6819C8]"><BriefcaseBusiness className="h-7 w-7"/></div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-bold text-[#8B63B2]">{service.subcategory?.category?.title || 'Jasa profesional'}</p>
                 <h3 className="mt-0.5 text-sm font-extrabold text-slate-900">{service.subcategory?.title}</h3>
@@ -243,11 +243,11 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         </section>
 
         {quoteFeedback && <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{quoteFeedback}</div>}
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#E6DDF2] bg-white p-4 text-slate-700">
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 text-slate-700">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6819C8]"/>
           <div><p className="text-sm font-extrabold text-slate-900">Informasi pemesanan</p><p className="mt-1 text-xs leading-5 text-slate-600">Layanan per proyek dapat mengirim permintaan penawaran. Tarif per jam, per sesi, dan per hari dapat dipesan langsung dengan harga yang tertera. Pesanan, pembayaran QRIS, bukti pembayaran, hasil layanan, dan pemeriksaan Finance dipantau melalui Riwayat Booking. Layanan per proyek tetap menggunakan Minta Penawaran.</p></div>
         </div>
-        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E6DDF2] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
+        <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
       </div>
       {quoteService && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !quoteSubmitting) setQuoteService(null); }}>
         <section role="dialog" aria-modal="true" aria-labelledby="professional-quote-title" className="w-full max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl">

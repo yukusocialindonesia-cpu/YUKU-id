@@ -239,7 +239,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
 
       <section className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-6">
         <div className="min-w-0"><h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">Jasa Profesional</h1><p className="mt-1 text-xs text-slate-500 sm:text-sm">Temukan layanan sesuai kebutuhanmu.</p></div>
-        <button onClick={() => onNavigate("/daftar-jasa-profesional")} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-[#6819C8] px-3.5 text-[11px] font-extrabold text-white active:scale-[0.98] sm:min-h-11 sm:px-4 sm:text-xs">Daftar jasa <ArrowRight className="h-3.5 w-3.5"/></button>
+        <button onClick={() => onNavigate("/daftar-jasa-profesional")} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#6819C8] px-4 text-xs font-extrabold text-white shadow-[0_4px_12px_rgba(104,25,200,0.22)] transition active:scale-[0.97] sm:min-h-11 sm:px-4"><BriefcaseBusiness className="h-4 w-4"/>Jadi Penyedia<ArrowRight className="h-3.5 w-3.5"/></button>
       </section>
 
       <div className={`relative ${isAndroidNative ? '' : 'mx-auto max-w-6xl'} mt-0 sm:mt-0 sm:px-6`}>

@@ -28,7 +28,7 @@ export const AdminProfessionalProjectPaymentQueue: React.FC = () => {
 
   const load=useCallback(async()=>{
     if(!canFinance){
-      setRows([]);setCompletionRows([]);setDisputeRows([]);setProofUrls([]);
+      setRows([]);setCompletionRows([]);setDisputeRows([]);setProofUrls({});
       setLoading(false);return;
     }
     setLoading(true);setError('');

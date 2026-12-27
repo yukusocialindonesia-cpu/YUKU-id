@@ -279,8 +279,8 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
     } catch (cause) {
       if (isCurrentRequest()) {
         setError(cause instanceof Error
-          ? `Data Data mitra gagal dimuat: ${cause.message}`
-          : 'Data Data mitra gagal dimuat. Silakan coba lagi.');
+          ? `Data mitra gagal dimuat: ${cause.message}`
+          : 'Data mitra gagal dimuat. Silakan coba lagi.');
       }
     } finally {
       if (isCurrentRequest()) setLoading(false);

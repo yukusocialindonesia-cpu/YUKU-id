@@ -242,7 +242,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         <button onClick={() => onNavigate("/daftar-jasa-profesional")} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-[#6819C8] px-3.5 text-[11px] font-extrabold text-white active:scale-[0.98] sm:min-h-11 sm:px-4 sm:text-xs">Daftar jasa <ArrowRight className="h-3.5 w-3.5"/></button>
       </section>
 
-      <div className={`relative ${isAndroidNative ? '' : 'mx-auto max-w-6xl'} sm:-mt-8 sm:px-6 ${isAndroidNative ? 'mt-0' : '-mt-6'}`}>
+      <div className={`relative ${isAndroidNative ? '' : 'mx-auto max-w-6xl'} mt-0 sm:mt-0 sm:px-6`}>
         <section className={`yuku-professional-search rounded-2xl bg-white sm:border sm:border-violet-100 sm:p-4 sm:shadow-[0_12px_36px_rgba(48,16,83,0.10)] ${isAndroidNative ? 'rounded-none border-x-0 border-t-0 border-b border-[#E9E2F0] bg-[#F8F5FC] shadow-[0_2px_8px_rgba(48,16,83,0.045)]' : 'border border-violet-100 p-3 shadow-[0_12px_36px_rgba(48,16,83,0.10)]'}`}>
           <div className="flex items-center gap-2 rounded-xl border border-[#E6DDF2] bg-[#FBF9FE] px-3">
             <Search className="h-5 w-5 shrink-0 text-[#6819C8]"/>

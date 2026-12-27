@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import '../styles/community-mobile.css';
 import {
   ArrowRight,
   ArrowUpRight,

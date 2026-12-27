@@ -379,3 +379,19 @@
     display: none;
   }
 }
+
+/* Mobile-web compactness: the app shell already reserves space for its fixed
+   bottom navigation. Avoid adding a second oversized navigation reserve to
+   Talent/Professional profile dashboards. Keep the larger native-app reserve
+   intact because native main scrolling is managed by the Android shell. */
+@media (max-width: 767px) {
+  html:not(.native-app) .yuku-talent-dashboard {
+    padding-top: 12px !important;
+    padding-bottom: 16px !important;
+    scroll-padding-bottom: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard .yuku-talent-android-overview {
+    padding-bottom: 8px !important;
+  }
+}

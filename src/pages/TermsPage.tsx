@@ -5,10 +5,10 @@ import { formatRupiah } from '../utils/formatters';
 
 export const TermsPage: React.FC = () => {
   return (
-    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-12">
+    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-5 sm:py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
+        <div className="mb-5 sm:mb-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
           <div className="flex items-center gap-2 text-xs font-bold text-[#6819C8] uppercase tracking-wider mb-2">
             <FileText className="w-4 h-4" />
             <span>Dokumen Ketentuan Layanan</span>
@@ -22,7 +22,7 @@ export const TermsPage: React.FC = () => {
         </div>
 
         {/* Highlight Alert */}
-        <div className="mb-8 space-y-2 rounded-3xl border border-violet-800/70 bg-gradient-to-br from-[#251044] via-purple-950 to-[#4c1d75] p-5 text-xs leading-relaxed text-white shadow-[0_24px_55px_-25px_rgba(46,16,101,0.55)] sm:p-6">
+        <div className="mb-5 sm:mb-8 space-y-2 rounded-3xl border border-violet-800/70 bg-gradient-to-br from-[#251044] via-purple-950 to-[#4c1d75] p-5 text-xs leading-relaxed text-white shadow-[0_24px_55px_-25px_rgba(46,16,101,0.55)] sm:p-6">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
             <ShieldCheck className="w-5 h-5 shrink-0" />
             <span>Prinsip Fundamental Platform YUKU</span>
@@ -33,7 +33,7 @@ export const TermsPage: React.FC = () => {
         </div>
 
         {/* Terms Articles */}
-        <div className="space-y-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 text-xs leading-relaxed text-slate-700 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-10 sm:text-sm">
+        <div className="space-y-5 sm:space-y-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-4 sm:p-6 text-xs leading-relaxed text-slate-700 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-10 sm:text-sm">
           {/* Pasal 1 */}
           <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">

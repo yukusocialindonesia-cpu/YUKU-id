@@ -156,8 +156,8 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
   }
 
   return (
-    <div className="yuku-auth-page yuku-reset-password-page relative isolate py-7 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[var(--yuku-canvas)]">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-5 sm:p-8 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
+    <div className="yuku-auth-page yuku-reset-password-page relative isolate py-5 sm:py-12 px-3 sm:px-4 flex items-center justify-center bg-[var(--yuku-canvas)]">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[1.65rem] sm:rounded-[2rem] border border-slate-200 bg-white p-4 sm:p-8 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-slate-200/70 backdrop-blur-2xl space-y-5 sm:space-y-6">
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F6] border border-[#E7E7EB] text-[11px] font-bold text-purple-800 shadow-sm">

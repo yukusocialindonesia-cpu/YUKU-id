@@ -57,10 +57,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
   ];
 
   return (
-    <div className="yuku-how-it-works relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-white py-12">
+    <div className="yuku-how-it-works relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-white py-5 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-8 max-w-3xl rounded-[1.5rem] border border-[#E7E7EB] bg-white p-4 shadow-sm text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
+        <div className="mx-auto mb-5 sm:mb-8 max-w-3xl rounded-[1.5rem] border border-[#E7E7EB] bg-white p-4 shadow-sm text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
           <span className="text-xs font-bold text-purple-700 tracking-wider uppercase mb-2 block">
             Panduan Lengkap
           </span>
@@ -97,7 +97,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 mb-8 sm:mb-12">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 mb-6 sm:mb-12">
           {(activeRole === 'customer' ? customerSteps : talentSteps).map((step) => (
             <div
               key={step.num}

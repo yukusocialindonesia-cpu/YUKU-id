@@ -3,10 +3,10 @@ import { ShieldCheck, Lock, Eye, FileText } from 'lucide-react';
 
 export const PrivacyPolicyPage: React.FC = () => {
   return (
-    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-12">
+    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-5 sm:py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
+        <div className="mb-5 sm:mb-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-8">
           <div className="flex items-center gap-2 text-xs font-bold text-[#6819C8] uppercase tracking-wider mb-2">
             <Lock className="w-4 h-4" />
             <span>Kerahasiaan & Perlindungan Data Pribadi</span>
@@ -20,7 +20,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         </div>
 
         {/* Content */}
-        <div className="space-y-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-6 text-xs leading-relaxed text-slate-700 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-10 sm:text-sm">
+        <div className="space-y-5 sm:space-y-8 rounded-[2rem] border border-[#E7E7EB] bg-white p-4 sm:p-6 text-xs leading-relaxed text-slate-700 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:p-10 sm:text-sm">
           <section className="space-y-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 transition hover:border-[#D6C6E6] sm:p-5">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               1. Komitmen Privasi YUKU

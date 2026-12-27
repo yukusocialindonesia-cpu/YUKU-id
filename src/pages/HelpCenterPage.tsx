@@ -32,9 +32,9 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-12">
+    <div className="relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-5 sm:py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl rounded-[2rem] border border-[#E7E7EB] bg-white px-6 py-8 text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:px-10">
+        <div className="mx-auto mb-6 sm:mb-12 max-w-2xl rounded-[2rem] border border-[#E7E7EB] bg-white px-6 py-8 text-center shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)] backdrop-blur-xl sm:px-10">
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-1 block">
             Dukungan Pengguna
           </span>
@@ -47,7 +47,7 @@ export const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* 3 Channels */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-12">
           <div className="flex flex-col justify-between rounded-3xl border border-[#E7E7EB] bg-white p-6 shadow-[0_12px_32px_-22px_rgba(36,33,42,0.10)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-24px_rgba(36,33,42,0.12)]">
             <div>
               <div className="w-10 h-10 rounded-xl bg-[#6819C8] text-white flex items-center justify-center mb-3">

@@ -413,10 +413,10 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
   const isFullyVerified = ktpStatus === 'verified';
 
   return (
-    <div className="yuku-verify-ktp-page relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="yuku-verify-ktp-page relative isolate w-full min-w-0 min-h-screen overflow-hidden bg-[var(--yuku-canvas)] py-5 sm:py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
         {/* Page Header */}
-        <div className="mx-auto max-w-2xl space-y-2 rounded-[2rem] border border-white/85 bg-white/65 px-5 py-8 text-center shadow-[0_24px_65px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9">
+        <div className="mx-auto max-w-2xl space-y-2 rounded-[2rem] border border-white/85 bg-white/65 px-4 py-5 text-center sm:px-9 sm:py-8 shadow-[0_24px_65px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-9">
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase block">
             Keamanan & Perlindungan Komunitas 18+
           </span>

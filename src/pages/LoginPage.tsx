@@ -255,7 +255,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         <div className="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
           Belum punya akun YUKU?{' '}
           <button
-            onClick={() => onNavigate('/register')}
+            onClick={() => {
+              // Jalur Daftar Sekarang adalah pendaftaran Pelanggan biasa.
+              // Hapus penanda onboarding khusus yang mungkin tertinggal dari kunjungan sebelumnya.
+              try { localStorage.removeItem('yuku_onboarding_intent'); } catch { /* storage optional */ }
+              onNavigate('/register');
+            }}
             className="text-[#6819C8] font-bold hover:text-[#53169D] hover:underline transition-colors"
           >
             Daftar Sekarang

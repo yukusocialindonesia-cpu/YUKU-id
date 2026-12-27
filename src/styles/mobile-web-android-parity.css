@@ -176,30 +176,30 @@
   }
 
   html:not(.native-app) .yuku-app-profile {
-    background: #FAF9F6 !important;
-    background-color: #FAF9F6 !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     color: #292333 !important;
   }
 
   html:not(.native-app) .yuku-app-profile form {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    border-color: #EEEAE4 !important;
+    border-color: #E7E7EB !important;
     box-shadow: 0 3px 14px rgba(41, 35, 51, .045) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
   html:not(.native-app) .yuku-app-profile form > div:first-child {
-    background: #F4F0E9 !important;
-    border-color: #EEEAE4 !important;
+    background: #F7F2FC !important;
+    border-color: #E7E7EB !important;
   }
 
   html:not(.native-app) .yuku-app-profile [class*="bg-purple-50"],
   html:not(.native-app) .yuku-app-profile [class*="bg-purple-100"],
   html:not(.native-app) .yuku-app-profile [class*="bg-[#F6F1FF]"],
   html:not(.native-app) .yuku-app-profile [class*="bg-[#EEE5FF]"] {
-    background: #F4F0E9 !important;
+    background: #F7F2FC !important;
   }
 
   html:not(.native-app) .yuku-app-profile [class*="bg-white/"],
@@ -207,7 +207,7 @@
   html:not(.native-app) .yuku-app-profile select,
   html:not(.native-app) .yuku-app-profile textarea {
     background: #FFFFFF !important;
-    border-color: #E8E4DC !important;
+    border-color: #E7E7EB !important;
     color: #292333 !important;
     box-shadow: none !important;
   }
@@ -215,7 +215,7 @@
   html:not(.native-app) .yuku-app-profile [class*="border-purple-"],
   html:not(.native-app) .yuku-app-profile [class*="border-violet-"],
   html:not(.native-app) .yuku-app-profile [class*="border-[#E5D9F5]"] {
-    border-color: #EEEAE4 !important;
+    border-color: #E7E7EB !important;
   }
 
   html:not(.native-app) .yuku-app-profile h1,
@@ -682,12 +682,12 @@
   /* Customer profile loading and unavailable states use the profile canvas. */
   html:not(.native-app) .yuku-customer-profile-state {
     min-height: 55vh;
-    background: #FAF9F6 !important;
+    background: #FFFFFF !important;
     color: #292333 !important;
   }
 
   html:not(.native-app) .yuku-customer-profile-state > div {
-    border-color: #EEEAE4 !important;
+    border-color: #E7E7EB !important;
     background: #FFFFFF !important;
   }
 

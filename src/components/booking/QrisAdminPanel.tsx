@@ -91,13 +91,13 @@ export const QrisAdminPanel: React.FC = () => {
   const actionableRows = rows.filter(r => bookingStatus[r.booking_id] === 'pending_payment');
   const staleRows = rows.filter(r => bookingStatus[r.booking_id] !== 'pending_payment');
   const imageUrl = config?.image_path ? supabase.storage.from('qris-payment-display').getPublicUrl(config.image_path).data.publicUrl : '';
-  return <div className="space-y-5">
+  return <div className="space-y-4">
     <details className="rounded-2xl border border-slate-200 bg-white group">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4">
         <span><strong className="block text-sm text-slate-900">Pengaturan QRIS</strong><span className="text-xs text-slate-500">Buka jika ingin mengubah QRIS</span></span>
         <span className="text-xs font-bold text-purple-700 group-open:hidden">Buka</span><span className="hidden text-xs font-bold text-purple-700 group-open:inline">Tutup</span>
       </summary>
-      <div className="space-y-3 border-t border-slate-100 p-4">
+      <div className="space-y-3 border-t border-slate-100 p-3 sm:p-4">
       <p className="text-xs text-slate-500">Admin dapat mengganti gambar kapan saja. Setiap gambar memakai path versi baru agar catatan lama tidak berubah.</p>
       {imageUrl && <img src={imageUrl} alt="QRIS aktif" className="max-h-64 max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />}
       <label className="block text-xs font-bold">Ganti gambar QRIS (opsional)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] || null)} className="mt-1 block w-full text-xs" /></label>

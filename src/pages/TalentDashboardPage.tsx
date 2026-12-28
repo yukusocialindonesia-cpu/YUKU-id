@@ -2155,6 +2155,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
             <button type="button" onClick={() => openDashboardTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
+          <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile} className="flex min-h-10 w-full items-center justify-between rounded-xl border border-purple-100 bg-white px-3 py-2 text-xs font-bold text-[#5B13A6] disabled:opacity-50">
+            <span>{profile?.is_accepting_bookings ? 'Booking sedang aktif' : 'Booking sedang dijeda'}</span>
+            <span className="rounded-lg bg-purple-50 px-2.5 py-1.5">{isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda booking' : 'Aktifkan booking'}</span>
+          </button>
 
           <div className="grid min-h-[68px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
             <div className="px-1"><strong className="block text-[18px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Total Selesai</span></div>

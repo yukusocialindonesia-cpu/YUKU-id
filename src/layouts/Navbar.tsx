@@ -43,6 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     ? [
         { label: 'Beranda', href: '/' },
         { label: 'Teman', href: '/talent' },
+        { label: 'Layanan', href: '/layanan' },
         { label: 'Komunitas', href: '/komunitas' },
         ...(userRole === 'admin'
           ? [{ label: adminBookingAvailable ? 'Kelola Pesanan' : 'Panel Admin', href: (adminBookingAvailable ? '/admin/pesanan' : '/admin') as AppRoute }]
@@ -52,6 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     : [
         { label: 'Beranda', href: '/' },
         { label: 'Cari Teman', href: '/talent' },
+        { label: 'Layanan', href: '/layanan' },
         { label: 'Komunitas', href: '/komunitas' },
         { label: 'Cara Kerja', href: '/cara-kerja' },
       ];

@@ -14,7 +14,7 @@ if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
   throw new Error("YUKU_OTA_VERSION must use semantic versioning, e.g. 2.0.1.");
 }
 
-if (!["yuku.app", "yuku.app.preview"].includes(appId)) throw new Error("Unsupported YUKU_OTA_APP_ID.");
+if (appId !== "yuku.app") throw new Error("Only the YUKU Production app ID is supported.");
 const zipName = `yuku-ota-${appId.replaceAll(".", "-")}-${version}.zip`;
 const zipPath = resolve(zipName);
 const cli = spawn("npx", [

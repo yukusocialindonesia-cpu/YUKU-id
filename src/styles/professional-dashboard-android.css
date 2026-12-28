@@ -4,8 +4,8 @@
 .yuku-professional-dashboard :is(section,article,header){min-width:0}
 .yuku-professional-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
 .yuku-professional-dashboard :is(button,input,select,textarea){touch-action:manipulation}
-.yuku-professional-dashboard button{min-height:42px}
-.yuku-professional-dashboard :is(input,select,textarea){min-height:42px;font-size:14px}
+.yuku-professional-dashboard button{min-height:44px}
+.yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
 @media(max-width:480px){
  .yuku-professional-dashboard{padding:12px 10px calc(92px + env(safe-area-inset-bottom,0px))!important}
  .yuku-professional-dashboard>div{max-width:100%;gap:12px}

@@ -292,11 +292,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   }, [initialTab]);
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
 
-  useEffect(() => {
-    // After a Super Admin selects a destination, collapse the long menu grid
-    // so the selected page content moves directly into view below the header.
-    if (isSuperAdmin) setIsSuperAdminMenuExpanded(false);
-  }, [activeTab, isSuperAdmin]);
 
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);
@@ -353,6 +348,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
   const isAdminAuthorized = role === 'admin' && adminAccess !== null && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0);
   const isSuperAdmin = adminAccess?.isSuperAdmin === true;
+
+  useEffect(() => {
+    // After a Super Admin selects a destination, collapse the long menu grid
+    // so the selected page content moves directly into view below the header.
+    if (isSuperAdmin) setIsSuperAdminMenuExpanded(false);
+  }, [activeTab, isSuperAdmin]);
   const canAccess = (permission: 'talent' | 'booking' | 'finance' | 'support') =>
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {

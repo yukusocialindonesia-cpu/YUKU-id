@@ -324,7 +324,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
   return (
     <div className="space-y-3">
       {livePreview}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-3 space-y-3 sm:p-4 sm:space-y-4">
         <div>
           <h3 className="text-sm font-extrabold text-slate-900">1. Foto banner</h3>
           <p className="mt-1 text-xs text-slate-500">Upload satu foto. Foto yang sama digunakan oleh Beranda web dan aplikasi Android.</p>
@@ -346,7 +346,7 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      <section className="rounded-2xl border border-slate-200 bg-white p-3 space-y-3 sm:p-4">
         <div>
           <h3 className="text-sm font-extrabold text-slate-900">2. Teks dan pencarian</h3>
           <p className="mt-1 text-xs text-slate-500">Banner hanya menampilkan foto. Kolom pencarian dan tombol tetap berada di bawahnya.</p>

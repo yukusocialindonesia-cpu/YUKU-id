@@ -87,6 +87,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const [actingId, setActingId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [verificationNotes, setVerificationNotes] = useState<Record<string, string>>({});
+  const [openingDocument, setOpeningDocument] = useState<string | null>(null);
   const [filter, setFilter] = useState('pending');
   const [page, setPage] = useState(0);
   const [totalRows, setTotalRows] = useState(0);
@@ -240,6 +241,34 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
     };
     void check();
   }, [role, adminAccess, isAuthLoading, load]);
+
+  const openPrivateDocument = async (row: ApplicationRow, kind: 'credential' | 'supporting') => {
+    const path = kind === 'credential' ? row.credential_document_path : row.supporting_document_path;
+    if (!path || openingDocument) return;
+    const popup = window.open('about:blank', '_blank');
+    if (!popup) {
+      setError('Browser memblokir tab dokumen. Izinkan pop-up untuk membuka dokumen verifikasi.');
+      return;
+    }
+    popup.opener = null;
+    setOpeningDocument(`${row.id}:${kind}`);
+    setError('');
+    try {
+      const { data, error: signedUrlError } = await supabase.storage
+        .from('professional-service-documents')
+        .createSignedUrl(path, 300);
+      if (signedUrlError || !data?.signedUrl) {
+        popup.close();
+        throw new Error('Tautan aman dokumen gagal dibuat. Muat ulang antrean atau periksa izin Storage.');
+      }
+      popup.location.replace(data.signedUrl);
+    } catch (err) {
+      popup.close();
+      setError(err instanceof Error ? err.message : 'Dokumen tidak dapat dibuka.');
+    } finally {
+      setOpeningDocument(null);
+    }
+  };
 
   const review = async (id: string, decision: 'under_review' | 'approved' | 'rejected' | 'needs_revision') => {
     const application = rows.find((row) => row.id === id);
@@ -405,7 +434,7 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
               <div className="mt-4"><p className="text-xs font-bold uppercase tracking-wide text-violet-700">{row.subcategory?.category?.title}</p><h2 className="mt-1 text-base font-extrabold text-slate-900">{row.subcategory?.title}</h2><p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-600">{row.service_description}</p></div>
               <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-600"><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.experience_years} tahun pengalaman</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.service_city}</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{row.delivery_modes.join(' / ')}</span><span className="rounded-full bg-slate-100 px-2.5 py-1">{formatProfessionalRate(row.rate_amount, row.pricing_unit)}</span></div>
               <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-950"><strong>Checklist verifikasi khusus {row.subcategory?.title}:</strong><ul className="mt-1 list-disc space-y-1 pl-4">{getProfessionalVerificationGuide(row.subcategory_id).reviewer.map((item, index) => <li key={index}>{item}</li>)}</ul><p className="mt-2 text-amber-800">Tier minimum: {row.subcategory?.verification_level}. Checklist ini panduan pemeriksaan; Admin tetap wajib memastikan aturan dan kewenangan yang berlaku.</p></div>
-              <div className="mt-3 flex flex-wrap gap-2">{row.credential_url && <a href={row.credential_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-violet-700"><FileText className="h-3 w-3"/> Dokumen kompetensi <ExternalLink className="h-3 w-3"/></a>}{row.supporting_url && <a href={row.supporting_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-violet-700"><FileText className="h-3 w-3"/> Dokumen pendukung <ExternalLink className="h-3 w-3"/></a>}{(row.credential_url_error || row.supporting_url_error) && <span role="alert" className="text-xs font-semibold text-rose-700">Lampiran tercatat, tetapi tautan aman gagal dibuat. Muat ulang atau periksa akses Storage sebelum mengambil keputusan.</span>}{!row.credential_document_path && !row.supporting_document_path && <span className="text-xs text-slate-500">Tidak ada dokumen lampiran.</span>}</div>
+              <div className="mt-3 flex flex-wrap gap-2">{row.credential_document_path && <button type="button" disabled={!!openingDocument} onClick={() => void openPrivateDocument(row, 'credential')} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-violet-700 disabled:opacity-50"><FileText className="h-3 w-3"/> {openingDocument === `${row.id}:credential` ? 'Membuka...' : 'Dokumen kompetensi'} <ExternalLink className="h-3 w-3"/></button>}{row.supporting_document_path && <button type="button" disabled={!!openingDocument} onClick={() => void openPrivateDocument(row, 'supporting')} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-violet-700 disabled:opacity-50"><FileText className="h-3 w-3"/> {openingDocument === `${row.id}:supporting` ? 'Membuka...' : 'Dokumen pendukung'} <ExternalLink className="h-3 w-3"/></button>}{(row.credential_url_error || row.supporting_url_error) && <span role="alert" className="text-xs font-semibold text-rose-700">Pemeriksaan akses awal gagal. Coba buka ulang dokumen atau muat ulang antrean.</span>}{!row.credential_document_path && !row.supporting_document_path && <span className="text-xs text-slate-500">Tidak ada dokumen lampiran.</span>}</div>
               <label className="mt-4 block text-xs font-bold text-slate-700">Catatan verifikasi internal (wajib saat menyetujui)<textarea rows={3} value={verificationNotes[row.id] || ''} onChange={(e) => setVerificationNotes((current) => ({ ...current, [row.id]: e.target.value }))} maxLength={2000} placeholder="Catat apa yang diperiksa: identitas, penerbit dokumen, kecocokan nama, masa berlaku, ruang lingkup izin, atau referensi kerja. Minimal 20 karakter." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/></label>
               <label className="mt-3 block text-xs font-bold text-slate-700">Catatan untuk pemohon<textarea rows={2} value={notes[row.id] || ''} onChange={(e) => setNotes((current) => ({ ...current, [row.id]: e.target.value }))} maxLength={1000} placeholder="Alasan revisi atau informasi yang perlu diketahui pemohon..." className="mt-1 w-full rounded-xl border border-slate-200 p-3 text-xs font-normal"/></label>
               {row.admin_note && <p className="mt-2 text-xs text-slate-500">Catatan sebelumnya: {row.admin_note}</p>}{statusHistory[row.id]?.length > 0 && <div className="mt-4 rounded-xl bg-slate-50 p-3"><p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Riwayat status</p><ol className="space-y-3">{statusHistory[row.id].map((entry, index) => <li key={entry.id} className="relative pl-4"><span className={`absolute left-0 top-1.5 h-2 w-2 rounded-full ${index === statusHistory[row.id].length - 1 ? 'bg-violet-600' : 'bg-slate-300'}`}/><p className="text-xs font-bold text-slate-800">{entry.from_status ? statusLabels[entry.from_status] + ' → ' : 'Pengajuan dibuat · '}{statusLabels[entry.to_status] || entry.to_status}</p><p className="mt-0.5 text-xs text-slate-500">{new Date(entry.created_at).toLocaleString('id-ID')} · {entry.actor_role === 'admin' ? 'Admin YUKU' : entry.actor_role === 'applicant' ? 'Pemohon' : 'Sistem'}</p>{entry.admin_note && <p className="mt-1 text-xs text-slate-600">Catatan: {entry.admin_note}</p>}</li>)}</ol></div>}

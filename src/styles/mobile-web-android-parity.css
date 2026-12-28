@@ -1014,13 +1014,13 @@
 /* The safety pledge is rendered after the login page as a sibling inside main. */
 @media (max-width: 767px) {
   html:not(.native-app) body:has(.yuku-login-page) .yuku-safety-pledge {
-    margin-top: 4px !important;
-    padding: 8px 12px 16px !important;
+    margin-top: 2px !important;
+    padding: 4px 12px 8px !important;
   }
 
   html:not(.native-app) body:has(.yuku-login-page) .yuku-safety-pledge-card {
-    gap: 10px !important;
-    padding: 12px !important;
+    gap: 8px !important;
+    padding: 10px !important;
     border-radius: 16px !important;
     box-shadow: 0 2px 10px rgba(27, 20, 37, .04) !important;
   }

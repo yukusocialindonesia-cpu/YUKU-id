@@ -206,7 +206,7 @@
     max-width: 100% !important;
   }
 
-  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi lainnya"] {
+  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
     width: calc(100% - 48px);
     max-width: 1232px;
     margin: 24px auto 36px !important;

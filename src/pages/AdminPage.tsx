@@ -292,6 +292,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   }, [initialTab]);
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeTab]);
+
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);
   const [pendingTalentServices, setPendingTalentServices] = useState<any[]>([]);

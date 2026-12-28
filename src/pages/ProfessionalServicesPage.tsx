@@ -188,7 +188,6 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
       .filter((group) => group.professional_service_subcategories.length > 0);
   }, [groups, selectedGroup, mode, query]);
 
-  const totalServices = groups.reduce((total, group) => total + (group.professional_service_subcategories?.length || 0), 0);
   const visibleProviders = providers.filter((item) => {
     const providerCategory = groups.find((group) => group.id === item.subcategory.category_id);
     const normalizedQuery = query.trim().toLocaleLowerCase('id');

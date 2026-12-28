@@ -88,7 +88,10 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
       if (!isMounted || recoveryDetected) return;
       supabase.auth.getSession().then(({ data: { session } }) => {
         if (!isMounted || recoveryDetected) return;
-        if (hasRecoveryParam && session) {
+        // The reset route itself is the intent boundary: Supabase PKCE recovery
+        // callbacks may return with ?code=... rather than type=recovery.
+        // Accept the session only when this route received an auth callback.
+        if ((hasRecoveryParam || hasAuthCode) && session) {
           setHasRecoverySession(true);
         } else {
           setHasRecoverySession(false);

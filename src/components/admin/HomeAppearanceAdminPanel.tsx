@@ -351,8 +351,6 @@ export const HomeAppearanceAdminPanel: React.FC = () => {
           <h3 className="text-sm font-extrabold text-slate-900">2. Teks dan pencarian</h3>
           <p className="mt-1 text-xs text-slate-500">Banner hanya menampilkan foto. Kolom pencarian dan tombol tetap berada di bawahnya.</p>
         </div>
-        <div className="rounded-xl bg-slate-50 p-3">
-        </div>
         <label className={labelClass}>Teks tombol
           <input className={fieldClass} maxLength={60} value={settings.home_cta_text} onChange={(e) => update('home_cta_text', e.target.value)} />
         </label>

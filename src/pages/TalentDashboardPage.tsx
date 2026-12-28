@@ -2219,10 +2219,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <ChevronRight className="h-4 w-4 shrink-0 text-[#7024C9]" />
           </button>
 
-          <div className="grid grid-cols-4 gap-x-1.5 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
+          <div className="grid grid-cols-3 gap-x-2 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
             {[
-              { label: 'Ubah Tarif & Bio', icon: <Settings className="h-5 w-5" />, action: () => setIsEditProfileModalOpen(true), tone: 'purple' },
-              { label: profile?.is_accepting_bookings ? 'Jeda Booking' : 'Aktifkan Booking', icon: <Clock className="h-5 w-5" />, action: handleToggleBookingAvailability, tone: 'green' },
               { label: 'Galeri', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media'), tone: 'pink' },
               { label: 'Pesanan', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings'), tone: 'blue' },
               { label: 'Jadwal Hari Ini', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability'), tone: 'orange' },

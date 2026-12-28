@@ -151,8 +151,8 @@ export const AffiliateAdminPanel: React.FC = () => {
   const exampleReward = Math.round(examplePlatformFee * (Number(percentInput) || 0) / 100);
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+    <div>
+      <section className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
         <div className="flex items-start gap-3">
           <div className="rounded-xl bg-[#6819C8] p-2 text-white"><TrendingUp className="h-5 w-5" /></div>
           <div>

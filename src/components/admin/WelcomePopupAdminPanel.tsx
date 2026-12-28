@@ -101,8 +101,8 @@ export const WelcomePopupAdminPanel: React.FC = () => {
 
   if (loading) return <div className="flex items-center justify-center p-10"><Loader2 className="h-5 w-5 animate-spin text-blue-600" /></div>;
 
-  return <div className="space-y-5">
-    <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+  return <div className="space-y-3">
+    <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3">
       <h2 className="text-base font-black text-slate-900">Pop-up Sambutan Pengguna</h2>
       <p className="mt-1 text-xs leading-relaxed text-slate-600">Atur gambar dan pesan sambutan yang muncul saat aplikasi pertama kali dibuka. Perubahan tidak memerlukan pembaruan APK.</p>
       <label className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-white p-3 text-sm font-bold text-slate-800">
@@ -110,8 +110,8 @@ export const WelcomePopupAdminPanel: React.FC = () => {
         <input type="checkbox" checked={settings.welcome_popup_enabled} onChange={e => update('welcome_popup_enabled', e.target.checked)} className="h-5 w-5 accent-blue-600" />
       </label>
     </div>
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="grid gap-3 lg:grid-cols-2">
+      <section className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3">
         <h3 className="text-sm font-extrabold text-slate-900">Konten pop-up</h3>
         <label className={label}>Gambar (JPG, PNG, WebP · maks. 5 MB)
           <input className={`${field} file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-bold file:text-blue-700`} type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] || null)} />

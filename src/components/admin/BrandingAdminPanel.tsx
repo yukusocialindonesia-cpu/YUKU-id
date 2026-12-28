@@ -32,12 +32,12 @@ const Slot: React.FC<SlotProps> = ({ title, hint, currentUrl, isCustom, busy, on
   }, [file]);
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+    <section className="rounded-2xl border border-slate-200 bg-white p-3 space-y-2.5">
       <div>
         <h3 className="font-extrabold text-slate-900">{title}</h3>
         <p className="text-xs text-slate-500">{hint}</p>
       </div>
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-center">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-center">
         <img src={preview || currentUrl} alt={title} className="max-h-36 max-w-full object-contain" />
       </div>
       {preview && <p className="text-[11px] text-amber-700">Pratinjau file baru. Belum tersimpan.</p>}
@@ -163,7 +163,7 @@ export const BrandingAdminPanel: React.FC = () => {
     p ? supabase.storage.from('branding').getPublicUrl(p).data.publicUrl : fallback;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Slot
         title="Logo Utama"
         hint="Tampil di navbar, footer, dan halaman login. Disarankan PNG transparan, maks. 5 MB."

@@ -17,6 +17,7 @@ const MerchantPartnerPage = lazy(() => import('./pages/MerchantPartnerPage').the
 const AdminMerchantReviewPage = lazy(() => import('./pages/AdminMerchantReviewPage').then((module) => ({ default: module.AdminMerchantReviewPage })));
 const MerchantCenterPage = lazy(() => import('./pages/MerchantCenterPage').then((module) => ({ default: module.MerchantCenterPage })));
 const AdminProfessionalServicesPage = lazy(() => import('./pages/AdminProfessionalServicesPage').then((module) => ({ default: module.AdminProfessionalServicesPage })));
+const AdminProfessionalDocumentInventoryPage = lazy(() => import('./pages/AdminProfessionalDocumentInventoryPage').then((module) => ({ default: module.AdminProfessionalDocumentInventoryPage })));
 const CommunityPage = lazy(() => import('./pages/CommunityPage').then((module) => ({ default: module.CommunityPage })));
 const BrowseTalentPage = lazy(() => import('./pages/BrowseTalentPage').then((module) => ({ default: module.BrowseTalentPage })));
 const TalentDetailPage = lazy(() => import('./pages/TalentDetailPage').then((module) => ({ default: module.TalentDetailPage })));
@@ -65,6 +66,7 @@ const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute 
   if (pathname === '/riwayat-booking') return '/riwayat-booking';
   if (pathname === '/profil-saya') return '/profil-saya';
   if (pathname === '/admin/jasa-profesional') return '/admin/jasa-profesional';
+  if (pathname === '/admin/inventaris-dokumen-profesional') return '/admin/inventaris-dokumen-profesional';
   if (pathname === '/admin/pesanan') return '/admin/pesanan';
   if (pathname === '/admin') return '/admin';
   if (pathname === '/download') return '/download';
@@ -328,6 +330,8 @@ export default function App() {
         return <CustomerProfilePage onNavigate={handleNavigate} />;
       case '/admin/jasa-profesional':
         return <AdminProfessionalServicesPage onNavigate={handleNavigate} />;
+      case '/admin/inventaris-dokumen-profesional':
+        return <AdminProfessionalDocumentInventoryPage onNavigate={handleNavigate} />;
       case '/admin/pesanan':
         return <AdminPage initialTab="bookings" onNavigate={handleNavigate} />;
       case '/admin':

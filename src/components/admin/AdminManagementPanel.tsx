@@ -127,11 +127,11 @@ export const AdminManagementPanel: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {error && <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800">{error}</div>}
       {message && <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-800">{message}</div>}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
         <div className="flex items-center gap-2">
           <MailPlus className="h-5 w-5 text-purple-700" />
           <div>
@@ -139,7 +139,7 @@ export const AdminManagementPanel: React.FC = () => {
             <p className="text-xs text-slate-500">Undangan dikirim melalui email. Admin membuat kata sandi sendiri sebelum membuka dashboard.</p>
           </div>
         </div>
-        <form onSubmit={handleInvite} className="space-y-4">
+        <form onSubmit={handleInvite} className="space-y-3">
           <label className="block space-y-1.5">
             <span className="text-xs font-bold text-slate-700">Email Admin</span>
             <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)}
@@ -149,7 +149,7 @@ export const AdminManagementPanel: React.FC = () => {
             <p className="mb-2 text-xs font-bold text-slate-700">Pilih izin menu</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {permissionOptions.map((option) => (
-                <label key={option.key} className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-200 p-3">
+                <label key={option.key} className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-200 p-2.5">
                   <input type="checkbox" checked={invitePermissions.includes(option.key)}
                     onChange={(event) => setInvitePermissions((current) => togglePermission(current, option.key, event.target.checked))}
                     className="mt-0.5 accent-purple-700" />
@@ -185,12 +185,12 @@ export const AdminManagementPanel: React.FC = () => {
         ) : accounts.length === 0 ? (
           <p className="py-6 text-center text-xs text-slate-500">Belum ada akun Admin.</p>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {accounts.map((account) => {
               const current = draftPermissions[account.user_id] || [];
               const isSuper = account.admin_level === 'super_admin';
               return (
-                <article key={account.user_id} className="rounded-xl border border-slate-200 p-3 sm:p-4 space-y-3">
+                <article key={account.user_id} className="rounded-xl border border-slate-200 p-3 sm:p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <ShieldCheck className="h-4 w-4 shrink-0 text-purple-700" />

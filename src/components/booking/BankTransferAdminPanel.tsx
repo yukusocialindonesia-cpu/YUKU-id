@@ -114,8 +114,8 @@ export const BankTransferAdminPanel: React.FC = () => {
     </article>;
   };
 
-  return <div className="space-y-5">
-    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+  return <div className="space-y-4">
+    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
       <div><h3 className="font-extrabold text-slate-900">Pengaturan Rekening Transfer Bank</h3><p className="text-xs text-slate-500">Hanya Super Admin atau Admin dengan izin Finance yang dapat mengubah rekening. Perubahan dicatat di audit log.</p></div>
       <label className="block text-xs font-bold">Nama Bank<input value={bankName} onChange={e => setBankName(e.target.value)} maxLength={100} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>
       <label className="block text-xs font-bold">Nomor Rekening<input value={accountNumber} onChange={e => setAccountNumber(e.target.value)} maxLength={80} className="mt-1 w-full rounded-lg border p-2 font-normal" /></label>

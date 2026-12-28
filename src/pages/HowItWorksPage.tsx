@@ -182,7 +182,14 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               Jelajahi Talent
             </button>
             <button
-              onClick={() => onNavigate('/register')}
+              onClick={() => {
+                try {
+                  localStorage.removeItem('yuku_onboarding_intent');
+                } catch {
+                  // Registration remains Customer by default when local storage is unavailable.
+                }
+                onNavigate('/register');
+              }}
               className="min-h-11 px-5 py-3 bg-purple-950/60 hover:bg-purple-950 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition-colors cursor-pointer"
             >
               Buat Akun Customer

@@ -107,21 +107,6 @@
     object-position: center center !important;
   }
 
-  /* Exactly one desktop fallback image layer. Position and zoom are driven
-     by the same Admin values stored in site_branding; preserve photo ratio. */
-  html:not(.native-app) .yuku-app-home .yuku-home-hero .yuku-home-admin-background {
-    display: block !important;
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
-    background-position: var(--yuku-home-background-position, 50% 50%) !important;
-    transform: scale(var(--yuku-home-background-zoom, 1)) !important;
-    transform-origin: center center !important;
-  }
-
   html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {
     display: flex !important;
     align-items: center !important;

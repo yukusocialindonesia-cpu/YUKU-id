@@ -293,8 +293,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeTab]);
+    // After a Super Admin selects a destination, collapse the long menu grid
+    // so the selected page content moves directly into view below the header.
+    if (isSuperAdmin) setIsSuperAdminMenuExpanded(false);
+  }, [activeTab, isSuperAdmin]);
 
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);

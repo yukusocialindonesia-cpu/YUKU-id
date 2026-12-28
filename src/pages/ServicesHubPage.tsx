@@ -66,5 +66,5 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({ onNavigate }) 
     <p className="mt-6 rounded-xl border border-[#EEE8F5] bg-[#FAF8FC] px-4 py-3 text-xs leading-relaxed text-[#71677D]">
       Setiap layanan memiliki halaman, persyaratan, dan dashboard pengelolaan masing-masing. Pilih layanan untuk melanjutkan.
     </p>
-  </main>
+  </div>
 );

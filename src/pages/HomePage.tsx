@@ -290,6 +290,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
 
       </div>
 
+      <div className="px-4 pt-3 sm:px-6">
+        <button
+          type="button"
+          onClick={() => onNavigate('/layanan')}
+          className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-[#E8DDF8] bg-[#FAF7FD] px-4 py-3 text-left transition-colors hover:bg-[#F3ECFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2"
+        >
+          <span className="min-w-0">
+            <span className="block text-xs font-extrabold text-[#53169D]">Jelajahi Layanan YUKU</span>
+            <span className="mt-0.5 block text-[11px] text-[#77747F]">Talent Aktivitas, Jasa Profesional, dan Mitra YUKU</span>
+          </span>
+          <span aria-hidden="true" className="shrink-0 text-sm font-bold text-[#6819C8]">Lihat <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+
       {/* Mode pilihan berdiri di feed putih setelah hero. Jangan letakkan di
           dalam stage karena layer fade dekoratif hero dapat menutup kartu mode. */}
       <m.div {...reveal(0.03)} className="yuku-home-section yuku-home-mode pt-0">

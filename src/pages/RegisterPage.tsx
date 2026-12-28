@@ -95,14 +95,14 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <div className="text-center space-y-1.5">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#292333] tracking-tight">
-            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : isProfessionalOnboarding ? 'Daftar Penyedia Jasa' : 'Buat Akun YUKU'}
+            {isMerchantOnboarding ? 'Daftar Mitra YUKU' : isProfessionalOnboarding ? 'Daftar Penyedia Jasa' : 'Buat Akun Customer'}
           </h1>
           <p className="text-xs text-slate-500">
             {isProfessionalOnboarding
               ? 'Buat satu akun YUKU untuk melanjutkan pendaftaran sebagai Penyedia Jasa Profesional.'
               : isMerchantOnboarding
               ? 'Buat satu akun YUKU untuk mendaftarkan tempat atau usaha sebagai Mitra YUKU.'
-              : 'Daftar sebagai Pelanggan untuk menjelajahi dan memesan layanan YUKU.'}
+              : 'Daftar untuk menemukan teman dan menikmati berbagai aktivitas bersama.'}
           </p>
         </div>
 
@@ -133,7 +133,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             )}
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                Nama Lengkap (sesuai KTP) *
+                Nama Lengkap *
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -150,7 +150,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                Alamat Email Aktif *
+                Email Aktif *
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -236,7 +236,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
               disabled={loading}
               className="min-h-12 w-full py-3 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-2xl shadow-md shadow-purple-900/10 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
-              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Daftar Akun'}</span>
+              <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Buat Akun'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -265,7 +265,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
         {/* Footer Link */}
         <div className="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
-          {isMerchantOnboarding ? 'Sudah punya akun YUKU?' : 'Sudah memiliki akun?'}{' '}
+          {isMerchantOnboarding ? 'Sudah punya akun YUKU?' : 'Sudah punya akun?'}{' '}
           <button
             onClick={() => onNavigate('/login')}
             className="text-[#6819C8] font-bold hover:text-[#53169D] hover:underline transition-colors"

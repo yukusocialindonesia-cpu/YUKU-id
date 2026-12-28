@@ -1982,36 +1982,36 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
                 <span className="text-[11px] font-medium text-slate-500">Pilih untuk membuka antrean</span>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Verifikasi Talent</span><span className="mt-1 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => setActiveTab('talent_verification')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-purple-700"><FileCheck className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Verifikasi Talent</span><span className="mt-0.5 block text-sm font-black tabular-nums text-purple-800">{dashboardNumber(dashboardMetrics?.talents_waiting_review)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa pembayaran QRIS</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                <button type="button" onClick={() => setActiveTab('qris')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-700"><CreditCard className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Pembayaran QRIS</span><span className="mt-0.5 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.qris_pending_review_count)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Building className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Periksa transfer bank</span><span className="mt-1 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                <button type="button" onClick={() => setActiveTab('bank_transfer')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-700"><Building className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Transfer Bank</span><span className="mt-0.5 block text-sm font-black tabular-nums text-sky-800">{dashboardNumber(dashboardMetrics?.bank_transfer_pending_review_count)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><ArrowUp className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Pencairan</span><span className="mt-1 block text-sm font-black tabular-nums text-amber-800">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                <button type="button" onClick={() => setActiveTab('payouts')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><ArrowUp className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Pencairan</span><span className="mt-0.5 block text-sm font-black tabular-nums text-amber-800">{dashboardNumber(dashboardMetrics?.payout_pending_count)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-700"><ArrowDown className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Refund</span><span className="mt-1 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                <button type="button" onClick={() => setActiveTab('refunds')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-700"><ArrowDown className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Refund</span><span className="mt-0.5 block text-sm font-black tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.refund_pending_count)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
-                <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-h-[68px] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left shadow-sm transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700"><AlertCircle className="h-4 w-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-bold leading-snug text-slate-800">Laporan</span><span className="mt-1 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-purple-700" />
+                <button type="button" onClick={() => setActiveTab('reports')} className="group flex min-h-[64px] min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-purple-200 hover:bg-purple-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-700"><AlertCircle className="h-4 w-4" /></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[11px] font-bold leading-tight text-slate-800">Laporan</span><span className="mt-0.5 block text-sm font-black tabular-nums text-orange-800">{dashboardNumber(dashboardMetrics?.active_reports_count)}</span></span>
+                  <ChevronRight className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-purple-700" />
                 </button>
               </div>
             </section>

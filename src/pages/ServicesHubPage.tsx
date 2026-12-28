@@ -34,7 +34,7 @@ const services = [
 ];
 
 export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({ onNavigate }) => (
-  <main className="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+  <div className="mx-auto w-full max-w-5xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">
     <header className="mb-6 sm:mb-8">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#7928CA]">Temukan yang kamu butuhkan</p>
       <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#200650] sm:text-3xl">Layanan YUKU</h1>

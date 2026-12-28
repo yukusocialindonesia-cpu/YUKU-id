@@ -1728,6 +1728,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           )}
           {isSuperAdmin && (
           <button
+            onClick={() => onNavigate('/admin/inventaris-dokumen-profesional')}
+            className="min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm"
+          >
+            <FileCheck className="w-3.5 h-3.5 text-violet-600" />
+            <span className="text-xs font-semibold sm:text-[11px]">Inventaris Dokumen</span>
+          </button>
+          )}
+          {isSuperAdmin && (
+          <button
             onClick={() => setActiveTab('activity_logs')}
             className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
               activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'

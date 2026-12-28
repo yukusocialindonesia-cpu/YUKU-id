@@ -59,7 +59,7 @@ function isSupportedBundlePath(path) {
   if (typeof path !== "string" || path.includes("\\") || path.split("/").includes("..")) return false;
   // Historical layout: releases/{version}/{bundle}.zip
   // Current layout: releases/{app_id}/{version}/{bundle}.zip
-  return /^releases\/(?:yuku\\.app\\/)?[^/]+\/[^/]+\.zip$/.test(path);
+  return /^releases\/(?:yuku\.app\/)?[^/]+\/[^/]+\.zip$/.test(path);
 }
 
 const [releaseRows, objects] = await Promise.all([loadReleases(), listFiles()]);

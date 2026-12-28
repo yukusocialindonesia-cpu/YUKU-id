@@ -2886,7 +2886,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               </form>
 
               {/* Existing Posters List */}
-              <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+              <div className="lg:col-span-7 bg-white p-3 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
@@ -2911,7 +2911,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     {promoPosters.map((poster) => (
                       <div
                         key={poster.id}
-                        className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/70 space-y-3"
+                        className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/70 space-y-2.5"
                       >
                         <div className="w-full aspect-[16/5] rounded-lg overflow-hidden border border-slate-200 bg-purple-950">
                           <img

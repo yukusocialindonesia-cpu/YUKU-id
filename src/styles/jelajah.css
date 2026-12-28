@@ -507,7 +507,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 
   /* Web-only compact category tiles: preserve readable labels and tap targets. */
   html:not(.native-app) .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
-    min-height: 70px !important;
     gap: 3px !important;
     padding: 5px 4px !important;
     border-radius: 13px !important;
@@ -543,9 +542,6 @@ html:not(.native-app) .yuku-explore-filter-sticky,
 @media (max-width: 767px) {
   .native-app .yuku-app-explore section[aria-label="Pilih jenis aktivitas"] > div:last-child button {
     box-sizing: border-box !important;
-    height: 68px !important;
-    min-height: 68px !important;
-    max-height: 68px !important;
     gap: 2px !important;
     padding: 3px 4px !important;
   }

@@ -56,7 +56,7 @@ export const CommunityModerationPanel: React.FC = () => {
   if (!canModerate) return null;
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-purple-700">Keamanan Komunitas</p>
@@ -70,9 +70,9 @@ export const CommunityModerationPanel: React.FC = () => {
       </div>
       {notice && <p role="status" className="rounded-xl bg-purple-50 px-3 py-2 text-xs text-purple-800">{notice}</p>}
       {loading && reports.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Memuat laporan komunitas...</div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-xs text-slate-500">Memuat laporan komunitas...</div>
       ) : reports.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-purple-200 bg-white p-10 text-center">
+        <div className="rounded-2xl border border-dashed border-purple-200 bg-white p-8 text-center">
           <ShieldCheck className="mx-auto h-8 w-8 text-emerald-600" />
           <p className="mt-3 text-sm font-bold text-slate-800">Tidak ada laporan tertunda</p>
           <p className="mt-1 text-xs text-slate-500">Semua laporan komunitas sudah ditangani.</p>
@@ -83,7 +83,7 @@ export const CommunityModerationPanel: React.FC = () => {
             const target = report.community_posts || report.community_comments;
             const isPost = Boolean(report.post_id);
             return (
-              <article key={report.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <article key={report.id} className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold text-amber-800">{report.reason}</span>
                   <span className="text-[10px] text-slate-400">{formatReportTime(report.created_at)}</span>
@@ -91,7 +91,7 @@ export const CommunityModerationPanel: React.FC = () => {
                 <p className="mt-3 text-xs font-bold text-slate-800">{isPost ? 'Postingan' : 'Komentar'} · {target?.author_display_name || 'Anggota YUKU'}</p>
                 <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-slate-600">{target?.body || 'Konten sudah tidak tersedia.'}</p>
                 {report.details && <p className="mt-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">Catatan pelapor: {report.details}</p>}
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
                   <button type="button" disabled={busyId !== null || !target} onClick={() => void handleAction(report, 'hide')}
                     className="min-h-11 rounded-lg bg-amber-100 px-3 py-2 text-[11px] font-bold text-amber-900 disabled:opacity-50">Sembunyikan</button>
                   <button type="button" disabled={busyId !== null || !target} onClick={() => void handleAction(report, 'remove')}

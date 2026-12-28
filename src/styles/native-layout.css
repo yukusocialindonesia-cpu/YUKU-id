@@ -113,8 +113,7 @@
    the shared main above. Page wrappers may keep a small visual content gap,
    but must not add another safe-area-sized top padding. */
 .native-android .yuku-app-shell > main .yuku-admin-workspace,
-.native-android .yuku-app-shell > main .yuku-app-community > div,
-.native-android .yuku-app-shell > main .yuku-professional-services-page {
+.native-android .yuku-app-shell > main .yuku-app-community > div {
   padding-top: 0 !important;
 }
 .native-android .yuku-app-shell > main .yuku-talent-dashboard,

@@ -1643,7 +1643,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talent_verification')}
-            className={`min-h-[76px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 flex flex-col items-center justify-center gap-1.5 text-center hover:bg-violet-50 ${activeTab === 'talent_verification' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+            className={`min-h-[76px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 ${activeTab === 'talent_verification' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
           >
             <FileCheck className="w-3.5 h-3.5" />
             <span>Verifikasi Talent ({talents.filter((t) => t.ktp_verification_status === 'pending_review').length})</span>
@@ -1773,7 +1773,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           )}
           <button
             onClick={() => setActiveTab('welcome_popup')}
-            className={`min-h-[76px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 flex flex-col items-center justify-center gap-1.5 text-center hover:bg-blue-50 ${activeTab === 'welcome_popup' ? 'border-blue-600 bg-blue-600 text-white shadow-md' : 'text-slate-700'}`}
+            className={`min-h-[76px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-blue-50 hover:border-blue-200 ${activeTab === 'welcome_popup' ? 'border-blue-600 bg-blue-600 text-white shadow-md' : 'text-slate-700'}`}
           >
             <Sparkles className={`h-4 w-4 ${activeTab === 'welcome_popup' ? 'text-white' : 'text-blue-600'}`} />
             <span className="text-[10px] font-semibold">Pop-up Sambutan</span>

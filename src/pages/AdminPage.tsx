@@ -2021,8 +2021,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan bisnis</h3>
                 <span className="text-[11px] font-medium text-slate-500">Data keuangan yang tercatat</span>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Nilai pesanan selesai</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
@@ -2030,7 +2030,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
                 </article>
-                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4">
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Komisi terealisasi</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
@@ -2038,7 +2038,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih YUKU dari pesanan yang dananya sudah dilepas.</p>
                 </article>
-                <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-4">
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana pesanan yang masih ditahan</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>

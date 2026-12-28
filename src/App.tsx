@@ -10,6 +10,7 @@ import { HomePage } from './pages/HomePage';
 // Load secondary routes only when a visitor opens them. Keep the homepage eager
 // so the first screen remains available without an additional route-chunk request.
 const ProfessionalServicesPage = lazy(() => import('./pages/ProfessionalServicesPage').then((module) => ({ default: module.ProfessionalServicesPage })));
+const ServicesHubPage = lazy(() => import('./pages/ServicesHubPage').then((module) => ({ default: module.ServicesHubPage })));
 const ProfessionalProviderProfilePage = lazy(() => import('./pages/ProfessionalProviderProfilePage').then((module) => ({ default: module.ProfessionalProviderProfilePage })));
 const ProfessionalServiceApplicationPage = lazy(() => import('./pages/ProfessionalServiceApplicationPage').then((module) => ({ default: module.ProfessionalServiceApplicationPage })));
 const ProfessionalProviderDashboardPage = lazy(() => import('./pages/ProfessionalProviderDashboardPage').then((module) => ({ default: module.ProfessionalProviderDashboardPage })));
@@ -48,6 +49,7 @@ import { WelcomePopup } from './components/WelcomePopup';
 const resolveAppRoute = (pathname: string, inviteType: string | null): AppRoute => {
   if (pathname === '/aktivasi-admin' || inviteType === 'invite') return '/aktivasi-admin';
   if (pathname === '/talent') return '/talent';
+  if (pathname === '/layanan') return '/layanan';
   if (pathname === '/jasa-profesional') return '/jasa-profesional';
   if (pathname === '/daftar-jasa-profesional') return '/daftar-jasa-profesional';
   if (pathname === '/dashboard-jasa-profesional') return '/dashboard-jasa-profesional';
@@ -294,6 +296,8 @@ export default function App() {
       case '/':
       case '/talent':
         return null;
+      case '/layanan':
+        return <ServicesHubPage onNavigate={handleNavigate} />;
       case '/jasa-profesional':
         return <ProfessionalServicesPage onNavigate={handleNavigate} />;
       case '/daftar-jasa-profesional':

@@ -89,10 +89,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="yuku-auth-page yuku-register-page relative isolate flex w-full min-w-0 items-center justify-center bg-white px-4 py-12 sm:py-16">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_20px_55px_-32px_rgba(65,31,97,0.16)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8 space-y-6">
+    <div className="yuku-auth-page yuku-register-page relative isolate flex w-full min-w-0 items-center justify-center bg-white px-4 py-6 sm:py-12">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-32px_rgba(65,31,97,0.16)] ring-1 ring-slate-200/70 backdrop-blur-2xl sm:p-8 space-y-4">
         {/* Brand Header */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-1.5">
           <BrandLogo size="md" showTagline={false} />
           <h1 className="text-2xl font-black text-[#292333] tracking-tight">
             {isMerchantOnboarding ? 'Daftar Mitra YUKU' : isProfessionalOnboarding ? 'Daftar Penyedia Jasa' : 'Buat Akun YUKU'}
@@ -123,8 +123,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
         {!isRegistered ? (
           <>
-          {!isProfessionalOnboarding && !isMerchantOnboarding && <div className="rounded-xl border border-purple-100 bg-[#F8F5FC] px-3 py-2.5 text-xs leading-relaxed text-slate-700"><strong>Pendaftaran Pelanggan</strong><p className="mt-0.5">Isi data di bawah untuk membuat akun Pelanggan YUKU.</p></div>}
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          <form onSubmit={handleSubmit} className="space-y-3 text-xs">
             {isMerchantOnboarding && (
               <div>
                 <label className="mb-1 block font-bold text-slate-700">Nama Bisnis / Usaha *</label>
@@ -178,7 +177,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
                   placeholder="08123456789"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
+                  className="min-h-11 w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6819C8] text-xs"
                 />
               </div>
             </div>
@@ -235,7 +234,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-2xl shadow-md shadow-purple-900/10 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
+              className="min-h-12 w-full py-3 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-2xl shadow-md shadow-purple-900/10 ring-1 ring-white/20 transition-all hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-50 disabled:hover:translate-y-0"
             >
               <span>{loading ? 'Memproses...' : isMerchantOnboarding ? 'Daftar Mitra YUKU' : 'Daftar Akun'}</span>
               <ArrowRight className="w-4 h-4" />

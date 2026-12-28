@@ -837,11 +837,9 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Kelola profil, lokasi, tim, dan promo usaha atau tempat Anda. Setelah disetujui YUKU, mitra dapat ditemukan pelanggan.</p>
             </div>
           </div>
-          <div className="mt-4 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Profil mitra terpisah dari profil Talent</div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Satu bisnis dapat memiliki beberapa lokasi</div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">Pembayaran dilakukan langsung ke penyedia</div>
-          </div>
+          <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] leading-5 text-slate-600">
+            Profil mitra terpisah dari Talent · Satu bisnis dapat memiliki beberapa lokasi · Pembayaran langsung ke penyedia.
+          </p>
         </div>
 
         {error && <div role="alert" className="mb-4 flex gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div>}
@@ -966,16 +964,11 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 </section>}
               </>}
             </section>
-            <aside className="h-fit rounded-2xl border border-amber-200 bg-amber-50/80 p-5">
-              <h3 className="text-sm font-extrabold text-amber-950">Langkah mengaktifkan bisnis</h3>
-              <ol className="mt-3 space-y-3 text-xs leading-5 text-amber-900">
-                <li><b>1. Daftarkan bisnis</b><br/>Isi profil usaha dan kontak publik.</li>
-                <li><b>2. Tambahkan lokasi</b><br/>Masukkan alamat cabang yang ingin ditampilkan.</li>
-                <li><b>3. Ajukan verifikasi</b><br/>Tim YUKU memeriksa informasi bisnis.</li>
-                <li><b>4. Bisnis tampil di Jelajah</b><br/>Hanya bisnis yang disetujui yang dapat ditampilkan ke publik.</li>
-              </ol>
-              <div className="mt-4 rounded-xl border border-amber-200 bg-white/70 p-3 text-[11px] leading-5 text-amber-900">Transaksi barang/jasa merchant dibayar langsung ke merchant. Checkout, voucher, komisi, dan settlement merchant belum termasuk tahap ini.</div>
-            </aside>
+            <section aria-label="Panduan aktivasi bisnis" className="h-fit rounded-2xl border border-amber-200 bg-amber-50/80 p-3 sm:p-4">
+              <h3 className="text-xs font-extrabold text-amber-950">Alur aktivasi</h3>
+              <p className="mt-2 text-[11px] leading-5 text-amber-900">1. Lengkapi profil · 2. Tambahkan lokasi · 3. Ajukan verifikasi · 4. Bisnis tampil di Jelajah setelah disetujui.</p>
+              <p className="mt-2 border-t border-amber-200 pt-2 text-[10px] leading-5 text-amber-900">Pembayaran transaksi langsung ke merchant. Checkout, voucher, komisi, dan settlement merchant belum termasuk tahap ini.</p>
+            </section>
           </div>
         )}
       </div>

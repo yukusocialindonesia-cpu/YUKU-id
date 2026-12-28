@@ -5,6 +5,7 @@
 export type AppRoute =
   | '/'
   | '/talent'
+  | '/layanan'
   | '/komunitas'
   | '/talent/:id'
   | '/jasa-profesional'

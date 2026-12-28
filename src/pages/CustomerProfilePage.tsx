@@ -405,7 +405,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
           <p className="mt-1 text-sm text-slate-500">Kelola informasi profil yang tampil di YUKU.</p>
         </div>
 
-        <section className="mb-4 overflow-hidden rounded-[24px] border border-[#EAE6EF] bg-white shadow-[0_8px_24px_-20px_rgba(40,19,61,0.35)] sm:hidden" aria-label="Ringkasan profil">
+        <section className={`mb-4 overflow-hidden rounded-[24px] border border-[#EAE6EF] bg-white shadow-[0_8px_24px_-20px_rgba(40,19,61,0.35)] sm:hidden ${isEditing ? "hidden" : ""}`} aria-label="Ringkasan profil">
           {successMessage && <div role="status" aria-live="polite" className="mx-4 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800"><CheckCircle2 className="mr-1 inline h-4 w-4" />{successMessage}</div>}
           <div className="p-4">
             <div className="flex items-center gap-3.5">

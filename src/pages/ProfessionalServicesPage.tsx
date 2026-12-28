@@ -353,7 +353,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
           <div><p className="text-sm font-extrabold">Punya keahlian yang ingin ditawarkan?</p><p className="mt-1 text-xs leading-5 text-violet-100">Daftarkan layanan profesionalmu dan ikuti proses pemeriksaan YUKU.</p></div>
           <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-extrabold text-[#4B148B]">Daftarkan jasa <ArrowRight className="h-4 w-4"/></button>
         </section>}
-        {!isAndroidNative && <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Pemesanan, jadwal, transaksi, dan pembayaran Jasa Profesional belum dibuka. YUKU sedang menyiapkan alur serta perlindungan pengguna.</p>}
+        <p className="mt-4 text-center text-[10px] leading-5 text-slate-500">Katalog dan tarif Jasa Profesional dapat dijelajahi. Pemesanan langsung serta pembayaran belum tersedia. Untuk layanan proyek, Minta Penawaran hanya menjadi tahap negosiasi awal dan belum membuat pesanan atau pembayaran.</p>
       </div>
     </div>
   );

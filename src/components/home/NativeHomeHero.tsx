@@ -91,6 +91,7 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
             maxWidth: settings.home_text_width || 420,
             marginInline: settings.home_text_align === 'center' ? 'auto' : 0,
             textAlign: settings.home_text_align,
+            transform: `translateY(var(--yuku-home-content-offset-y, 0px))`,
           }}
         >
           {settings.home_eyebrow && (

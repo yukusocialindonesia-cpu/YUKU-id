@@ -266,7 +266,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         <section className={`yuku-professional-categories sm:mt-9 ${isAndroidNative ? '' : 'mt-7'}`}>
           <div className="mb-3 flex items-end justify-between gap-3">
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Jelajahi layanan</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Pilih kategori jasa</h2></div>
-            <span className="text-[10px] font-semibold text-slate-500">{totalServices} jenis layanan</span>
+            <span className="text-[10px] font-semibold text-slate-500">{groups.length} kategori</span>
           </div>
           <div className={`yuku-professional-category-grid ${isAndroidNative ? 'grid grid-cols-4 max-[359px]:grid-cols-3 gap-1.5 pb-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'}`}>
             {groups.map((group) => {
@@ -284,8 +284,9 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         <section className={`yuku-professional-subcategories sm:mt-10 ${isAndroidNative ? '' : 'mt-8'}`}>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan yang tepat</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Jelajahi jenis layanan</h2></div>
-            <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan ditampilkan</span>
+            <span className="text-[10px] font-semibold text-slate-500">{visibleGroups.reduce((n, group) => n + group.professional_service_subcategories.length, 0)} layanan</span>
           </div>
+          {isAndroidNative && <p className="mb-2 text-[10px] font-medium text-slate-500">Geser daftar ke samping untuk melihat layanan lainnya.</p>}
           {loading ? (
             <div className={isAndroidNative ? "flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"}>{[1,2,3,4,5,6].map((item) => <div key={item} className={isAndroidNative ? "h-10 w-28 shrink-0 animate-pulse rounded-full bg-white" : "h-32 animate-pulse rounded-2xl bg-white"}/> )}</div>
           ) : visibleGroups.length === 0 ? (
@@ -306,7 +307,7 @@ export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
         {providerError && <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><span>{providerError}</span><button onClick={() => providers.length > 0 && providers.length < providerCount ? void loadMoreProviders() : void load()} className="rounded-lg bg-amber-900 px-3 py-2 text-[10px] font-bold text-white">Coba lagi</button></div>}
 
         <section ref={providerSectionRef} className={`yuku-professional-providers scroll-mt-28 sm:mt-11 ${isAndroidNative ? '' : 'mt-8'}`}>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan tenaga ahli</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Profesional Pilihan</h2><p className="mt-1 text-xs leading-5 text-slate-500">Lihat spesialisasi, area layanan, dan tarif setiap penyedia.</p></div><span className="rounded-full border border-[#E9E0F2] bg-white px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{visibleProviders.length} dimuat{providerCount > 0 ? ` dari ${providerCount}` : ""}</span></div>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className={`${isAndroidNative ? "hidden" : "text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B63B2]"}`}>Temukan tenaga ahli</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">Profesional Pilihan</h2><p className="mt-1 text-xs leading-5 text-slate-500">Setiap kartu menampilkan satu layanan beserta penyedia, area, dan tarifnya.</p></div><span className="rounded-full border border-[#E9E0F2] bg-white px-3 py-1.5 text-[10px] font-bold text-[#6819C8]">{visibleProviders.length} layanan cocok</span></div>
           {visibleProviders.length > 0 ? (
             <div className="yuku-professional-provider-grid grid grid-cols-1 gap-3 lg:grid-cols-2">
               {displayedProviders.map((item) => (

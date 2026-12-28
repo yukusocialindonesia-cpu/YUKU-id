@@ -90,7 +90,7 @@ html.native-app .yuku-app-shell:has(.yuku-professional-services-page) {
   padding-top: 0 !important;
 }
 html.native-app .yuku-professional-services-page {
-  padding-top: max(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)), 40px) !important;
+  padding-top: calc(max(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)), 40px) + 12px) !important;
 }
 html.native-app .yuku-professional-services-page > .yuku-professional-hero {
   top: max(var(--yuku-native-safe-top, env(safe-area-inset-top, 0px)), 40px) !important;

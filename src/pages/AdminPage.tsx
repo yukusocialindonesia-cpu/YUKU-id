@@ -1876,7 +1876,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {isSuperAdmin && activeTab !== 'overview' && (
-          <section ref={adminSelectedContentRef} className="scroll-mt-24 flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
+          <section ref={adminSelectedContentRef} className="scroll-mt-44 flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1985,7 +1985,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
         {/* Overview: Premium Command Center untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
-          <section ref={adminSelectedContentRef} className="scroll-mt-24 space-y-5 sm:space-y-6">
+          <section ref={adminSelectedContentRef} className="scroll-mt-44 space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-700">RINGKASAN OPERASIONAL</p>

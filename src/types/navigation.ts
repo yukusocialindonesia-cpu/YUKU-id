@@ -24,6 +24,7 @@ export type AppRoute =
   | '/admin'
   | '/admin/pesanan'
   | '/admin/jasa-profesional'
+  | '/admin/inventaris-dokumen-profesional'
   | '/download'
   | '/tentang'
   | '/faq'

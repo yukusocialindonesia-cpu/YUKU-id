@@ -473,15 +473,6 @@ html:not(.native-app) .yuku-app-home {
     object-fit: contain !important;
   }
 
-  html:not(.native-app) body:has(.yuku-app-shell.yuku-route-home) {
-    background-color: var(--yuku-canvas) !important;
-    background-image: none !important;
-    background-position: center -50px !important;
-    background-size: 100vw 1600px !important;
-    background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
-  }
-
   html:not(.native-app) .yuku-app-shell.yuku-route-home {
     height: 100dvh !important;
     min-height: 100dvh !important;

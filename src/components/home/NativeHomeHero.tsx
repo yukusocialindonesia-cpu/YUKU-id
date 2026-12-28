@@ -84,6 +84,38 @@ export const NativeHomeHero: React.FC<NativeHomeHeroProps> = ({
         '--yuku-home-title-size': `${settings.home_title_size || 32}px`,
       } as React.CSSProperties}
     >
+      {(settings.home_eyebrow || settings.home_title || settings.home_description) && (
+        <div
+          className="yuku-unified-home-content w-full"
+          style={{
+            maxWidth: settings.home_text_width || 420,
+            marginInline: settings.home_text_align === 'center' ? 'auto' : 0,
+            textAlign: settings.home_text_align,
+          }}
+        >
+          {settings.home_eyebrow && (
+            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] opacity-90 sm:text-xs">
+              {settings.home_eyebrow}
+            </p>
+          )}
+          {settings.home_title && (
+            <h1
+              className="yuku-unified-home-title font-extrabold leading-[1.08] tracking-[-0.04em]"
+              style={{ fontSize: settings.home_title_size || 32 }}
+            >
+              {settings.home_title}
+            </h1>
+          )}
+          {settings.home_description && (
+            <p
+              className="mt-2 max-w-prose leading-relaxed opacity-95"
+              style={{ fontSize: settings.home_description_size || 12 }}
+            >
+              {settings.home_description}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   </section>
 );

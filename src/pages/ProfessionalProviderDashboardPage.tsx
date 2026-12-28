@@ -268,9 +268,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           {label:'Pesanan & booking',target:'project-orders'},
           {label:'Permintaan penawaran',target:'quote-requests'},
           {label:'Layanan saya',target:'my-listings'},
-          {label:'Foto profil',target:'profile-photo'},
-          {label:'Status profil',target:'profile-status'},
-          ...(profile?.review_status === 'approved' ? [{label:'Rekening pencairan',target:'provider-payout'}] : []),
+          {label:'Profil & rekening',target:'profile-photo'},
           {label:'Riwayat pengajuan',target:'application-history'},
         ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-11 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
       </nav>

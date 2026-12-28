@@ -339,13 +339,13 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
   const totalPages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
 
   return (
-    <main className="yuku-admin-professional-services w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-12">
+    <main className="yuku-admin-professional-services w-full min-w-0 min-h-screen bg-[#F7F7F8] pb-10">
       <header className="bg-gradient-to-br from-[#3D1174] to-[#5416B8] px-4 py-6 text-white"><div className="mx-auto max-w-5xl">
         <button onClick={() => onNavigate('/admin')} className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-violet-100"><ArrowLeft className="h-4 w-4"/> Kembali ke Admin</button>
         <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-violet-200">YUKU Admin · Talent</p><h1 className="mt-1 text-xl font-extrabold">Review Jasa Profesional</h1><p className="mt-2 text-xs text-violet-100">Periksa dokumen dan kelayakan layanan sebelum dipublikasikan.</p></div><button onClick={() => void load()} disabled={loading} className="rounded-xl bg-white/15 p-3"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div>
       </div></header>
-      <div className="mx-auto max-w-5xl px-4">
-        <nav aria-label="Antrean review jasa profesional" className="-mt-4 mb-4 grid grid-cols-1 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-3">
+      <div className="mx-auto max-w-5xl px-3 sm:px-4">
+        <nav aria-label="Antrean review jasa profesional" className="-mt-4 mb-3 grid grid-cols-1 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 sm:grid-cols-3">
           <button type="button" aria-pressed={activeQueue === 'applications'} onClick={() => setActiveQueue('applications')} className={`min-h-[48px] rounded-xl px-3 py-3 text-left text-xs font-bold leading-snug sm:text-center ${activeQueue === 'applications' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-700'}`}>Pengajuan Jasa</button>
           <button type="button" aria-pressed={activeQueue === 'profiles'} onClick={() => setActiveQueue('profiles')} className={`min-h-[48px] rounded-xl px-3 py-3 text-left text-xs font-bold leading-snug sm:text-center ${activeQueue === 'profiles' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-700'}`}>Review Profil Penyedia ({profileRows.length})</button>
           <button type="button" aria-pressed={activeQueue === 'profile_changes'} onClick={() => setActiveQueue('profile_changes')} className={`min-h-[48px] rounded-xl px-3 py-3 text-left text-xs font-bold leading-snug sm:text-center ${activeQueue === 'profile_changes' ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-700'}`}>Perubahan Profil ({pendingProfileChanges.length})</button>
@@ -364,8 +364,8 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
         ) : activeQueue === 'profiles' ? (
           loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat antrean profil...</div> :
           profileRows.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada profil penyedia yang menunggu pemeriksaan</p><p className="mt-1 text-xs text-slate-500">Antrean ini mencakup pendaftaran penyedia baru dan pemeriksaan ulang profil. Profil baru tetap dapat diperiksa sebelum mengajukan layanan pertama.</p></div> :
-          <div className="space-y-4">{profileRows.map((profile) => (
-            <article key={profile.user_id} className="rounded-2xl border border-amber-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="space-y-3">{profileRows.map((profile) => (
+            <article key={profile.user_id} className="rounded-2xl border border-amber-200 bg-white p-3 shadow-sm sm:p-4">
               <div className="flex items-start gap-3">
                 {profile.avatar_url ? <img src={profile.avatar_url} alt="" className="h-14 w-14 rounded-xl object-cover"/> : <div className="h-14 w-14 rounded-xl bg-violet-50"/>}
                 <div className="min-w-0 flex-1">
@@ -396,8 +396,8 @@ export const AdminProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) =
           {['pending','under_review','needs_revision','approved','rejected','all'].map((value) => <button key={value} onClick={() => { setFilter(value); setPage(0); }} className={`shrink-0 rounded-full px-3 py-2 text-xs font-bold ${filter === value ? 'bg-[#6819C8] text-white' : 'bg-slate-100 text-slate-600'}`}>{({pending:'Menunggu',under_review:'Diproses',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak',all:'Semua'} as Record<string,string>)[value]}</button>)}
         </div>
         {loading ? <div className="py-12 text-center text-xs text-slate-500">Memuat pengajuan...</div> : rows.length === 0 ? <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-10 text-center"><FileText className="mx-auto h-8 w-8 text-slate-300"/><p className="mt-2 text-sm font-bold text-slate-800">Tidak ada pengajuan</p></div> : (
-          <div className="mt-5 space-y-4">{rows.map((row) => (
-            <article key={row.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mt-4 space-y-3">{rows.map((row) => (
+            <article key={row.id} className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">{row.provider?.avatar_url ? <img src={row.provider.avatar_url} alt="" className="h-12 w-12 rounded-xl object-cover"/> : <div className="h-12 w-12 rounded-xl bg-violet-50"/>}<div><p className="text-sm font-extrabold text-slate-900">{row.provider?.display_name || 'Profil profesional tidak ditemukan'}</p><p className="mt-0.5 text-xs text-slate-500">{row.provider?.city || row.service_city} · {row.provider?.is_profile_complete ? 'Profil profesional lengkap' : 'Profil profesional belum lengkap'}</p></div></div>
                 <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-800">{({pending:'Menunggu',under_review:'Sedang diperiksa',needs_revision:'Perlu revisi',approved:'Disetujui',rejected:'Ditolak'} as Record<string,string>)[row.status] || row.status}</span>

@@ -87,8 +87,8 @@ export const AdminAuditLogPanel: React.FC = () => {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div className="space-y-3">
+      <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
@@ -109,7 +109,7 @@ export const AdminAuditLogPanel: React.FC = () => {
             Segarkan
           </button>
         </div>
-        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
           <p className="text-xs text-slate-500">Total catatan: <strong className="text-slate-800">{total.toLocaleString('id-ID')}</strong></p>
           <p className="text-[10px] text-slate-400">Halaman {page} dari {totalPages}</p>
         </div>

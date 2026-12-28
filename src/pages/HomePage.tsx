@@ -329,15 +329,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
             <h2 className="text-sm font-extrabold text-[#53169D]">Punya usaha?</h2>
             <p className="mt-0.5 text-[11px] leading-snug text-[#77747F]">Gabung sebagai Mitra YUKU dan kenalkan bisnismu.</p>
           </div>
-          <button type="button" onClick={() => { if (user) { onNavigate('/merchant-center'); return; } try { localStorage.setItem('yuku_onboarding_intent', 'merchant_partner'); } catch {} onNavigate('/register'); }} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
+          <button type="button" onClick={() => onNavigate('/layanan')} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#53169D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6819C8] focus-visible:ring-offset-2">
             Daftar Mitra
           </button>
         </section>
       </m.div>
 
       <m.nav aria-label="Informasi dan bantuan YUKU" className="mx-3 mb-5 mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#E8DDF8] bg-white px-3 py-3 text-[10px] font-semibold text-[#765C91]">
-        <button type="button" onClick={() => onNavigate('/jasa-profesional')} className="transition hover:text-[#6819C8]">Jasa Profesional</button>
-        <button type="button" onClick={() => onNavigate('/merchant-partner')} className="transition hover:text-[#6819C8]">Mitra YUKU</button>
+        <button type="button" onClick={() => onNavigate('/layanan')} className="transition hover:text-[#6819C8]">Layanan YUKU</button>
         <button type="button" onClick={() => onNavigate('/cara-kerja')} className="transition hover:text-[#6819C8]">Cara Kerja</button>
         <button type="button" onClick={() => onNavigate('/daftar-talent')} className="transition hover:text-[#6819C8]">Jadi Talent</button>
         <button type="button" onClick={() => onNavigate('/download')} className="transition hover:text-[#6819C8]">Download Aplikasi</button>

@@ -161,8 +161,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
   };
 
   return (
-    <div className="yuku-auth-page yuku-login-page relative isolate flex w-full min-w-0 items-center justify-center bg-white px-4 py-12 sm:py-16">
-      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#E7E7EB] bg-white p-6 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:p-8 space-y-6">
+    <div className="yuku-auth-page yuku-login-page relative isolate flex w-full min-w-0 items-center justify-center bg-white px-4 py-8 sm:py-12">
+      <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-[#E7E7EB] bg-white p-5 shadow-[0_18px_48px_-28px_rgba(36,33,42,0.14)] ring-1 ring-[#E7E7EB] backdrop-blur-2xl sm:p-8 space-y-5">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <BrandLogo size="md" showTagline={false} />
@@ -191,7 +191,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div>
             <label className="block font-bold text-slate-700 mb-1">
               Alamat Email
@@ -262,7 +262,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onLoginSuccess
         </form>
 
         {/* Footer Link */}
-        <div className="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
+        <div className="text-center pt-1 border-t border-slate-100 text-xs text-slate-500">
           Belum punya akun YUKU?{' '}
           <button
             onClick={() => {

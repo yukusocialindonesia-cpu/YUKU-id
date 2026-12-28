@@ -1977,6 +1977,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               </div>
             )}
 
+            {!isSuperAdminMenuExpanded && (
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Perlu tindakan</h3>
@@ -2015,6 +2016,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 </button>
               </div>
             </section>
+
+                        )}
 
             <section className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">

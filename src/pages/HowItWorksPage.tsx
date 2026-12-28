@@ -169,10 +169,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         {/* Action Banner */}
         <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-5 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
-            Siap Memulai Pengalaman Sosial yang Menyenangkan?
+            Mulai Temukan Teman Aktivitasmu!
           </h2>
           <p className="text-xs sm:text-sm text-purple-100 max-w-xl mx-auto mb-8">
-            Jelajahi profil Talent terverifikasi atau daftar akun Customer untuk mulai menjadwalkan aktivitas pertamamu.
+            Jelajahi Talent terverifikasi dan temukan teman untuk menikmati berbagai aktivitas bersama.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
@@ -182,10 +182,17 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               Jelajahi Talent
             </button>
             <button
-              onClick={() => onNavigate('/register')}
+              onClick={() => {
+                try {
+                  localStorage.removeItem('yuku_onboarding_intent');
+                } catch {
+                  // Registration remains Customer by default when local storage is unavailable.
+                }
+                onNavigate('/register');
+              }}
               className="min-h-11 px-5 py-3 bg-purple-950/60 hover:bg-purple-950 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition-colors cursor-pointer"
             >
-              Daftar Akun Customer
+              Buat Akun Customer
             </button>
           </div>
           <div className="mt-5">

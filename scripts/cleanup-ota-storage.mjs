@@ -5,7 +5,7 @@ const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const confirmation = process.env.YUKU_OTA_CONFIRM ?? "";
 const bucket = "yuku-ota";
-const appIds = ["yuku.app", "yuku.app.preview"];
+const appIds = ["yuku.app"];
 const pageSize = 1000;
 const keepPerApp = 5;
 

@@ -2028,56 +2028,56 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
                         )}
 
-            <section className="space-y-2.5">
+            <section className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan bisnis</h3>
-                <span className="text-[11px] font-medium text-slate-500">Data keuangan yang tercatat</span>
+                <span className="text-[10px] font-medium text-slate-500">Data keuangan tercatat</span>
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Nilai pesanan selesai</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3">
+                  <div className="mb-1.5 flex min-h-7 items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Pesanan selesai</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-700"><DollarSign className="h-3.5 w-3.5" /></span>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
+                  <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
+                  <p className="mt-1 text-[10px] leading-snug text-slate-500">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking lunas</p>
                 </article>
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Komisi terealisasi</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3">
+                  <div className="mb-1.5 flex min-h-7 items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Komisi YUKU</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"><TrendingUp className="h-3.5 w-3.5" /></span>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih YUKU dari pesanan yang dananya sudah dilepas.</p>
+                  <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
+                  <p className="mt-1 text-[10px] leading-snug text-slate-500">Dari dana yang dilepas</p>
                 </article>
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana pesanan yang masih ditahan</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
+                <article className="col-span-2 flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3 xl:col-span-1">
+                  <div className="min-w-0">
+                    <div className="mb-1 text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Dana masih ditahan</div>
+                    <p className="text-lg font-black leading-tight tabular-nums text-violet-800">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
+                    <p className="mt-1 text-[10px] leading-snug text-slate-500">Pembayaran belum dilepas</p>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-violet-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Pembayaran diterima yang belum dilepas.</p>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
                 </article>
               </div>
             </section>
 
-            <section className="space-y-2">
+            <section className="space-y-1.5">
               <h3 className="text-xs font-extrabold text-slate-800">Pantauan tambahan</h3>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Booking aktif</span>
-                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
-                  <span className="block text-[10px] text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
+                <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Booking aktif</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
                 </button>
-                <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Reward referral tertunda</span>
-                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
-                  <span className="block text-[10px] text-slate-500">Program referral</span>
+                <button type="button" onClick={() => setActiveTab('affiliate')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Reward referral</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Tertunda</span>
                 </button>
-                <div className={`rounded-xl border p-3 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
-                  <span className="block text-[10px] font-semibold text-slate-500">Pembayaran tanpa catatan komisi</span>
-                  <span className={`mt-1 block text-base font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
-                  <span className="block text-[10px] text-slate-500">Harus 0; periksa bila lebih.</span>
+                <div className={`min-w-0 rounded-xl border p-2.5 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Komisi belum tercatat</span>
+                  <span className={`mt-1 block text-lg font-black leading-tight tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Target: 0</span>
                 </div>
               </div>
             </section>

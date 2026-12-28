@@ -785,7 +785,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
             Daftar sebagai Teman Aktivitas
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
-            Daftar sebagai penyedia Teman Aktivitas YUKU. Lengkapi profil, pilih aktivitas yang ingin ditawarkan, lalu verifikasi identitas sebelum profil ditinjau Admin.
+            Bergabunglah sebagai Teman Aktivitas YUKU. Buat akun, lengkapi profil dan aktivitas yang ingin ditawarkan, lalu kirim identitas untuk ditinjau Admin.
           </p>
         </div>
 
@@ -800,7 +800,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         </>
         {/* Main 2-Column: Information vs Form */}
         <div className={`grid grid-cols-1 gap-3 items-start ${isAndroidApp ? "" : "lg:grid-cols-12 lg:gap-7"}`}>
-          {!isAndroidApp && (
+          {(
             <>
               {/* Left Column: Requirements & Safety */}
               <div className="order-2 space-y-4 lg:order-1 lg:col-span-5 lg:space-y-6">
@@ -861,7 +861,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 <p className="text-xs text-slate-500 mt-1">
                   {currentSessionUser
                     ? (talentStep === 2 ? 'Lengkapi informasi dasar profil Anda.' : talentStep === 3 ? 'Pilih aktivitas dan lengkapi informasi layanan Anda.' : 'Masukkan data identitas dan unggah dokumen untuk menyelesaikan pendaftaran.')
-                    : 'Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda login, lengkapi profil serta data Talent.'}
+                    : 'Buat akun YUKU terlebih dahulu. Konfirmasi email, lalu login untuk melengkapi profil, memilih aktivitas, dan mengirim dokumen verifikasi.'}
                 </p>
               </div>
 
@@ -1382,7 +1382,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Konfirmasi Email Anda</span>
                       </div>
                       <p className="text-[11px] text-amber-800 leading-relaxed">
-                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, login dengan akun yang sama. Nama, email, dan WhatsApp tidak perlu diisi ulang. Anda akan melanjutkan ke data profil, tanggal lahir, persetujuan, foto profil, dan dokumen KTP.
+                        Tautan konfirmasi telah dikirim ke <strong>{successInfo.email}</strong>. Periksa kotak masuk atau folder spam, lalu buka tautan tersebut. Setelah email terkonfirmasi, kembali ke YUKU dan login menggunakan email yang sama. Selanjutnya buka kembali halaman Pendaftaran Teman Aktivitas untuk meneruskan proses. Data awal akun tersimpan, sehingga nama, email, dan WhatsApp tidak perlu diisi ulang.
                       </p>
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>
@@ -1412,6 +1412,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   )}
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    {successInfo.emailNeedsConfirmation && (
+                      <button
+                        onClick={() => onNavigate('/login')}
+                        className="px-5 py-2.5 border border-[#6819C8] text-[#6819C8] text-xs font-bold rounded-lg hover:bg-violet-50 cursor-pointer"
+                      >
+                        Masuk setelah konfirmasi email
+                      </button>
+                    )}
                     <button
                       onClick={() => onNavigate('/talent')}
                       className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"

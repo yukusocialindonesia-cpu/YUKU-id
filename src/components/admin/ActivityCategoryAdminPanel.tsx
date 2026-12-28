@@ -154,7 +154,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm">
+      <section className="rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-black text-slate-900">Kategori Teman Aktivitas</h3>
@@ -166,7 +166,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
         </div>
         {error && <p role="alert" className="mb-3 rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
         {success && <p role="status" className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{success}</p>}
-        <form onSubmit={saveCategory} className="grid gap-3 sm:grid-cols-2">
+        <form onSubmit={saveCategory} className="grid gap-2.5 sm:grid-cols-2">
           <label className="space-y-1 text-xs font-semibold text-slate-700">
             Nama kategori
             <input required minLength={3} maxLength={60} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Contoh: Jalan-Jalan & Wisata" className="min-h-11 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal outline-none focus:border-purple-500" />
@@ -208,7 +208,7 @@ export const ActivityCategoryAdminPanel: React.FC = () => {
           <span className="text-xs text-slate-500">{categories.filter((category) => category.is_active).length} aktif · {categories.length} total</span>
         </div>
         {loading ? <div className="rounded-xl bg-white p-6 text-center text-xs text-slate-500">Memuat kategori...</div> : categories.map((category) => (
-          <article key={category.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+          <article key={category.id} className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Tag className="h-4 w-4 text-purple-700" />

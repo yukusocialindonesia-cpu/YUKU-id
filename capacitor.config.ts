@@ -1,13 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// Preview builds use a separate native app identity and OTA release track.
-// They can update from Preview bundles only; Production remains on yuku.app.
-const isPreviewBuild = process.env.YUKU_PREVIEW_BUILD === 'true';
-
 const config: CapacitorConfig = {
-  // Match the isolated package identity used by the PR preview APK workflow.
-  appId: isPreviewBuild ? 'yuku.app.preview' : 'yuku.app',
-  appName: isPreviewBuild ? 'YUKU Preview' : 'YUKU',
+  appId: 'yuku.app',
+  appName: 'YUKU',
   webDir: 'dist',
   backgroundColor: '#FFFFFF',
   android: {
@@ -36,19 +31,13 @@ const config: CapacitorConfig = {
       // Show incoming notifications while YUKU is in the foreground on Android.
       presentationOptions: ["alert", "sound"],
     },
-    CapacitorUpdater: isPreviewBuild
-      ? {
-          // Preview APKs must never poll or apply Production OTA bundles.
-          // Keep automatic updates disabled until a dedicated Preview OTA track exists.
-          autoUpdate: 'off',
-        }
-      : {
-          autoUpdate: 'atBackground',
-          updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
-          autoDeletePrevious: true,
-          // Capgo expects seconds; 600 is the supported 10-minute minimum.
-          periodCheckDelay: 600,
-        },
+    CapacitorUpdater: {
+      autoUpdate: 'atBackground',
+      updateUrl: 'https://sbqvltqzzcsqzijgumld.supabase.co/functions/v1/yuku-ota-check',
+      autoDeletePrevious: true,
+      // Capgo expects seconds; 600 is the supported 10-minute minimum.
+      periodCheckDelay: 600,
+    },
     SplashScreen: {
       // Keep the approved horizontal wordmark and tagline visible during native startup.
       launchShowDuration: 1600,

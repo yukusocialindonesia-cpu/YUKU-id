@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const SUPPORTED_APP_IDS = new Set(["yuku.app", "yuku.app.preview"]);
+const SUPPORTED_APP_IDS = new Set(["yuku.app"]);
 const BUCKET = "yuku-ota";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

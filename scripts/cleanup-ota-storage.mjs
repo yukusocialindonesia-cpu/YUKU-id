@@ -5,7 +5,7 @@ const projectUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const confirmation = process.env.YUKU_OTA_CONFIRM ?? "";
 const bucket = "yuku-ota";
-const appIds = ["yuku.app", "yuku.app.preview"];
+const appIds = ["yuku.app"];
 const pageSize = 1000;
 const keepPerApp = 5;
 
@@ -59,7 +59,7 @@ function isSupportedBundlePath(path) {
   if (typeof path !== "string" || path.includes("\\") || path.split("/").includes("..")) return false;
   // Historical layout: releases/{version}/{bundle}.zip
   // Current layout: releases/{app_id}/{version}/{bundle}.zip
-  return /^releases\/(?:yuku\.app(?:\.preview)?\/)?[^/]+\/[^/]+\.zip$/.test(path);
+  return /^releases\/(?:yuku\.app\/)?[^/]+\/[^/]+\.zip$/.test(path);
 }
 
 const [releaseRows, objects] = await Promise.all([loadReleases(), listFiles()]);

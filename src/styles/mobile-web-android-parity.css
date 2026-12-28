@@ -443,16 +443,6 @@
     border-color: #E5D9EF !important;
   }
 
-  /* Public professional provider profile. Keep its branded purple hero intact. */
-  html:not(.native-app) body:has(.yuku-professional-provider-page) .min-h-screen.bg-\[\#F7F7F8\] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-  }
-
-  html:not(.native-app) .yuku-professional-provider-page [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
 
   /* KTP verification: retain private upload flow and status colors, simplify canvas. */
   html:not(.native-app) body:has(div.relative.isolate.min-h-screen.overflow-hidden[class*="bg-[#F4F4F6]"]) {
@@ -660,21 +650,6 @@
     color: #292333 !important;
   }
 
-  /* Provider profile loading and unavailable states no longer flash gray. */
-  html:not(.native-app) .yuku-professional-provider-state {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    color: #292333 !important;
-  }
-
-  html:not(.native-app) .yuku-professional-provider-state > div {
-    border-color: #E9DDF3 !important;
-    background: #FFFFFF !important;
-  }
-
-  html:not(.native-app) .yuku-professional-provider-state .bg-slate-200 {
-    background: #F1EAF7 !important;
-  }
 }
 
 

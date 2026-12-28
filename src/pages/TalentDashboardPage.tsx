@@ -1994,6 +1994,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Talent Profile: compact, Android-first hierarchy */}
+        {activeTab !== 'overview' && (
         <section className="yuku-talent-legacy-profile min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-slate-50 sm:h-20 sm:w-20">
@@ -2088,8 +2089,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
         </section>
+        )}
 
         {/* Balance is a separate, immediately visible section under the profile */}
+        {activeTab !== 'overview' && (
         <section className="yuku-talent-legacy-balance flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold text-slate-500">SALDO SIAP DICAIRKAN</p>
@@ -2107,6 +2110,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             Tarik Saldo
           </button>
         </section>
+        )}
 
         {/* Data loading warnings: never present failed financial reads as a zero balance */}
         {dataLoadWarnings.length > 0 && (
@@ -2151,6 +2155,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
             <button type="button" onClick={() => openDashboardTab('profile')} aria-label="Pengaturan Talent" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-purple-100 bg-white text-[#6819C8]"><Settings className="h-5 w-5" /></button>
           </div>
+          <button type="button" onClick={handleToggleBookingAvailability} disabled={isSubmittingAction || !profile} className="flex min-h-10 w-full items-center justify-between rounded-xl border border-purple-100 bg-white px-3 py-2 text-xs font-bold text-[#5B13A6] disabled:opacity-50">
+            <span>{profile?.is_accepting_bookings ? 'Booking sedang aktif' : 'Booking sedang dijeda'}</span>
+            <span className="rounded-lg bg-purple-50 px-2.5 py-1.5">{isSubmittingAction ? 'Menyimpan...' : profile?.is_accepting_bookings ? 'Jeda booking' : 'Aktifkan booking'}</span>
+          </button>
 
           <div className="grid min-h-[68px] grid-cols-3 items-center divide-x divide-purple-100 rounded-2xl border border-purple-100 bg-white py-2 text-center shadow-sm">
             <div className="px-1"><strong className="block text-[18px] font-black leading-tight text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : completedBookings.length}</strong><span className="mt-1 block text-[12px] leading-tight text-slate-500">Total Selesai</span></div>

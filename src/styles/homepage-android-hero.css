@@ -532,23 +532,6 @@
     font-size: 16px !important;
   }
 
-  .native-android .yuku-app-home .yuku-home-featured .snap-x {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    overflow: visible !important;
-    padding: 0 14px 12px !important;
-    margin: 0 !important;
-    scroll-snap-type: none !important;
-  }
-
-  .native-android .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    flex: initial !important;
-  }
-
   .native-android .yuku-app-home .yuku-home-mode {
         padding-top: 2px !important;
     padding-bottom: 2px !important;
@@ -682,23 +665,6 @@
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured h2 {
     font-size: 16px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    overflow: visible !important;
-    padding: 0 14px 12px !important;
-    margin: 0 !important;
-    scroll-snap-type: none !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    flex: initial !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-mode {

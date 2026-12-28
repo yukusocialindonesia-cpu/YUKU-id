@@ -291,6 +291,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
+  const adminSelectedContentRef = useRef<HTMLElement>(null);
+  const previousActiveTabRef = useRef<AdminTab>(initialTab);
 
 
   // Data States
@@ -350,9 +352,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   const isSuperAdmin = adminAccess?.isSuperAdmin === true;
 
   useEffect(() => {
-    // After a Super Admin selects a destination, collapse the long menu grid
-    // so the selected page content moves directly into view below the header.
-    if (isSuperAdmin) setIsSuperAdminMenuExpanded(false);
+    if (previousActiveTabRef.current === activeTab) return;
+    previousActiveTabRef.current = activeTab;
+    if (!isSuperAdmin) return;
+
+    // Collapse the long menu, then move the selected destination into view.
+    setIsSuperAdminMenuExpanded(false);
+    requestAnimationFrame(() => {
+      adminSelectedContentRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   }, [activeTab, isSuperAdmin]);
   const canAccess = (permission: 'talent' | 'booking' | 'finance' | 'support') =>
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
@@ -1865,7 +1876,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {isSuperAdmin && activeTab !== 'overview' && (
-          <section className="flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
+          <section ref={adminSelectedContentRef} className="scroll-mt-24 flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1974,7 +1985,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
         {/* Overview: Premium Command Center untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
-          <section className="space-y-5 sm:space-y-6">
+          <section ref={adminSelectedContentRef} className="scroll-mt-24 space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-700">RINGKASAN OPERASIONAL</p>

@@ -168,8 +168,8 @@
    page-surface block above. Keep the existing safe-area spacing unchanged. */
 @media (max-width: 767px) {
   .native-android .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
 
@@ -730,8 +730,8 @@
   }
 
   html:not(.native-app) .yuku-app-shell.yuku-route-home > main {
-    padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
-    scroll-padding-bottom: calc(124px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
+    scroll-padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), 24px)) !important;
   }
 }
 

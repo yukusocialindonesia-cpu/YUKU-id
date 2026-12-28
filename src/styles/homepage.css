@@ -417,7 +417,7 @@
      Do not frame the carousel wrapper as well, or Android Beranda gets a
      visibly oversized double frame compared with Jelajah. */
 
-  .native-app .yuku-app-home nav[aria-label="Informasi lainnya"] {
+  .native-app .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
     margin: 8px 12px 20px !important;
     border-color: #E8E3ED !important;
     border-radius: 14px !important;

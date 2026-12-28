@@ -2304,10 +2304,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                         <div className="flex justify-between gap-2"><span>Ditahan untuk Admin</span><strong className="text-amber-800">{formatRupiah(Number(c.retained_pending_admin_amount))}</strong></div>
                         <div className="text-[10px] text-slate-600">Batas penahanan: {c.admin_hold_until ? new Date(c.admin_hold_until).toLocaleString('id-ID') : 'Belum diperpanjang'}</div>
                       </div>
-                      <div className="grid grid-cols-1 gap-2">
+                      <div className="grid grid-cols-2 gap-2">
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'refund_customer')} className="min-h-11 py-2.5 rounded-lg bg-purple-700 text-white text-xs font-bold disabled:opacity-50">Refund Member</button>
                         <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'compensate_talent')} className="min-h-11 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Kompensasi Talent</button>
-                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="min-h-11 py-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold disabled:opacity-50">Perpanjang Tahan</button>
+                        <button disabled={isSubmittingAction} onClick={() => handleResolveCancellationCase(c, 'extend_hold')} className="col-span-2 min-h-11 py-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold disabled:opacity-50">Perpanjang Tahan</button>
                       </div>
                     </article>
                   ))}

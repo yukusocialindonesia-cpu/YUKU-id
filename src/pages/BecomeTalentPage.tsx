@@ -777,20 +777,20 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         <>
         {/* Header */}
-        <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-5 px-4 py-4" : "mb-5 px-4 py-5 sm:mb-7 sm:px-9 sm:py-8"}`}>
+        <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-4 px-4 py-3" : "mb-5 px-4 py-5 sm:mb-7 sm:px-9 sm:py-8"}`}>
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
             PENDAFTARAN TEMAN AKTIVITAS
           </span>
-          <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${isAndroidApp ? "mb-3 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
+          <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${isAndroidApp ? "mb-2 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
             Daftar sebagai Teman Aktivitas
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
-            Daftar sebagai penyedia Teman Aktivitas YUKU. Lengkapi profil, pilih aktivitas yang ingin ditawarkan, lalu verifikasi identitas sebelum profil ditinjau Admin.
+            Bergabunglah sebagai Teman Aktivitas YUKU. Buat akun, lengkapi profil dan aktivitas yang ingin ditawarkan, lalu kirim identitas untuk ditinjau Admin.
           </p>
         </div>
 
         {/* Ringkasan singkat agar formulir langsung menjadi fokus utama. */}
-        <div className="mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2.5 text-[10px] font-semibold text-blue-900 sm:mb-5 sm:text-xs">
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2 text-[10px] font-semibold text-blue-900 sm:mb-5 sm:text-xs">
           <span>18+ tahun</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Verifikasi e-KTP</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Penghasilan per sesi</span><span aria-hidden="true" className="text-purple-300">•</span>
@@ -800,10 +800,10 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         </>
         {/* Main 2-Column: Information vs Form */}
         <div className={`grid grid-cols-1 gap-3 items-start ${isAndroidApp ? "" : "lg:grid-cols-12 lg:gap-7"}`}>
-          {!isAndroidApp && (
+          {(
             <>
               {/* Left Column: Requirements & Safety */}
-              <div className="order-2 space-y-4 lg:order-1 lg:col-span-5 lg:space-y-6">
+              <div className="order-1 space-y-3 lg:order-1 lg:col-span-5 lg:space-y-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-slate-200/70 backdrop-blur-xl">
               <h2 className="text-lg font-bold text-slate-900 mb-4">
                 Syarat Menjadi Talent
@@ -828,7 +828,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </ul>
             </div>
 
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-[#172554] via-[#321052] to-[#6421A0] p-6 text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15">
+            <div className="relative overflow-hidden rounded-[1.5rem] border border-white/15 bg-gradient-to-br from-[#172554] via-[#321052] to-[#6421A0] p-4 sm:p-6 text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-xs mb-2">
                 <ShieldCheck className="w-4 h-4" />
                 <span>KEAMANAN & PERLINDUNGAN TALENT</span>
@@ -849,7 +849,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           )}
 
           {/* Right Column: Registration Form Mockup */}
-          <div className={isAndroidApp ? "order-1 w-full min-w-0" : "order-1 lg:order-2 lg:col-span-7"}>
+          <div className={isAndroidApp ? "order-2 w-full min-w-0" : "order-2 lg:order-2 lg:col-span-7"}>
             <div className={`rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 ${isAndroidApp ? "p-4" : "p-6 backdrop-blur-2xl sm:p-8"}`}>
               <div className={isAndroidApp ? "mb-4" : "mb-6"}>
                 <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
@@ -861,7 +861,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 <p className="text-xs text-slate-500 mt-1">
                   {currentSessionUser
                     ? (talentStep === 2 ? 'Lengkapi informasi dasar profil Anda.' : talentStep === 3 ? 'Pilih aktivitas dan lengkapi informasi layanan Anda.' : 'Masukkan data identitas dan unggah dokumen untuk menyelesaikan pendaftaran.')
-                    : 'Buat akun YUKU terlebih dahulu. Setelah email dikonfirmasi dan Anda login, lengkapi profil serta data Talent.'}
+                    : 'Buat akun YUKU terlebih dahulu. Konfirmasi email, lalu login untuk melengkapi profil, memilih aktivitas, dan mengirim dokumen verifikasi.'}
                 </p>
               </div>
 
@@ -917,9 +917,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               )}
 
               {!showSuccessState || !successInfo ? (
-                <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                <form onSubmit={handleSubmit} className="space-y-3 text-xs">
                   {/* Name & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nama Lengkap (sesuai KTP) *
@@ -957,7 +957,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   </div>
 
                   {/* Password & WhatsApp */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Nomor WhatsApp Aktif *
@@ -1162,7 +1162,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                     />
                   </div>
                   {/* Headline & Foto Profil */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block font-bold text-slate-700 mb-1">
                         Deskripsi Singkat *
@@ -1213,7 +1213,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         {categoryError}
                       </div>
                     ) : (
-                      <div className="space-y-4">
+                      <div className="space-y-3">
                         {([
                           { title: 'OFFLINE', description: 'Aktivitas bertemu langsung', items: categories.filter((act) => act.isOfflineAvailable) },
                           { title: 'ONLINE', description: 'Aktivitas melalui chat, voice call, atau internet', items: categories.filter((act) => act.isOnlineAvailable) },
@@ -1382,7 +1382,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                         <span>Konfirmasi Email Anda</span>
                       </div>
                       <p className="text-[11px] text-amber-800 leading-relaxed">
-                        Tautan aktivasi telah dikirimkan ke <strong>{successInfo.email}</strong>. Setelah email Anda aktif, silakan <strong>login</strong> terlebih dahulu lalu <strong>buka kembali halaman ini</strong> untuk melanjutkan. Data awal pendaftaran Anda tersimpan pada akun dan dapat dipulihkan setelah login dari perangkat lain. Setelah verifikasi email, login dengan akun yang sama. Nama, email, dan WhatsApp tidak perlu diisi ulang. Anda akan melanjutkan ke data profil, tanggal lahir, persetujuan, foto profil, dan dokumen KTP.
+                        Tautan konfirmasi telah dikirim ke <strong>{successInfo.email}</strong>. Periksa kotak masuk atau folder spam, lalu buka tautan tersebut. Setelah email terkonfirmasi, kembali ke YUKU dan login menggunakan email yang sama. Selanjutnya buka kembali halaman Pendaftaran Teman Aktivitas untuk meneruskan proses. Data awal akun tersimpan, sehingga nama, email, dan WhatsApp tidak perlu diisi ulang.
                       </p>
                       <ResendConfirmation email={successInfo.email} startCooldown />
                     </div>
@@ -1412,6 +1412,14 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                   )}
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    {successInfo.emailNeedsConfirmation && (
+                      <button
+                        onClick={() => onNavigate('/login')}
+                        className="px-5 py-2.5 border border-[#6819C8] text-[#6819C8] text-xs font-bold rounded-lg hover:bg-violet-50 cursor-pointer"
+                      >
+                        Masuk setelah konfirmasi email
+                      </button>
+                    )}
                     <button
                       onClick={() => onNavigate('/talent')}
                       className="px-5 py-2.5 bg-[#6819C8] text-white text-xs font-bold rounded-lg hover:bg-[#53169D] cursor-pointer"

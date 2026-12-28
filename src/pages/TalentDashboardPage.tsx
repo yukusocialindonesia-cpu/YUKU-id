@@ -1994,6 +1994,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         </div>
 
         {/* Talent Profile: compact, Android-first hierarchy */}
+        {activeTab !== 'overview' && (
         <section className="yuku-talent-legacy-profile min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:rounded-3xl sm:p-5">
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border border-purple-100 bg-slate-50 sm:h-20 sm:w-20">
@@ -2088,8 +2089,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
         </section>
+        )}
 
         {/* Balance is a separate, immediately visible section under the profile */}
+        {activeTab !== 'overview' && (
         <section className="yuku-talent-legacy-balance flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-white p-3 shadow-sm sm:p-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold text-slate-500">SALDO SIAP DICAIRKAN</p>
@@ -2107,6 +2110,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             Tarik Saldo
           </button>
         </section>
+        )}
 
         {/* Data loading warnings: never present failed financial reads as a zero balance */}
         {dataLoadWarnings.length > 0 && (

@@ -35,12 +35,12 @@ const formatDate = (value: string | null) => value
   : 'Tidak tersedia';
 
 export const AdminProfessionalDocumentInventoryPage: React.FC<Props> = ({ onNavigate }) => {
-  const { user, role, adminAccess, isAuthLoading } = useAuth();
+  const { user, role, adminAccess, accountStatus, isAuthLoading } = useAuth();
   const [result, setResult] = useState<InventoryResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const isSuperAdmin = adminAccess?.is_super_admin === true;
+  const isSuperAdmin = adminAccess?.isSuperAdmin === true && accountStatus === 'active';
   const runInventory = useCallback(async () => {
     setLoading(true);
     setError('');

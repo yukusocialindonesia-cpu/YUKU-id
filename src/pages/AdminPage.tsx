@@ -1019,8 +1019,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         'Masukkan alasan penolakan pencairan saldo:',
         'Nomor rekening tidak cocok dengan nama KTP terdaftar'
       );
-      if (!promptReason) return;
+      if (promptReason === null) return;
       rejectionReason = promptReason.trim();
+      if (!rejectionReason) {
+        setErrorMessage('Alasan penolakan wajib diisi dan tidak boleh hanya berupa spasi.');
+        return;
+      }
     }
 
     const confirmAction = window.confirm(

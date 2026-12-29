@@ -184,6 +184,7 @@ interface SuperAdminDashboardMetrics {
   talents_waiting_review: number;
   pending_payment_bookings: number;
   active_bookings: number;
+  disputed_bookings: number;
   completed_paid_bookings: number;
   gmv_completed_paid: number;
   platform_commission_realized: number;
@@ -2098,11 +2099,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
             <section className="space-y-1.5">
               <h3 className="text-xs font-extrabold text-slate-800">Pantauan tambahan</h3>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
                   <span className="block text-[10px] font-semibold leading-tight text-slate-500">Booking aktif</span>
                   <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
                   <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
+                </button>
+                <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-rose-200 bg-rose-50/50 p-2.5 text-left hover:border-rose-300 hover:bg-rose-50">
+                  <span className="block text-[10px] font-semibold leading-tight text-rose-700">Booking sengketa</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.disputed_bookings)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-rose-700">Perlu pemantauan Admin</span>
                 </button>
                 <button type="button" onClick={() => setActiveTab('affiliate')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
                   <span className="block text-[10px] font-semibold leading-tight text-slate-500">Reward referral</span>

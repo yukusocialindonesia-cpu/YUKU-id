@@ -2416,11 +2416,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                           <div className="font-mono break-all">Nomor rekening: {refund.destination.account_number}</div>
                         </> : <div>Provider: {refund.destination.provider_name}</div>}
                       </div>
-                    ) : (
+                    ) : (refund.status === 'requested' || refund.status === 'approved') ? (
                       <p className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">
                         Tujuan refund belum tercatat. Verifikasi tujuan secara manual sebelum memproses pengembalian dana.
                       </p>
-                    )}
+                    ) : null}
                     <p className="text-[10px] text-slate-600">Metode: {refund.refund_method ? (refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran') : 'Tidak tercatat pada data lama'}</p>
                     {refund.provider_refund_id && <p className="text-[10px] text-slate-500 break-all">Referensi: {refund.provider_refund_id}</p>}
                     {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
@@ -2451,7 +2451,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                             {refund.status === 'processed' ? 'Selesai' : refund.status === 'rejected' ? 'Ditolak' : 'Menunggu Proses'}
                           </span>
                           {refund.destination && <div className="mt-1 text-[10px] text-slate-600">Tujuan: {refund.destination.destination_type === 'bank_transfer' ? `${refund.destination.bank_name} · ${refund.destination.account_holder_name} · ${refund.destination.account_number}` : refund.destination.provider_name}</div>}
-                          {!refund.destination && <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-900">Tujuan refund belum tercatat. Verifikasi manual sebelum memproses.</div>}
+                          {!refund.destination && (refund.status === 'requested' || refund.status === 'approved') && <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-900">Tujuan refund belum tercatat. Verifikasi manual sebelum memproses.</div>}
                           <div className="mt-1 text-[10px] text-slate-600">Metode: {refund.refund_method ? (refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran') : 'Tidak tercatat pada data lama'}</div>
                           {refund.provider_refund_id && <div className="mt-1 text-[10px] text-slate-500">Ref: {refund.provider_refund_id}</div>}
                         </td>

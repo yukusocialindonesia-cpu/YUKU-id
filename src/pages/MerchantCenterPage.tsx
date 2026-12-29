@@ -964,11 +964,13 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
                 </section>}
               </>}
             </section>
-            <section aria-label="Panduan aktivasi bisnis" className="h-fit rounded-2xl border border-amber-200 bg-amber-50/80 p-3 sm:p-4">
-              <h3 className="text-xs font-extrabold text-amber-950">Alur aktivasi</h3>
-              <p className="mt-2 text-[11px] leading-5 text-amber-900">1. Lengkapi profil · 2. Tambahkan lokasi · 3. Ajukan verifikasi · 4. Bisnis tampil di Jelajah setelah disetujui.</p>
-              <p className="mt-2 border-t border-amber-200 pt-2 text-[10px] leading-5 text-amber-900">Pembayaran transaksi langsung ke merchant. Checkout, voucher, komisi, dan settlement merchant belum termasuk tahap ini.</p>
-            </section>
+            {activeBusiness && activeBusiness.review_status !== 'approved' && (
+              <section aria-label="Panduan aktivasi bisnis" className="h-fit rounded-2xl border border-amber-200 bg-amber-50/80 p-3 sm:p-4">
+                <h3 className="text-xs font-extrabold text-amber-950">Alur aktivasi</h3>
+                <p className="mt-2 text-[11px] leading-5 text-amber-900">1. Lengkapi profil · 2. Tambahkan lokasi · 3. Ajukan verifikasi · 4. Bisnis tampil di Jelajah setelah disetujui.</p>
+                <p className="mt-2 border-t border-amber-200 pt-2 text-[10px] leading-5 text-amber-900">Pembayaran transaksi langsung ke merchant. Checkout, voucher, komisi, dan settlement merchant belum termasuk tahap ini.</p>
+              </section>
+            )}
           </div>
         )}
       </div>

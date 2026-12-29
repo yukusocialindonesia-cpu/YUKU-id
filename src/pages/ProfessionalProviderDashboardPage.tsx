@@ -265,18 +265,18 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
       <nav aria-label="Navigasi dashboard profesional" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
-          {label:'Pesanan & booking',target:'project-orders'},
-          {label:'Permintaan penawaran',target:'quote-requests'},
-          {label:'Layanan saya',target:'my-listings'},
-          {label:'Foto profil',target:'profile-photo'},
-          {label:'Status profil',target:'profile-status'},
-          ...(profile?.review_status === 'approved' ? [{label:'Rekening pencairan',target:'provider-payout'}] : []),
-          {label:'Riwayat pengajuan',target:'application-history'},
+          {label:'Pesanan',target:'project-orders'},
+          {label:'Layanan',target:'my-listings'},
+          {label:'Profil & rekening',target:'profile-management'},
+          {label:'Riwayat & penawaran',target:'service-history'},
         ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-11 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
       </nav>
 
       <div id="project-orders" className="scroll-mt-24"><ProfessionalProjectProviderOrders /></div>
 
+      <details id="profile-management" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white">
+        <summary className="cursor-pointer list-none px-4 py-4 text-sm font-extrabold text-slate-900 marker:hidden">Profil & rekening pencairan <span className="ml-1 text-[10px] font-medium text-slate-500">Kelola foto, data profil, dan rekening</span></summary>
+        <div className="space-y-3 border-t border-slate-100 p-3">
       <section id="profile-photo" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-extrabold text-slate-900">Foto profil profesional</h2>
         <p className="mt-1 text-[11px] leading-relaxed text-slate-500">Foto ini tampil di kartu penyedia pada halaman Profesional Pilihan. Gunakan foto diri yang jelas, bukan foto KTP.</p>
@@ -318,6 +318,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         {profileSaveMessage && <p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-[11px] text-emerald-800">{profileSaveMessage}</p>}
         <button type="button" onClick={() => void saveProfileChange()} disabled={savingProfile} className="mt-3 w-full rounded-xl bg-[#6819C8] px-4 py-3 text-xs font-bold text-white disabled:opacity-50">{savingProfile ? 'Mengirim usulan...' : hasPendingProfileChange ? 'Perbarui usulan perubahan' : 'Kirim perubahan untuk diperiksa'}</button>
       </section>}
+        </div>
+      </details>
 
       <section id="my-listings" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between"><h2 className="text-sm font-extrabold text-slate-900">Layanan saya</h2><span className="text-[10px] text-slate-500">{listings.length} layanan</span></div>
@@ -327,6 +329,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       </section>
 
 
+      <details id="service-history" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white">
+        <summary className="cursor-pointer list-none px-4 py-4 text-sm font-extrabold text-slate-900">Riwayat & penawaran <span className="ml-1 text-[10px] font-medium text-slate-500">{quoteRequests.filter((q) => q.status === 'requested').length} penawaran menunggu · {applications.length} pengajuan</span></summary>
+        <div className="space-y-3 border-t border-slate-100 p-3">
       <section id="quote-requests" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Permintaan penawaran masuk</h2><span className="text-[10px] text-slate-500">{quoteRequests.filter((q) => q.status === 'requested').length} menunggu</span></div>
         <p className="mt-1 text-[10px] leading-relaxed text-slate-500">Khusus layanan proyek dengan harga yang disepakati setelah kebutuhan diperiksa.</p>
@@ -351,6 +356,8 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <h2 className="text-sm font-extrabold text-slate-900">Riwayat pengajuan</h2>
         {applications.length === 0 ? <p className="mt-3 text-xs text-slate-500">Belum ada pengajuan. Mulai dengan mengajukan layanan profesional.</p> : <div className="mt-3 space-y-2">{applications.map((item) => <article key={item.id} className="rounded-xl border border-slate-100 p-3"><div className="flex items-center justify-between gap-2"><p className="text-xs font-bold text-slate-800">{labels[item.subcategory_id] || 'Jasa profesional'}</p><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusTone(item.status)}`}>{statusLabel[item.status] || item.status}</span></div><p className="mt-1 text-[10px] text-slate-500">{new Date(item.created_at).toLocaleString('id-ID')} · {item.service_city}</p>{item.admin_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-[10px] text-amber-900">Catatan Admin: {item.admin_note}</p>}{item.status === 'needs_revision' && <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-2 rounded-lg bg-amber-100 px-3 py-2 text-[10px] font-bold text-amber-900">Perbaiki pengajuan</button>}</article>)}</div>}
       </section>
+        </div>
+      </details>
 
       <div className="flex flex-wrap gap-2"><button onClick={() => setRefreshKey((n) => n+1)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"><RefreshCw className="h-4 w-4"/> Perbarui data</button><button onClick={() => onNavigate('/jasa-profesional')} className="rounded-xl bg-[#6819C8] px-4 py-2.5 text-xs font-bold text-white">Lihat katalog jasa</button></div>
     </div>

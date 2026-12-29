@@ -424,6 +424,27 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/inactive_account_definer_rpc_guard_contract.sql
 
+      - name: Run active referral relationship contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/referral_active_account_relationship_contract.sql
+
+      - name: Run Merchant owner-active public visibility contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/merchant_owner_active_public_visibility_contract.sql
+
+      - name: Run Super Admin disputed-booking metrics contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/super_admin_disputed_booking_metrics_contract.sql
+
       - name: Run incident report submission security contract
         shell: bash
         run: |

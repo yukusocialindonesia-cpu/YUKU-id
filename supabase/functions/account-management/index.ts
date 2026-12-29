@@ -183,11 +183,27 @@ Deno.serve(async (req: Request) => {
         if (identityStorageError) cleanupFailures.push('ktp-documents');
       }
 
-      for (const bucket of ['avatars', 'portfolios', 'talent-media']) {
+      for (const bucket of ['avatars', 'portfolios']) {
         try {
           await removeUserFolder(bucket);
         } catch (_cleanupError) {
           cleanupFailures.push(bucket);
+        }
+      }
+
+      // Talent gallery rows are profile content, not transaction evidence.
+      // Remove the rows before deleting their private Storage objects.
+      const { error: talentMediaRowsError } = await serviceClient
+        .from('talent_media')
+        .delete()
+        .eq('talent_id', targetUserId);
+      if (talentMediaRowsError) {
+        cleanupFailures.push('talent_media_records');
+      } else {
+        try {
+          await removeUserFolder('talent-media');
+        } catch (_cleanupError) {
+          cleanupFailures.push('talent-media');
         }
       }
 
@@ -199,7 +215,7 @@ Deno.serve(async (req: Request) => {
         success: true,
         message: storageCleanupWarning
           ? `Akun ${target.email} berhasil dianonimkan dan riwayat tetap tersimpan.${storageCleanupWarning}`
-          : `Akun ${target.email} berhasil dianonimkan. File identitas dan media profil pribadi telah dibersihkan; bukti transaksi tetap dipertahankan.`,
+          : `Akun ${target.email} berhasil dianonimkan. Dokumen KTP/selfie serta avatar, portofolio, dan media Talent telah dibersihkan; bukti transaksi tetap dipertahankan.`,
         partial: cleanupFailures.length > 0,
         storageCleanupFailures: cleanupFailures,
       });

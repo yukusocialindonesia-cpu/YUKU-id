@@ -116,7 +116,7 @@ body {
   color-scheme: light;
   /* Single YUKU token source: premium purple, neutral surfaces and semantic states. */
   --yuku-primary: #6819C8;
-    --yuku-primary-dark: #391071;
+  --yuku-primary-dark: #391071;
   --yuku-text: #24212A;
   --yuku-font-label: 12px;
   --yuku-brand-secondary: #842FE0;

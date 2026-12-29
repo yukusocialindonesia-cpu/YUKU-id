@@ -3,8 +3,7 @@
 @media (max-width: 767px) {
   .native-app .yuku-auth-page,
   .native-app .yuku-how-it-works,
-  .native-app .yuku-booking-history,
-  .native-app .yuku-app-profile {
+  .native-app .yuku-booking-history {
     background-color: #FFFFFF !important;
     background-image: none !important;
     color: #292333 !important;
@@ -12,16 +11,14 @@
 
   .native-app .yuku-auth-page [class*="backdrop-blur"],
   .native-app .yuku-how-it-works [class*="backdrop-blur"],
-  .native-app .yuku-booking-history [class*="backdrop-blur"],
-  .native-app .yuku-app-profile [class*="backdrop-blur"] {
+  .native-app .yuku-booking-history [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
   .native-app .yuku-auth-page [class*="bg-white/"],
   .native-app .yuku-how-it-works [class*="bg-white/"],
-  .native-app .yuku-booking-history [class*="bg-white/"],
-  .native-app .yuku-app-profile [class*="bg-white/"] {
+  .native-app .yuku-booking-history [class*="bg-white/"] {
     background: #FFFFFF !important;
     opacity: 1 !important;
     border-color: #E9DDF3 !important;
@@ -49,11 +46,9 @@
   .native-app .yuku-auth-page h1,
   .native-app .yuku-how-it-works h1,
   .native-app .yuku-booking-history h1,
-  .native-app .yuku-app-profile h1,
   .native-app .yuku-auth-page h2,
   .native-app .yuku-how-it-works h2,
-  .native-app .yuku-booking-history h2,
-  .native-app .yuku-app-profile h2 {
+  .native-app .yuku-booking-history h2 {
     color: #292333 !important;
   }
 }
@@ -119,7 +114,12 @@
   .native-app .yuku-app-profile {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #292333 !important;
+  }
+  .native-app .yuku-app-profile [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
   .native-app .yuku-app-profile form {
     background: #FFFFFF !important;
@@ -144,6 +144,7 @@
   .native-app .yuku-app-profile select,
   .native-app .yuku-app-profile textarea {
     background: #FFFFFF !important;
+    opacity: 1 !important;
     border-color: #E7E7EB !important;
     color: #292333 !important;
     box-shadow: none !important;

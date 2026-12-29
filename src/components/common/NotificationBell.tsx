@@ -87,7 +87,7 @@ export const computeNotificationPanelPosition = (
 interface NotificationBellProps {
   userId: string;
   userRole?: string | null;
-  onNavigate: (path: AppRoute) => void;
+  onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
 interface NotificationGroup {
@@ -411,7 +411,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     switch (item.type) {
       case 'booking_update':
       case 'payment_status':
-        return userRole === 'talent' ? '/dashboard-talent' : '/riwayat-booking';
+        return '/riwayat-booking';
       case 'payout_status':
       case 'referral_bonus':
         return '/dashboard-talent';
@@ -433,7 +433,10 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
     // never make a notification appear unclickable on native Android.
     if (targetRoute) {
       setIsOpen(false);
-      onNavigate(targetRoute);
+      const bookingId = typeof item.metadata?.booking_id === 'string'
+          ? item.metadata.booking_id
+          : null;
+        onNavigate(targetRoute, bookingId ? { bookingId } : undefined);
     }
 
     const unreadItems = group.items.filter((notification) => !notification.is_read);

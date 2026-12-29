@@ -40,6 +40,7 @@ import {
 interface BookingHistoryPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
   initialBookingId?: string;
+  initialBookingRequestKey?: number;
 }
 
 interface CustomerQuoteRequest {
@@ -116,7 +117,7 @@ interface BookingItem {
   } | null;
 }
 
-export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate, initialBookingId }) => {
+export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate, initialBookingId, initialBookingRequestKey = 0 }) => {
   const { user: currentUser, isAuthLoading: isCheckingAuth } = useAuth();
   const [bookings, setBookings] = useState<BookingItem[]>([]);
   const [professionalQuotes, setProfessionalQuotes] = useState<CustomerQuoteRequest[]>([]);
@@ -402,7 +403,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
   }, [currentUser]);
 
   useEffect(() => {
-    if (!initialBookingId || !currentUser || isLoading || openedNotificationBookingIdRef.current === initialBookingId) return;
+    if (!initialBookingId || !currentUser || isLoading || openedNotificationBookingIdRef.current === `${initialBookingRequestKey}:${initialBookingId}`) return;
 
     const target = bookings.find((booking) =>
       booking.id === initialBookingId &&
@@ -411,7 +412,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
     if (!target) {
       if (!errorMsg) setErrorMsg('Pesanan tidak ditemukan atau tidak dapat diakses oleh akun ini.');
-      openedNotificationBookingIdRef.current = initialBookingId;
+      openedNotificationBookingIdRef.current = `${initialBookingRequestKey}:${initialBookingId}`;
       return;
     }
 
@@ -422,7 +423,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       setChatTarget(target);
     }
     openedNotificationBookingIdRef.current = initialBookingId;
-  }, [initialBookingId, currentUser, isLoading, bookings, errorMsg]);
+  }, [initialBookingId, initialBookingRequestKey, currentUser, isLoading, bookings, errorMsg]);
 
   useEffect(() => {
     if (currentUser) {

@@ -55,8 +55,6 @@ BEGIN
     END IF;
   END LOOP;
 
-  -- merchant_media is supplied by a legacy baseline excluded from clean replay;
-  -- validate it when that table exists in the test database.
   IF to_regclass('public.merchant_media') IS NOT NULL THEN
     SELECT qual INTO v_qual
     FROM pg_policies
@@ -68,10 +66,23 @@ BEGIN
        OR v_qual NOT ILIKE '%private.is_merchant_business_owner_active%'
        OR v_qual NOT ILIKE '%private.has_merchant_business_access%'
        OR v_qual NOT ILIKE '%private.is_merchant_admin%' THEN
-      RAISE EXCEPTION 'Merchant media public policy must guard owner status and preserve member/Admin access';
+      RAISE EXCEPTION 'Merchant media table policy must guard owner status and preserve member/Admin access';
     END IF;
   END IF;
 
-  RAISE NOTICE 'PASS: public Merchant listings are owner-status guarded; authorized member/Admin paths remain available';
+  SELECT qual INTO v_qual
+  FROM pg_policies
+  WHERE schemaname = 'storage'
+    AND tablename = 'objects'
+    AND policyname = 'merchant_media_storage_public_approved_read';
+
+  IF v_qual IS NULL
+     OR v_qual NOT ILIKE '%private.is_merchant_business_owner_active%'
+     OR v_qual NOT ILIKE '%merchant-media%'
+     OR v_qual NOT ILIKE '%public.merchant_media%' THEN
+    RAISE EXCEPTION 'Public Merchant Storage policy must enforce owner-active visibility for direct media object reads';
+  END IF;
+
+  RAISE NOTICE 'PASS: Merchant listings, media rows and public Storage reads are owner-status guarded; authorized member/Admin paths remain available';
 END;
 $test$;

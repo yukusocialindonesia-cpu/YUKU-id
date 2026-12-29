@@ -67,13 +67,14 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 removed duplicate shortcuts and setup guidance. Merged as `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`; CI reported 7 successful workflows at merge verification. Physical Android QA not performed. | DONE |
 | YUKU-UX-002 | P2 | Member mobile profile/account dashboard quick actions use tall vertical cards for three simple destinations | `src/pages/CustomerProfilePage.tsx`; PR #1925 converts the three mobile quick actions to compact icon-and-label rows while preserving routes. PR CI passed; physical Android QA not performed. | DONE |
 | YUKU-UX-004 | P2 | Professional provider dashboard is vertically long due to seven repeated navigation shortcuts and always-expanded secondary profile/history panels | `src/pages/ProfessionalProviderDashboardPage.tsx`; compact navigation to four functional groups and collapse profile/rekening plus quote/application history without removing controls or changing data flows. Physical Android QA not performed. | IN_PROGRESS |
+| YUKU-UX-005 | P2 | Super Admin overview stays vertically long because four secondary operational indicators are always expanded below the six action queues and three business metrics | `src/pages/AdminPage.tsx`; keep all six action queues and three business metrics visible, collapse only the four secondary indicators behind a native disclosure. Preserve values and navigation. Physical Android QA not performed. | IN_PROGRESS |
 | YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. PR CI passed; physical Android QA not performed. | DONE |
 
 ## Next focused work item
 
-**YUKU-UX-002 — Member account dashboard quick-action density.**
+**YUKU-UX-005 — Super Admin overview secondary indicator density.**
 
-Reason for ordering: the mobile account page placed three oversized quick-action cards above the role menu. Compact the actions without removing routes or changing account access. PR #1925 contains the source change; verify CI and then continue to the Professional, Merchant, and Admin dashboard groups. Do not merge without explicit user approval.
+Root cause confirmed in `src/pages/AdminPage.tsx`: the four secondary monitoring indicators are rendered expanded on every dashboard visit. Keep the six action queues and three business metrics visible; place only the four secondary indicators behind a native disclosure. Preserve their values and destinations. Do not alter finance calculations, data queries, permissions, or role behavior.
 
 **YUKU-SEC-001 — notification privacy payload.**
 

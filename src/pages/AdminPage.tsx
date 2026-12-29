@@ -2094,8 +2094,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               </div>
             </section>
 
-            <section className="space-y-1.5">
-              <h3 className="text-xs font-extrabold text-slate-800">Pantauan tambahan</h3>
+            <details className="group rounded-xl border border-slate-200 bg-white">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 text-xs font-extrabold text-slate-800 [&::-webkit-details-marker]:hidden">
+                <span>Pantauan tambahan</span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-90" />
+              </summary>
+              <div className="border-t border-slate-100 p-2.5">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
                   <span className="block text-[10px] font-semibold leading-tight text-slate-500">Booking aktif</span>
@@ -2118,7 +2122,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                   <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Target: 0</span>
                 </div>
               </div>
-            </section>
+              </div>
+            </details>
 
           </section>
         )}

@@ -1,6 +1,5 @@
 .yuku-activity-icon {
   transform-origin: center;
-  will-change: transform;
 }
 
 .yuku-activity-icon::after {

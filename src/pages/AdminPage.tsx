@@ -1426,9 +1426,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   };
 
   // Super Admin overview uses a server-side, ledger-backed aggregate.
-  const dashboardPaymentReviewCount = dashboardMetrics
-    ? dashboardMetrics.qris_pending_review_count + dashboardMetrics.bank_transfer_pending_review_count
-    : null;
   const dashboardUpdatedLabel = dashboardMetrics?.generated_at
     ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(dashboardMetrics.generated_at))
     : 'Belum tersedia';
@@ -2056,7 +2053,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
                 <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3">
                   <div className="mb-1.5 flex min-h-7 items-center justify-between gap-1.5">
-                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Pesanan selesai</span>
+                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Nilai pesanan selesai</span>
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-700"><DollarSign className="h-3.5 w-3.5" /></span>
                   </div>
                   <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>

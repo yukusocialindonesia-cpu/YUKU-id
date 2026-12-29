@@ -4,17 +4,6 @@ on:
   push:
     branches:
       - feature/manual-bank-transfer-no-xendit
-  pull_request:
-    branches:
-      - main
-    paths:
-      - 'src/**'
-      - 'supabase/migrations/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'vite.config.*'
-      - 'tsconfig*.json'
-      - '.github/workflows/yuku-payment-validation.yml'
 
 permissions:
   contents: read

@@ -8,7 +8,7 @@ BEGIN
   )
   INTO v_def;
 
-  IF v_def !~ 'WHEN ''Kasus Pembatalan Menunggu Keputusan''(::character varying)?[[:space:]]+THEN[[:space:]]+''finance''' THEN
+  IF v_def !~ 'WHEN ''Kasus Pembatalan Menunggu Keputusan''(::character varying)?[[:space:]]+THEN[[:space:]]+''finance''(::text)?' THEN
     RAISE EXCEPTION 'Cancellation case notification is not mapped to Finance permission';
   END IF;
 

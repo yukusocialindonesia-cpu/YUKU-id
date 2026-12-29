@@ -422,7 +422,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
     if (['paid_held_in_escrow', 'confirmed_by_talent', 'in_progress', 'completed', 'disputed_hold'].includes(target.status)) {
       setChatTarget(target);
     }
-    openedNotificationBookingIdRef.current = initialBookingId;
+    openedNotificationBookingIdRef.current = `${initialBookingRequestKey}:${initialBookingId}`;
   }, [initialBookingId, initialBookingRequestKey, currentUser, isLoading, bookings, errorMsg]);
 
   useEffect(() => {

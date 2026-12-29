@@ -1814,6 +1814,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Tampilan Beranda</span>
           </button>
           )}
+          {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('welcome_popup')}
             className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-blue-50 hover:border-blue-200 ${activeTab === 'welcome_popup' ? 'border-blue-600 bg-blue-600 text-white shadow-md' : 'text-slate-700'}`}
@@ -1821,6 +1822,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <Sparkles className={`h-4 w-4 ${activeTab === 'welcome_popup' ? 'text-white' : 'text-blue-600'}`} />
             <span className="text-[10px] font-semibold">Pop-up Sambutan</span>
           </button>
+          )}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('affiliate')}

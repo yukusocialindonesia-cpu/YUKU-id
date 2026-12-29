@@ -387,7 +387,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   }, [availableTabs, activeTab]);
 
   // Load Admin Data
-  const loadAdminData = useCallback(async () => {
+  const loadAdminData = useCallback(async (requestedTab: AdminTab = activeTab) => {
     if (!adminAccess) {
       setIsLoading(false);
       return;
@@ -399,13 +399,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     const canFinance = isSuperAdmin || adminAccess.permissions.includes('finance');
     const canSupport = isSuperAdmin || adminAccess.permissions.includes('support');
 
+    // Load only the data owned by the currently selected Admin destination.
+    const shouldLoadTalent = canTalent && ['talent_verification', 'talents', 'media_moderation'].includes(requestedTab);
+    const shouldLoadFinance = canFinance && ['payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate'].includes(requestedTab);
+    const shouldLoadBooking = canBooking && requestedTab === 'bookings';
+    const shouldLoadSupport = canSupport && ['customer_ktp', 'reports', 'community_moderation'].includes(requestedTab);
+    const shouldLoadOverview = isSuperAdmin && requestedTab === 'overview';
+    const shouldLoadPromos = isSuperAdmin && requestedTab === 'promos';
+
     setIsLoading(true);
     setErrorMessage(null);
     setLoadWarningMessage(null);
     const loadWarnings: string[] = [];
 
     try {
-      if (isSuperAdmin) {
+      if (shouldLoadOverview) {
         const { data: metricsData, error: metricsError } = await supabase.rpc('get_super_admin_dashboard_metrics' as any);
         if (metricsError) {
           setDashboardMetrics(null);
@@ -414,7 +422,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           setDashboardMetrics(metricsData as SuperAdminDashboardMetrics);
           setDashboardMetricsError(null);
         }
-      } else {
+      } else if (!isSuperAdmin) {
         setDashboardMetrics(null);
         setDashboardMetricsError(null);
       }
@@ -422,7 +430,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
       let enrichedBookings: AdminBookingItem[] = [];
 
       // TALENT: profile curation, KTP Talent, service and display-name reviews.
-      if (canTalent) {
+      if (shouldLoadTalent) {
         try {
         const { data: talentRows, error: talentErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('talent_profiles').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
@@ -554,7 +562,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         setTalentServiceHistory([]);
         setPendingIdentityChanges([]);
         }
-      } else {
+      } else if (!canTalent) {
         setTalents([]);
         setPendingTalentServices([]);
         setApprovedTalentServices([]);
@@ -563,7 +571,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
       }
 
       // FINANCE: payout, refunds, customer cancellation cases and affiliate data.
-      if (canFinance) {
+      if (shouldLoadFinance) {
         try {
         const { data: payoutRows, error: payoutErr } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('payout_requests').select('*').eq('beneficiary_kind', 'talent')
@@ -650,14 +658,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         setRefunds([]);
         setCustomerCancellationCases([]);
         }
-      } else {
+      } else if (!canFinance) {
         setPayouts([]);
         setRefunds([]);
         setCustomerCancellationCases([]);
       }
 
       // BOOKING: Admin receives operational fields only; Super Admin keeps full audit data.
-      if (canBooking) {
+      if (shouldLoadBooking) {
         try {
         if (isSuperAdmin) {
           const { data: bookingRows, error: bookingErr } = await fetchAllAdminRows<any>((from, to) =>
@@ -695,12 +703,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         loadWarnings.push(`Booking: ${sectionError?.message || 'gagal dimuat'}`);
         setBookings([]);
         }
-      } else {
+      } else if (!canBooking) {
         setBookings([]);
       }
 
       // SUPPORT: KTP Member and incident reports. KTP query is already role-scoped by RLS.
-      if (canSupport) {
+      if (shouldLoadSupport) {
         try {
         const { data: allIdentityRows, error: identityFetchError } = await fetchAllAdminRows<any>((from, to) =>
           supabase.from('user_identities')
@@ -762,13 +770,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         setCustomerKtps([]);
         setReports([]);
         }
-      } else {
+      } else if (!canSupport) {
         setCustomerKtps([]);
         setReports([]);
       }
 
       // Super Admin-only content and global overview data.
-      if (isSuperAdmin) {
+      if (shouldLoadPromos) {
         const { data: promoRows, error: promoErr } = await fetchAllAdminRows<PromotionRow>((from, to) =>
           supabase.from('promotions').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
         );
@@ -780,7 +788,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           setPromoMigrationMissing(false);
           setPromoPosters((promoRows as PromotionRow[]) || []);
         }
-      } else {
+      } else if (!isSuperAdmin) {
         setPromoPosters([]);
         setDashboardMetrics(null);
         setDashboardMetricsError(null);
@@ -794,7 +802,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     } finally {
       setIsLoading(false);
     }
-  }, [adminAccess]);
+  }, [adminAccess, activeTab]);
 
   useEffect(() => {
     if (isAdminAuthorized && adminAccess) {

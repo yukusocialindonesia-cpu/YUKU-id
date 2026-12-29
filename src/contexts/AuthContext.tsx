@@ -320,24 +320,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }, 0);
     });
 
-    // Muat ulang izin saat pengguna kembali ke tab aplikasi.
-    // Ini membuat perubahan izin/nonaktif Admin segera tercermin tanpa harus logout.
-    const handleWindowFocus = () => {
-      if (!isMounted) return;
+    // Muat ulang status akun dan izin saat aplikasi kembali aktif.
+    // visibilitychange juga mencakup resume WebView Android ketika tab kembali terlihat.
+    const refreshAccessWhenActive = () => {
+      if (!isMounted || document.visibilityState === 'hidden') return;
       const authEventVersion = authEventVersionRef.current;
       void supabase.auth.getSession().then(({ data: { session } }) => {
         if (isMounted && authEventVersionRef.current === authEventVersion) {
           void applySession(session?.user ?? null, true);
         }
       }).catch((error) => {
-        console.error('YUKU: gagal memperbarui izin Admin saat aplikasi aktif', error);
+        console.error('YUKU: gagal memperbarui status akun saat aplikasi aktif', error);
       });
     };
-    window.addEventListener('focus', handleWindowFocus);
+    window.addEventListener('focus', refreshAccessWhenActive);
+    document.addEventListener('visibilitychange', refreshAccessWhenActive);
 
     return () => {
       isMounted = false;
-      window.removeEventListener('focus', handleWindowFocus);
+      window.removeEventListener('focus', refreshAccessWhenActive);
+      document.removeEventListener('visibilitychange', refreshAccessWhenActive);
       subscription.unsubscribe();
     };
   }, [applySession]);

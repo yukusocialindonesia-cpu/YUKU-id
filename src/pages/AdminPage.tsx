@@ -400,10 +400,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     const canSupport = isSuperAdmin || adminAccess.permissions.includes('support');
 
     // Load only the data owned by the currently selected Admin destination.
-    const shouldLoadTalent = canTalent && ['talent_verification', 'talents', 'media_moderation'].includes(requestedTab);
-    const shouldLoadFinance = canFinance && ['payouts', 'refunds', 'qris', 'bank_transfer', 'affiliate'].includes(requestedTab);
+    const shouldLoadTalent = canTalent && ['talent_verification', 'talents'].includes(requestedTab);
+    const shouldLoadFinance = canFinance && ['payouts', 'refunds'].includes(requestedTab);
     const shouldLoadBooking = canBooking && requestedTab === 'bookings';
-    const shouldLoadSupport = canSupport && ['customer_ktp', 'reports', 'community_moderation'].includes(requestedTab);
+    const shouldLoadSupport = canSupport && ['customer_ktp', 'reports'].includes(requestedTab);
     const shouldLoadOverview = isSuperAdmin && requestedTab === 'overview';
     const shouldLoadPromos = isSuperAdmin && requestedTab === 'promos';
 

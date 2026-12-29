@@ -29,6 +29,29 @@ const HIDE_BOTTOM_NAV: string[] = [
   '/aktivasi-admin',
 ];
 
+const HIDE_BOTTOM_NAV_PREFIXES: string[] = [
+  '/dashboard-talent',
+  '/profil-talent',
+  '/dashboard-jasa-profesional',
+  '/merchant-center',
+  '/admin',
+  '/status-pendaftaran-talent',
+];
+
+const SHOW_PUBLIC_FOOTER: string[] = [
+  '/',
+  '/talent',
+  '/komunitas',
+  '/cara-kerja',
+  '/jasa-profesional',
+  '/tentang',
+  '/faq',
+  '/bantuan',
+  '/syarat-ketentuan',
+  '/kebijakan-privasi',
+  '/download',
+];
+
 /**
  * Layout utama. Status login/role dibaca dari AuthContext oleh komponen navigasi.
  * Navbar menangani desktop dan rute mobile non-Beranda; HomePage memiliki
@@ -59,7 +82,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       return currentPath.startsWith(`${detailBasePath}/`);
     }
     return currentPath === route;
-  });
+  }) && !HIDE_BOTTOM_NAV_PREFIXES.some((route) =>
+    currentPath === route || currentPath.startsWith(`${route}/`)
+  );
 
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;
@@ -75,7 +100,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   }, [currentPath]);
 
   const { user, role, isAuthLoading } = useAuth();
-  const isAdminWorkspaceRoute = role === 'admin' && (currentPath === '/admin' || currentPath.startsWith('/admin/'));
+  const showSafetyPledge = currentPath === '/daftar-talent';
+  const showPublicFooter = SHOW_PUBLIC_FOOTER.includes(currentPath);
 
   return (
     <div
@@ -113,15 +139,15 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       <main className="min-w-0 w-full flex-1">
         {children}
-        {!isAuthLoading && !isAdminWorkspaceRoute && role !== 'customer' && currentPath !== '/' && currentPath !== '/register' && currentPath !== '/jasa-profesional' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && !(isNativeApp && currentPath.startsWith('/talent/')) && (
-          <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>
-            <SafetyPledgeBanner compact={currentPath === '/login' || currentPath === '/daftar-talent'} />
-          </div>
+        {showSafetyPledge && (
+          <SafetyPledgeBanner compact />
         )}
       </main>
 
       {/* Footer lengkap hanya untuk desktop; web HP memakai tautan Download di menu agar konten tidak tertutup footer panjang. */}
-      <div className="hidden lg:block"><Footer onNavigate={onNavigate} /></div>
+      {showPublicFooter && (
+        <div className="hidden lg:block"><Footer onNavigate={onNavigate} /></div>
+      )}
 
       {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
     </div>

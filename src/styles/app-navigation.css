@@ -133,12 +133,11 @@ html, body, #root {
   filter: brightness(.94);
 }
 
-/* Browser web: match Android's restrained press feedback without replacing
-   component-owned colors, selected states, or hover transforms. */
+/* Browser web: match Android press feedback without taking ownership of each
+   component's transition declarations. */
 html:not(.native-app) :where(button, a, [role="button"]) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: filter 140ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -164,10 +163,12 @@ html:not(.native-app) :where(button, a, [role="button"]):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .native-app :where(button, a, [role="button"], article) {
+  .native-app :where(button, a, [role="button"], article),
+  html:not(.native-app) :where(button, a, [role="button"]) {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+    filter: none !important;
   }
 }
 

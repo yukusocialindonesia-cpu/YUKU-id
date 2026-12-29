@@ -67,7 +67,7 @@
     ) !important;
   }
 
-    /* Superadmin editor preview shares the hero markup but has compact sizing. */
+  /* Superadmin editor preview shares the hero markup but has compact sizing. */
   .native-android.yuku-home-appearance-preview {
     height: auto !important;
     min-height: 0 !important;
@@ -401,23 +401,10 @@
 
 }
 
-/* Android Beranda: let discovery content use the viewport while scrolling down.
-   The dock returns on upward scroll; other routes and platforms are untouched. */
-@media (max-width: 767px) {
-    }
-
 /* Android Beranda — slimmer bottom dock.
    Keep the five destinations easy to tap while reducing the dock's visual weight. */
 @media (max-width: 767px) {
-  .native-android .yuku-app-shell.yuku-route-home .yuku-app-bottom-nav {
-    left: max(18px, env(safe-area-inset-left, 0px)) !important;
-    right: max(18px, env(safe-area-inset-right, 0px)) !important;
-    inset-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)) !important;
-    padding: 2px 6px !important;
-    border-radius: 18px !important;
-  }
-
-          }
+}
 
 /* First-screen Android Beranda composition:
    search -> main photo banner -> Online/Offline -> compact Jelajah -> Talent Pilihan. */

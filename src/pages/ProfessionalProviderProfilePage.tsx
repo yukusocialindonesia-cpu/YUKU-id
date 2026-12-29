@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { AppRoute } from '../types/navigation';
 import { formatProfessionalRate } from '../lib/professionalServicePricing';
-remove BookNowForm importimport { VerifiedBadge } from '../components/talent/VerifiedBadge';
+import { VerifiedBadge } from '../components/talent/VerifiedBadge';
 
 interface Props {
   providerId: string;
@@ -46,7 +46,6 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
   const [quoteSubmitting, setQuoteSubmitting] = useState(false);
   const [quoteError, setQuoteError] = useState('');
   const [quoteFeedback, setQuoteFeedback] = useState('');
-remove booking state
   useEffect(() => {
     let mounted = true;
     const load = async () => {

@@ -30,7 +30,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
   return (
     <div className="yuku-page-canvas relative isolate w-full min-w-0 overflow-hidden py-5 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-6 sm:mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-5 py-8 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9">
+        <div className="text-center mb-6 sm:mb-10 rounded-[2rem] border border-white/80 bg-white/55 px-4 py-5 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.3)] backdrop-blur-xl sm:px-9 sm:py-8">
           <span className="text-xs font-bold text-[#53169D] tracking-wider uppercase mb-1 block">
             Pusat Informasi & Tanya Jawab
           </span>
@@ -105,7 +105,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Still have questions card */}
-        <div className="bg-slate-50 rounded-[1.75rem] border border-slate-200 ring-0 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_22px_55px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl">
+        <div className="bg-slate-50 rounded-[1.75rem] border border-slate-200 ring-0 p-4 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_22px_55px_-35px_rgba(76,29,149,0.35)] backdrop-blur-xl">
           <div>
             <h3 className="font-bold text-sm text-purple-950">
               Masih Memiliki Pertanyaan Lain?

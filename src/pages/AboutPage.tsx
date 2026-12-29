@@ -13,7 +13,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="yuku-page-canvas relative isolate w-full min-w-0 overflow-hidden py-7 sm:py-12">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         {/* Hero Header */}
-        <div className="text-center mx-auto mb-5 sm:mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-6 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
+        <div className="text-center mx-auto mb-5 sm:mb-8 max-w-3xl rounded-[1.5rem] border border-white/90 bg-white/90 px-4 py-5 shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl sm:px-10 sm:py-9">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white text-[#6819C8] text-xs font-bold rounded-full mb-5 border border-slate-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-purple-700" />
             <span>Kisah & Visi Kami</span>
@@ -46,7 +46,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-gradient-to-br from-[#1E0938] via-[#321052] to-[#6421A0] rounded-2xl p-5 sm:rounded-[2rem] sm:p-9 text-white shadow-[0_28px_65px_-24px_rgba(30,9,56,0.55)] ring-1 ring-white/15 relative overflow-hidden">
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#1E0938] via-[#321052] to-[#6421A0] rounded-2xl p-4 sm:rounded-[2rem] sm:p-9 text-white shadow-[0_28px_65px_-24px_rgba(30,9,56,0.55)] ring-1 ring-white/15 relative overflow-hidden">
             <div className="relative z-10 space-y-6">
               <BrandLogo size="lg" showTagline={true} inverted={true} />
               <div className="space-y-3 pt-4 border-t border-purple-300/30 text-sm text-purple-100 leading-relaxed">
@@ -69,7 +69,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         {/* 4 Pillars of Values */}
         <div className="mb-8 sm:mb-16">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E0938]">
               Pilar Nilai Utama Kami
             </h2>

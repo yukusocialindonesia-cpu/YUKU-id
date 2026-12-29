@@ -32,7 +32,7 @@ USING (
     AND private.is_merchant_business_owner_active(id)
   )
   OR private.has_merchant_business_access(id)
-  OR private.has_merchant_business_invitation(id)
+  OR (private.is_current_user_active() AND private.has_merchant_business_invitation(id))
   OR private.is_merchant_admin()
 );
 

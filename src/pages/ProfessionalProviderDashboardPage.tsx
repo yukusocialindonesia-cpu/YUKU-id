@@ -268,7 +268,9 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
           {label:'Pesanan & booking',target:'project-orders'},
           {label:'Permintaan penawaran',target:'quote-requests'},
           {label:'Layanan saya',target:'my-listings'},
-          {label:'Profil & rekening',target:'profile-photo'},
+          {label:'Foto profil',target:'profile-photo'},
+          {label:'Status profil',target:'profile-status'},
+          ...(profile?.review_status === 'approved' ? [{label:'Rekening pencairan',target:'provider-payout'}] : []),
           {label:'Riwayat pengajuan',target:'application-history'},
         ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-11 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
       </nav>
@@ -297,7 +299,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
 
       <section id="profile-status" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold text-slate-900">Status profil profesional</h2><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${statusTone(profile?.review_status || 'pending')}`}>{statusLabel[profile?.review_status || ''] || (profile ? profile.review_status : 'Belum dibuat')}</span></div>
-        <div className="mt-3 flex items-start gap-2 text-xs text-slate-600"><ShieldCheck className="h-4 w-4 shrink-0 text-violet-700"/><span>{profile?.is_profile_complete ? 'Data profil utama sudah lengkap.' : 'Profil belum lengkap. Lengkapi data melalui halaman pengajuan.'} Perubahan nama, foto, kota, headline, atau bio dapat memicu pemeriksaan ulang oleh Admin.</span></div>
+        <div className="mt-3 flex items-start gap-2 text-xs text-slate-600"><ShieldCheck className="h-4 w-4 shrink-0 text-violet-700"/><span>{profile?.is_profile_complete ? 'Data profil utama sudah lengkap.' : 'Profil belum lengkap. Lengkapi data melalui halaman pengajuan.'} Foto profil diperbarui langsung setelah disimpan. Perubahan nama, kota, judul keahlian, dan bio dikirim sebagai usulan serta baru tampil di profil publik setelah disetujui Admin.</span></div>
         <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
       </section>
 

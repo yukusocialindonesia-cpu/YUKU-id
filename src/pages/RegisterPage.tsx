@@ -263,6 +263,11 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           </div>
         )}
 
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#E9DDF3] bg-[#FAF7FD] px-3 py-2.5 text-[11px] leading-relaxed text-slate-600">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6819C8]" />
+          <p>YUKU mengutamakan ruang pertemanan yang aman, di ruang publik, dan saling menghormati.</p>
+        </div>
+
         {/* Footer Link */}
         <div className="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
           {isMerchantOnboarding ? 'Sudah punya akun YUKU?' : 'Sudah punya akun?'}{' '}

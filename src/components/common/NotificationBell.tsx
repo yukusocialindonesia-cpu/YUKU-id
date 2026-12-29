@@ -403,6 +403,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
   );
 
   const getTargetRoute = (item: NotificationRow): AppRoute | null => {
+    const bookingId = typeof item.metadata?.booking_id === 'string'
+      ? item.metadata.booking_id
+      : null;
+    if (bookingId && (item.type === 'booking_update' || item.type === 'payment_status')) {
+      return '/riwayat-booking';
+    }
+
     const metaRoute = item.metadata?.route;
     if (typeof metaRoute === 'string' && metaRoute.startsWith('/')) {
       return metaRoute as AppRoute;

@@ -2090,7 +2090,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                   <div className="min-w-0">
                     <div className="mb-1 text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Dana masih ditahan</div>
                     <p className="text-lg font-black leading-tight tabular-nums text-violet-800">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
-                    <p className="mt-1 text-[10px] leading-snug text-slate-500">Pembayaran belum dilepas</p>
+                    <p className="mt-1 text-[10px] leading-snug text-slate-500">Termasuk dana booking sengketa</p>
                   </div>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
                 </article>

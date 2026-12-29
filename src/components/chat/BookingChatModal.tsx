@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ImagePlus, Loader2, X } from 'lucide-react';
 import { YukuIcon } from '../common/YukuIcon';
 import { supabase } from '../../lib/supabase';
+import { useAuth } from '../../contexts/AuthContext';
 import { BookingMessageRow } from '../../types/database';
 import { acquireBodyScrollLock } from '../../utils/bodyScrollLock';
 import { getIndonesiaTimezone, getIndonesiaTimeLabel, formatZonedDateTime } from '../../utils/indonesiaTimezones';
@@ -114,6 +115,8 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   partnerRoleLabel,
   partnerAvatar,
 }) => {
+  const { accountStatus } = useAuth();
+  const canUseBookingChat = accountStatus === 'active';
   const [messages, setMessages] = useState<UiChatMessage[]>([]);
   const [isLoadingMessages, setIsLoadingMessages] = useState(true);
   const [migrationMissing, setMigrationMissing] = useState(false);
@@ -265,7 +268,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   }, [isOpen, booking, onClose]);
 
   useEffect(() => {
-    if (!isOpen || !booking?.id || !currentUserId || !CHAT_VISIBLE_STATUSES.includes(booking.status as (typeof CHAT_VISIBLE_STATUSES)[number])) return;
+    if (!isOpen || !booking?.id || !currentUserId || !canUseBookingChat || !CHAT_VISIBLE_STATUSES.includes(booking.status as (typeof CHAT_VISIBLE_STATUSES)[number])) return;
 
     setMessages([]);
     setDraft('');
@@ -369,12 +372,12 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [isOpen, booking?.id, booking?.status, currentUserId, loadMessages, markIncomingAsRead, resolveMessageImage, scrollToBottom]);
+  }, [isOpen, booking?.id, booking?.status, currentUserId, canUseBookingChat, loadMessages, markIncomingAsRead, resolveMessageImage, scrollToBottom]);
 
   const emitTypingStatus = useCallback(
     (isTyping: boolean) => {
       const channel = channelRef.current;
-      if (!channel) return;
+      if (!channel || !canUseBookingChat) return;
       const now = Date.now();
       if (isTyping && now - lastTypingEmitRef.current < 1200) return;
       lastTypingEmitRef.current = now;
@@ -385,12 +388,12 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
         payload: { user_id: currentUserId, is_typing: isTyping },
       });
     },
-    [currentUserId]
+    [currentUserId, canUseBookingChat]
   );
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!booking || !currentUserId || isSending || !CHAT_SENDABLE_STATUSES.includes(booking.status as (typeof CHAT_SENDABLE_STATUSES)[number])) return;
+    if (!booking || !currentUserId || !canUseBookingChat || isSending || !CHAT_SENDABLE_STATUSES.includes(booking.status as (typeof CHAT_SENDABLE_STATUSES)[number])) return;
 
     const cleanText = draft.trim();
     if (!cleanText && !selectedImage) return;
@@ -493,7 +496,7 @@ export const BookingChatModal: React.FC<BookingChatModalProps> = ({
   };
 
   if (!isOpen || !booking || !CHAT_VISIBLE_STATUSES.includes(booking.status as (typeof CHAT_VISIBLE_STATUSES)[number])) return null;
-  const isReadOnlyChat = ['completed', 'disputed_hold'].includes(booking.status);
+  const isReadOnlyChat = !canUseBookingChat || ['completed', 'disputed_hold'].includes(booking.status);
 
   const scheduleTimezone = getIndonesiaTimezone(booking.talent_city);
   const scheduleText = scheduleTimezone

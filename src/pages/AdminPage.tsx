@@ -1946,9 +1946,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {activeTab === 'activity_logs' && isSuperAdmin && <AdminAuditLogPanel />}
-        {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
+        {activeTab === 'media_moderation' && canAccess('talent') && <TalentMediaModerationPanel />}
 
-        {activeTab === 'talent_verification' && (
+        {activeTab === 'talent_verification' && canAccess('talent') && (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -1978,7 +1978,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'talents' && (
+        {activeTab === 'talents' && canAccess('talent') && (
           <div className="space-y-6">
             <section className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-black text-slate-900">Pengajuan layanan baru <span className="ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-black text-amber-800">{pendingTalentServices.length}</span></h3><p className="text-xs text-slate-500">Periksa detail layanan sebelum menyetujui. Layanan belum tampil di Jelajah sampai disetujui.</p></div><button type="button" onClick={() => loadAdminData()} disabled={isLoading} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 disabled:opacity-50"><RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />Muat ulang</button></div>{serviceQueueError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">Antrean layanan gagal dimuat: {serviceQueueError}. Tekan “Muat ulang” atau periksa izin Admin Talent.</div>}
@@ -1996,12 +1996,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'qris' && <QrisAdminPanel />}
-        {activeTab === 'bank_transfer' && <BankTransferAdminPanel />}
-        {activeTab === 'branding' && <BrandingAdminPanel />}
+        {activeTab === 'qris' && canAccess('finance') && <QrisAdminPanel />}
+        {activeTab === 'bank_transfer' && canAccess('finance') && <BankTransferAdminPanel />}
+        {activeTab === 'branding' && isSuperAdmin && <BrandingAdminPanel />}
         {activeTab === 'home_appearance' && isSuperAdmin && <HomeAppearanceAdminPanel />}
         {activeTab === 'welcome_popup' && isSuperAdmin && <WelcomePopupAdminPanel />}
-        {activeTab === 'affiliate' && <AffiliateAdminPanel />}
+        {activeTab === 'affiliate' && canAccess('finance') && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
         {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel onAccountsChanged={loadAdminData} />}
         {activeTab === 'activity_categories' && isSuperAdmin && <ActivityCategoryAdminPanel />}
@@ -2132,7 +2132,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 2: PAYOUT REQUESTS APPROVAL */}
-        {activeTab === 'payouts' && (
+        {activeTab === 'payouts' && canAccess('finance') && (
           <div className="space-y-4">
             <TalentPayoutDestinationPanel mode="finance" />
             <ProfessionalPayoutDestinationPanel mode="finance" />
@@ -2336,7 +2336,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB: REFUND REQUESTS */}
-        {activeTab === 'refunds' && (
+        {activeTab === 'refunds' && canAccess('finance') && (
           <div className="space-y-4">
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
               Refund saat ini diproses manual di dashboard provider/bank. Tandai selesai hanya setelah dana benar-benar dikembalikan dan referensinya tersedia.
@@ -2473,7 +2473,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 3: BOOKINGS & ESCROW AUDIT */}
-        {activeTab === 'bookings' && (
+        {activeTab === 'bookings' && canAccess('booking') && (
           <div className="space-y-4">
             <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
               <div className="p-3 sm:p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
@@ -2576,7 +2576,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 4: CUSTOMER KTP VERIFICATION */}
-        {activeTab === 'customer_ktp' && (
+        {activeTab === 'customer_ktp' && canAccess('support') && (
           <div className="space-y-4">
             {customerKtps.length === 0 ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2 p-6">
@@ -2708,7 +2708,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 5: INCIDENT REPORTS & DISPUTE MODERATION */}
-        {activeTab === 'reports' && (
+        {activeTab === 'reports' && canAccess('support') && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               {[
@@ -2806,10 +2806,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'community_moderation' && <CommunityModerationPanel />}
+        {activeTab === 'community_moderation' && canAccess('support') && <CommunityModerationPanel />}
 
         {/* TAB 6: BANNER PROMOSI BERSAMA BERANDA DAN JELAJAH */}
-        {activeTab === 'promos' && (
+        {activeTab === 'promos' && isSuperAdmin && (
           <div className="space-y-6">
             {promoMigrationMissing && (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2.5">

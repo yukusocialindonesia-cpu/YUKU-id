@@ -22,7 +22,6 @@ import {
   ChevronRight,
   ExternalLink,
   Ban,
-  FileCheck,
   ShieldAlert,
   Plus,
   Trash2,

@@ -12,7 +12,7 @@ import { AppRoute } from '../types/navigation';
 
 interface MainLayoutProps {
   currentPath: string;
-  onNavigate: (path: AppRoute) => void;
+  onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
   children: React.ReactNode;
 }
 

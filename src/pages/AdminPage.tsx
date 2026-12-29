@@ -903,7 +903,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     if (decision === 'refund_customer') {
       adminNotes = window.prompt(`Catatan keputusan refund ${amountLabel}. Pastikan dana sudah benar-benar dikembalikan melalui provider/bank. Masukkan alasan:`, '') || '';
       if (!adminNotes.trim()) return;
-      const methodChoice = window.prompt('Pilih metode pengembalian dana:\\n1 = Transfer bank\\n2 = Provider pembayaran', '1');
+      const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
       if (methodChoice !== '1' && methodChoice !== '2') return;
       refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
       providerRefundId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';

@@ -2202,22 +2202,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
 
-          <section className="overflow-hidden rounded-2xl border border-purple-100 bg-white" aria-label="Pengelolaan Talent">
-            {[
-              { label: 'Galeri', description: 'Foto dan media profil', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media') },
-              { label: 'Pesanan', description: 'Kelola permintaan booking', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings') },
-              { label: 'Jadwal', description: availabilitySlots.length > 0 ? 'Sudah diatur' : 'Atur waktu ketersediaan', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability') },
-              { label: 'Pendapatan', description: 'Lihat saldo dan pencairan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts') },
-              { label: 'Pengaturan Profil', description: profileBasicsComplete ? 'Profil sudah lengkap' : 'Lengkapi informasi Talent', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile') },
-              { label: 'Layanan', description: activeApprovedServiceCount > 0 ? `${activeApprovedServiceCount} layanan disetujui` : 'Ajukan layanan untuk disetujui', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services') },
-            ].map((item) => (
-              <button key={item.label} type="button" onClick={item.action} className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-purple-50/60">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]">{item.icon}</span>
-                <span className="min-w-0 flex-1"><strong className="block text-xs font-bold text-slate-900">{item.label}</strong><span className="mt-0.5 block text-[10px] leading-tight text-slate-500">{item.description}</span></span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
-              </button>
-            ))}
-          </section>
           {/* Safety commitments remain in the dedicated Keamanan tab; avoid a duplicate overview card. */}
 
         </section>

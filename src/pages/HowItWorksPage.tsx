@@ -134,7 +134,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
-            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-4 sm:p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>1. Wajib Ruang Publik</span>
@@ -144,7 +144,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               </p>
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-4 sm:p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>2. Nol Toleransi Seksual</span>
@@ -154,7 +154,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
               </p>
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
+            <div className="space-y-2 rounded-2xl border border-[#E7E7EB] bg-white p-4 sm:p-5 shadow-[0_14px_35px_-28px_rgba(76,29,149,0.35)]">
               <div className="font-bold text-purple-950 text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-purple-700" />
                 <span>3. Verifikasi Usia 18+</span>
@@ -167,7 +167,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
         </div>
 
         {/* Action Banner */}
-        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-5 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
+        <div className="rounded-2xl border border-white/20 bg-gradient-to-br from-[#3D1174] via-[#53169D] to-[#6819C8] p-4 text-center text-white shadow-[0_30px_75px_-28px_rgba(76,29,149,0.5)] ring-1 ring-white/20 sm:rounded-[2rem] sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
             Mulai Temukan Teman Aktivitasmu!
           </h2>

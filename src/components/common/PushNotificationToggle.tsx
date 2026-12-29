@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BellRing, BellOff, Loader2 } from 'lucide-react';
 import { disableYukuPush, enableYukuPush, getYukuPushStatus } from '../../lib/webPush';
 import { disableNativeYukuPush, enableNativeYukuPush, getNativePushStatus, isNativePushPlatform } from '../../lib/nativePush';
@@ -11,21 +11,31 @@ export const PushNotificationToggle: React.FC = () => {
   const [status, setStatus] = useState<PushStatus>('checking');
   const [isBusy, setIsBusy] = useState(false);
   const [message, setMessage] = useState('');
-
-  const refreshStatus = async () => {
-    const next = isNativePushPlatform() ? await getNativePushStatus() : await getYukuPushStatus();
-    setStatus(next);
-  };
+  const currentUserIdRef = useRef<string | null>(user?.id ?? null);
+  const statusRequestRef = useRef(0);
+  currentUserIdRef.current = user?.id ?? null;
 
   useEffect(() => {
-    if (isAuthLoading || !isAuthenticated || !user?.id) {
+    const requestId = ++statusRequestRef.current;
+    const accountId = user?.id ?? null;
+    setMessage('');
+    setIsBusy(false);
+
+    if (isAuthLoading || !isAuthenticated || !accountId) {
       setStatus('checking');
       return;
     }
+
     let active = true;
     setStatus('checking');
     void (isNativePushPlatform() ? getNativePushStatus() : getYukuPushStatus()).then((next) => {
-      if (active) setStatus(next);
+      if (
+        active &&
+        statusRequestRef.current === requestId &&
+        currentUserIdRef.current === accountId
+      ) {
+        setStatus(next);
+      }
     });
     return () => {
       active = false;
@@ -33,14 +43,22 @@ export const PushNotificationToggle: React.FC = () => {
   }, [isAuthLoading, isAuthenticated, user?.id]);
 
   const handleToggle = async () => {
-    if (isBusy) return;
+    const accountId = user?.id;
+    if (isBusy || !accountId) return;
+
+    const requestId = ++statusRequestRef.current;
     setIsBusy(true);
     setMessage('');
     try {
       const result = isNativePushPlatform()
         ? (status === 'enabled' ? await disableNativeYukuPush() : await enableNativeYukuPush())
         : (status === 'enabled' ? await disableYukuPush() : await enableYukuPush());
-      await refreshStatus();
+      const nextStatus = isNativePushPlatform() ? await getNativePushStatus() : await getYukuPushStatus();
+
+      // A slow device/server response from the previous account must never
+      // overwrite the notification state shown for the newly active account.
+      if (statusRequestRef.current !== requestId || currentUserIdRef.current !== accountId) return;
+      setStatus(nextStatus);
       setMessage(
         result.ok
           ? (result.message.includes('dinonaktifkan')
@@ -49,9 +67,13 @@ export const PushNotificationToggle: React.FC = () => {
           : result.message,
       );
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Terjadi kesalahan. Coba lagi.');
+      if (statusRequestRef.current === requestId && currentUserIdRef.current === accountId) {
+        setMessage(error instanceof Error ? error.message : 'Terjadi kesalahan. Coba lagi.');
+      }
     } finally {
-      setIsBusy(false);
+      if (statusRequestRef.current === requestId && currentUserIdRef.current === accountId) {
+        setIsBusy(false);
+      }
     }
   };
 

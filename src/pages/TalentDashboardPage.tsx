@@ -2181,7 +2181,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
               <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl bg-[#7024C9] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">Tarik Saldo <ChevronRight className="h-4 w-4" /></button>
             </div>
-            <button type="button" onClick={() => openDashboardTab('payouts')} className="mt-2 flex min-h-9 w-full items-center justify-between border-t border-slate-100 pt-2 text-left text-[11px] font-semibold text-[#6819C8]"><span>Lihat pendapatan, dana proses & riwayat pencairan</span><ChevronRight className="h-4 w-4 shrink-0" /></button>
           </section>
 
           <div className="grid grid-cols-2 gap-2">
@@ -2207,10 +2206,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             {[
               { label: 'Galeri', description: 'Foto dan media profil', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media') },
               { label: 'Pesanan', description: 'Kelola permintaan booking', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings') },
-              { label: 'Jadwal', description: 'Atur waktu ketersediaan', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability') },
-              { label: 'Pendapatan', description: 'Saldo dan riwayat pencairan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts') },
-              { label: 'Pengaturan Profil', description: 'Ubah informasi Talent', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile') },
-              { label: 'Layanan', description: 'Atur layanan yang ditawarkan', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services') },
+              { label: 'Jadwal', description: availabilitySlots.length > 0 ? 'Sudah diatur' : 'Atur waktu ketersediaan', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability') },
+              { label: 'Pendapatan', description: 'Lihat saldo dan pencairan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts') },
+              { label: 'Pengaturan Profil', description: profileBasicsComplete ? 'Profil sudah lengkap' : 'Lengkapi informasi Talent', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile') },
+              { label: 'Layanan', description: activeApprovedServiceCount > 0 ? `${activeApprovedServiceCount} layanan disetujui` : 'Ajukan layanan untuk disetujui', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services') },
             ].map((item, index) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-purple-50/60">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]">{item.icon}</span>
@@ -2307,45 +2306,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           </div>
         </div>
 
-        {/* Approved Talent: show setup guidance only while setup is incomplete */}
-        {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&
-          !dataLoadWarnings.some((warning) => warning.includes('Daftar layanan') || warning.includes('Jadwal ketersediaan')) && (
-        <section className="rounded-2xl border border-purple-100 bg-[#FBF9FE] p-2.5 shadow-sm sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-xs font-extrabold text-slate-900 sm:text-base">Lengkapi pengaturan Talent</h2>
-              <p className="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Agar profil dan layanan bisa dipesan Member.</p>
-            </div>
-            <span className="shrink-0 rounded-full bg-purple-100 px-2 py-1 text-[10px] font-bold text-[#6819C8]">3 langkah</span>
-          </div>
-          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
-            <button type="button" onClick={() => openDashboardTab('services')} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
-                {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
-              </span>
-              <strong className="text-[10px] leading-tight text-slate-900">Layanan</strong>
-              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{activeApprovedServiceCount > 0 ? 'Aktif & disetujui' : 'Perlu diajukan'}</span>
-            </button>
-            <button type="button" onClick={() => openDashboardTab('availability')} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
-                {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
-              </span>
-              <strong className="text-[10px] leading-tight text-slate-900">Jadwal</strong>
-              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{availabilitySlots.length > 0 ? 'Sudah diatur' : 'Atur ketersediaan'}</span>
-            </button>
-            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
-                {profileBasicsComplete ? <CheckCircle2 className="h-4 w-4" /> : <User className="h-4 w-4" />}
-              </span>
-              <strong className="text-[10px] leading-tight text-slate-900">Profil</strong>
-              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{profileBasicsComplete ? 'Sudah lengkap' : 'Lengkapi data'}</span>
-            </button>
-          </div>
-          <p className="mt-2 text-[9px] leading-snug text-slate-500">
-            Layanan baru hanya bisa dipesan setelah disetujui dan diaktifkan Admin.
-          </p>
-        </section>
-        )}
+
 
         {/* Navigasi dikelompokkan agar sepuluh fitur Talent mudah ditemukan di layar HP. */}
         {(() => {

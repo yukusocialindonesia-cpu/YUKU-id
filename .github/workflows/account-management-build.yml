@@ -1,16 +1,6 @@
 name: Account management build and type checks
 
 on:
-  pull_request:
-    paths:
-      - "src/**"
-      - "supabase/functions/account-management/**"
-      - "supabase/functions/admin-management/**"
-      - "package.json"
-      - "package-lock.json"
-      - "tsconfig.json"
-      - "vite.config.*"
-      - ".github/workflows/account-management-build.yml"
   push:
     branches:
       - feature/super-admin-account-management

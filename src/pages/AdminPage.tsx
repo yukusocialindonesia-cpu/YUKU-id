@@ -1890,7 +1890,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-purple-600">Pusat Kendali YUKU</p>
                 <h2 className="text-base font-black text-slate-900 sm:text-lg">
                   {({
-                    talents: 'Kelola Layanan',
+                    talent_verification: 'Verifikasi Talent',
+                  talents: 'Kelola Layanan',
                     customer_ktp: 'Verifikasi KTP Member',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',
@@ -1899,6 +1900,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     promos: 'Banner Promosi',
                     qris: 'QRIS & Verifikasi',
                     bank_transfer: 'Transfer Bank',
+                    home_appearance: 'Tampilan Beranda',
                     branding: 'Logo & Branding',
                     welcome_popup: 'Pop-up Sambutan',
                     affiliate: 'Affiliate',

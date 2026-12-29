@@ -133,21 +133,90 @@ Deno.serve(async (req: Request) => {
         return json({ success: false, blocked: isSafetyBlock, error: message }, isSafetyBlock ? 200 : 409);
       }
 
-      let storageCleanupWarning: string | null = null;
+      const cleanupFailures: string[] = [];
       const storageCleanup = purgeResult.storage_cleanup;
+
+      // Remove only user-owned presentation/media files. Never sweep payment,
+      // payout, project-deliverable, chat, or business evidence buckets.
+      const removeUserFolder = async (bucket: string) => {
+        const prefix = `${targetUserId}/`;
+        const pageSize = 100;
+        let offset = 0;
+        const paths: string[] = [];
+
+        while (true) {
+          const { data, error: listError } = await serviceClient.storage
+            .from(bucket)
+            .list(targetUserId, { limit: pageSize, offset, sortBy: { column: 'name', order: 'asc' } });
+          if (listError) throw listError;
+          const entries = data || [];
+          for (const entry of entries) {
+            // Storage list returns folders without an id; recursively enumerate them.
+            if (!entry.id && !entry.metadata) {
+              const nestedPrefix = `${prefix}${entry.name}/`;
+              const nested = await listUserFolderObjects(bucket, nestedPrefix);
+              paths.push(...nested);
+            } else {
+              paths.push(`${prefix}${entry.name}`);
+            }
+          }
+          if (entries.length < pageSize) break;
+          offset += entries.length;
+        }
+
+        for (let index = 0; index < paths.length; index += 100) {
+          const batch = paths.slice(index, index + 100).filter((path) => path.startsWith(prefix));
+          if (batch.length === 0) continue;
+          const { error: removeError } = await serviceClient.storage.from(bucket).remove(batch);
+          if (removeError) throw removeError;
+        }
+      };
+
+      const listUserFolderObjects = async (bucket: string, prefix: string): Promise<string[]> => {
+        const folder = prefix.replace(/\/$/, '');
+        const { data, error } = await serviceClient.storage
+          .from(bucket)
+          .list(folder, { limit: 1000, offset: 0, sortBy: { column: 'name', order: 'asc' } });
+        if (error) throw error;
+        const objects: string[] = [];
+        for (const entry of data || []) {
+          if (!entry.id && !entry.metadata) {
+            objects.push(...await listUserFolderObjects(bucket, `${prefix}${entry.name}/`));
+          } else {
+            objects.push(`${prefix}${entry.name}`);
+          }
+        }
+        return objects;
+      };
+
+      // Exact identity paths are returned by the transactional purge RPC.
       if (storageCleanup?.bucket && Array.isArray(storageCleanup.paths) && storageCleanup.paths.length > 0) {
-        const { error: storageError } = await serviceClient.storage
-          .from(storageCleanup.bucket)
-          .remove(storageCleanup.paths.filter((path: unknown): path is string => typeof path === 'string' && path.length > 0));
-        if (storageError) storageCleanupWarning = ' Dokumen identitas di penyimpanan perlu dibersihkan manual.';
+        const paths = storageCleanup.paths.filter((path: unknown): path is string =>
+          typeof path === 'string' && path.length > 0 && !path.startsWith('/') && !path.includes('..'),
+        );
+        const { error: identityStorageError } = await serviceClient.storage.from(storageCleanup.bucket).remove(paths);
+        if (identityStorageError) cleanupFailures.push('ktp-documents');
       }
+
+      for (const bucket of ['avatars', 'portfolios', 'talent-media']) {
+        try {
+          await removeUserFolder(bucket);
+        } catch (_cleanupError) {
+          cleanupFailures.push(bucket);
+        }
+      }
+
+      const storageCleanupWarning = cleanupFailures.length > 0
+        ? ` File pribadi pada bucket ${cleanupFailures.join(', ')} perlu dibersihkan ulang oleh Admin.`
+        : '';
 
       return json({
         success: true,
         message: storageCleanupWarning
           ? `Akun ${target.email} berhasil dianonimkan dan riwayat tetap tersimpan.${storageCleanupWarning}`
-          : `Akun ${target.email} berhasil dianonimkan. Login dinonaktifkan dan riwayat transaksi tetap tersimpan.`,
-        partial: Boolean(storageCleanupWarning),
+          : `Akun ${target.email} berhasil dianonimkan. File identitas dan media profil pribadi telah dibersihkan; bukti transaksi tetap dipertahankan.`,
+        partial: cleanupFailures.length > 0,
+        storageCleanupFailures: cleanupFailures,
       });
     }
 

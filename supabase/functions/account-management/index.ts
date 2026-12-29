@@ -139,7 +139,7 @@ Deno.serve(async (req: Request) => {
       // Remove only user-owned presentation/media files. Never sweep payment,
       // payout, project-deliverable, chat, or business evidence buckets.
       const listUserFolderObjects = async (bucket: string, prefix: string): Promise<string[]> => {
-        const folder = prefix.replace(/\\/$/, '');
+        const folder = prefix.replace(/\/$/, '');
         const objects: string[] = [];
         const pageSize = 100;
         let offset = 0;

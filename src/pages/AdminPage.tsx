@@ -1738,7 +1738,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Refund & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
           </button>
           )}
-          {(canAccess('booking') || canAccess('support') || canAccess('finance') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('qris')}
@@ -1772,6 +1771,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Affiliate</span>
           </button>
           )}
+          {(canAccess('booking') || canAccess('support') || canAccess('finance') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>}
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}

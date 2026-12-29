@@ -2172,40 +2172,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <ChevronRight className="h-5 w-5 shrink-0" />
           </button>
 
-          <section className="yuku-talent-finance-card rounded-2xl border border-purple-100 bg-white p-2.5 shadow-[0_6px_18px_-16px_rgba(76,29,149,.25)]">
+          <section className="yuku-talent-finance-card rounded-2xl border border-purple-100 bg-white px-3 py-2.5 shadow-sm">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><CreditCard className="h-4 w-4" /></span>
-                <div className="min-w-0">
-                  <h2 className="text-sm font-extrabold text-slate-900">Keuangan</h2>
-                  <p className="text-[11px] text-slate-500">Ringkasan saldo dan pendapatan</p>
-                </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-slate-500">Saldo siap dicairkan</p>
+                <strong className="mt-0.5 block break-words text-xl font-black leading-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
+                <p className="mt-0.5 text-[10px] text-slate-500">Minimum pencairan Rp100.000</p>
               </div>
-              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl bg-[#7024C9] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">
-                Tarik Saldo <ChevronRight className="h-4 w-4" />
-              </button>
+              <button type="button" onClick={() => setIsPayoutModalOpen(true)} disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl bg-[#7024C9] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">Tarik Saldo <ChevronRight className="h-4 w-4" /></button>
             </div>
-            <div className="mt-2 rounded-xl bg-[#F8F4FC] p-2">
-              <span className="block text-xs font-semibold text-slate-500">Saldo siap dicairkan</span>
-              <strong className="mt-1 block break-words text-[clamp(1.2rem,5vw,1.3rem)] font-black leading-tight tracking-tight text-[#7024C9] tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(availableBalance)}</strong>
-              <span className="mt-1 block text-[11px] leading-snug text-slate-500">Minimum pencairan Rp100.000.</span>
-            </div>
-            <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-              <div className="min-w-0 rounded-xl border border-slate-100 p-2">
-                <span className="block text-[11px] font-semibold leading-snug text-slate-500">Total Pendapatan</span>
-                <strong className="mt-1 block break-words text-base font-extrabold leading-tight text-slate-900 tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(totalEarnedShare)}</strong>
-                <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dari {bookingsDataUnavailable ? '—' : completedBookings.length} order selesai</span>
-              </div>
-              <div className="min-w-0 rounded-xl border border-slate-100 p-2">
-                <span className="block text-[11px] font-semibold leading-snug text-slate-500">Dana dalam proses</span>
-                <strong className="mt-1 block break-words text-base font-extrabold leading-tight text-slate-900 tabular-nums">{financialDataUnavailable ? '—' : formatRupiah(escrowBalance)}</strong>
-                <span className="mt-1 block text-[10px] leading-snug text-slate-500">Dana pesanan yang masih ditahan</span>
-              </div>
-            </div>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-1.5 text-[11px]">
-              <span className="text-slate-500">Total dicairkan</span>
-              <strong className="font-bold text-emerald-700 tabular-nums">{payoutDataUnavailable ? '—' : formatRupiah(totalPaidOut)}</strong>
-            </div>
+            <button type="button" onClick={() => openDashboardTab('payouts')} className="mt-2 flex min-h-9 w-full items-center justify-between border-t border-slate-100 pt-2 text-left text-[11px] font-semibold text-[#6819C8]"><span>Lihat pendapatan, dana proses & riwayat pencairan</span><ChevronRight className="h-4 w-4 shrink-0" /></button>
           </section>
 
           <div className="grid grid-cols-2 gap-2">
@@ -2227,22 +2203,22 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-x-2 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
+          <section className="overflow-hidden rounded-2xl border border-purple-100 bg-white" aria-label="Pengelolaan Talent">
             {[
-              { label: 'Galeri', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media'), tone: 'pink' },
-              { label: 'Pesanan', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings'), tone: 'blue' },
-              { label: 'Jadwal Hari Ini', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability'), tone: 'orange' },
-              { label: 'Pendapatan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts'), tone: 'teal' },
-              { label: 'Pengaturan', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile'), tone: 'slate' },
-              { label: 'Layanan', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services'), tone: 'violet' },
-            ].map((item) => (
-              <button key={item.label} type="button" onClick={item.action} className="flex min-w-0 flex-col items-center gap-1 rounded-xl border border-purple-100 bg-white px-1 py-1.5 text-center shadow-[0_3px_10px_-10px_rgba(76,29,149,.3)] transition-transform active:scale-[.98]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7024C9] text-white shadow-sm">{item.icon}</span>
-                <span className="min-h-6 w-full whitespace-normal text-[10px] font-semibold leading-tight text-slate-800 [overflow-wrap:normal]">{item.label}</span>
+              { label: 'Galeri', description: 'Foto dan media profil', icon: <ImageIcon className="h-5 w-5" />, action: () => openDashboardTab('media') },
+              { label: 'Pesanan', description: 'Kelola permintaan booking', icon: <Calendar className="h-5 w-5" />, action: () => openDashboardTab('bookings') },
+              { label: 'Jadwal', description: 'Atur waktu ketersediaan', icon: <Clock className="h-5 w-5" />, action: () => openDashboardTab('availability') },
+              { label: 'Pendapatan', description: 'Saldo dan riwayat pencairan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts') },
+              { label: 'Pengaturan Profil', description: 'Ubah informasi Talent', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile') },
+              { label: 'Layanan', description: 'Atur layanan yang ditawarkan', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services') },
+            ].map((item, index) => (
+              <button key={item.label} type="button" onClick={item.action} className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-purple-50/60">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]">{item.icon}</span>
+                <span className="min-w-0 flex-1"><strong className="block text-xs font-bold text-slate-900">{item.label}</strong><span className="mt-0.5 block text-[10px] leading-tight text-slate-500">{item.description}</span></span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
               </button>
             ))}
-          </div>
-
+          </section>
           {/* Safety commitments remain in the dedicated Keamanan tab; avoid a duplicate overview card. */}
 
         </section>
@@ -2261,7 +2237,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         )}
 
         {/* 4 Financial & Operational Metric Cards */}
-        <div className="yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        <div className={`yuku-talent-mobile-metrics grid min-w-0 grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 ${activeTab === 'overview' ? 'max-[767px]:hidden' : ''}`}>
           {/* Card 2: Total Akumulasi Pendapatan & Dana pesanan yang masih ditahan */}
           <div className="min-w-0 rounded-[16px] border border-slate-100 bg-white p-2.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.2)] ring-1 ring-[#8B5CF6]/15 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 sm:rounded-[28px] sm:p-5 sm:hover:-translate-y-1">
             <div className="flex items-center justify-between mb-1">

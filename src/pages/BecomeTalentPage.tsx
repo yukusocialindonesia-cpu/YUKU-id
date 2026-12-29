@@ -784,13 +784,13 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${isAndroidApp ? "mb-2 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
             Daftar sebagai Teman Aktivitas
           </h1>
-          <p className={`mx-auto max-w-2xl text-slate-600 leading-relaxed ${isAndroidApp ? "text-[13px]" : "text-sm sm:text-base"}`} >
+          <p className={`mx-auto max-w-2xl text-slate-600 leading-relaxed ${isAndroidApp ? "text-[13px]" : "text-sm sm:text-base"}`}>
             Bergabunglah sebagai Teman Aktivitas YUKU. Buat akun, lengkapi profil dan aktivitas yang ingin ditawarkan, lalu kirim identitas untuk ditinjau Admin.
           </p>
         </div>
 
         {/* Ringkasan singkat agar formulir langsung menjadi fokus utama. */}
-        <div className={`mb-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-blue-100 bg-blue-50/70 px-2.5 py-1.5 font-semibold text-blue-900 sm:mb-5 sm:px-3 sm:py-2 sm:text-xs ${isAndroidApp ? "text-[10px]" : "text-[10px]"}`}>
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-blue-100 bg-blue-50/70 px-2.5 py-1.5 text-[10px] font-semibold text-blue-900 sm:mb-5 sm:px-3 sm:py-2 sm:text-xs">
           <span>18+ tahun</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Verifikasi e-KTP</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Penghasilan per sesi</span><span aria-hidden="true" className="text-purple-300">•</span>

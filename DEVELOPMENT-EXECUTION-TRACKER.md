@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `c50aab6b03f4d2ec212083e5bb2b6f485607fbdd`
+Baseline commit: `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -64,9 +64,14 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-FLOW-002 | P1 | Merchant production readiness and schema availability are not currently established by repo-only evidence | Audit 20; verify current documented release gates first. No Production DB access/mutation without approval. | NEEDS_REVALIDATION |
 | YUKU-MARKET-001 | P2 | Browse Talent mobile web may fetch all pages while Android/desktop fetch a limited page; city/count scope may be incomplete | Audit 12 and `FeaturedTalentSection.tsx` / marketplace query paths. Confirm current implementation before changing. | NEEDS_REVALIDATION |
 | YUKU-MOBILE-001 | P2 | Android keyboard resize/back-button behavior may differ from intended native navigation | Audit 15; repository inspection only does not prove device behavior. Requires an actual device test plan before claiming resolved. | NEEDS_REVALIDATION |
-| YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 compacts duplicate rows and setup guidance. Awaiting CI and user review. | IN_PROGRESS |
+| YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 removed duplicate shortcuts and setup guidance. Merged as `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`; CI reported 7 successful workflows at merge verification. Physical Android QA not performed. | DONE |
+| YUKU-UX-002 | P2 | Member mobile profile/account dashboard quick actions use tall vertical cards for three simple destinations | `src/pages/CustomerProfilePage.tsx`; PR #1925 converts the three mobile quick actions to compact icon-and-label rows while preserving routes. CI pending; physical Android QA not performed. | IN_PROGRESS |
 
 ## Next focused work item
+
+**YUKU-UX-002 — Member account dashboard quick-action density.**
+
+Reason for ordering: the mobile account page placed three oversized quick-action cards above the role menu. Compact the actions without removing routes or changing account access. PR #1925 contains the source change; verify CI and then continue to the Professional, Merchant, and Admin dashboard groups. Do not merge without explicit user approval.
 
 **YUKU-SEC-001 — notification privacy payload.**
 

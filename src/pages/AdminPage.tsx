@@ -1639,7 +1639,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
         <div className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 sm:grid-cols-5 sm:gap-3 sm:p-3 lg:grid-cols-6">
-          <div className="col-span-full w-full px-1.5 pt-1 pb-0.5 sm:px-2 sm:pt-2 sm:pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
+          {isSuperAdmin && <div className="col-span-full w-full px-1.5 pt-1 pb-0.5 sm:px-2 sm:pt-2 sm:pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('promos')}
@@ -1651,7 +1651,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Banner Promosi ({promoPosters.filter((p) => p.is_active).length})</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Ringkasan</div>
+          {isSuperAdmin && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Ringkasan</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('overview')}
@@ -1661,7 +1661,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Ringkasan</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Layanan Talent</div>
+          {(canAccess('talent') || canAccess('support')) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Layanan Talent</div>}
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
@@ -1705,7 +1705,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             </span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Keuangan</div>
+          {canAccess('finance') && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Keuangan</div>}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('payouts')}
@@ -1728,7 +1728,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Refund & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>
+          {(canAccess('booking') || canAccess('support') || canAccess('finance') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>}
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}
@@ -1802,7 +1802,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               <span>Transfer Bank</span>
             </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>
+          {isSuperAdmin && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('home_appearance')}

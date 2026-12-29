@@ -97,6 +97,7 @@ export default function App() {
   const previousPathRef = useRef<AppRoute>(currentPath);
   const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
   const [activeMerchantBusinessId, setActiveMerchantBusinessId] = useState<string>(() => new URLSearchParams(window.location.search).get('businessId') || '');
+  const [activeBookingId, setActiveBookingId] = useState<string>(() => new URLSearchParams(window.location.search).get('bookingId') || '');
   const [initialActivityFilter, setInitialActivityFilter] = useState<string>('all');
   const [initialCityFilter, setInitialCityFilter] = useState<string>('Semua Kota');
   const [initialModeFilter, setInitialModeFilter] = useState<string>('all');
@@ -114,6 +115,7 @@ export default function App() {
     const mode = searchParams.get('mode') || 'all';
     setInitialSearchFilter(searchParams.get('search') || '');
     setActiveMerchantBusinessId(searchParams.get('businessId') || '');
+    setActiveBookingId(searchParams.get('bookingId') || '');
     setInitialActivityFilter(act);
     setInitialCityFilter(city);
     setInitialModeFilter(mode === 'online' || mode === 'offline' ? mode : 'all');
@@ -270,6 +272,13 @@ export default function App() {
       targetUrl = queryString ? `/talent?${queryString}` : '/talent';
     }
 
+    if (params?.bookingId && (path === '/riwayat-booking' || path === '/dashboard-talent')) {
+      targetUrl = `${path}?bookingId=${encodeURIComponent(params.bookingId)}`;
+      setActiveBookingId(params.bookingId);
+    } else {
+      setActiveBookingId('');
+    }
+
     try {
       window.history.pushState(null, '', targetUrl);
     } catch {
@@ -325,7 +334,7 @@ export default function App() {
       case '/status-pendaftaran-talent':
         return <TalentApplicationStatusPage onNavigate={handleNavigate} />;
       case '/riwayat-booking':
-        return <BookingHistoryPage onNavigate={handleNavigate} />;
+        return <BookingHistoryPage initialBookingId={activeBookingId || undefined} onNavigate={handleNavigate} />;
       case '/profil-saya':
         return <CustomerProfilePage onNavigate={handleNavigate} />;
       case '/admin/jasa-profesional':

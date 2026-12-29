@@ -64,6 +64,7 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-FLOW-002 | P1 | Merchant production readiness and schema availability are not currently established by repo-only evidence | Audit 20; verify current documented release gates first. No Production DB access/mutation without approval. | NEEDS_REVALIDATION |
 | YUKU-MARKET-001 | P2 | Browse Talent mobile web may fetch all pages while Android/desktop fetch a limited page; city/count scope may be incomplete | Audit 12 and `FeaturedTalentSection.tsx` / marketplace query paths. Confirm current implementation before changing. | NEEDS_REVALIDATION |
 | YUKU-MOBILE-001 | P2 | Android keyboard resize/back-button behavior may differ from intended native navigation | Audit 15; repository inspection only does not prove device behavior. Requires an actual device test plan before claiming resolved. | NEEDS_REVALIDATION |
+| YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 compacts duplicate rows and setup guidance. Awaiting CI and user review. | IN_PROGRESS |
 
 ## Next focused work item
 

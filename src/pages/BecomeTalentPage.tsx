@@ -793,7 +793,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         <div className="mb-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-blue-100 bg-blue-50/70 px-2.5 py-1.5 text-[10px] font-semibold text-blue-900 sm:mb-5 sm:px-3 sm:py-2 sm:text-xs">
           <span>18+ tahun</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Verifikasi e-KTP</span><span aria-hidden="true" className="text-purple-300">•</span>
-          <span>Penghasilan per sesi</span><span aria-hidden="true" className="text-purple-300">•</span>
+          <span>Talent menerima 80% dari nilai booking sebelum potongan yang berlaku</span><span aria-hidden="true" className="text-purple-300">•</span>
           <span>Pencairan minimum {formatRupiah(YUKU_BUSINESS_RULES.minPayoutAmount)}</span>
         </div>
 
@@ -840,7 +840,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
                 Kamu berhak menolak ajakan yang tidak nyaman atau membatalkan sesi jika aturan dilanggar.
               </p>
               <div className={`text-purple-300 border-t border-blue-900/60 pt-2 ${isAndroidApp ? "text-[10px]" : "text-[11px]"}`}>
-                YUKU menyediakan tombol darurat dan dukungan selama sesi.
+                Jika situasi terasa tidak aman, prioritaskan keselamatan dan hubungi layanan darurat setempat. Laporkan pelanggaran melalui kanal Bantuan YUKU.
               </div>
             </div>
           </div>

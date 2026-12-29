@@ -7,7 +7,7 @@ DECLARE
   v_signature text;
   v_definition text;
   v_patched text;
-  v_begin_count integer;
+  v_begin_pos integer;
   v_signatures text[] := ARRAY[
     'public.request_professional_payout(bigint,uuid)',
     'public.request_talent_payout(bigint,text,text,text,uuid)',
@@ -23,27 +23,20 @@ BEGIN
     END IF;
 
     v_definition := pg_get_functiondef(to_regprocedure(v_signature));
+    v_begin_pos := strpos(lower(v_definition), E'\nbegin\n');
 
-    v_begin_count :=
-      (length(lower(v_definition)) -
-       length(replace(lower(v_definition), E'\nbegin\n', ''))) /
-      length(E'\nbegin\n');
-
-    IF v_begin_count < 1 THEN
+    IF v_begin_pos = 0 THEN
       RAISE EXCEPTION 'Outer BEGIN not found in %', v_signature;
     END IF;
 
-    IF position('private.is_current_user_active()' in v_definition) > 0
-       AND position(E'\nBEGIN\n  IF auth.uid() IS NULL OR NOT private.is_current_user_active()' in v_definition) > 0 THEN
+    IF position(E'\n  IF auth.uid() IS NULL OR NOT private.is_current_user_active()' in v_definition) > 0 THEN
       CONTINUE;
     END IF;
 
-    v_patched := regexp_replace(
-      v_definition,
-      E'\n(begin)\n',
-      E'\n\1\n  IF auth.uid() IS NULL OR NOT private.is_current_user_active() THEN\n    RAISE EXCEPTION ''Akun tidak aktif atau sesi login tidak tersedia.'' USING ERRCODE = ''42501'';\n  END IF;\n',
-      'i'
-    );
+    v_patched :=
+      substring(v_definition from 1 for v_begin_pos)
+      || E'BEGIN\n  IF auth.uid() IS NULL OR NOT private.is_current_user_active() THEN\n    RAISE EXCEPTION ''Akun tidak aktif atau sesi login tidak tersedia.'' USING ERRCODE = ''42501'';\n  END IF;\n'
+      || substring(v_definition from v_begin_pos + length(E'\nbegin\n'));
 
     IF v_patched = v_definition THEN
       RAISE EXCEPTION 'Could not insert active-account guard into %', v_signature;

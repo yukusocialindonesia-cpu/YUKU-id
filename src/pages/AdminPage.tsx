@@ -1774,7 +1774,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Booking & Escrow ({bookings.length})</span>
           </button>
           )}
-                    {(canAccess('support') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Moderasi & Keamanan</div>}
+                    {(canAccess('talent') || canAccess('support') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Moderasi & Keamanan</div>}
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('media_moderation')}

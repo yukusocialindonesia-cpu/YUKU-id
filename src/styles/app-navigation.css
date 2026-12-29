@@ -130,7 +130,31 @@ html, body, #root {
 
 .native-app :where(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
   transform: scale(.985);
-  filter: brightness(.985);
+  filter: brightness(.94);
+}
+
+/* Browser web: match Android's restrained press feedback without replacing
+   component-owned colors, selected states, or hover transforms. */
+html:not(.native-app) :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: filter 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not(.native-app) :where(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.025);
+  }
+}
+
+html:not(.native-app) :where(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+  filter: brightness(.94);
+}
+
+html:not(.native-app) :where(button, a, [role="button"]):focus-visible {
+  outline: 2px solid #842FE0;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(132, 47, 224, .10);
 }
 
 .native-app :where(button, a, [role="button"]):focus-visible {

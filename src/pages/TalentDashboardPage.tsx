@@ -2209,15 +2209,24 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </section>
 
-          <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex w-full items-center gap-2 rounded-2xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
-            <span className="min-w-0 flex-1">
-              <strong className="block text-sm font-extrabold text-slate-900">Perlu Tanggapan</strong>
-              <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">Reservasi yang menunggu persetujuan</span>
-            </span>
-            <strong className="text-[18px] font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[#7024C9]" />
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex min-w-0 items-center gap-2 rounded-xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
+              <span className="min-w-0 flex-1">
+                <strong className="block text-xs font-extrabold leading-tight text-slate-900">Perlu Tanggapan</strong>
+                <span className="mt-1 block text-[10px] leading-tight text-slate-500">Menunggu persetujuan</span>
+              </span>
+              <strong className="text-base font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
+            </button>
+            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex min-w-0 items-center gap-2 rounded-xl border border-purple-100 bg-[#F8F4FC] px-2.5 py-2 text-left shadow-sm">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#7024C9]"><Calendar className="h-4 w-4" /></span>
+              <span className="min-w-0 flex-1">
+                <strong className="block text-xs font-extrabold leading-tight text-slate-900">Terjadwal</strong>
+                <span className="mt-1 block text-[10px] leading-tight text-slate-500">Booking disetujui</span>
+              </span>
+              <strong className="text-base font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length}</strong>
+            </button>
+          </div>
 
           <div className="grid grid-cols-3 gap-x-2 gap-y-2 rounded-2xl border border-purple-100 bg-[#FCFAFE] p-2">
             {[
@@ -2234,17 +2243,6 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </button>
             ))}
           </div>
-
-          <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex w-full items-center justify-between rounded-xl border border-purple-100 bg-[#F8F4FC] px-3 py-2 text-left text-xs shadow-sm">
-            <span className="font-semibold text-slate-700">Jadwal terkonfirmasi</span>
-            <span className="font-extrabold text-[#6819C8] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length} <ChevronRight className="inline h-3.5 w-3.5" /></span>
-          </button>
-
-          <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex w-full items-center gap-2.5 rounded-2xl border border-purple-100 bg-white p-2.5 text-left shadow-sm">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#6819C8]"><FileCheck className="h-6 w-6" /></span>
-            <span className="min-w-0 flex-1"><strong className="block text-sm text-slate-900">Bio</strong><span className="mt-1 block line-clamp-2 text-xs text-slate-500">{profile?.bio || profile?.headline || 'Tambahkan bio agar Member mengenal Anda.'}</span></span>
-            <span className="text-xs font-bold text-[#6819C8]">Edit <ChevronRight className="inline h-4 w-4" /></span>
-          </button>
 
           {/* Safety commitments remain in the dedicated Keamanan tab; avoid a duplicate overview card. */}
 
@@ -2337,52 +2335,39 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         {/* Approved Talent: show setup guidance only while setup is incomplete */}
         {(!profileBasicsComplete || activeApprovedServiceCount === 0 || availabilitySlots.length === 0) &&
           !dataLoadWarnings.some((warning) => warning.includes('Daftar layanan') || warning.includes('Jadwal ketersediaan')) && (
-        <section className="rounded-[22px] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-purple-50 p-3 shadow-sm sm:rounded-[26px] sm:p-5">
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] text-white">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
+        <section className="rounded-2xl border border-purple-100 bg-[#FBF9FE] p-2.5 shadow-sm sm:p-5">
+          <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">Selamat! Pendaftaran Talent kamu sudah disetujui Admin.</h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Akun Talent sudah disetujui. Agar Member bisa menemukan dan memesan layananmu, pastikan layanan sudah disetujui dan aktif, lalu atur jadwal ketersediaan.
-              </p>
+              <h2 className="text-xs font-extrabold text-slate-900 sm:text-base">Lengkapi pengaturan Talent</h2>
+              <p className="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Agar profil dan layanan bisa dipesan Member.</p>
             </div>
+            <span className="shrink-0 rounded-full bg-purple-100 px-2 py-1 text-[10px] font-bold text-[#6819C8]">3 langkah</span>
           </div>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" onClick={() => openDashboardTab('services')} className="flex min-h-[64px] items-center gap-2.5 rounded-xl border border-white bg-white p-2.5 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
+          <div className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" onClick={() => openDashboardTab('services')} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
                 {activeApprovedServiceCount > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Settings className="h-4 w-4" />}
               </span>
-              <span className="min-w-0">
-                <strong className="block text-xs text-slate-900">1. Layanan</strong>
-                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{activeApprovedServiceCount > 0 ? `${activeApprovedServiceCount} layanan aktif & disetujui` : 'Ajukan layanan dan tunggu persetujuan Admin'}</span>
-              </span>
-              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+              <strong className="text-[10px] leading-tight text-slate-900">Layanan</strong>
+              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{activeApprovedServiceCount > 0 ? 'Aktif & disetujui' : 'Perlu diajukan'}</span>
             </button>
-            <button type="button" onClick={() => openDashboardTab('availability')} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
+            <button type="button" onClick={() => openDashboardTab('availability')} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
                 {availabilitySlots.length > 0 ? <CheckCircle2 className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
               </span>
-              <span className="min-w-0">
-                <strong className="block text-xs text-slate-900">2. Jadwal</strong>
-                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{availabilitySlots.length > 0 ? `${availabilitySlots.length} jadwal tersimpan` : 'Atur hari dan jam kamu tersedia'}</span>
-              </span>
-              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+              <strong className="text-[10px] leading-tight text-slate-900">Jadwal</strong>
+              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{availabilitySlots.length > 0 ? 'Sudah diatur' : 'Atur ketersediaan'}</span>
             </button>
-            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-h-[76px] items-center gap-3 rounded-xl border border-white bg-white p-3 text-left shadow-xs transition hover:border-purple-200 hover:bg-white">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#6819C8] text-white`}>
+            <button type="button" onClick={() => setIsEditProfileModalOpen(true)} className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-purple-100 bg-white p-2 text-center shadow-xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6819C8] text-white">
                 {profileBasicsComplete ? <CheckCircle2 className="h-4 w-4" /> : <User className="h-4 w-4" />}
               </span>
-              <span className="min-w-0">
-                <strong className="block text-xs text-slate-900">3. Profil</strong>
-                <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{profileBasicsComplete ? 'Foto dan deskripsi profil terisi' : 'Lengkapi foto, headline, dan bio'}</span>
-              </span>
-              <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+              <strong className="text-[10px] leading-tight text-slate-900">Profil</strong>
+              <span className="line-clamp-2 text-[9px] leading-tight text-slate-500">{profileBasicsComplete ? 'Sudah lengkap' : 'Lengkapi data'}</span>
             </button>
           </div>
-          <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-[10px] leading-relaxed text-slate-500">
-            Catatan: persetujuan akun Talent berbeda dari persetujuan setiap layanan. Layanan baru hanya bisa dipesan setelah statusnya <strong>Disetujui · Aktif</strong>.
+          <p className="mt-2 text-[9px] leading-snug text-slate-500">
+            Layanan baru hanya bisa dipesan setelah disetujui dan diaktifkan Admin.
           </p>
         </section>
         )}

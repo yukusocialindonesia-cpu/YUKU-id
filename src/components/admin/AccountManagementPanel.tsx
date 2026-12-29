@@ -82,7 +82,7 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
       await load(page);
       await onAccountsChanged?.();
     } catch (err: any) {
-      let actionError = err?.message || 'Penghapusan akun gagal.';
+      let actionError = err?.message || 'Anonimisasi akun gagal.';
       // Supabase FunctionsHttpError carries the Edge Function response body.
       // Show the database's real safety reason instead of the generic non-2xx text.
       if (err?.context && typeof err.context.clone === 'function') {

@@ -1661,7 +1661,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Ringkasan</span>
           </button>
           )}
-          {(canAccess('talent') || canAccess('support')) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Layanan Talent</div>}
+          {(canAccess('talent') || canAccess('support')) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengguna & Talent</div>}
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
@@ -1705,6 +1705,16 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             </span>
           </button>
           )}
+          {isSuperAdmin && (
+          <button
+            onClick={() => onNavigate('/admin/inventaris-dokumen-profesional')}
+            className="min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm"
+          >
+            <FileCheck className="w-3.5 h-3.5 text-violet-600" />
+            <span className="text-xs font-semibold sm:text-[11px]">Inventaris Dokumen</span>
+          </button>
+          )}
+
           {canAccess('finance') && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Keuangan</div>}
           {canAccess('finance') && (
           <button
@@ -1729,6 +1739,39 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </button>
           )}
           {(canAccess('booking') || canAccess('support') || canAccess('finance') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>}
+          {canAccess('finance') && (
+          <button
+            onClick={() => setActiveTab('qris')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'qris' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <CreditCard className={`w-3.5 h-3.5 ${activeTab === 'qris' ? 'text-white' : 'text-emerald-600'}`} />
+            <span>QRIS & Verifikasi</span>
+          </button>
+          )}
+          {canAccess('finance') && (
+            <button
+              onClick={() => setActiveTab('bank_transfer')}
+              className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+                activeTab === 'bank_transfer' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+              }`}
+            >
+              <CreditCard className={`w-3.5 h-3.5 ${activeTab === 'bank_transfer' ? 'text-white' : 'text-purple-600'}`} />
+              <span>Transfer Bank</span>
+            </button>
+          )}
+          {canAccess('finance') && (
+          <button
+            onClick={() => setActiveTab('affiliate')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'affiliate' ? 'text-white' : 'text-emerald-600'}`} />
+            <span>Affiliate</span>
+          </button>
+          )}
           {canAccess('booking') && (
           <button
             onClick={() => setActiveTab('bookings')}
@@ -1762,15 +1805,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           )}
           {isSuperAdmin && (
           <button
-            onClick={() => onNavigate('/admin/inventaris-dokumen-profesional')}
-            className="min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm"
-          >
-            <FileCheck className="w-3.5 h-3.5 text-violet-600" />
-            <span className="text-xs font-semibold sm:text-[11px]">Inventaris Dokumen</span>
-          </button>
-          )}
-          {isSuperAdmin && (
-          <button
             onClick={() => setActiveTab('activity_logs')}
             className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
               activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
@@ -1779,28 +1813,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === 'activity_logs' ? 'text-white' : 'text-purple-600'}`} />
             <span>Riwayat Aktivitas</span>
           </button>
-          )}
-          {canAccess('finance') && (
-          <button
-            onClick={() => setActiveTab('qris')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'qris' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <CreditCard className={`w-3.5 h-3.5 ${activeTab === 'qris' ? 'text-white' : 'text-emerald-600'}`} />
-            <span>QRIS & Verifikasi</span>
-          </button>
-          )}
-          {canAccess('finance') && (
-            <button
-              onClick={() => setActiveTab('bank_transfer')}
-              className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-                activeTab === 'bank_transfer' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-              }`}
-            >
-              <CreditCard className={`w-3.5 h-3.5 ${activeTab === 'bank_transfer' ? 'text-white' : 'text-purple-600'}`} />
-              <span>Transfer Bank</span>
-            </button>
           )}
           {isSuperAdmin && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>}
           {isSuperAdmin && (
@@ -1821,17 +1833,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <Sparkles className={`h-4 w-4 ${activeTab === 'welcome_popup' ? 'text-white' : 'text-blue-600'}`} />
             <span className="text-[10px] font-semibold">Pop-up Sambutan</span>
           </button>
-          {canAccess('finance') && (
-          <button
-            onClick={() => setActiveTab('affiliate')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'affiliate' ? 'text-white' : 'text-emerald-600'}`} />
-            <span>Affiliate</span>
-          </button>
-          )}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('admin_management')}

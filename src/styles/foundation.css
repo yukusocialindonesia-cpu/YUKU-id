@@ -166,11 +166,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* Reduced-motion behavior is defined once in the global accessibility block below. */
 
 
 /* Responsive guardrails: prevent intrinsic media and form controls from
@@ -329,7 +325,7 @@ main { min-width: 0; }
 
 /* Avoid horizontal page drift on compact phones without changing intentional carousels. */
 @media (max-width: 640px) {
-  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+  /* html/body/#root width and overflow guardrails are owned by the base layer above. */
   :where(main, section, article, form) { min-width: 0; }
   :where(input, select, textarea, button) { max-width: 100%; }
 }

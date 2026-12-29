@@ -79,7 +79,9 @@ BEGIN
   IF v_qual IS NULL
      OR v_qual NOT ILIKE '%private.is_merchant_business_owner_active%'
      OR v_qual NOT ILIKE '%merchant-media%'
-     OR v_qual NOT ILIKE '%public.merchant_media%' THEN
+     OR v_qual NOT ILIKE '%merchant_media mm%'
+     OR v_qual NOT ILIKE '%merchant_businesses mb%'
+     OR v_qual NOT ILIKE '%storage_path%' THEN
     RAISE EXCEPTION 'Public Merchant Storage policy must enforce owner-active visibility for direct media object reads';
   END IF;
 

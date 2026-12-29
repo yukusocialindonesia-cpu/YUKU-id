@@ -401,11 +401,6 @@
 
 }
 
-/* Android Beranda — slimmer bottom dock.
-   Keep the five destinations easy to tap while reducing the dock's visual weight. */
-@media (max-width: 767px) {
-}
-
 /* First-screen Android Beranda composition:
    search -> main photo banner -> Online/Offline -> compact Jelajah -> Talent Pilihan. */
 @media (max-width: 767px) {

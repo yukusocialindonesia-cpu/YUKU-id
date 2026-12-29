@@ -66,7 +66,7 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-MOBILE-001 | P2 | Android keyboard resize/back-button behavior may differ from intended native navigation | Audit 15; repository inspection only does not prove device behavior. Requires an actual device test plan before claiming resolved. | NEEDS_REVALIDATION |
 | YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 removed duplicate shortcuts and setup guidance. Merged as `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`; CI reported 7 successful workflows at merge verification. Physical Android QA not performed. | DONE |
 | YUKU-UX-002 | P2 | Member mobile profile/account dashboard quick actions use tall vertical cards for three simple destinations | `src/pages/CustomerProfilePage.tsx`; PR #1925 converts the three mobile quick actions to compact icon-and-label rows while preserving routes. All 5 GitHub Actions workflows passed; physical Android QA not performed. | IN_PROGRESS |
-| YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. CI pending; physical Android QA not performed. | IN_PROGRESS |
+| YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. All 5 GitHub Actions workflows passed; physical Android QA not performed. | IN_PROGRESS |
 
 ## Next focused work item
 

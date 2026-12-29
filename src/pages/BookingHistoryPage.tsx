@@ -39,6 +39,8 @@ import {
 
 interface BookingHistoryPageProps {
   onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
+  initialBookingId?: string;
+  initialBookingRequestKey?: number;
 }
 
 interface CustomerQuoteRequest {
@@ -115,7 +117,7 @@ interface BookingItem {
   } | null;
 }
 
-export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate }) => {
+export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNavigate, initialBookingId, initialBookingRequestKey = 0 }) => {
   const { user: currentUser, isAuthLoading: isCheckingAuth } = useAuth();
   const [bookings, setBookings] = useState<BookingItem[]>([]);
   const [professionalQuotes, setProfessionalQuotes] = useState<CustomerQuoteRequest[]>([]);
@@ -187,6 +189,7 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
 
   // Real-Time Chat Modal State
   const [chatTarget, setChatTarget] = useState<BookingItem | null>(null);
+  const openedNotificationBookingIdRef = useRef<string | null>(null);
 
   const loadBookings = useCallback(async () => {
     if (!currentUser) {
@@ -398,6 +401,29 @@ export const BookingHistoryPage: React.FC<BookingHistoryPageProps> = ({ onNaviga
       setIsLoading(false);
     }
   }, [currentUser]);
+
+  useEffect(() => {
+    if (!initialBookingId || !currentUser || isLoading || openedNotificationBookingIdRef.current === `${initialBookingRequestKey}:${initialBookingId}`) return;
+
+    const target = bookings.find((booking) =>
+      booking.id === initialBookingId &&
+      (booking.customer_id === currentUser.id || booking.talent_id === currentUser.id)
+    );
+
+    if (!target) {
+      if (!errorMsg) setErrorMsg('Pesanan tidak ditemukan atau tidak dapat diakses oleh akun ini.');
+      openedNotificationBookingIdRef.current = `${initialBookingRequestKey}:${initialBookingId}`;
+      return;
+    }
+
+    const isCustomerBooking = target.customer_id === currentUser.id;
+    setRoleFilter(isCustomerBooking ? 'customer' : 'talent');
+    setStatusFilter('all');
+    if (['paid_held_in_escrow', 'confirmed_by_talent', 'in_progress', 'completed', 'disputed_hold'].includes(target.status)) {
+      setChatTarget(target);
+    }
+    openedNotificationBookingIdRef.current = `${initialBookingRequestKey}:${initialBookingId}`;
+  }, [initialBookingId, initialBookingRequestKey, currentUser, isLoading, bookings, errorMsg]);
 
   useEffect(() => {
     if (currentUser) {

@@ -27,6 +27,9 @@ const HIDE_BOTTOM_NAV: string[] = [
   '/reset-sandi',
   '/ganti-sandi',
   '/aktivasi-admin',
+];
+
+const HIDE_BOTTOM_NAV_PREFIXES: string[] = [
   '/dashboard-talent',
   '/profil-talent',
   '/dashboard-jasa-profesional',
@@ -79,7 +82,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
       return currentPath.startsWith(`${detailBasePath}/`);
     }
     return currentPath === route;
-  });
+  }) && !HIDE_BOTTOM_NAV_PREFIXES.some((route) =>
+    currentPath === route || currentPath.startsWith(`${route}/`)
+  );
 
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return;

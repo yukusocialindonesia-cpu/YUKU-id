@@ -2210,7 +2210,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               { label: 'Pendapatan', description: 'Lihat saldo dan pencairan', icon: <TrendingUp className="h-5 w-5" />, action: () => openDashboardTab('payouts') },
               { label: 'Pengaturan Profil', description: profileBasicsComplete ? 'Profil sudah lengkap' : 'Lengkapi informasi Talent', icon: <Settings className="h-5 w-5" />, action: () => openDashboardTab('profile') },
               { label: 'Layanan', description: activeApprovedServiceCount > 0 ? `${activeApprovedServiceCount} layanan disetujui` : 'Ajukan layanan untuk disetujui', icon: <Sparkles className="h-5 w-5" />, action: () => openDashboardTab('services') },
-            ].map((item, index) => (
+            ].map((item) => (
               <button key={item.label} type="button" onClick={item.action} className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-purple-50/60">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]">{item.icon}</span>
                 <span className="min-w-0 flex-1"><strong className="block text-xs font-bold text-slate-900">{item.label}</strong><span className="mt-0.5 block text-[10px] leading-tight text-slate-500">{item.description}</span></span>

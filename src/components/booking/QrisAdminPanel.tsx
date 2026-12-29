@@ -17,23 +17,49 @@ export const QrisAdminPanel: React.FC = () => {
     const db = supabase as any;
     setLoading(true);
     try {
-      const [cfgResult, submissionsResult] = await Promise.all([
+      const [cfgResult, pendingFirstPage, historyResult] = await Promise.all([
         db.from('qris_payment_settings').select('*').eq('id', true).maybeSingle(),
-        db.from('qris_payment_submissions').select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at,reviewed_at').order('created_at', { ascending: false }).limit(50),
+        db.from('qris_payment_submissions')
+          .select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at,reviewed_at')
+          .eq('status', 'pending_review')
+          .order('created_at', { ascending: true })
+          .range(0, 249),
+        db.from('qris_payment_submissions')
+          .select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at,reviewed_at')
+          .neq('status', 'pending_review')
+          .order('created_at', { ascending: false })
+          .limit(50),
       ]);
       if (cfgResult.error) throw cfgResult.error;
-      if (submissionsResult.error) throw submissionsResult.error;
+      if (pendingFirstPage.error) throw pendingFirstPage.error;
+      if (historyResult.error) throw historyResult.error;
       if (requestId !== loadRequestIdRef.current) return;
       const cfg = cfgResult.data;
-      const baseSubmissions = submissionsResult.data || [];
-      const notesResult = baseSubmissions.length > 0
-        ? await db.rpc('admin_list_qris_submission_notes_finance', { p_submission_ids: baseSubmissions.map((r: any) => r.id) })
-        : { data: [], error: null };
-      if (notesResult.error) throw notesResult.error;
-      const notesById = new Map((notesResult.data || []).map((r: any) => [r.submission_id, r.admin_notes]));
-      const allSubmissions = baseSubmissions.map((r: any) => ({ ...r, admin_notes: notesById.get(r.id) || null }));
-      const submissions = allSubmissions.filter((r: any) => r.status === 'pending_review').sort((a: any, b: any) => Date.parse(a.created_at) - Date.parse(b.created_at));
-      const reviewedSubmissions = allSubmissions.filter((r: any) => r.status !== 'pending_review');
+      const pendingSubmissions = [...(pendingFirstPage.data || [])];
+      for (let from = 250; (pendingFirstPage.data || []).length === 250; from += 250) {
+        const { data: nextPage, error: pageError } = await db.from('qris_payment_submissions')
+          .select('id,booking_id,customer_id,proof_storage_path,claimed_amount,transfer_reference,status,created_at,reviewed_at')
+          .eq('status', 'pending_review')
+          .order('created_at', { ascending: true })
+          .range(from, from + 249);
+        if (pageError) throw pageError;
+        if (requestId !== loadRequestIdRef.current) return;
+        pendingSubmissions.push(...(nextPage || []));
+        if ((nextPage || []).length < 250) break;
+      }
+      const reviewedSubmissions = historyResult.data || [];
+      const baseSubmissions = [...pendingSubmissions, ...reviewedSubmissions];
+      const notesById = new Map<string, string | null>();
+      for (let from = 0; from < baseSubmissions.length; from += 200) {
+        const page = baseSubmissions.slice(from, from + 200);
+        const notesResult = await db.rpc('admin_list_qris_submission_notes_finance', { p_submission_ids: page.map((r: any) => r.id) });
+        if (notesResult.error) throw notesResult.error;
+        (notesResult.data || []).forEach((r: any) => notesById.set(r.submission_id, r.admin_notes));
+        if (requestId !== loadRequestIdRef.current) return;
+      }
+      const allPendingSubmissions = pendingSubmissions.map((r: any) => ({ ...r, admin_notes: notesById.get(r.id) || null }));
+      const allReviewedSubmissions = reviewedSubmissions.map((r: any) => ({ ...r, admin_notes: notesById.get(r.id) || null }));
+      const submissions = allPendingSubmissions.sort((a: any, b: any) => Date.parse(a.created_at) - Date.parse(b.created_at));
       const ids = Array.from(new Set(submissions.map((r: any) => r.booking_id)));
       const map: Record<string, string> = {};
       if (ids.length > 0) {
@@ -42,7 +68,7 @@ export const QrisAdminPanel: React.FC = () => {
         if (requestId !== loadRequestIdRef.current) return;
         (bks || []).forEach((b: any) => { map[b.id] = b.status; });
       }
-      setConfig(cfg); setRows(submissions); setHistory(reviewedSubmissions); setBookingStatus(map);
+      setConfig(cfg); setRows(submissions); setHistory(allReviewedSubmissions); setBookingStatus(map);
       if (cfg) { setMerchant(cfg.merchant_name || ''); setIdentifier(cfg.merchant_identifier || ''); setInstructions(cfg.instructions || ''); setActive(!!cfg.is_active); }
       setLoadError('');
     } catch (e: any) {

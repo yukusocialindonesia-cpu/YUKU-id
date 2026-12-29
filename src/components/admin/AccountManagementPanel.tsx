@@ -67,7 +67,7 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
   }, [accounts, search]);
 
   const deleteOneAccount = async (account: ManagedAccount) => {
-    const confirmed = window.confirm(`Hapus akun ${account.email} secara permanen dari YUKU? Tindakan ini tidak dapat dibatalkan.`);
+    const confirmed = window.confirm(`Anonimkan akun ${account.email}? Akses login akan dinonaktifkan, identitas profil diganti dengan data anonim, dan riwayat transaksi serta audit tetap dipertahankan. Tindakan ini tidak dapat dibatalkan.`);
     if (!confirmed) return;
     setSingleDeleteId(account.id);
     setError(null);
@@ -77,12 +77,12 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
         body: { action: 'delete_one', userId: account.id, confirmation: `HAPUS ${account.email}` },
       });
       if (invokeError) throw invokeError;
-      if (!data?.success) throw new Error(data?.error || 'Penghapusan akun gagal.');
-      setMessage(data.message || `Akun ${account.email} berhasil dihapus.`);
+      if (!data?.success) throw new Error(data?.error || 'Anonimisasi akun gagal.');
+      setMessage(data.message || `Akun ${account.email} berhasil dianonimkan.`);
       await load(page);
       await onAccountsChanged?.();
     } catch (err: any) {
-      let actionError = err?.message || 'Penghapusan akun gagal.';
+      let actionError = err?.message || 'Anonimisasi akun gagal.';
       // Supabase FunctionsHttpError carries the Edge Function response body.
       // Show the database's real safety reason instead of the generic non-2xx text.
       if (err?.context && typeof err.context.clone === 'function') {
@@ -138,7 +138,7 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
           <div>
             <h3 className="text-sm font-black text-slate-900">Manajemen Akun Member & Talent</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Menu ini hanya tersedia untuk Super Admin. Hapus akun menghapus akses akun Customer/Talent. Catatan transaksi dan audit keuangan tetap mengikuti aturan penyimpanan YUKU.
+              Menu ini hanya tersedia untuk Super Admin. Anonimisasi menonaktifkan akses akun Customer/Talent dan mengganti identitas profil dengan data anonim. Riwayat transaksi dan audit tetap dipertahankan.
             </p>
           </div>
         </div>
@@ -210,7 +210,7 @@ export const AccountManagementPanel: React.FC<{ onAccountsChanged?: () => Promis
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
-        <strong>Penghapusan akun Customer dan Talent.</strong> Login dinonaktifkan dan data profil pribadi dianonimkan. Riwayat booking, pembayaran, refund, payout, pembatalan, dan audit tetap dipertahankan.
+        <strong>Anonimisasi akun Customer dan Talent.</strong> Login dinonaktifkan dan identitas profil diganti dengan data anonim. Riwayat booking, pembayaran, refund, payout, pembatalan, referral, dan audit tetap dipertahankan.
       </div>
     </section>
   );

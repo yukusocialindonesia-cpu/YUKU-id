@@ -128,26 +128,96 @@ Deno.serve(async (req: Request) => {
         { p_actor_id: authData.user.id, p_user_id: targetUserId },
       );
       if (purgeError || purgeResult?.success !== true || purgeResult?.deleted_accounts !== 1) {
-        const message = purgeError?.message || 'Penghapusan akun tidak selesai.';
+        const message = purgeError?.message || 'Proses anonimisasi akun tidak selesai.';
         const isSafetyBlock = purgeError?.code === 'P0001';
         return json({ success: false, blocked: isSafetyBlock, error: message }, isSafetyBlock ? 200 : 409);
       }
 
-      let storageCleanupWarning: string | null = null;
+      const cleanupFailures: string[] = [];
       const storageCleanup = purgeResult.storage_cleanup;
+
+      // Remove only user-owned presentation/media files. Never sweep payment,
+      // payout, project-deliverable, chat, or business evidence buckets.
+      const listUserFolderObjects = async (bucket: string, prefix: string): Promise<string[]> => {
+        const folder = prefix.replace(/\/$/, '');
+        const objects: string[] = [];
+        const pageSize = 100;
+        let offset = 0;
+
+        while (true) {
+          const { data, error } = await serviceClient.storage
+            .from(bucket)
+            .list(folder, { limit: pageSize, offset, sortBy: { column: 'name', order: 'asc' } });
+          if (error) throw error;
+          const entries = data || [];
+          for (const entry of entries) {
+            if (!entry.id && !entry.metadata) {
+              objects.push(...await listUserFolderObjects(bucket, `${prefix}${entry.name}/`));
+            } else {
+              objects.push(`${prefix}${entry.name}`);
+            }
+          }
+          if (entries.length < pageSize) break;
+          offset += entries.length;
+        }
+        return objects;
+      };
+
+      const removeUserFolder = async (bucket: string) => {
+        const prefix = `${targetUserId}/`;
+        const paths = await listUserFolderObjects(bucket, prefix);
+        for (let index = 0; index < paths.length; index += 100) {
+          const batch = paths.slice(index, index + 100).filter((path) => path.startsWith(prefix));
+          if (batch.length === 0) continue;
+          const { error: removeError } = await serviceClient.storage.from(bucket).remove(batch);
+          if (removeError) throw removeError;
+        }
+      };
+
+      // Exact identity paths are returned by the transactional purge RPC.
       if (storageCleanup?.bucket && Array.isArray(storageCleanup.paths) && storageCleanup.paths.length > 0) {
-        const { error: storageError } = await serviceClient.storage
-          .from(storageCleanup.bucket)
-          .remove(storageCleanup.paths.filter((path: unknown): path is string => typeof path === 'string' && path.length > 0));
-        if (storageError) storageCleanupWarning = ' Dokumen identitas di penyimpanan perlu dibersihkan manual.';
+        const paths = storageCleanup.paths.filter((path: unknown): path is string =>
+          typeof path === 'string' && path.length > 0 && !path.startsWith('/') && !path.includes('..'),
+        );
+        const { error: identityStorageError } = await serviceClient.storage.from(storageCleanup.bucket).remove(paths);
+        if (identityStorageError) cleanupFailures.push('ktp-documents');
       }
+
+      for (const bucket of ['avatars', 'portfolios']) {
+        try {
+          await removeUserFolder(bucket);
+        } catch (_cleanupError) {
+          cleanupFailures.push(bucket);
+        }
+      }
+
+      // Talent gallery rows are profile content, not transaction evidence.
+      // Remove the rows before deleting their private Storage objects.
+      const { error: talentMediaRowsError } = await serviceClient
+        .from('talent_media')
+        .delete()
+        .eq('talent_id', targetUserId);
+      if (talentMediaRowsError) {
+        cleanupFailures.push('talent_media_records');
+      } else {
+        try {
+          await removeUserFolder('talent-media');
+        } catch (_cleanupError) {
+          cleanupFailures.push('talent-media');
+        }
+      }
+
+      const storageCleanupWarning = cleanupFailures.length > 0
+        ? ` File pribadi pada bucket ${cleanupFailures.join(', ')} perlu dibersihkan ulang oleh Admin.`
+        : '';
 
       return json({
         success: true,
         message: storageCleanupWarning
-          ? `Akun ${target.email} berhasil dihapus dan riwayat tetap tersimpan.${storageCleanupWarning}`
-          : `Akun ${target.email} berhasil dihapus. Login dinonaktifkan dan riwayat transaksi tetap tersimpan.`,
-        partial: Boolean(storageCleanupWarning),
+          ? `Akun ${target.email} berhasil dianonimkan dan riwayat tetap tersimpan.${storageCleanupWarning}`
+          : `Akun ${target.email} berhasil dianonimkan. Dokumen KTP/selfie serta avatar, portofolio, dan media Talent telah dibersihkan; bukti transaksi tetap dipertahankan.`,
+        partial: cleanupFailures.length > 0,
+        storageCleanupFailures: cleanupFailures,
       });
     }
 

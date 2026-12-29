@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 
 interface NavbarProps {
   currentPath: string;
-  onNavigate: (path: AppRoute) => void;
+  onNavigate: (path: AppRoute, params?: Record<string, string>) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
@@ -56,9 +56,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         { label: 'Cara Kerja', href: '/cara-kerja' },
       ];
 
-  const handleLinkClick = (href: AppRoute) => {
+  const handleLinkClick = (href: AppRoute, params?: Record<string, string>) => {
     setIsAccountMenuOpen(false);
-    onNavigate(href);
+    onNavigate(href, params);
   };
 
   const handleLogout = async () => {

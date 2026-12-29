@@ -951,10 +951,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     }
   };
 
-  const handleProcessRefund = async (refundId: string) => {
-    const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
-    if (methodChoice !== '1' && methodChoice !== '2') return;
-    const refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
+  const handleProcessRefund = async (refund: AdminRefundItem) => {
+    // When the customer supplied a destination, derive the processing route from it.
+    // Only legacy refunds without destination details require a manual method choice.
+    let refundMethod: 'bank_transfer' | 'payment_provider';
+    if (refund.destination?.destination_type === 'bank_transfer') {
+      refundMethod = 'bank_transfer';
+    } else if (refund.destination?.destination_type === 'original_payment_method') {
+      refundMethod = 'payment_provider';
+    } else {
+      const methodChoice = window.prompt('Tujuan refund belum tercatat. Verifikasi tujuan secara manual, lalu pilih metode:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
+      if (methodChoice !== '1' && methodChoice !== '2') return;
+      refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
+    }
+
+    const methodLabel = refundMethod === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran';
+    const confirmedMethod = window.confirm(`Metode refund yang akan dicatat: ${methodLabel}. Pastikan metode ini sesuai dengan tujuan Member. Lanjutkan?`);
+    if (!confirmedMethod) return;
+
     const reference = window.prompt('Masukkan nomor referensi refund dari bank/provider setelah dana benar-benar dikembalikan:', '');
     if (!reference || !reference.trim()) return;
     const providerRefundId = reference.trim();
@@ -967,7 +981,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     setSuccessMessage(null);
     try {
       const { error } = await supabase.rpc('admin_process_refund_with_method', {
-        p_refund_id: refundId,
+        p_refund_id: refund.id,
         p_new_status: 'processed',
         p_provider_refund_id: providerRefundId,
         p_admin_notes: null,
@@ -2398,7 +2412,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     )}
                     <p className="text-[10px] text-slate-600">Metode: {refund.refund_method ? (refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran') : 'Tidak tercatat pada data lama'}</p>
                     {refund.provider_refund_id && <p className="text-[10px] text-slate-500 break-all">Referensi: {refund.provider_refund_id}</p>}
-                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
+                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
                   </article>
                 ))}
               </div>
@@ -2433,7 +2447,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                         <td className="p-3 text-right">
                           {(refund.status === 'requested' || refund.status === 'approved') && (
                             <div className="flex justify-end gap-1.5">
-                              <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Refund</button>
+                              <button onClick={() => handleProcessRefund(refund)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Refund</button>
                             </div>
                           )}
                         </td>

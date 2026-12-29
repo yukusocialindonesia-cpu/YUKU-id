@@ -2387,7 +2387,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                           <div className="font-mono break-all">Nomor rekening: {refund.destination.account_number}</div>
                         </> : <div>Provider: {refund.destination.provider_name}</div>}
                       </div>
-                    )} : (
+                    ) : (
                       <p className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">
                         Tujuan refund belum tercatat. Verifikasi tujuan secara manual sebelum memproses pengembalian dana.
                       </p>

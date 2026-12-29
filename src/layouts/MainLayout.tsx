@@ -115,7 +115,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         {children}
         {!isAuthLoading && !isAdminWorkspaceRoute && role !== 'customer' && currentPath !== '/' && currentPath !== '/register' && currentPath !== '/jasa-profesional' && !(isNativeApp && (currentPath === '/dashboard-talent' || currentPath === '/profil-talent')) && !(isNativeApp && currentPath.startsWith('/talent/')) && (
           <div className={currentPath === '/dashboard-talent' || currentPath === '/profil-talent' ? 'yuku-talent-dashboard-safety-banner' : undefined}>
-            <SafetyPledgeBanner compact={currentPath === '/login'} />
+            <SafetyPledgeBanner compact={currentPath === '/login' || currentPath === '/daftar-talent'} />
           </div>
         )}
       </main>

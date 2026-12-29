@@ -773,7 +773,7 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className={`relative isolate w-full min-w-0 bg-[var(--yuku-canvas)] ${isAndroidApp ? "pb-6 pt-4" : "pb-4 py-5 sm:py-12"}`}>
+    <div className={`relative isolate w-full min-w-0 bg-[var(--yuku-canvas)] ${isAndroidApp ? "pb-2 pt-4" : "pb-4 py-5 sm:py-12"}`}>
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         <>
         {/* Header */}

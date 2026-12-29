@@ -440,20 +440,17 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
         </section>
 
         <nav aria-label="Akses cepat profil" className="mb-4 grid grid-cols-3 gap-2 sm:hidden">
-          <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><FileText className="h-[18px] w-[18px]" /></span>
-            <span className="block text-xs font-bold leading-tight text-[#28133D]">Riwayat</span>
-            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Booking</span>
+          <button type="button" onClick={() => onNavigate('/riwayat-booking')} className="flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#EAE6EF] bg-white px-2 py-2 text-center text-[11px] font-bold leading-tight text-[#28133D] transition active:scale-[0.98]">
+            <FileText className="h-4 w-4 shrink-0 text-[#7024C9]" />
+            <span>Riwayat</span>
           </button>
-          <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><CheckCircle2 className="h-[18px] w-[18px]" /></span>
-            <span className="block text-xs font-bold leading-tight text-[#28133D]">Verifikasi</span>
-            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Identitas</span>
+          <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#EAE6EF] bg-white px-2 py-2 text-center text-[11px] font-bold leading-tight text-[#28133D] transition active:scale-[0.98]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7024C9]" />
+            <span>Verifikasi</span>
           </button>
-          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="flex min-w-0 flex-col items-start rounded-2xl border border-[#EAE6EF] bg-white p-3 text-left transition active:scale-[0.98]">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F1F8] text-[#7024C9]"><KeyRound className="h-[18px] w-[18px]" /></span>
-            <span className="block text-xs font-bold leading-tight text-[#28133D]">Keamanan</span>
-            <span className="mt-1 block text-[11px] leading-tight text-slate-500">Kata sandi</span>
+          <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="flex min-h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#EAE6EF] bg-white px-2 py-2 text-center text-[11px] font-bold leading-tight text-[#28133D] transition active:scale-[0.98]">
+            <KeyRound className="h-4 w-4 shrink-0 text-[#7024C9]" />
+            <span>Keamanan</span>
           </button>
         </nav>
 

@@ -1,5 +1,7 @@
 # Panduan AI dan Developer YUKU
 
+Sebelum setiap pekerjaan, baca `DEVELOPMENT-EXECUTION-TRACKER.md` di root repository untuk melanjutkan temuan/PR yang sudah ada dan mencegah audit berulang.
+
 Baca dokumen ini sebelum mengubah kode. Untuk gambaran sistem, baca `docs/AI_PROJECT_GUIDE.md`; untuk status fitur, baca `docs/FEATURE_STATUS.md`; untuk batasan Production, baca `docs/PRODUCTION_SAFETY.md`.
 
 ## Aturan wajib

@@ -184,6 +184,7 @@ interface SuperAdminDashboardMetrics {
   talents_waiting_review: number;
   pending_payment_bookings: number;
   active_bookings: number;
+  disputed_bookings: number;
   completed_paid_bookings: number;
   gmv_completed_paid: number;
   platform_commission_realized: number;
@@ -291,6 +292,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     if (initialTab) setActiveTab(initialTab);
   }, [initialTab]);
   const [isSuperAdminMenuExpanded, setIsSuperAdminMenuExpanded] = useState(false);
+  const adminSelectedContentRef = useRef<HTMLElement>(null);
+  const previousActiveTabRef = useRef<AdminTab>(initialTab);
+
 
   // Data States
   const [talents, setTalents] = useState<TalentCurationItem[]>([]);
@@ -347,6 +351,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
   const isAdminAuthorized = role === 'admin' && adminAccess !== null && (adminAccess.isSuperAdmin || adminAccess.permissions.length > 0);
   const isSuperAdmin = adminAccess?.isSuperAdmin === true;
+
+  useEffect(() => {
+    if (previousActiveTabRef.current === activeTab) return;
+    previousActiveTabRef.current = activeTab;
+    if (!isSuperAdmin) return;
+
+    // Collapse the long menu, then move the selected destination into view.
+    setIsSuperAdminMenuExpanded(false);
+    requestAnimationFrame(() => {
+      adminSelectedContentRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  }, [activeTab, isSuperAdmin]);
   const canAccess = (permission: 'talent' | 'booking' | 'finance' | 'support') =>
     isSuperAdmin || adminAccess?.permissions.includes(permission) === true;
   const availableTabs = useMemo<AdminTab[]>(() => {
@@ -885,7 +904,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     if (decision === 'refund_customer') {
       adminNotes = window.prompt(`Catatan keputusan refund ${amountLabel}. Pastikan dana sudah benar-benar dikembalikan melalui provider/bank. Masukkan alasan:`, '') || '';
       if (!adminNotes.trim()) return;
-      const methodChoice = window.prompt('Pilih metode pengembalian dana:\\n1 = Transfer bank\\n2 = Provider pembayaran', '1');
+      const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
       if (methodChoice !== '1' && methodChoice !== '2') return;
       refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
       providerRefundId = window.prompt('Masukkan referensi refund provider/bank yang sudah berhasil:', '') || '';
@@ -933,10 +952,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     }
   };
 
-  const handleProcessRefund = async (refundId: string) => {
-    const methodChoice = window.prompt('Pilih metode pengembalian dana:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
-    if (methodChoice !== '1' && methodChoice !== '2') return;
-    const refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
+  const handleProcessRefund = async (refund: AdminRefundItem) => {
+    // When the customer supplied a destination, derive the processing route from it.
+    // Only legacy refunds without destination details require a manual method choice.
+    let refundMethod: 'bank_transfer' | 'payment_provider';
+    if (refund.destination?.destination_type === 'bank_transfer') {
+      refundMethod = 'bank_transfer';
+    } else if (refund.destination?.destination_type === 'original_payment_method') {
+      refundMethod = 'payment_provider';
+    } else {
+      const methodChoice = window.prompt('Tujuan refund belum tercatat. Verifikasi tujuan secara manual, lalu pilih metode:\n1 = Transfer bank\n2 = Provider pembayaran', '1');
+      if (methodChoice !== '1' && methodChoice !== '2') return;
+      refundMethod = methodChoice === '1' ? 'bank_transfer' : 'payment_provider';
+    }
+
+    const methodLabel = refundMethod === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran';
+    const confirmedMethod = window.confirm(`Metode refund yang akan dicatat: ${methodLabel}. Pastikan metode ini sesuai dengan tujuan Member. Lanjutkan?`);
+    if (!confirmedMethod) return;
+
     const reference = window.prompt('Masukkan nomor referensi refund dari bank/provider setelah dana benar-benar dikembalikan:', '');
     if (!reference || !reference.trim()) return;
     const providerRefundId = reference.trim();
@@ -949,7 +982,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
     setSuccessMessage(null);
     try {
       const { error } = await supabase.rpc('admin_process_refund_with_method', {
-        p_refund_id: refundId,
+        p_refund_id: refund.id,
         p_new_status: 'processed',
         p_provider_refund_id: providerRefundId,
         p_admin_notes: null,
@@ -1001,8 +1034,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         'Masukkan alasan penolakan pencairan saldo:',
         'Nomor rekening tidak cocok dengan nama KTP terdaftar'
       );
-      if (!promptReason) return;
+      if (promptReason === null) return;
       rejectionReason = promptReason.trim();
+      if (!rejectionReason) {
+        setErrorMessage('Alasan penolakan wajib diisi dan tidak boleh hanya berupa spasi.');
+        return;
+      }
     }
 
     const confirmAction = window.confirm(
@@ -1408,9 +1445,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
   };
 
   // Super Admin overview uses a server-side, ledger-backed aggregate.
-  const dashboardPaymentReviewCount = dashboardMetrics
-    ? dashboardMetrics.qris_pending_review_count + dashboardMetrics.bank_transfer_pending_review_count
-    : null;
   const dashboardUpdatedLabel = dashboardMetrics?.generated_at
     ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(dashboardMetrics.generated_at))
     : 'Belum tersedia';
@@ -1605,7 +1639,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
         <div className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 sm:grid-cols-5 sm:gap-3 sm:p-3 lg:grid-cols-6">
-          <div className="col-span-full w-full px-1.5 pt-1 pb-0.5 sm:px-2 sm:pt-2 sm:pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>
+          {isSuperAdmin && <div className="col-span-full w-full px-1.5 pt-1 pb-0.5 sm:px-2 sm:pt-2 sm:pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('promos')}
@@ -1617,7 +1651,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Banner Promosi ({promoPosters.filter((p) => p.is_active).length})</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Ringkasan</div>
+          {isSuperAdmin && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Ringkasan</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('overview')}
@@ -1627,7 +1661,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Ringkasan</span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Layanan Talent</div>
+          {(canAccess('talent') || canAccess('support')) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengguna & Talent</div>}
           {canAccess('talent') && (
           <button
             onClick={() => setActiveTab('talents')}
@@ -1649,15 +1683,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Verifikasi Talent ({talents.filter((t) => t.ktp_verification_status === 'pending_review').length})</span>
           </button>
           )}
-          {canAccess('talent') && (
-          <button
-            onClick={() => setActiveTab('media_moderation')}
-            className={'min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
-          >
-            <ImageIcon className={'w-3.5 h-3.5 ' + (activeTab === 'media_moderation' ? 'text-white' : 'text-purple-600')} />
-            <span>Moderasi Galeri</span>
-          </button>
-          )}
           {canAccess('support') && (
           <button
             onClick={() => setActiveTab('customer_ktp')}
@@ -1671,7 +1696,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             </span>
           </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Keuangan</div>
+          {isSuperAdmin && (
+          <button
+            onClick={() => onNavigate('/admin/inventaris-dokumen-profesional')}
+            className="min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm"
+          >
+            <FileCheck className="w-3.5 h-3.5 text-violet-600" />
+            <span className="text-xs font-semibold sm:text-[11px]">Inventaris Dokumen</span>
+          </button>
+          )}
+
+          {canAccess('finance') && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Keuangan</div>}
           {canAccess('finance') && (
           <button
             onClick={() => setActiveTab('payouts')}
@@ -1692,58 +1727,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           >
             <RefreshCw className={`w-3.5 h-3.5 ${activeTab === 'refunds' ? 'text-white' : 'text-rose-600'}`} />
             <span>Refund & Pengembalian ({refunds.filter((r) => r.status === 'requested' || r.status === 'approved').length})</span>
-          </button>
-          )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Operasional & Keamanan</div>
-          {canAccess('booking') && (
-          <button
-            onClick={() => setActiveTab('bookings')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'bookings' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Booking & Escrow ({bookings.length})</span>
-          </button>
-          )}
-          {canAccess('support') && (
-          <button
-            onClick={() => setActiveTab('community_moderation')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Moderasi Komunitas</span>
-          </button>
-          )}
-          {canAccess('support') && (
-          <button
-            onClick={() => setActiveTab('reports')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'reports' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <ShieldAlert className={`w-3.5 h-3.5 ${activeTab === 'reports' ? 'text-white' : 'text-rose-600'}`} />
-            <span>Laporan Insiden ({activeReportsCount})</span>
-          </button>
-          )}
-          {isSuperAdmin && (
-          <button
-            onClick={() => onNavigate('/admin/inventaris-dokumen-profesional')}
-            className="min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm"
-          >
-            <FileCheck className="w-3.5 h-3.5 text-violet-600" />
-            <span className="text-xs font-semibold sm:text-[11px]">Inventaris Dokumen</span>
-          </button>
-          )}
-          {isSuperAdmin && (
-          <button
-            onClick={() => setActiveTab('activity_logs')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === 'activity_logs' ? 'text-white' : 'text-purple-600'}`} />
-            <span>Riwayat Aktivitas</span>
           </button>
           )}
           {canAccess('finance') && (
@@ -1768,7 +1751,72 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               <span>Transfer Bank</span>
             </button>
           )}
-          <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>
+          {canAccess('finance') && (
+          <button
+            onClick={() => setActiveTab('affiliate')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'affiliate' ? 'text-white' : 'text-emerald-600'}`} />
+            <span>Affiliate</span>
+          </button>
+          )}
+          {canAccess('booking') && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Transaksi & Booking</div>}
+          {canAccess('booking') && (
+          <button
+            onClick={() => setActiveTab('bookings')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'bookings' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Booking & Escrow ({bookings.length})</span>
+          </button>
+          )}
+                    {(canAccess('talent') || canAccess('support') || isSuperAdmin) && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Moderasi & Keamanan</div>}
+          {canAccess('talent') && (
+          <button
+            onClick={() => setActiveTab('media_moderation')}
+            className={'min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ' + (activeTab === 'media_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700')}
+          >
+            <ImageIcon className={'w-3.5 h-3.5 ' + (activeTab === 'media_moderation' ? 'text-white' : 'text-purple-600')} />
+            <span>Moderasi Galeri</span>
+          </button>
+          )}
+
+          {canAccess('support') && (
+          <button
+            onClick={() => setActiveTab('community_moderation')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${activeTab === 'community_moderation' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'}`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Moderasi Komunitas</span>
+          </button>
+          )}
+          {canAccess('support') && (
+          <button
+            onClick={() => setActiveTab('reports')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'reports' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <ShieldAlert className={`w-3.5 h-3.5 ${activeTab === 'reports' ? 'text-white' : 'text-rose-600'}`} />
+            <span>Laporan Insiden ({activeReportsCount})</span>
+          </button>
+          )}
+          {isSuperAdmin && (
+          <button
+            onClick={() => setActiveTab('activity_logs')}
+            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
+              activeTab === 'activity_logs' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
+            }`}
+          >
+            <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === 'activity_logs' ? 'text-white' : 'text-purple-600'}`} />
+            <span>Riwayat Aktivitas</span>
+          </button>
+          )}
+          {isSuperAdmin && <div className="col-span-full w-full border-b border-slate-100 px-1 pb-1 pt-2 sm:pb-2 sm:pt-3 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500 first:pt-1">Pengaturan Platform</div>}
           {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('home_appearance')}
@@ -1780,22 +1828,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
             <span>Tampilan Beranda</span>
           </button>
           )}
+          {isSuperAdmin && (
           <button
             onClick={() => setActiveTab('welcome_popup')}
             className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-blue-50 hover:border-blue-200 ${activeTab === 'welcome_popup' ? 'border-blue-600 bg-blue-600 text-white shadow-md' : 'text-slate-700'}`}
           >
             <Sparkles className={`h-4 w-4 ${activeTab === 'welcome_popup' ? 'text-white' : 'text-blue-600'}`} />
             <span className="text-[10px] font-semibold">Pop-up Sambutan</span>
-          </button>
-          {canAccess('finance') && (
-          <button
-            onClick={() => setActiveTab('affiliate')}
-            className={`min-h-[68px] sm:min-h-[88px] w-full min-w-0 rounded-xl sm:rounded-2xl border border-slate-200 bg-white px-1.5 py-2 sm:px-2 sm:py-3 transition-all duration-150 ease-out active:scale-[0.97] active:bg-[#5410A8] active:border-purple-800 active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 cursor-pointer flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-center hover:bg-violet-50 hover:border-violet-200 hover:shadow-sm [&>svg]:h-5 [&>svg]:w-5 [&>span]:text-xs [&>span]:font-semibold sm:[&>span]:text-[11px] ${
-              activeTab === 'affiliate' ? 'border-purple-700 bg-[#6819C8] text-white shadow-md' : 'text-slate-700'
-            }`}
-          >
-            <TrendingUp className={`w-3.5 h-3.5 ${activeTab === 'affiliate' ? 'text-white' : 'text-emerald-600'}`} />
-            <span>Affiliate</span>
           </button>
           )}
           {isSuperAdmin && (
@@ -1858,7 +1897,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {isSuperAdmin && activeTab !== 'overview' && (
-          <section className="flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
+          <section ref={adminSelectedContentRef} className="scroll-mt-44 flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-live="polite">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1872,7 +1911,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-purple-600">Pusat Kendali YUKU</p>
                 <h2 className="text-base font-black text-slate-900 sm:text-lg">
                   {({
-                    talents: 'Kelola Layanan',
+                    talent_verification: 'Verifikasi Talent',
+                  talents: 'Kelola Layanan',
                     customer_ktp: 'Verifikasi KTP Member',
                     payouts: 'Pencairan Dana',
                     refunds: 'Refund',
@@ -1881,6 +1921,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     promos: 'Banner Promosi',
                     qris: 'QRIS & Verifikasi',
                     bank_transfer: 'Transfer Bank',
+                    home_appearance: 'Tampilan Beranda',
                     branding: 'Logo & Branding',
                     welcome_popup: 'Pop-up Sambutan',
                     affiliate: 'Affiliate',
@@ -1905,9 +1946,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {activeTab === 'activity_logs' && isSuperAdmin && <AdminAuditLogPanel />}
-        {activeTab === 'media_moderation' && <TalentMediaModerationPanel />}
+        {activeTab === 'media_moderation' && canAccess('talent') && <TalentMediaModerationPanel />}
 
-        {activeTab === 'talent_verification' && (
+        {activeTab === 'talent_verification' && canAccess('talent') && (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -1937,7 +1978,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'talents' && (
+        {activeTab === 'talents' && canAccess('talent') && (
           <div className="space-y-6">
             <section className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-black text-slate-900">Pengajuan layanan baru <span className="ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-black text-amber-800">{pendingTalentServices.length}</span></h3><p className="text-xs text-slate-500">Periksa detail layanan sebelum menyetujui. Layanan belum tampil di Jelajah sampai disetujui.</p></div><button type="button" onClick={() => loadAdminData()} disabled={isLoading} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2 text-xs font-bold text-purple-800 disabled:opacity-50"><RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />Muat ulang</button></div>{serviceQueueError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">Antrean layanan gagal dimuat: {serviceQueueError}. Tekan “Muat ulang” atau periksa izin Admin Talent.</div>}
@@ -1955,19 +1996,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'qris' && <QrisAdminPanel />}
-        {activeTab === 'bank_transfer' && <BankTransferAdminPanel />}
-        {activeTab === 'branding' && <BrandingAdminPanel />}
+        {activeTab === 'qris' && canAccess('finance') && <QrisAdminPanel />}
+        {activeTab === 'bank_transfer' && canAccess('finance') && <BankTransferAdminPanel />}
+        {activeTab === 'branding' && isSuperAdmin && <BrandingAdminPanel />}
         {activeTab === 'home_appearance' && isSuperAdmin && <HomeAppearanceAdminPanel />}
         {activeTab === 'welcome_popup' && isSuperAdmin && <WelcomePopupAdminPanel />}
-        {activeTab === 'affiliate' && <AffiliateAdminPanel />}
+        {activeTab === 'affiliate' && canAccess('finance') && <AffiliateAdminPanel />}
         {activeTab === 'admin_management' && isSuperAdmin && <AdminManagementPanel />}
         {activeTab === 'account_management' && isSuperAdmin && <AccountManagementPanel onAccountsChanged={loadAdminData} />}
         {activeTab === 'activity_categories' && isSuperAdmin && <ActivityCategoryAdminPanel />}
 
         {/* Overview: Premium Command Center untuk Super Admin */}
         {isSuperAdmin && activeTab === 'overview' && (
-          <section className="space-y-5 sm:space-y-6">
+          <section ref={adminSelectedContentRef} className="scroll-mt-44 space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-700">RINGKASAN OPERASIONAL</p>
@@ -2028,56 +2069,61 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
 
                         )}
 
-            <section className="space-y-2.5">
+            <section className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-slate-900">Ringkasan bisnis</h3>
-                <span className="text-[11px] font-medium text-slate-500">Data keuangan yang tercatat</span>
+                <span className="text-[10px] font-medium text-slate-500">Data keuangan tercatat</span>
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Nilai pesanan selesai</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-purple-700"><DollarSign className="h-4 w-4" /></span>
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3">
+                  <div className="mb-1.5 flex min-h-7 items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Nilai pesanan selesai</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-700"><DollarSign className="h-3.5 w-3.5" /></span>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950 sm:text-xl">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking selesai dengan pembayaran diterima.</p>
+                  <p className="break-words text-lg font-black leading-tight tabular-nums text-slate-950">{dashboardCurrency(dashboardMetrics?.gmv_completed_paid)}</p>
+                  <p className="mt-1 text-[10px] leading-snug text-slate-500">{dashboardNumber(dashboardMetrics?.completed_paid_bookings)} booking lunas</p>
                 </article>
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Komisi terealisasi</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
+                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3">
+                  <div className="mb-1.5 flex min-h-7 items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Komisi YUKU</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"><TrendingUp className="h-3.5 w-3.5" /></span>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Komisi bersih YUKU dari pesanan yang dananya sudah dilepas.</p>
+                  <p className="break-words text-lg font-black leading-tight tabular-nums text-emerald-800">{dashboardCurrency(dashboardMetrics?.platform_commission_realized)}</p>
+                  <p className="mt-1 text-[10px] leading-snug text-slate-500">Dari dana yang dilepas</p>
                 </article>
-                <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-4">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-wide text-slate-600">Dana pesanan yang masih ditahan</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
+                <article className="col-span-2 flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2.5 sm:rounded-2xl sm:p-3 xl:col-span-1">
+                  <div className="min-w-0">
+                    <div className="mb-1 text-[10px] font-extrabold uppercase leading-tight tracking-wide text-slate-600">Dana masih ditahan</div>
+                    <p className="text-lg font-black leading-tight tabular-nums text-violet-800">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
+                    <p className="mt-1 text-[10px] leading-snug text-slate-500">Termasuk dana booking sengketa</p>
                   </div>
-                  <p className="break-words text-lg font-black leading-tight tabular-nums text-violet-800 sm:text-xl">{dashboardCurrency(dashboardMetrics?.escrow_amount_held)}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">Pembayaran diterima yang belum dilepas.</p>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><Lock className="h-4 w-4" /></span>
                 </article>
               </div>
             </section>
 
-            <section className="space-y-2">
+            <section className="space-y-1.5">
               <h3 className="text-xs font-extrabold text-slate-800">Pantauan tambahan</h3>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                <button type="button" onClick={() => setActiveTab('bookings')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Booking aktif</span>
-                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
-                  <span className="block text-[10px] text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Booking aktif</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.active_bookings)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Menunggu bayar: {dashboardNumber(dashboardMetrics?.pending_payment_bookings)}</span>
                 </button>
-                <button type="button" onClick={() => setActiveTab('affiliate')} className="rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-purple-200 hover:bg-purple-50/40">
-                  <span className="block text-[10px] font-semibold text-slate-500">Reward referral tertunda</span>
-                  <span className="mt-1 block text-base font-black tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
-                  <span className="block text-[10px] text-slate-500">Program referral</span>
+                <button type="button" onClick={() => setActiveTab('bookings')} className="min-w-0 rounded-xl border border-rose-200 bg-rose-50/50 p-2.5 text-left hover:border-rose-300 hover:bg-rose-50">
+                  <span className="block text-[10px] font-semibold leading-tight text-rose-700">Booking sengketa</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-rose-800">{dashboardNumber(dashboardMetrics?.disputed_bookings)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-rose-700">Perlu pemantauan Admin</span>
                 </button>
-                <div className={`rounded-xl border p-3 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
-                  <span className="block text-[10px] font-semibold text-slate-500">Pembayaran tanpa catatan komisi</span>
-                  <span className={`mt-1 block text-base font-black tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
-                  <span className="block text-[10px] text-slate-500">Harus 0; periksa bila lebih.</span>
+                <button type="button" onClick={() => setActiveTab('affiliate')} className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 text-left hover:border-purple-200 hover:bg-purple-50/40">
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Reward referral</span>
+                  <span className="mt-1 block text-lg font-black leading-tight tabular-nums text-slate-900">{dashboardNumber(dashboardMetrics?.pending_referral_rewards_count)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Tertunda</span>
+                </button>
+                <div className={`min-w-0 rounded-xl border p-2.5 ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white'}`}>
+                  <span className="block text-[10px] font-semibold leading-tight text-slate-500">Komisi belum tercatat</span>
+                  <span className={`mt-1 block text-lg font-black leading-tight tabular-nums ${(dashboardMetrics?.settled_payments_missing_commission_count || 0) > 0 ? 'text-rose-700' : 'text-slate-900'}`}>{dashboardNumber(dashboardMetrics?.settled_payments_missing_commission_count)}</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">Target: 0</span>
                 </div>
               </div>
             </section>
@@ -2086,7 +2132,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 2: PAYOUT REQUESTS APPROVAL */}
-        {activeTab === 'payouts' && (
+        {activeTab === 'payouts' && canAccess('finance') && (
           <div className="space-y-4">
             <TalentPayoutDestinationPanel mode="finance" />
             <ProfessionalPayoutDestinationPanel mode="finance" />
@@ -2290,7 +2336,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB: REFUND REQUESTS */}
-        {activeTab === 'refunds' && (
+        {activeTab === 'refunds' && canAccess('finance') && (
           <div className="space-y-4">
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
               Refund saat ini diproses manual di dashboard provider/bank. Tandai selesai hanya setelah dana benar-benar dikembalikan dan referensinya tersedia.
@@ -2361,7 +2407,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     </div>
                     <div className="text-base font-black text-slate-900">{formatRupiah(Number(refund.refund_amount))}</div>
                     <p className="text-xs text-slate-600 break-words">{refund.reason}</p>
-                    {refund.destination && (
+                    {refund.destination ? (
                       <div className="rounded-lg bg-slate-50 border border-slate-200 p-2 text-[11px] space-y-0.5">
                         <div className="font-bold text-slate-800">Tujuan dari Customer: {refund.destination.destination_type === 'bank_transfer' ? 'Transfer bank' : 'Metode pembayaran asal'}</div>
                         {refund.destination.destination_type === 'bank_transfer' ? <>
@@ -2370,10 +2416,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                           <div className="font-mono break-all">Nomor rekening: {refund.destination.account_number}</div>
                         </> : <div>Provider: {refund.destination.provider_name}</div>}
                       </div>
+                    ) : (
+                      <p className="rounded-lg border border-amber-200 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900">
+                        Tujuan refund belum tercatat. Verifikasi tujuan secara manual sebelum memproses pengembalian dana.
+                      </p>
                     )}
                     <p className="text-[10px] text-slate-600">Metode: {refund.refund_method ? (refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran') : 'Tidak tercatat pada data lama'}</p>
                     {refund.provider_refund_id && <p className="text-[10px] text-slate-500 break-all">Referensi: {refund.provider_refund_id}</p>}
-                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
+                    {(refund.status === 'requested' || refund.status === 'approved') && <button onClick={() => handleProcessRefund(refund)} disabled={isSubmittingAction} className="min-h-11 w-full py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-50">Konfirmasi Refund</button>}
                   </article>
                 ))}
               </div>
@@ -2401,13 +2451,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                             {refund.status === 'processed' ? 'Selesai' : refund.status === 'rejected' ? 'Ditolak' : 'Menunggu Proses'}
                           </span>
                           {refund.destination && <div className="mt-1 text-[10px] text-slate-600">Tujuan: {refund.destination.destination_type === 'bank_transfer' ? `${refund.destination.bank_name} · ${refund.destination.account_holder_name} · ${refund.destination.account_number}` : refund.destination.provider_name}</div>}
+                          {!refund.destination && <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-900">Tujuan refund belum tercatat. Verifikasi manual sebelum memproses.</div>}
                           <div className="mt-1 text-[10px] text-slate-600">Metode: {refund.refund_method ? (refund.refund_method === 'bank_transfer' ? 'Transfer bank' : 'Provider pembayaran') : 'Tidak tercatat pada data lama'}</div>
                           {refund.provider_refund_id && <div className="mt-1 text-[10px] text-slate-500">Ref: {refund.provider_refund_id}</div>}
                         </td>
                         <td className="p-3 text-right">
                           {(refund.status === 'requested' || refund.status === 'approved') && (
                             <div className="flex justify-end gap-1.5">
-                              <button onClick={() => handleProcessRefund(refund.id)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Refund</button>
+                              <button onClick={() => handleProcessRefund(refund)} disabled={isSubmittingAction} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold">Konfirmasi Refund</button>
                             </div>
                           )}
                         </td>
@@ -2422,7 +2473,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 3: BOOKINGS & ESCROW AUDIT */}
-        {activeTab === 'bookings' && (
+        {activeTab === 'bookings' && canAccess('booking') && (
           <div className="space-y-4">
             <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
               <div className="p-3 sm:p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
@@ -2525,7 +2576,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 4: CUSTOMER KTP VERIFICATION */}
-        {activeTab === 'customer_ktp' && (
+        {activeTab === 'customer_ktp' && canAccess('support') && (
           <div className="space-y-4">
             {customerKtps.length === 0 ? (
               <div className="py-12 bg-white rounded-2xl border border-slate-200/80 text-center space-y-2 p-6">
@@ -2657,7 +2708,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
         )}
 
         {/* TAB 5: INCIDENT REPORTS & DISPUTE MODERATION */}
-        {activeTab === 'reports' && (
+        {activeTab === 'reports' && canAccess('support') && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               {[
@@ -2755,10 +2806,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
           </div>
         )}
 
-        {activeTab === 'community_moderation' && <CommunityModerationPanel />}
+        {activeTab === 'community_moderation' && canAccess('support') && <CommunityModerationPanel />}
 
         {/* TAB 6: BANNER PROMOSI BERSAMA BERANDA DAN JELAJAH */}
-        {activeTab === 'promos' && (
+        {activeTab === 'promos' && isSuperAdmin && (
           <div className="space-y-6">
             {promoMigrationMissing && (
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-2.5">

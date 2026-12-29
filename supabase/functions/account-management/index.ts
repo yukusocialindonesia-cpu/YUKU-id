@@ -128,7 +128,7 @@ Deno.serve(async (req: Request) => {
         { p_actor_id: authData.user.id, p_user_id: targetUserId },
       );
       if (purgeError || purgeResult?.success !== true || purgeResult?.deleted_accounts !== 1) {
-        const message = purgeError?.message || 'Penghapusan akun tidak selesai.';
+        const message = purgeError?.message || 'Proses anonimisasi akun tidak selesai.';
         const isSafetyBlock = purgeError?.code === 'P0001';
         return json({ success: false, blocked: isSafetyBlock, error: message }, isSafetyBlock ? 200 : 409);
       }
@@ -145,8 +145,8 @@ Deno.serve(async (req: Request) => {
       return json({
         success: true,
         message: storageCleanupWarning
-          ? `Akun ${target.email} berhasil dihapus dan riwayat tetap tersimpan.${storageCleanupWarning}`
-          : `Akun ${target.email} berhasil dihapus. Login dinonaktifkan dan riwayat transaksi tetap tersimpan.`,
+          ? `Akun ${target.email} berhasil dianonimkan dan riwayat tetap tersimpan.${storageCleanupWarning}`
+          : `Akun ${target.email} berhasil dianonimkan. Login dinonaktifkan dan riwayat transaksi tetap tersimpan.`,
         partial: Boolean(storageCleanupWarning),
       });
     }

@@ -2378,7 +2378,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     </div>
                     <div className="text-base font-black text-slate-900">{formatRupiah(Number(refund.refund_amount))}</div>
                     <p className="text-xs text-slate-600 break-words">{refund.reason}</p>
-                    {refund.destination && (
+                    {refund.destination ? (
                       <div className="rounded-lg bg-slate-50 border border-slate-200 p-2 text-[11px] space-y-0.5">
                         <div className="font-bold text-slate-800">Tujuan dari Customer: {refund.destination.destination_type === 'bank_transfer' ? 'Transfer bank' : 'Metode pembayaran asal'}</div>
                         {refund.destination.destination_type === 'bank_transfer' ? <>

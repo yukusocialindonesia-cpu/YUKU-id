@@ -56,24 +56,35 @@ USING (
   OR private.is_merchant_admin()
 );
 
-DROP POLICY IF EXISTS merchant_media_public_or_member_read ON public.merchant_media;
-CREATE POLICY merchant_media_public_or_member_read
-ON public.merchant_media
-FOR SELECT
-TO anon, authenticated
-USING (
-  (
-    EXISTS (
-      SELECT 1
-      FROM public.merchant_businesses mb
-      WHERE mb.id = merchant_media.business_id
-        AND mb.review_status = 'approved'
-    )
-    AND private.is_merchant_business_owner_active(business_id)
-  )
-  OR private.has_merchant_business_access(business_id)
-  OR private.is_merchant_admin()
-);
+-- merchant_media is introduced by a legacy non-timestamped baseline that is
+-- intentionally excluded from clean local migration replay. Production has the
+-- table, so apply the policy there while keeping clean replay compatible.
+DO $merchant_media_policy$
+BEGIN
+  IF to_regclass('public.merchant_media') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS merchant_media_public_or_member_read ON public.merchant_media';
+    EXECUTE $policy$
+      CREATE POLICY merchant_media_public_or_member_read
+      ON public.merchant_media
+      FOR SELECT
+      TO anon, authenticated
+      USING (
+        (
+          EXISTS (
+            SELECT 1
+            FROM public.merchant_businesses mb
+            WHERE mb.id = merchant_media.business_id
+              AND mb.review_status = 'approved'
+          )
+          AND private.is_merchant_business_owner_active(business_id)
+        )
+        OR private.has_merchant_business_access(business_id)
+        OR private.is_merchant_admin()
+      )
+    $policy$;
+  END IF;
+END
+$merchant_media_policy$;
 
 DROP POLICY IF EXISTS merchant_offers_public_or_member_read ON public.merchant_offers;
 CREATE POLICY merchant_offers_public_or_member_read

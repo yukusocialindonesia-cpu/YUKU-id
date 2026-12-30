@@ -1044,8 +1044,8 @@
   html:not(.native-app) .yuku-home-desktop-navbar > div,
   html:not(.native-app) .yuku-home-desktop-navbar > div > div {
     box-sizing: border-box !important;
-    min-height: 76px !important;
-    height: 76px !important;
+    min-height: 64px !important;
+    height: 64px !important;
     padding-block: 0 !important;
   }
 
@@ -1065,8 +1065,8 @@
 
   html:not(.native-app) .yuku-home-desktop-navbar img {
     width: auto !important;
-    height: 34px !important;
-    max-height: 34px !important;
+    height: 32px !important;
+    max-height: 32px !important;
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar nav {
@@ -1077,9 +1077,9 @@
     min-width: 0 !important;
     min-height: 0 !important;
     justify-content: center !important;
-    gap: clamp(10px, 1.25vw, 16px) !important;
+    gap: clamp(8px, 1vw, 12px) !important;
     padding: 0 !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
     white-space: nowrap !important;
   }
 

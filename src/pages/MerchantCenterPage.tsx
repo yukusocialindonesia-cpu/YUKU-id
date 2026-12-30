@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { AppRoute } from '../types/navigation';
 import { MerchantMediaManager } from '../components/MerchantMediaManager';
+import { MERCHANT_CATEGORIES } from '../constants/merchantCategories';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface MerchantBusiness {
@@ -874,7 +875,7 @@ export const MerchantCenterPage: React.FC<Props> = ({ onNavigate }) => {
             <p className="mb-5 mt-1 text-xs leading-5 text-slate-500">Gunakan nama dan informasi bisnis yang benar. Pengajuan akan berstatus draft sampai lokasi ditambahkan dan dikirim untuk verifikasi.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label><span className={labelClass}>Nama tempat / usaha *</span><input className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} maxLength={120} required placeholder="Contoh: Kopi Senja" /></label>
-              <label><span className={labelClass}>Jenis mitra / kategori</span><input list="yuku-partner-categories" className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)} maxLength={80} placeholder="Pilih atau ketik kategori..." /><datalist id="yuku-partner-categories"><option value="Kuliner"/><option value="Wisata"/><option value="Hiburan & Rekreasi"/><option value="Akomodasi"/><option value="Belanja"/><option value="Event"/><option value="Aktivitas"/><option value="Lainnya"/></datalist></label>
+              <label><span className={labelClass}>Jenis mitra / kategori</span><select className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)}><option value="">Pilih kategori</option>{category && !MERCHANT_CATEGORIES.some((item) => item.value === category) && <option value={category}>Kategori saat ini: {category}</option>}{MERCHANT_CATEGORIES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
               <label><span className={labelClass}>Nomor kontak publik</span><input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={40} placeholder="Nomor WhatsApp bisnis" /></label>
               <label><span className={labelClass}>Website / tautan bisnis</span><input type="text" inputMode="url" className={inputClass} value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
             </div>

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `d08429eb535c36ef42020631f0474d8fe7e6cd35`
+Baseline commit: `6d751620886999eed051e4e19478234e5257c4a4`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -57,9 +57,9 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-SEC-005 | P1 | Talent may be able to directly insert payout requests outside the intended guarded flow | Audit 16 historical snapshot; inspect current grants, policies, RPCs, and callers. No Production mutation. | NEEDS_REVALIDATION |
 | YUKU-SEC-006 | P1 | Customer may be able to directly change a paid booking to cancelled | Audit 16 historical snapshot; inspect current transition guards and authorized RPC paths. | NEEDS_REVALIDATION |
 | YUKU-SEC-007 | P1 | KTP/selfie evidence lifecycle may leave orphaned sensitive files or incomplete review evidence | Confirmed upload race in `src/pages/VerifyKtpPage.tsx`: concurrent Promise.all could reject while the other upload remained in flight, after cleanup had started. PR #1932 merged as `c071e43ecd45590fdb678277ef9623ae76fc746f`; sequential uploads and pre-recorded cleanup paths prevent the race. CI passed; no real identity documents used. Production behavior not separately exercised. | DONE |
-| YUKU-SEC-008 | P1 | Admin review path may overwrite suspended/banned account status | Production revalidation found the live `admin_review_talent()` body lacked the banned/suspended approval guard. Forward migration and SQL contract prepared for PR #1935; migration replay requires a post-replay reapply because a legacy migration overwrites the function in clean local replay. No Production migration applied. | IN_PROGRESS |
+| YUKU-SEC-008 | P1 | Admin review path may overwrite suspended/banned account status | Forward migration merged in PR #1935 (`6d751620886999eed051e4e19478234e5257c4a4`) and applied to Production as migration record `20261230081711` on 2026-12-30. Live `admin_review_talent()` definition now contains both suspended and banned approval guards. | DONE |
 | YUKU-SEC-009 | P1 | Report moderation fields may permit direct user updates or leak internal Admin notes | Revalidated Production 2026-12-30: authenticated/anon have no UPDATE on `status`, `admin_notes`, `resolved_by_admin_id`; permissive Support UPDATE policy is absent. Reporter notification function sends status only and excludes `admin_notes`. Guarded `admin_resolve_report()` remains SECURITY DEFINER with Support permission check, row lock and audit log. No report rows or contents were read. | DONE |
-| YUKU-SEC-010 | P2 | Notification retries may create duplicate notifications | Native Android/FCM path did not claim the existing `yuku_native_push_deliveries` ledger. PR #1934 merged as `02837ab2e0e957074ae2a25a0f2f5cac49db20fb`; claim RPC, unique notification/device key, stale/failed retry rules, and event tag added with contract coverage. Production migration and Edge Function deployment remain pending separate verification. | IN_PROGRESS |
+| YUKU-SEC-010 | P2 | Notification retries may create duplicate notifications | PR #1934 merged as `02837ab2e0e957074ae2a25a0f2f5cac49db20fb`; claim RPC, unique notification/device key, stale/failed retry rules, and event tag added with contract coverage. Production migration record `20261230081713` applied; `yuku-push` deployed and verified ACTIVE v14. Service-role EXECUTE is granted and authenticated EXECUTE is denied. No post-deploy push traffic appeared in queried logs, so real device delivery remains unverified. | DONE |
 | YUKU-FLOW-001 | P1 | Professional service paid booking lifecycle is not proven end-to-end; activity booking RPC is not a compatible substitute | Audit 21 and Professional compatibility/rollout docs. Preserve separate booking contract; do not enable checkout or modify DB without approval. | NEEDS_REVALIDATION |
 | YUKU-FLOW-002 | P1 | Merchant production readiness and schema availability are not currently established by repo-only evidence | Audit 20; verify current documented release gates first. No Production DB access/mutation without approval. | NEEDS_REVALIDATION |
 | YUKU-MARKET-001 | P2 | Browse Talent mobile web may fetch all pages while Android/desktop fetch a limited page; city/count scope may be incomplete | Audit 12 and `FeaturedTalentSection.tsx` / marketplace query paths. Confirm current implementation before changing. | NEEDS_REVALIDATION |
@@ -70,14 +70,22 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-UX-005 | P2 | Super Admin overview stays vertically long because four secondary operational indicators are always expanded below the six action queues and three business metrics | `src/pages/AdminPage.tsx`; keep all six action queues and three business metrics visible, collapse only the four secondary indicators behind a native disclosure. Preserve values and navigation. Physical Android QA not performed. | IN_PROGRESS |
 | YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. PR CI passed; physical Android QA not performed. | DONE |
 | YUKU-FLOW-003 | P1 | Talent onboarding writes protected `display_name` directly and bypasses the intended guarded profile submission RPC | Production grants deny direct UPDATE of `display_name`; `public.submit_talent_profile()` is present and validates the Talent role, active account, and profile fields. Frontend caller was using direct table UPDATE. Fix routes onboarding through the RPC. | IN_PROGRESS |
-| YUKU-SEC-011 | P2 | Talent profile save fails because the column-level UPDATE grant for `minimum_booking_hours` was removed by later hardening | Production confirms authenticated has no UPDATE privilege on `minimum_booking_hours`; migration `20261208093330` granted it before the broader migration revoked table-level UPDATE and omitted it from the replacement column list. Forward migration restores only this setting column; RLS remains in force. | IN_PROGRESS |
-| YUKU-SEC-012 | P2 | Owner deletion of unreferenced Professional payment proofs fails because the Storage policy queries a payment table unavailable to client roles | Production confirms authenticated has no SELECT on `professional_project_order_payments`, while the Storage DELETE policy directly queries that table. Forward migration moves only the reference check into a private, owner-path-scoped SECURITY DEFINER helper; direct table grants remain revoked. | IN_PROGRESS |
+| YUKU-SEC-011 | P2 | Talent profile save fails because the column-level UPDATE grant for `minimum_booking_hours` was removed by later hardening | Forward migration applied to Production as migration record `20261230081708`; read-only privilege check confirms authenticated now has UPDATE on `minimum_booking_hours`, with RLS unchanged. | DONE |
+| YUKU-SEC-012 | P2 | Owner deletion of unreferenced Professional payment proofs fails because the Storage policy queries a payment table unavailable to client roles | Forward migration applied to Production as migration record `20261230081710`; read-only checks confirm the private helper exists and exactly one expected Storage DELETE policy is installed. | DONE |
 
 ## Current focused work items
 
-**Production rollout verification for approved PRs #1930, #1933 and #1934.** Compare each migration against the exact live Production schema and migration ledger; identify already-applied versions, dependencies, and deployment requirements. Do not apply migrations or deploy Edge Functions until the exact change set and ordering are confirmed. PR #1935 carries the mainline reapplication of YUKU-SEC-008 after resolving PR #1933's tracker/workflow conflict.
+**Production rollout — completed 2026-12-30.** With explicit user approval, the four forward migrations were applied sequentially to Supabase Production project `sbqvltqzzcsqzijgumld`:
+- `20261230081708` — restore Talent minimum booking-hours UPDATE grant.
+- `20261230081710` — install private helper and owner-scoped Professional payment-proof DELETE policy.
+- `20261230081711` — add suspended/banned guard to Talent approval RPC.
+- `20261230081713` — add native push delivery claim columns and service-role-only claim RPC.
 
-**Merged:** PR #1930, #1932, #1934. **Open:** PR #1935 (Talent approval guard).
+Read-only post-apply checks confirmed the column grant, helper, single expected Storage policy, Talent approval guard, both push claim columns, service-role EXECUTE, and authenticated EXECUTE denial. Hosted Edge Function `yuku-push` deployed successfully and is ACTIVE at version 14. Querying recent function logs found no post-deploy invocation, so successful real-device push delivery is not yet demonstrated. No test notification was sent to real users.
+
+**Merged:** PR #1930, #1932, #1934, #1935. PR #1933 was closed as superseded by #1935. Main commit: `6d751620886999eed051e4e19478234e5257c4a4`.
+
+**Documentation PR:** #1936 remains open; its initial CI checks passed (3 successful GitHub checks; Supabase Preview check skipped because Preview branch creation is disabled). This tracker update records the completed Production rollout and the remaining push-delivery verification boundary.
 
 ## Rules for adding or closing an item
 

@@ -64,8 +64,29 @@ begin
   if has_column_privilege('authenticated', 'public.reviews', 'customer_id', 'insert') is not true then
     raise exception 'authenticated review submission must retain customer_id insert access';
   end if;
-  if has_table_privilege('authenticated', 'public.talent_profiles', 'select') is not true then
-    raise exception 'authenticated owner/Admin Talent profile reads must remain available';
+  if has_column_privilege('authenticated', 'public.talent_profiles', 'display_name', 'select') is not true
+     or has_column_privilege('authenticated', 'public.talent_profiles', 'hourly_rate', 'select') is not true then
+    raise exception 'authenticated owner/Admin safe Talent profile columns must remain available';
+  end if;
+  if has_table_privilege('authenticated', 'public.talent_profiles', 'select') then
+    raise exception 'authenticated must not retain table-level SELECT on Talent profiles';
+  end if;
+  if not exists (
+    select 1
+    from pg_policies
+    where schemaname = 'public'
+      and tablename = 'talent_profiles'
+      and policyname = 'talent_profiles_owner_select'
+      and cmd = 'SELECT'
+  ) or not exists (
+    select 1
+    from pg_policies
+    where schemaname = 'public'
+      and tablename = 'talent_profiles'
+      and policyname = 'talent_profiles_admin_all'
+      and cmd = 'ALL'
+  ) then
+    raise exception 'authenticated owner/Admin Talent row policies must remain available';
   end if;
 end;
 $$;

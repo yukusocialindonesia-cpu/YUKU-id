@@ -337,11 +337,13 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                     {talentStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/status-pendaftaran-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Status Daftar Talent</button>}
                   </div>
                 </div>}
-                {(merchantAvailable || professionalStatus === 'approved') && <div className="rounded-xl border border-[#EAE6EF] p-3">
+                {(merchantAvailable || professionalStatus !== null) && <div className="rounded-xl border border-[#EAE6EF] p-3">
                   <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha dan Jasa</p>
                   <div className="grid grid-cols-2 gap-2">
                     {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Mitra YUKU</button>}
                     {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
+                    {professionalStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
+                    {professionalStatus === 'suspended' && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Jasa Profesional</button>}
                   </div>
                 </div>}
             </section>
@@ -477,22 +479,24 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                 {talentStatus !== 'approved' && talentStatus !== 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-talent')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Talent</button>}
               </div>
             </div>
-            {(merchantAvailable || professionalStatus === 'approved') && (
+            {(merchantAvailable || professionalStatus !== null) && (
               <div className="yuku-customer-menu-group rounded-xl border border-[#EAE6EF] p-3">
                 <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha &amp; Jasa Profesional</p>
                 <div className="yuku-customer-menu-actions grid grid-cols-2 gap-2">
                   {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Mitra YUKU</button>}
                   {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
+                  {professionalStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
+                  {professionalStatus === 'suspended' && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Jasa Profesional</button>}
                 </div>
               </div>
             )}
           </div>
-          {(!merchantAvailable || professionalStatus !== 'approved') && (
+          {(!merchantAvailable || professionalStatus === null) && (
             <div className="rounded-xl border border-dashed border-[#DCC9F0] bg-[#FCFAFE] p-3">
               <p className="mb-2 text-xs font-bold text-slate-500">Bergabung sebagai penyedia</p>
               <div className="yuku-customer-menu-actions grid grid-cols-2 gap-2">
                 {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Merchant</button>}
-                {professionalStatus !== 'approved' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Jadi Penyedia Jasa</button>}
+                {professionalStatus === null && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Jasa Profesional</button>}
               </div>
             </div>
           )}

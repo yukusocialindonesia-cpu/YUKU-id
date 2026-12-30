@@ -76,17 +76,17 @@ begin
     from pg_policies
     where schemaname = 'public'
       and tablename = 'talent_profiles'
-      and policyname = 'talent_profiles_owner_select'
+      and policyname = 'talent_profiles_select_authenticated'
       and cmd = 'SELECT'
   ) or not exists (
     select 1
     from pg_policies
     where schemaname = 'public'
       and tablename = 'talent_profiles'
-      and policyname = 'talent_profiles_admin_all'
-      and cmd = 'ALL'
+      and policyname = 'talent_profiles_select_public_anon'
+      and cmd = 'SELECT'
   ) then
-    raise exception 'authenticated owner/Admin Talent row policies must remain available';
+    raise exception 'authenticated and public Talent row visibility policies must remain available';
   end if;
 end;
 $$;

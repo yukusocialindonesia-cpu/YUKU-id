@@ -237,6 +237,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [talentServices, setTalentServices] = useState<any[]>([]);
   const [servicesDataUnavailable, setServicesDataUnavailable] = useState(true);
+  const [showNewServiceForm, setShowNewServiceForm] = useState(false);
   const [serviceCategories, setServiceCategories] = useState<any[]>([]);
   const [newServiceCategoryId, setNewServiceCategoryId] = useState('');
   const [newServiceTitle, setNewServiceTitle] = useState('');
@@ -1079,7 +1080,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         p_custom_rate_override: null,
       });
       if (error) throw error;
-      setSuccessMessage('Pengajuan layanan terkirim dan menunggu persetujuan Admin.');
+      setSuccessMessage('Pengajuan layanan tambahan terkirim dan menunggu persetujuan Admin.');
+      setShowNewServiceForm(false);
       setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription('');
       await loadDashboardData(currentUser.id);
     } catch (err: any) { setErrorMessage(err?.message || 'Gagal mengajukan layanan.'); }
@@ -3041,7 +3043,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
-            {!servicesDataUnavailable && (
+            {!servicesDataUnavailable && talentServices.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowNewServiceForm((current) => !current)}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-[#6819C8] transition hover:bg-purple-50"
+            >
+              <Plus className="h-4 w-4" />
+              {showNewServiceForm ? 'Tutup formulir layanan tambahan' : 'Tambah layanan lain (opsional)'}
+            </button>
+            )}
+
+            {!servicesDataUnavailable && (talentServices.length === 0 || showNewServiceForm) && (
             <form onSubmit={handleRequestNewService} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
@@ -3049,7 +3062,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Tambah layanan versi kamu</h3>
-                  <p className="text-[11px] text-slate-500">Pilih kategori YUKU, lalu tulis nama dan detail layanan yang kamu tawarkan.</p>
+                  <p className="text-[11px] text-slate-500">Tambahkan penawaran aktivitas lain jika diperlukan. Layanan yang sudah disetujui tetap aktif dan tidak perlu diajukan ulang.</p>
                 </div>
               </div>
 

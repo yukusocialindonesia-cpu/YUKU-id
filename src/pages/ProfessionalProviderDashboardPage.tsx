@@ -8,6 +8,7 @@ import { getProfessionalPricingUnit } from '../lib/professionalServicePricing';
 import { compressProfileImage } from '../utils/compressProfileImage';
 import { ProfessionalProjectProviderOrders } from '../components/professional/ProfessionalProjectProviderOrders';
 import { ProfessionalPayoutDestinationPanel } from '../components/professional/ProfessionalPayoutDestinationPanel';
+import { ProfessionalProviderFinancePanel } from '../components/professional/ProfessionalProviderFinancePanel';
 
 interface Props { onNavigate: (path: AppRoute) => void; }
 interface ProviderProfile { user_id: string; display_name: string; city: string; headline: string; bio: string; avatar_url: string | null; is_profile_complete: boolean; review_status: string; }
@@ -270,6 +271,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
       <nav aria-label="Navigasi dashboard profesional" className="yuku-professional-dashboard-nav flex flex-col gap-0 rounded-2xl border border-purple-100 bg-white px-3">
         {[
           {label:'Pesanan',target:'project-orders'},
+          {label:'Saldo & pencairan',target:'provider-payout'},
           {label:'Layanan',target:'my-listings'},
           {label:'Profil & rekening',target:'profile-management'},
           {label:'Riwayat & penawaran',target:'service-history'},
@@ -307,7 +309,7 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <button onClick={() => onNavigate('/daftar-jasa-profesional')} className="mt-3 rounded-xl border border-violet-200 px-3 py-2.5 text-xs font-bold text-violet-800">Lihat / lengkapi profil dan pengajuan</button>
       </section>
 
-      {profile?.review_status === 'approved' && <section id="provider-payout" className="scroll-mt-24"><ProfessionalPayoutDestinationPanel mode="provider" /></section>}
+      {profile?.review_status === 'approved' && <section id="provider-payout" className="scroll-mt-24 space-y-3"><ProfessionalProviderFinancePanel /><div id="provider-payout-destination" className="scroll-mt-24"><ProfessionalPayoutDestinationPanel mode="provider" /></div></section>}
 
       {profile?.review_status === 'approved' && <section className="rounded-2xl border border-slate-100 bg-white p-4">
         <div className="flex items-start justify-between gap-3"><div><h2 className="text-sm font-extrabold text-slate-900">Edit profil profesional</h2><p className="mt-1 text-[11px] leading-relaxed text-slate-500">Perubahan akan diperiksa Admin. Profil publik tetap memakai data lama sampai disetujui.</p></div><span className="shrink-0 rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700">Review Admin</span></div>

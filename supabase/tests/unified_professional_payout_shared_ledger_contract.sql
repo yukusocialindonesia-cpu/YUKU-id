@@ -265,6 +265,40 @@ BEGIN
     RAISE EXCEPTION 'Processing notification does not route Professional beneficiaries';
   END IF;
 
+
+  -- Applied refund adjustments must reduce available payout and settlement thresholds.
+  SELECT pg_get_functiondef('public.validate_payout_request_before_insert()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earning_adjustments' IN v_def)=0
+     OR position('adj.status = ''applied''' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional payout validator does not subtract applied refund adjustments';
+  END IF;
+
+  SELECT pg_get_functiondef('public.allocate_payout_earnings_after_insert()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earning_adjustments' IN v_def)=0
+     OR position('earning.id' IN lower(v_def))=0
+     OR position('adj.status = ''applied''' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional allocator does not safely subtract applied adjustments with a qualified earning reference';
+  END IF;
+
+  SELECT pg_get_functiondef('public.handle_payout_status_update()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earning_adjustments' IN v_def)=0
+     OR position('adj.status=''applied''' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional payout settlement does not account for applied refund adjustments';
+  END IF;
+
+  -- Dispute settlement guard must inspect both source booking (when present)
+  -- and the Professional earning's own dispute status.
+  SELECT pg_get_functiondef('public.guard_payout_completion_during_dispute()'::regprocedure)
+    INTO v_def;
+  IF position('professional_provider_earnings' IN v_def)=0
+     OR position('disputed_hold' IN lower(v_def))=0
+     OR position('for update' IN lower(v_def))=0 THEN
+    RAISE EXCEPTION 'Professional payout settlement is not locked against active disputes';
+  END IF;
+
   RAISE NOTICE 'Unified Professional payout contract assertions passed.';
 END;
 $contract$;

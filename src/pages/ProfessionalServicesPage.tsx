@@ -41,19 +41,20 @@ const verificationLabel: Record<string, string> = {
 };
 
 export const ProfessionalServicesPage: React.FC<Props> = ({ onNavigate }) => {
-  const isAndroidNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  const isNativeApp = Capacitor.isNativePlatform();
+  const isAndroidNative = isNativeApp && Capacitor.getPlatform() === 'android';
   const [isMobileWebViewport, setIsMobileWebViewport] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+    !isNativeApp && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
 
   useEffect(() => {
-    if (isAndroidNative) return;
+    if (isNativeApp) return;
     const media = window.matchMedia('(max-width: 767px)');
     const updateViewport = () => setIsMobileWebViewport(media.matches);
     updateViewport();
     media.addEventListener('change', updateViewport);
     return () => media.removeEventListener('change', updateViewport);
-  }, [isAndroidNative]);
+  }, [isNativeApp]);
 
   const useCompactLayout = isAndroidNative || isMobileWebViewport;
   const [showAllProviders, setShowAllProviders] = useState(false);

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `b969744b1864c493e610b5349192bef6d5bfe42c` (main after merging responsive and payout security fixes)
+Baseline commit: `c8a50efd97cbe65a5b42157aa5eee3164aab0cef` (main after merging PR #1987)
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -93,6 +93,9 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-UX-008 | P2 | Admin dashboard navigation is presented as a dense icon tile grid rather than the readable, consistent row hierarchy used as the new cross-dashboard visual standard | `src/pages/AdminPage.tsx`, `src/styles/admin-dashboard-android.css`. PR #1959 merged (`f95fa72b20d526bdf3b2efc315494e2b49c5b62e`); CI passed. Existing actions, permission conditions, counts, and active states are preserved in the full-width icon/title row presentation. Physical Android/browser visual QA remains outstanding. | IN_PROGRESS |
 
 ## Mobile web / Android parity
+
+| YUKU-UX-013 | P2 | Beranda web HP berbeda dari Android pada kartu Jasa Profesional dan dock navigasi | `src/components/home/ProfessionalServicesSection.tsx`, `src/styles/mobile-web-android-parity.css`, `src/styles/app-navigation.css`, `src/styles/native-layout.css`. Perubahan breakpoint reaktif untuk section Jasa Profesional Beranda merged PR #1987 (`c8a50efd97cbe65a5b42157aa5eee3164aab0cef`); lima workflow CI lulus termasuk Android debug build. Layout kini merespons perubahan viewport/orientasi; QA visual browser HP dan perangkat Android masih pending. Perbedaan dock dan detail parity visual yang tercatat di bawah tetap perlu verifikasi tersendiri. | IN_PROGRESS |
+
 
 | YUKU-UX-013 | P2 | Beranda web HP berbeda dari Android pada kartu Jasa Profesional dan dock navigasi | `src/components/home/ProfessionalServicesSection.tsx`, `src/styles/mobile-web-android-parity.css`, `src/styles/app-navigation.css`, `src/styles/native-layout.css`. Komponen Jasa Profesional sudah memilih layout ringkas yang sama untuk Android dan browser berlebar HP, tetapi override web menimpa tinggi kartu (70px vs 78px), ikon (32px vs 36px), padding/jarak, dan teks paragraf (10px vs floor native 12px). Dock Beranda web juga memakai margin sisi 12px, radius 22px, gap 4px, tombol 46px, sedangkan Android memakai margin 18px, radius 18px, gap 2px, tombol 44px serta transisi opacity. Hapus override komponen yang bertentangan dan tambahkan aturan dock khusus Beranda web yang mengikuti Android; layout dock halaman mobile lain tetap memakai aturan bersama 46px. Gunakan nama state `useCompactLayout` dan samakan teks kecil ke 12px. Perubahan visual/interaksi scroll dock saja; query, route, data, dan aksi booking tidak berubah. CI passed; screenshot QA browser HP/perangkat Android masih pending. | IN_PROGRESS |
 

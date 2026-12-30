@@ -507,6 +507,7 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
               <div className="yuku-customer-menu-actions grid grid-cols-2 gap-2">
                 {!merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftarkan Merchant</button>}
                 {professionalStatus === null && accessSnapshot?.accountStatus === 'active' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Jasa Profesional</button>}
+                {accessSnapshot?.accountStatus === 'pending_verification' && <button type="button" onClick={() => onNavigate('/verifikasi-ktp')} className="min-h-11 rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Selesaikan Verifikasi Akun</button>}
               </div>
             </div>
           )}

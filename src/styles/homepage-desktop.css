@@ -230,14 +230,9 @@
     max-width: 100% !important;
   }
 
+  /* The desktop shell already renders the full global footer. */
   html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
-    width: calc(100% - 48px);
-    max-width: 1232px;
-    margin: 24px auto 36px !important;
-    padding: 16px 24px !important;
-    border-color: #E9E3EF !important;
-    border-radius: 16px !important;
-    font-size: 12px !important;
+    display: none !important;
   }
 }
 

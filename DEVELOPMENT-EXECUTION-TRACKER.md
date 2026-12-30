@@ -58,7 +58,7 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-SEC-006 | P1 | Customer may be able to directly change a paid booking to cancelled | Audit 16 historical snapshot; inspect current transition guards and authorized RPC paths. | NEEDS_REVALIDATION |
 | YUKU-SEC-007 | P1 | KTP/selfie evidence lifecycle may leave orphaned sensitive files or incomplete review evidence | Confirmed upload race in `src/pages/VerifyKtpPage.tsx`: concurrent Promise.all could reject while the other upload remained in flight, after cleanup had started. PR #1932 records each path before sequential upload; TypeScript/build/native CI passed, no real identity documents used. | IN_PROGRESS |
 | YUKU-SEC-008 | P1 | Admin Talent review can reactivate a suspended/banned account | Revalidated Production 2026-12-30: live `admin_review_talent(uuid,boolean,ktp_status_type,text)` is SECURITY DEFINER and auth-scoped but its active body lacks the banned/suspended guard, despite migration `20261210212809` being recorded applied. Forward migration `999999999999999999999999_reconcile_talent_approval_account_status_guard.sql` restores the guard without changing grants/RLS; contract test checks role, row lock, status guard, search_path and grants. | IN_PROGRESS |
-| YUKU-SEC-009 | P1 | Report moderation fields may permit direct user updates or leak internal Admin notes | Audit 16; inspect current grants, RLS, notification payload, and report UI consumers. | NEEDS_REVALIDATION |
+| YUKU-SEC-009 | P1 | Report moderation fields may permit direct user updates or leak internal Admin notes | Revalidated Production 2026-12-30: authenticated/anon have no UPDATE on `status`, `admin_notes`, `resolved_by_admin_id`; permissive Support UPDATE policy is absent. Reporter notification function sends status only and excludes `admin_notes`. Guarded `admin_resolve_report()` remains SECURITY DEFINER with Support permission check, row lock and audit log. No report rows or contents were read. | DONE |
 | YUKU-SEC-010 | P2 | Notification retries may create duplicate notifications | Audit 22; inspect event idempotency keys, retry behavior, and uniqueness constraints in code/migrations. | NEEDS_REVALIDATION |
 | YUKU-FLOW-001 | P1 | Professional service paid booking lifecycle is not proven end-to-end; activity booking RPC is not a compatible substitute | Audit 21 and Professional compatibility/rollout docs. Preserve separate booking contract; do not enable checkout or modify DB without approval. | NEEDS_REVALIDATION |
 | YUKU-FLOW-002 | P1 | Merchant production readiness and schema availability are not currently established by repo-only evidence | Audit 20; verify current documented release gates first. No Production DB access/mutation without approval. | NEEDS_REVALIDATION |
@@ -72,11 +72,11 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 ## Next focused work item
 
-**YUKU-SEC-009 — Report moderation write path and internal note privacy.**
+**YUKU-SEC-010 — Notification retries and duplicate in-app notifications.**
 
-Revalidate current Production grants/RLS for report moderation columns and trace frontend callers plus report status-change notification payload. Confirm whether authenticated users can directly change `status`, `admin_notes`, or `resolved_by_admin_id`, and whether internal Admin notes can appear in reporter-facing notifications. Do not read actual report contents or modify report data. If confirmed, prepare a narrow forward migration and source-level contract tests; no Production mutation until exact change review.
+Inspect only current notification creation triggers, event keys, uniqueness constraints, Web Push claim ledger, and native push delivery ledger. Determine whether retries can create duplicate in-app rows or duplicate OS pushes. Do not inspect notification content or recipient data. If a specific non-idempotent event is confirmed, fix only that event and add a schema/source contract; preserve valid distinct notifications. No Production mutation until exact change review.
 
-**Open follow-up PRs:** PR #1932 (KTP evidence upload cleanup) and the current SEC-008 work branch. Keep changes separate; do not merge without explicit approval.
+**Open follow-up PRs:** PR #1932 (KTP evidence upload cleanup) and PR #1933 (Talent approval sanctioned status guard). Neither is merged or applied to Production.
 
 ## Rules for adding or closing an item
 

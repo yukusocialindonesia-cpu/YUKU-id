@@ -31,30 +31,8 @@
     padding-bottom: 8px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services {
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services > div > div:first-child {
-    margin-bottom: 6px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services p {
-    font-size: 10px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services article > button {
-    min-height: 70px !important;
-    gap: 6px !important;
-    padding: 7px 8px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-professional-services article > button > span:first-child {
-    width: 32px !important;
-    height: 32px !important;
-    flex-basis: 32px !important;
-  }
+  /* ProfessionalServicesSection already shares the compact Android/mobile-web
+     markup and spacing. Do not override it here; the component owns this layout. */
 
   html:not(.native-app) .yuku-app-home .yuku-home-promo {
     /* Match Jelajah: keep spacing on the section margin, not extra padding. */

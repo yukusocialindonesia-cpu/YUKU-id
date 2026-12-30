@@ -26,7 +26,8 @@ begin
     raise exception 'SEC-004: existing Talent profile update grants were not preserved';
   end if;
 
-  select p.prosecdef,
+  select p.prosecdef
+           and coalesce(array_to_string(p.proconfig, ','), '') like '%search_path=%',
          p.prosrc
     into v_function_is_secure, v_function_source
   from pg_proc p

@@ -918,6 +918,11 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     );
 
   const availableBalance = Math.max(0, availableBookingBalance + availableAffiliateBalance);
+  const canRequestPayout =
+    !financialDataUnavailable &&
+    !payoutDataUnavailable &&
+    availableBalance >= 100000 &&
+    talentPayoutDestinationStatus === 'verified';
 
   // Only active booking escrow is Talent income in process. Disputed cancellations
   // remain under Admin review and must not be presented as the Talent's held balance:
@@ -1083,6 +1088,10 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     if (!currentUser) return;
     if (financialDataUnavailable || payoutDataUnavailable) {
       setErrorMessage('Data saldo atau riwayat pencairan belum berhasil dimuat. Muat ulang dashboard sebelum mengajukan pencairan.');
+      return;
+    }
+    if (talentPayoutDestinationStatus !== 'verified') {
+      setErrorMessage('Rekening pencairan belum diverifikasi Finance. Selesaikan verifikasi rekening terlebih dahulu.');
       return;
     }
 
@@ -1547,7 +1556,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   const getReferralLink = () =>
     referralCode
-      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(referralCode)}`
+      ? `https://yukupriends.my.id/daftar-talent?ref=${encodeURIComponent(referralCode)}`
       : '';
 
   const handleCopyReferral = async (type: 'code' | 'link') => {
@@ -2166,7 +2175,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           <button
             type="button"
             onClick={() => setIsPayoutModalOpen(true)}
-            disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000 || talentPayoutDestinationStatus !== 'verified'}
+            disabled={!canRequestPayout}
             className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             Tarik Saldo
@@ -3958,7 +3967,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
               <button
                 onClick={() => setIsPayoutModalOpen(true)}
-                disabled={financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+                disabled={!canRequestPayout}
                 className="w-full sm:w-auto px-4 py-3 sm:py-2.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-40"
               >
                 + Ajukan Pencairan Baru
@@ -4118,7 +4127,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="submit"
               form="talent-payout-request-form"
-              disabled={isSubmittingAction || financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+              disabled={isSubmittingAction || !canRequestPayout}
               className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               {isSubmittingAction ? (

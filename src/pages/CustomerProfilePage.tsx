@@ -346,6 +346,12 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                     {professionalStatus === 'suspended' && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Jasa Profesional</button>}
                   </div>
                 </div>}
+                {professionalStatus === null && (
+                  <div className="rounded-xl border border-dashed border-[#DCC9F0] bg-[#FCFAFE] p-3">
+                    <p className="mb-2 text-xs font-bold text-slate-500">Tambahkan layanan profesional</p>
+                    <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 w-full rounded-lg border border-[#EAE6EF] bg-white px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Daftar Jasa Profesional</button>
+                  </div>
+                )}
             </section>
 
             <button type="button" onClick={() => onNavigate('/ganti-sandi')} className="min-h-11 w-full rounded-xl border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Ganti Kata Sandi</button>

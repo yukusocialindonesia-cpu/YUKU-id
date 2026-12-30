@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`
+Baseline commit: `d08429eb535c36ef42020631f0474d8fe7e6cd35`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 

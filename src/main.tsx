@@ -9,6 +9,24 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { AuthProvider } from './contexts/AuthContext';
 import './index.css';
 
+/**
+ * Chrome's "Desktop site" request on a phone widens the CSS layout viewport
+ * (often to about 980px) without changing the physical screen. Keep that mode
+ * distinct from a real tablet so desktop navigation and desktop page composition
+ * stay together. Native Capacitor apps are never classified as browser desktop mode.
+ */
+function updateDesktopSiteViewportClass() {
+  if (Capacitor.isNativePlatform()) return;
+  const isDesktopSiteOnPhone = window.innerWidth >= 768 && window.screen.width < 768;
+  document.documentElement.classList.toggle('yuku-desktop-site-on-phone', isDesktopSiteOnPhone);
+  document.body.classList.toggle('yuku-desktop-site-on-phone', isDesktopSiteOnPhone);
+}
+
+if (typeof window !== 'undefined') {
+  updateDesktopSiteViewportClass();
+  window.addEventListener('resize', updateDesktopSiteViewportClass, { passive: true });
+}
+
 if (!Capacitor.isNativePlatform() && typeof window !== 'undefined' && 'serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('/sw.js').catch((error) => {

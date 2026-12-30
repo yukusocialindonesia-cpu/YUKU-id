@@ -92,6 +92,10 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 | YUKU-UX-008 | P2 | Admin dashboard navigation is presented as a dense icon tile grid rather than the readable, consistent row hierarchy used as the new cross-dashboard visual standard | `src/pages/AdminPage.tsx`, `src/styles/admin-dashboard-android.css`. PR #1959 merged (`f95fa72b20d526bdf3b2efc315494e2b49c5b62e`); CI passed. Existing actions, permission conditions, counts, and active states are preserved in the full-width icon/title row presentation. Physical Android/browser visual QA remains outstanding. | IN_PROGRESS |
 
+## Mobile web / Android parity
+
+| YUKU-UX-013 | P2 | Homepage Jasa Profesional di web HP berbeda dari Android meskipun memakai komponen ringkas yang sama | `src/components/home/ProfessionalServicesSection.tsx`, `src/styles/mobile-web-android-parity.css`. Komponen sudah memilih layout ringkas yang sama untuk Android dan browser berlebar HP. Override khusus web sebelumnya menimpa tinggi kartu (70px vs 78px), ukuran ikon (32px vs 36px), padding section, jarak heading, dan ukuran semua paragraf. Hapus override yang bertentangan, gunakan nama state `useCompactLayout`, dan samakan teks kecil ke 12px yang juga menjadi floor native. Perubahan visual saja; query, route, data, dan aksi tidak berubah. CI serta screenshot QA browser HP/perangkat Android masih pending. | IN_PROGRESS |
+
 ## Current focused work items
 
 **Production rollout — completed 2026-12-30.** With explicit user approval, four forward migrations were applied sequentially to Supabase Production project `sbqvltqzzcsqzijgumld`: `20261230081708`, `20261230081710`, `20261230081711`, and `20261230081713`. Read-only post-apply checks confirmed the expected column grant, private helper and Storage policy, Talent approval guard, push claim columns, service-role EXECUTE, and authenticated EXECUTE denial. Hosted Edge Function `yuku-push` is ACTIVE at version 14. No post-deploy invocation appeared in queried logs, so real-device push delivery remains unverified. No test notification was sent to real users.

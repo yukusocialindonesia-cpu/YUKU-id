@@ -260,8 +260,10 @@
   html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
     order: 1 !important;
     width: 100% !important;
-    min-height: clamp(460px, 44vw, 640px) !important;
-    height: auto !important;
+    /* Match the wide desktop artwork ratio so cover fills the viewport without
+       reverting to the shallow frame that clipped the upper subjects. */
+    height: clamp(488px, 47.6vw, 720px) !important;
+    min-height: clamp(488px, 47.6vw, 720px) !important;
     max-height: none !important;
     margin: 0 !important;
     padding: clamp(112px, 10vw, 144px) max(64px, calc((100vw - 1312px) / 2)) 52px !important;
@@ -271,12 +273,9 @@
     border-radius: 0 !important;
     overflow: hidden !important;
     background-color: #32145F;
-    /* Show the complete uploaded artwork instead of cropping its top edge to fill the hero. */
-    /* The banner uses two background layers: keep the tint/overlay stretched
-       across the full hero, while sizing only the uploaded artwork as contain.
-       A single "contain" value also constrained the gradient layer, creating
-       the visible solid-purple strip beside the image. */
-    background-size: 100% 100%, contain !important;
+    /* Fill the complete desktop hero width. The taller, artwork-proportioned
+       frame avoids the excessive vertical crop from the former shallow cover. */
+    background-size: 100% 100%, cover !important;
     background-repeat: no-repeat, no-repeat !important;
     background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }

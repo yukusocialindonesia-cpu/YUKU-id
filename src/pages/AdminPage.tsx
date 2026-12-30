@@ -1630,7 +1630,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
               </button>
             )}
             {(!isSuperAdmin || isSuperAdminMenuExpanded) && (
-        <div className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 sm:grid-cols-5 sm:gap-3 sm:p-3 lg:grid-cols-6">
+        <div className="yuku-admin-menu-list grid w-full grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 sm:grid-cols-5 sm:gap-3 sm:p-3 lg:grid-cols-6">
           {isSuperAdmin && <div className="col-span-full w-full px-1.5 pt-1 pb-0.5 sm:px-2 sm:pt-2 sm:pb-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">Konten & Tampilan</div>}
           {isSuperAdmin && (
           <button

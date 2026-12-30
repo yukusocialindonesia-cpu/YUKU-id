@@ -120,12 +120,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
   }, [isActive]);
-  // Keep tablet widths on the mobile-web hero. Desktop hero, its image loader, and desktop CSS all start at 1024px.
+  // Keep homepage behavior aligned with the shared 768px shell/navigation breakpoint.
+  // Native apps always retain the mobile experience; browser desktop-site mode follows
+  // the desktop layout when its layout viewport crosses the same 768px breakpoint.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+    Capacitor.isNativePlatform()
+      || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
   );
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 1023px)');
+    if (Capacitor.isNativePlatform()) return;
+    const media = window.matchMedia('(max-width: 767px)');
     const updateViewport = () => setIsMobileViewport(media.matches);
     updateViewport();
     media.addEventListener('change', updateViewport);

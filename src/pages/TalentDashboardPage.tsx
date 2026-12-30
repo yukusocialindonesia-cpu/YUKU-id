@@ -1488,7 +1488,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       : '';
 
   const handleCopyReferral = async (type: 'code' | 'link') => {
-    const code = profile?.referral_code;
+    const code = referralCode;
     if (!code) return;
     const valueToCopy = type === 'code' ? code : getReferralLink();
     try {
@@ -1503,7 +1503,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   const handleShareReferralWhatsApp = () => {
-    const code = profile?.referral_code;
+    const code = referralCode;
     const link = getReferralLink();
     if (!code || !link) return;
     const message = `Yuk bergabung menjadi Talent YUKU! Daftar melalui tautan undangan saya: ${link} (Kode referral: ${code}). Real Friends. Real Moments.`;
@@ -3618,14 +3618,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       Kode Referral Unik Anda
                     </span>
                     <div className="text-xl font-mono font-black tracking-wider text-amber-300 mt-0.5">
-                      {profile?.referral_code || 'Belum tersedia'}
+                      {referralCode || 'Belum tersedia'}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => handleCopyReferral('code')}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="flex-1 px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {copiedReferralField === 'code' ? (
@@ -3643,7 +3643,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <button
                       type="button"
                       onClick={() => handleCopyReferral('link')}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="flex-1 px-3 py-2 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {copiedReferralField === 'link' ? (
@@ -3661,7 +3661,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <button
                       type="button"
                       onClick={handleShareReferralWhatsApp}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="w-full px-3 py-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

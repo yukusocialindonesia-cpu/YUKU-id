@@ -1,5 +1,5 @@
 /* YUKU desktop homepage composition. Website-only: never touches Android/mobile web. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html:not(.native-app) .yuku-app-home {
     min-height: 100vh;
     gap: 0 !important;
@@ -228,7 +228,7 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 768px) and (max-width: 1279px) {
   html:not(.native-app) .yuku-app-shell > header,
   html:not(.native-app) .yuku-app-shell > div > header {
     width: calc(100% - 32px) !important;
@@ -238,7 +238,7 @@
 /* Canonical NativeHomeHero markup: desktop layout for the shared hero component.
    The older .yuku-home-hero selectors above belong to the retired hero markup;
    keep them isolated and make the live shared component the desktop authority. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html:not(.native-app) .yuku-app-home .yuku-unified-home-hero {
     display: flex !important;
     flex-direction: column !important;
@@ -304,7 +304,7 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 768px) and (max-width: 1279px) {
   html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
     padding-inline: 40px !important;
   }

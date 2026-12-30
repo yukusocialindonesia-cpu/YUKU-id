@@ -10,17 +10,6 @@ html.native-app .yuku-merchant-partner input{font-size:14px}
 html.native-app .yuku-merchant-partner .bg-gradient-to-br{background-image:none!important;background-color:#6819c8}
 html.native-app .yuku-merchant-partner :is(.rounded-2xl,.rounded-3xl){box-shadow:0 2px 10px rgba(38,18,58,.05)}
 
-/* Keep the three catalog tabs compact and easy to tap. */
-html.native-app .yuku-merchant-partner nav[aria-label="Pilih katalog YUKU"]{
-  margin-bottom:12px!important;
-  border-radius:14px!important;
-}
-html.native-app .yuku-merchant-partner nav[aria-label="Pilih katalog YUKU"] button{
-  min-height:42px!important;
-  font-size:11px!important;
-  line-height:1.2!important;
-}
-
 /* Intro, search and filters share one consistent vertical rhythm. */
 html.native-app .yuku-merchant-partner header{
   margin-bottom:14px!important;
@@ -92,13 +81,11 @@ html.native-app .yuku-merchant-partner aside>p:last-child{
 
 
 /* Shared compact layout for Android and mobile web. */
-.yuku-merchant-partner>div>nav[aria-label="Pilih katalog YUKU"]{margin-bottom:12px}
 .yuku-merchant-partner>div>header{margin-bottom:14px;padding:14px;border-radius:18px}
 .yuku-merchant-partner>div>header h1{font-size:22px;line-height:1.2}
 .yuku-merchant-partner>div>header p{line-height:1.5}
 .yuku-merchant-partner>div>label:has(input){min-height:46px;padding:9px 12px;margin-bottom:12px}
 .yuku-merchant-partner>div>.grid.grid-cols-2{gap:10px;margin-bottom:10px}
-.yuku-merchant-partner>div>nav button{min-height:42px}
 .yuku-merchant-partner aside{padding:14px}
 .yuku-merchant-partner section.space-y-3>button{padding:12px}
 .yuku-merchant-partner aside article button{min-height:42px}

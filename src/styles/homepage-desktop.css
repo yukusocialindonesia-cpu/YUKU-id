@@ -201,11 +201,24 @@
     padding-inline: 4px !important;
   }
 
-  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x > div {
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .snap-x:not(.yuku-home-featured-track--sparse) > div {
     width: calc((100% - 54px) / 4) !important;
     min-width: 220px !important;
     max-width: none !important;
     flex: 0 0 calc((100% - 54px) / 4) !important;
+  }
+
+  /* One or two real results should use a readable card width and remain centered,
+     rather than looking like a broken four-column row with a large empty area. */
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse {
+    justify-content: center;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse > div {
+    width: min(320px, calc((100% - 18px) / 2)) !important;
+    min-width: 240px !important;
+    max-width: 320px !important;
+    flex: 0 0 min(320px, calc((100% - 18px) / 2)) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid {

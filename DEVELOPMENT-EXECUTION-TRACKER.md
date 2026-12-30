@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `6d751620886999eed051e4e19478234e5257c4a4`
+Baseline commit: `aa72ac5f6d0caad5523866b9c92f2c0de55a7e94`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -66,26 +66,20 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-MOBILE-001 | P2 | Android keyboard resize/back-button behavior may differ from intended native navigation | Audit 15; repository inspection only does not prove device behavior. Requires an actual device test plan before claiming resolved. | NEEDS_REVALIDATION |
 | YUKU-UX-001 | P2 | Talent mobile dashboard overview is excessively tall because operational summaries and setup guidance are stacked/repeated | Screenshot provided 2026-12-30; code path `src/pages/TalentDashboardPage.tsx`; PR #1924 removed duplicate shortcuts and setup guidance. Merged as `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`; CI reported 7 successful workflows at merge verification. Physical Android QA not performed. | DONE |
 | YUKU-UX-002 | P2 | Member mobile profile/account dashboard quick actions use tall vertical cards for three simple destinations | `src/pages/CustomerProfilePage.tsx`; PR #1925 converts the three mobile quick actions to compact icon-and-label rows while preserving routes. PR CI passed; physical Android QA not performed. | DONE |
-| YUKU-UX-004 | P2 | Professional provider dashboard is vertically long due to seven repeated navigation shortcuts and always-expanded secondary profile/history panels | `src/pages/ProfessionalProviderDashboardPage.tsx`; compact navigation to four functional groups and collapse profile/rekening plus quote/application history without removing controls or changing data flows. Physical Android QA not performed. | IN_PROGRESS |
-| YUKU-UX-005 | P2 | Super Admin overview stays vertically long because four secondary operational indicators are always expanded below the six action queues and three business metrics | `src/pages/AdminPage.tsx`; keep all six action queues and three business metrics visible, collapse only the four secondary indicators behind a native disclosure. Preserve values and navigation. Physical Android QA not performed. | IN_PROGRESS |
+| YUKU-UX-004 | P2 | Professional provider dashboard is vertically long due to seven repeated navigation shortcuts and always-expanded secondary profile/history panels | `src/pages/ProfessionalProviderDashboardPage.tsx` now groups navigation into four destinations and uses native disclosures for profile/rekening and service history; controls and data flows remain in place. Source inspection on main confirms implementation. Physical Android QA not performed. | DONE |
+| YUKU-UX-005 | P2 | Super Admin overview stays vertically long because four secondary operational indicators are always expanded below the six action queues and three business metrics | `src/pages/AdminPage.tsx` keeps the primary queues and business metrics visible and places the four secondary indicators under the native “Pantauan tambahan” disclosure. Source inspection on main confirms implementation and navigation targets. Physical Android QA not performed. | DONE |
 | YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. PR CI passed; physical Android QA not performed. | DONE |
-| YUKU-FLOW-003 | P1 | Talent onboarding writes protected `display_name` directly and bypasses the intended guarded profile submission RPC | Production grants deny direct UPDATE of `display_name`; `public.submit_talent_profile()` is present and validates the Talent role, active account, and profile fields. Frontend caller was using direct table UPDATE. Fix routes onboarding through the RPC. | IN_PROGRESS |
+| YUKU-FLOW-003 | P1 | Talent onboarding writes protected `display_name` directly and bypasses the intended guarded profile submission RPC | `src/pages/BecomeTalentPage.tsx` submits profile data through `submit_talent_profile()`; no direct `talent_profiles` write is used for profile submission. The guarded RPC preserves the Admin-reviewed display-name restriction. Existing SQL contract and migration replay CI cover the database contract. Production and real-account onboarding E2E were not repeated; no database change required. | DONE |
 | YUKU-SEC-011 | P2 | Talent profile save fails because the column-level UPDATE grant for `minimum_booking_hours` was removed by later hardening | Forward migration applied to Production as migration record `20261230081708`; read-only privilege check confirms authenticated now has UPDATE on `minimum_booking_hours`, with RLS unchanged. | DONE |
 | YUKU-SEC-012 | P2 | Owner deletion of unreferenced Professional payment proofs fails because the Storage policy queries a payment table unavailable to client roles | Forward migration applied to Production as migration record `20261230081710`; read-only checks confirm the private helper exists and exactly one expected Storage DELETE policy is installed. | DONE |
 
 ## Current focused work items
 
-**Production rollout — completed 2026-12-30.** With explicit user approval, the four forward migrations were applied sequentially to Supabase Production project `sbqvltqzzcsqzijgumld`:
-- `20261230081708` — restore Talent minimum booking-hours UPDATE grant.
-- `20261230081710` — install private helper and owner-scoped Professional payment-proof DELETE policy.
-- `20261230081711` — add suspended/banned guard to Talent approval RPC.
-- `20261230081713` — add native push delivery claim columns and service-role-only claim RPC.
+**Production rollout — completed 2026-12-30.** With explicit user approval, four forward migrations were applied sequentially to Supabase Production project `sbqvltqzzcsqzijgumld`: `20261230081708`, `20261230081710`, `20261230081711`, and `20261230081713`. Read-only post-apply checks confirmed the expected column grant, private helper and Storage policy, Talent approval guard, push claim columns, service-role EXECUTE, and authenticated EXECUTE denial. Hosted Edge Function `yuku-push` is ACTIVE at version 14. No post-deploy invocation appeared in queried logs, so real-device push delivery remains unverified. No test notification was sent to real users.
 
-Read-only post-apply checks confirmed the column grant, helper, single expected Storage policy, Talent approval guard, both push claim columns, service-role EXECUTE, and authenticated EXECUTE denial. Hosted Edge Function `yuku-push` deployed successfully and is ACTIVE at version 14. Querying recent function logs found no post-deploy invocation, so successful real-device push delivery is not yet demonstrated. No test notification was sent to real users.
+**Merged baseline:** PRs #1930, #1932, #1934, #1935, and documentation PR #1936 are merged. PR #1933 was superseded by #1935. Current main commit: `aa72ac5f6d0caad5523866b9c92f2c0de55a7e94`.
 
-**Merged:** PR #1930, #1932, #1934, #1935. PR #1933 was closed as superseded by #1935. Main commit: `6d751620886999eed051e4e19478234e5257c4a4`.
-
-**Documentation PR:** #1936 remains open; its initial CI checks passed (3 successful GitHub checks; Supabase Preview check skipped because Preview branch creation is disabled). This tracker update records the completed Production rollout and the remaining push-delivery verification boundary.
+**Remaining verification boundaries:** Physical Android visual QA has not been performed for dashboard compactness changes. Real-device push delivery has not been exercised. Production Professional order/payment/deliverable/refund/payout E2E remains unverified and must not be tested against Production without explicit approval and a safe test environment. Supabase Preview CI may be unavailable because the project hit its monthly Git push event limit; do not interpret a cancelled Preview check as a successful database test.
 
 ## Rules for adding or closing an item
 

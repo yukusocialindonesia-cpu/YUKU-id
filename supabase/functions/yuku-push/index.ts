@@ -399,7 +399,7 @@ Deno.serve(async (request) => {
             notificationTitle,
             notificationBody,
             typeof route === "string" && route.startsWith("/") ? route : "/",
-            notification.id,
+            eventKey ?? notification.id,
           );
           const { error: completeError } = await admin
             .from("yuku_native_push_deliveries")

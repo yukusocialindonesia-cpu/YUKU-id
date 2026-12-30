@@ -47,9 +47,23 @@ export const ProfessionalServicesSection: React.FC<{ onViewAll: () => void; refr
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   // Android and phone-sized web use the same compact homepage layout.
-  // Keep this decision shared so mobile web does not need visual overrides.
-  const useCompactLayout = Capacitor.getPlatform() === 'android'
-    || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+  // Keep the breakpoint reactive so orientation and viewport changes do not
+  // leave the homepage section in a layout chosen at its first render.
+  const isAndroidNative = Capacitor.getPlatform() === 'android';
+  const [isCompactViewport, setIsCompactViewport] = useState(() =>
+    isAndroidNative || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
+  );
+
+  useEffect(() => {
+    if (isAndroidNative) return;
+    const media = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsCompactViewport(media.matches);
+    updateViewport();
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, [isAndroidNative]);
+
+  const useCompactLayout = isCompactViewport;
 
   const sectionRef = React.useRef<HTMLElement | null>(null);
 

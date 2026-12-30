@@ -77,7 +77,7 @@ export const ProfessionalProviderFinancePanel: React.FC = () => {
 
   const available = Math.max(0, numberOf(summary?.available_balance));
   const requestedAmount = Number(amount);
-  const validAmount = /^\\d+$/.test(amount) && Number.isSafeInteger(requestedAmount)
+  const validAmount = /^\d+$/.test(amount) && Number.isSafeInteger(requestedAmount)
     && requestedAmount >= 100000 && requestedAmount <= available;
   const canSubmit = destinationVerified && validAmount && !submitting && !loading;
 

@@ -143,11 +143,11 @@ Do not add vague tasks such as “audit all pages”, “clean all CSS”, or �
 - **Release verification:** No physical Android/multi-account QA, real push delivery test, Professional financial E2E, OTA, deployment or release performed.
 
 ### PR and release gates
-- PR #1978 remains open and draft. Its lockfile/development dependency update is not merged; five GitHub Actions workflows report `action_required`, not success, and require repository workflow approval before validation can be considered complete.
+- PR #1978 was closed without merge after its checks remained `action_required`. Its lockfile-only replacement PR #1985 was opened against current main and merged as `895b6e21970936a2966ec79cbbd60a719b7a289b` after all five required GitHub Actions workflows passed, including Android debug APK build. The update is limited to `package-lock.json`; no runtime source or Production settings changed.
 - PR #1975 and #1980 were closed without merge; #1983 superseded them and merged as `b969744b1864c493e610b5349192bef6d5bfe42c`. Its corrected payout RPC-only migration, CI, and disposable local Supabase migration replay passed. No Production database mutation was performed.
 - PR #1982 merged as `984181790f83f89fae8670e44daa7059836795ba`. It distinguishes Chrome Android desktop-site-on-phone from tablet and preserves native-app layout. CI and Android debug build passed; real browser/device visual QA remains outstanding.
 - PRs #1971/#1973 were closed without merge as duplicate tracker updates.
-- PR #1979 was superseded by this tracker refresh because its branch diverged during the merge of #1983.
+- PR #1979 was superseded by this tracker refresh because its branch diverged during the merge of #1983. PR #1985 completed the pending lockfile security update after fresh CI passed on the current main baseline.
 
 **NOT RELEASE READY / BLOCKED** until PR #1978's checks are approved and pass; SEC-013/014 are reconciled; migration history discrepancies are mapped; Customer/Talent/Professional/Merchant/Admin regression matrix passes in disposable staging; Android device/account-switch QA is completed; and critical booking/payment/refund/payout E2E is proven without Production test transactions.
 

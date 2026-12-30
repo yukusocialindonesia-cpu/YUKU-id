@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `d92d92a03d58863c10b8ffb35d66c714071ccf28`
+Baseline commit: `33fe18c748996d8715e609c0deb1943451bf95d0`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -81,6 +81,7 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-SEC-011 | P2 | Talent profile save fails because the column-level UPDATE grant for `minimum_booking_hours` was removed by later hardening | Forward migration applied to Production as migration record `20261230081708`; read-only privilege check confirms authenticated now has UPDATE on `minimum_booking_hours`, with RLS unchanged. | DONE |
 | YUKU-SEC-012 | P2 | Owner deletion of unreferenced Professional payment proofs fails because the Storage policy queries a payment table unavailable to client roles | Forward migration applied to Production as migration record `20261230081710`; read-only checks confirm the private helper exists and exactly one expected Storage DELETE policy is installed. | DONE |
 | YUKU-SEC-013 | P2 | Merchant security regression contract did not cover all browser-facing business-profile, location, and offer write/review RPCs | Code-level gap only: the staging preflight enumerates these RPCs, but `merchant_professional_security_contract.sql` did not assert their authenticated-only grants and pinned SECURITY DEFINER/search_path. Expanded the contract to cover profile update, business submission, location add/update, and offer save in addition to existing endpoints. No live privilege exposure is inferred; no database or Supabase changes. | IN_PROGRESS |
+| YUKU-SEC-014 | P2 | Booking authorization contract did not protect the existing Talent late-cancellation cutoff from regression | Current migration `20261130110000_prevent_late_talent_cancellation.sql` already rejects Talent cancellation when `bookings.start_time <= NOW()` and routes post-start problems to incident reporting. The Stage I contract previously checked RPC existence/grants but not this time boundary. Add a function-definition assertion in `supabase/tests/stage_i_booking_authorization_contract.sql`; no production bug is inferred and no database/Production changes are made. | IN_PROGRESS |
 
 ## Dashboard visual consistency
 | YUKU-UX-011 | P2 | Pusat Mitra YUKU menampilkan beberapa panel pengelolaan dalam satu alur panjang tanpa pintasan langsung ke bagian terkait | `src/pages/MerchantCenterPage.tsx`. Tambahkan enam pintasan baris ke bagian profil, media, promo, riwayat verifikasi, lokasi, dan tim dengan target scroll yang jelas; pertahankan panel, kontrol, hak akses, dan alur data yang ada. Physical Android/browser visual QA remains outstanding. | IN_PROGRESS |

@@ -59,6 +59,18 @@ BEGIN
     RAISE EXCEPTION 'FAIL: cancellation RPC execute grants are not scoped to authenticated users';
   END IF;
 
+  -- Regression guard: a Talent must not cancel through the ordinary flow once
+  -- the reserved session has started; post-start cases go through incident review.
+  IF to_regprocedure('public.request_talent_cancellation(uuid,text)') IS NULL THEN
+    RAISE EXCEPTION 'FAIL: Talent cancellation RPC is missing';
+  END IF;
+  IF position(
+    'v_booking.start_time <= now()'
+    IN lower(pg_get_functiondef('public.request_talent_cancellation(uuid,text)'::regprocedure))
+  ) = 0 THEN
+    RAISE EXCEPTION 'FAIL: Talent cancellation RPC must reject cancellation at/after session start';
+  END IF;
+
   SELECT qual INTO v_messages_qual
   FROM pg_policies
   WHERE schemaname='public' AND tablename='booking_messages'

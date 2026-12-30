@@ -388,35 +388,9 @@
     gap: 12px !important;
   }
 
+  /* The homepage quick-link strip duplicates the global Footer on desktop.
+     Keep it for mobile web (where the full Footer is intentionally hidden),
+     but hide it whenever the desktop Footer is rendered. */
   html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    justify-items: start !important;
-    gap: 10px 18px !important;
-    padding: 18px 20px !important;
-    font-size: 12px !important;
+    display: none !important;
   }
-
-  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] button {
-    min-height: 32px;
-    text-align: left;
-  }
-}
-
-/* On wide desktop, quick links become a compact, predictable link grid
-   instead of wrapping according to text length. */
-@media (min-width: 1024px) {
-  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    justify-items: start !important;
-    gap: 12px 24px !important;
-    padding: 20px 28px !important;
-    font-size: 12px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] button {
-    min-height: 34px;
-    text-align: left;
-  }
-}

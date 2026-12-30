@@ -30,3 +30,19 @@
 @media(max-width:767px){
  .native-app .yuku-admin-workspace{padding-bottom:calc(112px + max(env(safe-area-inset-bottom, 0px), 8px))!important}
 }
+
+/* Admin dashboard navigation follows the shared dashboard row hierarchy.
+   Keep all existing tabs, permission gates, counters, and active states intact. */
+.yuku-admin-menu-list{display:flex;flex-direction:column;gap:0;padding:8px}
+.yuku-admin-menu-list>div{width:100%;min-height:0;padding:12px 8px 8px;border-bottom:1px solid #eee9f3;font-size:10px;line-height:1.35}
+.yuku-admin-menu-list>button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;justify-items:stretch;gap:0 12px;width:100%;min-height:64px;height:auto;padding:10px 12px;border:0;border-bottom:1px solid #f0edf3;border-radius:0;background:#fff;box-shadow:none;text-align:left}
+.yuku-admin-menu-list>button:last-child{border-bottom:0}
+.yuku-admin-menu-list>button>svg{grid-column:1;grid-row:1;justify-self:center;width:20px;height:20px}
+.yuku-admin-menu-list>button>span:first-of-type{grid-column:2;grid-row:1;align-self:center;min-width:0;font-size:13px;font-weight:700;line-height:1.35;text-align:left}
+.yuku-admin-menu-list>button>span:not(:first-of-type){grid-column:3;grid-row:1;justify-self:end;max-width:100%;font-size:10px}
+.yuku-admin-menu-list>button:hover{border-color:#f0edf3;background:#faf8fd;box-shadow:none}
+.yuku-admin-menu-list>button:focus-visible{position:relative;z-index:1;outline:2px solid #7928ca;outline-offset:-2px}
+@media(max-width:380px){
+ .yuku-admin-menu-list>button{grid-template-columns:32px minmax(0,1fr) auto;gap:0 8px;padding-inline:8px}
+ .yuku-admin-menu-list>button>span:first-of-type{font-size:12px}
+}

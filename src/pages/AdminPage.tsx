@@ -417,7 +417,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
       if (shouldLoadTalent) {
         try {
         const { data: talentRows, error: talentErr } = await fetchAllAdminRows<any>((from, to) =>
-          supabase.from('talent_profiles').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
+          supabase.from('talent_profiles').select('id,display_name,avatar_url,city,gender,headline,bio,hourly_rate,is_approved,created_at').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to)
         );
         if (talentErr) throw talentErr;
 

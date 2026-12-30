@@ -78,12 +78,10 @@ interface TalentProfileData {
   headline: string | null;
   bio: string | null;
   hourly_rate: number;
-  online_chat_rate: number | null;
   service_mode: string;
-  rating: number;
+  rating_average: number;
   review_count: number;
   completed_hours: number;
-  referral_code?: string | null;
   is_accepting_bookings: boolean;
 }
 
@@ -226,6 +224,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Profile & Verification
   const [profile, setProfile] = useState<TalentProfileData | null>(null);
+  const [referralCode, setReferralCode] = useState<string | null>(null);
   const [identity, setIdentity] = useState<UserIdentityData | null>(null);
   const [userAccount, setUserAccount] = useState<UserAccountData | null>(null);
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
@@ -377,13 +376,21 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       // 1. Fetch Talent Profile
       const { data: profData, error: profError } = await supabase
         .from('talent_profiles')
-        .select('*')
+        .select('id,display_name,avatar_url,city,gender,headline,bio,hourly_rate,service_mode,rating_average,review_count,completed_hours,languages,interests,minimum_booking_hours,is_approved,is_accepting_bookings,created_at')
         .eq('id', userId)
         .maybeSingle();
 
       if (profError || !profData) {
         console.warn('Gagal membaca profil talent:', profError?.message || 'Profil tidak ditemukan.');
         setDataLoadWarnings((current) => [...current, 'Data profil Talent belum berhasil dimuat. Periksa kembali informasi profil sebelum mengubahnya.']);
+      }
+
+      const { data: ownReferralCode, error: ownReferralCodeError } = await supabase.rpc('get_my_talent_referral_code');
+      if (ownReferralCodeError) {
+        setReferralCode(null);
+        setDataLoadWarnings((current) => [...current, 'Kode referral pribadi belum berhasil dimuat.']);
+      } else {
+        setReferralCode(typeof ownReferralCode === 'string' ? ownReferralCode : null);
       }
 
       const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
@@ -1476,12 +1483,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   const getReferralLink = () =>
-    profile?.referral_code
-      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(profile.referral_code)}`
+    referralCode
+      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(referralCode)}`
       : '';
 
   const handleCopyReferral = async (type: 'code' | 'link') => {
-    const code = profile?.referral_code;
+    const code = referralCode;
     if (!code) return;
     const valueToCopy = type === 'code' ? code : getReferralLink();
     try {
@@ -1496,7 +1503,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   const handleShareReferralWhatsApp = () => {
-    const code = profile?.referral_code;
+    const code = referralCode;
     const link = getReferralLink();
     if (!code || !link) return;
     const message = `Yuk bergabung menjadi Talent YUKU! Daftar melalui tautan undangan saya: ${link} (Kode referral: ${code}). Real Friends. Real Moments.`;
@@ -3611,14 +3618,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                       Kode Referral Unik Anda
                     </span>
                     <div className="text-xl font-mono font-black tracking-wider text-amber-300 mt-0.5">
-                      {profile?.referral_code || 'Belum tersedia'}
+                      {referralCode || 'Belum tersedia'}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => handleCopyReferral('code')}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="flex-1 px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {copiedReferralField === 'code' ? (
@@ -3636,7 +3643,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <button
                       type="button"
                       onClick={() => handleCopyReferral('link')}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="flex-1 px-3 py-2 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {copiedReferralField === 'link' ? (
@@ -3654,7 +3661,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                     <button
                       type="button"
                       onClick={handleShareReferralWhatsApp}
-                      disabled={!profile?.referral_code}
+                      disabled={!referralCode}
                       className="w-full px-3 py-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

@@ -69,16 +69,19 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-UX-004 | P2 | Professional provider dashboard is vertically long due to seven repeated navigation shortcuts and always-expanded secondary profile/history panels | `src/pages/ProfessionalProviderDashboardPage.tsx`; compact navigation to four functional groups and collapse profile/rekening plus quote/application history without removing controls or changing data flows. Physical Android QA not performed. | IN_PROGRESS |
 | YUKU-UX-005 | P2 | Super Admin overview stays vertically long because four secondary operational indicators are always expanded below the six action queues and three business metrics | `src/pages/AdminPage.tsx`; keep all six action queues and three business metrics visible, collapse only the four secondary indicators behind a native disclosure. Preserve values and navigation. Physical Android QA not performed. | IN_PROGRESS |
 | YUKU-UX-003 | P2 | Merchant Center continues showing the activation checklist after a business has been approved | `src/pages/MerchantCenterPage.tsx`; PR #1926 gates the checklist to non-approved business states. PR CI passed; physical Android QA not performed. | DONE |
+| YUKU-FLOW-003 | P1 | Talent onboarding writes protected `display_name` directly and bypasses the intended guarded profile submission RPC | Production grants deny direct UPDATE of `display_name`; `public.submit_talent_profile()` is present and validates the Talent role, active account, and profile fields. Frontend caller was using direct table UPDATE. Fix routes onboarding through the RPC. | IN_PROGRESS |
+| YUKU-SEC-011 | P2 | Talent profile save fails because the column-level UPDATE grant for `minimum_booking_hours` was removed by later hardening | Production confirms authenticated has no UPDATE privilege on `minimum_booking_hours`; migration `20261208093330` granted it before the broader migration revoked table-level UPDATE and omitted it from the replacement column list. Forward migration restores only this setting column; RLS remains in force. | IN_PROGRESS |
+| YUKU-SEC-012 | P2 | Owner deletion of unreferenced Professional payment proofs fails because the Storage policy queries a payment table unavailable to client roles | Production confirms authenticated has no SELECT on `professional_project_order_payments`, while the Storage DELETE policy directly queries that table. Forward migration moves only the reference check into a private, owner-path-scoped SECURITY DEFINER helper; direct table grants remain revoked. | IN_PROGRESS |
 
-## Next focused work item
+## Current focused work items
 
-**YUKU-UX-005 — Super Admin overview secondary indicator density.**
+**YUKU-FLOW-003 — Talent onboarding profile persistence.** Route profile submission through the existing guarded `submit_talent_profile()` RPC; preserve the Admin-reviewed display-name restriction. Validate TypeScript/build and onboarding RPC contract.
 
-Root cause confirmed in `src/pages/AdminPage.tsx`: the four secondary monitoring indicators are rendered expanded on every dashboard visit. Keep the six action queues and three business metrics visible; place only the four secondary indicators behind a native disclosure. Preserve their values and destinations. Do not alter finance calculations, data queries, permissions, or role behavior.
+**YUKU-SEC-011 — minimum booking duration setting.** Restore only the missing column-level UPDATE grant for `minimum_booking_hours`. Keep existing RLS ownership checks and all other protected columns unchanged.
 
-**YUKU-SEC-001 — notification privacy payload.**
+**YUKU-SEC-012 — Professional proof owner deletion.** Replace the Storage policy's direct payment-table subquery with a private helper that checks the authenticated owner's path and whether the proof is referenced. Keep direct payment-table grants revoked.
 
-Reason for ordering: a notification preview can disclose private conversation content outside the authenticated app. Start with a code-only trace of current payload construction and existing tests. Do not repeat the full notifications audit. If the payload is already safe, record the evidence and mark this item `WONT_FIX` or `DONE` as appropriate, then move to the next carry-forward item. No Production function deployment or secret changes.
+No Production migration is applied as part of repository work. Production application must be verified separately after the code/migration review.
 
 ## Rules for adding or closing an item
 

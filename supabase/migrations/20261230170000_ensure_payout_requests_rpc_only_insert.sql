@@ -1,5 +1,6 @@
 -- Final forward hardening for payout_requests client INSERT access.
--- Earlier migrations may recreate legacy or differently named INSERT/ALL policies.
+-- Earlier migrations may recreate legacy or differently named permissive INSERT/ALL policies.
+-- Preserve restrictive account-status guards: they narrow access and do not grant INSERT.
 -- Keep payout creation behind the validated SECURITY DEFINER RPC; service_role
 -- remains able to perform trusted server-side operations (RLS bypass).
 BEGIN;
@@ -39,6 +40,7 @@ BEGIN
     FROM pg_policies
     WHERE schemaname = 'public'
       AND tablename = 'payout_requests'
+      AND permissive = 'PERMISSIVE'
       AND cmd IN ('INSERT', 'ALL')
   LOOP
     v_client_applicable := false;

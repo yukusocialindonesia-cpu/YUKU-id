@@ -160,7 +160,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate, initialBusine
 
   return <main className="yuku-merchant-partner w-full min-w-0 bg-white px-3 py-4 sm:px-5 sm:py-6">
     <div className="mx-auto max-w-6xl">
-      <header className={`${mobileDetailOpen?'hidden lg:block':''} relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#200650] via-[#351078] to-[#6819C8] p-5 text-white shadow-sm sm:mb-5 sm:p-7">
+      <header className={`${mobileDetailOpen?'hidden lg:block':''} relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#200650] via-[#351078] to-[#6819C8] p-5 text-white shadow-sm sm:mb-5 sm:p-7`}>
         <div className="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full border-[24px] border-white/5"/>
         <div className="relative flex items-start gap-3">
           <span className="rounded-xl bg-white/15 p-2.5 ring-1 ring-white/15"><Store className="h-6 w-6 text-white"/></span>
@@ -171,8 +171,8 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate, initialBusine
           </div>
         </div>
       </header>
-      <label className={`${mobileDetailOpen?'hidden lg:flex':''} mb-3 flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 shadow-sm transition focus-within:border-[#7928CA] focus-within:ring-2 focus-within:ring-purple-100 sm:mb-4"><Search className="h-4 w-4 shrink-0 text-[#53169D]"/><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Cari nama bisnis, kategori, atau kota..." className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/></label>
-      <div className={`${mobileDetailOpen?'hidden lg:grid':''} mb-4 grid grid-cols-2 gap-2">
+      <label className={`${mobileDetailOpen?'hidden lg:flex':''} mb-3 flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 shadow-sm transition focus-within:border-[#7928CA] focus-within:ring-2 focus-within:ring-purple-100 sm:mb-4`}><Search className="h-4 w-4 shrink-0 text-[#53169D]"/><input value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="Cari nama bisnis, kategori, atau kota..." className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"/></label>
+      <div className={`${mobileDetailOpen?'hidden lg:grid':''} mb-4 grid grid-cols-2 gap-2`}>
         <label className="text-[10px] font-semibold text-slate-600">Kategori
           <select value={categoryFilter} onChange={(event)=>setCategoryFilter(event.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800"><option value="">Semua kategori</option>{categories.map((item)=><option key={item} value={item}>{item}</option>)}</select>
         </label>

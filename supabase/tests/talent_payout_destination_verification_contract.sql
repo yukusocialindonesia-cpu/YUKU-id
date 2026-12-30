@@ -31,6 +31,14 @@ BEGIN
 
   -- Direct table writes must stay closed; the guarded RPC is the only client path.
   IF has_table_privilege('authenticated','public.payout_requests','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_number','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','talent_id','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','amount','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_name','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_account_number','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_account_holder_name','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_provider','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_status','INSERT')
      OR EXISTS (
        SELECT 1 FROM pg_policies
        WHERE schemaname='public' AND tablename='payout_requests'

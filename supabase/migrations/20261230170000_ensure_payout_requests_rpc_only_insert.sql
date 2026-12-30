@@ -9,7 +9,7 @@ REVOKE INSERT ON TABLE public.payout_requests FROM PUBLIC, anon, authenticated;
 -- Remove any legacy column-level INSERT grants, including columns added
 -- after the original hardening migration. Table-level REVOKE alone does not
 -- remove independently granted column privileges.
-DO $
+DO $$
 DECLARE
   v_column record;
 BEGIN
@@ -26,7 +26,7 @@ BEGIN
     );
   END LOOP;
 END;
-$;
+$$;
 
 DO $$
 DECLARE

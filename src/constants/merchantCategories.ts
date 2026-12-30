@@ -33,7 +33,7 @@ const CATEGORY_ALIASES: Record<string, string> = {
 };
 
 export const normalizeMerchantCategory = (value: string | null | undefined): string => {
-  const trimmed = value?.trim().replace(/\\s+/g, ' ') || '';
+  const trimmed = value?.trim().replace(/\s+/g, ' ') || '';
   if (!trimmed) return 'Lainnya';
   const canonical = MERCHANT_CATEGORIES.find(
     (category) => category.value.toLocaleLowerCase('id') === trimmed.toLocaleLowerCase('id'),

@@ -220,3 +220,22 @@ A second read-only production inspection confirmed the exact shared objects and 
 - Existing shared RLS policies and trigger functions are not currently compatible with a Professional beneficiary. Merely adding nullable columns or a third allocation FK would leave ownership, balance reservations, settlement, disputes, notifications, and Finance processing inconsistent.
 
 This inspection did not modify Production. It also confirms that a safe unified migration cannot be treated as a schema-only patch: all RLS policies, trigger functions, RPCs, Finance readers, notification routing, and audit redaction must change together.
+
+## Applied unified payout implementation — Production checkpoint (2026-12-31)
+
+This section supersedes the earlier **Required additive schema design**, **Required function/trigger changes**, and **Explicit release gate** above. Those sections record the pre-implementation design and historical blockers; they are not the current Production state.
+
+Read-only verification of Production project `sbqvltqzzcsqzijgumld` confirms the unified Professional payout integration is applied:
+
+- Migration ledger contains `20261224213846` (stored name `20261225143000_unify_professional_provider_payouts`), `20261225122226` (partial-refund ledger reconciliation), and `20261225125042` (Professional adjustment correlation fix). The timestamp in the stored migration name differs from the version ID; use the recorded version as the applied identity.
+- `payout_requests` now supports exactly one beneficiary: Talent or Professional provider. Professional payout reservations use the shared `payout_earnings_allocations.professional_earning_id` source. Historical Professional payout request/allocation tables remain present for compatibility and audit, with RLS enabled and no direct client-role SELECT/INSERT access.
+- The shared validator and allocator use only the matching beneficiary ledger. Professional available balance subtracts applied partial-refund adjustments. The allocator uses a qualified outer earning reference (`earning.id`) to avoid correlating an adjustment to its own row ID.
+- Shared payout status handling releases reservations on rejected/failed requests and settles reserved allocations only after Finance-confirmed transfer. Professional settlement status also subtracts applied refund adjustments. The dispute guard locks/checks Professional earnings and linked bookings before settlement.
+- Professional payout requests require a Finance-verified payout destination, KTP legal-name match, approved and complete provider profile, active account, 18+ verification, minimum Rp100,000, and idempotency bound to the same beneficiary, amount, and verified destination.
+- Finance processing is permission-gated, checks that every reserved allocation belongs to the correct beneficiary, checks that total reserved allocations equal the request amount, and strips bank snapshot fields from audit-log payloads. The Professional queue masks bank account numbers; full details are available only through the Finance-authorized reveal RPC with audit logging.
+- Provider finance summary, Admin Professional payout list/process adapters, Admin metrics, and payout notifications now use the shared request aggregate with beneficiary-aware routing. The provider summary is scoped to the authenticated provider.
+- Production privilege inspection confirms anonymous execution is denied for the payout RPCs; authenticated execution is granted and each SECURITY DEFINER function enforces ownership or Finance permission internally.
+
+Read-only Production row counts at this checkpoint: shared payout requests = 0; shared payout allocations = 0; Professional earnings = 0; legacy Professional payout requests = 0; legacy Professional payout allocations = 0. This means no existing payout rows or balances were migrated or affected, but it also means there is no real payout transaction to use as live evidence.
+
+**Remaining release evidence:** no Production payout or project-order transaction was executed. Run the contract assertion suite and the Talent/Affiliate/Professional payout regression matrix in disposable staging, including concurrent requests, idempotent retry, adjustment/refund, dispute race, rejection release, paid settlement, and Finance audit masking. Do not test with fabricated transactions in Production. No Production rows, balances, schema, settings, or migration records were changed during this checkpoint.

@@ -237,6 +237,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [talentServices, setTalentServices] = useState<any[]>([]);
   const [servicesDataUnavailable, setServicesDataUnavailable] = useState(true);
+  const [showNewServiceForm, setShowNewServiceForm] = useState(false);
   const [serviceCategories, setServiceCategories] = useState<any[]>([]);
   const [newServiceCategoryId, setNewServiceCategoryId] = useState('');
   const [newServiceTitle, setNewServiceTitle] = useState('');
@@ -1079,7 +1080,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         p_custom_rate_override: null,
       });
       if (error) throw error;
-      setSuccessMessage('Pengajuan layanan terkirim dan menunggu persetujuan Admin.');
+      setSuccessMessage('Pengajuan layanan tambahan terkirim dan menunggu persetujuan Admin.');
+      setShowNewServiceForm(false);
       setNewServiceCategoryId(''); setNewServiceTitle(''); setNewServiceDescription('');
       await loadDashboardData(currentUser.id);
     } catch (err: any) { setErrorMessage(err?.message || 'Gagal mengajukan layanan.'); }
@@ -1920,41 +1922,34 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     );
   }
 
-  // Logged in user without talent profile
+  // A confirmed Talent capability with a missing/failed profile read is a data
+  // inconsistency, not proof that the account is a Member. Never invite reapplication
+  // from this state because it can create a duplicate profile or contradict approval.
   if (!isLoadingProfile && !profile) {
     return (
       <div className="py-20 bg-[#F7F7F8]">
-        <div className="max-w-lg mx-auto px-4 text-center space-y-6 bg-white p-8 rounded-2xl border border-purple-200 shadow-sm">
+        <div className="max-w-lg mx-auto px-4 text-center space-y-5 bg-white p-8 rounded-2xl border border-amber-200 shadow-sm">
           <div className="w-16 h-16 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto">
-            <Sparkles className="w-8 h-8" />
+            <AlertCircle className="w-8 h-8" />
           </div>
           <div>
-            <span className="text-xs font-bold text-[#6819C8] uppercase tracking-wider block mb-1">
-              Akun Member Terdeteksi
-            </span>
-            <h1 className="text-2xl font-black text-slate-900">
-              Anda Belum Terdaftar Sebagai Talent
+            <h1 className="text-xl font-bold text-slate-900">
+              Data Profil Talent Belum Termuat
             </h1>
             <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-              Halo, <strong>{currentUser.email}</strong>. Akun Anda saat ini terdaftar sebagai Member. Dapatkan penghasilan dari aktivitas sosial positif dengan mendaftarkan diri sebagai Talent YUKU.
+              Akses Talent akun ini sudah terdeteksi, tetapi data profil belum berhasil ditampilkan. Profil dan persetujuan Anda tidak diubah. Muat ulang data sebelum mencoba tindakan lain.
             </p>
           </div>
-          <div className="p-4 bg-purple-50 rounded-xl text-left text-xs text-purple-900 border border-purple-100 space-y-1.5">
-            <div className="font-bold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#6819C8]" />
-              <span>Keuntungan Menjadi Talent YUKU</span>
-            </div>
-            <ul className="text-[11px] text-[#53169D] space-y-1 list-disc list-inside">
-              <li>Mendapatkan 80% bagi hasil langsung dari setiap sesi aktivitas.</li>
-              <li>Pertemuan 100% aman dan hanya diizinkan di ruang publik terbuka.</li>
-              <li>Jadwal fleksibel yang dapat Anda tentukan sendiri sesuka hati.</li>
-            </ul>
-          </div>
           <button
-            onClick={() => onNavigate('/daftar-talent')}
-            className="w-full py-3.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+            type="button"
+            onClick={() => {
+              if (currentUser?.id) void loadDashboardData(currentUser.id);
+            }}
+            disabled={isLoadingData || !currentUser?.id}
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-[#6819C8] hover:bg-[#5F17B7] text-white font-bold text-xs rounded-xl shadow-md transition-all disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Ajukan Profil Talent Saya Sekarang
+            <RefreshCw className="w-4 h-4" />
+            {isLoadingData ? 'Memuat ulang...' : 'Muat Ulang Data Profil'}
           </button>
         </div>
       </div>
@@ -3041,7 +3036,18 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
-            {!servicesDataUnavailable && (
+            {!servicesDataUnavailable && talentServices.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowNewServiceForm((current) => !current)}
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-[#6819C8] transition hover:bg-purple-50"
+            >
+              <Plus className="h-4 w-4" />
+              {showNewServiceForm ? 'Tutup formulir layanan tambahan' : 'Tambah layanan lain (opsional)'}
+            </button>
+            )}
+
+            {!servicesDataUnavailable && (talentServices.length === 0 || showNewServiceForm) && (
             <form onSubmit={handleRequestNewService} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
@@ -3049,7 +3055,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Tambah layanan versi kamu</h3>
-                  <p className="text-[11px] text-slate-500">Pilih kategori YUKU, lalu tulis nama dan detail layanan yang kamu tawarkan.</p>
+                  <p className="text-[11px] text-slate-500">Tambahkan penawaran aktivitas lain jika diperlukan. Layanan yang sudah disetujui tetap aktif dan tidak perlu diajukan ulang.</p>
                 </div>
               </div>
 

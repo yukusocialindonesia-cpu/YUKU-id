@@ -24,10 +24,14 @@ BEGIN
   END LOOP;
 
   IF to_regprocedure('public.create_merchant_business(text,text,text,text,text)') IS NULL
+     OR to_regprocedure('public.update_merchant_business_profile(uuid,text,text,text,text,text)') IS NULL
+     OR to_regprocedure('public.submit_merchant_business_for_review(uuid)') IS NULL
      OR to_regprocedure('public.invite_merchant_member_by_email(uuid,text,text)') IS NULL
      OR to_regprocedure('public.accept_merchant_invitation(uuid)') IS NULL
      OR to_regprocedure('public.revoke_merchant_business_member(uuid,uuid)') IS NULL
      OR to_regprocedure('public.get_merchant_business_members(uuid)') IS NULL
+     OR to_regprocedure('public.add_merchant_location(uuid,text,text,text,text,text,jsonb)') IS NULL
+     OR to_regprocedure('public.update_merchant_location(uuid,uuid,text,text,text,text,text,jsonb,boolean)') IS NULL
      OR to_regprocedure('public.save_merchant_offer(uuid,uuid,text,text,text,timestamp with time zone,timestamp with time zone,text,integer,text,text)') IS NULL
      OR to_regprocedure('public.submit_merchant_offer_for_review(uuid)') IS NULL
      OR to_regprocedure('public.admin_review_merchant_business(uuid,text,text)') IS NULL
@@ -39,10 +43,15 @@ BEGIN
   -- Browser-facing write/review endpoints must be authenticated-only and pinned SECURITY DEFINER.
   FOREACH v_name IN ARRAY ARRAY[
     'create_merchant_business(text,text,text,text,text)',
+    'update_merchant_business_profile(uuid,text,text,text,text,text)',
+    'submit_merchant_business_for_review(uuid)',
     'invite_merchant_member_by_email(uuid,text,text)',
     'accept_merchant_invitation(uuid)',
     'revoke_merchant_business_member(uuid,uuid)',
     'get_merchant_business_members(uuid)',
+    'add_merchant_location(uuid,text,text,text,text,text,jsonb)',
+    'update_merchant_location(uuid,uuid,text,text,text,text,text,jsonb,boolean)',
+    'save_merchant_offer(uuid,uuid,text,text,text,timestamp with time zone,timestamp with time zone,text,integer,text,text)',
     'submit_merchant_offer_for_review(uuid)',
     'admin_review_merchant_business(uuid,text,text)',
     'admin_review_merchant_offer(uuid,text,text)',

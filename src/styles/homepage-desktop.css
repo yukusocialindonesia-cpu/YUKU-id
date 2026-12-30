@@ -394,3 +394,5 @@
   html:not(.native-app) .yuku-app-home nav[aria-label="Informasi dan bantuan YUKU"] {
     display: none !important;
   }
+
+}

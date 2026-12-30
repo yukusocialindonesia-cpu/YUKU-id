@@ -4127,7 +4127,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             <button
               type="submit"
               form="talent-payout-request-form"
-              disabled={isSubmittingAction || financialDataUnavailable || payoutDataUnavailable || availableBalance < 100000}
+              disabled={isSubmittingAction || !canRequestPayout}
               className="min-h-11 w-full sm:w-auto justify-center px-4 py-2 bg-[#6819C8] hover:bg-[#53169D] text-white font-bold text-xs rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               {isSubmittingAction ? (

@@ -236,6 +236,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [payouts, setPayouts] = useState<PayoutItem[]>([]);
   const [availabilitySlots, setAvailabilitySlots] = useState<TalentAvailabilityRow[]>([]);
   const [talentServices, setTalentServices] = useState<any[]>([]);
+  const [servicesDataUnavailable, setServicesDataUnavailable] = useState(true);
   const [serviceCategories, setServiceCategories] = useState<any[]>([]);
   const [newServiceCategoryId, setNewServiceCategoryId] = useState('');
   const [newServiceTitle, setNewServiceTitle] = useState('');
@@ -371,6 +372,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
     setFinancialDataUnavailable(false);
     setPayoutDataUnavailable(false);
     setBookingsDataUnavailable(false);
+    setServicesDataUnavailable(true);
 
     try {
       // 1. Fetch Talent Profile
@@ -634,9 +636,12 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       ]);
       if (serviceError) {
         console.warn('Gagal membaca layanan Talent:', serviceError.message);
+        setServicesDataUnavailable(true);
         setDataLoadWarnings((current) => [...current, 'Daftar layanan belum berhasil dimuat.']);
+      } else {
+        setServicesDataUnavailable(false);
+        setTalentServices(serviceRows || []);
       }
-      setTalentServices(serviceRows || []);
       if (categoryError) {
         console.warn('Gagal membaca kategori layanan:', categoryError.message);
         setDataLoadWarnings((current) => [...current, 'Kategori layanan belum berhasil dimuat.']);
@@ -3036,6 +3041,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
               </div>
             </div>
 
+            {!servicesDataUnavailable && (
             <form onSubmit={handleRequestNewService} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6819C8] text-white">
@@ -3093,18 +3099,25 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
                 {isSubmittingAction ? <><Loader2 className="h-4 w-4 animate-spin" /> Mengirim pengajuan...</> : <><Plus className="h-4 w-4" /> Kirim untuk persetujuan Admin</>}
               </button>
             </form>
+            )}
 
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-slate-900">Layanan kamu</h3>
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{talentServices.length} layanan</span>
+                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{servicesDataUnavailable ? 'Belum termuat' : `${talentServices.length} layanan`}</span>
               </div>
 
-              {talentServices.length === 0 ? (
+              {servicesDataUnavailable ? (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-6 text-center">
+                  <p className="text-sm font-semibold text-amber-900">Data layanan belum berhasil dimuat</p>
+                  <p className="mt-1 text-xs leading-relaxed text-amber-800">Layanan yang sudah ada tidak dihapus. Periksa ulang data sebelum mengajukan layanan baru.</p>
+                  <button type="button" onClick={() => currentUser && loadDashboardData(currentUser.id)} disabled={isLoadingData} className="mt-3 min-h-10 rounded-xl bg-[#6819C8] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{isLoadingData ? 'Memuat...' : 'Muat ulang data layanan'}</button>
+                </div>
+              ) : talentServices.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><Settings className="h-6 w-6" /></div>
                   <p className="mt-3 text-sm font-semibold text-slate-800">Belum ada layanan</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">Pilih kategori di atas untuk mulai mengajukan layanan pertamamu.</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">Belum ada layanan yang tercatat. Kamu dapat mengajukan layanan pertama melalui formulir di atas.</p>
                 </div>
               ) : talentServices.map((service) => {
                 const category = serviceCategories.find((c) => c.id === service.activity_category_id);

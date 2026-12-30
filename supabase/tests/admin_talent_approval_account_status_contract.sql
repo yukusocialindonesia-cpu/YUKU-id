@@ -17,7 +17,7 @@ BEGIN
   END IF;
 
   IF position('has_admin_permission' IN v_def) = 0 OR position('talent' IN v_def) = 0 THEN
-    RAISE EXCEPTION 'Talent permission guard is missing; definition: %', v_def;
+    RAISE EXCEPTION 'Talent permission guard is missing';
   END IF;
 
   IF v_def NOT LIKE '%v_account_status IN (%'

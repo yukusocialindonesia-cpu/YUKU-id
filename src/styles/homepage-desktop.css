@@ -1039,7 +1039,27 @@
 }
 
 @media (min-width: 768px) and (max-width: 1100px) {
+  /* Desktop header occupies its own 124px document-flow row. The hero begins
+     beneath it, so its inner spacing must not reserve a second header offset. */
   html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
-    padding: 88px 36px 40px !important;
+    box-sizing: border-box !important;
+    height: 520px !important;
+    min-height: 520px !important;
+    padding: 40px 36px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-content {
+    width: min(58%, 520px) !important;
+    max-width: 520px !important;
+    margin-inline: 0 !important;
+    transform: none !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-title {
+    max-width: 520px !important;
+    font-size: clamp(38px, 4.5vw, 52px) !important;
+    line-height: 1.08 !important;
   }
 }

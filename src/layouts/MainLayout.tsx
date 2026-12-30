@@ -72,9 +72,10 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
     return () => window.removeEventListener('resize', updateViewportWidth);
   }, []);
 
-  const showDesktopNavbar = !isNativeApp && viewportWidth >= 1024;
-  const showTabletNavbar = !isNativeApp && viewportWidth >= 768 && viewportWidth < 1024
-    && (currentPath === '/' || currentPath === '/talent');
+  // Website layout starts at tablet width so browsers requesting the desktop site
+  // from a phone (commonly ~980 CSS px) receive the same site navigation on every route.
+  // Native Android/iOS keeps its dedicated app navigation regardless of viewport.
+  const showDesktopNavbar = !isNativeApp && viewportWidth >= 768;
   const showBottomNav = !HIDE_BOTTOM_NAV.some((route) => {
     if (route.endsWith('/:id')) {
       const detailBasePath = route.slice(0, -4);
@@ -106,7 +107,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
   return (
     <div
       className={`yuku-app-shell ${currentPath === '/' ? 'yuku-route-home' : currentPath === '/talent' ? 'yuku-route-explore' : ''} min-h-screen flex w-full min-w-0 flex-col bg-transparent text-[#24212A] ${
-        showBottomNav ? 'pb-[calc(60px+env(safe-area-inset-bottom))] lg:pb-0' : ''
+        showBottomNav ? 'pb-[calc(60px+env(safe-area-inset-bottom))] md:pb-0' : ''
       }`}
     >
       {/* Render only the header that is visible. A CSS-hidden Navbar still mounts
@@ -117,16 +118,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         </div>
       )}
 
-      {/* Beranda dan Jelajah memakai header khusus di HP. Pada tablet web (768–1023px),
-          header khusus tersebut berhenti tampil sebelum Navbar desktop aktif. Tampilkan
-          Navbar versi ringkas di rentang tablet agar identitas dan akses menu tidak hilang. */}
-      {showTabletNavbar && (
-        <Navbar currentPath={currentPath} onNavigate={onNavigate} />
-      )}
-
       {/* Header mobile hanya untuk web. Aplikasi native tidak merender header sama sekali. */}
       {!isNativeApp && currentPath !== '/' && currentPath !== '/talent' && (
-        <header className="yuku-app-header lg:hidden sticky top-0 z-40 border-b border-[#ECECEF] bg-white px-4 pt-[env(safe-area-inset-top)]">
+        <header className="yuku-app-header md:hidden sticky top-0 z-40 border-b border-[#ECECEF] bg-white px-4 pt-[env(safe-area-inset-top)]">
           <div className="flex h-[54px] items-center justify-between gap-2">
             <BrandLogo size="md" showTagline={false} className="[&>img]:h-[40px] min-[390px]:[&>img]:h-[44px] min-[431px]:[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
             <div className="flex items-center gap-2">
@@ -146,7 +140,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
 
       {/* Footer lengkap hanya untuk desktop; web HP memakai tautan Download di menu agar konten tidak tertutup footer panjang. */}
       {showPublicFooter && (
-        <div className="hidden lg:block"><Footer onNavigate={onNavigate} /></div>
+        <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
       )}
 
       {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}

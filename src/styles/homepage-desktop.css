@@ -1007,3 +1007,39 @@
   }
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions { padding-inline: 36px !important; }
 }
+
+
+/* Screenshot correction: desktop navigation must occupy its own layout row.
+   The previous absolute overlay caused the hero heading to collide with the
+   two-row navigation on compact desktop-site viewports. Native/mobile remain
+   excluded by both the media query and .native-app guard. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-home-desktop-header {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 60 !important;
+    width: 100% !important;
+    pointer-events: auto !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-header > header {
+    pointer-events: auto !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    padding-top: clamp(72px, 8vw, 112px) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    padding: 88px 36px 40px !important;
+  }
+}

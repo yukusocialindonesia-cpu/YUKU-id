@@ -53,6 +53,7 @@ BEGIN
     INTO v_definition
   FROM pg_policies p
   WHERE p.schemaname = 'public' AND p.tablename = 'payout_requests'
+    AND p.permissive = 'PERMISSIVE'
     AND p.cmd IN ('INSERT', 'ALL')
     AND EXISTS (
       SELECT 1 FROM unnest(p.roles) AS role_entry(role_name)
@@ -60,6 +61,22 @@ BEGIN
     );
   IF v_definition IS NOT NULL THEN
     RAISE EXCEPTION 'Client-applicable payout INSERT/ALL policy remains after migration replay: %', v_definition;
+  END IF;
+
+  -- Restrictive ALL policies are intentional defense-in-depth. They narrow
+  -- access for suspended/banned accounts and must not be dropped as if they
+  -- were permissive INSERT grants.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies p
+    CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
+    WHERE p.schemaname = 'public' AND p.tablename = 'payout_requests'
+      AND p.policyname = 'account_status_active_guard'
+      AND p.permissive = 'RESTRICTIVE' AND p.cmd = 'ALL'
+      AND role_entry.role_name::text = 'authenticated'
+      AND p.qual LIKE '%is_current_user_active()%'
+      AND p.with_check LIKE '%is_current_user_active()%'
+  ) THEN
+    RAISE EXCEPTION 'Restrictive payout account-status guard must remain installed';
   END IF;
 
   IF to_regprocedure('public.request_talent_payout(bigint,text,text,text,uuid)') IS NULL
@@ -92,10 +109,24 @@ BEGIN
     SELECT 1 FROM pg_policies p
     CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
     WHERE p.schemaname = 'public' AND p.tablename = 'bookings'
+      AND p.permissive = 'PERMISSIVE'
       AND p.cmd IN ('UPDATE', 'ALL')
       AND role_entry.role_name::text IN ('authenticated', 'public')
   ) THEN
     RAISE EXCEPTION 'A client-applicable UPDATE/ALL RLS policy remains on bookings';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies p
+    CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
+    WHERE p.schemaname = 'public' AND p.tablename = 'bookings'
+      AND p.policyname = 'account_status_active_guard'
+      AND p.permissive = 'RESTRICTIVE' AND p.cmd = 'ALL'
+      AND role_entry.role_name::text = 'authenticated'
+      AND p.qual LIKE '%is_current_user_active()%'
+      AND p.with_check LIKE '%is_current_user_active()%'
+  ) THEN
+    RAISE EXCEPTION 'Restrictive booking account-status guard must remain installed';
   END IF;
 
   IF to_regprocedure('public.request_customer_cancellation(uuid,text)') IS NULL

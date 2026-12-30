@@ -595,7 +595,7 @@
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse {
-    justify-content: flex-start !important;
+    justify-content: center !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse > div {
@@ -756,8 +756,37 @@
     gap: 16px !important;
   }
 
-  html:not(.native-app) .yuku-app-home > section[aria-labelledby="home-merchant-title"] {
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants {
+    width: 100% !important;
     padding: 28px 36px !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants > section {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants > section > div:last-child {
+    gap: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants > section > div:last-child > button {
+    width: 300px !important;
+    min-width: 260px !important;
+    max-width: 340px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants > section > div:last-child.yuku-home-merchant-track--sparse {
+    justify-content: center !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-merchants > section > div:last-child.yuku-home-merchant-track--sparse > button {
+    width: min(360px, calc((100% - 16px) / 2)) !important;
+    min-width: 280px !important;
+    max-width: 360px !important;
   }
 
   html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child {

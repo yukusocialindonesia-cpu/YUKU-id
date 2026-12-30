@@ -21,6 +21,7 @@ BEGIN
   IF p_notification_id IS NULL
      OR p_user_id IS NULL
      OR p_claim_token IS NULL
+     OR p_token_hash IS NULL
      OR p_token_hash !~ '^[0-9a-f]{64}$' THEN
     RAISE EXCEPTION 'Invalid native push delivery claim.';
   END IF;
@@ -34,7 +35,7 @@ BEGIN
     RETURN false;
   END IF;
 
-  INSERT INTO public.yuku_native_push_deliveries (
+  INSERT INTO public.yuku_native_push_deliveries AS delivery (
     notification_id,
     user_id,
     token_hash,
@@ -58,16 +59,16 @@ BEGIN
   )
   ON CONFLICT (notification_id, token_hash) DO UPDATE
     SET status = 'pending',
-        attempt_count = public.yuku_native_push_deliveries.attempt_count + 1,
+        attempt_count = delivery.attempt_count + 1,
         claim_token = EXCLUDED.claim_token,
         claimed_at = now(),
         error_code = NULL,
         updated_at = now()
-    WHERE public.yuku_native_push_deliveries.status = 'failed'
+    WHERE delivery.status = 'failed'
        OR (
-         public.yuku_native_push_deliveries.status = 'pending'
+         delivery.status = 'pending'
          AND (
-           public.yuku_native_push_deliveries.claimed_at IS NULL
+           delivery.claimed_at IS NULL
            OR public.yuku_native_push_deliveries.claimed_at < now() - interval '2 minutes'
          )
        )

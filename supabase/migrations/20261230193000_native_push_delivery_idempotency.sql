@@ -69,7 +69,7 @@ BEGIN
          delivery.status = 'pending'
          AND (
            delivery.claimed_at IS NULL
-           OR public.yuku_native_push_deliveries.claimed_at < now() - interval '2 minutes'
+           OR delivery.claimed_at < now() - interval '2 minutes'
          )
        )
   RETURNING true INTO v_claimed;

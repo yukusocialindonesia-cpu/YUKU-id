@@ -79,7 +79,7 @@ interface TalentProfileData {
   bio: string | null;
   hourly_rate: number;
   service_mode: string;
-  rating: number;
+  rating_average: number;
   review_count: number;
   completed_hours: number;
   is_accepting_bookings: boolean;

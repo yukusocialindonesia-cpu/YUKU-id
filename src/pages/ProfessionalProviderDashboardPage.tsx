@@ -26,7 +26,7 @@ const statusTone = (status: string) => status === 'approved' ? 'bg-emerald-50 te
 
 export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate }) => {
   const { user, role, accessSnapshot, isAuthLoading } = useAuth();
-  const professionalWorkspaceAvailable = accessSnapshot?.capabilities.professionalProvider?.status === 'approved';
+  const professionalWorkspaceAvailable = accessSnapshot?.accountStatus === 'active' && accessSnapshot.capabilities.professionalProvider?.status === 'approved';
   const [profile, setProfile] = useState<ProviderProfile | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [listings, setListings] = useState<Listing[]>([]);
@@ -243,6 +243,10 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
   if (isAuthLoading || loading) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><p className="mx-auto max-w-xl text-sm text-slate-500">Memuat dashboard jasa profesional...</p></main>;
   if (!user) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional</h1><p className="mt-2 text-sm text-slate-600">Masuk ke akun YUKU untuk melihat pengajuan dan layanan profesional.</p><button onClick={() => onNavigate('/login')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Masuk</button></section></main>;
   if (!accessSnapshot) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Akses belum dapat diverifikasi</h1><p className="mt-2 text-sm text-slate-600">YUKU belum dapat memeriksa hak akses penyedia profesional. Muat ulang atau kembali ke beranda.</p><button onClick={() => onNavigate('/')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">Kembali ke Beranda</button></section></main>;
+  if (accessSnapshot.accountStatus !== 'active') {
+    const needsVerification = accessSnapshot.accountStatus === 'pending_verification';
+    return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">{needsVerification ? 'Verifikasi akun diperlukan' : 'Akses akun dibatasi'}</h1><p className="mt-2 text-sm text-slate-600">{needsVerification ? 'Selesaikan verifikasi identitas dan persyaratan akun sebelum mengelola layanan profesional.' : 'Akun YUKU belum dapat menggunakan ruang kerja profesional. Hubungi Pusat Bantuan untuk informasi lebih lanjut.'}</p><button onClick={() => onNavigate(needsVerification ? '/verifikasi-ktp' : '/bantuan')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">{needsVerification ? 'Selesaikan Verifikasi' : 'Buka Pusat Bantuan'}</button></section></main>;
+  }
   if (!professionalWorkspaceAvailable) return <main className="min-h-[65vh] bg-[#F7F7F8] px-4 py-8"><section className="mx-auto max-w-xl rounded-2xl bg-white p-5"><h1 className="text-lg font-extrabold text-slate-900">Dashboard Jasa Profesional belum tersedia</h1><p className="mt-2 text-sm text-slate-600">Dashboard hanya dapat digunakan penyedia yang sudah disetujui. Silakan lanjutkan atau periksa status pengajuan Anda.</p><button onClick={() => onNavigate(role === 'admin' ? '/admin' : '/daftar-jasa-profesional')} className="mt-4 rounded-xl bg-[#6819C8] px-4 py-3 text-sm font-bold text-white">{role === 'admin' ? 'Buka Admin' : 'Buka Pengajuan Jasa Profesional'}</button></section></main>;
 
   return <main className="yuku-professional-dashboard min-h-[70vh] bg-white px-3 py-5 sm:px-5 sm:py-8">

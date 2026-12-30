@@ -2190,22 +2190,24 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             </div>
           </section>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex min-w-0 items-center gap-2 rounded-xl border border-purple-100 bg-white px-2.5 py-2 text-left shadow-sm transition-colors hover:bg-purple-50/50">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
+          <div className="yuku-talent-overview-actions rounded-2xl border border-purple-100 bg-white px-3">
+            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('paid_held_in_escrow'); }} className="flex min-w-0 items-center gap-3 text-left">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]"><AlertCircle className="h-4 w-4" /></span>
               <span className="min-w-0 flex-1">
                 <strong className="block text-xs font-extrabold leading-tight text-slate-900">Perlu Tanggapan</strong>
                 <span className="mt-1 block text-[10px] leading-tight text-slate-500">Menunggu persetujuan</span>
               </span>
               <strong className="text-base font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'paid_held_in_escrow').length}</strong>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
             </button>
-            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex min-w-0 items-center gap-2 rounded-xl border border-purple-100 bg-[#F8F4FC] px-2.5 py-2 text-left shadow-sm">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#7024C9]"><Calendar className="h-4 w-4" /></span>
+            <button type="button" onClick={() => { openDashboardTab('bookings'); setBookingFilter('confirmed_by_talent'); }} className="flex min-w-0 items-center gap-3 text-left">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7024C9]"><Calendar className="h-4 w-4" /></span>
               <span className="min-w-0 flex-1">
                 <strong className="block text-xs font-extrabold leading-tight text-slate-900">Terjadwal</strong>
                 <span className="mt-1 block text-[10px] leading-tight text-slate-500">Booking disetujui</span>
               </span>
               <strong className="text-base font-black text-[#7024C9] tabular-nums">{bookingsDataUnavailable ? '—' : bookings.filter((b) => b.status === 'confirmed_by_talent').length}</strong>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
             </button>
           </div>
 

@@ -120,3 +120,21 @@ Do not add vague tasks such as “audit all pages”, “clean all CSS”, or �
 - Never claim physical Android testing unless it was actually performed on a device.
 - Never claim payment, refund, payout, Professional lifecycle, or Merchant lifecycle E2E unless the exact flow was safely exercised in an approved non-Production environment.
 - Production database, migrations, OTA, deployment, payment-provider settings, and user data remain untouched without explicit approval.
+
+
+## Release-readiness continuation — 2026-12-30
+
+### Evidence-based revalidation (read-only)
+- **YUKU-SEC-001:** `supabase/functions/yuku-push/index.ts` uses generic chat notification text when metadata has both `message_id` and `booking_id`; Web Push/FCM do not receive message body in that branch. Keep NEEDS_REVALIDATION for malformed/legacy metadata and full delivery-path tests.
+- **YUKU-SEC-002:** Production `realtime.messages` SELECT/INSERT policies inspected read-only; they constrain booking-chat UUID topics, active authenticated users, booking participants and allowed states. No defect confirmed in inspected policies; keep NEEDS_REVALIDATION pending broader review.
+- **YUKU-SEC-005/006:** Production information_schema reports authenticated SELECT only on `payout_requests` and `bookings`, no direct table INSERT/UPDATE grants seen. This is not full effective-access proof; column grants, RLS, RPC definitions and role inheritance remain to check. Retain NEEDS_REVALIDATION.
+- **YUKU-FLOW-001/002:** Historical audit records no Professional project/order/payment/earning transaction rows and no staging environment. Provider-to-payout E2E is unverified; block release until safe staging and flow test exist.
+- **Migration history:** 48 timestamp migration files lack exact Production history entries. Effects may already exist; no replay or history edits attempted. Per-file reconciliation and disposable clean-chain replay required.
+- **Release verification:** No physical Android/multi-account QA, real push delivery test, Professional financial E2E, OTA, deployment or release performed.
+
+### PR and release gates
+- PR #1978 is open, lockfile/tracker only. Description records npm ci, lint, production build, npm audit, npm audit --omit=dev and disposable migration replay passed; build has existing CSS selector and ineffective dynamic-import warnings. GitHub API currently reports completed workflows as `action_required`, not independently verified pass.
+- PR #1975 remains open/mergeability false; reconcile its SQL contract with merged #1976 coverage and CI before merge to avoid duplicate tests.
+- PRs #1971/#1973 are documentation PRs for merged Talent fixes/runtime QA boundaries.
+
+**NOT RELEASE READY / BLOCKED** until open PR checks/conflicts resolved; SEC-013/014 reconciled; migration discrepancy mapped; Customer/Talent/Professional/Merchant/Admin regression matrix passed in disposable staging; Android device/account-switch QA completed; and critical booking/payment/refund/payout E2E proven without Production test transactions.

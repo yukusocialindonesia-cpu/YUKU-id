@@ -272,9 +272,13 @@
     overflow: hidden !important;
     background-color: #32145F;
     /* Show the complete uploaded artwork instead of cropping its top edge to fill the hero. */
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-    background-position: var(--yuku-home-background-position, 50% 50%) !important;
+    /* The banner uses two background layers: keep the tint/overlay stretched
+       across the full hero, while sizing only the uploaded artwork as contain.
+       A single "contain" value also constrained the gradient layer, creating
+       the visible solid-purple strip beside the image. */
+    background-size: 100% 100%, contain !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: center center, var(--yuku-home-background-position, 50% 50%) !important;
   }
 
   html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {

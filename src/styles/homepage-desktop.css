@@ -267,11 +267,11 @@
     width: 100% !important;
     /* Match the wide desktop artwork ratio so cover fills the viewport without
        reverting to the shallow frame that clipped the upper subjects. */
-    height: clamp(488px, 47.6vw, 720px) !important;
-    min-height: clamp(488px, 47.6vw, 720px) !important;
+    height: clamp(420px, 38vw, 600px) !important;
+    min-height: clamp(420px, 38vw, 600px) !important;
     max-height: none !important;
     margin: 0 !important;
-    padding: clamp(112px, 10vw, 144px) max(64px, calc((100vw - 1312px) / 2)) 52px !important;
+    padding: clamp(96px, 8vw, 120px) max(40px, calc((100vw - 1312px) / 2)) 44px !important;
     box-sizing: border-box !important;
     align-items: center !important;
     justify-content: flex-start !important;

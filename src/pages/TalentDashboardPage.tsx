@@ -828,10 +828,19 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   }, [isCheckingAuth, currentUserId, role, talentWorkspaceAvailable, customerWorkspaceAvailable, accessSnapshot]);
 
   useEffect(() => {
-    if (isCheckingAuth) return;
+    if (isCheckingAuth) {
+      // Invalidate any in-flight reads as soon as AuthContext starts resolving a session change.
+      dashboardLoadRequestRef.current += 1;
+      dashboardUserIdRef.current = null;
+      setIsLoadingProfile(true);
+      setIsLoadingData(true);
+      return;
+    }
     if (currentUserId && talentWorkspaceAvailable) {
       void loadDashboardData(currentUserId);
     } else {
+      dashboardLoadRequestRef.current += 1;
+      dashboardUserIdRef.current = null;
       setIsLoadingProfile(false);
       setIsLoadingData(false);
     }

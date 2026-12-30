@@ -29,6 +29,28 @@ BEGIN
     RAISE EXCEPTION 'Talent payout destination table must not be directly accessible';
   END IF;
 
+  -- Direct table writes must stay closed; the guarded RPC is the only client path.
+  IF has_table_privilege('authenticated','public.payout_requests','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_number','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','talent_id','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','amount','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_name','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_account_number','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','bank_account_holder_name','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_provider','INSERT')
+     OR has_column_privilege('authenticated','public.payout_requests','payout_status','INSERT')
+     OR EXISTS (
+       SELECT 1 FROM pg_policies
+       WHERE schemaname='public' AND tablename='payout_requests'
+         AND permissive='PERMISSIVE' AND cmd IN ('INSERT','ALL')
+     ) THEN
+    RAISE EXCEPTION 'Talent payout requests must not allow direct authenticated INSERT or an INSERT policy';
+  END IF;
+  IF NOT has_function_privilege('authenticated','public.request_talent_payout(bigint,text,text,text,uuid)','EXECUTE')
+     OR has_function_privilege('anon','public.request_talent_payout(bigint,text,text,text,uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'The guarded Talent payout RPC must be authenticated-only';
+  END IF;
+
   FOREACH v_oid IN ARRAY ARRAY[
     'public.submit_talent_payout_destination(text,text,text,text)'::regprocedure::oid,
     'public.get_my_talent_payout_destination()'::regprocedure::oid,

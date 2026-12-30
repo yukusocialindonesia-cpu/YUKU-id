@@ -47,6 +47,18 @@ BEGIN
     RAISE EXCEPTION 'FAIL: guarded booking RPC execute grants are not scoped to authenticated users';
   END IF;
 
+  IF to_regprocedure('public.request_customer_cancellation(uuid,text)') IS NULL
+     OR to_regprocedure('public.request_talent_cancellation(uuid,text)') IS NULL THEN
+    RAISE EXCEPTION 'FAIL: guarded Customer/Talent cancellation RPCs are missing';
+  END IF;
+
+  IF has_function_privilege('anon', 'public.request_customer_cancellation(uuid,text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.request_talent_cancellation(uuid,text)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.request_customer_cancellation(uuid,text)', 'EXECUTE')
+     OR NOT has_function_privilege('authenticated', 'public.request_talent_cancellation(uuid,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL: cancellation RPC execute grants are not scoped to authenticated users';
+  END IF;
+
   SELECT qual INTO v_messages_qual
   FROM pg_policies
   WHERE schemaname='public' AND tablename='booking_messages'

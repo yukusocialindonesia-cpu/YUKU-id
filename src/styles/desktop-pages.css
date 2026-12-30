@@ -1,0 +1,154 @@
+/* YUKU desktop page layouts. Website-only; native and sub-768px layouts are untouched. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-professional-services-page {
+    min-height: calc(100vh - 76px);
+    padding-bottom: 40px;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero > div,
+  html:not(.native-app) .yuku-professional-services-page > div > div,
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-providers {
+    max-width: 1280px;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-card {
+    min-width: 0;
+    min-height: 208px;
+    border-radius: 18px;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-search {
+    max-width: 100%;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner {
+    min-height: calc(100vh - 76px);
+    padding: 32px 32px 48px !important;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner > div {
+    width: 100%;
+    max-width: 1280px !important;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner > div > header {
+    padding: 32px 36px !important;
+    border-radius: 22px !important;
+    margin-bottom: 24px !important;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner > div > .grid {
+    grid-template-columns: minmax(320px, .9fr) minmax(0, 1.1fr) !important;
+    align-items: start;
+    gap: 24px !important;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner > div > .grid > section {
+    min-width: 0;
+  }
+
+  html:not(.native-app) .yuku-talent-detail {
+    padding-top: 28px !important;
+    padding-bottom: 48px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail > .mx-auto {
+    max-width: 1280px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail .grid.grid-cols-1 {
+    align-items: start;
+    gap: 28px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-detail .yuku-talent-detail-safety-pledge {
+    margin-top: 24px;
+  }
+
+  html:not(.native-app) .yuku-professional-dashboard {
+    min-height: calc(100vh - 76px);
+    padding: 32px 32px 48px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-dashboard > div {
+    width: 100%;
+    max-width: 1200px !important;
+    margin-inline: auto;
+    gap: 22px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-dashboard > div > header {
+    padding: 28px 32px !important;
+    border-radius: 22px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard {
+    min-height: calc(100vh - 76px);
+    padding: 28px 0 40px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard > div {
+    max-width: 1440px !important;
+    padding-inline: 32px !important;
+    gap: 22px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard :is(section, article) {
+    min-width: 0;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard :is(h1, h2, h3) {
+    line-height: 1.25;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard :is(button, a) {
+    transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard :is(button, a):focus-visible,
+  html:not(.native-app) .yuku-professional-dashboard :is(button, a):focus-visible,
+  html:not(.native-app) .yuku-merchant-partner :is(button, a):focus-visible {
+    outline: 2px solid #6819C8;
+    outline-offset: 3px;
+  }
+
+  html:not(.native-app) .yuku-canvas {
+    background: #FFFFFF;
+  }
+}
+
+@media (min-width: 1280px) {
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-card {
+    min-height: 224px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  html:not(.native-app) .yuku-merchant-partner {
+    padding-inline: 20px !important;
+  }
+
+  html:not(.native-app) .yuku-merchant-partner > div > .grid {
+    grid-template-columns: minmax(250px, .85fr) minmax(0, 1.15fr) !important;
+    gap: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-dashboard {
+    padding-inline: 20px !important;
+  }
+
+  html:not(.native-app) .yuku-talent-dashboard > div {
+    padding-inline: 20px !important;
+  }
+}

@@ -2167,7 +2167,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                 <CreditCard className="w-8 h-8 text-slate-300 mx-auto" />
                 <h4 className="text-sm font-bold text-slate-800">Tidak Ada Antrian Pencairan Saldo</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Semua permohonan penarikan dana Talent pada kategori ini telah selesai diproses.
+                  Semua permohonan pencairan pada kategori ini telah selesai diproses.
                 </p>
               </div>
             ) : (
@@ -2231,7 +2231,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate, initialTab = '
                     <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                       <tr>
                         <th className="p-3.5">Nomor Payout</th>
-                        <th className="p-3.5">Talent Penerima</th>
+                        <th className="p-3.5">Penerima</th>
                         <th className="p-3.5">Bank / E-Wallet Tujuan</th>
                         <th className="p-3.5">Nomor Rekening</th>
                         <th className="p-3.5">Atas Nama</th>

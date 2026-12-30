@@ -80,6 +80,8 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 ## Dashboard visual consistency
 
+| YUKU-UX-009 | P2 | Customer account workspace uses nested outlined button grids for account destinations, making the menu visually fragmented | `src/pages/CustomerProfilePage.tsx`, `src/styles/customer-profile-android.css`. Root cause: five account destination groups render two-column grids of individually bordered buttons. Fix: preserve group headings, conditional access gates, routes, and logout behavior while rendering destinations as full-width rows with consistent separators and trailing navigation affordance. Physical Android/browser visual QA remains outstanding. | IN_PROGRESS |
+
 | YUKU-UX-008 | P2 | Admin dashboard navigation is presented as a dense icon tile grid rather than the readable, consistent row hierarchy used as the new cross-dashboard visual standard | `src/pages/AdminPage.tsx`, `src/styles/admin-dashboard-android.css`. Root cause: the Admin menu container uses a two-to-six-column grid and each action is vertically centered as an icon tile. Fix: retain every existing action, permission condition, count, and active state while presenting the same controls as full-width icon/title rows with restrained separators. Physical Android/browser visual QA remains outstanding. | IN_PROGRESS |
 
 ## Current focused work items

@@ -20,14 +20,18 @@ BEGIN
     END IF;
   END LOOP;
 
-  IF EXISTS (
-    SELECT 1 FROM pg_policies p
-    CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
-    WHERE p.schemaname = 'public' AND p.tablename = 'payout_requests'
-      AND p.cmd IN ('INSERT', 'ALL')
-      AND role_entry.role_name::text IN ('authenticated', 'public')
-  ) THEN
-    RAISE EXCEPTION 'A client-applicable INSERT/ALL RLS policy remains on payout_requests';
+  SELECT string_agg(format('%I [cmd=%s, roles=%s, qual=%s, check=%s]',
+      p.policyname, p.cmd, p.roles, COALESCE(p.qual, '<none>'), COALESCE(p.with_check, '<none>')), '; ')
+    INTO v_definition
+  FROM pg_policies p
+  WHERE p.schemaname = 'public' AND p.tablename = 'payout_requests'
+    AND p.cmd IN ('INSERT', 'ALL')
+    AND EXISTS (
+      SELECT 1 FROM unnest(p.roles) AS role_entry(role_name)
+      WHERE role_entry.role_name::text IN ('authenticated', 'anon', 'public')
+    );
+  IF v_definition IS NOT NULL THEN
+    RAISE EXCEPTION 'Client-applicable payout INSERT/ALL policy remains after migration replay: %', v_definition;
   END IF;
 
   IF to_regprocedure('public.request_talent_payout(bigint,text,text,text,uuid)') IS NULL

@@ -69,6 +69,17 @@
     filter: drop-shadow(0 1px 5px rgba(0,0,0,.2));
   }
 
+  html:not(.native-app) .yuku-home-desktop-navbar button[class*="bg-[#6819C8]"] {
+    background: #FFFFFF !important;
+    color: #4F129B !important;
+    border: 1px solid rgba(255,255,255,.88) !important;
+    box-shadow: 0 3px 12px rgba(12, 4, 28, .18) !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar button[class*="bg-[#6819C8]"]:hover {
+    background: #F3EAFE !important;
+  }
+
   /* Two primary product modes: aligned, equal desktop cards. */
   html:not(.native-app) .yuku-app-home .yuku-home-mode {
     width: 100%;

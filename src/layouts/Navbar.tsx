@@ -198,6 +198,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             <span>Dashboard Jasa Profesional</span>
                           </button>
                         )}
+                        {accessSnapshot?.capabilities.professionalProvider?.status === 'pending_review' && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/daftar-jasa-profesional')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
+                            <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                            <span>Lanjutkan Pengajuan Profesional</span>
+                          </button>
+                        )}
+                        {accessSnapshot?.capabilities.professionalProvider?.status === 'suspended' && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/bantuan')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
+                            <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                            <span>Bantuan Jasa Profesional</span>
+                          </button>
+                        )}
                         {accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active' || membership.status === 'invited') && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/merchant-center')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
                             <ShieldCheck className="w-3.5 h-3.5 text-violet-600" />

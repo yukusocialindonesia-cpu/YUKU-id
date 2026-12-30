@@ -158,7 +158,7 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate, initialBusine
     try{const parsed=new URL(url);return parsed.protocol==='https:'||parsed.protocol==='http:'?parsed.toString():null;}catch{return null;}
   };
 
-  return <main className="yuku-merchant-partner w-full min-w-0 min-h-[70vh] bg-white px-3 py-4 sm:px-5 sm:py-6">
+  return <main className="yuku-merchant-partner w-full min-w-0 bg-white px-3 py-4 sm:px-5 sm:py-6">
     <div className="mx-auto max-w-6xl">
       <nav aria-label="Pilih katalog YUKU" className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1">
         <button type="button" onClick={()=>onNavigate('/talent')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-slate-600 hover:bg-purple-50 sm:text-xs">Teman Aktivitas</button>

@@ -22,10 +22,10 @@ BEGIN
 
   IF EXISTS (
     SELECT 1 FROM pg_policies p
-    CROSS JOIN LATERAL unnest(p.roles) AS role_name
+    CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
     WHERE p.schemaname = 'public' AND p.tablename = 'payout_requests'
       AND p.cmd IN ('INSERT', 'ALL')
-      AND role_name::text IN ('authenticated', 'public')
+      AND role_entry.role_name::text IN ('authenticated', 'public')
   ) THEN
     RAISE EXCEPTION 'A client-applicable INSERT/ALL RLS policy remains on payout_requests';
   END IF;
@@ -58,10 +58,10 @@ BEGIN
   END IF;
   IF EXISTS (
     SELECT 1 FROM pg_policies p
-    CROSS JOIN LATERAL unnest(p.roles) AS role_name
+    CROSS JOIN LATERAL unnest(p.roles) AS role_entry(role_name)
     WHERE p.schemaname = 'public' AND p.tablename = 'bookings'
       AND p.cmd IN ('UPDATE', 'ALL')
-      AND role_name::text IN ('authenticated', 'public')
+      AND role_entry.role_name::text IN ('authenticated', 'public')
   ) THEN
     RAISE EXCEPTION 'A client-applicable UPDATE/ALL RLS policy remains on bookings';
   END IF;

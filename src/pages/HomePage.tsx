@@ -127,12 +127,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     Capacitor.isNativePlatform()
       || (typeof window !== 'undefined'
-        && window.matchMedia('(max-width: 1023px)').matches
+        && window.matchMedia('(max-width: 767px)').matches
         && !document.documentElement.classList.contains('yuku-desktop-site-on-phone'))
   );
   useEffect(() => {
     if (Capacitor.isNativePlatform()) return;
-    const media = window.matchMedia('(max-width: 1023px)');
+    const media = window.matchMedia('(max-width: 767px)');
     const updateViewport = () => setIsMobileViewport(
       media.matches && !document.documentElement.classList.contains('yuku-desktop-site-on-phone')
     );

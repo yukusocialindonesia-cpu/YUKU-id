@@ -380,6 +380,13 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       setAvailabilitySlots([]); setTalentServices([]); setServiceCategories([]);
       setIdentityChangeRequests([]); setReferrals([]); setReferralRewards([]);
       setMyReferrer(null); setReferralCode(null); setMediaItems([]); setServiceLocation(null);
+      setLocationRadius('10'); setLocationLabel(''); setRequestedDisplayName(''); setReferralInputCode('');
+      setProfileForm({ hourlyRate: '', minimumBookingHours: '1', headline: '', bio: '', city: '', serviceMode: 'Offline & Online' });
+      setIsEditProfileModalOpen(false); setIsPayoutModalOpen(false);
+      setProfileAvatarFile(null); setPendingProfileAvatarFile(null); setPendingGalleryPhotoFile(null); setMediaFile(null); setMediaCaption('');
+      setCompletionTarget(null); setCancellationTarget(null); setReportTarget(null); setChatTargetBooking(null);
+      setReportDescription(''); setSuccessMessage(null); setErrorMessage(null);
+      setMediaModerationAvailable(false); setMediaMigrationMissing(false);
       setShowNewServiceForm(false); setTalentPayoutDestinationStatus('not_submitted');
     }
     setIsLoadingData(true);

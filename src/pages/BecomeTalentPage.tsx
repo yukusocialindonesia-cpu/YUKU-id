@@ -570,37 +570,26 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
         uploadedAvatarUrl = supabase.storage.from('avatars').getPublicUrl(avatarPath).data.publicUrl;
       }
 
-      // 3. Save public.talent_profiles (select first: update without id if exists, insert with id if new)
-      const { data: existingProfile, error: profileLookupError } = await supabase
-        .from('talent_profiles')
-        .select('id')
-        .eq('id', activeUserId)
-        .maybeSingle();
-
-      if (profileLookupError) {
-        throw new Error(`Gagal memeriksa profil Talent: ${profileLookupError.message}`);
-      }
-
-      const profileFields = {
-        display_name: formData.fullName.trim(),
-        avatar_url:
+      // 3. Save the Talent profile through the guarded onboarding RPC.
+      // display_name is intentionally excluded from direct client UPDATE grants;
+      // the RPC creates the initial profile and preserves the Admin-reviewed name
+      // on an existing profile.
+      const { error: profileError } = await (supabase as any).rpc('submit_talent_profile', {
+        p_display_name: formData.fullName.trim(),
+        p_avatar_url:
           uploadedAvatarUrl ||
           formData.avatarUrl.trim() ||
           'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600',
-        city: formData.city.trim(),
-        gender: formData.gender,
-        headline: formData.headline.trim() || `Teman ramah & terpercaya di ${formData.city}`,
-        bio: formData.bio.trim(),
-        hourly_rate: rateNum,
-        service_mode: derivedServiceMode,
-      };
-
-      const { error: profileError } = existingProfile
-        ? await supabase.from('talent_profiles').update(profileFields).eq('id', activeUserId)
-        : await supabase.from('talent_profiles').insert({ id: activeUserId, ...profileFields });
+        p_city: formData.city.trim(),
+        p_gender: formData.gender,
+        p_headline: formData.headline.trim() || `Teman ramah & terpercaya di ${formData.city}`,
+        p_bio: formData.bio.trim(),
+        p_hourly_rate: rateNum,
+        p_service_mode: derivedServiceMode,
+      });
 
       if (profileError) {
-        throw new Error(`Gagal menyimpan profil Talent: ${profileError.message} (${profileError.code || 'RLS_ERR'})`);
+        throw new Error(`Gagal menyimpan profil Talent: ${profileError.message} (${profileError.code || 'RPC_ERR'})`);
       }
 
       // 4. Ajukan semua layanan melalui satu RPC atomik. Semua layanan baru

@@ -583,3 +583,62 @@
     width: min(56%, 500px) !important;
   }
 }
+
+/* Desktop-site mode on compact browser viewports (for example Android Chrome
+   requesting the desktop site). Keep it desktop, but prevent the 768–1100px
+   layout from shrinking the brand, navigation and account action. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  html:not(.native-app) .yuku-home-desktop-navbar > div {
+    min-height: 78px !important;
+    padding-inline: 24px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    min-height: 78px !important;
+    gap: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar img {
+    height: 50px !important;
+    max-height: 50px !important;
+    width: auto !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar nav {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child {
+    gap: 8px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child > button,
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child a {
+    min-height: 44px !important;
+    padding-inline: 12px !important;
+    font-size: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    min-height: 460px !important;
+    height: clamp(460px, 48vw, 520px) !important;
+    padding-top: 124px !important;
+    padding-inline: 36px !important;
+    padding-bottom: 44px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-title {
+    font-size: clamp(44px, 5vw, 54px) !important;
+    line-height: 1.06 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-content > p:not(.mb-2) {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+}
+

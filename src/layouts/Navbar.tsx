@@ -109,10 +109,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
           <nav className="hidden md:flex items-center gap-1 md:gap-2 xl:gap-4 2xl:gap-6 text-[11px] lg:text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
-            {navLinks.map((link) => {
-              const isActive =
-                currentPath === link.href ||
-                (link.href !== '/' && currentPath.startsWith(link.href));
+            {navLinks.map((link, index) => {
+              const firstMatchingLinkIndex = navLinks.findIndex((item) =>
+                currentPath === item.href ||
+                (item.href !== '/' && currentPath.startsWith(item.href))
+              );
+              const isActive = index === firstMatchingLinkIndex;
               return (
                 <button
                   key={link.href}

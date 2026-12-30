@@ -229,14 +229,6 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > section > div:last-child {
-    padding: 100px 40px 40px !important;
-  }
-
-  html:not(.native-app) .yuku-app-home .yuku-home-hero > div {
-    padding: 20px 40px 28px !important;
-  }
-
   html:not(.native-app) .yuku-app-shell > header,
   html:not(.native-app) .yuku-app-shell > div > header {
     width: calc(100% - 32px) !important;

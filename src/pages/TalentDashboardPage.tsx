@@ -497,7 +497,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .from('bookings')
           .select(legacyBookingSelect)
           .eq('talent_id', userId)
-          .eq('booking_kind', 'activity')
+          // Older schemas do not have booking_kind; all legacy booking rows
+          // predate the separate Professional booking lifecycle.
           .order('created_at', { ascending: false });
         bookingRows = legacyResult.data;
         bookingErr = legacyResult.error;

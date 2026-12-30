@@ -160,11 +160,6 @@ export const MerchantPartnerPage: React.FC<Props> = ({ onNavigate, initialBusine
 
   return <main className="yuku-merchant-partner w-full min-w-0 bg-white px-3 py-4 sm:px-5 sm:py-6">
     <div className="mx-auto max-w-6xl">
-      <nav aria-label="Pilih katalog YUKU" className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1">
-        <button type="button" onClick={()=>onNavigate('/talent')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-slate-600 hover:bg-purple-50 sm:text-xs">Teman Aktivitas</button>
-        <button type="button" onClick={()=>onNavigate('/jasa-profesional')} className="min-h-10 rounded-lg px-2 text-[10px] font-bold text-slate-600 hover:bg-purple-50 sm:text-xs">Jasa Profesional</button>
-        <button type="button" aria-current="page" className="min-h-10 rounded-lg bg-[#54217B] px-2 text-[10px] font-extrabold text-white shadow-sm sm:text-xs">Mitra</button>
-      </nav>
       <header className="mb-4 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 sm:p-5">
         <div className="flex items-center gap-3"><span className="rounded-xl bg-[#F3EDFA] p-2.5"><Store className="h-6 w-6 text-[#6819C8]"/></span><div className="min-w-0"><h1 className="text-xl font-black sm:text-2xl">Mitra YUKU</h1><p className="mt-1 text-xs leading-5 text-slate-600">Temukan tempat, kuliner, dan penawaran dari mitra terverifikasi.</p></div></div>
       </header>

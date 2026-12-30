@@ -44,9 +44,9 @@
     margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: rgba(35, 12, 65, .22) !important;
-    box-shadow: none !important;
-    backdrop-filter: blur(8px) saturate(115%) !important;
+    background: #23075E !important;
+    box-shadow: 0 4px 18px rgba(16, 5, 38, .18) !important;
+    backdrop-filter: none !important;
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar > div {

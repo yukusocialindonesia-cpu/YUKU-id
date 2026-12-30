@@ -273,7 +273,7 @@ export const FeaturedTalentSection: React.FC<FeaturedTalentSectionProps> = ({
           </button>
           <div
             ref={scrollRef}
-            className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-3 pb-3 pt-0 -mx-3 sm:mx-0 sm:gap-4 sm:px-1 sm:pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className={`flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain scroll-smooth px-3 pb-3 pt-0 -mx-3 sm:mx-0 sm:gap-4 sm:px-1 sm:pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${visibleTalents.length <= 2 ? 'yuku-home-featured-track--sparse' : ''}`}
           >
             {visibleTalents.map((talent, i) => (
               <m.div

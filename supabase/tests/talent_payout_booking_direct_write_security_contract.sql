@@ -10,6 +10,34 @@ BEGIN
     RAISE EXCEPTION 'Authenticated must not have table-level INSERT on payout_requests';
   END IF;
 
+  IF EXISTS (
+    SELECT 1
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    CROSS JOIN LATERAL aclexplode(COALESCE(c.relacl, acldefault('r', c.relowner))) acl
+    LEFT JOIN pg_roles grantee ON grantee.oid = acl.grantee
+    WHERE n.nspname = 'public' AND c.relname = 'payout_requests'
+      AND acl.privilege_type = 'INSERT'
+      AND COALESCE(grantee.rolname, 'PUBLIC') IN ('PUBLIC', 'anon', 'authenticated')
+  ) THEN
+    RAISE EXCEPTION 'PUBLIC/anon/authenticated retains a direct table INSERT ACL on payout_requests';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1
+    FROM pg_attribute a
+    JOIN pg_class c ON c.oid = a.attrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    CROSS JOIN LATERAL aclexplode(COALESCE(a.attacl, acldefault('c', c.relowner))) acl
+    LEFT JOIN pg_roles grantee ON grantee.oid = acl.grantee
+    WHERE n.nspname = 'public' AND c.relname = 'payout_requests'
+      AND a.attnum > 0 AND NOT a.attisdropped
+      AND acl.privilege_type = 'INSERT'
+      AND COALESCE(grantee.rolname, 'PUBLIC') IN ('PUBLIC', 'anon', 'authenticated')
+  ) THEN
+    RAISE EXCEPTION 'PUBLIC/anon/authenticated retains a direct column INSERT ACL on payout_requests';
+  END IF;
+
   FOREACH v_column IN ARRAY ARRAY[
     'payout_number', 'talent_id', 'amount', 'bank_name',
     'bank_account_number', 'bank_account_holder_name',

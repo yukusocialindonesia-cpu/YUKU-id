@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `4824a3538a4b82b97b5ead807b7c2581bccc66c2`
+Baseline commit: `e58bcbdf73d516b1412cf34528080a5411f5739e`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -79,7 +79,7 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 **Production rollout — completed 2026-12-30.** With explicit user approval, four forward migrations were applied sequentially to Supabase Production project `sbqvltqzzcsqzijgumld`: `20261230081708`, `20261230081710`, `20261230081711`, and `20261230081713`. Read-only post-apply checks confirmed the expected column grant, private helper and Storage policy, Talent approval guard, push claim columns, service-role EXECUTE, and authenticated EXECUTE denial. Hosted Edge Function `yuku-push` is ACTIVE at version 14. No post-deploy invocation appeared in queried logs, so real-device push delivery remains unverified. No test notification was sent to real users.
 
-**Merged baseline before this focused change:** PR #1943 is merged as `c3b043794e07d07d911aef94dc554394fc627451`; PRs #1930, #1932, #1934, #1935, and documentation PR #1936 are also merged. PR #1933 was superseded by #1935. The navigation parity change is tracked under YUKU-NAV-002.
+**Merged baseline:** PR #1944 is merged as `e58bcbdf73d516b1412cf34528080a5411f5739e`; PR #1943 is merged as `c3b043794e07d07d911aef94dc554394fc627451`; PRs #1930, #1932, #1934, #1935, and documentation PR #1936 are also merged. PR #1933 was superseded by #1935. The navigation parity change is tracked under YUKU-NAV-002.
 
 **Remaining verification boundaries:** Physical Android visual QA has not been performed for dashboard compactness changes. Real-device push delivery has not been exercised. Production Professional order/payment/deliverable/refund/payout E2E remains unverified and must not be tested against Production without explicit approval and a safe test environment. Supabase Preview CI may be unavailable because the project hit its monthly Git push event limit; do not interpret a cancelled Preview check as a successful database test.
 

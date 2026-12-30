@@ -642,3 +642,193 @@
   }
 }
 
+/* Full-page desktop home layout pass: header, hero, content rails, catalog,
+   partner cards and global footer. Scoped to browser desktop only. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-app-home {
+    width: 100% !important;
+    max-width: none !important;
+    overflow-x: clip !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode,
+  html:not(.native-app) .yuku-app-home .yuku-home-categories,
+  html:not(.native-app) .yuku-app-home .yuku-home-featured,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services,
+  html:not(.native-app) .yuku-app-home > section[aria-labelledby="home-merchant-title"] {
+    box-sizing: border-box !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode .yuku-home-service-mode,
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-categories,
+  html:not(.native-app) .yuku-app-home .yuku-home-featured > div,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services > div,
+  html:not(.native-app) .yuku-app-home > section[aria-labelledby="home-merchant-title"] {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse {
+    justify-content: flex-start !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured .yuku-home-featured-track--sparse > div {
+    width: 340px !important;
+    min-width: 280px !important;
+    max-width: 360px !important;
+    flex: 0 0 340px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home > section[aria-labelledby="home-merchant-title"] > div:last-child > button {
+    width: 300px !important;
+    min-width: 260px !important;
+    max-width: 340px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid > * {
+    min-width: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-promo img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden > div {
+    width: min(100% - 64px, 1360px) !important;
+    max-width: 1360px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child {
+    align-items: start !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  html:not(.native-app) .yuku-home-desktop-navbar > div {
+    min-height: 82px !important;
+    padding-inline: 28px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    min-height: 82px !important;
+    gap: 20px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar img {
+    width: auto !important;
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar nav {
+    gap: clamp(10px, 1.35vw, 15px) !important;
+    font-size: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    height: 490px !important;
+    min-height: 490px !important;
+    padding: 132px 44px 48px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-content {
+    width: min(54%, 520px) !important;
+    max-width: 520px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-title {
+    font-size: clamp(44px, 4.8vw, 56px) !important;
+    line-height: 1.08 !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-actions {
+    max-width: 1280px !important;
+    padding: 24px 44px 34px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-search {
+    width: min(100%, 920px) !important;
+    min-height: 60px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode {
+    padding: 18px 36px 24px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-mode-option {
+    min-height: 104px !important;
+    padding: 18px 20px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-categories {
+    padding: 18px 36px 30px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-panel {
+    padding: 24px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-grid {
+    gap: 14px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-activity-card {
+    min-height: 84px !important;
+    padding: 14px 16px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services,
+  html:not(.native-app) .yuku-app-home .yuku-home-promo {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-featured > div,
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services > div,
+  html:not(.native-app) .yuku-app-home .yuku-home-promo > div {
+    padding-inline: 36px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home > section[aria-labelledby="home-merchant-title"] {
+    padding: 28px 36px !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    row-gap: 28px !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child > div:first-child {
+    grid-column: span 2 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  html:not(.native-app) footer.relative.overflow-hidden > div > div:first-child > div:first-child {
+    grid-column: span 2 !important;
+  }
+}
+

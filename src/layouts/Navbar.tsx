@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </div>
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-2 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
+          <nav className="hidden md:flex items-center gap-1 md:gap-2 xl:gap-4 2xl:gap-6 text-[11px] lg:text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
             {navLinks.map((link) => {
               const isActive =
                 currentPath === link.href ||
@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 onNavigate={handleLinkClick}
               />
             )}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3">
             {currentUser ? (
               <div className="flex items-center gap-2.5">
                 <div className="relative" ref={accountMenuRef}>

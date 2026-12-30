@@ -1038,9 +1038,68 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1100px) {
-  /* Desktop header occupies its own 124px document-flow row. The hero begins
-     beneath it, so its inner spacing must not reserve a second header offset. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  /* Compact desktop-site viewport: keep brand, navigation and account actions
+     on one balanced row instead of reserving 124px for a second navigation row. */
+  html:not(.native-app) .yuku-home-desktop-navbar > div,
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    box-sizing: border-box !important;
+    min-height: 76px !important;
+    height: 76px !important;
+    padding-block: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    align-content: center !important;
+    gap: 14px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:first-child {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar img {
+    width: auto !important;
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar nav {
+    order: 2 !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.25vw, 16px) !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child > button,
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child a {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding-inline: 11px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+  }
+
   html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
     box-sizing: border-box !important;
     height: 520px !important;
@@ -1061,5 +1120,40 @@
     max-width: 520px !important;
     font-size: clamp(38px, 4.5vw, 52px) !important;
     line-height: 1.08 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  /* Narrower desktop-site widths retain two rows, but remove excess vertical space. */
+  html:not(.native-app) .yuku-home-desktop-navbar > div,
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    box-sizing: border-box !important;
+    min-height: 96px !important;
+    height: 96px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div {
+    row-gap: 0 !important;
+    align-content: flex-start !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:first-child,
+  html:not(.native-app) .yuku-home-desktop-navbar > div > div > div:last-child {
+    min-height: 56px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar img {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  html:not(.native-app) .yuku-home-desktop-navbar nav {
+    min-height: 40px !important;
+    padding-bottom: 4px !important;
+    font-size: 12px !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-unified-home-banner {
+    padding-top: 32px !important;
   }
 }

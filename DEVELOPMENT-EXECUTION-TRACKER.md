@@ -138,3 +138,9 @@ Do not add vague tasks such as “audit all pages”, “clean all CSS”, or �
 - PRs #1971/#1973 are documentation PRs for merged Talent fixes/runtime QA boundaries.
 
 **NOT RELEASE READY / BLOCKED** until open PR checks/conflicts resolved; SEC-013/014 reconciled; migration discrepancy mapped; Customer/Talent/Professional/Merchant/Admin regression matrix passed in disposable staging; Android device/account-switch QA completed; and critical booking/payment/refund/payout E2E proven without Production test transactions.
+
+
+### CI follow-up
+- PR #1979 tracker-only branch: GitHub Actions runs for Notification branch checks, Account management security checks, and Validate YUKU all completed successfully on commit `64b64a8805d2663cc1ff37a06000e2534f81808e`. PR remains open; no merge/deploy performed.
+- PR #1975's disposable-local-Supabase migration replay passed through all earlier contracts but the new payout/booking contract failed at line 97: `A client-applicable INSERT/ALL RLS policy remains on payout_requests`. Treat this as an unresolved schema/policy finding, not a test to weaken. Need identify exact policy name/role/cmd from local replay, then determine if a stale insert policy is being recreated by migration ordering or if contract scope is overbroad. Do not close SEC-005 until resolved.
+- PR #1978's five workflows are reported `action_required` by GitHub run API, not successful; its checks remain unresolved.

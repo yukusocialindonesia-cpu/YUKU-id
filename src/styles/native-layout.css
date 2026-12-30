@@ -957,16 +957,18 @@ html:not(.native-app) .yuku-app-home {
 }
 
 
-/* Web mobile Beranda: temporarily clear the floating dock while scrolling down.
-   Keep it accessible and visible again as soon as the user scrolls upward. */
+/* Web mobile Beranda mirrors Android's dock visibility transition. */
 @media (max-width: 767px) {
-  html:not(.native-app) .yuku-app-bottom-nav {
-    transition: transform 220ms ease !important;
-    will-change: transform;
+  html:not(.native-app) .yuku-app-shell.yuku-route-home .yuku-app-bottom-nav {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    transition: transform 180ms ease, opacity 160ms ease !important;
+    will-change: transform, opacity;
   }
 
-  html:not(.native-app) .yuku-app-bottom-nav.yuku-home-dock-hidden {
+  html:not(.native-app) .yuku-app-shell.yuku-route-home .yuku-app-bottom-nav.yuku-home-dock-hidden {
     transform: translateY(calc(100% + 24px)) !important;
+    opacity: 0 !important;
     pointer-events: none !important;
   }
 }

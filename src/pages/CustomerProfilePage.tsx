@@ -341,9 +341,11 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                   <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha dan Jasa</p>
                   <div className="grid grid-cols-2 gap-2">
                     {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Mitra YUKU</button>}
-                    {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
-                    {professionalStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
+                    {professionalStatus === 'approved' && accessSnapshot?.accountStatus === 'active' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
+                    {professionalStatus === 'pending_review' && accessSnapshot?.accountStatus === 'active' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
                     {professionalStatus === 'suspended' && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Jasa Profesional</button>}
+                    {(accessSnapshot?.accountStatus === 'suspended' || accessSnapshot?.accountStatus === 'banned') && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Akun</button>}
+                    {(accessSnapshot?.accountStatus === 'suspended' || accessSnapshot?.accountStatus === 'banned') && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Akun</button>}
                   </div>
                 </div>}
                 {professionalStatus === null && (
@@ -490,9 +492,11 @@ export const CustomerProfilePage: React.FC<CustomerProfilePageProps> = ({ onNavi
                 <p className="mb-2 text-xs font-bold text-slate-500">Ruang Usaha &amp; Jasa Profesional</p>
                 <div className="yuku-customer-menu-actions grid grid-cols-2 gap-2">
                   {merchantAvailable && <button type="button" onClick={() => onNavigate('/merchant-center')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Pusat Mitra YUKU</button>}
-                  {professionalStatus === 'approved' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
-                  {professionalStatus === 'pending_review' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
+                  {professionalStatus === 'approved' && accessSnapshot?.accountStatus === 'active' && <button type="button" onClick={() => onNavigate('/dashboard-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Dashboard Jasa Profesional</button>}
+                  {professionalStatus === 'pending_review' && accessSnapshot?.accountStatus === 'active' && <button type="button" onClick={() => onNavigate('/daftar-jasa-profesional')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Lanjutkan Pengajuan Profesional</button>}
                   {professionalStatus === 'suspended' && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Jasa Profesional</button>}
+                    {(accessSnapshot?.accountStatus === 'suspended' || accessSnapshot?.accountStatus === 'banned') && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Akun</button>}
+                    {(accessSnapshot?.accountStatus === 'suspended' || accessSnapshot?.accountStatus === 'banned') && <button type="button" onClick={() => onNavigate('/bantuan')} className="min-h-11 rounded-lg border border-[#EAE6EF] px-3 py-2 text-left text-xs font-semibold text-[#4F129B]">Bantuan Akun</button>}
                 </div>
               </div>
             )}

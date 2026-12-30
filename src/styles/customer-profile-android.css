@@ -13,3 +13,14 @@ html.native-app .yuku-app-profile .bg-gradient-to-r,html.native-app .yuku-app-pr
 .yuku-app-profile :is(section,form){min-width:0}
 .yuku-app-profile :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
 @media(max-width:480px){.yuku-app-profile{padding-left:10px!important;padding-right:10px!important}.yuku-app-profile>.mx-auto{max-width:100%}.yuku-app-profile :is(section,form){border-radius:18px}.yuku-app-profile :is(button,input,select,textarea){min-height:44px;touch-action:manipulation}.yuku-app-profile :is(input,select,textarea){font-size:14px}}
+
+
+/* Account dashboard destinations use the shared readable row hierarchy. */
+.yuku-app-profile .yuku-customer-menu-group{padding:12px 14px}
+.yuku-app-profile .yuku-customer-menu-group>p{margin-bottom:4px;padding:0 2px;font-size:11px;line-height:1.4}
+.yuku-app-profile .yuku-customer-menu-actions{display:flex;flex-direction:column;gap:0}
+.yuku-app-profile .yuku-customer-menu-actions>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;height:auto;padding:11px 2px;border:0;border-bottom:1px solid #f0edf3;border-radius:0;background:transparent;text-align:left;font-size:13px;line-height:1.35;font-weight:650;color:#35145b}
+.yuku-app-profile .yuku-customer-menu-actions>button:last-child{border-bottom:0}
+.yuku-app-profile .yuku-customer-menu-actions>button::after{content:'›';flex:none;color:#8b8492;font-size:24px;font-weight:400;line-height:1}
+.yuku-app-profile .yuku-customer-menu-actions>button:hover{background:#faf8fd}
+.yuku-app-profile .yuku-customer-menu-actions>button:focus-visible{outline:2px solid #7928ca;outline-offset:-2px}

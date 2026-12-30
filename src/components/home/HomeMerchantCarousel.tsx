@@ -104,7 +104,7 @@ export const HomeMerchantCarousel: React.FC<Props> = ({ onNavigate }) => {
           {[0, 1, 2].map((item) => <div key={item} className="h-56 w-64 shrink-0 animate-pulse rounded-2xl bg-slate-100" />)}
         </div>
       ) : (
-        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2" style={{ scrollbarWidth: 'none' }}>
+        <div className={`flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 ${cards.length <= 2 ? "yuku-home-merchant-track--sparse" : ""}`} style={{ scrollbarWidth: 'none' }}>
           {cards.map((card) => (
             <button key={card.id} type="button" onClick={() => onNavigate('/merchant-partner', { businessId: card.id })}
               className="w-[62vw] max-w-[250px] min-w-[210px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm">

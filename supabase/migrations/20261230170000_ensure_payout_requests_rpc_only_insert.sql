@@ -6,16 +6,27 @@ BEGIN;
 
 REVOKE INSERT ON TABLE public.payout_requests FROM PUBLIC, anon, authenticated;
 
-REVOKE INSERT (
-  payout_number,
-  talent_id,
-  amount,
-  bank_name,
-  bank_account_number,
-  bank_account_holder_name,
-  payout_provider,
-  payout_status
-) ON TABLE public.payout_requests FROM PUBLIC, anon, authenticated;
+-- Remove any legacy column-level INSERT grants, including columns added
+-- after the original hardening migration. Table-level REVOKE alone does not
+-- remove independently granted column privileges.
+DO $
+DECLARE
+  v_column record;
+BEGIN
+  FOR v_column IN
+    SELECT a.attname
+    FROM pg_attribute a
+    WHERE a.attrelid = 'public.payout_requests'::regclass
+      AND a.attnum > 0
+      AND NOT a.attisdropped
+  LOOP
+    EXECUTE format(
+      'REVOKE INSERT (%I) ON TABLE public.payout_requests FROM PUBLIC, anon, authenticated',
+      v_column.attname
+    );
+  END LOOP;
+END;
+$;
 
 DO $$
 DECLARE

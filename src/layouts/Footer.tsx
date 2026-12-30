@@ -10,7 +10,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="relative overflow-hidden pt-8 pb-6 md:pt-16 md:pb-12 border-t border-purple-950" style={{ backgroundColor: "#260D3D", color: "#FFFFFF" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-6 md:gap-10 pb-7 md:pb-12 border-b border-purple-900/40">
           {/* Brand Col */}
           <div className="col-span-2 space-y-3 md:space-y-4 rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.035] p-4 md:p-6 shadow-[0_20px_55px_-35px_rgba(0,0,0,0.8)] backdrop-blur-xl">

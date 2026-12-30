@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`
+Baseline commit: `d08429eb535c36ef42020631f0474d8fe7e6cd35`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -50,12 +50,12 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 | ID | Priority | Area / specific risk to validate | Existing evidence / starting point | Status |
 |---|---|---|---|---|
-| YUKU-SEC-001 | P1 | Private chat message content may be included in push/lock-screen notification payloads | Audit 22; inspect `nativePush.ts`, `yuku-push` payload construction and current relevant tests. Never expose message body in notification preview. | NEEDS_REVALIDATION |
-| YUKU-SEC-002 | P1 | Realtime chat presence/typing access may not be restricted to booking participants | Audit 22; inspect current repo policies/migrations and tests. Do not apply migrations or query/write Production without approval. | NEEDS_REVALIDATION |
+| YUKU-SEC-001 | P1 | Private chat message content may be included in push/lock-screen notification payloads | Revalidated 2026-12-30: Production `notify_on_booking_message_insert()` stores generic text only; deployed `yuku-push` Edge Function v13 checks chat metadata and replaces body with generic text for Web Push and FCM. No chat body is included in either payload. No push was sent; device lock-screen delivery was not exercised. | DONE |
+| YUKU-SEC-002 | P1 | Realtime chat presence/typing access may not be restricted to booking participants | Revalidated 2026-12-30: Production has both `booking_chat_private_channel_select` and `_insert` policies on `realtime.messages`; migration `20261127001100` is recorded applied. Policies require exact booking topic, active account, participant membership and allowed status. `BookingChatModal.tsx` sets `config.private: true`. Project-level Realtime public-access setting and unauthorized-device E2E remain unverified. | DONE |
 | YUKU-SEC-003 | P1 | Admin notification routing has a missing Finance mapping for cancellation cases | Confirmed in `supabase/migrations/20261226235500_complete_customer_booking_payment_cancellation_notifications.sql`: the cancellation trigger calls `notify_all_admins('Kasus Pembatalan Menunggu Keputusan', ...)`; current definition in `20261211122446_route_new_booking_notifications_to_scoped_admins.sql` omits that title and raises on unknown titles. Added forward migration `20261230153000_map_cancellation_case_admin_notification_to_finance.sql` and contract test `supabase/tests/admin_cancellation_notification_finance_contract.sql`. Repository-only evidence; Production migration state is not verified. | IN_PROGRESS |
-| YUKU-SEC-004 | P1 | Public Talent profile SELECT may expose private fields such as referral code or pricing fields | Audit 16 historical snapshot; inspect current frontend selects and repository policy/migration history. Repo evidence alone cannot confirm current Production schema. | NEEDS_REVALIDATION |
-| YUKU-SEC-005 | P1 | Talent may be able to directly insert payout requests outside the intended guarded flow | Audit 16 historical snapshot; inspect current grants, policies, RPCs, and callers. No Production mutation. | NEEDS_REVALIDATION |
-| YUKU-SEC-006 | P1 | Customer may be able to directly change a paid booking to cancelled | Audit 16 historical snapshot; inspect current transition guards and authorized RPC paths. | NEEDS_REVALIDATION |
+| YUKU-SEC-004 | P1 | Public Talent profile SELECT may expose private fields such as referral code or pricing fields | Revalidated 2026-12-30: Production anon column SELECT is denied for `referral_code` and `online_chat_rate`; public RLS only exposes publicly visible Talent/approved Professional profiles. Public `hourly_rate` remains readable as listing price. No private user rows were read. | DONE |
+| YUKU-SEC-005 | P1 | Talent may be able to directly insert payout requests outside the intended guarded flow | Revalidated 2026-12-30: Production denies INSERT/UPDATE on `payout_requests` to authenticated and anon; no client INSERT policy exists. Payout requests use guarded `request_talent_payout*` / provider RPCs. No payout data was read or changed. | DONE |
+| YUKU-SEC-006 | P1 | Customer may be able to directly change a paid booking to cancelled | Revalidated 2026-12-30: Production denies authenticated direct UPDATE/INSERT on `bookings`; no client UPDATE policy exists. Status changes are handled through guarded server-side flows/triggers. No booking rows were read or changed. | DONE |
 | YUKU-SEC-007 | P1 | KTP/selfie evidence lifecycle may leave orphaned sensitive files or incomplete review evidence | Audit 16; inspect current upload, identity record, reviewer, and retention paths. Do not open or copy real identity documents. | NEEDS_REVALIDATION |
 | YUKU-SEC-008 | P1 | Admin review path may overwrite suspended/banned account status | Audit 16; inspect current `admin_review_talent()` implementation and status transition tests. | NEEDS_REVALIDATION |
 | YUKU-SEC-009 | P1 | Report moderation fields may permit direct user updates or leak internal Admin notes | Audit 16; inspect current grants, RLS, notification payload, and report UI consumers. | NEEDS_REVALIDATION |
@@ -72,13 +72,13 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 ## Next focused work item
 
-**YUKU-UX-005 — Super Admin overview secondary indicator density.**
+**YUKU-SEC-007 — KTP/selfie evidence lifecycle.**
 
-Root cause confirmed in `src/pages/AdminPage.tsx`: the four secondary monitoring indicators are rendered expanded on every dashboard visit. Keep the six action queues and three business metrics visible; place only the four secondary indicators behind a native disclosure. Preserve their values and destinations. Do not alter finance calculations, data queries, permissions, or role behavior.
+Start with a read-only, metadata-only trace of current upload paths, identity record references, reviewer workflow, deletion/retention rules, Storage policies, and orphan-file cleanup. Do not open, download, copy, or expose actual identity documents. Confirm only whether an upload can become orphaned or a rejected/replaced document can remain accessible beyond its intended lifecycle. No Production mutation or user-data inspection.
 
-**YUKU-SEC-001 — notification privacy payload.**
+**Outstanding Production migration — YUKU-SEC-003.**
 
-Reason for ordering: a notification preview can disclose private conversation content outside the authenticated app. Start with a code-only trace of current payload construction and existing tests. Do not repeat the full notifications audit. If the payload is already safe, record the evidence and mark this item `WONT_FIX` or `DONE` as appropriate, then move to the next carry-forward item. No Production function deployment or secret changes.
+The Finance notification routing migration exists in repository history, but its Production application state was not confirmed as applied in the previous health check. Keep it fail-closed and do not deploy/execute it until the exact current Production migration history and dependency are rechecked.
 
 ## Rules for adding or closing an item
 

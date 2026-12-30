@@ -25,6 +25,11 @@ function responseHeaders(origin: string | null): Headers {
 const json = (body: Record<string, unknown>, status = 200, origin: string | null = null) =>
   new Response(JSON.stringify(body), { status, headers: responseHeaders(origin) });
 
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function constantTimeSecretEquals(expected: string, supplied: string): Promise<boolean> {
   const encoder = new TextEncoder();
   const [expectedDigest, suppliedDigest] = await Promise.all([
@@ -40,7 +45,7 @@ async function constantTimeSecretEquals(expected: string, supplied: string): Pro
   return difference === 0;
 }
 
-async function sendFcmMessage(token: string, title: string, body: string, url: string): Promise<void> {
+async function sendFcmMessage(token: string, title: string, body: string, url: string, notificationId: string): Promise<void> {
   const raw = Deno.env.get("FCM_SERVICE_ACCOUNT_JSON");
   if (!raw) throw new Error("FCM service account is not configured.");
   const account = JSON.parse(raw) as { project_id?: string; client_email?: string; private_key?: string; token_uri?: string };
@@ -77,7 +82,7 @@ async function sendFcmMessage(token: string, title: string, body: string, url: s
         data: { url },
         android: {
           priority: "HIGH",
-          notification: { channel_id: "yuku_notifications", sound: "default" },
+          notification: { channel_id: "yuku_notifications", sound: "default", tag: notificationId },
         },
       },
     }),
@@ -360,6 +365,7 @@ Deno.serve(async (request) => {
 
     let nativeSent = 0;
     let nativeFailed = 0;
+    let nativeSkipped = 0;
     const { data: nativeTokens, error: nativeTokensError } = await admin
       .from("native_push_tokens")
       .select("token")
@@ -368,20 +374,68 @@ Deno.serve(async (request) => {
       deliveryErrors.push("native_token_lookup_failed");
     } else {
       for (const device of nativeTokens ?? []) {
+        const tokenHash = await sha256Hex(device.token);
+        const claimToken = crypto.randomUUID();
+        const { data: claimed, error: claimError } = await admin.rpc("claim_yuku_native_push_delivery", {
+          p_notification_id: notification.id,
+          p_user_id: notification.user_id,
+          p_token_hash: tokenHash,
+          p_claim_token: claimToken,
+        });
+
+        if (claimError) {
+          nativeFailed += 1;
+          deliveryErrors.push("native_claim_failed");
+          continue;
+        }
+        if (claimed !== true) {
+          nativeSkipped += 1;
+          continue;
+        }
+
         try {
           await sendFcmMessage(
             device.token,
             notificationTitle,
             notificationBody,
             typeof route === "string" && route.startsWith("/") ? route : "/",
+            notification.id,
           );
-          nativeSent += 1;
+          const { error: completeError } = await admin
+            .from("yuku_native_push_deliveries")
+            .update({
+              status: "sent",
+              sent_at: new Date().toISOString(),
+              error_code: null,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("notification_id", notification.id)
+            .eq("token_hash", tokenHash)
+            .eq("claim_token", claimToken)
+            .eq("status", "pending");
+
+          if (completeError) {
+            nativeFailed += 1;
+            deliveryErrors.push("native_completion_record_failed");
+          } else {
+            nativeSent += 1;
+          }
         } catch (error) {
           nativeFailed += 1;
           const message = error instanceof Error ? error.message : "FCM delivery failed";
-          deliveryErrors.push(message.includes("not configured") ? "fcm_not_configured" : "fcm_delivery_failed");
-          // FCM INVALID_ARGUMENT/UNREGISTERED responses should be pruned once their
-          // structured error code is available; retain tokens on transient failures.
+          const errorCode = message.includes("not configured") ? "fcm_not_configured" : "fcm_delivery_failed";
+          const { error: failureRecordError } = await admin
+            .from("yuku_native_push_deliveries")
+            .update({
+              status: "failed",
+              error_code: errorCode,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("notification_id", notification.id)
+            .eq("token_hash", tokenHash)
+            .eq("claim_token", claimToken)
+            .eq("status", "pending");
+          deliveryErrors.push(failureRecordError ? "native_failure_record_failed" : errorCode);
         }
       }
     }
@@ -393,6 +447,7 @@ Deno.serve(async (request) => {
       skipped,
       native_sent: nativeSent,
       native_failed: nativeFailed,
+      native_skipped: nativeSkipped,
       failed: deliveryErrors.length,
     }, deliveryErrors.length === 0 ? 200 : 500, origin);
   }

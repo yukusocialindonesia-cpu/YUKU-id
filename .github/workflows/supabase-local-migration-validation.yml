@@ -480,6 +480,13 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/incident_dispute_escrow_payout_contract.sql
 
+      - name: Run Talent approval sanctioned account status contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/admin_talent_approval_account_status_contract.sql
+
       - name: Run native push delivery idempotency contract
         shell: bash
         run: |

@@ -254,6 +254,9 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [dataLoadWarnings, setDataLoadWarnings] = useState<string[]>([]);
   const [profileDataUnavailable, setProfileDataUnavailable] = useState(true);
+  // Ignore slow reads from a previous authenticated account.
+  const dashboardLoadRequestRef = useRef(0);
+  const dashboardUserIdRef = useRef<string | null>(null);
   const [financialDataUnavailable, setFinancialDataUnavailable] = useState(false);
   const [payoutDataUnavailable, setPayoutDataUnavailable] = useState(false);
   const [bookingsDataUnavailable, setBookingsDataUnavailable] = useState(false);
@@ -366,6 +369,19 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Load Session and Profile
   const loadDashboardData = useCallback(async (userId: string) => {
+    const requestId = ++dashboardLoadRequestRef.current;
+    const isStaleRequest = () => dashboardLoadRequestRef.current !== requestId;
+    const isAccountChange = dashboardUserIdRef.current !== userId;
+    dashboardUserIdRef.current = userId;
+    setIsLoadingProfile(true);
+    if (isAccountChange) {
+      setProfile(null); setIdentity(null); setUserAccount(null);
+      setBookings([]); setEarnings([]); setAffiliateEarnings([]); setPayouts([]);
+      setAvailabilitySlots([]); setTalentServices([]); setServiceCategories([]);
+      setIdentityChangeRequests([]); setReferrals([]); setReferralRewards([]);
+      setMyReferrer(null); setReferralCode(null); setMediaItems([]); setServiceLocation(null);
+      setShowNewServiceForm(false); setTalentPayoutDestinationStatus('not_submitted');
+    }
     setIsLoadingData(true);
     setErrorMessage(null);
     setDataLoadWarnings([]);
@@ -382,6 +398,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .select('id,display_name,avatar_url,city,gender,headline,bio,hourly_rate,service_mode,rating_average,review_count,completed_hours,languages,interests,minimum_booking_hours,is_approved,is_accepting_bookings,created_at')
         .eq('id', userId)
         .maybeSingle();
+      if (isStaleRequest()) return;
 
       if (profError || !profData) {
         console.warn('Gagal membaca profil talent:', profError?.message || 'Profil tidak ditemukan.');
@@ -389,6 +406,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       }
 
       const { data: ownReferralCode, error: ownReferralCodeError } = await supabase.rpc('get_my_talent_referral_code');
+      if (isStaleRequest()) return;
       if (ownReferralCodeError) {
         setReferralCode(null);
         setDataLoadWarnings((current) => [...current, 'Kode referral pribadi belum berhasil dimuat.']);
@@ -397,6 +415,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       }
 
       const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
+      if (isStaleRequest()) return;
       if (ownLocationError) {
         console.warn('Gagal membaca pengaturan lokasi Talent:', ownLocationError.message);
         setDataLoadWarnings((current) => [...current, 'Pengaturan area layanan belum berhasil dimuat.']);
@@ -430,6 +449,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .select('ktp_verification_status, full_legal_name, ktp_rejection_reason, ktp_storage_path')
         .eq('id', userId)
         .maybeSingle();
+      if (isStaleRequest()) return;
 
       if (idData) {
         setIdentity(idData as UserIdentityData);
@@ -440,12 +460,14 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .select('account_status, is_verified_18')
         .eq('id', userId)
         .maybeSingle();
+      if (isStaleRequest()) return;
 
       if (userData) {
         setUserAccount(userData as UserAccountData);
       }
 
       const { data: payoutDestinationData, error: payoutDestinationError } = await supabase.rpc('get_my_talent_payout_destination');
+      if (isStaleRequest()) return;
       setTalentPayoutDestinationStatus(
         payoutDestinationError ? 'unavailable' : (payoutDestinationData?.status || 'not_submitted')
       );
@@ -487,6 +509,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .eq('talent_id', userId)
         .eq('booking_kind', 'activity')
         .order('created_at', { ascending: false });
+      if (isStaleRequest()) return;
       bookingRows = bookingResult.data;
       bookingErr = bookingResult.error;
 
@@ -500,6 +523,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           // Older schemas do not have booking_kind; all legacy booking rows
           // predate the separate Professional booking lifecycle.
           .order('created_at', { ascending: false });
+        if (isStaleRequest()) return;
         bookingRows = legacyResult.data;
         bookingErr = legacyResult.error;
       }
@@ -526,6 +550,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .in('booking_id', bookingIds)
             .order('created_at', { ascending: false }),
         ]);
+        if (isStaleRequest()) return;
 
         const customerMap = new Map((customers || []).map((c) => [c.id, c.display_name]));
         const categoryMap = new Map((categories || []).map((cat) => [cat.id, cat.title]));
@@ -574,6 +599,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         `)
         .eq('talent_id', userId)
         .order('created_at', { ascending: false });
+      if (isStaleRequest()) return;
 
       if (payoutErr) {
         console.warn('Gagal membaca riwayat payout:', payoutErr.message);
@@ -588,6 +614,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .from('talent_earnings')
         .select('id, booking_id, net_earning, allocated_payout_amount, paid_out_amount, status')
         .eq('talent_id', userId);
+      if (isStaleRequest()) return;
 
       if (earningErr) {
         console.warn('Gagal membaca data penghasilan talent:', earningErr.message);
@@ -602,6 +629,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .from('talent_affiliate_earnings')
         .select('id, reward_amount, allocated_payout_amount, paid_out_amount, status')
         .eq('talent_id', userId);
+      if (isStaleRequest()) return;
 
       if (affiliateEarningErr) {
         console.warn('Gagal membaca saldo Affiliate Talent:', affiliateEarningErr.message);
@@ -619,6 +647,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .order('day_of_week', { ascending: true, nullsFirst: false })
         .order('specific_date', { ascending: true, nullsFirst: false })
         .order('start_time', { ascending: true });
+      if (isStaleRequest()) return;
 
       if (availabilityErr) {
         console.warn('Gagal membaca jadwal ketersediaan talent:', availabilityErr.message);
@@ -636,6 +665,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         supabase.from('activity_categories').select('id,title,is_active,is_online_available,is_offline_available').eq('is_active', true).order('title'),
         supabase.from('talent_identity_change_requests').select('id,field_name,old_value,requested_value,status,review_note,created_at').eq('talent_id', userId).order('created_at', { ascending: false }).limit(10),
       ]);
+      if (isStaleRequest()) return;
       if (serviceError) {
         console.warn('Gagal membaca layanan Talent:', serviceError.message);
         setServicesDataUnavailable(true);
@@ -658,6 +688,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
       // 7. Fetch Referral Network, Referrer Relation, and Referral Rewards
       const { data: rpcReferrals, error: rpcReferralsErr } = await supabase.rpc('get_my_referral_network');
+      if (isStaleRequest()) return;
       if (!rpcReferralsErr && Array.isArray(rpcReferrals)) {
         setReferrals(rpcReferrals as ReferralNetworkItem[]);
       } else {
@@ -666,6 +697,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .select('id, referee_talent_id, referral_code_used, is_active, created_at')
           .eq('referrer_id', userId)
           .order('created_at', { ascending: false });
+        if (isStaleRequest()) return;
 
         if (rawReferralsError) {
           console.warn('Gagal membaca jaringan referral:', rawReferralsError.message);
@@ -677,6 +709,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
             .from('talent_profiles')
             .select('id, display_name, city')
             .in('id', refereeIds);
+          if (isStaleRequest()) return;
           const refProfileMap = new Map(
             (refereeProfiles || []).map((tp) => [tp.id, tp])
           );
@@ -717,6 +750,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           .eq('referrer_id', userId)
           .order('created_at', { ascending: false }),
       ]);
+      if (isStaleRequest()) return;
 
       if (myRefError) {
         console.warn('Gagal membaca relasi referral pribadi:', myRefError.message);
@@ -736,6 +770,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
         .eq('talent_id', userId)
         .order('sort_order', { ascending: true })
         .order('created_at', { ascending: false });
+      if (isStaleRequest()) return;
 
       // Fail closed: do not treat legacy rows as approved when moderation schema is absent.
 
@@ -758,6 +793,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           const { data: signedData, error: signedError } = await supabase.storage
             .from('talent-media')
             .createSignedUrl(item.storage_path, 1800);
+          if (isStaleRequest()) return { ...item, media_url: '' };
           if (signedError || !signedData?.signedUrl) {
             console.warn('Gagal membuat URL media pribadi:', signedError?.message || item.id);
             setDataLoadWarnings((current) => current.includes('Sebagian media galeri tidak dapat ditampilkan.') ? current : [...current, 'Sebagian media galeri tidak dapat ditampilkan.']);
@@ -765,13 +801,16 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
           }
           return { ...item, media_url: signedData.signedUrl };
         }));
+        if (isStaleRequest()) return;
         setMediaItems(ownMediaWithSignedUrls as TalentMediaRow[]);
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || 'Terjadi kesalahan sistem saat memuat data dashboard.');
+      if (!isStaleRequest()) setErrorMessage(err?.message || 'Terjadi kesalahan sistem saat memuat data dashboard.');
     } finally {
-      setIsLoadingProfile(false);
-      setIsLoadingData(false);
+      if (!isStaleRequest()) {
+        setIsLoadingProfile(false);
+        setIsLoadingData(false);
+      }
     }
   }, []);
 

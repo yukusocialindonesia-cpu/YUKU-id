@@ -78,12 +78,10 @@ interface TalentProfileData {
   headline: string | null;
   bio: string | null;
   hourly_rate: number;
-  online_chat_rate: number | null;
   service_mode: string;
   rating: number;
   review_count: number;
   completed_hours: number;
-  referral_code?: string | null;
   is_accepting_bookings: boolean;
 }
 
@@ -226,6 +224,7 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
 
   // Profile & Verification
   const [profile, setProfile] = useState<TalentProfileData | null>(null);
+  const [referralCode, setReferralCode] = useState<string | null>(null);
   const [identity, setIdentity] = useState<UserIdentityData | null>(null);
   const [userAccount, setUserAccount] = useState<UserAccountData | null>(null);
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
@@ -377,13 +376,21 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
       // 1. Fetch Talent Profile
       const { data: profData, error: profError } = await supabase
         .from('talent_profiles')
-        .select('*')
+        .select('id,display_name,avatar_url,city,gender,headline,bio,hourly_rate,service_mode,rating_average,review_count,completed_hours,languages,interests,minimum_booking_hours,is_approved,is_accepting_bookings,created_at')
         .eq('id', userId)
         .maybeSingle();
 
       if (profError || !profData) {
         console.warn('Gagal membaca profil talent:', profError?.message || 'Profil tidak ditemukan.');
         setDataLoadWarnings((current) => [...current, 'Data profil Talent belum berhasil dimuat. Periksa kembali informasi profil sebelum mengubahnya.']);
+      }
+
+      const { data: ownReferralCode, error: ownReferralCodeError } = await supabase.rpc('get_my_talent_referral_code');
+      if (ownReferralCodeError) {
+        setReferralCode(null);
+        setDataLoadWarnings((current) => [...current, 'Kode referral pribadi belum berhasil dimuat.']);
+      } else {
+        setReferralCode(typeof ownReferralCode === 'string' ? ownReferralCode : null);
       }
 
       const { data: ownLocation, error: ownLocationError } = await supabase.rpc('get_my_talent_service_location');
@@ -1476,8 +1483,8 @@ export const TalentDashboardPage: React.FC<TalentDashboardPageProps> = ({ onNavi
   };
 
   const getReferralLink = () =>
-    profile?.referral_code
-      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(profile.referral_code)}`
+    referralCode
+      ? `${window.location.origin}/daftar-talent?ref=${encodeURIComponent(referralCode)}`
       : '';
 
   const handleCopyReferral = async (type: 'code' | 'link') => {

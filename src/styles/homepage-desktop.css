@@ -805,3 +805,24 @@
   }
 }
 
+
+/* Desktop consistency pass: professional-service cards use three balanced
+   columns at every desktop width, matching the intended marketplace rhythm. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid > * {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  html:not(.native-app) .yuku-app-home .yuku-home-professional-services .grid {
+    gap: 12px !important;
+  }
+}

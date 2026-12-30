@@ -120,20 +120,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, isActive = true 
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
   }, [isActive]);
-  // Keep homepage behavior aligned with the shared 768px shell/navigation breakpoint.
-  // Native apps always retain the mobile experience; browser desktop-site mode follows
-  // the desktop layout when its layout viewport crosses the same 768px breakpoint.
+  // Native apps keep the mobile composition at every viewport. Browser tablets
+  // keep their compact adaptive composition through 1023px. Chrome's desktop-site
+  // mode on a phone is detected separately so its ~980px layout viewport gets
+  // the complete desktop homepage instead of the tablet composition.
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     Capacitor.isNativePlatform()
-      || (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
+      || (typeof window !== 'undefined'
+        && window.matchMedia('(max-width: 1023px)').matches
+        && !document.documentElement.classList.contains('yuku-desktop-site-on-phone'))
   );
   useEffect(() => {
     if (Capacitor.isNativePlatform()) return;
-    const media = window.matchMedia('(max-width: 767px)');
-    const updateViewport = () => setIsMobileViewport(media.matches);
+    const media = window.matchMedia('(max-width: 1023px)');
+    const updateViewport = () => setIsMobileViewport(
+      media.matches && !document.documentElement.classList.contains('yuku-desktop-site-on-phone')
+    );
     updateViewport();
     media.addEventListener('change', updateViewport);
-    return () => media.removeEventListener('change', updateViewport);
+    window.addEventListener('resize', updateViewport, { passive: true });
+    return () => {
+      media.removeEventListener('change', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+    };
   }, []);
   // Keep mobile and native-app page transitions immediate; reveal motion is desktop-only.
   const reveal = (delay = 0) => reduceMotion || isMobileViewport ? {} : {

@@ -25,11 +25,16 @@
  html:not(.native-app) .yuku-professional-dashboard :is(section,article){border-radius:16px}
  html:not(.native-app) .yuku-professional-dashboard :is(button){min-height:44px}
  html:not(.native-app) .yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
- html:not(.native-app) .yuku-professional-dashboard nav{gap:7px}
- html:not(.native-app) .yuku-professional-dashboard nav button{line-height:1.25}
  html:not(.native-app) .yuku-professional-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
 }
 @media(max-width:359px){
  html:not(.native-app) .yuku-professional-dashboard{padding-left:9px;padding-right:9px!important}
- html:not(.native-app) .yuku-professional-dashboard nav{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Keep the four existing provider destinations in the shared dashboard row hierarchy. */
+.yuku-professional-dashboard .yuku-professional-dashboard-nav>button{position:relative;line-height:1.35}
+.yuku-professional-dashboard .yuku-professional-dashboard-nav>button:last-child{border-bottom:0}
+.yuku-professional-dashboard .yuku-professional-dashboard-nav>button::after{content:'›';flex:none;margin-left:12px;color:#8b8492;font-size:24px;font-weight:400;line-height:1}
+.yuku-professional-dashboard .yuku-professional-dashboard-nav>button:hover{background:#faf8fd}
+.yuku-professional-dashboard .yuku-professional-dashboard-nav>button:focus-visible{outline-offset:-2px}

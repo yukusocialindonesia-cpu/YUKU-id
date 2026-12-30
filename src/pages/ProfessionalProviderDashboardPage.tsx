@@ -263,13 +263,13 @@ export const ProfessionalProviderDashboardPage: React.FC<Props> = ({ onNavigate 
         <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-500">Aktif di katalog</p><p className="mt-1 text-2xl font-extrabold text-violet-700">{active.length}</p></div>
       </section>
 
-      <nav aria-label="Navigasi dashboard profesional" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <nav aria-label="Navigasi dashboard profesional" className="yuku-professional-dashboard-nav flex flex-col gap-0 rounded-2xl border border-purple-100 bg-white px-3">
         {[
           {label:'Pesanan',target:'project-orders'},
           {label:'Layanan',target:'my-listings'},
           {label:'Profil & rekening',target:'profile-management'},
           {label:'Riwayat & penawaran',target:'service-history'},
-        ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="min-h-11 rounded-xl border border-purple-100 bg-white px-3 py-2 text-left text-[11px] font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
+        ].map((item) => <button key={item.target} type="button" onClick={() => document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'})} className="flex min-h-[52px] w-full items-center justify-between border-b border-slate-100 px-1 py-3 text-left text-xs font-bold text-[#5B13A6] transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">{item.label}</button>)}
       </nav>
 
       <div id="project-orders" className="scroll-mt-24"><ProfessionalProjectProviderOrders /></div>

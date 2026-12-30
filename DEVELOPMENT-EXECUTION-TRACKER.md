@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `33fe18c748996d8715e609c0deb1943451bf95d0`
+Baseline commit: `737d4356032349ac5534730f6fd3de23195e3e98` (main baseline when this readiness note was prepared; re-check before merge)
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -134,8 +134,9 @@ Do not add vague tasks such as “audit all pages”, “clean all CSS”, or �
 
 ### PR and release gates
 - PR #1978 is open, lockfile/tracker only. Description records npm ci, lint, production build, npm audit, npm audit --omit=dev and disposable migration replay passed; build has existing CSS selector and ineffective dynamic-import warnings. GitHub API currently reports completed workflows as `action_required`, not independently verified pass.
-- PR #1975 remains open/mergeability false; reconcile its SQL contract with merged #1976 coverage and CI before merge to avoid duplicate tests.
-- PRs #1971/#1973 are documentation PRs for merged Talent fixes/runtime QA boundaries.
+- PR #1975 was closed without merge on 2026-12-30 because its SQL contract incorrectly treated restrictive INSERT/ALL policies as grants; PR #1980 is the replacement forward-hardening and contract PR. PR #1980 is not mergeable and has diverged from main (13 commits ahead, 3 behind at last comparison); it needs a safe rebase/replay before any merge decision.
+- PRs #1971/#1973 were closed without merge on 2026-12-30 as duplicate tracker updates already represented in main.
+- PR #1982 adds explicit Chrome Android desktop-site-on-phone detection and homepage tablet/desktop separation. All current required workflows for head `d28af3c9962bc132012c799957ddd25ae1af4358` completed successfully, including Validate YUKU, main build, notification/security checks and Android debug APK. Visual browser/device QA is still outstanding; PR remains open and has not been merged or deployed.
 
 **NOT RELEASE READY / BLOCKED** until open PR checks/conflicts resolved; SEC-013/014 reconciled; migration discrepancy mapped; Customer/Talent/Professional/Merchant/Admin regression matrix passed in disposable staging; Android device/account-switch QA completed; and critical booking/payment/refund/payout E2E proven without Production test transactions.
 
@@ -143,4 +144,4 @@ Do not add vague tasks such as “audit all pages”, “clean all CSS”, or �
 ### CI follow-up
 - PR #1979 tracker-only branch: GitHub Actions runs for Notification branch checks, Account management security checks, and Validate YUKU all completed successfully on commit `64b64a8805d2663cc1ff37a06000e2534f81808e`. PR remains open; no merge/deploy performed.
 - PR #1975's disposable-local-Supabase migration replay passed through all earlier contracts but the new payout/booking contract failed at line 97: `A client-applicable INSERT/ALL RLS policy remains on payout_requests`. Treat this as an unresolved schema/policy finding, not a test to weaken. Need identify exact policy name/role/cmd from local replay, then determine if a stale insert policy is being recreated by migration ordering or if contract scope is overbroad. Do not close SEC-005 until resolved.
-- PR #1978's five workflows are reported `action_required` by GitHub run API, not successful; its checks remain unresolved.
+- PR #1978's main-build/Android workflows remain reported `action_required` by GitHub run API, not successful; its checks remain unresolved pending repository workflow approval. Do not mark the dependency update DONE until those checks actually execute and pass.

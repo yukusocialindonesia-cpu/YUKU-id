@@ -49,14 +49,29 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [talentStep, setTalentStep] = useState<2 | 3 | 4>(2);
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
-  const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+  const isNativeApp = Capacitor.isNativePlatform();
+  const isAndroidApp = isNativeApp && Capacitor.getPlatform() === 'android';
+  const [isMobileWebViewport, setIsMobileWebViewport] = useState(() =>
+    !isNativeApp && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
 
-  // Keep each Android registration stage aligned to the top of the screen.
   useEffect(() => {
-    if (isAndroidApp) {
+    if (isNativeApp) return;
+    const media = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobileWebViewport(media.matches);
+    updateViewport();
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, [isNativeApp]);
+
+  const useCompactLayout = isAndroidApp || isMobileWebViewport;
+
+  // Keep each compact mobile registration stage aligned to the top of the screen.
+  useEffect(() => {
+    if (useCompactLayout) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [talentStep, isAndroidApp]);
+  }, [talentStep, useCompactLayout]);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
     talentId: string;
@@ -762,18 +777,18 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
   return (
     <>
       {pendingAvatarFile && <PhotoCropEditor file={pendingAvatarFile} title="Atur Foto Profil Talent" onCancel={() => setPendingAvatarFile(null)} onApply={(cropped) => { setAvatarFile(cropped); setPendingAvatarFile(null); }} />}
-    <div className={`relative isolate w-full min-w-0 bg-[var(--yuku-canvas)] ${isAndroidApp ? "pb-0 pt-0" : "pb-4 py-5 sm:py-12"}`}>
+    <div className={`relative isolate w-full min-w-0 bg-[var(--yuku-canvas)] ${useCompactLayout ? "pb-0 pt-0" : "pb-4 py-5 sm:py-12"}`}>
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6 lg:px-8">
         <>
         {/* Header */}
-        <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${isAndroidApp ? "mb-3 px-4 py-3" : "mb-5 px-4 py-5 sm:mb-7 sm:px-9 sm:py-8"}`}>
+        <div className={`mx-auto max-w-3xl rounded-[1.5rem] border border-slate-200 bg-white text-center shadow-[0_24px_70px_-38px_rgba(76,29,149,0.35)] backdrop-blur-xl ${useCompactLayout ? "mb-3 px-4 py-3" : "mb-5 px-4 py-5 sm:mb-7 sm:px-9 sm:py-8"}`}>
           <span className="text-xs font-bold text-[#6819C8] tracking-wider uppercase mb-2 block">
             PENDAFTARAN TEMAN AKTIVITAS
           </span>
-          <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${isAndroidApp ? "mb-2 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
+          <h1 className={`leading-tight font-black text-[#172554] tracking-tight ${useCompactLayout ? "mb-2 text-[clamp(1.3rem,5vw,2rem)]" : "mb-4 text-[clamp(1.45rem,5.4vw,3rem)]"}`}>
             Daftar sebagai Teman Aktivitas
           </h1>
-          <p className={`mx-auto max-w-2xl text-slate-600 leading-relaxed ${isAndroidApp ? "text-[13px]" : "text-sm sm:text-base"}`}>
+          <p className={`mx-auto max-w-2xl text-slate-600 leading-relaxed ${useCompactLayout ? "text-[13px]" : "text-sm sm:text-base"}`}>
             Bergabunglah sebagai Teman Aktivitas YUKU. Buat akun, lengkapi profil dan aktivitas yang ingin ditawarkan, lalu kirim identitas untuk ditinjau Admin.
           </p>
         </div>
@@ -788,16 +803,16 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
 
         </>
         {/* Main 2-Column: Information vs Form */}
-        <div className={`grid grid-cols-1 gap-2 items-start ${isAndroidApp ? "" : "lg:grid-cols-12 lg:gap-7"}`}>
+        <div className={`grid grid-cols-1 gap-2 items-start ${useCompactLayout ? "" : "lg:grid-cols-12 lg:gap-7"}`}>
           {(
             <>
               {/* Left Column: Requirements & Safety */}
-              <div className={`order-1 space-y-2 lg:order-1 lg:col-span-5 lg:space-y-6 ${isAndroidApp ? "mb-0" : ""}`}>
-            <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-slate-200/70 backdrop-blur-xl ${isAndroidApp ? "p-3" : "p-4 sm:p-6"}`}>
-              <h2 className={`font-bold text-slate-900 ${isAndroidApp ? "mb-2 text-base" : "mb-4 text-lg"}`}>
+              <div className={`order-1 space-y-2 lg:order-1 lg:col-span-5 lg:space-y-6 ${useCompactLayout ? "mb-0" : ""}`}>
+            <div className={`rounded-2xl border border-slate-200 bg-white shadow-sm shadow-[0_22px_55px_-34px_rgba(76,29,149,0.38)] ring-1 ring-slate-200/70 backdrop-blur-xl ${useCompactLayout ? "p-3" : "p-4 sm:p-6"}`}>
+              <h2 className={`font-bold text-slate-900 ${useCompactLayout ? "mb-2 text-base" : "mb-4 text-lg"}`}>
                 Syarat Menjadi Talent
               </h2>
-              <ul className={`text-slate-600 ${isAndroidApp ? "space-y-2 text-[11px]" : "space-y-3 text-xs sm:text-sm"}`}>
+              <ul className={`text-slate-600 ${useCompactLayout ? "space-y-2 text-[11px]" : "space-y-3 text-xs sm:text-sm"}`}>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>WNI, minimal 18 tahun, dan memiliki e-KTP.</span>
@@ -817,18 +832,18 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
               </ul>
             </div>
 
-            <div className={`relative overflow-hidden rounded-[1.5rem] border border-white/15 bg-gradient-to-br from-[#172554] via-[#321052] to-[#6421A0] text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15 ${isAndroidApp ? "p-3" : "p-4 sm:p-6"}`}>
-              <div className={`flex items-center gap-2 text-amber-400 font-bold mb-1 ${isAndroidApp ? "text-[11px]" : "text-xs mb-2"}`}>
+            <div className={`relative overflow-hidden rounded-[1.5rem] border border-white/15 bg-gradient-to-br from-[#172554] via-[#321052] to-[#6421A0] text-white shadow-[0_25px_60px_-28px_rgba(30,9,56,0.55)] ring-1 ring-white/15 ${useCompactLayout ? "p-3" : "p-4 sm:p-6"}`}>
+              <div className={`flex items-center gap-2 text-amber-400 font-bold mb-1 ${useCompactLayout ? "text-[11px]" : "text-xs mb-2"}`}>
                 <ShieldCheck className="w-4 h-4" />
                 <span>KEAMANAN & PERLINDUNGAN TALENT</span>
               </div>
-              <h3 className={`font-bold text-white ${isAndroidApp ? "text-[13px] mb-1" : "text-sm mb-2"}`}>
+              <h3 className={`font-bold text-white ${useCompactLayout ? "text-[13px] mb-1" : "text-sm mb-2"}`}>
                 Kamu Selalu Memegang Kendali
               </h3>
-              <p className={`text-blue-200/80 leading-relaxed ${isAndroidApp ? "text-[11px] mb-2" : "text-xs mb-3"}`}>
+              <p className={`text-blue-200/80 leading-relaxed ${useCompactLayout ? "text-[11px] mb-2" : "text-xs mb-3"}`}>
                 Kamu berhak menolak ajakan yang tidak nyaman atau membatalkan sesi jika aturan dilanggar.
               </p>
-              <div className={`text-purple-300 border-t border-blue-900/60 pt-2 ${isAndroidApp ? "text-[10px]" : "text-[11px]"}`}>
+              <div className={`text-purple-300 border-t border-blue-900/60 pt-2 ${useCompactLayout ? "text-[10px]" : "text-[11px]"}`}>
                 YUKU menyediakan tombol darurat dan dukungan selama sesi.
               </div>
             </div>
@@ -838,9 +853,9 @@ export const BecomeTalentPage: React.FC<BecomeTalentPageProps> = ({ onNavigate }
           )}
 
           {/* Right Column: Registration Form Mockup */}
-          <div className={isAndroidApp ? "order-2 w-full min-w-0" : "order-2 lg:order-2 lg:col-span-7"}>
-            <div className={`rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 ${isAndroidApp ? "p-4" : "p-6 backdrop-blur-2xl sm:p-8"}`}>
-              <div className={isAndroidApp ? "mb-4" : "mb-6"}>
+          <div className={useCompactLayout ? "order-2 w-full min-w-0" : "order-2 lg:order-2 lg:col-span-7"}>
+            <div className={`rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_26px_65px_-36px_rgba(76,29,149,0.42)] ring-1 ring-slate-200/70 ${useCompactLayout ? "p-4" : "p-6 backdrop-blur-2xl sm:p-8"}`}>
+              <div className={useCompactLayout ? "mb-4" : "mb-6"}>
                 <span className="text-xs font-semibold text-[#6819C8] block mb-0.5">
                   Formulir Pendaftaran Talent
                 </span>

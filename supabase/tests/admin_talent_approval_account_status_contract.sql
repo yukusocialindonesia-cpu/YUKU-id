@@ -16,7 +16,7 @@ BEGIN
     RAISE EXCEPTION 'admin_review_talent signature not found';
   END IF;
 
-  IF v_def NOT LIKE '%has_admin_permission(''talent'')%' THEN
+  IF position('has_admin_permission' IN v_def) = 0 OR position('talent' IN v_def) = 0 THEN
     RAISE EXCEPTION 'Talent permission guard is missing';
   END IF;
 

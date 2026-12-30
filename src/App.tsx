@@ -90,12 +90,16 @@ export default function App() {
     const inviteParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     return resolveAppRoute(window.location.pathname, inviteParams.get('type'));
   });
-  const [activeTalentId, setActiveTalentId] = useState<string>('');
+  const [activeTalentId, setActiveTalentId] = useState<string>(() =>
+    window.location.pathname.startsWith('/talent/') ? window.location.pathname.replace('/talent/', '') : ''
+  );
   const [keepBrowseMounted, setKeepBrowseMounted] = useState<boolean>(() => currentPath === '/talent');
   const talentScrollYRef = useRef(0);
   const talentMainScrollTopRef = useRef(0);
   const previousPathRef = useRef<AppRoute>(currentPath);
-  const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>('');
+  const [activeProfessionalProviderId, setActiveProfessionalProviderId] = useState<string>(() =>
+    window.location.pathname.startsWith('/jasa-profesional/') ? window.location.pathname.replace('/jasa-profesional/', '') : ''
+  );
   const [activeMerchantBusinessId, setActiveMerchantBusinessId] = useState<string>(() => new URLSearchParams(window.location.search).get('businessId') || '');
   const [activeBookingId, setActiveBookingId] = useState<string>(() => new URLSearchParams(window.location.search).get('bookingId') || '');
   const [bookingNavigationVersion, setBookingNavigationVersion] = useState(0);

@@ -143,7 +143,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ currentPath, onNavigate,
         <div className="hidden md:block"><Footer onNavigate={onNavigate} /></div>
       )}
 
-      {showBottomNav && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
+      {/* Website desktop and desktop-site mode never render the mobile bottom navigation. Native apps keep it at every supported viewport. */}
+      {showBottomNav && !showDesktopNavbar && <MobileBottomNav currentPath={currentPath} onNavigate={onNavigate} isNativeApp={isNativeApp} />}
     </div>
   );
 };

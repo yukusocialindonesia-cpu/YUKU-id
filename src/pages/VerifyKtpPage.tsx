@@ -264,24 +264,24 @@ export const VerifyKtpPage: React.FC<VerifyKtpPageProps> = ({ onNavigate }) => {
       const selfieExt = selfieFile.name.split('.').pop() || 'jpg';
       const selfieStoragePath = `${currentUser.id}/selfie_${timestamp}.${selfieExt}`;
 
-      const [ktpUploadRes, selfieUploadRes] = await Promise.all([
-        supabase.storage.from('ktp-documents').upload(ktpStoragePath, ktpFile, {
-          upsert: false,
-        }),
-        supabase.storage.from('ktp-documents').upload(selfieStoragePath, selfieFile, {
-          upsert: false,
-        }),
-      ]);
-
-      if (!ktpUploadRes.error && ktpUploadRes.data) uploadedEvidencePaths.push(ktpStoragePath);
-      if (!selfieUploadRes.error && selfieUploadRes.data) uploadedEvidencePaths.push(selfieStoragePath);
-
+      // Upload sequentially and register each unique path before the request starts.
+      // If Storage commits an upload but the response is lost, the catch block still
+      // knows which path to remove. Sequential requests also prevent cleanup racing
+      // against a second upload that is still in flight.
+      uploadedEvidencePaths.push(ktpStoragePath);
+      const ktpUploadRes = await supabase.storage
+        .from('ktp-documents')
+        .upload(ktpStoragePath, ktpFile, { upsert: false });
       if (ktpUploadRes.error || !ktpUploadRes.data) {
         throw new Error(
           `Gagal mengunggah foto e-KTP: ${ktpUploadRes.error?.message || 'Upload gagal'}`
         );
       }
 
+      uploadedEvidencePaths.push(selfieStoragePath);
+      const selfieUploadRes = await supabase.storage
+        .from('ktp-documents')
+        .upload(selfieStoragePath, selfieFile, { upsert: false });
       if (selfieUploadRes.error || !selfieUploadRes.data) {
         throw new Error(
           `Gagal mengunggah foto selfie: ${selfieUploadRes.error?.message || 'Upload gagal'}`

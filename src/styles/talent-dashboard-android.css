@@ -46,3 +46,14 @@ html.native-app .yuku-talent-dashboard-heading{padding-left:0;padding-right:0}
  html:not(.native-app) .yuku-talent-dashboard{padding-left:9px;padding-right:9px!important}
  html:not(.native-app) .yuku-talent-dashboard .yuku-talent-legacy-tabs>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Talent overview shortcuts use the shared dashboard row hierarchy. */
+.yuku-talent-dashboard .yuku-talent-overview-actions>button{
+ display:flex;align-items:center;width:100%;min-height:62px;padding:10px 2px;
+ border:0;border-bottom:1px solid #f0edf3;border-radius:0;background:transparent;
+ box-shadow:none;transition:background-color .15s ease;
+}
+.yuku-talent-dashboard .yuku-talent-overview-actions>button:last-child{border-bottom:0}
+.yuku-talent-dashboard .yuku-talent-overview-actions>button:hover{background:#faf8fd}
+.yuku-talent-dashboard .yuku-talent-overview-actions>button:focus-visible{outline:2px solid #7928ca;outline-offset:-2px}

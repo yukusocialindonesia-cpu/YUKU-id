@@ -15,3 +15,5 @@
 /* Jelajah is the final visual authority after shared mobile/desktop styles. */
 @import "./styles/jelajah.css";
 @import "./styles/mobile-legacy-overrides.css";
+/* Final desktop-only page layout pass; native/mobile rules remain scoped out. */
+@import "./styles/desktop-pages.css";

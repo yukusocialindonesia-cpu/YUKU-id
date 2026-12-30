@@ -192,22 +192,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                             <span>Status Pendaftaran Talent</span>
                           </button>
                         )}
-                        {accessSnapshot?.capabilities.professionalProvider?.status === 'approved' && (
+                        {accessSnapshot?.accountStatus === 'active' && accessSnapshot.capabilities.professionalProvider?.status === 'approved' && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/dashboard-jasa-profesional')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
                             <Sparkles className="w-3.5 h-3.5 text-violet-600" />
                             <span>Dashboard Jasa Profesional</span>
                           </button>
                         )}
-                        {accessSnapshot?.capabilities.professionalProvider?.status === 'pending_review' && (
+                        {accessSnapshot?.accountStatus === 'active' && accessSnapshot.capabilities.professionalProvider?.status === 'pending_review' && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/daftar-jasa-profesional')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
                             <Sparkles className="w-3.5 h-3.5 text-violet-600" />
                             <span>Lanjutkan Pengajuan Profesional</span>
                           </button>
                         )}
-                        {accessSnapshot?.capabilities.professionalProvider?.status === 'suspended' && (
+                        {(accessSnapshot?.capabilities.professionalProvider?.status === 'suspended' || accessSnapshot?.accountStatus === 'suspended' || accessSnapshot?.accountStatus === 'banned') && (
                           <button type="button" role="menuitem" onClick={() => handleLinkClick('/bantuan')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
                             <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
-                            <span>Bantuan Jasa Profesional</span>
+                            <span>Bantuan Akun &amp; Jasa Profesional</span>
+                          </button>
+                        )}
+                        {accessSnapshot?.accountStatus === 'pending_verification' && accessSnapshot.capabilities.professionalProvider && (
+                          <button type="button" role="menuitem" onClick={() => handleLinkClick('/verifikasi-ktp')} className="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center gap-2 text-slate-700 hover:bg-slate-50">
+                            <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                            <span>Selesaikan Verifikasi Akun</span>
                           </button>
                         )}
                         {accessSnapshot?.capabilities.merchantMemberships.some((membership) => membership.status === 'active' || membership.status === 'invited') && (

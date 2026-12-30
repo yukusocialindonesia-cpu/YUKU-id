@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30  
 Baseline branch: `main`  
-Baseline commit: `d2ac4eac33b6062b4317d9f493e96281c1d9b97f`
+Baseline commit: `d08429eb535c36ef42020631f0474d8fe7e6cd35`
 
 This file is the single working register for engineering findings. It prevents repeated audits and duplicate work. Update it in the same PR as the related code change whenever practical.
 
@@ -56,8 +56,8 @@ The following items come from earlier scoped audits. They are deliberately marke
 | YUKU-SEC-004 | P1 | Public Talent profile SELECT may expose private fields such as referral code or pricing fields | Audit 16 historical snapshot; inspect current frontend selects and repository policy/migration history. Repo evidence alone cannot confirm current Production schema. | NEEDS_REVALIDATION |
 | YUKU-SEC-005 | P1 | Talent may be able to directly insert payout requests outside the intended guarded flow | Audit 16 historical snapshot; inspect current grants, policies, RPCs, and callers. No Production mutation. | NEEDS_REVALIDATION |
 | YUKU-SEC-006 | P1 | Customer may be able to directly change a paid booking to cancelled | Audit 16 historical snapshot; inspect current transition guards and authorized RPC paths. | NEEDS_REVALIDATION |
-| YUKU-SEC-007 | P1 | KTP/selfie evidence lifecycle may leave orphaned sensitive files or incomplete review evidence | Audit 16; inspect current upload, identity record, reviewer, and retention paths. Do not open or copy real identity documents. | NEEDS_REVALIDATION |
-| YUKU-SEC-008 | P1 | Admin review path may overwrite suspended/banned account status | Audit 16; inspect current `admin_review_talent()` implementation and status transition tests. | NEEDS_REVALIDATION |
+| YUKU-SEC-007 | P1 | KTP/selfie evidence lifecycle may leave orphaned sensitive files or incomplete review evidence | Confirmed upload race in `src/pages/VerifyKtpPage.tsx`: concurrent Promise.all could reject while the other upload remained in flight, after cleanup had started. PR #1932 records each path before sequential upload; TypeScript/build/native CI passed, no real identity documents used. | IN_PROGRESS |
+| YUKU-SEC-008 | P1 | Admin Talent review can reactivate a suspended/banned account | Revalidated Production 2026-12-30: live `admin_review_talent(uuid,boolean,ktp_status_type,text)` is SECURITY DEFINER and auth-scoped but its active body lacks the banned/suspended guard, despite migration `20261210212809` being recorded applied. Forward migration `20261230190000_reconcile_talent_approval_account_status_guard.sql` restores the guard without changing grants/RLS; contract test checks role, row lock, status guard, search_path and grants. | IN_PROGRESS |
 | YUKU-SEC-009 | P1 | Report moderation fields may permit direct user updates or leak internal Admin notes | Audit 16; inspect current grants, RLS, notification payload, and report UI consumers. | NEEDS_REVALIDATION |
 | YUKU-SEC-010 | P2 | Notification retries may create duplicate notifications | Audit 22; inspect event idempotency keys, retry behavior, and uniqueness constraints in code/migrations. | NEEDS_REVALIDATION |
 | YUKU-FLOW-001 | P1 | Professional service paid booking lifecycle is not proven end-to-end; activity booking RPC is not a compatible substitute | Audit 21 and Professional compatibility/rollout docs. Preserve separate booking contract; do not enable checkout or modify DB without approval. | NEEDS_REVALIDATION |
@@ -72,13 +72,11 @@ The following items come from earlier scoped audits. They are deliberately marke
 
 ## Next focused work item
 
-**YUKU-UX-005 — Super Admin overview secondary indicator density.**
+**YUKU-SEC-009 — Report moderation write path and internal note privacy.**
 
-Root cause confirmed in `src/pages/AdminPage.tsx`: the four secondary monitoring indicators are rendered expanded on every dashboard visit. Keep the six action queues and three business metrics visible; place only the four secondary indicators behind a native disclosure. Preserve their values and destinations. Do not alter finance calculations, data queries, permissions, or role behavior.
+Revalidate current Production grants/RLS for report moderation columns and trace frontend callers plus report status-change notification payload. Confirm whether authenticated users can directly change `status`, `admin_notes`, or `resolved_by_admin_id`, and whether internal Admin notes can appear in reporter-facing notifications. Do not read actual report contents or modify report data. If confirmed, prepare a narrow forward migration and source-level contract tests; no Production mutation until exact change review.
 
-**YUKU-SEC-001 — notification privacy payload.**
-
-Reason for ordering: a notification preview can disclose private conversation content outside the authenticated app. Start with a code-only trace of current payload construction and existing tests. Do not repeat the full notifications audit. If the payload is already safe, record the evidence and mark this item `WONT_FIX` or `DONE` as appropriate, then move to the next carry-forward item. No Production function deployment or secret changes.
+**Open follow-up PRs:** PR #1932 (KTP evidence upload cleanup) and the current SEC-008 work branch. Keep changes separate; do not merge without explicit approval.
 
 ## Rules for adding or closing an item
 

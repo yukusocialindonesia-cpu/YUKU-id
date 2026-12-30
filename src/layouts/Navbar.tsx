@@ -78,11 +78,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   if (isAuthLoading) {
     return (
       <header
-        className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 lg:sticky lg:inset-x-auto lg:top-3 z-40 w-full lg:w-[calc(100%-2rem)] bg-white lg:bg-white backdrop-blur-md lg:backdrop-blur-lg border-b lg:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:rounded-2xl lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}
+        className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] md:pt-0 md:sticky md:inset-x-auto md:top-3 z-40 w-full md:w-[calc(100%-2rem)] bg-white md:bg-white backdrop-blur-md md:backdrop-blur-lg border-b md:border border-[#E7E7EB] shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] md:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] md:rounded-2xl md:w-[calc(100%-2rem)] md:max-w-7xl md:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}
         aria-busy="true"
       >
-        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 xl:gap-5 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 md:px-8">
+          <div className="flex items-center justify-between gap-3 xl:gap-5 h-14 min-[376px]:h-14 min-[431px]:h-[60px] md:h-16 min-[1440px]:h-[76px]">
             <div className="shrink-0 flex items-center">
               <BrandLogo size="md" showTagline={false} className="[&>img]:h-[46px]" onClick={() => onNavigate('/')} />
             </div>
@@ -93,10 +93,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   }
 
   return (
-    <header className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md lg:sticky lg:inset-x-auto lg:top-3 lg:w-[calc(100%-2rem)] lg:max-w-7xl lg:rounded-2xl lg:border-[#E7E7EB] lg:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] lg:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className={`sticky inset-x-0 top-0 pt-[env(safe-area-inset-top)] md:pt-0 z-40 w-full border-b border-[#E7E7EB] bg-white/95 shadow-[0_4px_16px_-12px_rgba(36,33,42,0.12)] backdrop-blur-md md:sticky md:inset-x-auto md:top-3 md:w-[calc(100%-2rem)] md:max-w-7xl md:rounded-2xl md:border-[#E7E7EB] md:shadow-[0_8px_24px_-16px_rgba(36,33,42,0.10)] md:mx-auto ${currentPath === '/' ? 'yuku-home-desktop-navbar' : ''}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Top Bar 3-Zone Contract: Brand — Links — 1 Primary Action */}
-        <div className="flex items-center justify-between gap-4 xl:gap-6 h-14 min-[376px]:h-14 min-[431px]:h-[60px] lg:h-16 min-[1440px]:h-[76px]">
+        <div className="flex items-center justify-between gap-4 xl:gap-6 h-14 min-[376px]:h-14 min-[431px]:h-[60px] md:h-16 min-[1440px]:h-[76px]">
           {/* Zone 1: Single Brand Element */}
           <div className="shrink-0 flex items-center">
             <BrandLogo
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </div>
 
           {/* Zone 2: 4-5 Concise Single-line Nav Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-1 md:gap-2 xl:gap-4 2xl:gap-6 text-[11px] lg:text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
+          <nav className="hidden md:flex items-center gap-1 md:gap-2 xl:gap-4 2xl:gap-6 text-[11px] md:text-[12px] xl:text-[13px] 2xl:text-sm font-semibold text-[#81758E] min-w-0">
             {navLinks.map((link, index) => {
               const firstMatchingLinkIndex = navLinks.findIndex((item) =>
                 currentPath === item.href ||
@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </nav>
 
           {/* Zone 3: Shared notification + responsive account actions */}
-          <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
             {currentUser && (
               <NotificationBell
                 userId={currentUser.id}
@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 onNavigate={handleLinkClick}
               />
             )}
-            <div className="hidden md:flex items-center gap-2 lg:gap-3">
+            <div className="hidden md:flex items-center gap-2 md:gap-3">
             {currentUser ? (
               <div className="flex items-center gap-2.5">
                 <div className="relative" ref={accountMenuRef}>

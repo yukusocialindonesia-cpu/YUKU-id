@@ -238,7 +238,7 @@
 
 @media (min-width: 768px) and (max-width: 1279px) {
   html:not(.native-app) .yuku-app-shell > header,
-  html:not(.native-app) .yuku-app-shell > div > header {
+  html:not(.native-app) .yuku-app-shell > div:not(.yuku-home-desktop-header) > header {
     width: calc(100% - 32px) !important;
   }
 }

@@ -24,3 +24,83 @@ html.native-app .yuku-booking-history :is(input,select,textarea){font-size:14px}
     max-width: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
   }
 }
+
+/* Desktop booking history layout. The native and mobile-web rules above remain
+   untouched; this contract only applies to browser desktop widths. */
+@media (min-width: 1024px) {
+  html:not(.native-app) .yuku-booking-history {
+    box-sizing: border-box;
+    min-height: calc(100vh - 76px);
+    padding: 30px 36px 56px;
+    overflow-x: clip;
+    background: #F7F7F8 !important;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    gap: 22px;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:first-child {
+    box-sizing: border-box;
+    min-height: 116px;
+    align-items: center;
+    padding: 24px 28px;
+    border: 1px solid #E8E3EC;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 18px rgba(36, 24, 50, .045);
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:first-child h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:first-child p {
+    max-width: 680px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:first-child > button {
+    width: auto;
+    min-width: 168px;
+    align-self: center;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:has(> select) {
+    min-height: 54px;
+    align-items: center;
+  }
+
+  html:not(.native-app) .yuku-booking-history > div > div:has(> select) select {
+    width: auto;
+    min-width: 220px;
+  }
+
+  html:not(.native-app) .yuku-booking-history article,
+  html:not(.native-app) .yuku-booking-history section,
+  html:not(.native-app) .yuku-booking-history > div > div:has(> .w-16) {
+    border-color: #E8E3EC;
+    box-shadow: 0 3px 14px rgba(36, 24, 50, .035);
+  }
+
+  html:not(.native-app) .yuku-booking-history :is(button, select) {
+    cursor: pointer;
+  }
+
+  html:not(.native-app) .yuku-booking-history .overflow-x-auto {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html:not(.native-app) .yuku-booking-history {
+    padding-inline: 24px;
+  }
+}
+

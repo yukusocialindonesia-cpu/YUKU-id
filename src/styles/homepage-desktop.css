@@ -61,12 +61,12 @@
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar nav button[aria-current="page"] {
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 8px rgba(0,0,0,.35);
+    color: #6819C8 !important;
+    text-shadow: none;
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar img {
-    filter: drop-shadow(0 1px 5px rgba(0,0,0,.2));
+    filter: none;
   }
 
   html:not(.native-app) .yuku-home-desktop-navbar button[class*="bg-[#6819C8]"] {

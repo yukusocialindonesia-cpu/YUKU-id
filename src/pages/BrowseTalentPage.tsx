@@ -799,15 +799,15 @@ export const BrowseTalentPage: React.FC<BrowseTalentPageProps> = ({
         <section aria-label="Pilih jenis aktivitas" className={`${useAndroidMobileLayout ? "mt-1 pt-0.5" : "mt-2 pt-1"} sm:mt-4 sm:pt-3 ${useAndroidMobileLayout ? "yuku-explore-category-rail" : ""}`}>
           <div className={`${useAndroidMobileLayout ? "mb-1.5" : "mb-2"} flex items-center justify-between`}>
             <p className="shrink-0 text-xs font-bold tracking-wide text-slate-600">Kategori aktivitas</p>
-            <span className="flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[11px] font-medium text-slate-400">Geser kategori <ChevronRight size={13} strokeWidth={2} /></span>
+            {useAndroidMobileLayout && <span className="flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[11px] font-medium text-slate-400">Geser kategori <ChevronRight size={13} strokeWidth={2} /></span>}
           </div>
           <div className={useAndroidMobileLayout ? "relative w-full" : "w-full"}>
-            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "flex flex-nowrap items-stretch gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
+            <div ref={useAndroidMobileLayout ? activityCategoryRailRef : undefined} onScroll={useAndroidMobileLayout ? (event) => setShowActivityScrollHint(event.currentTarget.scrollLeft + event.currentTarget.clientWidth < event.currentTarget.scrollWidth - 8) : undefined} className={useAndroidMobileLayout ? "flex flex-nowrap items-stretch gap-1.5 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-4 items-stretch gap-3 overflow-visible pb-0 xl:grid-cols-5"}>
               <button
                 type="button"
                 onClick={() => setSelectedActivity('all')}
                 aria-pressed={selectedActivity === 'all'}
-                className={`box-border flex ${useAndroidMobileLayout ? "h-[40px] min-h-[40px] max-h-[40px] w-[110px] flex-row items-center justify-start gap-1.5 overflow-hidden rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-0.5 text-left" : "min-h-[80px] w-[116px] flex-col items-center justify-center gap-1 px-2 py-1.5 text-center"} shrink-0 snap-start border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
+                className={`box-border flex ${useAndroidMobileLayout ? "h-[40px] min-h-[40px] max-h-[40px] w-[110px] flex-row items-center justify-start gap-1.5 overflow-hidden rounded-[11px] border-[#E9E6ED] bg-white px-1.5 py-0.5 text-left" : "min-h-[92px] w-full flex-col items-center justify-center gap-1 px-3 py-2 text-center"} shrink-0 snap-start border transition-all duration-200 active:scale-[0.97] ${selectedActivity === 'all' ? 'border-[#6819C8] bg-[#6819C8] text-white shadow-[0_3px_10px_rgba(104,25,200,0.18)]' : 'border-[#ECE7F2] bg-white text-[#292333] shadow-[0_2px_7px_rgba(35,20,50,0.07)] hover:border-[#D9C2F0] hover:text-[#4F129B]'}`}
               >
                 <ActivityCategoryIconTile
                   categoryKey="semua"

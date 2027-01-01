@@ -7,9 +7,6 @@
  html:not(.native-app) .yuku-professional-dashboard>div{max-width:100%;gap:12px}
  html:not(.native-app) .yuku-professional-dashboard header{padding:16px!important;border-radius:17px}
  html:not(.native-app) .yuku-professional-dashboard :is(section,article){border-radius:16px}
- html:not(.native-app) .yuku-professional-dashboard :is(button){min-height:44px}
- html:not(.native-app) .yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
- html:not(.native-app) .yuku-professional-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
 }
 @media(max-width:359px){
  html:not(.native-app) .yuku-professional-dashboard{padding-left:9px;padding-right:9px!important}

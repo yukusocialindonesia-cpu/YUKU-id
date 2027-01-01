@@ -2,7 +2,7 @@
    Browser-only rules; native Android and desktop are isolated in their own files. */
 /* Mobile web parity: mirror the approved Android service-directory rhythm without touching desktop. */
 @media(max-width:767px){
-/* Android-only visual refresh for the Professional Services page.
+/* Mobile-browser visual rules for the Professional Services page.
    Scoped to html:not(.native-app) and this page; no Activity, booking or shared component styles. */
 html:not(.native-app) .yuku-professional-services-page{background:#fff!important;color:#292333}
 html:not(.native-app) .yuku-professional-services-page>div.relative{padding:0 14px calc(132px + env(safe-area-inset-bottom, 0px));margin-top:0!important;scroll-padding-top:72px}

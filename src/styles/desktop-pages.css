@@ -97,9 +97,6 @@
   }
 }
 
-@media (min-width: 1280px) {
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
   html:not(.native-app) .yuku-merchant-partner {
     padding-inline: 20px !important;

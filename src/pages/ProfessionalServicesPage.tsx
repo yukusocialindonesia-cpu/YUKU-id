@@ -6,6 +6,7 @@ import { AppRoute } from '../types/navigation';
 import { PROFESSIONAL_SERVICES_CATALOG } from '../data/professionalServicesCatalog';
 
 import '../styles/professional-services-android.css';
+import '../styles/professional-services-mobile-web.css';
 import '../styles/professional-services-desktop.css';
 interface ServiceItem {
   id: string;

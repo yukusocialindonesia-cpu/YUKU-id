@@ -285,22 +285,6 @@
     box-shadow: 0 5px 18px rgba(75, 35, 110, .055) !important;
   }
 
-  /* Professional services catalog: keep its purple identity header,
-     standardize the mobile content and filter cards below it. */
-  html:not(.native-app) .yuku-professional-services-page {
-    background-color: #53169D !important;
-    background-image: none !important;
-  }
-
-  html:not(.native-app) body:has(.yuku-professional-services-page) main,
-  html:not(.native-app) body:has(.yuku-professional-services-page) #root {
-    background: #FFFFFF !important;
-  }
-
-  html:not(.native-app) .yuku-professional-services-page ~ * {
-    color: #292333;
-  }
-
   /* Merchant workspace: white forms, consistent borders and legible fields. */
   html:not(.native-app) body:has([class*="from-[#261044]"]) {
     background: #FFFFFF !important;
@@ -336,12 +320,6 @@
 
 /* Close selector gaps found while checking the actual page markup. */
 @media (max-width: 767px) {
-  /* Professional services content is the sibling container of its purple header. */
-  html:not(.native-app) .min-h-screen:has(> .yuku-professional-services-page) {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    color: #292333 !important;
-  }
 
   /* Merchant Center root uses a semantic main with a 70vh minimum canvas. */
   html:not(.native-app) body:has(main[class~="min-h-[70vh]"]) main[class~="min-h-[70vh]"] {

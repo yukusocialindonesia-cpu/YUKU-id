@@ -1,0 +1,82 @@
+/* Desktop public-page refinement: solid YUKU surfaces, restrained depth and
+   consistent content rails. Kept outside native and mobile breakpoints. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-professional-services-page {
+    background: #F7F7F8 !important;
+    color: #24212A;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero {
+    background: #32145F !important;
+    background-image: none !important;
+    padding-top: 28px !important;
+    padding-bottom: 34px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-search {
+    border-color: #E7E2EA !important;
+    border-radius: 18px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 5px 18px rgba(36, 24, 50, .05) !important;
+    padding: 18px !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-category-grid > button,
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-card {
+    border-color: #E7E2EA !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(36, 24, 50, .045) !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-category-grid > button[aria-pressed="true"] {
+    border-color: #6819C8 !important;
+    background: #F5EFFB !important;
+    box-shadow: inset 0 0 0 1px #6819C8 !important;
+  }
+
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-subcategories button,
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-cta {
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+}
+
+/* Desktop directory layout: browser-only and isolated from mobile/native. */
+@media (min-width: 768px) {
+  html:not(.native-app) .yuku-professional-services-page {
+    min-height: calc(100vh - 76px);
+    padding-bottom: 40px;
+  }
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-hero > div,
+  html:not(.native-app) .yuku-professional-services-page > div > div,
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-providers {
+    max-width: 1280px;
+  }
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 18px !important;
+  }
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-card {
+    min-width: 0;
+    min-height: 208px;
+    border-radius: 18px;
+  }
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-search {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1280px) {
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  html:not(.native-app) .yuku-professional-services-page .yuku-professional-provider-card {
+    min-height: 224px;
+  }
+}

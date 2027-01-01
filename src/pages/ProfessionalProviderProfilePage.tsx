@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import '../styles/professional-provider-android.css';
+import '../styles/professional-provider-mobile.css';
 import { ArrowLeft, BriefcaseBusiness, CalendarDays, MapPin, Monitor, ShieldCheck, AlertCircle, ChevronRight, Star, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { AppRoute } from '../types/navigation';
 import { formatProfessionalRate } from '../lib/professionalServicePricing';
-import { VerifiedBadge } from '../components/talent/VerifiedBadge';
 
 interface Props {
   providerId: string;
@@ -165,7 +164,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
             <div className="min-w-0 pb-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{profile.display_name}</h1>
-                <VerifiedBadge />
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-1 text-[10px] font-bold text-white"><ShieldCheck className="h-3 w-3"/>Listing disetujui YUKU</span>
               </div>
               <p className="mt-1 text-sm font-bold text-violet-100">{profile.headline || services[0]?.subcategory?.title || 'Penyedia jasa profesional'}</p>
               <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/90"><MapPin className="h-3.5 w-3.5"/>{profile.city || 'Lokasi belum dicantumkan'}</p>
@@ -178,9 +177,9 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         <section className="-mt-3 rounded-[26px] border border-[#E7E7EB] bg-white p-4 shadow-[0_10px_28px_rgba(48,16,83,0.07)] sm:p-6">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <div className="rounded-2xl bg-[#F7F2FC] p-3 text-center">
-              <VerifiedBadge className="mx-auto" />
-              <p className="mt-1 text-xs font-extrabold text-slate-900">Terverifikasi YUKU</p>
-              <p className="mt-0.5 text-[10px] text-slate-500">Profil disetujui</p>
+              <ShieldCheck className="mx-auto h-5 w-5 text-[#6819C8]"/>
+              <p className="mt-1 text-xs font-extrabold text-slate-900">Listing disetujui YUKU</p>
+              <p className="mt-0.5 text-[10px] text-slate-500">Pemeriksaan profil selesai</p>
             </div>
             <div className="rounded-2xl bg-[#F7F2FC] p-3 text-center">
               <BriefcaseBusiness className="mx-auto h-5 w-5 text-[#6819C8]"/>
@@ -242,7 +241,7 @@ export const ProfessionalProviderProfilePage: React.FC<Props> = ({ providerId, o
         {quoteFeedback && <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{quoteFeedback}</div>}
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-[#E7E7EB] bg-white p-4 text-slate-700">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6819C8]"/>
-          <div><p className="text-sm font-extrabold text-slate-900">Informasi layanan</p><p className="mt-1 text-xs leading-5 text-slate-600">Katalog dan tarif dapat dilihat. Pemesanan langsung serta pembayaran Jasa Profesional belum tersedia. Untuk layanan proyek, kamu dapat mengirim Minta Penawaran sebagai tahap negosiasi awal; penawaran belum membuat pesanan dan tidak memproses pembayaran. Gunakan hanya fitur resmi YUKU saat pemesanan dibuka.</p></div>
+          <div><p className="text-sm font-extrabold text-slate-900">Informasi layanan</p><p className="mt-1 text-xs leading-5 text-slate-600">Listing ini telah melalui pemeriksaan profil dan persetujuan YUKU. Persetujuan listing tidak otomatis berarti sertifikat, kompetensi, atau izin profesi penyedia telah diverifikasi. Katalog dan tarif dapat dilihat. Pemesanan langsung serta pembayaran Jasa Profesional belum tersedia. Untuk layanan proyek, kamu dapat mengirim Minta Penawaran sebagai tahap negosiasi awal; penawaran belum membuat pesanan dan tidak memproses pembayaran. Gunakan hanya fitur resmi YUKU saat pemesanan dibuka.</p></div>
         </div>
         <button onClick={() => onNavigate('/jasa-profesional')} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#E7E7EB] bg-white px-4 text-xs font-bold text-[#6819C8]"><ArrowLeft className="h-4 w-4"/> Jelajahi penyedia jasa lainnya</button>
       </div>

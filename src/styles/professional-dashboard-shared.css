@@ -1,4 +1,4 @@
-/* Consistent mobile spacing for the Professional provider workspace. */
+/* Shared provider dashboard foundations. Platform-specific layout belongs in platform stylesheets. */
 .yuku-professional-dashboard{min-width:0;overflow-x:clip}
 .yuku-professional-dashboard>div{width:100%;min-width:0}
 .yuku-professional-dashboard :is(section,article,header){min-width:0}
@@ -6,29 +6,18 @@
 .yuku-professional-dashboard :is(button,input,select,textarea){touch-action:manipulation}
 .yuku-professional-dashboard button{min-height:44px}
 .yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
-@media(max-width:480px){
- .yuku-professional-dashboard{padding:12px 10px calc(92px + env(safe-area-inset-bottom,0px))!important}
- .yuku-professional-dashboard>div{max-width:100%;gap:12px}
- .yuku-professional-dashboard header{padding:16px!important}
- .yuku-professional-dashboard :is(section,article){border-radius:16px}
-}
-
-
-/* Mobile web parity: compact provider workspace with the same clean rhythm as Android. */
+/* One mobile layout for both mobile browser and native Android. */
 @media(max-width:767px){
- html:not(.native-app) .yuku-professional-dashboard{
+ .yuku-professional-dashboard{
   min-height:100%;padding:12px 12px calc(100px + env(safe-area-inset-bottom,0px))!important;
   background:#fff!important;color:#292333;
  }
- html:not(.native-app) .yuku-professional-dashboard>div{max-width:100%;gap:12px}
- html:not(.native-app) .yuku-professional-dashboard header{padding:16px!important;border-radius:17px}
- html:not(.native-app) .yuku-professional-dashboard :is(section,article){border-radius:16px}
- html:not(.native-app) .yuku-professional-dashboard :is(button){min-height:44px}
- html:not(.native-app) .yuku-professional-dashboard :is(input,select,textarea){min-height:44px;font-size:14px}
- html:not(.native-app) .yuku-professional-dashboard :is(h1,h2,h3,p,span){overflow-wrap:anywhere}
+ .yuku-professional-dashboard>div{max-width:100%;gap:12px}
+ .yuku-professional-dashboard header{padding:16px!important;border-radius:17px}
+ .yuku-professional-dashboard :is(section,article){border-radius:16px}
 }
 @media(max-width:359px){
- html:not(.native-app) .yuku-professional-dashboard{padding-left:9px;padding-right:9px!important}
+ .yuku-professional-dashboard{padding-left:9px;padding-right:9px!important}
 }
 
 
